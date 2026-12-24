@@ -1699,6 +1699,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Interval: {days} days • Reviews: {reviews} • Ease: {ease}'**
   String srsIntervalDetails(int days, int reviews, String ease);
+
+  /// No description provided for @vocabularyData.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary Data'**
+  String get vocabularyData;
+
+  /// No description provided for @datasetVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dataset v{version}'**
+  String datasetVersionLabel(String version);
+
+  /// No description provided for @wordsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words'**
+  String wordsAvailable(int count);
+
+  /// No description provided for @lastSyncLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {status}'**
+  String lastSyncLabel(String status);
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @updateAvailableMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: v{version}'**
+  String updateAvailableMsg(String version);
+
+  /// No description provided for @datasetUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary is up to date'**
+  String get datasetUpToDate;
+
+  /// No description provided for @datasetOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — using local vocabulary'**
+  String get datasetOffline;
+
+  /// No description provided for @datasetUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating vocabulary…'**
+  String get datasetUpdating;
+
+  /// No description provided for @datasetUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary updated to v{version}'**
+  String datasetUpdated(String version);
+
+  /// No description provided for @datasetUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update failed — local vocabulary kept'**
+  String get datasetUpdateFailed;
+
+  /// No description provided for @neverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get neverSynced;
+
+  /// No description provided for @meanings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanings'**
+  String get meanings;
+
+  /// No description provided for @exampleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get exampleLabel;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @reportTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Report translation'**
+  String get reportTranslation;
+
+  /// No description provided for @reportSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks — your report was saved.'**
+  String get reportSubmitted;
+
+  /// No description provided for @posPronoun.
+  ///
+  /// In en, this message translates to:
+  /// **'pronoun'**
+  String get posPronoun;
+
+  /// No description provided for @posPreposition.
+  ///
+  /// In en, this message translates to:
+  /// **'preposition'**
+  String get posPreposition;
+
+  /// No description provided for @posConjunction.
+  ///
+  /// In en, this message translates to:
+  /// **'conjunction'**
+  String get posConjunction;
+
+  /// No description provided for @posDeterminer.
+  ///
+  /// In en, this message translates to:
+  /// **'determiner'**
+  String get posDeterminer;
+
+  /// No description provided for @posNumeral.
+  ///
+  /// In en, this message translates to:
+  /// **'numeral'**
+  String get posNumeral;
+
+  /// No description provided for @posInterjection.
+  ///
+  /// In en, this message translates to:
+  /// **'interjection'**
+  String get posInterjection;
 }
 
 class _AppLocalizationsDelegate

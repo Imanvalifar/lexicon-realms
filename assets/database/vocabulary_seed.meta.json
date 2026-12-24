@@ -1,0 +1,46 @@
+{
+  "dataset_version": "0.8.9",
+  "schema_version": "1.0.0",
+  "seed_format_version": "1",
+  "license": "MIT",
+  "homepage": "https://github.com/amirj4m/openjam",
+  "source_attribution": "WordNet 3.1 (Princeton), wordfreq, AI translations (Claude)",
+  "built_at": "2026-12-24T15:01:13+00:00",
+  "source": "github_repo",
+  "source_urls": {
+    "words_en.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/words_en.json",
+    "categories.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/categories.json",
+    "word_categories.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/word_categories.json",
+    "translations_fa.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/translations_fa.json",
+    "expressions.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/expressions.json",
+    "phonetics.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/phonetics.json",
+    "word_forms.json": "https://raw.githubusercontent.com/amirj4m/openjam/main/data/json/word_forms.json"
+  },
+  "counts": {
+    "words": 20962,
+    "senses": 36085,
+    "translations": 36085,
+    "phonetics": 20950,
+    "forms": 16771,
+    "categories": 35,
+    "word_categories": 41984,
+    "expressions": 151,
+    "expression_senses": 164,
+    "expression_translations": 164,
+    "curated_words": 482
+  },
+  "levels": {
+    "A1": 417,
+    "A2": 743,
+    "B1": 986,
+    "B2": 1228,
+    "C1": 1118,
+    "C2": 16458
+  },
+  "curated_matched": 470,
+  "curated_unmatched": 12,
+  "sqlite_bytes": 49819648,
+  "gzip_bytes": 20189135,
+  "sqlite_sha256": "fbbc3032d4a1ad8c8ebb473aa223ba5412d7ef52a19a5c7582b190b668a8c7ff",
+  "gzip_sha256": "349f511fa18a92cf81df5a45361fb624b48a00718304ea40a23c02030c99b667"
+}

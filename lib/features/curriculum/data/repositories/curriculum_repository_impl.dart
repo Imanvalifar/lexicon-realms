@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 
 import '../../domain/entities/cloze_item.dart';
 import '../../domain/entities/grammar_sentence.dart';
@@ -10,12 +11,16 @@ import '../../domain/repositories/curriculum_repository.dart';
 import '../datasources/curriculum_local_data_source.dart';
 
 final class CurriculumRepositoryImpl implements CurriculumRepository {
-  CurriculumRepositoryImpl(this._localDataSource);
+  CurriculumRepositoryImpl(this._localDataSource, this._vocabulary);
 
   final CurriculumLocalDataSource _localDataSource;
 
+  /// Words come from the offline-first vocabulary database (curated + Openjam),
+  /// replacing the old hard-coded assets/data/vocabulary.json asset.
+  final VocabularyRepository _vocabulary;
+
   @override
-  Future<Result<List<WordItem>>> getWords() => _guard(() => _localDataSource.loadWords(), 'vocabulary');
+  Future<Result<List<WordItem>>> getWords() => _guard(() => _vocabulary.getGameWords(), 'vocabulary');
 
   @override
   Future<Result<List<GrammarSentence>>> getSentences() =>

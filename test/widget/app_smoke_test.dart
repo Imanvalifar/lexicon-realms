@@ -4,6 +4,7 @@ import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/realms_map_tab.dart';
+import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -15,7 +16,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await sl.reset();
-    await initServiceLocator();
+    // In-memory database keeps widget tests fast and independent of the 19 MB seed asset.
+    await initServiceLocator(databaseOverride: AppDatabase.memory());
 
     // Run initial load entirely in real-async zone so rootBundle JSON loading completes.
     await tester.runAsync(() async {
@@ -43,7 +45,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(LexiconBookTab), findsOneWidget);
-    expect(find.byType(ChoiceChip), findsNWidgets(5));
+    expect(find.byType(ChoiceChip), findsNWidgets(7));
 
     // Open Settings dialog
     await tester.tap(find.byTooltip('Settings'));

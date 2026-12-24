@@ -2,7 +2,6 @@
   "@@locale": "en",
   "appTitle": "Lexicon Realms",
   "appTagline": "Master English Through Adventure",
-
   "navJourney": "Journey",
   "navRealms": "Realms",
   "navLexicon": "Lexicon",
@@ -11,12 +10,35 @@
   "retry": "Retry",
   "done": "Done",
   "helloHero": "Hello, {name} • Lv {level}",
-  "@helloHero": { "placeholders": { "name": {"type": "String"}, "level": {"type": "int"} } },
-
+  "@helloHero": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "heroLevelProgress": "Level {level} Progress",
-  "@heroLevelProgress": { "placeholders": { "level": {"type": "int"} } },
+  "@heroLevelProgress": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "xpOf": "{xp} / {req} XP",
-  "@xpOf": { "placeholders": { "xp": {"type": "int"}, "req": {"type": "int"} } },
+  "@xpOf": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "req": {
+        "type": "int"
+      }
+    }
+  },
   "stars": "Stars",
   "stages": "Stages",
   "bestCombo": "Best Combo",
@@ -24,43 +46,124 @@
   "continueAdventure": "Continue Adventure",
   "loadingAdventure": "Loading your adventure...",
   "stageSummary": "{mode} • Stage {index} • {levels}",
-  "@stageSummary": { "placeholders": { "mode": {"type": "String"}, "index": {"type": "int"}, "levels": {"type": "String"} } },
+  "@stageSummary": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
   "bossChallengeSuffix": "• Boss Challenge",
-
   "smartReviewDojo": "Smart Review Dojo",
   "allCaughtUp": "All caught up!",
   "dueCount": "{count} due",
-  "@dueCount": { "placeholders": { "count": {"type": "int"} } },
+  "@dueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "masteredCount": "{count} mastered",
-  "@masteredCount": { "placeholders": { "count": {"type": "int"} } },
+  "@masteredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trackedCount": "{count} tracked",
-  "@trackedCount": { "placeholders": { "count": {"type": "int"} } },
+  "@trackedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reviewPromptDue": "Spaced repetition found {count} words ready for review. Reviewing them now locks them into long-term memory.",
-  "@reviewPromptDue": { "placeholders": { "count": {"type": "int"} } },
+  "@reviewPromptDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reviewPromptNone": "No overdue flashcards. Start a Smart Review warm-up to discover and reinforce new words across your level.",
   "startSmartReview": "Start Smart Review",
   "openReviewDojo": "Open Review Dojo",
   "dueWordsToday": "{count} words due for review today",
-  "@dueWordsToday": { "placeholders": { "count": {"type": "int"} } },
+  "@dueWordsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noDueCardsWarmup": "No due cards — great warm-up session!",
-
   "dailyQuests": "Daily Quests",
   "todaysQuests": "Today’s Quests",
   "quickPractice": "Quick Practice",
   "quickPracticeSubtitle": "Jump straight into any mini-game at your level.",
   "practiceMode": "{mode} Practice",
-  "@practiceMode": { "placeholders": { "mode": {"type": "String"} } },
-
+  "@practiceMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "searchWords": "Search {count} words (English or فارسی)...",
-  "@searchWords": { "placeholders": { "count": {"type": "int"} } },
+  "@searchWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "all": "All",
   "allCategories": "All Categories",
   "wordsCount": "{count} words",
-  "@wordsCount": { "placeholders": { "count": {"type": "int"} } },
+  "@wordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "srsSummary": "{mastered} mastered • {due} due today",
-  "@srsSummary": { "placeholders": { "mastered": {"type": "int"}, "due": {"type": "int"} } },
+  "@srsSummary": {
+    "placeholders": {
+      "mastered": {
+        "type": "int"
+      },
+      "due": {
+        "type": "int"
+      }
+    }
+  },
   "wordMeta": "{phonetic}  •  {pos}  •  {level}  •  {category}",
-  "@wordMeta": { "placeholders": { "phonetic": {"type": "String"}, "pos": {"type": "String"}, "level": {"type": "String"}, "category": {"type": "String"} } },
+  "@wordMeta": {
+    "placeholders": {
+      "phonetic": {
+        "type": "String"
+      },
+      "pos": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "masteryNew": "New",
   "learning": "Learning",
   "familiar": "Familiar",
@@ -72,7 +175,6 @@
   "memoryMastery": "Memory Mastery (SM-2)",
   "noMatchingWords": "No matching words found.",
   "notYetReviewed": "Not yet reviewed — play games to train this word!",
-
   "achievements": "Achievements",
   "stagesWon": "Stages Won",
   "perfectRuns": "Perfect Runs",
@@ -80,18 +182,64 @@
   "totalStars": "Total Stars",
   "wordsSeen": "Words Seen",
   "longestStreak": "Longest Streak",
-
   "realmStars": "{earned}/{total} Stars",
-  "@realmStars": { "placeholders": { "earned": {"type": "int"}, "total": {"type": "int"} } },
+  "@realmStars": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "unlockRealmWithStars": "Unlock {realm} with {stars} stars.",
-  "@unlockRealmWithStars": { "placeholders": { "realm": {"type": "String"}, "stars": {"type": "int"} } },
+  "@unlockRealmWithStars": {
+    "placeholders": {
+      "realm": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
   "completeStageFirst": "Complete stage {index} in this realm first.",
-  "@completeStageFirst": { "placeholders": { "index": {"type": "int"} } },
+  "@completeStageFirst": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "stageGoals": "{mode} • Stage {index} • {levels} • {goals} goals • {hearts} hearts",
-  "@stageGoals": { "placeholders": { "mode": {"type": "String"}, "index": {"type": "int"}, "levels": {"type": "String"}, "goals": {"type": "int"}, "hearts": {"type": "int"} } },
+  "@stageGoals": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "levels": {
+        "type": "String"
+      },
+      "goals": {
+        "type": "int"
+      },
+      "hearts": {
+        "type": "int"
+      }
+    }
+  },
   "xpReward": "+{xp} XP",
-  "@xpReward": { "placeholders": { "xp": {"type": "int"} } },
-
+  "@xpReward": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
   "heroName": "Hero Name",
   "soundEffects": "Sound Effects",
   "soundEffectsSub": "Chimes, pops, spells and impacts",
@@ -104,7 +252,6 @@
   "language": "Interface Language",
   "languageEnglish": "English",
   "languagePersian": "فارسی",
-
   "modeWordCatcher": "Word Catcher",
   "modeWordCatcherTagline": "Steer your spirit catcher and catch the right word",
   "modeWordCatcherInstruction": "Drag anywhere or use ← → / A D keys to catch the matching word bubble",
@@ -118,8 +265,16 @@
   "modeBossBattleTagline": "Cast English spells to vanquish the boss",
   "modeBossBattleInstruction": "Choose the correct answer before the turn timer runs out. Hints remove wrong runes.",
   "modeTaglineLine": "{mode} — {tagline}",
-  "@modeTaglineLine": { "placeholders": { "mode": {"type": "String"}, "tagline": {"type": "String"} } },
-
+  "@modeTaglineLine": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "tagline": {
+        "type": "String"
+      }
+    }
+  },
   "rankGrandLinguist": "Grand Linguist",
   "rankLexiconLegend": "Lexicon Legend",
   "rankGrammarSage": "Grammar Sage",
@@ -127,7 +282,6 @@
   "rankSpellWeaver": "Spell Weaver",
   "rankWordApprentice": "Word Apprentice",
   "rankNoviceExplorer": "Novice Explorer",
-
   "achFirstWordsTitle": "First Steps",
   "achFirstWordsDesc": "Answer 10 challenges correctly",
   "achCombo5Title": "On Fire",
@@ -152,11 +306,9 @@
   "achCombo10Desc": "Reach a 10x combo streak",
   "achStreak3Title": "Daily Devotion",
   "achStreak3Desc": "Keep a 3-day learning streak",
-
   "questCorrect20": "Answer 20 challenges correctly",
   "questComplete2": "Win 2 game sessions (stages or reviews)",
   "questReview5": "Practice 5 unique words",
-
   "adventurePaused": "Adventure Paused",
   "resume": "Resume",
   "restart": "Restart",
@@ -169,13 +321,24 @@
   "hint": "Hint",
   "backspace": "Backspace",
   "clearBridge": "Clear bridge",
-
   "kindCatchTheWord": "CATCH THE WORD",
   "kindFindTheWord": "FIND THE WORD",
   "kindSpellTheWord": "SPELL THE WORD • {count} LETTERS",
-  "@kindSpellTheWord": { "placeholders": { "count": {"type": "int"} } },
+  "@kindSpellTheWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "kindGrammarTopic": "GRAMMAR TOPIC • {topic}",
-  "@kindGrammarTopic": { "placeholders": { "topic": {"type": "String"} } },
+  "@kindGrammarTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
   "kindSynonymSpell": "SYNONYM SPELL",
   "kindOppositeHex": "OPPOSITE HEX",
   "kindWordTranslation": "WORD TRANSLATION",
@@ -183,25 +346,53 @@
   "arrangeRunesPrompt": "Arrange the runes to build an English sentence",
   "feedbackCorrect": "Correct!",
   "feedbackAmazingStreak": "Amazing! {combo}x Streak!",
-  "@feedbackAmazingStreak": { "placeholders": { "combo": {"type": "int"} } },
+  "@feedbackAmazingStreak": {
+    "placeholders": {
+      "combo": {
+        "type": "int"
+      }
+    }
+  },
   "feedbackNotQuite": "Not quite — here is the answer",
-
   "praisePerfect": "Perfect!",
   "praiseExcellent": "Excellent!",
   "praiseSpotOn": "Spot on!",
   "praiseWellDone": "Well done!",
   "praiseNiceCatch": "Nice catch!",
   "praiseBrilliant": "Brilliant! {combo}x streak!",
-  "@praiseBrilliant": { "placeholders": { "combo": {"type": "int"} } },
+  "@praiseBrilliant": {
+    "placeholders": {
+      "combo": {
+        "type": "int"
+      }
+    }
+  },
   "praiseLegendary": "LEGENDARY! {combo}x streak!",
-  "@praiseLegendary": { "placeholders": { "combo": {"type": "int"} } },
+  "@praiseLegendary": {
+    "placeholders": {
+      "combo": {
+        "type": "int"
+      }
+    }
+  },
   "praiseUnstoppable": "UNSTOPPABLE! {combo}x combo!",
-  "@praiseUnstoppable": { "placeholders": { "combo": {"type": "int"} } },
+  "@praiseUnstoppable": {
+    "placeholders": {
+      "combo": {
+        "type": "int"
+      }
+    }
+  },
   "correctAnswerPrefix": "Correct answer: {answer}",
-  "@correctAnswerPrefix": { "placeholders": { "answer": {"type": "String"} } },
+  "@correctAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "errorFailedCurriculum": "Failed to load curriculum data.",
   "errorNoChallenges": "No challenges available.",
-
   "stageComplete": "Stage Complete!",
   "reviewComplete": "Review Complete!",
   "tryAgainHero": "Try Again, Hero!",
@@ -209,114 +400,231 @@
   "xpEarned": "XP Earned",
   "coins": "Coins",
   "levelUpBanner": "LEVEL UP! Now Level {level} • {rank}",
-  "@levelUpBanner": { "placeholders": { "level": {"type": "int"}, "rank": {"type": "String"} } },
+  "@levelUpBanner": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
   "achievementBanner": "Achievement: {title} (+{coins} coins)",
-  "@achievementBanner": { "placeholders": { "title": {"type": "String"}, "coins": {"type": "int"} } },
+  "@achievementBanner": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "questDoneBanner": "Quest Done: {title}",
-  "@questDoneBanner": { "placeholders": { "title": {"type": "String"} } },
+  "@questDoneBanner": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "learnFromMistakes": "Learn from your {count, plural, one{1 mistake} other{{count} mistakes}}",
-  "@learnFromMistakes": { "placeholders": { "count": {"type": "int"} } },
+  "@learnFromMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "home": "Home",
   "playAgain": "Play Again",
   "nextStage": "Next Stage",
   "reviewEncouragement": "You can use the Smart Review Dojo for extra practice.",
-
   "floatMissed": "Missed!",
   "floatCatchThis": "Catch this one!",
   "floatForged": "FORGED! +{points}",
-  "@floatForged": { "placeholders": { "points": {"type": "int"} } },
+  "@floatForged": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "floatPerfectBridge": "Perfect Bridge! +{points}",
-  "@floatPerfectBridge": { "placeholders": { "points": {"type": "int"} } },
+  "@floatPerfectBridge": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "floatBridgeCollapsed": "Bridge collapsed!",
   "floatCrit": "CRIT! -{damage}",
-  "@floatCrit": { "placeholders": { "damage": {"type": "int"} } },
+  "@floatCrit": {
+    "placeholders": {
+      "damage": {
+        "type": "int"
+      }
+    }
+  },
   "floatTimeUp": "Time up! -1",
   "floatHeartLost": "-1 Heart",
-
-    "realmVerdantWoods": "Verdant Woods",
-    "realmCrystalCaverns": "Crystal Caverns",
-    "realmSkyCitadel": "Sky Citadel",
-    "realmBabelCitadel": "Citadel of Babel",
-    "realmVerdantWoodsSub": "Catch the falling words of nature",
-    "realmCrystalCavernsSub": "Forge letters into powerful words",
-    "realmSkyCitadelSub": "Build bridges of perfect grammar",
-    "realmBabelCitadelSub": "Defeat the word bosses in battle",
-    "stageVerdantWoods1": "First Light",
-    "stageVerdantWoods2": "Picnic Glade",
-    "stageVerdantWoods3": "Forest Family",
-    "stageVerdantWoods4": "Village Roads",
-    "stageVerdantWoods5": "Canyon Winds",
-    "stageVerdantWoods6": "Grove Guardian",
-    "stageCrystalCaverns1": "Spark Stones",
-    "stageCrystalCaverns2": "Ruby Runes",
-    "stageCrystalCaverns3": "Amethyst Hall",
-    "stageCrystalCaverns4": "Obsidian Depths",
-    "stageCrystalCaverns5": "Prism Labyrinth",
-    "stageCrystalCaverns6": "The Crystal Titan",
-    "stageSkyCitadel1": "Meadow Steps",
-    "stageSkyCitadel2": "River Crossing",
-    "stageSkyCitadel3": "Cloud Walk",
-    "stageSkyCitadel4": "Echo Canyon",
-    "stageSkyCitadel5": "Starlit Arch",
-    "stageSkyCitadel6": "Archon of Order",
-    "stageBabelCitadel1": "Lexical Scout",
-    "stageBabelCitadel2": "Collocation Keep",
-    "stageBabelCitadel3": "Tense Tower",
-    "stageBabelCitadel4": "Idiom Sanctum",
-    "stageBabelCitadel5": "Subjunctive Spire",
-    "stageBabelCitadel6": "Emperor of Babel",
-    "bossBrambleBeast": "Bramble Beast",
-    "bossPrismGolem": "Prism Golem",
-    "bossLordSyntax": "Lord Syntax",
-    "bossCaptainVocab": "Captain Vocab",
-    "bossColonelCollocate": "Colonel Collocate",
-    "bossChronoWraith": "Chrono Wraith",
-    "bossMadameMetaphor": "Madame Metaphor",
-    "bossDukeDoubt": "Duke Doubt",
-    "bossEmperorBabel": "Emperor Babel",
-    "bossTitleBrambleBeast": "Keeper of the Whispering Woods",
-    "bossTitlePrismGolem": "Guardian of the Molten Anvil",
-    "bossTitleLordSyntax": "Architect of the Sky Bridges",
-    "bossTitleCaptainVocab": "Scout of the Lexicon Guard",
-    "bossTitleColonelCollocate": "Master of Fixed Phrases",
-    "bossTitleChronoWraith": "Twister of Verb Tenses",
-    "bossTitleMadameMetaphor": "Weaver of Phrasal Magic",
-    "bossTitleDukeDoubt": "Sovereign of Conditionals",
-    "bossTitleEmperorBabel": "Final Sovereign of the English Tongue",
-    "categoryAdvancedConcepts": "Advanced Concepts",
-    "categoryAnimals": "Animals",
-    "categoryBodyClothes": "Body & Clothes",
-    "categoryCharacter": "Character",
-    "categoryColorsAdjectives": "Colors & Adjectives",
-    "categoryCommunication": "Communication",
-    "categoryDailyActions": "Daily Actions",
-    "categoryEducation": "Education",
-    "categoryEmotionsMind": "Emotions & Mind",
-    "categoryEnvironment": "Environment",
-    "categoryFoodDrink": "Food & Drink",
-    "categoryGrowthSkills": "Growth & Skills",
-    "categoryHealthFeelings": "Health & Feelings",
-    "categoryHistoryCulture": "History & Culture",
-    "categoryHomeCity": "Home & City",
-    "categoryHomeObjects": "Home & Objects",
-    "categoryNature": "Nature",
-    "categoryPeopleFamily": "People & Family",
-    "categoryPlacesTravel": "Places & Travel",
-    "categoryShopping": "Shopping",
-    "categoryShoppingMoney": "Shopping & Money",
-    "categorySociety": "Society",
-    "categorySportsHobbies": "Sports & Hobbies",
-    "categoryTechnology": "Technology",
-    "categoryThinking": "Thinking",
-    "categoryTimePlans": "Time & Plans",
-    "categoryTravel": "Travel",
-    "categoryWorkBusiness": "Work & Business",
-    "categoryWorkJobs": "Work & Jobs",
-    "posNoun": "noun",
-    "posAdjective": "adjective",
-    "posVerb": "verb",
-    "posAdverb": "adverb",
-    "srsReviewTitle": "Smart SRS Review",
+  "realmVerdantWoods": "Verdant Woods",
+  "realmCrystalCaverns": "Crystal Caverns",
+  "realmSkyCitadel": "Sky Citadel",
+  "realmBabelCitadel": "Citadel of Babel",
+  "realmVerdantWoodsSub": "Catch the falling words of nature",
+  "realmCrystalCavernsSub": "Forge letters into powerful words",
+  "realmSkyCitadelSub": "Build bridges of perfect grammar",
+  "realmBabelCitadelSub": "Defeat the word bosses in battle",
+  "stageVerdantWoods1": "First Light",
+  "stageVerdantWoods2": "Picnic Glade",
+  "stageVerdantWoods3": "Forest Family",
+  "stageVerdantWoods4": "Village Roads",
+  "stageVerdantWoods5": "Canyon Winds",
+  "stageVerdantWoods6": "Grove Guardian",
+  "stageCrystalCaverns1": "Spark Stones",
+  "stageCrystalCaverns2": "Ruby Runes",
+  "stageCrystalCaverns3": "Amethyst Hall",
+  "stageCrystalCaverns4": "Obsidian Depths",
+  "stageCrystalCaverns5": "Prism Labyrinth",
+  "stageCrystalCaverns6": "The Crystal Titan",
+  "stageSkyCitadel1": "Meadow Steps",
+  "stageSkyCitadel2": "River Crossing",
+  "stageSkyCitadel3": "Cloud Walk",
+  "stageSkyCitadel4": "Echo Canyon",
+  "stageSkyCitadel5": "Starlit Arch",
+  "stageSkyCitadel6": "Archon of Order",
+  "stageBabelCitadel1": "Lexical Scout",
+  "stageBabelCitadel2": "Collocation Keep",
+  "stageBabelCitadel3": "Tense Tower",
+  "stageBabelCitadel4": "Idiom Sanctum",
+  "stageBabelCitadel5": "Subjunctive Spire",
+  "stageBabelCitadel6": "Emperor of Babel",
+  "bossBrambleBeast": "Bramble Beast",
+  "bossPrismGolem": "Prism Golem",
+  "bossLordSyntax": "Lord Syntax",
+  "bossCaptainVocab": "Captain Vocab",
+  "bossColonelCollocate": "Colonel Collocate",
+  "bossChronoWraith": "Chrono Wraith",
+  "bossMadameMetaphor": "Madame Metaphor",
+  "bossDukeDoubt": "Duke Doubt",
+  "bossEmperorBabel": "Emperor Babel",
+  "bossTitleBrambleBeast": "Keeper of the Whispering Woods",
+  "bossTitlePrismGolem": "Guardian of the Molten Anvil",
+  "bossTitleLordSyntax": "Architect of the Sky Bridges",
+  "bossTitleCaptainVocab": "Scout of the Lexicon Guard",
+  "bossTitleColonelCollocate": "Master of Fixed Phrases",
+  "bossTitleChronoWraith": "Twister of Verb Tenses",
+  "bossTitleMadameMetaphor": "Weaver of Phrasal Magic",
+  "bossTitleDukeDoubt": "Sovereign of Conditionals",
+  "bossTitleEmperorBabel": "Final Sovereign of the English Tongue",
+  "categoryAdvancedConcepts": "Advanced Concepts",
+  "categoryAnimals": "Animals",
+  "categoryBodyClothes": "Body & Clothes",
+  "categoryCharacter": "Character",
+  "categoryColorsAdjectives": "Colors & Adjectives",
+  "categoryCommunication": "Communication",
+  "categoryDailyActions": "Daily Actions",
+  "categoryEducation": "Education",
+  "categoryEmotionsMind": "Emotions & Mind",
+  "categoryEnvironment": "Environment",
+  "categoryFoodDrink": "Food & Drink",
+  "categoryGrowthSkills": "Growth & Skills",
+  "categoryHealthFeelings": "Health & Feelings",
+  "categoryHistoryCulture": "History & Culture",
+  "categoryHomeCity": "Home & City",
+  "categoryHomeObjects": "Home & Objects",
+  "categoryNature": "Nature",
+  "categoryPeopleFamily": "People & Family",
+  "categoryPlacesTravel": "Places & Travel",
+  "categoryShopping": "Shopping",
+  "categoryShoppingMoney": "Shopping & Money",
+  "categorySociety": "Society",
+  "categorySportsHobbies": "Sports & Hobbies",
+  "categoryTechnology": "Technology",
+  "categoryThinking": "Thinking",
+  "categoryTimePlans": "Time & Plans",
+  "categoryTravel": "Travel",
+  "categoryWorkBusiness": "Work & Business",
+  "categoryWorkJobs": "Work & Jobs",
+  "posNoun": "noun",
+  "posAdjective": "adjective",
+  "posVerb": "verb",
+  "posAdverb": "adverb",
+  "srsReviewTitle": "Smart SRS Review",
   "srsIntervalDetails": "Interval: {days} days • Reviews: {reviews} • Ease: {ease}",
-  "@srsIntervalDetails": { "placeholders": { "days": {"type": "int"}, "reviews": {"type": "int"}, "ease": {"type": "String"} } }
+  "@srsIntervalDetails": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "reviews": {
+        "type": "int"
+      },
+      "ease": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyData": "Vocabulary Data",
+  "datasetVersionLabel": "Dataset v{version}",
+  "@datasetVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsAvailable": "{count} words",
+  "@wordsAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastSyncLabel": "Last sync: {status}",
+  "@lastSyncLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "checkForUpdates": "Check for Updates",
+  "updateAvailableMsg": "Update available: v{version}",
+  "@updateAvailableMsg": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "datasetUpToDate": "Vocabulary is up to date",
+  "datasetOffline": "Offline — using local vocabulary",
+  "datasetUpdating": "Updating vocabulary…",
+  "datasetUpdated": "Vocabulary updated to v{version}",
+  "@datasetUpdated": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "datasetUpdateFailed": "Update failed — local vocabulary kept",
+  "neverSynced": "Never",
+  "meanings": "Meanings",
+  "exampleLabel": "Example",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "reportTranslation": "Report translation",
+  "reportSubmitted": "Thanks — your report was saved.",
+  "posPronoun": "pronoun",
+  "posPreposition": "preposition",
+  "posConjunction": "conjunction",
+  "posDeterminer": "determiner",
+  "posNumeral": "numeral",
+  "posInterjection": "interjection"
 }

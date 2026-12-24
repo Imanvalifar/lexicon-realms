@@ -63,7 +63,8 @@ Four Flame mini-games map to four realms, plus a review mode selector:
 
 ### Bundled offline assets
 
-- `assets/data/vocabulary.json` — 482 unique alphabetic words with IPA, POS, CEFR level, category, emoji, EN/FA definitions, EN/FA examples, synonyms, antonyms, collocations.
+- `assets/database/vocabulary_seed.sqlite.gz` — Openjam offline dictionary snapshot (dataset v0.8.9: **20,962 words**, **36,085 senses** with Persian translations, 20,950 IPA/audio entries, 35 categories, 151 expressions, plus 482 curated game words linked to their dictionary senses). Extracted to app storage on first launch — works 100% offline. Audio MP3s are never bundled; they are cached on demand (40 MB LRU) with offline TTS fallback.
+- `assets/data/vocabulary.json` — 482 curated game words with IPA, POS, CEFR level, category, emoji, EN/FA definitions, EN/FA examples, synonyms, antonyms, collocations.
 - `assets/data/grammar.json` — 99 grammar sentences, 33 cloze items.
 - `assets/data/campaign.json` — 4 realms, 24 stages.
 - `assets/audio/sfx/*.wav` — 12 synthesized SFX (`tap`, `pop`, `correct`, `wrong`, `coin`, `level_up`, `spell_cast`, `boss_hit`, `forge`, `bridge`, `victory`, `defeat`).
@@ -186,12 +187,22 @@ python tool/build_curriculum.py     # writes vocabulary.json, grammar.json, camp
 python tool/build_audio.py          # synthesizes SFX + ambient loop WAVs
 ```
 
+### Openjam dictionary seed & online sync
+
+The app is **local-first**: runtime reads hit SQLite first and only fall back to the Openjam REST API for missing words. Bulk dataset updates download the JSON exports listed in `/v1/bulk/manifest` (hosted on GitHub, independent of Cloudflare D1 quota) and atomically swap the local database while preserving player progress, favorites and reports.
+
+```bash
+python tool/build_openjam_database.py   # rebuild the gzipped SQLite seed from Openjam GitHub exports
+python tool/update_openjam_seed.py      # clear cached JSON exports and force-refresh the seed
+dart run tool/verify_openjam_live.dart  # live-check /v1/meta, /v1/bulk/manifest, D1 endpoints and audio CDN
+```
+
 ---
 
 ## Testing & Quality
 
 - `flutter analyze` → **No issues found!**
-- `flutter test` → **37 tests passed**, covering:
+- `flutter test` → **70 tests passed**, covering:
   - SM-2 scheduler (intervals, EF, lapses, `Result.fold`)
   - `ProgressionDomainService` (level-up loops, streaks, daily rollover, quests, achievements, loss consolation)
   - `StageUnlockPolicy`

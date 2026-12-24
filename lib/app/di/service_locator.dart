@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:get_it/get_it.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
@@ -15,6 +17,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
+import 'package:lexicon_realms/features/session/domain/services/session_question_source.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/data/repositories/srs_repository_impl.dart';
@@ -22,55 +25,139 @@ import 'package:lexicon_realms/features/srs/domain/repositories/srs_repository.d
 import 'package:lexicon_realms/features/srs/domain/services/sm2_scheduler.dart';
 import 'package:lexicon_realms/features/srs/domain/usecases/srs_use_cases.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
+import 'package:lexicon_realms/features/vocabulary/data/datasources/remote_vocabulary_data_source.dart';
+import 'package:lexicon_realms/features/vocabulary/data/repositories/player_progress_repository_impl.dart';
+import 'package:lexicon_realms/features/vocabulary/data/repositories/vocabulary_repository_impl.dart';
+import 'package:lexicon_realms/features/vocabulary/data/seed/seed_database_installer.dart';
+import 'package:lexicon_realms/features/vocabulary/data/services/audio_cache_service.dart';
+import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/services/game_question_generator.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/services/vocabulary_question_source.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Global service locator — used ONLY as the composition root at widget
 /// boundaries (BlocProviders and page constructors), never inside domain logic.
 final GetIt sl = GetIt.instance;
 
-Future<void> initServiceLocator() async {
+/// [databaseOverride] lets widget/unit tests inject an in-memory database and
+/// skip the bundled-seed extraction + background sync.
+Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   // 1. Core infrastructure
   final sharedPreferences = await SharedPreferences.getInstance();
-  sl.registerSingleton<StorageService>(SharedPreferencesStorageService(sharedPreferences));
+  sl.registerSingleton<StorageService>(
+    SharedPreferencesStorageService(sharedPreferences),
+  );
   sl.registerLazySingleton<AudioService>(() => AudioplayersAudioService());
   sl.registerLazySingleton<SpeechService>(() => FlutterTtsSpeechService());
 
-  // 2. Curriculum (data -> domain -> presentation)
-  sl.registerLazySingleton<CurriculumLocalDataSource>(() => CurriculumLocalDataSourceImpl());
-  sl.registerLazySingleton<CurriculumRepository>(() => CurriculumRepositoryImpl(sl()));
-  sl.registerLazySingleton<LoadCurriculumUseCase>(() => LoadCurriculumUseCase(sl()));
+  // 2. Vocabulary database (offline-first)
+  File? databaseFile;
+  if (databaseOverride == null) {
+    final installed = await SeedDatabaseInstaller().ensureInstalled();
+    databaseFile = installed.databaseFile;
+    sl.registerSingleton<AppDatabase>(
+      AppDatabase.openFile(installed.databaseFile),
+    );
+  } else {
+    sl.registerSingleton<AppDatabase>(databaseOverride);
+  }
+  sl.registerLazySingleton<LocalVocabularyDataSource>(
+    () => LocalVocabularyDataSource(sl()),
+  );
+  sl.registerLazySingleton<RemoteVocabularyDataSource>(
+    () => RemoteVocabularyDataSource(),
+  );
+  sl.registerLazySingleton<VocabularyRepository>(
+    () => VocabularyRepositoryImpl(local: sl(), remote: sl()),
+  );
+  sl.registerLazySingleton<PlayerProgressRepository>(
+    () => PlayerProgressRepositoryImpl(db: sl()),
+  );
+  sl.registerLazySingleton<GameQuestionGenerator>(
+    () => const GameQuestionGenerator(),
+  );
+  sl.registerLazySingleton<AudioCacheService>(
+    () => AudioCacheService(
+      download: (url) => sl<RemoteVocabularyDataSource>().downloadBytes(url),
+      directoryProvider: getApplicationCacheDirectory,
+    ),
+  );
+  if (databaseFile != null) {
+    sl.registerLazySingleton<VocabularySyncService>(
+      () => VocabularySyncService(
+        db: sl(),
+        local: sl(),
+        remote: sl(),
+        databaseFile: databaseFile!,
+      ),
+    );
+  }
+
+  // 3. Curriculum (data -> domain -> presentation)
+  sl.registerLazySingleton<CurriculumLocalDataSource>(
+    () => CurriculumLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<CurriculumRepository>(
+    () => CurriculumRepositoryImpl(sl(), sl()),
+  );
+  sl.registerLazySingleton<LoadCurriculumUseCase>(
+    () => LoadCurriculumUseCase(sl()),
+  );
   sl.registerFactory<CurriculumCubit>(() => CurriculumCubit(sl()));
 
-  // 3. SRS / Spaced Repetition
+  // 4. SRS / Spaced Repetition
   sl.registerLazySingleton<SrsRepository>(() => SrsRepositoryImpl(sl()));
   sl.registerLazySingleton<ReviewScheduler>(() => const Sm2ReviewScheduler());
-  sl.registerLazySingleton<ReviewBatchUseCase>(() => ReviewBatchUseCase(sl(), sl()));
+  sl.registerLazySingleton<ReviewBatchUseCase>(
+    () => ReviewBatchUseCase(sl(), sl()),
+  );
   sl.registerLazySingleton<GetDueCardsUseCase>(() => GetDueCardsUseCase(sl()));
-  sl.registerFactory<SrsCubit>(() => SrsCubit(repository: sl(), reviewBatch: sl()));
+  sl.registerFactory<SrsCubit>(
+    () => SrsCubit(repository: sl(), reviewBatch: sl()),
+  );
 
-  // 4. Progression
-  sl.registerLazySingleton<ProgressionRepository>(() => ProgressionRepositoryImpl(sl()));
-  sl.registerLazySingleton<ProgressionDomainService>(() => const ProgressionDomainService());
+  // 5. Progression
+  sl.registerLazySingleton<ProgressionRepository>(
+    () => ProgressionRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<ProgressionDomainService>(
+    () => const ProgressionDomainService(),
+  );
   sl.registerLazySingleton<StageUnlockPolicy>(() => const StageUnlockPolicy());
   sl.registerFactory<ProgressionBloc>(
     () => ProgressionBloc(repository: sl(), domainService: sl()),
   );
 
-  // 5. Settings
+  // 6. Settings
   sl.registerLazySingleton<SettingsCubit>(
     () => SettingsCubit(storage: sl(), audioService: sl(), speechService: sl()),
   );
 
-  // 6. Game session domain services & factory params
+  // 7. Game session domain services & factory params
   sl.registerLazySingleton<ChallengeFactory>(() => ChallengeFactory());
-  sl.registerLazySingleton<DifficultyStrategy>(() => const FlowDifficultyStrategy());
+  sl.registerLazySingleton<DifficultyStrategy>(
+    () => const FlowDifficultyStrategy(),
+  );
+  sl.registerLazySingleton<SessionQuestionSource>(
+    () => VocabularyQuestionSource(
+      repository: sl(),
+      progressRepository: sl(),
+      generator: sl(),
+    ),
+  );
   sl.registerFactoryParam<GameSessionBloc, SessionConfig, void>(
     (config, _) => GameSessionBloc(
       config: config,
       challengeFactory: sl(),
       loadCurriculum: sl(),
       difficultyStrategy: sl(),
+      questionSource: sl(),
+      progressRepository: sl(),
       l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
     ),
   );

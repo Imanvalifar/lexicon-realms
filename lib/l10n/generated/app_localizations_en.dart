@@ -902,4 +902,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String srsIntervalDetails(int days, int reviews, String ease) {
     return 'Interval: $days days • Reviews: $reviews • Ease: $ease';
   }
+
+  @override
+  String get vocabularyData => 'Vocabulary Data';
+
+  @override
+  String datasetVersionLabel(String version) {
+    return 'Dataset v$version';
+  }
+
+  @override
+  String wordsAvailable(int count) {
+    return '$count words';
+  }
+
+  @override
+  String lastSyncLabel(String status) {
+    return 'Last sync: $status';
+  }
+
+  @override
+  String get checkForUpdates => 'Check for Updates';
+
+  @override
+  String updateAvailableMsg(String version) {
+    return 'Update available: v$version';
+  }
+
+  @override
+  String get datasetUpToDate => 'Vocabulary is up to date';
+
+  @override
+  String get datasetOffline => 'Offline — using local vocabulary';
+
+  @override
+  String get datasetUpdating => 'Updating vocabulary…';
+
+  @override
+  String datasetUpdated(String version) {
+    return 'Vocabulary updated to v$version';
+  }
+
+  @override
+  String get datasetUpdateFailed => 'Update failed — local vocabulary kept';
+
+  @override
+  String get neverSynced => 'Never';
+
+  @override
+  String get meanings => 'Meanings';
+
+  @override
+  String get exampleLabel => 'Example';
+
+  @override
+  String get addFavorite => 'Add to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get reportTranslation => 'Report translation';
+
+  @override
+  String get reportSubmitted => 'Thanks — your report was saved.';
+
+  @override
+  String get posPronoun => 'pronoun';
+
+  @override
+  String get posPreposition => 'preposition';
+
+  @override
+  String get posConjunction => 'conjunction';
+
+  @override
+  String get posDeterminer => 'determiner';
+
+  @override
+  String get posNumeral => 'numeral';
+
+  @override
+  String get posInterjection => 'interjection';
 }

@@ -902,4 +902,87 @@ class AppLocalizationsFa extends AppLocalizations {
   String srsIntervalDetails(int days, int reviews, String ease) {
     return 'فاصله: $days روز • مرورها: $reviews • ضریب آسانی: $ease';
   }
+
+  @override
+  String get vocabularyData => 'داده‌های واژگان';
+
+  @override
+  String datasetVersionLabel(String version) {
+    return 'مجموعه‌داده نسخهٔ $version';
+  }
+
+  @override
+  String wordsAvailable(int count) {
+    return '$count واژه';
+  }
+
+  @override
+  String lastSyncLabel(String status) {
+    return 'آخرین همگام‌سازی: $status';
+  }
+
+  @override
+  String get checkForUpdates => 'بررسی به‌روزرسانی';
+
+  @override
+  String updateAvailableMsg(String version) {
+    return 'به‌روزرسانی موجود است: نسخهٔ $version';
+  }
+
+  @override
+  String get datasetUpToDate => 'واژگان به‌روز است';
+
+  @override
+  String get datasetOffline => 'آفلاین — استفاده از واژگان محلی';
+
+  @override
+  String get datasetUpdating => 'در حال به‌روزرسانی واژگان…';
+
+  @override
+  String datasetUpdated(String version) {
+    return 'واژگان به نسخهٔ $version به‌روزرسانی شد';
+  }
+
+  @override
+  String get datasetUpdateFailed =>
+      'به‌روزرسانی ناموفق بود — واژگان محلی حفظ شد';
+
+  @override
+  String get neverSynced => 'هرگز';
+
+  @override
+  String get meanings => 'معانی';
+
+  @override
+  String get exampleLabel => 'مثال';
+
+  @override
+  String get addFavorite => 'افزودن به علاقه‌مندی‌ها';
+
+  @override
+  String get removeFavorite => 'حذف از علاقه‌مندی‌ها';
+
+  @override
+  String get reportTranslation => 'گزارش ترجمه';
+
+  @override
+  String get reportSubmitted => 'سپاس — گزارش شما ذخیره شد.';
+
+  @override
+  String get posPronoun => 'ضمیر';
+
+  @override
+  String get posPreposition => 'حرف اضافه';
+
+  @override
+  String get posConjunction => 'حرف ربط';
+
+  @override
+  String get posDeterminer => 'محدد اسم';
+
+  @override
+  String get posNumeral => 'عدد';
+
+  @override
+  String get posInterjection => 'بینام / ندا';
 }

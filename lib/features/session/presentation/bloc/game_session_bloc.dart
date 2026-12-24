@@ -7,6 +7,8 @@ import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
+import 'package:lexicon_realms/features/session/domain/services/session_question_source.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
 import 'game_session_event.dart';
@@ -24,11 +26,17 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     required LoadCurriculumUseCase loadCurriculum,
     required DifficultyStrategy difficultyStrategy,
     AppLocalizations? l10n,
+    SessionQuestionSource? questionSource,
+    PlayerProgressRepository? progressRepository,
+    String? sessionId,
     Duration feedbackCorrectDuration = const Duration(milliseconds: 1200),
     Duration feedbackWrongDuration = const Duration(milliseconds: 1900),
   })  : _challengeFactory = challengeFactory,
         _loadCurriculum = loadCurriculum,
         _difficultyStrategy = difficultyStrategy,
+        _questionSource = questionSource,
+        _progress = progressRepository,
+        _sessionId = sessionId ?? 'session_${DateTime.now().microsecondsSinceEpoch}',
         _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
         _feedbackCorrectDuration = feedbackCorrectDuration,
         _feedbackWrongDuration = feedbackWrongDuration,
@@ -45,6 +53,9 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
   final ChallengeFactory _challengeFactory;
   final LoadCurriculumUseCase _loadCurriculum;
   final DifficultyStrategy _difficultyStrategy;
+  final SessionQuestionSource? _questionSource;
+  final PlayerProgressRepository? _progress;
+  final String _sessionId;
   final AppLocalizations _l10n;
   final Duration _feedbackCorrectDuration;
   final Duration _feedbackWrongDuration;
@@ -59,20 +70,60 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
       emit(state.copyWith(phase: SessionPhase.lost, feedbackMessage: _l10n.errorFailedCurriculum));
       return;
     }
-    final challenges = _challengeFactory.create(
-      config: state.config,
-      bundle: bundle,
-      priorityWordIds: event.priorityWordIds,
-    );
+    // Prefer the reusable vocabulary question generator when available; fall
+    // back to the classic per-mode strategies (grammar modes, or if generation
+    // fails for any reason).
+    List<Challenge>? generated;
+    if (_questionSource != null) {
+      try {
+        generated = await _questionSource.generate(
+          state.config,
+          priorityWordIds: event.priorityWordIds,
+        );
+      } catch (_) {
+        generated = null;
+      }
+    }
+    final challenges = (generated != null && generated.isNotEmpty)
+        ? generated
+        : _challengeFactory.create(
+            config: state.config,
+            bundle: bundle,
+            priorityWordIds: event.priorityWordIds,
+          );
     if (challenges.isEmpty) {
       emit(state.copyWith(phase: SessionPhase.lost, feedbackMessage: _l10n.errorNoChallenges));
       return;
     }
+    final startedAt = DateTime.now();
+    final progress = _progress;
+    if (progress != null) {
+      unawaited(progress.ensureSession(
+        _sessionId,
+        gameType: state.config.mode.dbValue,
+        stageId: state.config.stageId,
+        startedAt: startedAt,
+      ));
+    }
     emit(state.copyWith(
       phase: SessionPhase.countdown,
       challenges: challenges,
-      startedAt: DateTime.now(),
+      startedAt: startedAt,
     ));
+  }
+
+  Future<void> _completeSession(int score, int correct, int wrong, {required bool victory}) async {
+    final progress = _progress;
+    if (progress == null) return;
+    await progress.completeSession(
+      sessionId: _sessionId,
+      score: score,
+      questionsAnswered: correct + wrong,
+      correctAnswers: correct,
+      incorrectAnswers: wrong,
+      victory: victory,
+      durationMs: DateTime.now().difference(state.startedAt).inMilliseconds,
+    );
   }
 
   void _onCountdownCompleted(CountdownCompleted event, Emitter<GameSessionState> emit) {
@@ -153,11 +204,23 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
       mistakes: mistakes,
     );
 
+    final progress = _progress;
+    if (progress != null) {
+      unawaited(progress.recordAnswer(
+        sessionId: _sessionId,
+        wordId: challenge.wordId,
+        correctAnswer: challenge.correctAnswer,
+        isCorrect: isCorrect,
+      ));
+    }
+
     if (won) {
+      unawaited(_completeSession(newScore, newCorrectCount, newWrongCount, victory: true));
       emit(baseNext.copyWith(phase: SessionPhase.won, feedbackIsCorrect: true));
       return;
     }
     if (lost) {
+      unawaited(_completeSession(newScore, newCorrectCount, newWrongCount, victory: false));
       emit(baseNext.copyWith(phase: SessionPhase.lost, feedbackIsCorrect: false));
       return;
     }

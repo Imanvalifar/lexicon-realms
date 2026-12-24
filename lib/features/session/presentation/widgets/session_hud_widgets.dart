@@ -54,7 +54,7 @@ class SessionTopBar extends StatelessWidget {
           // Hearts
           Container(
             height: compact ? 40 : 46,
-            padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 12),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 5 : 12),
             decoration: BoxDecoration(
               color: AppColors.cardGlass,
               borderRadius: BorderRadius.circular(23),

@@ -49,3 +49,6 @@ app.*.map.json
 
 # WorkBuddy project data
 .workbuddy-ai/
+
+# Openjam build cache
+/tool/.openjam_cache/

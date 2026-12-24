@@ -162,10 +162,22 @@ class _GameSessionPageState extends State<GameSessionPage>
   void _openPauseDialog() {
     if (_pauseDialogOpen) return;
     final phase = _sessionBloc.state.phase;
-    if (phase != SessionPhase.playing && phase != SessionPhase.feedback) return;
+    final alreadyPaused = phase == SessionPhase.paused;
+    if (!alreadyPaused &&
+        phase != SessionPhase.playing &&
+        phase != SessionPhase.feedback) {
+      return;
+    }
     setState(() => _pauseDialogOpen = true);
-    _sessionBloc.add(const PauseRequested());
+    if (!alreadyPaused) _sessionBloc.add(const PauseRequested());
     unawaited(_speechService.stop());
+
+    void resumeAndClose(BuildContext dialogContext) {
+      Navigator.of(dialogContext).pop();
+      if (!mounted) return;
+      setState(() => _pauseDialogOpen = false);
+      _sessionBloc.add(const ResumeRequested());
+    }
 
     showDialog<void>(
       context: context,
@@ -173,102 +185,117 @@ class _GameSessionPageState extends State<GameSessionPage>
       builder: (dialogContext) {
         final compact = MediaQuery.sizeOf(dialogContext).shortestSide < 600;
         final buttonHeight = compact ? 46.0 : 58.0;
-        return AlertDialog(
-          backgroundColor: AppColors.bgSurface,
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 16,
-          ),
-          titlePadding: EdgeInsets.fromLTRB(24, compact ? 16 : 24, 24, 0),
-          contentPadding: EdgeInsets.fromLTRB(
-            24,
-            compact ? 8 : 16,
-            24,
-            compact ? 12 : 24,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-          ),
-          title: Text(
-            context.l10n.adventurePaused,
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontWeight: FontWeight.w700,
+        // Intercept Android back inside the dialog so it resumes the game
+        // instead of silently popping the dialog and stranding `paused`.
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            resumeAndClose(dialogContext);
+          },
+          child: AlertDialog(
+            backgroundColor: AppColors.bgSurface,
+            insetPadding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 16,
             ),
-          ),
-          content: SizedBox(
-            width: 340,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    context.l10n.modeInstruction(widget.config.mode),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Nunito',
-                      color: AppColors.textSecondary,
-                      height: 1.4,
+            titlePadding: EdgeInsets.fromLTRB(24, compact ? 16 : 24, 24, 0),
+            contentPadding: EdgeInsets.fromLTRB(
+              24,
+              compact ? 8 : 16,
+              24,
+              compact ? 12 : 24,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            title: Text(
+              context.l10n.adventurePaused,
+              style: const TextStyle(
+                fontFamily: 'Fredoka',
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            content: SizedBox(
+              width: 340,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      context.l10n.modeInstruction(widget.config.mode),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'Nunito',
+                        color: AppColors.textSecondary,
+                        height: 1.4,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: compact ? 12 : 24),
-                  JuicyButton(
-                    label: context.l10n.resume,
-                    icon: Icons.play_arrow_rounded,
-                    width: double.infinity,
-                    height: buttonHeight,
-                    color: AppColors.success,
-                    shadowColor: AppColors.successDark,
-                    onPressed: () {
-                      Navigator.of(dialogContext).pop();
-                      if (!mounted) return;
-                      setState(() => _pauseDialogOpen = false);
-                      _sessionBloc.add(const ResumeRequested());
-                    },
-                  ),
-                  SizedBox(height: compact ? 8 : 12),
-                  JuicyButton(
-                    label: context.l10n.restart,
-                    icon: Icons.replay_rounded,
-                    width: double.infinity,
-                    height: buttonHeight,
-                    color: AppColors.primary,
-                    onPressed: () {
-                      Navigator.of(dialogContext).pop();
-                      if (!mounted) return;
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute<void>(
-                          builder: (_) => GameSessionPage(
-                            config: widget.config,
-                            priorityWordIds: widget.priorityWordIds,
+                    SizedBox(height: compact ? 12 : 24),
+                    JuicyButton(
+                      label: context.l10n.resume,
+                      icon: Icons.play_arrow_rounded,
+                      width: double.infinity,
+                      height: buttonHeight,
+                      color: AppColors.success,
+                      shadowColor: AppColors.successDark,
+                      onPressed: () {
+                        Navigator.of(dialogContext).pop();
+                        if (!mounted) return;
+                        setState(() => _pauseDialogOpen = false);
+                        _sessionBloc.add(const ResumeRequested());
+                      },
+                    ),
+                    SizedBox(height: compact ? 8 : 12),
+                    JuicyButton(
+                      label: context.l10n.restart,
+                      icon: Icons.replay_rounded,
+                      width: double.infinity,
+                      height: buttonHeight,
+                      color: AppColors.primary,
+                      onPressed: () {
+                        Navigator.of(dialogContext).pop();
+                        if (!mounted) return;
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute<void>(
+                            builder: (_) => GameSessionPage(
+                              config: widget.config,
+                              priorityWordIds: widget.priorityWordIds,
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                  ),
-                  SizedBox(height: compact ? 8 : 12),
-                  JuicyButton(
-                    label: context.l10n.exitToMap,
-                    icon: Icons.map_rounded,
-                    width: double.infinity,
-                    height: buttonHeight,
-                    color: AppColors.danger,
-                    shadowColor: AppColors.dangerDark,
-                    onPressed: () {
-                      Navigator.of(dialogContext).pop();
-                      if (!mounted) return;
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
+                        );
+                      },
+                    ),
+                    SizedBox(height: compact ? 8 : 12),
+                    JuicyButton(
+                      label: context.l10n.exitToMap,
+                      icon: Icons.map_rounded,
+                      width: double.infinity,
+                      height: buttonHeight,
+                      color: AppColors.danger,
+                      shadowColor: AppColors.dangerDark,
+                      onPressed: () {
+                        Navigator.of(dialogContext).pop();
+                        if (!mounted) return;
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         );
       },
     ).then((_) {
-      if (mounted && _pauseDialogOpen) {
+      if (!mounted) return;
+      if (_pauseDialogOpen) {
         setState(() => _pauseDialogOpen = false);
+      }
+      // Safety net: if the route was removed externally while still paused,
+      // never leave the player on a frozen, dialog-less board.
+      if (_sessionBloc.state.phase == SessionPhase.paused) {
+        _sessionBloc.add(const ResumeRequested());
       }
     });
   }

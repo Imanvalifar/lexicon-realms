@@ -16,6 +16,7 @@ final class FlutterTtsSpeechService implements SpeechService {
   final FlutterTts _tts;
   bool _initialized = false;
   bool _enabled = true;
+  Future<void>? _initFuture;
 
   @override
   void setEnabled({required bool enabled}) {
@@ -26,7 +27,9 @@ final class FlutterTtsSpeechService implements SpeechService {
   bool get isEnabled => _enabled;
 
   @override
-  Future<void> init() async {
+  Future<void> init() => _initFuture ??= _doInit();
+
+  Future<void> _doInit() async {
     if (_initialized) return;
     try {
       await _tts.setLanguage('en-US');
@@ -44,7 +47,9 @@ final class FlutterTtsSpeechService implements SpeechService {
     if (!_enabled) return;
     try {
       if (!_initialized) await init();
-      await _tts.setSpeechRate(rate ?? (text.split(' ').length > 3 ? 0.40 : 0.46));
+      await _tts.setSpeechRate(
+        rate ?? (text.split(' ').length > 3 ? 0.40 : 0.46),
+      );
       await _tts.speak(text);
     } catch (e, st) {
       AppLogger.error('TTS speak failed for "$text"', error: e, stackTrace: st);

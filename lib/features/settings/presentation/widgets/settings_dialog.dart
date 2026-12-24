@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
 Future<void> showAppSettingsDialog(BuildContext context) {
@@ -36,7 +40,9 @@ class _SettingsDialogState extends State<SettingsDialog> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: context.read<ProgressionBloc>().state.profile.name);
+    _nameController = TextEditingController(
+      text: context.read<ProgressionBloc>().state.profile.name,
+    );
   }
 
   @override
@@ -58,11 +64,20 @@ class _SettingsDialogState extends State<SettingsDialog> {
         children: [
           const Icon(Icons.tune_rounded, color: AppColors.accent),
           const SizedBox(width: 10),
-          Text(context.l10n.settings, style: const TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700)),
+          Text(
+            context.l10n.settings,
+            style: const TextStyle(
+              fontFamily: 'Fredoka',
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const Spacer(),
           IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.close_rounded, color: AppColors.textSecondary),
+            icon: const Icon(
+              Icons.close_rounded,
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -75,22 +90,32 @@ class _SettingsDialogState extends State<SettingsDialog> {
               TextField(
                 controller: _nameController,
                 maxLength: 20,
-                style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  fontFamily: 'Nunito',
+                  fontWeight: FontWeight.w700,
+                ),
                 decoration: InputDecoration(
                   labelText: context.l10n.heroName,
                   counterText: '',
                   filled: true,
                   fillColor: AppColors.bgElevated,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide.none,
+                  ),
                   suffixIcon: IconButton(
-                    icon: const Icon(Icons.check_rounded, color: AppColors.success),
+                    icon: const Icon(
+                      Icons.check_rounded,
+                      color: AppColors.success,
+                    ),
                     onPressed: () {
                       progression.add(PlayerNameChanged(_nameController.text));
                       FocusScope.of(context).unfocus();
                     },
                   ),
                 ),
-                onSubmitted: (value) => progression.add(PlayerNameChanged(value)),
+                onSubmitted: (value) =>
+                    progression.add(PlayerNameChanged(value)),
               ),
               const SizedBox(height: 14),
               _LanguagePicker(
@@ -126,6 +151,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 value: settings.persianHintsEnabled,
                 onChanged: (_) => settingsCubit.togglePersianHints(),
               ),
+              const SizedBox(height: 4),
+              const _VocabularyDataSection(),
               const SizedBox(height: 16),
               JuicyButton(
                 label: context.l10n.done,
@@ -162,7 +189,11 @@ class _LanguagePicker extends StatelessWidget {
             l10n.language,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, fontSize: 15),
+            style: const TextStyle(
+              fontFamily: 'Nunito',
+              fontWeight: FontWeight.w800,
+              fontSize: 15,
+            ),
           ),
         ),
       ],
@@ -182,11 +213,19 @@ class _LanguagePicker extends StatelessWidget {
               segments: [
                 ButtonSegment(
                   value: 'en',
-                  label: Text(l10n.languageEnglish, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  label: Text(
+                    l10n.languageEnglish,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 ButtonSegment(
                   value: 'fa',
-                  label: Text(l10n.languagePersian, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  label: Text(
+                    l10n.languagePersian,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
               selected: {value},
@@ -202,11 +241,7 @@ class _LanguagePicker extends StatelessWidget {
             if (stacked) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  label,
-                  const SizedBox(height: 10),
-                  picker,
-                ],
+                children: [label, const SizedBox(height: 10), picker],
               );
             }
 
@@ -252,9 +287,235 @@ class _SettingSwitch extends StatelessWidget {
           onChanged: onChanged,
           activeThumbColor: AppColors.accent,
           activeTrackColor: AppColors.accent.withValues(alpha: 0.35),
-          secondary: Icon(icon, color: value ? AppColors.accent : AppColors.textMuted),
-          title: Text(title, style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, fontSize: 15)),
-          subtitle: Text(subtitle, style: const TextStyle(fontFamily: 'Nunito', fontSize: 12, color: AppColors.textMuted)),
+          secondary: Icon(
+            icon,
+            color: value ? AppColors.accent : AppColors.textMuted,
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(
+              fontFamily: 'Nunito',
+              fontWeight: FontWeight.w800,
+              fontSize: 15,
+            ),
+          ),
+          subtitle: Text(
+            subtitle,
+            style: const TextStyle(
+              fontFamily: 'Nunito',
+              fontSize: 12,
+              color: AppColors.textMuted,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shows the installed offline vocabulary dataset (Openjam) and lets the
+/// player check for a newer release on demand. Local-first: the current
+/// dataset is always usable offline; updates only replace dictionary tables.
+class _VocabularyDataSection extends StatefulWidget {
+  const _VocabularyDataSection();
+
+  @override
+  State<_VocabularyDataSection> createState() => _VocabularyDataSectionState();
+}
+
+class _VocabularyDataSectionState extends State<_VocabularyDataSection> {
+  DatasetInfo? _info;
+  SyncStatus? _status;
+  bool _busy = false;
+  String? _message;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    if (!sl.isRegistered<VocabularyRepository>()) return;
+    try {
+      final info = await sl<VocabularyRepository>().getDatasetInfo();
+      SyncStatus? status;
+      if (sl.isRegistered<VocabularySyncService>()) {
+        status = await sl<VocabularySyncService>().getStatus();
+      }
+      if (!mounted) return;
+      setState(() {
+        _info = info;
+        _status = status;
+      });
+    } catch (_) {
+      // Keep the section hidden if the dataset cannot be inspected.
+    }
+  }
+
+  Future<void> _checkForUpdates() async {
+    if (_busy || !sl.isRegistered<VocabularySyncService>()) return;
+    final l10n = context.l10n;
+    final sync = sl<VocabularySyncService>();
+    setState(() {
+      _busy = true;
+      _message = l10n.datasetUpdating;
+    });
+    try {
+      final check = await sync.checkForUpdate(force: true);
+      if (!check.checked) {
+        final status = (await sync.getStatus()).status;
+        if (!mounted) return;
+        setState(
+          () => _message = status == 'offline'
+              ? l10n.datasetOffline
+              : l10n.datasetUpdateFailed,
+        );
+      } else if (!check.updateAvailable) {
+        if (!mounted) return;
+        setState(() => _message = l10n.datasetUpToDate);
+      } else {
+        final outcome = await sync.syncIfNeeded(force: true);
+        if (!mounted) return;
+        setState(() {
+          if (outcome.success && outcome.status == 'updated') {
+            _message = l10n.datasetUpdated(
+              outcome.toVersion ?? check.remoteVersion,
+            );
+          } else if (outcome.success) {
+            _message = l10n.datasetUpToDate;
+          } else if (outcome.status == 'offline') {
+            _message = l10n.datasetOffline;
+          } else {
+            _message = l10n.datasetUpdateFailed;
+          }
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _message = l10n.datasetUpdateFailed);
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+        await _load();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final info = _info;
+    if (info == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final status = _status;
+    final lastSyncTime = (status?.lastSuccessAt ?? status?.lastAttemptAt)
+        ?.toLocal();
+    final lastSync = lastSyncTime != null
+        ? '${lastSyncTime.year}-${lastSyncTime.month.toString().padLeft(2, '0')}-${lastSyncTime.day.toString().padLeft(2, '0')} '
+              '${lastSyncTime.hour.toString().padLeft(2, '0')}:${lastSyncTime.minute.toString().padLeft(2, '0')}'
+        : l10n.neverSynced;
+    final canUpdate = sl.isRegistered<VocabularySyncService>();
+    return Material(
+      color: AppColors.bgElevated.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(
+                  Icons.storage_rounded,
+                  color: AppColors.accent,
+                  size: 22,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    l10n.vocabularyData,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 32, top: 2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${l10n.datasetVersionLabel(info.datasetVersion)} • ${l10n.wordsAvailable(info.wordCount)}',
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.lastSyncLabel(lastSync),
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                  if (_message != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      _message!,
+                      style: const TextStyle(
+                        fontFamily: 'Nunito',
+                        fontSize: 12,
+                        color: AppColors.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                  if (canUpdate) ...[
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        onPressed: _busy ? null : _checkForUpdates,
+                        icon: _busy
+                            ? const SizedBox(
+                                width: 14,
+                                height: 14,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.sync_rounded, size: 16),
+                        label: Text(
+                          l10n.checkForUpdates,
+                          style: const TextStyle(
+                            fontFamily: 'Nunito',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -22,6 +22,13 @@ dependencies:
   flutter_tts: ^4.2.5
   shared_preferences: ^2.5.6
   confetti: ^0.8.0
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  http: ^1.7.0
+  path_provider: ^2.1.7
+  path: ^1.9.1
+  sqlite3_flutter_libs: ^0.6.0+eol
+  sqlite3: ^3.9.4
 
 dev_dependencies:
   flutter_test:
@@ -29,13 +36,17 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   bloc_test: ^10.0.1
   mocktail: ^1.0.5
+  drift_dev: ^2.36.0
+  build_runner: ^2.16.1
 
 flutter:
   generate: true
   uses-material-design: true
 
   assets:
-    - assets/data/
+    - assets/data/grammar.json
+    - assets/data/campaign.json
+    - assets/database/
     - assets/audio/sfx/
     - assets/audio/music/
 

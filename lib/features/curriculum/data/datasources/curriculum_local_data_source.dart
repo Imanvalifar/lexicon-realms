@@ -6,11 +6,9 @@ import '../../domain/entities/cloze_item.dart';
 import '../../domain/entities/grammar_sentence.dart';
 import '../../domain/entities/realm.dart';
 import '../../domain/entities/stage.dart';
-import '../../domain/entities/word_item.dart';
 import '../models/curriculum_models.dart';
 
 abstract interface class CurriculumLocalDataSource {
-  Future<List<WordItem>> loadWords();
   Future<List<GrammarSentence>> loadSentences();
   Future<List<ClozeItem>> loadClozeItems();
   Future<List<Realm>> loadRealms();
@@ -18,7 +16,6 @@ abstract interface class CurriculumLocalDataSource {
 }
 
 final class CurriculumLocalDataSourceImpl implements CurriculumLocalDataSource {
-  List<WordItem>? _wordsCache;
   List<GrammarSentence>? _sentencesCache;
   List<ClozeItem>? _clozeCache;
   List<Realm>? _realmsCache;
@@ -26,17 +23,6 @@ final class CurriculumLocalDataSourceImpl implements CurriculumLocalDataSource {
 
   Map<String, dynamic>? _grammarRaw;
   Map<String, dynamic>? _campaignRaw;
-
-  @override
-  Future<List<WordItem>> loadWords() async {
-    if (_wordsCache != null) return _wordsCache!;
-    final raw = await rootBundle.loadString('assets/data/vocabulary.json');
-    final decoded = json.decode(raw) as List<dynamic>;
-    _wordsCache = decoded
-        .map((e) => WordModel.fromJson(e as Map<String, dynamic>))
-        .toList(growable: false);
-    return _wordsCache!;
-  }
 
   Future<Map<String, dynamic>> _loadGrammar() async {
     if (_grammarRaw != null) return _grammarRaw!;
