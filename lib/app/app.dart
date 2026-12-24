@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/router/app_router.dart';
+import 'package:lexicon_realms/app/theme/app_theme.dart';
+import 'package:lexicon_realms/core/constants/app_constants.dart';
+import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
+
+/// Root widget providing single shared instances of app-wide BLoCs/Cubits.
+class LexiconRealmsApp extends StatefulWidget {
+  const LexiconRealmsApp({super.key});
+
+  @override
+  State<LexiconRealmsApp> createState() => _LexiconRealmsAppState();
+}
+
+class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
+  late final SettingsCubit _settingsCubit;
+  late final ProgressionBloc _progressionBloc;
+  late final CurriculumCubit _curriculumCubit;
+  late final SrsCubit _srsCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _settingsCubit = sl<SettingsCubit>();
+    _progressionBloc = sl<ProgressionBloc>()..add(const ProgressionStarted());
+    _curriculumCubit = sl<CurriculumCubit>()..load();
+    _srsCubit = sl<SrsCubit>()..load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<SettingsCubit>.value(value: _settingsCubit),
+        BlocProvider<ProgressionBloc>.value(value: _progressionBloc),
+        BlocProvider<CurriculumCubit>.value(value: _curriculumCubit),
+        BlocProvider<SrsCubit>.value(value: _srsCubit),
+      ],
+      child: BlocBuilder<SettingsCubit, AppSettings>(
+        builder: (context, settings) {
+          return MaterialApp(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.darkTheme,
+            themeMode: ThemeMode.dark,
+            locale: settings.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const RootShellPage(),
+            onGenerateRoute: AppRouter.onGenerateRoute,
+          );
+        },
+      ),
+    );
+  }
+}

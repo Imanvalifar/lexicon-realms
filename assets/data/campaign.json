@@ -1,0 +1,493 @@
+{
+  "realms": [
+    {
+      "id": "verdant_woods",
+      "name": "Verdant Woods",
+      "subtitle": "Catch the falling words of nature",
+      "mode": "wordCatcher",
+      "unlockStars": 0,
+      "primaryColor": 4279286145,
+      "secondaryColor": 4279080072,
+      "iconCodePoint": 59809,
+      "emoji": "🌲"
+    },
+    {
+      "id": "crystal_caverns",
+      "name": "Crystal Caverns",
+      "subtitle": "Forge letters into powerful words",
+      "mode": "spellForge",
+      "unlockStars": 3,
+      "primaryColor": 4287323382,
+      "secondaryColor": 4293675161,
+      "iconCodePoint": 59964,
+      "emoji": "💎"
+    },
+    {
+      "id": "sky_citadel",
+      "name": "Sky Citadel",
+      "subtitle": "Build bridges of perfect grammar",
+      "mode": "runeBridge",
+      "unlockStars": 8,
+      "primaryColor": 4279150057,
+      "secondaryColor": 4284704497,
+      "iconCodePoint": 61534,
+      "emoji": "🌉"
+    },
+    {
+      "id": "babel_citadel",
+      "name": "Citadel of Babel",
+      "subtitle": "Defeat the word bosses in battle",
+      "mode": "bossBattle",
+      "unlockStars": 15,
+      "primaryColor": 4294286859,
+      "secondaryColor": 4293870660,
+      "iconCodePoint": 59880,
+      "emoji": "👑"
+    }
+  ],
+  "stages": [
+    {
+      "id": "verdant_woods_1",
+      "realmId": "verdant_woods",
+      "index": 1,
+      "title": "First Light",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals",
+        "Nature",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 50,
+      "rewardXp": 120,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "verdant_woods_2",
+      "realmId": "verdant_woods",
+      "index": 2,
+      "title": "Picnic Glade",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Food & Drink",
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 60,
+      "rewardXp": 140,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "verdant_woods_3",
+      "realmId": "verdant_woods",
+      "index": 3,
+      "title": "Forest Family",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family",
+        "Body & Clothes",
+        "Home & Objects"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 70,
+      "rewardXp": 160,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "verdant_woods_4",
+      "realmId": "verdant_woods",
+      "index": 4,
+      "title": "Village Roads",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel",
+        "Travel",
+        "Work & Jobs"
+      ],
+      "goalCount": 9,
+      "maxHearts": 3,
+      "rewardCoins": 80,
+      "rewardXp": 180,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "verdant_woods_5",
+      "realmId": "verdant_woods",
+      "index": 5,
+      "title": "Canyon Winds",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 10,
+      "maxHearts": 3,
+      "rewardCoins": 90,
+      "rewardXp": 200,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "verdant_woods_6",
+      "realmId": "verdant_woods",
+      "index": 6,
+      "title": "Grove Guardian",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 12,
+      "maxHearts": 4,
+      "rewardCoins": 150,
+      "rewardXp": 300,
+      "bossName": "Bramble Beast",
+      "bossTitle": "Keeper of the Whispering Woods"
+    },
+    {
+      "id": "crystal_caverns_1",
+      "realmId": "crystal_caverns",
+      "index": 1,
+      "title": "Spark Stones",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals",
+        "Food & Drink"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 60,
+      "rewardXp": 150,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crystal_caverns_2",
+      "realmId": "crystal_caverns",
+      "index": 2,
+      "title": "Ruby Runes",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family",
+        "Home & Objects",
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 70,
+      "rewardXp": 170,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crystal_caverns_3",
+      "realmId": "crystal_caverns",
+      "index": 3,
+      "title": "Amethyst Hall",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 80,
+      "rewardXp": 190,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crystal_caverns_4",
+      "realmId": "crystal_caverns",
+      "index": 4,
+      "title": "Obsidian Depths",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 95,
+      "rewardXp": 220,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crystal_caverns_5",
+      "realmId": "crystal_caverns",
+      "index": 5,
+      "title": "Prism Labyrinth",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 110,
+      "rewardXp": 250,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crystal_caverns_6",
+      "realmId": "crystal_caverns",
+      "index": 6,
+      "title": "The Crystal Titan",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 180,
+      "rewardXp": 360,
+      "bossName": "Prism Golem",
+      "bossTitle": "Guardian of the Molten Anvil"
+    },
+    {
+      "id": "sky_citadel_1",
+      "realmId": "sky_citadel",
+      "index": 1,
+      "title": "Meadow Steps",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 70,
+      "rewardXp": 180,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "sky_citadel_2",
+      "realmId": "sky_citadel",
+      "index": 2,
+      "title": "River Crossing",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 80,
+      "rewardXp": 200,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "sky_citadel_3",
+      "realmId": "sky_citadel",
+      "index": 3,
+      "title": "Cloud Walk",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 90,
+      "rewardXp": 230,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "sky_citadel_4",
+      "realmId": "sky_citadel",
+      "index": 4,
+      "title": "Echo Canyon",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 105,
+      "rewardXp": 260,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "sky_citadel_5",
+      "realmId": "sky_citadel",
+      "index": 5,
+      "title": "Starlit Arch",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 120,
+      "rewardXp": 300,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "sky_citadel_6",
+      "realmId": "sky_citadel",
+      "index": 6,
+      "title": "Archon of Order",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 200,
+      "rewardXp": 420,
+      "bossName": "Lord Syntax",
+      "bossTitle": "Architect of the Sky Bridges"
+    },
+    {
+      "id": "babel_citadel_1",
+      "realmId": "babel_citadel",
+      "index": 1,
+      "title": "Lexical Scout",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 100,
+      "rewardXp": 250,
+      "bossName": "Captain Vocab",
+      "bossTitle": "Scout of the Lexicon Guard"
+    },
+    {
+      "id": "babel_citadel_2",
+      "realmId": "babel_citadel",
+      "index": 2,
+      "title": "Collocation Keep",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 120,
+      "rewardXp": 290,
+      "bossName": "Colonel Collocate",
+      "bossTitle": "Master of Fixed Phrases"
+    },
+    {
+      "id": "babel_citadel_3",
+      "realmId": "babel_citadel",
+      "index": 3,
+      "title": "Tense Tower",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 140,
+      "rewardXp": 330,
+      "bossName": "Chrono Wraith",
+      "bossTitle": "Twister of Verb Tenses"
+    },
+    {
+      "id": "babel_citadel_4",
+      "realmId": "babel_citadel",
+      "index": 4,
+      "title": "Idiom Sanctum",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 160,
+      "rewardXp": 380,
+      "bossName": "Madame Metaphor",
+      "bossTitle": "Weaver of Phrasal Magic"
+    },
+    {
+      "id": "babel_citadel_5",
+      "realmId": "babel_citadel",
+      "index": 5,
+      "title": "Subjunctive Spire",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [],
+      "goalCount": 9,
+      "maxHearts": 3,
+      "rewardCoins": 180,
+      "rewardXp": 430,
+      "bossName": "Duke Doubt",
+      "bossTitle": "Sovereign of Conditionals"
+    },
+    {
+      "id": "babel_citadel_6",
+      "realmId": "babel_citadel",
+      "index": 6,
+      "title": "Emperor of Babel",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 300,
+      "rewardXp": 650,
+      "bossName": "Emperor Babel",
+      "bossTitle": "Final Sovereign of the English Tongue"
+    }
+  ]
+}

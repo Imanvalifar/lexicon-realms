@@ -1,0 +1,1392 @@
+{
+  "sentences": [
+    {
+      "id": "sent_1",
+      "sentence": "She reads books every night",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "او هر شب کتاب می‌خواند.",
+      "tipEn": "With he/she/it, add -s or -es to the verb in the present simple.",
+      "tipFa": "در زمان حال ساده با he/she/it به فعل s یا es اضافه کن."
+    },
+    {
+      "id": "sent_2",
+      "sentence": "I drink coffee every morning",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "من هر صبح قهوه می‌نوشم.",
+      "tipEn": "Use the base verb with I, you, we, and they.",
+      "tipFa": "با I، you، we و they فعل را بدون تغییر به کار ببر."
+    },
+    {
+      "id": "sent_3",
+      "sentence": "The cat drinks milk",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "گربه شیر می‌نوشد.",
+      "tipEn": "Cat is third-person singular, so the verb becomes drinks.",
+      "tipFa": "چون فاعل (the cat) شخص ثالث مفرد است، فعل drinks می‌شود."
+    },
+    {
+      "id": "sent_4",
+      "sentence": "My brother plays football on Fridays",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "برادرم جمعه‌ها فوتبال بازی می‌کند.",
+      "tipEn": "Use play + sport without 'the' (play football, not play the football).",
+      "tipFa": "با ورزش‌ها از فعل play بدون the استفاده کن (play football)."
+    },
+    {
+      "id": "sent_5",
+      "sentence": "They live in a small house",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "آن‌ها در خانه کوچکی زندگی می‌کنند.",
+      "tipEn": "Word order in English is Subject + Verb + Place.",
+      "tipFa": "ترتیب کلمات در انگلیسی: فاعل + فعل + مکان."
+    },
+    {
+      "id": "sent_6",
+      "sentence": "He does not like spicy food",
+      "level": "A1",
+      "topic": "Present Simple Negatives",
+      "translationFa": "او غذای تند دوست ندارد.",
+      "tipEn": "Negatives with he/she/it use 'does not' (doesn't) + base verb.",
+      "tipFa": "برای منفی کردن با he/she/it از does not + فعل پایه استفاده کن."
+    },
+    {
+      "id": "sent_7",
+      "sentence": "We do not watch television at night",
+      "level": "A1",
+      "topic": "Present Simple Negatives",
+      "translationFa": "ما شب‌ها تلویزیون تماشا نمی‌کنیم.",
+      "tipEn": "Negatives with we/they use 'do not' (don't) + base verb.",
+      "tipFa": "با we و they برای نفی از do not + فعل پایه استفاده کن."
+    },
+    {
+      "id": "sent_8",
+      "sentence": "Do you speak English at work",
+      "level": "A1",
+      "topic": "Present Simple Questions",
+      "translationFa": "آیا در سر کار انگلیسی صحبت می‌کنی؟",
+      "tipEn": "Questions with I/you/we/they start with Do + subject + base verb.",
+      "tipFa": "سؤال‌ها با I/you/we/they با Do شروع می‌شوند."
+    },
+    {
+      "id": "sent_9",
+      "sentence": "Does she work on Saturdays",
+      "level": "A1",
+      "topic": "Present Simple Questions",
+      "translationFa": "آیا او شنبه‌ها سر کار می‌رود؟",
+      "tipEn": "After Does, always use the base verb without -s.",
+      "tipFa": "بعد از Does همیشه فعل پایه (بدون s) می‌آید."
+    },
+    {
+      "id": "sent_10",
+      "sentence": "I am a student at this university",
+      "level": "A1",
+      "topic": "Verb To Be",
+      "translationFa": "من دانشجوی این دانشگاه هستم.",
+      "tipEn": "Use 'am' with I.",
+      "tipFa": "با I همیشه از am استفاده کن."
+    },
+    {
+      "id": "sent_11",
+      "sentence": "They are happy with the new house",
+      "level": "A1",
+      "topic": "Verb To Be",
+      "translationFa": "آن‌ها از خانه جدید خوشحال هستند.",
+      "tipEn": "Use 'are' with plural subjects and you.",
+      "tipFa": "با فاعل جمع و you از are استفاده کن."
+    },
+    {
+      "id": "sent_12",
+      "sentence": "There is a book on the table",
+      "level": "A1",
+      "topic": "There is / There are",
+      "translationFa": "روی میز یک کتاب هست.",
+      "tipEn": "Use 'there is' with singular nouns and uncountable nouns.",
+      "tipFa": "با اسم مفرد و غیرقابل شمارش از there is استفاده کن."
+    },
+    {
+      "id": "sent_13",
+      "sentence": "There are three apples in the basket",
+      "level": "A1",
+      "topic": "There is / There are",
+      "translationFa": "در سبد سه سیب هست.",
+      "tipEn": "Use 'there are' with plural nouns.",
+      "tipFa": "با اسم جمع از there are استفاده کن."
+    },
+    {
+      "id": "sent_14",
+      "sentence": "My mother cooks delicious food",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "مادرم غذای خوشمزه می‌پزد.",
+      "tipEn": "Mother = she, so cook becomes cooks.",
+      "tipFa": "چون فاعل مفرد سوم شخص است فعل به cooks تبدیل می‌شود."
+    },
+    {
+      "id": "sent_15",
+      "sentence": "Birds fly in the blue sky",
+      "level": "A1",
+      "topic": "Present Simple",
+      "translationFa": "پرنده‌ها در آسمان آبی پرواز می‌کنند.",
+      "tipEn": "Birds is plural, so use the base verb fly (no -s).",
+      "tipFa": "چون birds جمع است، فعل fly بدون s می‌آید."
+    },
+    {
+      "id": "sent_16",
+      "sentence": "We go to school by bus",
+      "level": "A1",
+      "topic": "Prepositions of Transport",
+      "translationFa": "ما با اتوبوس به مدرسه می‌رویم.",
+      "tipEn": "Use 'by' with transport (by bus, by train, by car) without 'a' or 'the'.",
+      "tipFa": "با وسایل نقلیه از by بدون حرف تعریف استفاده کن (by bus)."
+    },
+    {
+      "id": "sent_17",
+      "sentence": "He gets up at seven every day",
+      "level": "A1",
+      "topic": "Prepositions of Time",
+      "translationFa": "او هر روز ساعت هفت بیدار می‌شود.",
+      "tipEn": "Use 'at' with exact clock times.",
+      "tipFa": "با ساعت دقیق از حرف اضافه at استفاده کن."
+    },
+    {
+      "id": "sent_18",
+      "sentence": "The children are playing in the park",
+      "level": "A1",
+      "topic": "Present Continuous",
+      "translationFa": "بچه‌ها دارند در پارک بازی می‌کنند.",
+      "tipEn": "Present continuous = am/is/are + verb-ing.",
+      "tipFa": "زمان حال استمراری: am/is/are + فعل ing."
+    },
+    {
+      "id": "sent_19",
+      "sentence": "It is raining outside right now",
+      "level": "A1",
+      "topic": "Present Continuous",
+      "translationFa": "همین الان بیرون باران می‌بارد.",
+      "tipEn": "Use is + raining for an action happening right now.",
+      "tipFa": "برای کاری که الان دارد رخ می‌دهد از is + فعل ing استفاده کن."
+    },
+    {
+      "id": "sent_20",
+      "sentence": "Please sit down and open your books",
+      "level": "A1",
+      "topic": "Imperatives",
+      "translationFa": "لطفاً بنشینید و کتاب‌هایتان را باز کنید.",
+      "tipEn": "Imperatives start with the base form of the verb without a subject.",
+      "tipFa": "فعل امر با فعل پایه شروع می‌شود و فاعل ندارد."
+    },
+    {
+      "id": "sent_21",
+      "sentence": "I have a red bicycle",
+      "level": "A1",
+      "topic": "Possession",
+      "translationFa": "من یک دوچرخه قرمز دارم.",
+      "tipEn": "Use 'have' with I, you, we, they and 'has' with he, she, it.",
+      "tipFa": "با I/you/we/they از have و با he/she/it از has استفاده کن."
+    },
+    {
+      "id": "sent_22",
+      "sentence": "This bag belongs to my sister",
+      "level": "A1",
+      "topic": "Prepositions",
+      "translationFa": "این کیف متعلق به خواهر من است.",
+      "tipEn": "The verb 'belong' is always followed by 'to'.",
+      "tipFa": "فعل belong همیشه با حرف اضافه to می‌آید."
+    },
+    {
+      "id": "sent_23",
+      "sentence": "My favorite color is green",
+      "level": "A1",
+      "topic": "Basic Sentences",
+      "translationFa": "رنگ مورد علاقه من سبز است.",
+      "tipEn": "Singular subject 'color' takes the verb 'is'.",
+      "tipFa": "فاعل مفرد (color) با is می‌آید."
+    },
+    {
+      "id": "sent_24",
+      "sentence": "How many books do you have",
+      "level": "A1",
+      "topic": "Question Words",
+      "translationFa": "چند تا کتاب داری؟",
+      "tipEn": "Use 'How many' for countable nouns and 'How much' for uncountable nouns.",
+      "tipFa": "برای اسم قابل شمارش از How many استفاده کن."
+    },
+    {
+      "id": "sent_25",
+      "sentence": "We are going to the cinema tonight",
+      "level": "A2",
+      "topic": "Present Continuous (Future)",
+      "translationFa": "امشب می‌رویم سینما.",
+      "tipEn": "Present continuous can describe fixed plans for the near future.",
+      "tipFa": "حال استمراری برای برنامه‌های قطعی آینده نزدیک هم به کار می‌رود."
+    },
+    {
+      "id": "sent_26",
+      "sentence": "What are you doing this weekend",
+      "level": "A2",
+      "topic": "Present Continuous",
+      "translationFa": "این آخر هفته چه کار داری؟",
+      "tipEn": "Question order: Wh-word + are + subject + verb-ing.",
+      "tipFa": "ترتیب سؤال: کلمه سؤال + are + فاعل + فعل ing."
+    },
+    {
+      "id": "sent_27",
+      "sentence": "I visited my grandparents last summer",
+      "level": "A2",
+      "topic": "Past Simple",
+      "translationFa": "تابستان گذشته به دیدن پدربزرگ و مادربزرگم رفتم.",
+      "tipEn": "Regular past simple verbs take -ed (visit -> visited).",
+      "tipFa": "افعال منظم در گذشته ساده s یا ed می‌گیرند (visit → visited)."
+    },
+    {
+      "id": "sent_28",
+      "sentence": "She went to Paris three years ago",
+      "level": "A2",
+      "topic": "Past Simple (Irregular)",
+      "translationFa": "او سه سال پیش به پاریس رفت.",
+      "tipEn": "'Went' is the irregular past form of 'go'.",
+      "tipFa": "Went شکل گذشته بی‌قاعده go است."
+    },
+    {
+      "id": "sent_29",
+      "sentence": "We saw a great movie yesterday",
+      "level": "A2",
+      "topic": "Past Simple (Irregular)",
+      "translationFa": "دیروز فیلم خوبی دیدیم.",
+      "tipEn": "'Saw' is the past of 'see'; with past time words (yesterday) use past simple.",
+      "tipFa": "Saw گذشته see است و با yesterday در حال ساده استفاده می‌شود."
+    },
+    {
+      "id": "sent_30",
+      "sentence": "Did you buy any bread this morning",
+      "level": "A2",
+      "topic": "Past Simple Questions",
+      "translationFa": "آیا امروز صبح نان خریدی؟",
+      "tipEn": "After Did, use the base verb 'buy', not 'bought'.",
+      "tipFa": "بعد از Did همیشه فعل پایه buy می‌آید نه bought."
+    },
+    {
+      "id": "sent_31",
+      "sentence": "They did not come to the party last night",
+      "level": "A2",
+      "topic": "Past Simple Negatives",
+      "translationFa": "آن‌ها دیشب به مهمانی نیامدند.",
+      "tipEn": "Negatives in past simple use 'did not' + base verb.",
+      "tipFa": "نفی در گذشته ساده با did not + فعل پایه ساخته می‌شود."
+    },
+    {
+      "id": "sent_32",
+      "sentence": "I was very tired after the long journey",
+      "level": "A2",
+      "topic": "Past of To Be",
+      "translationFa": "بعد از سفر طولانی خیلی خسته بودم.",
+      "tipEn": "Use 'was' with I, he, she, it and 'were' with you, we, they.",
+      "tipFa": "با I/he/she/it از was و با you/we/they از were استفاده کن."
+    },
+    {
+      "id": "sent_33",
+      "sentence": "It was snowing when we left the hotel",
+      "level": "A2",
+      "topic": "Past Continuous",
+      "translationFa": "وقتی هتل را ترک کردیم برف می‌بارید.",
+      "tipEn": "Past continuous = was/were + verb-ing.",
+      "tipFa": "گذشته استمراری: was/were + فعل ing."
+    },
+    {
+      "id": "sent_34",
+      "sentence": "I will call you as soon as I arrive",
+      "level": "A2",
+      "topic": "Future Simple (Will)",
+      "translationFa": "به محض اینکه برسم بهت زنگ می‌زنم.",
+      "tipEn": "Use 'will' + base verb for promises and spontaneous decisions.",
+      "tipFa": "برای وعده‌ها و تصمیم‌های لحظه‌ای از will + فعل پایه استفاده کن."
+    },
+    {
+      "id": "sent_35",
+      "sentence": "We are going to visit Rome next month",
+      "level": "A2",
+      "topic": "Be Going To",
+      "translationFa": "ماه آینده می‌رویم رم را ببینیم.",
+      "tipEn": "Use 'be going to' + base verb for planned intentions.",
+      "tipFa": "برای قصد و برنامه از be going to + فعل پایه استفاده کن."
+    },
+    {
+      "id": "sent_36",
+      "sentence": "You should drink more water every day",
+      "level": "A2",
+      "topic": "Modal Verbs: Should",
+      "translationFa": "باید هر روز آب بیشتری بنوشی.",
+      "tipEn": "Modal verbs like should, can, and must are followed by the base verb.",
+      "tipFa": "بعد از افعال کمکی مثل should، can و must فعل پایه می‌آید."
+    },
+    {
+      "id": "sent_37",
+      "sentence": "Can you help me with my homework",
+      "level": "A2",
+      "topic": "Modal Verbs: Can",
+      "translationFa": "می‌توانی به تکالیفم کمک کنی؟",
+      "tipEn": "After 'can', never use 'to' before the main verb.",
+      "tipFa": "بعد از can هرگز از to قبل از فعل اصلی استفاده نکن."
+    },
+    {
+      "id": "sent_38",
+      "sentence": "Passengers must fasten their seat belts",
+      "level": "A2",
+      "topic": "Modal Verbs: Must",
+      "translationFa": "مسافرین باید کمربند ایمنی ببندند.",
+      "tipEn": "'Must' expresses strong obligation or rules.",
+      "tipFa": "Must بیانگر اجبار قوی و قوانین است."
+    },
+    {
+      "id": "sent_39",
+      "sentence": "I have to wear a uniform at work",
+      "level": "A2",
+      "topic": "Have to",
+      "translationFa": "مجبورم سر کار لباس فرم بپوشم.",
+      "tipEn": "'Have to' expresses external obligation; with he/she use 'has to'.",
+      "tipFa": "Have to اجبار بیرونی است و با he/she به has to تبدیل می‌شود."
+    },
+    {
+      "id": "sent_40",
+      "sentence": "This book is more interesting than that one",
+      "level": "A2",
+      "topic": "Comparatives",
+      "translationFa": "این کتاب از آن یکی جذاب‌تر است.",
+      "tipEn": "For longer adjectives use 'more' + adjective + than.",
+      "tipFa": "برای صفات طولانی‌تر از more + صفت + than استفاده کن."
+    },
+    {
+      "id": "sent_41",
+      "sentence": "My car is faster than yours",
+      "level": "A2",
+      "topic": "Comparatives",
+      "translationFa": "ماشین من از ماشین تو سریع‌تر است.",
+      "tipEn": "Short adjectives add -er: fast -> faster than.",
+      "tipFa": "صفات کوتاه est یا er می‌گیرند (fast → faster than)."
+    },
+    {
+      "id": "sent_42",
+      "sentence": "He is the tallest boy in our class",
+      "level": "A2",
+      "topic": "Superlatives",
+      "translationFa": "او بلندقدترین پسر کلاس ماست.",
+      "tipEn": "Use 'the' before superlatives (-est).",
+      "tipFa": "قبل از صفت عالی‌ترین (-est) حتماً the بگذار."
+    },
+    {
+      "id": "sent_43",
+      "sentence": "She runs more quickly than her sister",
+      "level": "A2",
+      "topic": "Comparative Adverbs",
+      "translationFa": "او از خواهرش سریع‌تر می‌دود.",
+      "tipEn": "Adverbs ending in -ly use 'more' in the comparative.",
+      "tipFa": "قیدهای آخر-ly در مقایسه‌ای با more ساخته می‌شوند."
+    },
+    {
+      "id": "sent_44",
+      "sentence": "I have never eaten Japanese food",
+      "level": "A2",
+      "topic": "Present Perfect",
+      "translationFa": "من هیچ‌وقت غذای ژاپنی نخورده‌ام.",
+      "tipEn": "Present perfect = have/has + past participle (eaten).",
+      "tipFa": "حال کامل: have/has + فعل سوم (past participle)."
+    },
+    {
+      "id": "sent_45",
+      "sentence": "She has lived here since two thousand ten",
+      "level": "A2",
+      "topic": "Present Perfect (Since)",
+      "translationFa": "او از سال دو هزار و ده اینجا زندگی می‌کند.",
+      "tipEn": "Use 'since' for a starting point in time and 'for' for a duration.",
+      "tipFa": "برای نقطه شروع زمان از since و برای مدت زمان از for استفاده کن."
+    },
+    {
+      "id": "sent_46",
+      "sentence": "I have just finished my breakfast",
+      "level": "A2",
+      "topic": "Present Perfect (Just)",
+      "translationFa": "تازه صبحانه‌ام را تمام کرده‌ام.",
+      "tipEn": "Put 'just' between have/has and the past participle.",
+      "tipFa": "قید just بین have/has و فعل سوم قرار می‌گیرد."
+    },
+    {
+      "id": "sent_47",
+      "sentence": "Have you ever been to London",
+      "level": "A2",
+      "topic": "Present Perfect Questions",
+      "translationFa": "آیا تا به حال به لندن رفته‌ای؟",
+      "tipEn": "Questions in present perfect invert 'have' and the subject.",
+      "tipFa": "در سؤال حال کامل have قبل از فاعل قرار می‌گیرد."
+    },
+    {
+      "id": "sent_48",
+      "sentence": "I prefer reading books to watching movies",
+      "level": "A2",
+      "topic": "Gerunds",
+      "translationFa": "از خواندن کتاب نسبت به تماشای فیلم بیشتر لذت می‌برم.",
+      "tipEn": "After 'prefer ... to ...', both verbs use the -ing (gerund) form.",
+      "tipFa": "بعد از prefer ... to هر دو فعل با ing می‌آیند."
+    },
+    {
+      "id": "sent_49",
+      "sentence": "She wants to become a doctor",
+      "level": "A2",
+      "topic": "Infinitives",
+      "translationFa": "او می‌خواهد دکتر شود.",
+      "tipEn": "After 'want', use the to-infinitive (want to become).",
+      "tipFa": "بعد از want از فعل مصدری با to (to become) استفاده کن."
+    },
+    {
+      "id": "sent_50",
+      "sentence": "My hobbies are reading and swimming",
+      "level": "A2",
+      "topic": "Gerunds as Nouns",
+      "translationFa": "سرگرمی‌های من خواندن و شنا کردن است.",
+      "tipEn": "Verbs can act as nouns by adding -ing (gerunds).",
+      "tipFa": "با افزودن ing به فعل، آن را می‌توان به عنوان اسم به کار برد."
+    },
+    {
+      "id": "sent_51",
+      "sentence": "Turn off the lights before you leave",
+      "level": "A2",
+      "topic": "Phrasal Verbs & Clauses",
+      "translationFa": "قبل از اینکه بروی چراغ‌ها را خاموش کن.",
+      "tipEn": "'Turn off' means to switch off an electrical device.",
+      "tipFa": "Turn off یعنی خاموش کردن وسیله برقی."
+    },
+    {
+      "id": "sent_52",
+      "sentence": "Please put on your coat it is cold",
+      "level": "A2",
+      "topic": "Phrasal Verbs",
+      "translationFa": "لطفاً کاپشن‌ات را بپوش هوا سرد است.",
+      "tipEn": "'Put on' means to dress yourself in a piece of clothing.",
+      "tipFa": "Put on به معنای پوشیدن لباس است."
+    },
+    {
+      "id": "sent_53",
+      "sentence": "We ran out of milk at breakfast",
+      "level": "A2",
+      "topic": "Phrasal Verbs",
+      "translationFa": "موقع صبحانه شیرمان تمام شد.",
+      "tipEn": "'Run out of' means to have none left.",
+      "tipFa": "Run out of یعنی از چیزی هیچ باقی نمانده / تمام شده."
+    },
+    {
+      "id": "sent_54",
+      "sentence": "I have been studying English for two years",
+      "level": "B1",
+      "topic": "Present Perfect Continuous",
+      "translationFa": "دو سال است که دارم انگلیسی درس می‌خوانم.",
+      "tipEn": "Use present perfect continuous (have been + ing) for actions continuing up to now.",
+      "tipFa": "برای کاری که از گذشته شروع شده و هنوز ادامه دارد از have been + ing استفاده کن."
+    },
+    {
+      "id": "sent_55",
+      "sentence": "She has been working all morning",
+      "level": "B1",
+      "topic": "Present Perfect Continuous",
+      "translationFa": "او کل صبح مشغول کار بوده است.",
+      "tipEn": "Use 'all morning' (a duration) after the present perfect continuous.",
+      "tipFa": "با زمان‌های مدت‌دار مثل all morning از حال کامل استمراری استفاده کن."
+    },
+    {
+      "id": "sent_56",
+      "sentence": "If it rains tomorrow we will stay home",
+      "level": "B1",
+      "topic": "First Conditional",
+      "translationFa": "اگر فردا باران ببارد در خانه می‌مانیم.",
+      "tipEn": "First conditional: If + present simple, ... will + base verb.",
+      "tipFa": "شرطی اول: If + حال ساده و جواب جمله با will + فعل پایه."
+    },
+    {
+      "id": "sent_57",
+      "sentence": "If I had more time I would travel more",
+      "level": "B1",
+      "topic": "Second Conditional",
+      "translationFa": "اگر وقت بیشتری داشتم بیشتر سفر می‌کردم.",
+      "tipEn": "Second conditional: If + past simple, ... would + base verb.",
+      "tipFa": "شرطی دوم (فرضیه غیرواقعی): If + گذشته ساده، ... would + فعل پایه."
+    },
+    {
+      "id": "sent_58",
+      "sentence": "If I were you I would apologize to her",
+      "level": "B1",
+      "topic": "Second Conditional",
+      "translationFa": "اگر جای تو بودم از او عذرخواهی می‌کردم.",
+      "tipEn": "In the second conditional we use 'were' for all subjects (If I were you).",
+      "tipFa": "در جمله شرطی دوم برای همه فاعل‌ها از were استفاده می‌شود (If I were you)."
+    },
+    {
+      "id": "sent_59",
+      "sentence": "If water reaches zero degrees it freezes",
+      "level": "B1",
+      "topic": "Zero Conditional",
+      "translationFa": "اگر آب به صفر درجه برسد یخ می‌زند.",
+      "tipEn": "Zero conditional (facts/laws): If + present simple, ... present simple.",
+      "tipFa": "شرطی صفر برای حقایق علمی: هر دو بخش حال ساده."
+    },
+    {
+      "id": "sent_60",
+      "sentence": "The bridge was built two hundred years ago",
+      "level": "B1",
+      "topic": "Passive Voice (Past)",
+      "translationFa": "این پل دویست سال پیش ساخته شده است.",
+      "tipEn": "Past passive = was/were + past participle (built).",
+      "tipFa": "مجهول گذشته: was/were + فعل سوم."
+    },
+    {
+      "id": "sent_61",
+      "sentence": "English is spoken in many countries",
+      "level": "B1",
+      "topic": "Passive Voice (Present)",
+      "translationFa": "انگلیسی در کشورهای زیادی صحبت می‌شود.",
+      "tipEn": "Present passive = am/is/are + past participle (spoken).",
+      "tipFa": "مجهول حال: am/is/are + فعل سوم."
+    },
+    {
+      "id": "sent_62",
+      "sentence": "The report will be finished by tomorrow",
+      "level": "B1",
+      "topic": "Passive Voice (Future)",
+      "translationFa": "گزارش تا فردا تمام خواهد شد.",
+      "tipEn": "Future passive = will be + past participle.",
+      "tipFa": "مجهول آینده: will be + فعل سوم."
+    },
+    {
+      "id": "sent_63",
+      "sentence": "The woman who lives next door is a doctor",
+      "level": "B1",
+      "topic": "Relative Clauses",
+      "translationFa": "زنی که کنار خانه ما زندگی می‌کند دکتر است.",
+      "tipEn": "Use 'who' for people in defining relative clauses.",
+      "tipFa": "در جمله وصفی برای اشخاص از who استفاده کن."
+    },
+    {
+      "id": "sent_64",
+      "sentence": "This is the restaurant that we visited last week",
+      "level": "B1",
+      "topic": "Relative Clauses",
+      "translationFa": "این همان رستورانی است که هفته پیش به آن رفتیم.",
+      "tipEn": "Use 'that' or 'which' for things and places.",
+      "tipFa": "برای اشیاء و مکان‌ها در جمله وصفی از that یا which استفاده کن."
+    },
+    {
+      "id": "sent_65",
+      "sentence": "That is the house where I grew up",
+      "level": "B1",
+      "topic": "Relative Clauses",
+      "translationFa": "آن خانه‌ای است که من در آن بزرگ شدم.",
+      "tipEn": "Use 'where' to refer to a place.",
+      "tipFa": "برای ارجاع به مکان از where استفاده کن."
+    },
+    {
+      "id": "sent_66",
+      "sentence": "My brother who lives in Canada is a pilot",
+      "level": "B1",
+      "topic": "Non-defining Relative Clauses",
+      "translationFa": "برادرم که در کانادا زندگی می‌کند خلبان است.",
+      "tipEn": "Use 'who' (not 'that') for people after a comma in non-defining clauses.",
+      "tipFa": "در جمله وصفی غیرمحدودکننده (با ویرگول) برای افراد از who استفاده کن."
+    },
+    {
+      "id": "sent_67",
+      "sentence": "I am looking forward to seeing you again",
+      "level": "B1",
+      "topic": "Prepositions + Gerund",
+      "translationFa": "مشتاقانه منتظر دیدن تو دوباره هستم.",
+      "tipEn": "In 'look forward to', 'to' is a preposition so it is followed by verb-ing.",
+      "tipFa": "در look forward to حرف to حرف اضافه است پس بعدش فعل ing می‌آید."
+    },
+    {
+      "id": "sent_68",
+      "sentence": "He is good at playing the piano",
+      "level": "B1",
+      "topic": "Adjective + Preposition",
+      "translationFa": "او در نواختن پیانو خوب است.",
+      "tipEn": "Use 'good at' + noun or gerund (verb-ing).",
+      "tipFa": "ساختار good at با اسم یا فعل ing می‌آید."
+    },
+    {
+      "id": "sent_69",
+      "sentence": "She is interested in learning languages",
+      "level": "B1",
+      "topic": "Adjective + Preposition",
+      "translationFa": "او به یادگیری زبان‌ها علاقه‌مند است.",
+      "tipEn": "The adjective 'interested' is followed by 'in'.",
+      "tipFa": "صفة interested همیشه با حرف اضافه in همراه می‌شود."
+    },
+    {
+      "id": "sent_70",
+      "sentence": "I am responsible for training new staff",
+      "level": "B1",
+      "topic": "Adjective + Preposition",
+      "translationFa": "من مسئول آموزش کارکنان جدید هستم.",
+      "tipEn": "'Responsible' is followed by the preposition 'for'.",
+      "tipFa": "صفة responsible با حرف اضافه for می‌آید."
+    },
+    {
+      "id": "sent_71",
+      "sentence": "We must stop cutting down the rainforests",
+      "level": "B1",
+      "topic": "Gerunds After Verbs",
+      "translationFa": "باید قطع درختان جنگل‌های بارانی را متوقف کنیم.",
+      "tipEn": "The verb 'stop' + gerund means stopping an activity you are doing.",
+      "tipFa": "فعل stop + فعل ing یعنی توقف دادن کاری که در حال انجام آن هستی."
+    },
+    {
+      "id": "sent_72",
+      "sentence": "Remember to lock the door when you leave",
+      "level": "B1",
+      "topic": "Infinitives After Verbs",
+      "translationFa": "یادت باشد وقتی می‌روی در را قفل کنی.",
+      "tipEn": "'Remember to do' means do not forget to do something in the future.",
+      "tipFa": "Remember to do یعنی فراموش نکن کاری را که باید در آینده انجام دهی انجام بدهی."
+    },
+    {
+      "id": "sent_73",
+      "sentence": "You had better take an umbrella with you",
+      "level": "B1",
+      "topic": "Had Better",
+      "translationFa": "بهتر است چتر همراهت ببری.",
+      "tipEn": "'Had better' is always followed by the base verb without 'to'.",
+      "tipFa": "بعد از had better فعل پایه بدون to می‌آید."
+    },
+    {
+      "id": "sent_74",
+      "sentence": "You should have told me about the problem",
+      "level": "B1",
+      "topic": "Modal Perfects",
+      "translationFa": "باید درباره مشکل به من می‌گفتی.",
+      "tipEn": "Use 'should have' + past participle to criticize a past action that did not happen.",
+      "tipFa": "برای انتقاد از کاری که در گذشته انجام نشد از should have + فعل سوم استفاده کن."
+    },
+    {
+      "id": "sent_75",
+      "sentence": "He must have forgotten the appointment",
+      "level": "B1",
+      "topic": "Modal Perfects (Deduction)",
+      "translationFa": "حتماً قرار ملاقات را فراموش کرده است.",
+      "tipEn": "Use 'must have' + past participle for logical certainty about the past.",
+      "tipFa": "برای حدس قاطعانه درباره گذشته از must have + فعل سوم استفاده کن."
+    },
+    {
+      "id": "sent_76",
+      "sentence": "The news was reported on television last night",
+      "level": "B1",
+      "topic": "Passive Voice",
+      "translationFa": "خبر دیشب از تلویزیون گزارش شد.",
+      "tipEn": "'News' is an uncountable singular noun, so use 'was', not 'were'.",
+      "tipFa": "News اسم غیرقابل شمارش مفرد است پس با was می‌آید نه were."
+    },
+    {
+      "id": "sent_77",
+      "sentence": "Neither of the answers is correct",
+      "level": "B1",
+      "topic": "Quantifiers",
+      "translationFa": "هیچ‌کدام از این دو جواب درست نیست.",
+      "tipEn": "'Neither of' refers to not one and not the other of two things, taking a singular verb.",
+      "tipFa": "Neither of یعنی هیچ‌کدام از دو مورد و با فعل مفرد می‌آید."
+    },
+    {
+      "id": "sent_78",
+      "sentence": "Both of my sisters speak French fluently",
+      "level": "B1",
+      "topic": "Quantifiers",
+      "translationFa": "هر دو خواهرم روان فرانسوی صحبت می‌کنند.",
+      "tipEn": "'Both of' refers to two people or things together and takes a plural verb.",
+      "tipFa": "Both of هر دو نفر/چیز را شامل می‌شود و با فعل جمع می‌آید."
+    },
+    {
+      "id": "sent_79",
+      "sentence": "Neither the teacher nor the students were late",
+      "level": "B1",
+      "topic": "Neither...Nor Agreement",
+      "translationFa": "نه معلم و نه دانشجویان دیر نیامدند.",
+      "tipEn": "With 'neither ... nor', the verb usually agrees with the nearest subject (students -> were).",
+      "tipFa": "با neither...nor فعل معمولاً با نزدیک‌ترین فاعل هماهنگ می‌شود."
+    },
+    {
+      "id": "sent_80",
+      "sentence": "I wish I knew the answer to this question",
+      "level": "B1",
+      "topic": "Wish + Past Simple",
+      "translationFa": "کاش جواب این سؤال را می‌دانستم.",
+      "tipEn": "Use 'wish' + past simple for a present situation you want to change.",
+      "tipFa": "برای آرزویی درباره وضعیت فعلی از wish + فعل گذشته استفاده کن."
+    },
+    {
+      "id": "sent_81",
+      "sentence": "He said that he was feeling much better",
+      "level": "B1",
+      "topic": "Reported Speech",
+      "translationFa": "او گفت که حالش خیلی بهتر است.",
+      "tipEn": "In reported speech, 'am' often shifts back to 'was'.",
+      "tipFa": "در گفتار غیرمستقیم am معمولاً به was برگردانده می‌شود."
+    },
+    {
+      "id": "sent_82",
+      "sentence": "She asked me where I had bought my shoes",
+      "level": "B1",
+      "topic": "Reported Questions",
+      "translationFa": "از من پرسید کفش‌هایم را از کجا خریده‌ام.",
+      "tipEn": "Reported questions use statement word order: where I had, NOT where had I.",
+      "tipFa": "در پرسش غیرمستقیم ترتیب کلمه‌ها مثل جمله خبری است (where I had)."
+    },
+    {
+      "id": "sent_83",
+      "sentence": "Not only did she pass the exam she got top marks",
+      "level": "B1",
+      "topic": "Inversion",
+      "translationFa": "او نه تنها در امتحان قبول شد بلکه بهترین نمره را هم گرفت.",
+      "tipEn": "After 'Not only', invert the subject and auxiliary: did she.",
+      "tipFa": "بعد از Not only ساختار واژه‌ها معکوس می‌شود (did she)."
+    },
+    {
+      "id": "sent_84",
+      "sentence": "If I had studied harder I would have passed",
+      "level": "B2",
+      "topic": "Third Conditional",
+      "translationFa": "اگر سخت‌تر درس خوانده بودم در امتحان قبول می‌شدم.",
+      "tipEn": "Third conditional (unreal past): If + past perfect, would have + past participle.",
+      "tipFa": "شرطی سوم: If + had + فعل سوم و در جواب would have + فعل سوم."
+    },
+    {
+      "id": "sent_85",
+      "sentence": "If she had left earlier she would have caught the train",
+      "level": "B2",
+      "topic": "Third Conditional",
+      "translationFa": "اگر زودتر رفته بود قطار را گرفته بود.",
+      "tipEn": "Use past perfect after 'if' and 'would have' in the main clause.",
+      "tipFa": "بعد از if از had + فعل سوم و در بخش نتیجه از would have + فعل سوم استفاده کن."
+    },
+    {
+      "id": "sent_86",
+      "sentence": "Had I known about the party I would have come",
+      "level": "B2",
+      "topic": "Inverted Third Conditional",
+      "translationFa": "اگر از مهمانی خبر داشتم می‌آمدم.",
+      "tipEn": "Formal conditional without 'if' inverts 'had': Had I known...",
+      "tipFa": "فرم رسمی شرطی سوم بدون if با معکوس کردن had ساخته می‌شود."
+    },
+    {
+      "id": "sent_87",
+      "sentence": "The man whose car was stolen called the police",
+      "level": "B2",
+      "topic": "Possessive Relative Clauses",
+      "translationFa": "مردی که ماشینش دزدیده شده بود به پلیس زنگ زد.",
+      "tipEn": "Use 'whose' to show possession in relative clauses.",
+      "tipFa": "برای نشان دادن مالکیت در جمله وصفی از whose استفاده کن."
+    },
+    {
+      "id": "sent_88",
+      "sentence": "By the time we arrived the film had already started",
+      "level": "B2",
+      "topic": "Past Perfect",
+      "translationFa": "تا وقتی رسیدیم فیلم از قبل شروع شده بود.",
+      "tipEn": "Use past perfect (had started) for the action that happened earlier in the past.",
+      "tipFa": "برای کاری که زودتر از یک اتفاق گذشته دیگر رخ داده از had + فعل سوم استفاده کن."
+    },
+    {
+      "id": "sent_89",
+      "sentence": "Hardly had I sat down when the phone rang",
+      "level": "B2",
+      "topic": "Inversion",
+      "translationFa": "به‌محض اینکه نشستم تلفن زنگ خورد.",
+      "tipEn": "'Hardly had + subject + past participle ... when' expresses two almost simultaneous past events.",
+      "tipFa": "ساختار Hardly had + فاعل + فعل سوم ... when برای دو رویداد بسیار نزدیک در گذشته است."
+    },
+    {
+      "id": "sent_90",
+      "sentence": "Rarely do we see such beautiful sunsets here",
+      "level": "B2",
+      "topic": "Inversion After Negative Adverbials",
+      "translationFa": "به ندرت غروب‌های به این زیبایی را اینجا می‌بینیم.",
+      "tipEn": "Sentences starting with negative/limiting adverbials like 'Rarely' use inversion (do we see).",
+      "tipFa": "جمله‌های شروع‌شونده با قید منفی یا محدودکننده مثل Rarely معکوس می‌شوند."
+    },
+    {
+      "id": "sent_91",
+      "sentence": "It is high time you took your studies seriously",
+      "level": "B2",
+      "topic": "It is high time",
+      "translationFa": "دیگر وقتش شده که جدی بگیری درس‌هایت را.",
+      "tipEn": "'It is high time' is followed by a subject + past simple verb.",
+      "tipFa": "بعد از It is high time فاعل و فعل به شکل گذشته می‌آید."
+    },
+    {
+      "id": "sent_92",
+      "sentence": "He insisted on paying for the meal himself",
+      "level": "B2",
+      "topic": "Verb + Preposition + Gerund",
+      "translationFa": "او اصرار کرد که خودش هزینه غذا را بپردازد.",
+      "tipEn": "Preposition 'on' after 'insist' is followed by a gerund (paying).",
+      "tipFa": "بعد از insist on به جای فعل مصدری از فعل ing استفاده کن."
+    },
+    {
+      "id": "sent_93",
+      "sentence": "Having finished her work she went home early",
+      "level": "B2",
+      "topic": "Participle Clauses",
+      "translationFa": "با اتمام کارش زودتر به خانه رفت.",
+      "tipEn": "Use 'Having + past participle' to show an action completed before the main clause.",
+      "tipFa": "برای نشان دادن کاری که قبل از فعل اصلی تمام شده از Having + فعل سوم استفاده کن."
+    },
+    {
+      "id": "sent_94",
+      "sentence": "The project needs to be reviewed before Friday",
+      "level": "B2",
+      "topic": "Passive Infinitive",
+      "translationFa": "پروژه باید قبل از جمعه بازبینی شود.",
+      "tipEn": "'Need to be' + past participle expresses the passive voice with infinitives.",
+      "tipFa": "ساختار need to be + فعل سوم معنی مجهول با فعل مصدری می‌دهد."
+    },
+    {
+      "id": "sent_95",
+      "sentence": "She is used to getting up early in the morning",
+      "level": "B2",
+      "topic": "Be Used To + Gerund",
+      "translationFa": "عادت دارد صبح‌ها زود بیدار شود.",
+      "tipEn": "'Be used to' + noun or gerund means accustomed to something.",
+      "tipFa": "ساختار be used to + فعل ing یعنی عادت داشتن به کاری."
+    },
+    {
+      "id": "sent_96",
+      "sentence": "I used to play chess when I was younger",
+      "level": "B2",
+      "topic": "Used To (Past Habit)",
+      "translationFa": "وقتی جوان‌تر بودم شطرنج بازی می‌کردم.",
+      "tipEn": "'Used to' + base verb describes past habits that no longer happen.",
+      "tipFa": "Used to + فعل پایه عادت‌های گذشته‌ای را بیان می‌کند که دیگر نیستند."
+    },
+    {
+      "id": "sent_97",
+      "sentence": "The more you practice the better you become",
+      "level": "B2",
+      "topic": "Double Comparative",
+      "translationFa": "هرچه بیشتر تمرین کنی بهتر می‌شوی.",
+      "tipEn": "Use 'the + comparative, the + comparative' to show parallel increase.",
+      "tipFa": "ساختار the + مقایسه‌ای، the + مقایسه‌ای برای افزایش هم‌زمان به کار می‌رود."
+    },
+    {
+      "id": "sent_98",
+      "sentence": "No sooner had we left than it started raining",
+      "level": "B2",
+      "topic": "Inversion (No sooner)",
+      "translationFa": "به‌محض اینکه از آنجا جدا شدیم باران شروع به باریدن کرد.",
+      "tipEn": "Use 'No sooner had ... than ...' (not when) with inversion.",
+      "tipFa": "با No sooner از had استفاده کن و جفت آن در نتیجه than است نه when."
+    },
+    {
+      "id": "sent_99",
+      "sentence": "Scarcely had the meeting begun when the fire alarm rang",
+      "level": "B2",
+      "topic": "Inversion (Scarcely)",
+      "translationFa": "باز نشده جلسه سوت آژیر آتش‌سوزی به صدا درآمد.",
+      "tipEn": "'Scarcely ... when' uses past perfect and inverted auxiliary 'had'.",
+      "tipFa": "با Scarcely از had + فاعل + فعل سوم استفاده کن و بخش بعدی با when می‌آید."
+    }
+  ],
+  "cloze": [
+    {
+      "id": "cloze_1",
+      "promptEn": "She _____ to work by bus every day.",
+      "translationFa": "او هر روز با اتوبوس به سر کار می‌رود.",
+      "answer": "goes",
+      "distractors": [
+        "go",
+        "going",
+        "gone"
+      ],
+      "level": "A1",
+      "topic": "Present Simple",
+      "tipEn": "She is third-person singular, so the verb takes -es: goes.",
+      "tipFa": "فاعل She شخص ثالث مفرد است پس فعل s یا es می‌گیرد."
+    },
+    {
+      "id": "cloze_2",
+      "promptEn": "They _____ playing football in the park right now.",
+      "translationFa": "آن‌ها الان دارند در پارک فوتبال بازی می‌کنند.",
+      "answer": "are",
+      "distractors": [
+        "is",
+        "am",
+        "be"
+      ],
+      "level": "A1",
+      "topic": "Present Continuous",
+      "tipEn": "With 'they' use 'are' in present continuous.",
+      "tipFa": "با فاعل جمع they از are استفاده کن."
+    },
+    {
+      "id": "cloze_3",
+      "promptEn": "There _____ a lot of water in the bottle.",
+      "translationFa": "آب زیادی داخل بطری هست.",
+      "answer": "is",
+      "distractors": [
+        "are",
+        "be",
+        "were"
+      ],
+      "level": "A1",
+      "topic": "There is / are",
+      "tipEn": "'Water' is uncountable, so use 'is'.",
+      "tipFa": "Water غیرقابل شمارش است پس با is می‌آید."
+    },
+    {
+      "id": "cloze_4",
+      "promptEn": "My sister _____ like coffee very much.",
+      "translationFa": "خواهر من قهوه را خیلی دوست ندارد.",
+      "answer": "does not",
+      "distractors": [
+        "do not",
+        "is not",
+        "does"
+      ],
+      "level": "A1",
+      "topic": "Negatives",
+      "tipEn": "Third-person singular negatives use 'does not' + base verb.",
+      "tipFa": "نفی شخص ثالث مفرد با does not ساخته می‌شود."
+    },
+    {
+      "id": "cloze_5",
+      "promptEn": "_____ you often watch English movies?",
+      "translationFa": "آیا اغلب فیلم‌های انگلیسی تماشا می‌کنی؟",
+      "answer": "Do",
+      "distractors": [
+        "Does",
+        "Are",
+        "Have"
+      ],
+      "level": "A1",
+      "topic": "Questions",
+      "tipEn": "Present simple questions with 'you' begin with 'Do'.",
+      "tipFa": "سؤال حال ساده با you با Do شروع می‌شود."
+    },
+    {
+      "id": "cloze_6",
+      "promptEn": "We have lived in this city _____ ten years.",
+      "translationFa": "ما ده سال است که در این شهر زندگی می‌کنیم.",
+      "answer": "for",
+      "distractors": [
+        "since",
+        "ago",
+        "during"
+      ],
+      "level": "A2",
+      "topic": "Prepositions of Time",
+      "tipEn": "Use 'for' with a period of time (ten years); 'since' with a point in time.",
+      "tipFa": "برای مدت زمان از for و برای نقطه شروع از since استفاده کن."
+    },
+    {
+      "id": "cloze_7",
+      "promptEn": "I _____ a really strange dream last night.",
+      "translationFa": "دیشب رؤیای عجیبی دیدم.",
+      "answer": "had",
+      "distractors": [
+        "have",
+        "having",
+        "has"
+      ],
+      "level": "A2",
+      "topic": "Past Simple",
+      "tipEn": "Last night indicates the past, so use 'had'.",
+      "tipFa": "عبارت last night زمان گذشته را نشان می‌دهد پس had می‌آید."
+    },
+    {
+      "id": "cloze_8",
+      "promptEn": "Did you _____ her at the party?",
+      "translationFa": "آیا او را در مهمانی دیدی؟",
+      "answer": "see",
+      "distractors": [
+        "saw",
+        "seen",
+        "seeing"
+      ],
+      "level": "A2",
+      "topic": "Past Simple Questions",
+      "tipEn": "After 'did' always use the base form of the verb.",
+      "tipFa": "بعد از did همیشه فعل پایه استفاده کن."
+    },
+    {
+      "id": "cloze_9",
+      "promptEn": "He is _____ than his brother.",
+      "translationFa": "او از برادرش قدبلندتر است.",
+      "answer": "taller",
+      "distractors": [
+        "tallest",
+        "tall",
+        "more tall"
+      ],
+      "level": "A2",
+      "topic": "Comparatives",
+      "tipEn": "Short adjectives form comparatives with -er.",
+      "tipFa": "صفات کوتاه برای مقایسه er می‌گیرند."
+    },
+    {
+      "id": "cloze_10",
+      "promptEn": "This is _____ interesting book I have ever read.",
+      "translationFa": "این جذاب‌ترین کتابی است که تا حالا خوانده‌ام.",
+      "answer": "the most",
+      "distractors": [
+        "the more",
+        "most",
+        "more"
+      ],
+      "level": "A2",
+      "topic": "Superlatives",
+      "tipEn": "Long adjectives form superlatives with 'the most'.",
+      "tipFa": "صفات طولانی‌تر برای عالی‌ترین با the most ساخته می‌شوند."
+    },
+    {
+      "id": "cloze_11",
+      "promptEn": "You _____ smoke inside the hospital; it is forbidden.",
+      "translationFa": "نباید داخل بیمارستان سیگار بکشی؛ ممنوع است.",
+      "answer": "must not",
+      "distractors": [
+        "do not have to",
+        "need not to",
+        "could not"
+      ],
+      "level": "A2",
+      "topic": "Modal Verbs",
+      "tipEn": "'Must not' expresses prohibition (something is forbidden).",
+      "tipFa": "Must not برای ممنوعیت به کار می‌رود."
+    },
+    {
+      "id": "cloze_12",
+      "promptEn": "She has _____ finished her homework.",
+      "translationFa": "او تازه تکالیفش را تمام کرده است.",
+      "answer": "just",
+      "distractors": [
+        "yet",
+        "ever",
+        "never"
+      ],
+      "level": "A2",
+      "topic": "Adverbs of Time",
+      "tipEn": "'Just' goes between 'has' and the past participle to mean very recently.",
+      "tipFa": "قید just به معنای همین الان بین have/has و فعل سوم می‌آید."
+    },
+    {
+      "id": "cloze_13",
+      "promptEn": "If it rains tomorrow, we _____ at home.",
+      "translationFa": "اگر فردا باران ببارد، در خانه خواهیم ماند.",
+      "answer": "will stay",
+      "distractors": [
+        "stayed",
+        "staying",
+        "would stay"
+      ],
+      "level": "B1",
+      "topic": "First Conditional",
+      "tipEn": "First conditional uses 'will' + base verb in the result clause.",
+      "tipFa": "در شرطی اول در بخش نتیجه از will + فعل پایه استفاده کن."
+    },
+    {
+      "id": "cloze_14",
+      "promptEn": "If I _____ rich, I would buy a boat.",
+      "translationFa": "اگر ثروتمند بودم، یک قایق می‌خریدم.",
+      "answer": "were",
+      "distractors": [
+        "am",
+        "will be",
+        "would be"
+      ],
+      "level": "B1",
+      "topic": "Second Conditional",
+      "tipEn": "Second conditional uses past simple (were) after 'if'.",
+      "tipFa": "در شرطی دوم بعد از if از فعل گذشته (were) استفاده می‌شود."
+    },
+    {
+      "id": "cloze_15",
+      "promptEn": "Look! Somebody _____ my umbrella.",
+      "translationFa": "ببین! یکی چتر من را برداشته است.",
+      "answer": "has taken",
+      "distractors": [
+        "took",
+        "takes",
+        "was taken"
+      ],
+      "level": "B1",
+      "topic": "Present Perfect",
+      "tipEn": "Use present perfect for a past action with a result visible now.",
+      "tipFa": "برای اتفاقی در گذشته که نتیجه‌اش الان قابل مشاهده است از حال کامل استفاده کن."
+    },
+    {
+      "id": "cloze_16",
+      "promptEn": "The cake was made _____ my grandmother.",
+      "translationFa": "کیک را مادربزرگم پخته بود (توسط مادربزرگم ساخته شده).",
+      "answer": "by",
+      "distractors": [
+        "from",
+        "with",
+        "of"
+      ],
+      "level": "B1",
+      "topic": "Passive Voice",
+      "tipEn": "In passive sentences, use 'by' to introduce the agent (the doer).",
+      "tipFa": "در جمله مجهول برای معرفی شخص انجام‌دهنده از by استفاده کن."
+    },
+    {
+      "id": "cloze_17",
+      "promptEn": "I am really looking forward _____ you soon.",
+      "translationFa": "واقعاً مشتاق دیدنت در آینده نزدیک هستم.",
+      "answer": "to seeing",
+      "distractors": [
+        "to see",
+        "for seeing",
+        "see"
+      ],
+      "level": "B1",
+      "topic": "Gerund vs Infinitive",
+      "tipEn": "After 'look forward to', use the -ing form because 'to' is a preposition.",
+      "tipFa": "بعد از look forward to فعل با ing می‌آید."
+    },
+    {
+      "id": "cloze_18",
+      "promptEn": "She is interested _____ ancient history.",
+      "translationFa": "او به تاریخ باستانی علاقه‌مند است.",
+      "answer": "in",
+      "distractors": [
+        "at",
+        "on",
+        "for"
+      ],
+      "level": "B1",
+      "topic": "Dependent Prepositions",
+      "tipEn": "The adjective 'interested' is always followed by 'in'.",
+      "tipFa": "بعد از interested همیشه حرف اضافه in می‌آید."
+    },
+    {
+      "id": "cloze_19",
+      "promptEn": "We should _____ a decision soon.",
+      "translationFa": "باید به زودی یک تصمیم بگیریم.",
+      "answer": "make",
+      "distractors": [
+        "do",
+        "take off",
+        "make up"
+      ],
+      "level": "B1",
+      "topic": "Collocations",
+      "tipEn": "In English we 'make a decision' (not 'do a decision').",
+      "tipFa": "در انگلیسی collocation درست make a decision است نه do a decision."
+    },
+    {
+      "id": "cloze_20",
+      "promptEn": "Can you _____ me a favor?",
+      "translationFa": "می‌توانی یک لطفی به من بکنی؟",
+      "answer": "do",
+      "distractors": [
+        "make",
+        "give",
+        "take"
+      ],
+      "level": "B1",
+      "topic": "Collocations",
+      "tipEn": "We 'do someone a favor' (not 'make a favor').",
+      "tipFa": "ترکیب درست do someone a favor است."
+    },
+    {
+      "id": "cloze_21",
+      "promptEn": "Remember to _____ attention to the teacher.",
+      "translationFa": "به یاد داشته باش به حرف‌های معلم توجه کنی.",
+      "answer": "pay",
+      "distractors": [
+        "give",
+        "do",
+        "put"
+      ],
+      "level": "B1",
+      "topic": "Collocations",
+      "tipEn": "The fixed collocation is 'pay attention to'.",
+      "tipFa": "ترکیب ثابت و رایج pay attention to است."
+    },
+    {
+      "id": "cloze_22",
+      "promptEn": "He is _____ of heights, so he hates flying.",
+      "translationFa": "او از ارتفاعات می‌ترسد، برای همین پرواز کردن را دوست ندارد.",
+      "answer": "afraid",
+      "distractors": [
+        "scared of",
+        "fear",
+        "frighten"
+      ],
+      "level": "B1",
+      "topic": "Prepositions",
+      "tipEn": "The adjective is 'afraid of' (not 'afraid from').",
+      "tipFa": "ترکیب صحیح afraid of است."
+    },
+    {
+      "id": "cloze_23",
+      "promptEn": "The meeting was _____ because the manager was ill.",
+      "translationFa": "جلسه به خاطر بیماری مدیر لغو شد.",
+      "answer": "called off",
+      "distractors": [
+        "called up",
+        "called for",
+        "called in"
+      ],
+      "level": "B1",
+      "topic": "Phrasal Verbs",
+      "tipEn": "'Call off' means to cancel an event.",
+      "tipFa": "Phrasal verb معنی call off یعنی لغو کردن."
+    },
+    {
+      "id": "cloze_24",
+      "promptEn": "You need to _____ on your jacket; it is freezing outside.",
+      "translationFa": "باید کاپشن بپوشی؛ بیرون یخبندان است.",
+      "answer": "put",
+      "distractors": [
+        "take",
+        "get",
+        "turn"
+      ],
+      "level": "B1",
+      "topic": "Phrasal Verbs",
+      "tipEn": "'Put on' means to put clothing on your body.",
+      "tipFa": "Put on یعنی لباس به تن کردن."
+    },
+    {
+      "id": "cloze_25",
+      "promptEn": "You need to _____ off your shoes before entering the house.",
+      "translationFa": "قبل از وارد شدن به خانه باید کفش‌هایت را دربیاوری.",
+      "answer": "take",
+      "distractors": [
+        "put",
+        "get",
+        "turn"
+      ],
+      "level": "B2",
+      "topic": "Phrasal Verbs",
+      "tipEn": "'Take off' your shoes means to remove them from your feet.",
+      "tipFa": "Take off به معنای درآوردن لباس یا کفش است."
+    },
+    {
+      "id": "cloze_26",
+      "promptEn": "If I had known you were coming, I _____ a cake.",
+      "translationFa": "اگر می‌دانستم می‌آیی، کیکی می‌پختم.",
+      "answer": "would have baked",
+      "distractors": [
+        "will bake",
+        "would bake",
+        "baked"
+      ],
+      "level": "B2",
+      "topic": "Third Conditional",
+      "tipEn": "Third conditional result clause: would have + past participle.",
+      "tipFa": "نتیجه در شرطی سوم با would have + فعل سوم ساخته می‌شود."
+    },
+    {
+      "id": "cloze_27",
+      "promptEn": "She suggested _____ to the beach instead of the museum.",
+      "translationFa": "او پیشنهاد کرد به جای موزه به ساحل برویم.",
+      "answer": "going",
+      "distractors": [
+        "to go",
+        "go",
+        "went"
+      ],
+      "level": "B2",
+      "topic": "Gerunds after Verbs",
+      "tipEn": "The verb 'suggest' is followed by a gerund (verb-ing), never to-infinitive.",
+      "tipFa": "بعد از فعل suggest فعل با ing می‌آید نه با to."
+    },
+    {
+      "id": "cloze_28",
+      "promptEn": "I am not used _____ so much spicy food.",
+      "translationFa": "به خوردن غذای این‌قدر تند عادت ندارم.",
+      "answer": "to eating",
+      "distractors": [
+        "to eat",
+        "for eating",
+        "eat"
+      ],
+      "level": "B2",
+      "topic": "Used to vs Be used to",
+      "tipEn": "'Be used to' is followed by a noun or gerund, whereas 'used to do' refers to past habits.",
+      "tipFa": "Be used to با فعل ing می‌آید اما used to با فعل پایه."
+    },
+    {
+      "id": "cloze_29",
+      "promptEn": "By next year, I _____ here for twenty years.",
+      "translationFa": "تا سال آینده بیست سال خواهد شد که اینجا کار می‌کنم.",
+      "answer": "will have worked",
+      "distractors": [
+        "will work",
+        "have worked",
+        "am working"
+      ],
+      "level": "B2",
+      "topic": "Future Perfect",
+      "tipEn": "Future perfect (will have + past participle) shows completion before a future point.",
+      "tipFa": "حال کامل آینده (will have + فعل سوم) برای کاری که قبل از یک زمان آینده تمام شده به کار می‌رود."
+    },
+    {
+      "id": "cloze_30",
+      "promptEn": "The government should invest more _____ renewable energy.",
+      "translationFa": "دولت باید سرمایه‌گذاری بیشتری روی انرژی‌های تجدیدپذیر کند.",
+      "answer": "in",
+      "distractors": [
+        "on",
+        "at",
+        "for"
+      ],
+      "level": "B1",
+      "topic": "Collocations",
+      "tipEn": "We 'invest in' something (a company, technology, or energy).",
+      "tipFa": "Collocation درست invest in چیزی است."
+    },
+    {
+      "id": "cloze_31",
+      "promptEn": "The new policy had a significant impact _____ the economy.",
+      "translationFa": "سیاست جدید تأثیر چشمگیری روی اقتصاد گذاشت.",
+      "answer": "on",
+      "distractors": [
+        "in",
+        "at",
+        "to"
+      ],
+      "level": "B2",
+      "topic": "Collocations",
+      "tipEn": "'Impact' as a noun is followed by 'on'.",
+      "tipFa": "با اسم impact همیشه از on استفاده کن."
+    },
+    {
+      "id": "cloze_32",
+      "promptEn": "We must comply _____ the safety regulations at all times.",
+      "translationFa": "باید در همه زمان‌ها به قوانین ایمنی پایبند باشیم.",
+      "answer": "with",
+      "distractors": [
+        "to",
+        "by",
+        "for"
+      ],
+      "level": "B2",
+      "topic": "Prepositions",
+      "tipEn": "The verb 'comply' is always followed by 'with'.",
+      "tipFa": "فعل comply همیشه با with می‌آید."
+    },
+    {
+      "id": "cloze_33",
+      "promptEn": "She excels _____ playing classical music.",
+      "translationFa": "او در نواختن موسیقی کلاسیک عالی است.",
+      "answer": "at",
+      "distractors": [
+        "in",
+        "on",
+        "with"
+      ],
+      "level": "B2",
+      "topic": "Prepositions",
+      "tipEn": "To 'excel at' something means to be very good at it.",
+      "tipFa": "ترکیب excel at به معنای در چیزی فوق‌العاده خوب بودن است."
+    }
+  ]
+}

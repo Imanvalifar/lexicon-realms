@@ -1,0 +1,41 @@
+import 'package:lexicon_realms/core/error/failures.dart';
+import 'package:lexicon_realms/core/result/result.dart';
+
+import '../../domain/entities/cloze_item.dart';
+import '../../domain/entities/grammar_sentence.dart';
+import '../../domain/entities/realm.dart';
+import '../../domain/entities/stage.dart';
+import '../../domain/entities/word_item.dart';
+import '../../domain/repositories/curriculum_repository.dart';
+import '../datasources/curriculum_local_data_source.dart';
+
+final class CurriculumRepositoryImpl implements CurriculumRepository {
+  CurriculumRepositoryImpl(this._localDataSource);
+
+  final CurriculumLocalDataSource _localDataSource;
+
+  @override
+  Future<Result<List<WordItem>>> getWords() => _guard(() => _localDataSource.loadWords(), 'vocabulary');
+
+  @override
+  Future<Result<List<GrammarSentence>>> getSentences() =>
+      _guard(() => _localDataSource.loadSentences(), 'grammar sentences');
+
+  @override
+  Future<Result<List<ClozeItem>>> getClozeItems() =>
+      _guard(() => _localDataSource.loadClozeItems(), 'cloze items');
+
+  @override
+  Future<Result<List<Realm>>> getRealms() => _guard(() => _localDataSource.loadRealms(), 'realms');
+
+  @override
+  Future<Result<List<Stage>>> getStages() => _guard(() => _localDataSource.loadStages(), 'stages');
+
+  Future<Result<T>> _guard<T>(Future<T> Function() loader, String label) async {
+    try {
+      return Success(await loader());
+    } catch (e) {
+      return ErrorResult(DataLoadFailure('Unable to load $label: $e'));
+    }
+  }
+}

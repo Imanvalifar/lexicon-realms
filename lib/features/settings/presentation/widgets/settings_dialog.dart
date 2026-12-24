@@ -1,0 +1,262 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
+
+Future<void> showAppSettingsDialog(BuildContext context) {
+  final settingsCubit = context.read<SettingsCubit>();
+  final progressionBloc = context.read<ProgressionBloc>();
+
+  return showDialog<void>(
+    context: context,
+    builder: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider<SettingsCubit>.value(value: settingsCubit),
+        BlocProvider<ProgressionBloc>.value(value: progressionBloc),
+      ],
+      child: const SettingsDialog(),
+    ),
+  );
+}
+
+class SettingsDialog extends StatefulWidget {
+  const SettingsDialog({super.key});
+
+  @override
+  State<SettingsDialog> createState() => _SettingsDialogState();
+}
+
+class _SettingsDialogState extends State<SettingsDialog> {
+  late final TextEditingController _nameController;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: context.read<ProgressionBloc>().state.profile.name);
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsCubit>().state;
+    final settingsCubit = context.read<SettingsCubit>();
+    final progression = context.read<ProgressionBloc>();
+
+    return AlertDialog(
+      backgroundColor: AppColors.bgSurface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      title: Row(
+        children: [
+          const Icon(Icons.tune_rounded, color: AppColors.accent),
+          const SizedBox(width: 10),
+          Text(context.l10n.settings, style: const TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700)),
+          const Spacer(),
+          IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.close_rounded, color: AppColors.textSecondary),
+          ),
+        ],
+      ),
+      content: SizedBox(
+        width: 440,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: _nameController,
+                maxLength: 20,
+                style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w700),
+                decoration: InputDecoration(
+                  labelText: context.l10n.heroName,
+                  counterText: '',
+                  filled: true,
+                  fillColor: AppColors.bgElevated,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                  suffixIcon: IconButton(
+                    icon: const Icon(Icons.check_rounded, color: AppColors.success),
+                    onPressed: () {
+                      progression.add(PlayerNameChanged(_nameController.text));
+                      FocusScope.of(context).unfocus();
+                    },
+                  ),
+                ),
+                onSubmitted: (value) => progression.add(PlayerNameChanged(value)),
+              ),
+              const SizedBox(height: 14),
+              _LanguagePicker(
+                value: settings.localeCode,
+                onChanged: settingsCubit.setLocale,
+              ),
+              const SizedBox(height: 12),
+              _SettingSwitch(
+                icon: Icons.volume_up_rounded,
+                title: context.l10n.soundEffects,
+                subtitle: context.l10n.soundEffectsSub,
+                value: settings.sfxEnabled,
+                onChanged: (_) => settingsCubit.toggleSfx(),
+              ),
+              _SettingSwitch(
+                icon: Icons.music_note_rounded,
+                title: context.l10n.backgroundMusic,
+                subtitle: context.l10n.backgroundMusicSub,
+                value: settings.musicEnabled,
+                onChanged: (_) => settingsCubit.toggleMusic(),
+              ),
+              _SettingSwitch(
+                icon: Icons.record_voice_over_rounded,
+                title: context.l10n.pronunciationTts,
+                subtitle: context.l10n.pronunciationTtsSub,
+                value: settings.ttsEnabled,
+                onChanged: (_) => settingsCubit.toggleTts(),
+              ),
+              _SettingSwitch(
+                icon: Icons.translate_rounded,
+                title: context.l10n.persianHints,
+                subtitle: context.l10n.persianHintsSub,
+                value: settings.persianHintsEnabled,
+                onChanged: (_) => settingsCubit.togglePersianHints(),
+              ),
+              const SizedBox(height: 16),
+              JuicyButton(
+                label: context.l10n.done,
+                width: double.infinity,
+                onPressed: () {
+                  progression.add(PlayerNameChanged(_nameController.text));
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguagePicker extends StatelessWidget {
+  const _LanguagePicker({required this.value, required this.onChanged});
+
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final label = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.language_rounded, color: AppColors.accent, size: 22),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            l10n.language,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, fontSize: 15),
+          ),
+        ),
+      ],
+    );
+
+    return Material(
+      color: AppColors.bgElevated.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Stack the picker under the label on narrow phones so neither the
+            // label nor the segmented buttons get squeezed into overflow.
+            final stacked = constraints.maxWidth < 360;
+            final picker = SegmentedButton<String>(
+              segments: [
+                ButtonSegment(
+                  value: 'en',
+                  label: Text(l10n.languageEnglish, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+                ButtonSegment(
+                  value: 'fa',
+                  label: Text(l10n.languagePersian, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              ],
+              selected: {value},
+              onSelectionChanged: (s) => onChanged(s.first),
+              showSelectedIcon: false,
+              expandedInsets: stacked ? EdgeInsets.zero : null,
+              style: const ButtonStyle(
+                visualDensity: VisualDensity.compact,
+                side: WidgetStatePropertyAll(BorderSide.none),
+              ),
+            );
+
+            if (stacked) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  label,
+                  const SizedBox(height: 10),
+                  picker,
+                ],
+              );
+            }
+
+            return Row(
+              children: [
+                Expanded(child: label),
+                const SizedBox(width: 10),
+                picker,
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _SettingSwitch extends StatelessWidget {
+  const _SettingSwitch({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: AppColors.bgElevated.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: SwitchListTile(
+          value: value,
+          onChanged: onChanged,
+          activeThumbColor: AppColors.accent,
+          activeTrackColor: AppColors.accent.withValues(alpha: 0.35),
+          secondary: Icon(icon, color: value ? AppColors.accent : AppColors.textMuted),
+          title: Text(title, style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, fontSize: 15)),
+          subtitle: Text(subtitle, style: const TextStyle(fontFamily: 'Nunito', fontSize: 12, color: AppColors.textMuted)),
+        ),
+      ),
+    );
+  }
+}
