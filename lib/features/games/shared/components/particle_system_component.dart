@@ -25,14 +25,15 @@ class ParticlePoolComponent extends Component {
       _cursor++;
       final angle = _rng.nextDouble() * math.pi * 2;
       final magnitude = (0.35 + _rng.nextDouble() * 0.65) * speed;
+      final life = 0.65 + _rng.nextDouble() * 0.55;
       p
         ..active = true
         ..x = position.x
         ..y = position.y
         ..vx = math.cos(angle) * magnitude
         ..vy = math.sin(angle) * magnitude - 80
-        ..life = 0.7 + _rng.nextDouble() * 0.55
-        ..maxLife = 1.25
+        ..life = life
+        ..maxLife = life
         ..size = 3 + _rng.nextDouble() * 5
         ..gravity = gravity
         ..color = (secondaryColor != null && _rng.nextBool()) ? secondaryColor : color

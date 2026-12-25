@@ -9,6 +9,7 @@ class GameSvgAssets {
   static const String _terrain = '$_root/terrain';
   static const String _rewards = '$_root/rewards';
   static const String _props = '$_root/props';
+  static const String _characters = '$_root/characters';
 
   // Elemental gems
   static const String gemBlue = '$_gems/gem_blue.svg';
@@ -48,4 +49,26 @@ class GameSvgAssets {
   static const String signBoard = '$_props/sign_board.svg';
   static const String skull = '$_props/skull.svg';
   static const String sword = '$_props/sword.svg';
+  static const String chestClosed = '$_props/chest_closed.svg';
+  static const String chestOpen = '$_props/chest_open.svg';
+  static const String magicAnvil = '$_props/magic_anvil.svg';
+  static const String skyCatcher = '$_props/sky_catcher.svg';
+  static const String starCardBack = '$_props/star_card_back.svg';
+
+  // Hot-air balloons
+  static const String balloonCyan = '$_props/balloon_cyan.svg';
+  static const String balloonGold = '$_props/balloon_gold.svg';
+  static const String balloonViolet = '$_props/balloon_violet.svg';
+  static const String balloonEmerald = '$_props/balloon_emerald.svg';
+  static const List<String> balloons = [
+    balloonCyan,
+    balloonGold,
+    balloonViolet,
+    balloonEmerald,
+  ];
+
+  // Characters
+  static const String heroMage = '$_characters/hero_mage.svg';
+  static const String babelBoss = '$_characters/babel_boss.svg';
+  static const String heroRunner = '$_characters/hero_runner.svg';
 }

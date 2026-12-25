@@ -49,16 +49,10 @@ class WorldBackdrop extends Component {
 
   @override
   void render(Canvas canvas) {
-    canvas.save();
-    canvas.scale(layout.width / _designWidth, layout.height / _designHeight);
-    _renderDesign(canvas);
-    canvas.restore();
-  }
-
-  void _renderDesign(Canvas canvas) {
-    const rect = Rect.fromLTWH(0, 0, _designWidth, _designHeight);
-
-    // 1. Sky gradient (adapts to Adult Citadel vs Children Storybook Kingdom)
+    // Draw full-bleed sky gradient in actual layout coordinates first so there
+    // is never any edge gap, then scale the parallax art uniformly (cover)
+    // centered horizontally so moons, stars, and clouds stay circular.
+    final fullRect = Rect.fromLTWH(0, 0, layout.width, layout.height);
     final skyColors = worldMode.isChildren
         ? switch (style) {
             BackdropStyle.woods => [const Color(0xFF0284C7), const Color(0xFF0EA5E9), const Color(0xFF10B981)],
@@ -73,14 +67,30 @@ class WorldBackdrop extends Component {
             BackdropStyle.citadel => [const Color(0xFF1A0824), const Color(0xFF3B1030), const Color(0xFF170720)],
           };
     canvas.drawRect(
-      rect,
+      fullRect,
       Paint()
         ..shader = LinearGradient(
           colors: skyColors,
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-        ).createShader(rect),
+        ).createShader(fullRect),
     );
+
+    final uniformScale = math.max(
+      layout.width / _designWidth,
+      layout.height / _designHeight,
+    );
+    final dx = (layout.width - _designWidth * uniformScale) / 2;
+    final dy = layout.height - _designHeight * uniformScale;
+
+    canvas.save();
+    canvas.translate(dx, dy);
+    canvas.scale(uniformScale, uniformScale);
+    _renderDesign(canvas);
+    canvas.restore();
+  }
+
+  void _renderDesign(Canvas canvas) {
 
     // 2. Nebula glow blobs
     _drawNebula(canvas, const Offset(960, 150), 340, _nebulaColor(style, 0).withValues(alpha: 0.22));

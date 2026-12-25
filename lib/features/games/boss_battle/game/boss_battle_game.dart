@@ -46,10 +46,16 @@ class BossBattleGame extends FlameGame {
   final GameLayout layout;
   final WorldMode worldMode;
 
-  /// World Y of the arena floor where hero and boss stand.
-  double get arenaFloorY => layout.isPortrait ? size.y * 0.58 : 484.0;
-  double get heroX => layout.isPortrait ? size.x * 0.24 : size.x * 0.148;
-  double get bossX => layout.isPortrait ? size.x * 0.76 : size.x * 0.848;
+  /// World Y of the arena floor where hero and boss stand, cleanly below HUD
+  /// and above the 2x2 answer grid.
+  double get arenaFloorY {
+    final answerTop = size.y - (layout.isPortrait ? 216.0 : 206.0);
+    final mid = layout.hudBottomY + (answerTop - layout.hudBottomY) * 0.86;
+    return mid.clamp(layout.hudBottomY + 130.0, answerTop - 16.0);
+  }
+
+  double get heroX => layout.isPortrait ? size.x * 0.24 : size.x * 0.16;
+  double get bossX => layout.isPortrait ? size.x * 0.76 : size.x * 0.84;
   double get actorY => arenaFloorY + 4;
 
   late final ParticlePoolComponent particles;
@@ -64,6 +70,11 @@ class BossBattleGame extends FlameGame {
   bool _roundResolved = false;
   double _turnTimeLeft = 30;
   double _turnTimeTotal = 30;
+  double _screenShake = 0;
+
+  void triggerScreenShake([double strength = 0.45]) {
+    _screenShake = math.max(_screenShake, strength);
+  }
 
   double get turnSecondsLeft => _turnTimeLeft.clamp(0.0, _turnTimeTotal);
   double get turnSecondsTotal => _turnTimeTotal;
@@ -88,6 +99,17 @@ class BossBattleGame extends FlameGame {
   @override
   void update(double dt) {
     super.update(dt);
+
+    if (_screenShake > 0) {
+      _screenShake = (_screenShake - dt * 2.4).clamp(0.0, 1.0);
+      final mag = _screenShake * 12;
+      camera.viewfinder.position = Vector2(
+        math.sin(_screenShake * 70) * mag,
+        math.cos(_screenShake * 55) * mag * 0.6,
+      );
+    } else if (camera.viewfinder.position != Vector2.zero()) {
+      camera.viewfinder.position = Vector2.zero();
+    }
 
     final state = sessionBloc.state;
     boss.hpRatio = state.bossHpRatio;
@@ -146,9 +168,9 @@ class BossBattleGame extends FlameGame {
     final gap = layout.isPortrait ? 16.0 : 40.0;
     final sidePad = layout.isPortrait ? 24.0 : 140.0;
     final btnW = (w - sidePad * 2 - gap) / 2;
-    final btnH = layout.isPortrait ? 82.0 : 74.0;
-    final rowGap = layout.isPortrait ? 18.0 : 18.0;
-    final bottomPad = layout.isPortrait ? 36.0 : 44.0;
+    final btnH = layout.isPortrait ? 78.0 : 72.0;
+    const rowGap = 14.0;
+    final bottomPad = layout.bottomInset + 22.0;
     final row0Y = h - bottomPad - btnH * 2 - rowGap;
     final row1Y = h - bottomPad - btnH;
     final positions = [
@@ -167,7 +189,7 @@ class BossBattleGame extends FlameGame {
         color: const Color(0xFF2E1065),
         borderRadius: 20,
         onPressed: () {
-          if (_buttons.length == 4) onOptionPressed(i);
+          if (i < _buttons.length) onOptionPressed(i);
         },
       );
       _buttons.add(btn);
@@ -219,6 +241,7 @@ class BossBattleGame extends FlameGame {
           arcHeight: -80,
           onArrive: () {
             boss.takeHit();
+            triggerScreenShake(0.45);
             audioService.playSfx(SoundEffect.bossHit, volume: 0.95);
             particles.burst(bossTarget, color: GamePalette.gold, secondaryColor: GamePalette.cyan, count: 52, speed: 460);
             world.add(
@@ -244,6 +267,7 @@ class BossBattleGame extends FlameGame {
           arcHeight: -50,
           onArrive: () {
             hero.takeDamage();
+            triggerScreenShake(0.35);
             audioService.playSfx(SoundEffect.bossHit, volume: 0.7);
             particles.burst(heroTarget, color: GamePalette.coral, count: 34, speed: 340);
             world.add(
@@ -314,9 +338,10 @@ class _TurnTimerBar extends Component {
 
   @override
   void render(Canvas canvas) {
-    final barWidth = game.layout.isPortrait ? game.size.x * 0.6 : 600.0;
+    final barWidth = game.layout.isPortrait ? game.size.x * 0.54 : 520.0;
     final left = (game.size.x - barWidth) / 2;
-    final top = game.layout.isPortrait ? game.arenaFloorY - 70 : 288.0;
+    // Place timer bar cleanly just below HUD, above the characters.
+    final top = game.layout.hudBottomY + 12;
     final rect = RRect.fromRectAndRadius(Rect.fromLTWH(left, top, barWidth, 12), const Radius.circular(6));
     canvas.drawRRect(rect, Paint()..color = const Color(0xFF1E1B4B).withValues(alpha: 0.85));
     final ratio = game.turnProgressRatio;

@@ -59,12 +59,13 @@ class RuneBridgeGame extends FlameGame {
   double _time = 0;
 
   /// World Y of the bridge deck, derived from the responsive layout.
-  double get bridgeY => layout.hudBottomY + (layout.groundY - layout.hudBottomY) * 0.52;
+  double get bridgeY =>
+      layout.hudBottomY + layout.playHeight * (layout.isPortrait ? 0.36 : 0.40);
 
-  double get heroStartX => layout.padX * 0.55;
-  double get heroEndX => size.x - layout.padX * 0.55;
-  double get bridgeStartX => size.x * 0.178;
-  double get bridgeEndX => size.x * 0.822;
+  double get heroStartX => layout.isPortrait ? 52.0 : layout.padX * 0.65;
+  double get heroEndX => size.x - (layout.isPortrait ? 52.0 : layout.padX * 0.65);
+  double get bridgeStartX => layout.isPortrait ? 104.0 : size.x * 0.16;
+  double get bridgeEndX => layout.isPortrait ? size.x - 104.0 : size.x * 0.84;
 
   @override
   Future<void> onLoad() async {
@@ -85,28 +86,31 @@ class RuneBridgeGame extends FlameGame {
     _time += dt;
 
     final state = sessionBloc.state;
-    if (state.phase == SessionPhase.playing) {
-      if (_loadedIndex != state.currentIndex) {
-        _setupChallenge(state.currentChallenge);
+    if (state.phase == SessionPhase.playing && _loadedIndex != state.currentIndex) {
+      _setupChallenge(state.currentChallenge);
+    }
+
+    // Keep hero crossing animation running through feedback/won phases!
+    if (hero.isWalking &&
+        (state.phase == SessionPhase.playing ||
+            state.phase == SessionPhase.feedback ||
+            state.phase == SessionPhase.won)) {
+      hero.position.x += 760 * dt;
+      if (hero.position.x >= heroEndX) {
+        hero.position.x = heroEndX;
+        hero.isWalking = false;
+        particles.burst(Vector2(heroEndX, bridgeY - 36), color: GamePalette.gold, count: 40, speed: 380);
+      } else {
+        particles.burst(
+          hero.position - Vector2(0, 30),
+          color: GamePalette.cyan,
+          count: 1,
+          speed: 70,
+          gravity: 20,
+        );
       }
-      if (hero.isWalking) {
-        hero.position.x += 860 * dt;
-        if (hero.position.x >= heroEndX) {
-          hero.position.x = heroEndX;
-          hero.isWalking = false;
-          particles.burst(Vector2(heroEndX, bridgeY - 36), color: GamePalette.gold, count: 40, speed: 380);
-        } else {
-          particles.burst(
-            hero.position - Vector2(0, 30),
-            color: GamePalette.cyan,
-            count: 1,
-            speed: 70,
-            gravity: 20,
-          );
-        }
-      } else if (!bridgeConfirmed && hero.position.x != heroStartX) {
-        hero.position = Vector2(heroStartX, bridgeY + 40);
-      }
+    } else if (state.phase == SessionPhase.playing && !bridgeConfirmed && hero.position.x != heroStartX) {
+      hero.position = Vector2(heroStartX, bridgeY + 40);
     }
   }
 
@@ -239,6 +243,9 @@ class RuneBridgeGame extends FlameGame {
       ..addAll(List.filled(_slotCenters.length - nonNull.length, null));
     for (var i = 0; i < nonNull.length; i++) {
       nonNull[i].targetPosition.setFrom(_slotCenters[i]);
+      final naturalW = WordRune.measureTileWidth(nonNull[i].word, nonNull[i].fontSize);
+      final slotScale = (_slotWidths[i] / naturalW).clamp(0.55, 1.0);
+      nonNull[i].scale.setAll(slotScale);
     }
   }
 
@@ -301,7 +308,7 @@ class RuneBridgeGame extends FlameGame {
     final target = sessionBloc.state.currentChallenge?.correctAnswer.split(' ') ?? [];
     for (var i = 0; i < target.length; i++) {
       final placedWord = i < _placed.length ? _placed[i]?.word : null;
-      if (placedWord != target[i]) {
+      if (placedWord?.toLowerCase() != target[i].toLowerCase()) {
         if (placedWord != null) {
           final wrong = _placed.removeAt(i)!;
           wrong.isPlaced = false;
@@ -312,7 +319,7 @@ class RuneBridgeGame extends FlameGame {
           return useHint();
         }
         for (final r in _bankRunes) {
-          if (!r.isPlaced && !r.falling && r.word == target[i]) {
+          if (!r.isPlaced && !r.falling && r.word.toLowerCase() == target[i].toLowerCase()) {
             sessionBloc.add(const HintUsed());
             onRuneTapped(r);
             return;
@@ -334,77 +341,84 @@ class BridgeScenery extends Component {
   void render(Canvas canvas) {
     final w = game.size.x;
     final h = game.size.y;
-    canvas.save();
-    canvas.scale(w / 1280, h / 720);
-    _renderStaticScenery(canvas);
-    canvas.restore();
-    _renderBridgeOverlay(canvas);
-  }
+    final deckY = game.bridgeY + 34;
+    final leftEdge = game.bridgeStartX - 10;
+    final rightEdge = game.bridgeEndX + 10;
 
-  void _renderStaticScenery(Canvas canvas) {
+    // Nebula river at bottom
+    final riverTop = h - 54;
     final riverPaint = Paint()
       ..color = Color.lerp(
         const Color(0xFF4C1D95),
         const Color(0xFF7C3AED),
         (math.sin(game._time * 1.5) + 1) / 2,
-      )!.withValues(alpha: 0.32);
-    canvas.drawRect(const Rect.fromLTWH(180, 668, 920, 52), riverPaint);
+      )!.withValues(alpha: 0.36);
+    canvas.drawRect(Rect.fromLTWH(0, riverTop, w, 54), riverPaint);
     for (var i = 0; i < 14; i++) {
-      final fx = 210.0 + ((i * 73 + game._time * 60) % 860);
-      final fy = 682 + math.sin(game._time * 2 + i) * 12;
-      canvas.drawCircle(Offset(fx, fy), 3, Paint()..color = const Color(0xFFC4B5FD).withValues(alpha: 0.55));
+      final fx = ((i * 89 + game._time * 60) % w);
+      final fy = riverTop + 18 + math.sin(game._time * 2 + i) * 10;
+      canvas.drawCircle(
+        Offset(fx, fy),
+        3,
+        Paint()..color = const Color(0xFFC4B5FD).withValues(alpha: 0.55),
+      );
     }
 
+    // Left & right cliffs aligned directly to deckY (zero aspect distortion)
     final cliffPaint = Paint()..color = const Color(0xFF1E1B4B);
     canvas.drawPath(
       Path()
-        ..moveTo(0, 470)
-        ..lineTo(214, 470)
-        ..lineTo(196, 560)
-        ..lineTo(150, 625)
-        ..lineTo(90, 720)
-        ..lineTo(0, 720)
+        ..moveTo(0, deckY)
+        ..lineTo(leftEdge, deckY)
+        ..lineTo(leftEdge - 16, deckY + 90)
+        ..lineTo(leftEdge - 50, h)
+        ..lineTo(0, h)
         ..close(),
       cliffPaint,
     );
     canvas.drawPath(
       Path()
-        ..moveTo(1066, 470)
-        ..lineTo(1280, 470)
-        ..lineTo(1280, 720)
-        ..lineTo(1190, 720)
-        ..lineTo(1130, 620)
-        ..lineTo(1084, 560)
+        ..moveTo(rightEdge, deckY)
+        ..lineTo(w, deckY)
+        ..lineTo(w, h)
+        ..lineTo(rightEdge + 50, h)
+        ..lineTo(rightEdge + 16, deckY + 90)
         ..close(),
       cliffPaint,
     );
 
+    // Emerald turf caps
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(0, 464, 216, 14), const Radius.circular(7)),
+      RRect.fromRectAndRadius(Rect.fromLTWH(0, deckY - 6, leftEdge + 2, 14), const Radius.circular(7)),
       Paint()..color = const Color(0xFF10B981),
     );
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(1064, 464, 216, 14), const Radius.circular(7)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(rightEdge - 2, deckY - 6, w - rightEdge + 2, 14),
+        const Radius.circular(7),
+      ),
       Paint()..color = const Color(0xFF10B981),
     );
 
-    const portalCenter = Offset(1185, 396);
-    canvas.drawCircle(portalCenter, 64, Paint()..color = const Color(0xFF22D3EE).withValues(alpha: 0.12));
+    // Circular glowing portal on right cliff (true aspect ratio)
+    final portalCenter = Offset(game.heroEndX, deckY - 68);
+    canvas.drawCircle(portalCenter, 58, Paint()..color = const Color(0xFF22D3EE).withValues(alpha: 0.14));
     canvas.drawCircle(
       portalCenter,
-      44 + math.sin(game._time * 3) * 3,
+      40 + math.sin(game._time * 3) * 3,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            Colors.white.withValues(alpha: 0.9),
+            Colors.white.withValues(alpha: 0.92),
             const Color(0xFF22D3EE).withValues(alpha: 0.85),
             const Color(0xFF4F46E5).withValues(alpha: 0.4),
             Colors.transparent,
           ],
           stops: const [0, 0.45, 0.8, 1],
-        ).createShader(Rect.fromCircle(center: portalCenter, radius: 50)),
+        ).createShader(Rect.fromCircle(center: portalCenter, radius: 46)),
     );
 
+    _renderBridgeOverlay(canvas);
   }
 
   void _renderBridgeOverlay(Canvas canvas) {

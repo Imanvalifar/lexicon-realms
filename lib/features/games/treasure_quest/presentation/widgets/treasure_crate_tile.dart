@@ -28,9 +28,8 @@ class TreasureCrateTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final gemAsset = GameSvgAssets.gems[index % GameSvgAssets.gems.length];
     final crateAsset = switch (revealState) {
-      CrateRevealState.idle =>
-        index.isEven ? GameSvgAssets.crateMystery : GameSvgAssets.crateWood,
-      CrateRevealState.correct => gemAsset,
+      CrateRevealState.idle => GameSvgAssets.chestClosed,
+      CrateRevealState.correct => GameSvgAssets.chestOpen,
       CrateRevealState.wrong => GameSvgAssets.crateDanger,
     };
 
@@ -56,7 +55,7 @@ class TreasureCrateTile extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutBack,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(22),
@@ -77,45 +76,40 @@ class TreasureCrateTile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                AnimatedScale(
-                  scale: revealState == CrateRevealState.correct ? 1.18 : 1.0,
-                  duration: const Duration(milliseconds: 240),
-                  child: SvgAsset(crateAsset, width: 64, height: 64),
-                ),
-                if (revealState == CrateRevealState.correct)
-                  const Positioned(
-                    top: -8,
-                    right: -14,
-                    child: SvgAsset(GameSvgAssets.coin, width: 26, height: 26),
-                  ),
-                if (revealState == CrateRevealState.wrong)
-                  const Positioned(
-                    top: -6,
-                    right: -12,
-                    child: SvgAsset(GameSvgAssets.skull, width: 24, height: 24),
-                  ),
-                if (revealState == CrateRevealState.idle)
-                  Positioned(
-                    bottom: -2,
-                    right: -12,
-                    child: SvgAsset(
-                      worldMode.isChildren
-                          ? GameSvgAssets.star
-                          : GameSvgAssets.sword,
-                      width: 24,
-                      height: 24,
+            Expanded(
+              child: Center(
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.center,
+                  children: [
+                    AnimatedScale(
+                      scale: revealState == CrateRevealState.correct ? 1.16 : 1.0,
+                      duration: const Duration(milliseconds: 240),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: SvgAsset(crateAsset, width: 68, height: 64),
+                      ),
                     ),
-                  ),
-              ],
+                    if (revealState == CrateRevealState.correct)
+                      Positioned(
+                        top: -8,
+                        right: -14,
+                        child: SvgAsset(gemAsset, width: 28, height: 28),
+                      ),
+                    if (revealState == CrateRevealState.wrong)
+                      const Positioned(
+                        top: -6,
+                        right: -12,
+                        child: SvgAsset(GameSvgAssets.skull, width: 24, height: 24),
+                      ),
+                  ],
+                ),
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(12),
@@ -127,7 +121,7 @@ class TreasureCrateTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontFamily: 'Fredoka',
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 
 class StarMatchCardTile extends StatelessWidget {
   const StarMatchCardTile({
@@ -10,6 +12,7 @@ class StarMatchCardTile extends StatelessWidget {
     required this.isRevealed,
     required this.isMatched,
     required this.isError,
+    required this.isHinted,
     required this.accentColor,
     required this.onTap,
   });
@@ -18,6 +21,7 @@ class StarMatchCardTile extends StatelessWidget {
   final bool isRevealed;
   final bool isMatched;
   final bool isError;
+  final bool isHinted;
   final Color accentColor;
   final VoidCallback onTap;
 
@@ -53,9 +57,9 @@ class StarMatchCardTile extends StatelessWidget {
                 color: isBack
                     ? null
                     : isMatched
-                        ? palette.success.withValues(alpha: 0.22)
+                        ? palette.success.withValues(alpha: 0.24)
                         : isError
-                            ? palette.danger.withValues(alpha: 0.22)
+                            ? palette.danger.withValues(alpha: 0.24)
                             : palette.bgSurface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
@@ -63,35 +67,41 @@ class StarMatchCardTile extends StatelessWidget {
                       ? palette.success
                       : isError
                           ? palette.danger
-                          : isBack
-                              ? Colors.white.withValues(alpha: 0.4)
-                              : accentColor,
-                  width: 2,
+                          : isHinted
+                              ? const Color(0xFFFBBF24)
+                              : isBack
+                                  ? Colors.white.withValues(alpha: 0.45)
+                                  : accentColor,
+                  width: isHinted || isMatched || isError ? 2.6 : 1.8,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: accentColor.withValues(alpha: 0.2),
-                    blurRadius: 10,
+                    color: (isHinted ? const Color(0xFFFBBF24) : accentColor)
+                        .withValues(alpha: isHinted ? 0.48 : 0.22),
+                    blurRadius: isHinted ? 18 : 10,
                     offset: const Offset(0, 4),
                   ),
                 ],
               ),
               alignment: Alignment.center,
               child: isBack
-                  ? const Icon(Icons.star_rounded, color: Colors.white, size: 36)
+                  ? const SvgAsset(GameSvgAssets.starCardBack, width: 58, height: 58)
                   : Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.rotationY(math.pi),
-                      child: Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: label.length > 14 ? 14 : 18,
-                          fontWeight: FontWeight.w700,
-                          color: isMatched ? palette.success : palette.textPrimary,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: label.length > 14 ? 15 : 19,
+                            fontWeight: FontWeight.w700,
+                            color: isMatched ? palette.success : palette.textPrimary,
+                          ),
                         ),
                       ),
                     ),

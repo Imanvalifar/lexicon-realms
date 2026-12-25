@@ -64,16 +64,24 @@ class LetterCrystal extends PositionComponent
   }
 
   @override
+  bool containsLocalPoint(Vector2 point) {
+    if (isConsumed) return false;
+    return super.containsLocalPoint(point);
+  }
+
+  @override
   void onTapDown(TapDownEvent event) {
+    if (isConsumed) return;
     if (game.sessionBloc.state.phase != SessionPhase.playing) return;
     game.onCrystalTapped(this);
   }
 
   @override
   void render(Canvas canvas) {
+    if (isConsumed) return;
     final w = size.x;
     final h = size.y;
-    final alpha = isConsumed ? 0.25 : 1.0;
+    const alpha = 1.0;
     final center = Offset(w / 2, h / 2);
 
     // Faceted hexagonal gem silhouette

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
@@ -13,17 +14,24 @@ import 'package:lexicon_realms/features/session/presentation/bloc/game_session_s
 import 'star_match_card_tile.dart';
 
 /// Interactive Starlight Memory Match board driven by [GameSessionBloc].
+///
+/// Cards briefly preview face-up for 1.3s at the start of each round so the
+/// player genuinely memorizes where the target word is before flipping!
 class StarMatchBoard extends StatefulWidget {
   const StarMatchBoard({
     super.key,
     required this.sessionBloc,
     required this.audioService,
     required this.speechService,
+    this.topClearance = 210,
+    this.hintTrigger,
   });
 
   final GameSessionBloc sessionBloc;
   final AudioService audioService;
   final SpeechService speechService;
+  final double topClearance;
+  final ValueListenable<int>? hintTrigger;
 
   @override
   State<StarMatchBoard> createState() => _StarMatchBoardState();
@@ -35,20 +43,86 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
   final Set<int> _revealed = {};
   int? _matchedIndex;
   int? _errorIndex;
+  int? _hintedIndex;
   bool _locked = false;
+  bool _previewing = false;
+  Timer? _previewTimer;
+  Timer? _wrongTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.hintTrigger?.addListener(_onHintTriggered);
+  }
+
+  @override
+  void didUpdateWidget(covariant StarMatchBoard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.hintTrigger != widget.hintTrigger) {
+      oldWidget.hintTrigger?.removeListener(_onHintTriggered);
+      widget.hintTrigger?.addListener(_onHintTriggered);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.hintTrigger?.removeListener(_onHintTriggered);
+    _previewTimer?.cancel();
+    _wrongTimer?.cancel();
+    super.dispose();
+  }
+
+  void _onHintTriggered() {
+    final state = widget.sessionBloc.state;
+    if (state.phase != SessionPhase.playing || _locked) return;
+    final challenge = state.currentChallenge;
+    if (challenge == null) return;
+    final idx = _options.indexOf(challenge.correctAnswer);
+    if (idx < 0) return;
+    setState(() {
+      _hintedIndex = idx;
+      _revealed.add(idx);
+    });
+    widget.sessionBloc.add(const HintUsed());
+    widget.audioService.playSfx(SoundEffect.coin);
+    if (challenge.spokenText.isNotEmpty) {
+      unawaited(widget.speechService.speak(challenge.spokenText));
+    }
+  }
 
   void _syncChallenge(GameSessionState state, Challenge challenge) {
     if (_loadedIndex == state.currentIndex) return;
     _loadedIndex = state.currentIndex;
     _options = challenge.options;
-    _revealed.clear();
     _matchedIndex = null;
     _errorIndex = null;
+    _hintedIndex = null;
     _locked = false;
+    _previewTimer?.cancel();
+    _wrongTimer?.cancel();
+
+    // Brief memory preview: show all cards face-up for 1.3s when playing starts.
+    _revealed
+      ..clear()
+      ..addAll(List.generate(_options.length, (i) => i));
+    _previewing = true;
+    _previewTimer = Timer(const Duration(milliseconds: 1300), () {
+      if (!mounted) return;
+      setState(() {
+        _previewing = false;
+        _revealed.clear();
+        if (_hintedIndex != null) _revealed.add(_hintedIndex!);
+      });
+    });
   }
 
-  void _onCardTap(int index, Challenge challenge) {
-    if (_locked || _matchedIndex != null) return;
+  void _onCardTap(GameSessionState state, int index, Challenge challenge) {
+    if (state.phase != SessionPhase.playing ||
+        _previewing ||
+        _locked ||
+        _matchedIndex != null) {
+      return;
+    }
     final selected = _options[index];
     widget.audioService.playSfx(SoundEffect.tap);
 
@@ -66,16 +140,19 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
       _locked = true;
       setState(() => _errorIndex = index);
       widget.audioService.playSfx(SoundEffect.wrong);
-      Future<void>.delayed(const Duration(milliseconds: 520), () {
+      _wrongTimer?.cancel();
+      _wrongTimer = Timer(const Duration(milliseconds: 450), () {
         if (!mounted) return;
         setState(() {
           _revealed.remove(index);
           _errorIndex = null;
           _locked = false;
         });
-        widget.sessionBloc.add(
-          AnswerSubmitted(isCorrect: false, userAnswer: selected),
-        );
+        if (widget.sessionBloc.state.phase == SessionPhase.playing) {
+          widget.sessionBloc.add(
+            AnswerSubmitted(isCorrect: false, userAnswer: selected),
+          );
+        }
       });
     }
   }
@@ -90,7 +167,9 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
         if (state.phase == SessionPhase.loading || challenge == null) {
           return const SizedBox.shrink();
         }
-        _syncChallenge(state, challenge);
+        if (state.phase == SessionPhase.playing) {
+          _syncChallenge(state, challenge);
+        }
         const cardColors = [
           Color(0xFFF59E0B),
           Color(0xFF0EA5E9),
@@ -100,28 +179,45 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
 
         return Container(
           decoration: BoxDecoration(gradient: palette.backgroundGradient),
-          padding: const EdgeInsets.fromLTRB(20, 148, 20, 24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: _options.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 1.35,
-                ),
-                itemBuilder: (context, i) {
-                  return StarMatchCardTile(
-                    label: _options[i],
-                    isRevealed: _revealed.contains(i),
-                    isMatched: _matchedIndex == i,
-                    isError: _errorIndex == i,
-                    accentColor: cardColors[i % cardColors.length],
-                    onTap: () => _onCardTap(i, challenge),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(18, widget.topClearance + 8, 18, 18),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final compact = constraints.maxHeight < 280;
+                  final cols = compact && _options.length > 2
+                      ? _options.length.clamp(2, 4)
+                      : 2;
+                  final aspect = compact ? 1.45 : 1.38;
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: compact ? 760 : 520,
+                      ),
+                      child: GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: _options.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: cols,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          childAspectRatio: aspect,
+                        ),
+                        itemBuilder: (context, i) {
+                          return StarMatchCardTile(
+                            label: _options[i],
+                            isRevealed: _revealed.contains(i),
+                            isMatched: _matchedIndex == i,
+                            isError: _errorIndex == i,
+                            isHinted: _hintedIndex == i,
+                            accentColor: cardColors[i % cardColors.length],
+                            onTap: () => _onCardTap(state, i, challenge),
+                          );
+                        },
+                      ),
+                    ),
                   );
                 },
               ),

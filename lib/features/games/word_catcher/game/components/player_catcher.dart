@@ -4,33 +4,39 @@ import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/features/games/shared/components/flame_svg_renderer.dart';
 
 import '../word_catcher_game.dart';
 
-/// The player's enchanted spirit catcher, gliding across the woods floor.
+/// The player's enchanted winged sky-skiff catcher, gliding across the floor.
 class PlayerCatcher extends PositionComponent
     with HasGameReference<WordCatcherGame>, CollisionCallbacks {
   PlayerCatcher()
       : super(
-          size: Vector2(220, 110),
+          size: Vector2(210, 108),
           anchor: Anchor.center,
           priority: 20,
         );
+
+  final FlameSvgRenderer _skiffSvg = FlameSvgRenderer(GameSvgAssets.skyCatcher);
 
   double targetX = 640;
   int keyboardDirection = 0;
   double _time = 0;
   double _happyPulse = 0;
+  double _tiltAngle = 0;
 
-  void celebrate() => _happyPulse = 0.45;
+  void celebrate() => _happyPulse = 0.55;
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
+    await _skiffSvg.load();
     add(
       RectangleHitbox(
-        size: Vector2(size.x * 0.78, size.y * 0.52),
-        position: Vector2(size.x * 0.11, size.y * 0.2),
+        size: Vector2(size.x * 0.80, size.y * 0.56),
+        position: Vector2(size.x * 0.10, size.y * 0.22),
         collisionType: CollisionType.active,
       ),
     );
@@ -43,37 +49,48 @@ class PlayerCatcher extends PositionComponent
     if (_happyPulse > 0) _happyPulse = (_happyPulse - dt).clamp(0.0, 1.0);
 
     if (keyboardDirection != 0) {
-      targetX += keyboardDirection * 720 * dt;
+      targetX += keyboardDirection * 760 * dt;
     }
-    targetX = targetX.clamp(size.x * 0.6, game.size.x - size.x * 0.6);
-    // Smooth exponential follow for weighty, tactile feel
-    final factor = 1 - math.exp(-dt * 16);
+    targetX = targetX.clamp(size.x * 0.55, game.size.x - size.x * 0.55);
+    final prevX = position.x;
+    final factor = 1 - math.exp(-dt * 18);
     position.x += (targetX - position.x) * factor;
-    position.y = game.size.y - 72 + math.sin(_time * 3.4) * 3;
+    final vx = dt > 0 ? (position.x - prevX) / dt : 0.0;
+    final desiredTilt = (vx / 1400).clamp(-0.18, 0.18);
+    _tiltAngle += (desiredTilt - _tiltAngle) * (dt * 14).clamp(0.0, 1.0);
+    angle = _tiltAngle;
+    position.y = game.layout.groundY + math.sin(_time * 3.4) * 3.5;
   }
 
   @override
   void render(Canvas canvas) {
     final cx = size.x / 2;
-    final cy = size.y / 2 + 6;
+    final cy = size.y / 2 + 4;
     final bob = math.sin(_time * 4) * 2;
 
     // Ground shadow
     canvas.drawOval(
-      Rect.fromCenter(center: Offset(cx, size.y - 6), width: 170, height: 22),
+      Rect.fromCenter(center: Offset(cx, size.y - 4), width: 164, height: 20),
       Paint()..color = const Color(0xFF000000).withValues(alpha: 0.35),
     );
 
     // Catching energy field (glowing arc above rim)
-    final fieldRect = Rect.fromCenter(center: Offset(cx, cy - 16 + bob), width: 188, height: 110);
+    final fieldRect = Rect.fromCenter(
+      center: Offset(cx, cy - 16 + bob),
+      width: 176,
+      height: 102,
+    );
     canvas.drawArc(
       fieldRect,
       math.pi,
       math.pi,
       false,
       Paint()
-        ..color = Color.lerp(const Color(0xFF22D3EE), const Color(0xFF10B981), _happyPulse)!
-            .withValues(alpha: 0.18 + (_happyPulse > 0 ? 0.25 : 0))
+        ..color = Color.lerp(
+          const Color(0xFF22D3EE),
+          const Color(0xFF10B981),
+          _happyPulse,
+        )!.withValues(alpha: 0.20 + (_happyPulse > 0 ? 0.28 : 0))
         ..style = PaintingStyle.fill,
     );
     canvas.drawArc(
@@ -82,75 +99,34 @@ class PlayerCatcher extends PositionComponent
       math.pi,
       false,
       Paint()
-        ..color = const Color(0xFF67E8F9).withValues(alpha: 0.75)
+        ..color = const Color(0xFF67E8F9).withValues(alpha: 0.8)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
 
-    // Side wings / leaf fins
-    final wingPaint = Paint()..color = const Color(0xFF34D399);
-    for (final dir in [-1.0, 1.0]) {
-      final flap = math.sin(_time * 6) * 5;
-      final path = Path()
-        ..moveTo(cx + dir * 52, cy + 8)
-        ..quadraticBezierTo(
-          cx + dir * 112,
-          cy - 24 + flap,
-          cx + dir * 124,
-          cy - 8 + flap,
-        )
-        ..quadraticBezierTo(
-          cx + dir * 92,
-          cy + 22,
-          cx + dir * 56,
-          cy + 24,
-        )
-        ..close();
-      canvas.drawPath(path, wingPaint);
-      canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0xFFA7F3D0));
+    if (_skiffSvg.isLoaded) {
+      _skiffSvg.paint(
+        canvas,
+        Rect.fromCenter(center: Offset(cx, cy + 8), width: size.x * 0.96, height: size.y * 0.84),
+      );
+      return;
     }
 
-    // Bowl body (enchanted golden-purple vessel)
+    // Fallback procedural skiff for unit tests without asset bundle
     final bowlR = RRect.fromRectAndCorners(
-      Rect.fromCenter(center: Offset(cx, cy + 14), width: 156, height: 66),
-      bottomLeft: const Radius.circular(48),
-      bottomRight: const Radius.circular(48),
+      Rect.fromCenter(center: Offset(cx, cy + 14), width: 156, height: 60),
+      bottomLeft: const Radius.circular(42),
+      bottomRight: const Radius.circular(42),
       topLeft: const Radius.circular(12),
       topRight: const Radius.circular(12),
     );
-    final bodyPaint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFF7C3AED), Color(0xFF4C1D95)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ).createShader(bowlR.outerRect);
-    canvas.drawRRect(bowlR, bodyPaint);
-    canvas.drawRRect(
-      bowlR,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = const Color(0xFFC4B5FD).withValues(alpha: 0.85),
-    );
-
-    // Golden rim
+    canvas.drawRRect(bowlR, Paint()..color = const Color(0xFF7C3AED));
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(cx, cy - 14), width: 168, height: 20),
-        const Radius.circular(10),
+        Rect.fromCenter(center: Offset(cx, cy - 12), width: 164, height: 16),
+        const Radius.circular(8),
       ),
       Paint()..color = const Color(0xFFFBBF24),
     );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(cx, cy - 16), width: 160, height: 12),
-        const Radius.circular(6),
-      ),
-      Paint()..color = const Color(0xFFFDE68A),
-    );
-
-    // Glowing gem emblem on front
-    canvas.drawCircle(Offset(cx, cy + 20), 13, Paint()..color = const Color(0xFF22D3EE));
-    canvas.drawCircle(Offset(cx - 3, cy + 17), 5, Paint()..color = Colors.white.withValues(alpha: 0.85));
   }
 }

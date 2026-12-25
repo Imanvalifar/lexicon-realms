@@ -57,11 +57,21 @@ class SpellForgeGame extends FlameGame {
   double _errorFlash = 0;
   double _successGlow = 0;
 
-  /// World Y for the anvil slots, sitting below the Flutter HUD prompt card.
-  double hudBottomForForge(double h) => h * (layout.isPortrait ? 0.42 : 0.41);
+  /// World Y for the anvil slots, sitting cleanly below the Flutter HUD.
+  double hudBottomForForge(double h) =>
+      (layout.hudBottomY + (layout.isPortrait ? 86.0 : 68.0))
+          .clamp(220.0, h * 0.56);
 
   double get forgeShakeOffset => _shakeTime > 0 ? math.sin(_shakeTime * 65) * 18 * _shakeTime : 0;
   double get forgeErrorFlash => _errorFlash;
+  double get forgeSuccessGlow => _successGlow;
+
+  /// Dynamic slot size so even 10+ letter words fit without overlapping.
+  double get slotWidth {
+    final len = math.max(1, _slotCenters.length);
+    final maxAllowed = (size.x - 100) / len - 8;
+    return maxAllowed.clamp(48.0, 84.0);
+  }
 
   /// Slot centers in game-world coordinates.
   List<Vector2> get slotCenters => List.unmodifiable(_slotCenters);
@@ -114,13 +124,10 @@ class SpellForgeGame extends FlameGame {
     final w = size.x;
     final h = size.y;
     final answerLen = challenge.correctAnswer.length;
-    final baseSlotSpacing = answerLen >= 10 ? 92.0 : 104.0;
-    // Keep slots inside the usable width even on narrow portrait screens.
-    final slotSpacing = (answerLen > 1)
-        ? math.min(baseSlotSpacing, (w - 120) / (answerLen - 1))
-        : baseSlotSpacing;
-    final totalWidth = (answerLen - 1) * slotSpacing + 86;
-    final startX = (w - totalWidth) / 2 + 43;
+    final maxSlotStep = answerLen > 1 ? (w - 110) / (answerLen - 1) : 104.0;
+    final slotSpacing = math.min(answerLen >= 9 ? 88.0 : 102.0, maxSlotStep);
+    final halfSpan = (answerLen - 1) * slotSpacing / 2;
+    final startX = w / 2 - halfSpan;
     final slotY = hudBottomForForge(h);
 
     for (var i = 0; i < answerLen; i++) {
@@ -128,14 +135,15 @@ class SpellForgeGame extends FlameGame {
       _slotCenters.add(Vector2(startX + i * slotSpacing, slotY));
     }
 
-    // Arrange letter crystals into 1 or 2 neat centered rows in the lower area
+    // Arrange letter crystals into 1 or 2 neat centered rows below the anvil.
     final letters = [...challenge.options];
     final n = letters.length;
-    final twoRows = n > 8;
+    final twoRows = n > 7 || (layout.isPortrait && n > 5);
     final rowCounts = twoRows ? [(n / 2).ceil(), n - (n / 2).ceil()] : [n];
     var letterIdx = 0;
-    final poolAreaTop = slotY + 120;
-    final poolAreaHeight = math.max(180.0, h - poolAreaTop - 90);
+    final poolAreaTop = slotY + 134;
+    final poolBottom = h - layout.bottomInset - 28;
+    final poolAreaHeight = math.max(150.0, poolBottom - poolAreaTop);
 
     for (var r = 0; r < rowCounts.length; r++) {
       final countInRow = rowCounts[r];
@@ -143,11 +151,11 @@ class SpellForgeGame extends FlameGame {
       final spacing = countInRow > 1
           ? math.min(baseSpacing, (w - 120) / (countInRow - 1))
           : baseSpacing;
-      final rowWidth = (countInRow - 1) * spacing + 92;
-      final rowStart = (w - rowWidth) / 2 + 46;
+      final rowStart = w / 2 - (countInRow - 1) * spacing / 2;
       final rowY = rowCounts.length == 1
-          ? poolAreaTop + poolAreaHeight * 0.5
+          ? poolAreaTop + poolAreaHeight * 0.45
           : poolAreaTop + poolAreaHeight * (r == 0 ? 0.28 : 0.72);
+      final crystalScale = countInRow > 6 ? (spacing / 104.0).clamp(0.72, 1.0) : 1.0;
 
       for (var c = 0; c < countInRow; c++) {
         final ch = letterIdx < letters.length ? letters[letterIdx] : '';
@@ -157,7 +165,7 @@ class SpellForgeGame extends FlameGame {
           homePosition: home.clone(),
           char: ch,
           crystalColor: _gemColors[(letterIdx + r) % _gemColors.length],
-        );
+        )..scale.setAll(crystalScale);
         _homePositions[crystal] = home.clone();
         _crystals.add(crystal);
         unawaited(Future<void>.value(world.add(crystal)));

@@ -535,15 +535,17 @@ class FeedbackCard extends StatelessWidget {
           ),
           if (challenge?.explanationEn != null) ...[
             SizedBox(height: compact ? 2 : 3),
-            Text(
-              challenge!.explanationEn!,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: compact ? 13.0 : 13.5,
-                height: 1.22,
-                color: AppColors.textSecondary,
+            Flexible(
+              child: Text(
+                challenge!.explanationEn!,
+                maxLines: compact ? 1 : 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: compact ? 12.5 : 13.5,
+                  height: 1.2,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ],
@@ -558,7 +560,7 @@ class FeedbackCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: 'Nunito',
-                  fontSize: compact ? 14.0 : 14.5,
+                  fontSize: compact ? 13.0 : 14.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.gold,
                 ),

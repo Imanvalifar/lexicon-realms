@@ -52,6 +52,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   RuneBridgeGame? _runeBridge;
   BossBattleGame? _bossBattle;
   late final SpeechService _speechService;
+  final ValueNotifier<int> _hintTrigger = ValueNotifier<int>(0);
   bool _navigatedToResult = false;
   bool _pauseDialogOpen = false;
   GameLayout? _layout;
@@ -151,6 +152,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _hintTrigger.dispose();
     unawaited(_speechService.stop());
     _sessionBloc.close();
     super.dispose();
@@ -313,6 +315,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   }
 
   void _useHint() {
+    if (_sessionBloc.state.phase != SessionPhase.playing) return;
     final wc = _wordCatcher;
     final sf = _spellForge;
     final rb = _runeBridge;
@@ -321,6 +324,9 @@ class _GameSessionPageState extends State<GameSessionPage>
     if (sf != null) sf.useHint();
     if (rb != null) rb.useHint();
     if (bb != null) bb.useHint();
+    if (wc == null && sf == null && rb == null && bb == null) {
+      _hintTrigger.value++;
+    }
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
@@ -375,7 +381,8 @@ class _GameSessionPageState extends State<GameSessionPage>
     if (_navigatedToResult) return;
     _navigatedToResult = true;
     final result = state.toResult();
-    Future.delayed(const Duration(milliseconds: 650), () {
+    final delayMs = state.config.mode == GameMode.bossBattle ? 1050 : 750;
+    Future.delayed(Duration(milliseconds: delayMs), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
@@ -410,16 +417,40 @@ class _GameSessionPageState extends State<GameSessionPage>
           backgroundColor: AppColors.bgDeep,
           body: LayoutBuilder(
             builder: (context, constraints) {
-              final layout = GameLayout.fromViewport(constraints.biggest);
+              final safePadding = MediaQuery.paddingOf(context);
+              final viewport = constraints.biggest;
+              final isPortrait = viewport.height > viewport.width;
+              final compact = viewport.shortestSide < 600;
+              final topBarH = (compact ? 50.0 : 58.0) + 16.0;
+              final bossBarH = mode == GameMode.bossBattle
+                  ? (compact ? 48.0 : 56.0)
+                  : 0.0;
+              final promptCardH = isPortrait
+                  ? 132.0
+                  : (compact ? 104.0 : 132.0);
+              const promptPad = 12.0;
+              final portraitInstrH =
+                  (isPortrait && mode != GameMode.bossBattle) ? 32.0 : 0.0;
+              final hudTopDp =
+                  safePadding.top +
+                  topBarH +
+                  bossBarH +
+                  promptCardH +
+                  promptPad +
+                  portraitInstrH;
+
+              final layout = GameLayout.fromViewport(
+                viewport,
+                hudTopDp: hudTopDp,
+                bottomSafeDp: safePadding.bottom,
+              );
               final current = _layout;
               if (current == null ||
                   (current.width - layout.width).abs() > 0.5 ||
-                  (current.height - layout.height).abs() > 0.5) {
+                  (current.height - layout.height).abs() > 0.5 ||
+                  (current.hudBottomY - layout.hudBottomY).abs() > 1.0) {
                 _scheduleGameBuild(layout, context.l10n);
               }
-              // Compact HUD whenever the screen's short side is phone-sized,
-              // in both portrait and landscape (desktop/tablet stays roomy).
-              final compact = layout.viewport.shortestSide < 600;
               final cardMaxWidth = layout.isPortrait
                   ? double.infinity
                   : (mode == GameMode.bossBattle ? 660.0 : 900.0);
@@ -434,12 +465,16 @@ class _GameSessionPageState extends State<GameSessionPage>
                             sessionBloc: _sessionBloc,
                             audioService: sl<AudioService>(),
                             speechService: _speechService,
+                            topClearance: hudTopDp,
+                            hintTrigger: _hintTrigger,
                           )
                         : mode == GameMode.skyHop
                             ? SkyHopBoard(
                                 sessionBloc: _sessionBloc,
                                 audioService: sl<AudioService>(),
                                 speechService: _speechService,
+                                topClearance: hudTopDp,
+                                hintTrigger: _hintTrigger,
                               )
                             : mode == GameMode.treasureQuest
                                 ? TreasureQuestBoard(
@@ -450,6 +485,8 @@ class _GameSessionPageState extends State<GameSessionPage>
                                         .read<SettingsCubit>()
                                         .state
                                         .worldMode,
+                                    topClearance: hudTopDp,
+                                    hintTrigger: _hintTrigger,
                                   )
                                 : (_game != null
                                     ? GameWidget<FlameGame>(game: _game!)

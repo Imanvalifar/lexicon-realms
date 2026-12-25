@@ -75,7 +75,7 @@ class WordCatcherGame extends FlameGame
     particles = ParticlePoolComponent();
     await world.add(particles);
     player = PlayerCatcher()
-      ..position = Vector2(size.x / 2, size.y - 72)
+      ..position = Vector2(size.x / 2, layout.groundY)
       ..targetX = size.x / 2;
     await world.add(player);
   }
@@ -120,7 +120,8 @@ class WordCatcherGame extends FlameGame
     if (challenge == null) return;
     final options = [...challenge.options];
     final count = options.length.clamp(2, 4);
-    final usableWidth = size.x - 180;
+    final padX = layout.isPortrait ? 88.0 : 140.0;
+    final usableWidth = math.max(240.0, size.x - padX * 2);
     final laneWidth = usableWidth / count;
     for (var i = options.length - 1; i > 0; i--) {
       final j = _rng.nextInt(i + 1);
@@ -130,16 +131,20 @@ class WordCatcherGame extends FlameGame
     }
 
     final lanes = List.generate(count, (i) => i)..shuffle(_rng);
+    // Start just above the visible playfield (below HUD) so bubbles enter
+    // immediately in view rather than falling invisibly behind the PromptCard.
+    final spawnTopY = layout.hudBottomY - 24;
+    final verticalGap = layout.isPortrait ? 145.0 : 118.0;
+    final playSpan = math.max(320.0, layout.groundY - layout.hudBottomY);
+    final heightScale = (playSpan / 460.0).clamp(0.75, 1.8);
+
     for (var i = 0; i < count; i++) {
       final option = options[i];
       final lane = lanes[i];
-      final cx = 90 + laneWidth * lane + laneWidth / 2;
-      // Stagger initial altitude so bubbles cascade down nicely
+      final cx = padX + laneWidth * lane + laneWidth / 2;
       final rank = lanes.indexOf(i);
-      final cy = -60.0 - rank * 135.0 - _rng.nextDouble() * 30;
-      // Scale fall speed with viewport height so travel time stays consistent
-      final heightScale = (size.y / 720).clamp(0.8, 2.2);
-      final speed = (128.0 + _rng.nextDouble() * 24.0) * heightScale;
+      final cy = spawnTopY - rank * verticalGap - _rng.nextDouble() * 24;
+      final speed = (108.0 + _rng.nextDouble() * 20.0) * heightScale;
       final color = _bubbleColors[(_colorSeed + i) % _bubbleColors.length];
       final bubble = WordBubble(
         position: Vector2(cx, cy),
@@ -222,11 +227,18 @@ class WordCatcherGame extends FlameGame
   void useHintRevealCorrect() {
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null || sessionBloc.state.phase != SessionPhase.playing) return;
+    if (_activeBubbles.isEmpty) {
+      // If still in the 0.45s breather, spawn immediately so the hint is never wasted.
+      _spawnTimer = -1;
+      _spawnWave(challenge);
+      _acceptingCollisions = true;
+    }
     sessionBloc.add(const HintUsed());
     audioService.playSfx(SoundEffect.coin, volume: 0.8);
     unawaited(speechService.speak(challenge.correctAnswer));
     for (final b in _activeBubbles) {
       if (b.word == challenge.correctAnswer) {
+        b.markHinted();
         particles.burst(b.position, color: GamePalette.gold, count: 44, speed: 260, gravity: 40);
         world.add(
           FloatingLabel(

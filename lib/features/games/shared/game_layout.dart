@@ -17,6 +17,8 @@ class GameLayout {
     required this.width,
     required this.height,
     required this.viewport,
+    this.hudTopWorldY,
+    this.bottomSafeWorldInset,
   });
 
   /// Canonical landscape layout (16:9) — handy for tests and previews.
@@ -24,14 +26,24 @@ class GameLayout {
       GameLayout.fromViewport(viewport);
 
   /// Builds a layout whose virtual aspect ratio exactly matches [viewport].
-  factory GameLayout.fromViewport(Size viewport) {
+  factory GameLayout.fromViewport(
+    Size viewport, {
+    double? hudTopDp,
+    double? bottomSafeDp,
+  }) {
     final w = viewport.width > 0 ? viewport.width : 1280.0;
     final h = viewport.height > 0 ? viewport.height : 720.0;
     final aspect = w / h;
-    if (aspect >= 1) {
-      return GameLayout(width: shortSide * aspect, height: shortSide, viewport: viewport);
-    }
-    return GameLayout(width: shortSide, height: shortSide / aspect, viewport: viewport);
+    final worldW = aspect >= 1 ? shortSide * aspect : shortSide;
+    final worldH = aspect >= 1 ? shortSide : shortSide / aspect;
+    final dpToWorld = worldH / h;
+    return GameLayout(
+      width: worldW,
+      height: worldH,
+      viewport: viewport,
+      hudTopWorldY: hudTopDp != null ? hudTopDp * dpToWorld : null,
+      bottomSafeWorldInset: bottomSafeDp != null ? bottomSafeDp * dpToWorld : null,
+    );
   }
 
   /// Logical size of the shorter dimension in world units.
@@ -40,6 +52,8 @@ class GameLayout {
   final double width;
   final double height;
   final Size viewport;
+  final double? hudTopWorldY;
+  final double? bottomSafeWorldInset;
 
   bool get isPortrait => height > width;
   bool get isLandscape => !isPortrait;
@@ -57,13 +71,16 @@ class GameLayout {
   double get hudTopFraction => isPortrait ? 0.22 : 0.30;
 
   /// World Y below which the top HUD ends and gameplay begins.
-  double get hudBottomY => height * hudTopFraction;
+  double get hudBottomY => hudTopWorldY ?? height * hudTopFraction;
+
+  /// Vertical safe margin at the bottom (gesture bar / system cutout).
+  double get bottomInset => bottomSafeWorldInset ?? (isPortrait ? 90 : 18);
 
   /// World Y for the ground / player baseline near the bottom edge.
-  double get groundY => height - (isPortrait ? 130 : 74);
+  double get groundY => height - bottomInset - (isPortrait ? 52 : 56);
 
-  /// Vertical safe margin in portrait to leave room for the bottom HUD inset.
-  double get bottomInset => isPortrait ? 90 : 0;
+  /// Usable vertical play span between [hudBottomY] and [groundY].
+  double get playHeight => (groundY - hudBottomY).clamp(160.0, height);
 
   @override
   String toString() => 'GameLayout(${width.toStringAsFixed(0)}x${height.toStringAsFixed(0)}, '

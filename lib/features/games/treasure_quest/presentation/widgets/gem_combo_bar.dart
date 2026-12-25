@@ -15,7 +15,8 @@ class GemComboBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final activeGems = combo.clamp(0, GameSvgAssets.gems.length);
-    final multiplier = combo >= 4 ? 3 : (combo >= 2 ? 2 : 1);
+    // Match GameSessionBloc multiplier formula: 1 + combo ~/ 3
+    final multiplier = 1 + combo ~/ 3;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),

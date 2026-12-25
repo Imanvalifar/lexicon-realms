@@ -33,19 +33,23 @@ class WordBubble extends PositionComponent
   late double _fontSize;
 
   double _time = 0;
+  double _spawnAnim = 0;
   late double _phase;
   late double _startX;
   bool isCaught = false;
   bool missedBottom = false;
+  bool _isHinted = false;
 
-  static const double bubbleHeight = 92;
+  void markHinted() => _isHinted = true;
+
+  static const double bubbleHeight = 86;
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    _phase = _time + (position.x % 6.28);
+    _phase = position.x % 6.28;
     _startX = position.x;
-    _fontSize = word.length > 11 ? 26.0 : (word.length > 8 ? 30.0 : 34.0);
+    _fontSize = word.length > 11 ? 24.0 : (word.length > 8 ? 28.0 : 32.0);
     _textPaint = TextPaint(
       style: TextStyle(
         color: Colors.white,
@@ -55,8 +59,10 @@ class WordBubble extends PositionComponent
       ),
     );
     final measured = _textPaint.toTextPainter(word).width;
-    _width = (measured + 76).clamp(176.0, 300.0);
+    final maxBubbleW = game.layout.isPortrait ? 210.0 : 280.0;
+    _width = (measured + 64).clamp(148.0, maxBubbleW);
     size = Vector2(_width, bubbleHeight);
+    scale.setAll(0.4);
 
     add(
       RectangleHitbox(
@@ -73,9 +79,14 @@ class WordBubble extends PositionComponent
     if (isCaught || missedBottom) return;
     if (game.sessionBloc.state.phase != SessionPhase.playing) return;
     _time += dt;
+    if (_spawnAnim < 1.0) {
+      _spawnAnim = (_spawnAnim + dt * 4.5).clamp(0.0, 1.0);
+      final pop = 0.4 + 0.6 * math.sin(_spawnAnim * math.pi * 0.5);
+      scale.setAll(pop);
+    }
     final speedMult = game.sessionBloc.state.difficulty.speedMultiplier;
     position.y += baseFallSpeed * speedMult * dt;
-    final sway = math.sin(_time * 1.8 + _phase) * 16;
+    final sway = math.sin(_time * 1.8 + _phase) * 14;
     position.x = (_startX + sway).clamp(_width / 2 + 16, game.size.x - _width / 2 - 16);
 
     if (position.y - bubbleHeight / 2 > game.size.y + 20) {
@@ -89,10 +100,15 @@ class WordBubble extends PositionComponent
   void onTapDown(TapDownEvent event) {
     if (isCaught || missedBottom) return;
     if (game.sessionBloc.state.phase != SessionPhase.playing) return;
+    // Directing the skiff smoothly to the tapped lane feels responsive while
+    // keeping physical catching intact.
     game.player.targetX = position.x;
-    isCaught = true;
-    game.handleBubbleCaught(this);
-    removeFromParent();
+    if ((game.player.position.x - position.x).abs() < 80 &&
+        (game.player.position.y - position.y).abs() < 150) {
+      isCaught = true;
+      game.handleBubbleCaught(this);
+      removeFromParent();
+    }
   }
 
   @override
@@ -110,10 +126,12 @@ class WordBubble extends PositionComponent
     final h = size.y;
     final rrect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, w, h), Radius.circular(h / 2));
 
-    // Outer soft glow
+    // Outer soft glow (golden pulse when hinted)
+    final glowColor = _isHinted ? const Color(0xFFFBBF24) : tint;
+    final glowAlpha = _isHinted ? (0.35 + 0.25 * math.sin(_time * 6)) : 0.20;
     canvas.drawRRect(
-      rrect.inflate(8),
-      Paint()..color = tint.withValues(alpha: 0.20),
+      rrect.inflate(_isHinted ? 12 : 8),
+      Paint()..color = glowColor.withValues(alpha: glowAlpha),
     );
     // Orb body gradient
     canvas.drawRRect(
