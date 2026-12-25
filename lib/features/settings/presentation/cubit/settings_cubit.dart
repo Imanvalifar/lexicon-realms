@@ -19,6 +19,7 @@ class AppSettings extends Equatable {
     required this.persianHintsEnabled,
     this.localeCode = 'en',
     this.worldMode = WorldMode.adult,
+    this.darkMode = true,
     this.hasSelectedWorld = false,
     this.hasCompletedPlacement = false,
     this.userCefrLevel = 'A1',
@@ -31,6 +32,7 @@ class AppSettings extends Equatable {
     persianHintsEnabled: true,
     localeCode: 'en',
     worldMode: WorldMode.adult,
+    darkMode: true,
     hasSelectedWorld: false,
     hasCompletedPlacement: false,
     userCefrLevel: 'A1',
@@ -44,6 +46,9 @@ class AppSettings extends Equatable {
   /// BCP-47 language code for the interface, e.g. 'en' or 'fa'.
   final String localeCode;
   final WorldMode worldMode;
+
+  /// Independent of [worldMode]: both worlds support dark and light themes.
+  final bool darkMode;
   final bool hasSelectedWorld;
   final bool hasCompletedPlacement;
   final String userCefrLevel;
@@ -57,6 +62,7 @@ class AppSettings extends Equatable {
     bool? persianHintsEnabled,
     String? localeCode,
     WorldMode? worldMode,
+    bool? darkMode,
     bool? hasSelectedWorld,
     bool? hasCompletedPlacement,
     String? userCefrLevel,
@@ -68,6 +74,7 @@ class AppSettings extends Equatable {
       persianHintsEnabled: persianHintsEnabled ?? this.persianHintsEnabled,
       localeCode: localeCode ?? this.localeCode,
       worldMode: worldMode ?? this.worldMode,
+      darkMode: darkMode ?? this.darkMode,
       hasSelectedWorld: hasSelectedWorld ?? this.hasSelectedWorld,
       hasCompletedPlacement:
           hasCompletedPlacement ?? this.hasCompletedPlacement,
@@ -82,22 +89,29 @@ class AppSettings extends Equatable {
     'persianHintsEnabled': persianHintsEnabled,
     'localeCode': localeCode,
     'worldMode': worldMode.name,
+    'darkMode': darkMode,
     'hasSelectedWorld': hasSelectedWorld,
     'hasCompletedPlacement': hasCompletedPlacement,
     'userCefrLevel': userCefrLevel,
   };
 
-  factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
-    sfxEnabled: json['sfxEnabled'] as bool? ?? true,
-    musicEnabled: json['musicEnabled'] as bool? ?? true,
-    ttsEnabled: json['ttsEnabled'] as bool? ?? true,
-    persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
-    localeCode: json['localeCode'] as String? ?? 'en',
-    worldMode: WorldMode.fromStorage(json['worldMode'] as String?),
-    hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
-    hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
-    userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
-  );
+  factory AppSettings.fromJson(Map<String, dynamic> json) {
+    final worldMode = WorldMode.fromStorage(json['worldMode'] as String?);
+    return AppSettings(
+      sfxEnabled: json['sfxEnabled'] as bool? ?? true,
+      musicEnabled: json['musicEnabled'] as bool? ?? true,
+      ttsEnabled: json['ttsEnabled'] as bool? ?? true,
+      persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
+      localeCode: json['localeCode'] as String? ?? 'en',
+      worldMode: worldMode,
+      // Legacy saves had brightness tied to the world: dark adult, light
+      // children. New saves persist the explicit choice.
+      darkMode: json['darkMode'] as bool? ?? worldMode.isAdult,
+      hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
+      hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
+      userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
+    );
+  }
 
   @override
   List<Object?> get props => [
@@ -107,6 +121,7 @@ class AppSettings extends Equatable {
     persianHintsEnabled,
     localeCode,
     worldMode,
+    darkMode,
     hasSelectedWorld,
     hasCompletedPlacement,
     userCefrLevel,
@@ -199,6 +214,13 @@ class SettingsCubit extends Cubit<AppSettings> {
 
   Future<void> selectWorld(WorldMode mode) async {
     final next = state.copyWith(worldMode: mode, hasSelectedWorld: true);
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> setDarkMode(bool dark) async {
+    if (state.darkMode == dark) return;
+    final next = state.copyWith(darkMode: dark);
     emit(next);
     await _persist();
   }

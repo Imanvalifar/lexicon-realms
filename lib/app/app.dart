@@ -51,8 +51,11 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
           return MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.themeFor(settings.worldMode),
-            themeMode: settings.worldMode.isAdult ? ThemeMode.dark : ThemeMode.light,
+            theme: AppTheme.themeFor(
+              settings.worldMode,
+              isDark: settings.darkMode,
+            ),
+            themeMode: settings.darkMode ? ThemeMode.dark : ThemeMode.light,
             locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

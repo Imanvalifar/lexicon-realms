@@ -191,6 +191,7 @@ class _JourneyTabState extends State<JourneyTab> {
             accentColor: palette.primary,
             secondaryColor: palette.accent,
             isDark: palette.isDark,
+            worldMode: palette.mode,
           ),
         ),
         SafeArea(
@@ -328,9 +329,9 @@ class _JourneyTabState extends State<JourneyTab> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final figSize = (constraints.maxHeight * 1.12).clamp(
-                      200.0,
-                      680.0,
+                    final figSize = (constraints.maxHeight * 0.98).clamp(
+                      190.0,
+                      600.0,
                     );
                     return Stack(
                       children: [

@@ -1,21 +1,26 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 
 /// Full-bleed fantasy sanctuary backdrop that recolors smoothly to match the
-/// active hero's element. Draws moonlight, castle spires (or meadow hills for
-/// children), rotating arcane rings and rising light motes.
+/// active hero's element. Draws moonlight/sunlight, castle spires (adult) or
+/// meadow hills (children), rotating arcane rings and rising light motes.
+/// The landscape follows [worldMode] while brightness follows [isDark], so
+/// both worlds work in dark and light themes.
 class HeroSanctuaryScene extends StatelessWidget {
   const HeroSanctuaryScene({
     super.key,
     required this.accentColor,
     required this.secondaryColor,
     required this.isDark,
+    this.worldMode = WorldMode.adult,
   });
 
   final Color accentColor;
   final Color secondaryColor;
   final bool isDark;
+  final WorldMode worldMode;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +38,7 @@ class HeroSanctuaryScene extends StatelessWidget {
               accent: accent ?? accentColor,
               secondary: secondary ?? secondaryColor,
               isDark: isDark,
+              worldMode: worldMode,
             );
           },
         );
@@ -46,11 +52,13 @@ class _SanctuaryAnimator extends StatefulWidget {
     required this.accent,
     required this.secondary,
     required this.isDark,
+    required this.worldMode,
   });
 
   final Color accent;
   final Color secondary;
   final bool isDark;
+  final WorldMode worldMode;
 
   @override
   State<_SanctuaryAnimator> createState() => _SanctuaryAnimatorState();
@@ -82,6 +90,7 @@ class _SanctuaryAnimatorState extends State<_SanctuaryAnimator>
             accent: widget.accent,
             secondary: widget.secondary,
             isDark: widget.isDark,
+            worldMode: widget.worldMode,
           ),
         ),
       ),
@@ -95,31 +104,47 @@ class _SanctuaryPainter extends CustomPainter {
     required this.accent,
     required this.secondary,
     required this.isDark,
+    required this.worldMode,
   });
 
   final double timeSec;
   final Color accent;
   final Color secondary;
   final bool isDark;
+  final WorldMode worldMode;
+
+  bool get _isChildren => worldMode.isChildren;
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
 
-    // Sky / atmosphere gradient tinted by hero element
+    // Sky / atmosphere gradient tinted by hero element & world
     final skyRect = Offset.zero & size;
     final skyColors = isDark
-        ? [
-            const Color(0xFF070B18),
-            Color.lerp(const Color(0xFF101A38), accent, 0.20)!,
-            Color.lerp(const Color(0xFF1B1740), accent, 0.28)!,
-          ]
-        : [
-            Color.lerp(const Color(0xFFBEE9FF), accent, 0.14)!,
-            Color.lerp(const Color(0xFFE6F7FF), secondary, 0.12)!,
-            const Color(0xFFEAFBE7),
-          ];
+        ? (_isChildren
+              ? [
+                  const Color(0xFF06121F),
+                  Color.lerp(const Color(0xFF0C2233), accent, 0.22)!,
+                  Color.lerp(const Color(0xFF0F2E3A), accent, 0.26)!,
+                ]
+              : [
+                  const Color(0xFF070B18),
+                  Color.lerp(const Color(0xFF101A38), accent, 0.20)!,
+                  Color.lerp(const Color(0xFF1B1740), accent, 0.28)!,
+                ])
+        : (_isChildren
+              ? [
+                  Color.lerp(const Color(0xFFBEE9FF), accent, 0.14)!,
+                  Color.lerp(const Color(0xFFE6F7FF), secondary, 0.12)!,
+                  const Color(0xFFEAFBE7),
+                ]
+              : [
+                  Color.lerp(const Color(0xFFE0E7FF), accent, 0.14)!,
+                  Color.lerp(const Color(0xFFF1F5FF), secondary, 0.10)!,
+                  const Color(0xFFF5F3FF),
+                ]);
     canvas.drawRect(
       skyRect,
       Paint()
@@ -231,22 +256,21 @@ class _SanctuaryPainter extends CustomPainter {
     }
     canvas.restore();
 
-    if (isDark) {
-      _paintCitadelSkyline(canvas, size);
-    } else {
+    if (_isChildren) {
       _paintMeadowHills(canvas, size);
+    } else {
+      _paintCitadelSkyline(canvas, size);
     }
 
     // Soft ground mist vignette at the bottom for UI legibility
+    final mistColor = isDark
+        ? (_isChildren ? const Color(0xFF06121F) : const Color(0xFF070B18))
+        : (_isChildren ? const Color(0xFFDDF3FF) : const Color(0xFFF2F0FF));
     canvas.drawRect(
       Rect.fromLTWH(0, h * 0.68, w, h * 0.32),
       Paint()
         ..shader = LinearGradient(
-          colors: [
-            Colors.transparent,
-            (isDark ? const Color(0xFF070B18) : const Color(0xFFDDF3FF))
-                .withValues(alpha: 0.85),
-          ],
+          colors: [Colors.transparent, mistColor.withValues(alpha: 0.85)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ).createShader(Rect.fromLTWH(0, h * 0.68, w, h * 0.32)),
@@ -257,6 +281,15 @@ class _SanctuaryPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final baseY = h * 0.84;
+    final wallColor = isDark
+        ? const Color(0xFF0D142A).withValues(alpha: 0.85)
+        : const Color(0xFFB4BEF5).withValues(alpha: 0.55);
+    final bodyColor = isDark
+        ? const Color(0xFF111A34).withValues(alpha: 0.92)
+        : const Color(0xFFA5B4FC).withValues(alpha: 0.55);
+    final roofColor = isDark
+        ? const Color(0xFF0A1024)
+        : const Color(0xFF8B9BF0).withValues(alpha: 0.7);
 
     // Distant wall silhouette
     final wallPath = Path()..moveTo(0, baseY);
@@ -268,10 +301,7 @@ class _SanctuaryPainter extends CustomPainter {
       ..lineTo(w, h)
       ..lineTo(0, h)
       ..close();
-    canvas.drawPath(
-      wallPath,
-      Paint()..color = const Color(0xFF0D142A).withValues(alpha: 0.85),
-    );
+    canvas.drawPath(wallPath, Paint()..color = wallColor);
 
     // Castle towers & spires at varied positions
     final towers = [
@@ -286,8 +316,7 @@ class _SanctuaryPainter extends CustomPainter {
       final tw = w * fw;
       final left = w * fx - tw / 2;
       final top = baseY - h * fh - 18;
-      final bodyPaint = Paint()
-        ..color = const Color(0xFF111A34).withValues(alpha: 0.92);
+      final bodyPaint = Paint()..color = bodyColor;
       canvas.drawRect(Rect.fromLTWH(left, top, tw, h), bodyPaint);
       // Spire roof
       final roof = Path()
@@ -295,7 +324,7 @@ class _SanctuaryPainter extends CustomPainter {
         ..lineTo(left + tw / 2, top - tw * 1.15)
         ..lineTo(left + tw * 1.16, top + 2)
         ..close();
-      canvas.drawPath(roof, Paint()..color = const Color(0xFF0A1024));
+      canvas.drawPath(roof, Paint()..color = roofColor);
 
       // Glowing slit windows
       for (var wy = top + 18; wy < baseY - 12; wy += 26) {
@@ -308,7 +337,9 @@ class _SanctuaryPainter extends CustomPainter {
             ),
             const Radius.circular(2),
           ),
-          Paint()..color = secondary.withValues(alpha: 0.22),
+          Paint()
+            ..color = (isDark ? secondary : const Color(0xFF7C3AED))
+                .withValues(alpha: isDark ? 0.22 : 0.45),
         );
       }
     }
@@ -317,11 +348,18 @@ class _SanctuaryPainter extends CustomPainter {
   void _paintMeadowHills(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    for (final (dy, col) in [
-      (0.78, const Color(0xFFBBF7D0)),
-      (0.83, const Color(0xFF86EFAC)),
-      (0.88, const Color(0xFF4ADE80)),
-    ]) {
+    final hills = isDark
+        ? const [
+            (0.78, Color(0xFF064E3B)),
+            (0.83, Color(0xFF065F46)),
+            (0.88, Color(0xFF047857)),
+          ]
+        : const [
+            (0.78, Color(0xFFBBF7D0)),
+            (0.83, Color(0xFF86EFAC)),
+            (0.88, Color(0xFF4ADE80)),
+          ];
+    for (final (dy, col) in hills) {
       final path = Path()
         ..moveTo(0, h * dy)
         ..quadraticBezierTo(w * 0.25, h * (dy - 0.06), w * 0.5, h * dy)
@@ -329,7 +367,10 @@ class _SanctuaryPainter extends CustomPainter {
         ..lineTo(w, h)
         ..lineTo(0, h)
         ..close();
-      canvas.drawPath(path, Paint()..color = col.withValues(alpha: 0.55));
+      canvas.drawPath(
+        path,
+        Paint()..color = col.withValues(alpha: isDark ? 0.65 : 0.55),
+      );
     }
   }
 
@@ -338,5 +379,6 @@ class _SanctuaryPainter extends CustomPainter {
       old.timeSec != timeSec ||
       old.accent != accent ||
       old.secondary != secondary ||
-      old.isDark != isDark;
+      old.isDark != isDark ||
+      old.worldMode != worldMode;
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
-import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
@@ -68,7 +67,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       title: Row(
         children: [
-          const Icon(Icons.tune_rounded, color: AppColors.accent),
+          Icon(Icons.tune_rounded, color: palette.accent),
           const SizedBox(width: 10),
           Text(
             context.l10n.settings,
@@ -80,10 +79,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
           const Spacer(),
           IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(
-              Icons.close_rounded,
-              color: AppColors.textSecondary,
-            ),
+            icon: Icon(Icons.close_rounded, color: palette.textSecondary),
           ),
         ],
       ),
@@ -104,15 +100,15 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   labelText: context.l10n.heroName,
                   counterText: '',
                   filled: true,
-                  fillColor: AppColors.bgElevated,
+                  fillColor: palette.bgElevated,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
                   ),
                   suffixIcon: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.check_rounded,
-                      color: AppColors.success,
+                      color: palette.success,
                     ),
                     onPressed: () {
                       progression.add(PlayerNameChanged(_nameController.text));
@@ -129,6 +125,11 @@ class _SettingsDialogState extends State<SettingsDialog> {
               _WorldModePicker(
                 value: settings.worldMode,
                 onChanged: settingsCubit.selectWorld,
+              ),
+              const SizedBox(height: 10),
+              _ThemeBrightnessPicker(
+                isDark: settings.darkMode,
+                onChanged: settingsCubit.setDarkMode,
               ),
               const SizedBox(height: 10),
               ListTile(
@@ -463,6 +464,71 @@ class _WorldModePicker extends StatelessWidget {
   }
 }
 
+/// Dark / Light appearance toggle that works for BOTH worlds independently
+/// of the selected world theme.
+class _ThemeBrightnessPicker extends StatelessWidget {
+  const _ThemeBrightnessPicker({
+    required this.isDark,
+    required this.onChanged,
+  });
+
+  final bool isDark;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.worldPalette;
+    return Material(
+      color: palette.bgElevated.withValues(alpha: 0.8),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                  color: palette.accent,
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  'Appearance',
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: palette.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SegmentedButton<bool>(
+              segments: const [
+                ButtonSegment(
+                  value: true,
+                  icon: Icon(Icons.dark_mode_rounded, size: 16),
+                  label: Text('Dark'),
+                ),
+                ButtonSegment(
+                  value: false,
+                  icon: Icon(Icons.light_mode_rounded, size: 16),
+                  label: Text('Light'),
+                ),
+              ],
+              selected: {isDark},
+              onSelectionChanged: (s) => onChanged(s.first),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _LanguagePicker extends StatelessWidget {
   const _LanguagePicker({required this.value, required this.onChanged});
 
@@ -472,10 +538,11 @@ class _LanguagePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final palette = context.worldPalette;
     final label = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.language_rounded, color: AppColors.accent, size: 22),
+        Icon(Icons.language_rounded, color: palette.accent, size: 22),
         const SizedBox(width: 10),
         Flexible(
           child: Text(
@@ -493,7 +560,7 @@ class _LanguagePicker extends StatelessWidget {
     );
 
     return Material(
-      color: AppColors.bgElevated.withValues(alpha: 0.7),
+      color: palette.bgElevated.withValues(alpha: 0.7),
       borderRadius: BorderRadius.circular(18),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -569,35 +636,37 @@ class _SettingSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.worldPalette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: AppColors.bgElevated.withValues(alpha: 0.7),
+        color: palette.bgElevated.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
         child: SwitchListTile(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: AppColors.accent,
-          activeTrackColor: AppColors.accent.withValues(alpha: 0.35),
+          activeThumbColor: palette.accent,
+          activeTrackColor: palette.accent.withValues(alpha: 0.35),
           secondary: Icon(
             icon,
-            color: value ? AppColors.accent : AppColors.textMuted,
+            color: value ? palette.accent : palette.textMuted,
           ),
           title: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Nunito',
               fontWeight: FontWeight.w800,
               fontSize: 15,
+              color: palette.textPrimary,
             ),
           ),
           subtitle: Text(
             subtitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Nunito',
               fontSize: 12,
-              color: AppColors.textMuted,
+              color: palette.textMuted,
             ),
           ),
         ),
@@ -707,8 +776,9 @@ class _VocabularyDataSectionState extends State<_VocabularyDataSection> {
               '${lastSyncTime.hour.toString().padLeft(2, '0')}:${lastSyncTime.minute.toString().padLeft(2, '0')}'
         : l10n.neverSynced;
     final canUpdate = sl.isRegistered<VocabularySyncService>();
+    final palette = context.worldPalette;
     return Material(
-      color: AppColors.bgElevated.withValues(alpha: 0.7),
+      color: palette.bgElevated.withValues(alpha: 0.7),
       borderRadius: BorderRadius.circular(18),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
@@ -717,9 +787,9 @@ class _VocabularyDataSectionState extends State<_VocabularyDataSection> {
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.storage_rounded,
-                  color: AppColors.accent,
+                  color: palette.accent,
                   size: 22,
                 ),
                 const SizedBox(width: 10),
@@ -728,10 +798,11 @@ class _VocabularyDataSectionState extends State<_VocabularyDataSection> {
                     l10n.vocabularyData,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Nunito',
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
+                      color: palette.textPrimary,
                     ),
                   ),
                 ),
@@ -744,29 +815,29 @@ class _VocabularyDataSectionState extends State<_VocabularyDataSection> {
                 children: [
                   Text(
                     '${l10n.datasetVersionLabel(info.datasetVersion)} • ${l10n.wordsAvailable(info.wordCount)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Nunito',
                       fontSize: 12,
-                      color: AppColors.textSecondary,
+                      color: palette.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     l10n.lastSyncLabel(lastSync),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Nunito',
                       fontSize: 11,
-                      color: AppColors.textMuted,
+                      color: palette.textMuted,
                     ),
                   ),
                   if (_message != null) ...[
                     const SizedBox(height: 6),
                     Text(
                       _message!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 12,
-                        color: AppColors.accent,
+                        color: palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

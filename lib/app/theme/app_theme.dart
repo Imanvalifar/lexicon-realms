@@ -9,11 +9,12 @@ abstract final class AppTheme {
   static const String displayFont = 'Fredoka';
   static const String bodyFont = 'Nunito';
 
-  static ThemeData get darkTheme => themeFor(WorldMode.adult);
+  static ThemeData get darkTheme => themeFor(WorldMode.adult, isDark: true);
 
-  static ThemeData themeFor(WorldMode mode) {
-    final palette = WorldPalette.ofMode(mode);
-    final isDark = palette.isDark;
+  static ThemeData get lightTheme => themeFor(WorldMode.adult, isDark: false);
+
+  static ThemeData themeFor(WorldMode mode, {bool isDark = true}) {
+    final palette = WorldPalette.of(mode, isDark: isDark);
     final base = isDark
         ? ThemeData.dark(useMaterial3: true)
         : ThemeData.light(useMaterial3: true);

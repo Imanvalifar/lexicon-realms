@@ -97,9 +97,9 @@ class HeroCharacterPainter extends CustomPainter {
     // ── 1. Optional stone dais, contact shadow & arcane sigil ────────
     final groundCenter = Offset(ox + 180 * s, oy + 412 * s);
     if (showPedestal) {
-      final daisW = 176 * s;
-      final daisH = 46 * s;
-      final daisDepth = 14 * s;
+      final daisW = 140 * s;
+      final daisH = 36 * s;
+      final daisDepth = 11 * s;
       canvas.drawOval(
         Rect.fromCenter(
           center: groundCenter.translate(0, daisDepth),
@@ -138,7 +138,7 @@ class HeroCharacterPainter extends CustomPainter {
           ..color = secondaryColor.withValues(alpha: 0.38),
       );
     }
-    final shadowW = (112 - 22 * (hop / (34 * s).clamp(1, 100))) * s;
+    final shadowW = (90 - 18 * (hop / (34 * s).clamp(1, 100))) * s;
     final shadowPaint = Paint()
       ..shader =
           RadialGradient(
@@ -150,11 +150,11 @@ class HeroCharacterPainter extends CustomPainter {
             Rect.fromCenter(
               center: groundCenter,
               width: shadowW * 2,
-              height: 36 * s,
+              height: 28 * s,
             ),
           );
     canvas.drawOval(
-      Rect.fromCenter(center: groundCenter, width: shadowW * 2, height: 36 * s),
+      Rect.fromCenter(center: groundCenter, width: shadowW * 2, height: 28 * s),
       shadowPaint,
     );
 
@@ -167,18 +167,18 @@ class HeroCharacterPainter extends CustomPainter {
       ..strokeWidth = 2.2 * s
       ..color = ringColor.withValues(alpha: ringAlpha);
     canvas.drawOval(
-      Rect.fromCenter(center: groundCenter, width: 178 * s, height: 44 * s),
+      Rect.fromCenter(center: groundCenter, width: 142 * s, height: 34 * s),
       ringPaint,
     );
 
     // Rotating rune ticks along the ground ellipse
     canvas.save();
     canvas.translate(groundCenter.dx, groundCenter.dy);
-    canvas.scale(1, 0.245);
+    canvas.scale(1, 0.24);
     for (var i = 0; i < 12; i++) {
       final a = (i / 12) * math.pi * 2 + t * 0.55;
-      final r1 = 80 * s;
-      final r2 = (i.isEven ? 91 : 86) * s;
+      final r1 = 64 * s;
+      final r2 = (i.isEven ? 73 : 69) * s;
       canvas.drawLine(
         Offset(math.cos(a) * r1, math.sin(a) * r1),
         Offset(math.cos(a) * r2, math.sin(a) * r2),
