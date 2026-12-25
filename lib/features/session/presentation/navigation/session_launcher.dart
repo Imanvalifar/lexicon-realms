@@ -6,18 +6,43 @@ import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
+import 'package:lexicon_realms/features/session/domain/services/game_mode_selector.dart';
 import 'package:lexicon_realms/features/session/presentation/pages/game_session_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
 void launchStage(BuildContext context, Stage stage) {
-  final persian = context.read<SettingsCubit>().state.persianHintsEnabled;
+  final settings = context.read<SettingsCubit>().state;
+  final selectedMode = GameModeSelector.pickModeForStage(
+    stage: stage,
+    worldMode: settings.worldMode,
+  );
+  final effectiveLevels = GameModeSelector.effectiveCefrLevels(
+    stage.cefrLevels,
+    settings.userCefrLevel,
+  );
+  final base = SessionConfig.fromStage(
+    stage,
+    usePersianPrompts: settings.persianHintsEnabled,
+  );
+  final config = SessionConfig(
+    stageId: base.stageId,
+    mode: selectedMode,
+    title: base.title,
+    goalCount: base.goalCount,
+    maxHearts: base.maxHearts,
+    cefrLevels: effectiveLevels,
+    categories: base.categories,
+    rewardXp: base.rewardXp,
+    rewardCoins: base.rewardCoins,
+    bossName: base.bossName,
+    bossTitle: base.bossTitle,
+    usePersianPrompts: base.usePersianPrompts,
+  );
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => GameSessionPage(
-        config: SessionConfig.fromStage(stage, usePersianPrompts: persian),
-      ),
+      builder: (_) => GameSessionPage(config: config),
     ),
   );
 }

@@ -13,7 +13,10 @@ import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dar
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
+import 'package:lexicon_realms/features/games/sky_hop/presentation/widgets/sky_hop_board.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
+import 'package:lexicon_realms/features/games/star_match/presentation/widgets/star_match_board.dart';
+import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
 import 'package:lexicon_realms/features/games/word_catcher/game/word_catcher_game.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -92,6 +95,7 @@ class _GameSessionPageState extends State<GameSessionPage>
     _bossBattle = null;
 
     final audio = sl<AudioService>();
+    final worldMode = context.read<SettingsCubit>().state.worldMode;
     switch (_sessionBloc.state.config.mode) {
       case GameMode.wordCatcher:
         final g = WordCatcherGame(
@@ -100,6 +104,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          worldMode: worldMode,
         );
         _wordCatcher = g;
         _game = g;
@@ -110,6 +115,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          worldMode: worldMode,
         );
         _spellForge = g;
         _game = g;
@@ -120,6 +126,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          worldMode: worldMode,
         );
         _runeBridge = g;
         _game = g;
@@ -130,9 +137,14 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          worldMode: worldMode,
         );
         _bossBattle = g;
         _game = g;
+      case GameMode.starMatch:
+      case GameMode.skyHop:
+      case GameMode.treasureQuest:
+        _game = null;
     }
   }
 
@@ -417,9 +429,31 @@ class _GameSessionPageState extends State<GameSessionPage>
                   // The Flame world is full-bleed: it fills the whole window,
                   // including the status bar, navigation bar and cutout areas.
                   Positioned.fill(
-                    child: _game != null
-                        ? GameWidget<FlameGame>(game: _game!)
-                        : const ColoredBox(color: AppColors.bgDeep),
+                    child: mode == GameMode.starMatch
+                        ? StarMatchBoard(
+                            sessionBloc: _sessionBloc,
+                            audioService: sl<AudioService>(),
+                            speechService: _speechService,
+                          )
+                        : mode == GameMode.skyHop
+                            ? SkyHopBoard(
+                                sessionBloc: _sessionBloc,
+                                audioService: sl<AudioService>(),
+                                speechService: _speechService,
+                              )
+                            : mode == GameMode.treasureQuest
+                                ? TreasureQuestBoard(
+                                    sessionBloc: _sessionBloc,
+                                    audioService: sl<AudioService>(),
+                                    speechService: _speechService,
+                                    worldMode: context
+                                        .read<SettingsCubit>()
+                                        .state
+                                        .worldMode,
+                                  )
+                                : (_game != null
+                                    ? GameWidget<FlameGame>(game: _game!)
+                                    : const ColoredBox(color: AppColors.bgDeep)),
                   ),
                   // HUD overlays stay inside the safe area.
                   SafeArea(

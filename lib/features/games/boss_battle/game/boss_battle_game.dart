@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
@@ -28,6 +29,7 @@ class BossBattleGame extends FlameGame {
     required this.speechService,
     AppLocalizations? l10n,
     GameLayout? layout,
+    this.worldMode = WorldMode.adult,
   })  : layout = layout ?? GameLayout.landscape(),
         _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
         super(
@@ -42,6 +44,7 @@ class BossBattleGame extends FlameGame {
   final SpeechService speechService;
   final AppLocalizations _l10n;
   final GameLayout layout;
+  final WorldMode worldMode;
 
   /// World Y of the arena floor where hero and boss stand.
   double get arenaFloorY => layout.isPortrait ? size.y * 0.58 : 484.0;
@@ -72,7 +75,7 @@ class BossBattleGame extends FlameGame {
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.citadel, layout: layout, priority: -1000));
+    await world.add(WorldBackdrop(style: BackdropStyle.citadel, layout: layout, worldMode: worldMode, priority: -1000));
     await world.add(_ArenaFloor(this)..priority = -400);
     await world.add(_TurnTimerBar(this)..priority = 90);
     particles = ParticlePoolComponent();

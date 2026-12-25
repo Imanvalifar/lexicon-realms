@@ -1,6 +1,9 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
+import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 
 import 'stage_record.dart';
 
@@ -28,6 +31,19 @@ class PlayerProfile extends Equatable {
     required this.dailyCorrect,
     required this.dailyStages,
     required this.dailyReviews,
+    this.activeAdultCompanionId = CompanionCatalog.defaultAdultId,
+    this.activeChildCompanionId = CompanionCatalog.defaultChildId,
+    this.unlockedCompanionIds = const {
+      CompanionCatalog.defaultAdultId,
+      CompanionCatalog.defaultChildId,
+    },
+    this.companionLevels = const {
+      CompanionCatalog.defaultAdultId: 1,
+      CompanionCatalog.defaultChildId: 1,
+    },
+    this.ownedShopItemIds = const {},
+    this.equippedItemsByCompanion = const {},
+    this.claimedDailyWordDate,
   });
 
   factory PlayerProfile.initial() {
@@ -53,6 +69,19 @@ class PlayerProfile extends Equatable {
       dailyCorrect: 0,
       dailyStages: 0,
       dailyReviews: 0,
+      activeAdultCompanionId: CompanionCatalog.defaultAdultId,
+      activeChildCompanionId: CompanionCatalog.defaultChildId,
+      unlockedCompanionIds: {
+        CompanionCatalog.defaultAdultId,
+        CompanionCatalog.defaultChildId,
+      },
+      companionLevels: {
+        CompanionCatalog.defaultAdultId: 1,
+        CompanionCatalog.defaultChildId: 1,
+      },
+      ownedShopItemIds: {},
+      equippedItemsByCompanion: {},
+      claimedDailyWordDate: null,
     );
   }
 
@@ -78,6 +107,41 @@ class PlayerProfile extends Equatable {
   final int dailyCorrect;
   final int dailyStages;
   final int dailyReviews;
+  final String activeAdultCompanionId;
+  final String activeChildCompanionId;
+  final Set<String> unlockedCompanionIds;
+  final Map<String, int> companionLevels;
+  final Set<String> ownedShopItemIds;
+  final Map<String, Map<String, String>> equippedItemsByCompanion;
+  final String? claimedDailyWordDate;
+
+  String activeCompanionIdFor(WorldMode mode) =>
+      mode.isAdult ? activeAdultCompanionId : activeChildCompanionId;
+
+  int companionLevel(String companionId) => companionLevels[companionId] ?? 1;
+
+  Map<String, String> equippedItemsFor(String companionId) =>
+      equippedItemsByCompanion[companionId] ?? const {};
+
+  int totalXpBonusPercent(WorldMode mode) {
+    final compId = activeCompanionIdFor(mode);
+    final spec = CompanionCatalog.byId(compId);
+    var total = CompanionSpec.xpBonusPercent(spec, companionLevel(compId));
+    for (final itemId in equippedItemsFor(compId).values) {
+      total += CompanionCatalog.itemById(itemId)?.xpBonusPercent ?? 0;
+    }
+    return total;
+  }
+
+  int totalCoinBonusPercent(WorldMode mode) {
+    final compId = activeCompanionIdFor(mode);
+    final spec = CompanionCatalog.byId(compId);
+    var total = CompanionSpec.coinBonusPercent(spec, companionLevel(compId));
+    for (final itemId in equippedItemsFor(compId).values) {
+      total += CompanionCatalog.itemById(itemId)?.coinBonusPercent ?? 0;
+    }
+    return total;
+  }
 
   int get totalStars => stageRecords.values.fold(0, (sum, r) => sum + r.stars);
 
@@ -119,6 +183,13 @@ class PlayerProfile extends Equatable {
     int? dailyCorrect,
     int? dailyStages,
     int? dailyReviews,
+    String? activeAdultCompanionId,
+    String? activeChildCompanionId,
+    Set<String>? unlockedCompanionIds,
+    Map<String, int>? companionLevels,
+    Set<String>? ownedShopItemIds,
+    Map<String, Map<String, String>>? equippedItemsByCompanion,
+    String? claimedDailyWordDate,
   }) {
     return PlayerProfile(
       name: name ?? this.name,
@@ -143,6 +214,13 @@ class PlayerProfile extends Equatable {
       dailyCorrect: dailyCorrect ?? this.dailyCorrect,
       dailyStages: dailyStages ?? this.dailyStages,
       dailyReviews: dailyReviews ?? this.dailyReviews,
+      activeAdultCompanionId: activeAdultCompanionId ?? this.activeAdultCompanionId,
+      activeChildCompanionId: activeChildCompanionId ?? this.activeChildCompanionId,
+      unlockedCompanionIds: unlockedCompanionIds ?? this.unlockedCompanionIds,
+      companionLevels: companionLevels ?? this.companionLevels,
+      ownedShopItemIds: ownedShopItemIds ?? this.ownedShopItemIds,
+      equippedItemsByCompanion: equippedItemsByCompanion ?? this.equippedItemsByCompanion,
+      claimedDailyWordDate: claimedDailyWordDate ?? this.claimedDailyWordDate,
     );
   }
 
@@ -170,5 +248,12 @@ class PlayerProfile extends Equatable {
         dailyCorrect,
         dailyStages,
         dailyReviews,
+        activeAdultCompanionId,
+        activeChildCompanionId,
+        unlockedCompanionIds,
+        companionLevels,
+        ownedShopItemIds,
+        equippedItemsByCompanion,
+        claimedDailyWordDate,
       ];
 }

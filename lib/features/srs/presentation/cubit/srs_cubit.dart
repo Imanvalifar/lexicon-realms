@@ -89,4 +89,17 @@ class SrsCubit extends Cubit<SrsState> {
     await _repository.saveCards(updated);
     emit(SrsState(cards: updated, isLoaded: true));
   }
+
+  /// Marks all [wordIds] as Mastered/Learned (e.g. when a user places at B1
+  /// and confirms they already know A1/A2 words).
+  Future<void> markWordsMastered(List<String> wordIds) async {
+    if (wordIds.isEmpty) return;
+    final updated = Map<String, ReviewCard>.from(state.cards);
+    final now = DateTime.now();
+    for (final id in wordIds) {
+      updated[id] = ReviewCard.mastered(id, now: now);
+    }
+    await _repository.saveCards(updated);
+    emit(SrsState(cards: updated, isLoaded: true));
+  }
 }

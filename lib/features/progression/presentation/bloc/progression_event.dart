@@ -34,3 +34,53 @@ final class PlayerNameChanged extends ProgressionEvent {
   @override
   List<Object?> get props => [name];
 }
+
+final class CompanionSelected extends ProgressionEvent {
+  const CompanionSelected(this.companionId);
+
+  final String companionId;
+
+  @override
+  List<Object?> get props => [companionId];
+}
+
+final class CompanionUnlocked extends ProgressionEvent {
+  const CompanionUnlocked(this.companionId);
+
+  final String companionId;
+
+  @override
+  List<Object?> get props => [companionId];
+}
+
+final class CompanionUpgraded extends ProgressionEvent {
+  const CompanionUpgraded(this.companionId);
+
+  final String companionId;
+
+  @override
+  List<Object?> get props => [companionId];
+}
+
+final class ShopItemPurchasedOrEquipped extends ProgressionEvent {
+  const ShopItemPurchasedOrEquipped({
+    required this.companionId,
+    required this.itemId,
+  });
+
+  final String companionId;
+  final String itemId;
+
+  @override
+  List<Object?> get props => [companionId, itemId];
+}
+
+final class DailyWordStudied extends ProgressionEvent {
+  const DailyWordStudied({required this.wordId, required this.dateKey});
+
+  final String wordId;
+  final String dateKey;
+
+  @override
+  List<Object?> get props => [wordId, dateKey];
+}

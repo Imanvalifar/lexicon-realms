@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
@@ -29,6 +30,7 @@ class WordCatcherGame extends FlameGame
     required this.speechService,
     AppLocalizations? l10n,
     GameLayout? layout,
+    this.worldMode = WorldMode.adult,
   })  : layout = layout ?? GameLayout.landscape(),
         _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
         super(
@@ -43,6 +45,7 @@ class WordCatcherGame extends FlameGame
   final SpeechService speechService;
   final GameLayout layout;
   final AppLocalizations _l10n;
+  final WorldMode worldMode;
 
   late final PlayerCatcher player;
   late final ParticlePoolComponent particles;
@@ -68,7 +71,7 @@ class WordCatcherGame extends FlameGame
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.woods, layout: layout, priority: -1000));
+    await world.add(WorldBackdrop(style: BackdropStyle.woods, layout: layout, worldMode: worldMode, priority: -1000));
     particles = ParticlePoolComponent();
     await world.add(particles);
     player = PlayerCatcher()

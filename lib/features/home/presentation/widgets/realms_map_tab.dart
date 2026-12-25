@@ -1,29 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
-import 'package:lexicon_realms/core/widgets/glass_card.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/realm.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
-import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
-import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
-class RealmsMapTab extends StatefulWidget {
+import 'realms/journey_path_painter.dart';
+import 'realms/realm_landmark_painter.dart';
+import 'realms/stage_preview_sheet.dart';
+
+/// Continuous winding journey map showing all themed Lands and their stages
+/// connected along an atmospheric adventure path.
+class RealmsMapTab extends StatelessWidget {
   const RealmsMapTab({super.key});
 
-  @override
-  State<RealmsMapTab> createState() => _RealmsMapTabState();
-}
-
-class _RealmsMapTabState extends State<RealmsMapTab> {
-  String? _selectedRealmId;
+  static const _curvePattern = [0.0, 0.72, 0.0, -0.72];
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.worldPalette;
     final curriculum = context.watch<CurriculumCubit>().state;
     final bundle = curriculum.bundle;
     final profile = context.watch<ProgressionBloc>().state.profile;
@@ -31,308 +30,237 @@ class _RealmsMapTabState extends State<RealmsMapTab> {
     if (bundle == null) {
       return Center(
         child: curriculum.errorMessage != null
-            ? Text(curriculum.errorMessage!, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.danger))
+            ? Text(curriculum.errorMessage!, style: TextStyle(color: palette.danger))
             : const CircularProgressIndicator(),
       );
     }
 
     final realms = [...bundle.realms]..sort((a, b) => a.unlockStars.compareTo(b.unlockStars));
-    final selected = realms.firstWhere(
-      (r) => r.id == _selectedRealmId,
-      orElse: () => realms.first,
-    );
-    final stages = bundle.stages.where((s) => s.realmId == selected.id).toList()
-      ..sort((a, b) => a.index.compareTo(b.index));
-    final realmUnlocked = const StageUnlockPolicy().isRealmUnlocked(selected, profile);
-    final realmStars = stages.fold<int>(0, (sum, s) => sum + (profile.stageRecords[s.id]?.stars ?? 0));
+    const policy = StageUnlockPolicy();
+    final nextStage = policy.recommendedNextStage(realms, bundle.stages, profile);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 66,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            itemCount: realms.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (context, i) {
-              final r = realms[i];
-              final isSelected = r.id == selected.id;
-              final unlocked = const StageUnlockPolicy().isRealmUnlocked(r, profile);
-              return GestureDetector(
-                onTap: () => setState(() => _selectedRealmId = r.id),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(
-                    color: isSelected ? Color(r.primaryColor).withValues(alpha: 0.32) : AppColors.bgSurface,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: isSelected ? Color(r.primaryColor) : AppColors.borderSubtle,
-                      width: isSelected ? 2 : 1,
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 36),
+      physics: const BouncingScrollPhysics(),
+      itemCount: realms.length,
+      itemBuilder: (context, rIndex) {
+        final realm = realms[rIndex];
+        final realmStages = bundle.stages.where((s) => s.realmId == realm.id).toList()
+          ..sort((a, b) => a.index.compareTo(b.index));
+        final realmUnlocked = policy.isRealmUnlocked(realm, profile);
+        final realmStars = realmStages.fold<int>(
+          0,
+          (sum, s) => sum + (profile.stageRecords[s.id]?.stars ?? 0),
+        );
+
+        return Column(
+          children: [
+            _RealmLandmarkHeader(
+              realm: realm,
+              isUnlocked: realmUnlocked,
+              earnedStars: realmStars,
+              maxStars: realmStages.length * 3,
+            ),
+            const SizedBox(height: 16),
+            for (var i = 0; i < realmStages.length; i++) ...[
+              _WindingStageNode(
+                stage: realmStages[i],
+                alignX: _curvePattern[i % _curvePattern.length],
+                isUnlocked: policy.isStageUnlocked(realmStages[i], realm, realmStages, profile),
+                isNext: nextStage?.id == realmStages[i].id,
+                stars: profile.stageRecords[realmStages[i].id]?.stars ?? 0,
+                realmColor: Color(realm.primaryColor),
+              ),
+              if (i < realmStages.length - 1)
+                SizedBox(
+                  height: 36,
+                  width: double.infinity,
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: JourneyConnectorPainter(
+                        fromAlignX: _curvePattern[i % _curvePattern.length],
+                        toAlignX: _curvePattern[(i + 1) % _curvePattern.length],
+                        color: Color(realm.primaryColor),
+                        isCompleted: (profile.stageRecords[realmStages[i].id]?.stars ?? 0) > 0,
+                      ),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Text(r.emoji, style: const TextStyle(fontSize: 22)),
-                      const SizedBox(width: 8),
-                      Text(
-                        context.l10n.realmName(r.id, fallback: r.name),
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: unlocked ? Colors.white : AppColors.textMuted,
-                        ),
-                      ),
-                      if (!unlocked) ...[
-                        const SizedBox(width: 6),
-                        const Icon(Icons.lock_rounded, size: 15, color: AppColors.textMuted),
-                      ],
-                    ],
-                  ),
                 ),
-              );
-            },
-          ),
-        ),
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-            children: [
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(selected.primaryColor), Color(selected.secondaryColor)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(26),
-                ),
-                child: Row(
-                  children: [
-                    Text(selected.emoji, style: const TextStyle(fontSize: 52)),
-                    const SizedBox(width: 18),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            context.l10n.realmName(selected.id, fallback: selected.name),
-                            style: const TextStyle(fontFamily: 'Fredoka', fontSize: 28, fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            context.l10n.realmSubtitle(selected.id, fallback: selected.subtitle),
-                            style: TextStyle(fontFamily: 'Nunito', fontSize: 14, color: Colors.white.withValues(alpha: 0.88)),
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            children: [
-                              _TagPill(label: context.l10n.modeLabel(selected.mode), icon: selected.mode.icon),
-                              _TagPill(label: context.l10n.realmStars(realmStars, stages.length * 3), icon: Icons.star_rounded),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (!realmUnlocked) ...[
-                const SizedBox(height: 16),
-                GlassCard(
-                  child: Row(
-                    children: [
-                      const Icon(Icons.lock_rounded, color: AppColors.gold),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          context.l10n.unlockRealmWithStars(
-                            context.l10n.realmName(selected.id, fallback: selected.name),
-                            selected.unlockStars,
-                          ),
-                          style: const TextStyle(fontFamily: 'Nunito', fontSize: 14, color: AppColors.textSecondary),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              const SizedBox(height: 18),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final columns = constraints.maxWidth >= 1060
-                      ? 3
-                      : constraints.maxWidth >= 680
-                          ? 2
-                          : 1;
-                  const spacing = 14.0;
-                  final cardWidth = (constraints.maxWidth - spacing * (columns - 1)) / columns;
-                  return Wrap(
-                    spacing: spacing,
-                    runSpacing: spacing,
-                    children: [
-                      for (final s in stages)
-                        SizedBox(
-                          width: cardWidth,
-                          child: _StageCard(
-                            stage: s,
-                            realm: selected,
-                            allStages: bundle.stages,
-                            profile: profile,
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
             ],
-          ),
-        ),
-      ],
+            const SizedBox(height: 28),
+          ],
+        );
+      },
     );
   }
 }
 
-class _TagPill extends StatelessWidget {
-  const _TagPill({required this.label, required this.icon});
+class _RealmLandmarkHeader extends StatelessWidget {
+  const _RealmLandmarkHeader({
+    required this.realm,
+    required this.isUnlocked,
+    required this.earnedStars,
+    required this.maxStars,
+  });
 
-  final String label;
-  final IconData icon;
+  final Realm realm;
+  final bool isUnlocked;
+  final int earnedStars;
+  final int maxStars;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.22),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: Colors.white),
-          const SizedBox(width: 4),
-          Text(label, style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, fontSize: 12)),
-        ],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: SizedBox(
+        height: 126,
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(
+              child: CustomPaint(
+                painter: RealmLandmarkPainter(
+                  realmId: realm.id,
+                  primaryColor: Color(realm.primaryColor),
+                  secondaryColor: Color(realm.secondaryColor),
+                  isUnlocked: isUnlocked,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Text(realm.emoji, style: const TextStyle(fontSize: 42)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          context.l10n.realmName(realm.id, fallback: realm.name),
+                          style: const TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isUnlocked
+                              ? '★ $earnedStars / $maxStars Stars'
+                              : '🔒 Requires ${realm.unlockStars} Stars',
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white.withValues(alpha: 0.9),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _StageCard extends StatelessWidget {
-  const _StageCard({
+class _WindingStageNode extends StatelessWidget {
+  const _WindingStageNode({
     required this.stage,
-    required this.realm,
-    required this.allStages,
-    required this.profile,
+    required this.alignX,
+    required this.isUnlocked,
+    required this.isNext,
+    required this.stars,
+    required this.realmColor,
   });
 
   final Stage stage;
-  final Realm realm;
-  final List<Stage> allStages;
-  final PlayerProfile profile;
+  final double alignX;
+  final bool isUnlocked;
+  final bool isNext;
+  final int stars;
+  final Color realmColor;
 
   @override
   Widget build(BuildContext context) {
-    const policy = StageUnlockPolicy();
-    final unlocked = policy.isStageUnlocked(stage, realm, allStages, profile);
-    final record = profile.stageRecords[stage.id];
-    final stars = record?.stars ?? 0;
-    final accent = Color(realm.primaryColor);
+    final palette = context.worldPalette;
+    final nodeColor = !isUnlocked
+        ? palette.textMuted.withValues(alpha: 0.35)
+        : stage.isBossStage
+            ? const Color(0xFFEF4444)
+            : realmColor;
 
-    return GlassCard(
-      onTap: () {
-        if (unlocked) {
-          launchStage(context, stage);
-        } else {
-          final msg = profile.totalStars < realm.unlockStars
-              ? context.l10n.unlockRealmWithStars(
-                  context.l10n.realmName(realm.id, fallback: realm.name),
-                  realm.unlockStars,
-                )
-              : context.l10n.completeStageFirst(stage.index - 1);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
-          );
-        }
-      },
-      borderColor: stage.isBossStage && unlocked
-          ? AppColors.gold.withValues(alpha: 0.6)
-          : unlocked
-              ? accent.withValues(alpha: 0.45)
-              : AppColors.borderSubtle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: unlocked ? accent.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(12),
+    return Align(
+      alignment: Alignment(alignX * 0.55, 0),
+      child: GestureDetector(
+        onTap: isUnlocked ? () => showStagePreviewSheet(context, stage) : null,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: stage.isBossStage ? 82 : 70,
+              height: stage.isBossStage ? 82 : 70,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: [nodeColor, nodeColor.withValues(alpha: 0.7)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-                alignment: Alignment.center,
-                child: unlocked
-                    ? Text('${stage.index}', style: TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700, fontSize: 19, color: accent))
-                    : const Icon(Icons.lock_rounded, size: 19, color: AppColors.textMuted),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  context.l10n.stageTitle(stage.id, fallback: stage.title),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: unlocked ? Colors.white : AppColors.textMuted,
-                  ),
+                border: Border.all(
+                  color: isNext ? palette.gold : Colors.white.withValues(alpha: 0.55),
+                  width: isNext ? 3.5 : 2,
                 ),
+                boxShadow: isUnlocked
+                    ? [
+                        BoxShadow(
+                          color: (isNext ? palette.gold : nodeColor).withValues(alpha: 0.38),
+                          blurRadius: isNext ? 18 : 10,
+                        ),
+                      ]
+                    : null,
               ),
-              if (stage.isBossStage)
-                const Icon(Icons.workspace_premium_rounded, color: AppColors.gold, size: 24)
-              else
-                Icon(stage.mode.icon, color: unlocked ? accent : AppColors.textMuted, size: 22),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            context.l10n.stageGoals(
-              context.l10n.modeLabel(stage.mode),
-              stage.index,
-              stage.cefrLevels.join(' / '),
-              stage.goalCount,
-              stage.maxHearts,
+              child: Icon(
+                isUnlocked ? stage.mode.icon : Icons.lock_rounded,
+                color: Colors.white,
+                size: stage.isBossStage ? 34 : 28,
+              ),
             ),
-            style: const TextStyle(fontFamily: 'Nunito', fontSize: 13, color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
+            const SizedBox(height: 6),
+            if (isUnlocked)
               Row(
-                children: List.generate(3, (i) {
-                  final lit = i < stars;
-                  return Icon(
-                    lit ? Icons.star_rounded : Icons.star_outline_rounded,
-                    color: lit ? AppColors.gold : Colors.white24,
-                    size: 22,
-                  );
-                }),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var s = 1; s <= 3; s++)
+                    Icon(
+                      s <= stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                      size: 16,
+                      color: s <= stars ? palette.gold : palette.textMuted,
+                    ),
+                ],
               ),
-              const Spacer(),
-              Text(context.l10n.xpReward(stage.rewardXp), style: const TextStyle(fontFamily: 'Fredoka', fontSize: 13, color: AppColors.accent)),
-              const SizedBox(width: 10),
-              Text('${stage.rewardCoins}🪙', style: const TextStyle(fontFamily: 'Fredoka', fontSize: 13, color: AppColors.gold)),
-            ],
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              context.l10n.stageTitle(stage.id, fallback: stage.title),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: isUnlocked ? palette.textPrimary : palette.textMuted,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

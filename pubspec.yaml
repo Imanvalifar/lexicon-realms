@@ -51,6 +51,11 @@ flutter:
     - assets/database/
     - assets/audio/sfx/
     - assets/audio/music/
+    - assets/images/game_elements/gems/
+    - assets/images/game_elements/sky/
+    - assets/images/game_elements/terrain/
+    - assets/images/game_elements/rewards/
+    - assets/images/game_elements/props/
 
   fonts:
     - family: Fredoka

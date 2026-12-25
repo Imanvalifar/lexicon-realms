@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -57,8 +59,10 @@ class _SettingsDialogState extends State<SettingsDialog> {
     final settingsCubit = context.read<SettingsCubit>();
     final progression = context.read<ProgressionBloc>();
 
+    final palette = context.worldPalette;
+
     return AlertDialog(
-      backgroundColor: AppColors.bgSurface,
+      backgroundColor: palette.bgSurface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       title: Row(
         children: [
@@ -118,6 +122,30 @@ class _SettingsDialogState extends State<SettingsDialog> {
                     progression.add(PlayerNameChanged(value)),
               ),
               const SizedBox(height: 14),
+              _WorldModePicker(
+                value: settings.worldMode,
+                onChanged: settingsCubit.selectWorld,
+              ),
+              const SizedBox(height: 10),
+              ListTile(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                tileColor: palette.bgElevated.withValues(alpha: 0.7),
+                leading: Icon(Icons.school_rounded, color: palette.gold),
+                title: Text(
+                  'English Level: ${settings.userCefrLevel}',
+                  style: TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, color: palette.textPrimary),
+                ),
+                subtitle: Text(
+                  'Tap to retake placement exam',
+                  style: TextStyle(fontFamily: 'Nunito', fontSize: 12, color: palette.textSecondary),
+                ),
+                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  settingsCubit.reopenPlacement();
+                },
+              ),
+              const SizedBox(height: 12),
               _LanguagePicker(
                 value: settings.localeCode,
                 onChanged: settingsCubit.setLocale,
@@ -164,6 +192,66 @@ class _SettingsDialogState extends State<SettingsDialog> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WorldModePicker extends StatelessWidget {
+  const _WorldModePicker({required this.value, required this.onChanged});
+
+  final WorldMode value;
+  final ValueChanged<WorldMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.worldPalette;
+    return Material(
+      color: palette.bgElevated.withValues(alpha: 0.8),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  value.isAdult ? Icons.shield_rounded : Icons.pets_rounded,
+                  color: palette.accent,
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  'World Theme',
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: palette.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SegmentedButton<WorldMode>(
+              segments: const [
+                ButtonSegment(
+                  value: WorldMode.adult,
+                  icon: Icon(Icons.shield_rounded, size: 16),
+                  label: Text('Citadel'),
+                ),
+                ButtonSegment(
+                  value: WorldMode.children,
+                  icon: Icon(Icons.pets_rounded, size: 16),
+                  label: Text('Kingdom'),
+                ),
+              ],
+              selected: {value},
+              onSelectionChanged: (s) => onChanged(s.first),
+            ),
+          ],
         ),
       ),
     );

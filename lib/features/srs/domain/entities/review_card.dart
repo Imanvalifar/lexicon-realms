@@ -24,6 +24,20 @@ class ReviewCard extends Equatable {
     );
   }
 
+  factory ReviewCard.mastered(String wordId, {DateTime? now}) {
+    final today = (now ?? DateTime.now());
+    return ReviewCard(
+      wordId: wordId,
+      repetitions: 5,
+      easeFactor: 2.6,
+      intervalDays: 30,
+      dueDate: DateTime(today.year, today.month, today.day).add(const Duration(days: 30)),
+      lastReviewed: today,
+      totalReviews: 5,
+      totalCorrect: 5,
+    );
+  }
+
   final String wordId;
   final int repetitions;
   final double easeFactor;

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 
 enum BackdropStyle { woods, crystal, sky, citadel }
@@ -12,10 +13,16 @@ enum BackdropStyle { woods, crystal, sky, citadel }
 /// the actual [GameLayout] via a canvas transform, so it fills the entire
 /// viewport in both portrait and landscape without letterboxing.
 class WorldBackdrop extends Component {
-  WorldBackdrop({required this.style, required this.layout, required super.priority});
+  WorldBackdrop({
+    required this.style,
+    required this.layout,
+    required super.priority,
+    this.worldMode = WorldMode.adult,
+  });
 
   final BackdropStyle style;
   final GameLayout layout;
+  final WorldMode worldMode;
 
   static const double _designWidth = 1280;
   static const double _designHeight = 720;
@@ -51,13 +58,20 @@ class WorldBackdrop extends Component {
   void _renderDesign(Canvas canvas) {
     const rect = Rect.fromLTWH(0, 0, _designWidth, _designHeight);
 
-    // 1. Sky gradient
-    final skyColors = switch (style) {
-      BackdropStyle.woods => [const Color(0xFF071F2E), const Color(0xFF0B3D3B), const Color(0xFF052326)],
-      BackdropStyle.crystal => [const Color(0xFF140B2E), const Color(0xFF2E1663), const Color(0xFF180A33)],
-      BackdropStyle.sky => [const Color(0xFF091E3E), const Color(0xFF134E8A), const Color(0xFF1B2A52)],
-      BackdropStyle.citadel => [const Color(0xFF1A0824), const Color(0xFF3B1030), const Color(0xFF170720)],
-    };
+    // 1. Sky gradient (adapts to Adult Citadel vs Children Storybook Kingdom)
+    final skyColors = worldMode.isChildren
+        ? switch (style) {
+            BackdropStyle.woods => [const Color(0xFF0284C7), const Color(0xFF0EA5E9), const Color(0xFF10B981)],
+            BackdropStyle.crystal => [const Color(0xFF4F46E5), const Color(0xFF7C3AED), const Color(0xFF0EA5E9)],
+            BackdropStyle.sky => [const Color(0xFF0284C7), const Color(0xFF38BDF8), const Color(0xFF7DD3FC)],
+            BackdropStyle.citadel => [const Color(0xFF6D28D9), const Color(0xFF9333EA), const Color(0xFF1D4ED8)],
+          }
+        : switch (style) {
+            BackdropStyle.woods => [const Color(0xFF071F2E), const Color(0xFF0B3D3B), const Color(0xFF052326)],
+            BackdropStyle.crystal => [const Color(0xFF140B2E), const Color(0xFF2E1663), const Color(0xFF180A33)],
+            BackdropStyle.sky => [const Color(0xFF091E3E), const Color(0xFF134E8A), const Color(0xFF1B2A52)],
+            BackdropStyle.citadel => [const Color(0xFF1A0824), const Color(0xFF3B1030), const Color(0xFF170720)],
+          };
     canvas.drawRect(
       rect,
       Paint()

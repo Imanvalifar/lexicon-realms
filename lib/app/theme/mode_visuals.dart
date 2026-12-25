@@ -1,14 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 
 import 'app_colors.dart';
 
 /// Presentation-only visual metadata for [GameMode].
-///
-/// Localized labels, taglines and instructions live in the ARB catalogs and are
-/// resolved through [LocalizedStrings] (`context.l10n.modeLabel` etc.), keeping
-/// this extension purely about icons and colors.
 extension GameModeVisuals on GameMode {
+  String get svgAsset {
+    switch (this) {
+      case GameMode.wordCatcher:
+        return GameSvgAssets.coinBag;
+      case GameMode.spellForge:
+        return GameSvgAssets.gemOrange;
+      case GameMode.runeBridge:
+        return GameSvgAssets.gemBlue;
+      case GameMode.bossBattle:
+        return GameSvgAssets.sword;
+      case GameMode.starMatch:
+        return GameSvgAssets.star;
+      case GameMode.skyHop:
+        return GameSvgAssets.cloud1;
+      case GameMode.treasureQuest:
+        return GameSvgAssets.crateMystery;
+    }
+  }
+
   IconData get icon {
     switch (this) {
       case GameMode.wordCatcher:
@@ -19,6 +35,12 @@ extension GameModeVisuals on GameMode {
         return Icons.view_week_rounded;
       case GameMode.bossBattle:
         return Icons.bolt_rounded;
+      case GameMode.starMatch:
+        return Icons.style_rounded;
+      case GameMode.skyHop:
+        return Icons.air_rounded;
+      case GameMode.treasureQuest:
+        return Icons.inventory_2_rounded;
     }
   }
 
@@ -32,6 +54,12 @@ extension GameModeVisuals on GameMode {
         return AppColors.accent;
       case GameMode.bossBattle:
         return AppColors.danger;
+      case GameMode.starMatch:
+        return const Color(0xFFF59E0B);
+      case GameMode.skyHop:
+        return const Color(0xFFEC4899);
+      case GameMode.treasureQuest:
+        return const Color(0xFFF97316);
     }
   }
 }

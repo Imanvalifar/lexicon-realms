@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
@@ -27,6 +28,7 @@ class RuneBridgeGame extends FlameGame {
     required this.speechService,
     AppLocalizations? l10n,
     GameLayout? layout,
+    this.worldMode = WorldMode.adult,
   })  : layout = layout ?? GameLayout.landscape(),
         _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
         super(
@@ -41,6 +43,7 @@ class RuneBridgeGame extends FlameGame {
   final SpeechService speechService;
   final AppLocalizations _l10n;
   final GameLayout layout;
+  final WorldMode worldMode;
 
   late final ParticlePoolComponent particles;
   late final HeroRunner hero;
@@ -69,7 +72,7 @@ class RuneBridgeGame extends FlameGame {
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.sky, layout: layout, priority: -1000));
+    await world.add(WorldBackdrop(style: BackdropStyle.sky, layout: layout, worldMode: worldMode, priority: -1000));
     scenery = BridgeScenery(game: this)..priority = -500;
     particles = ParticlePoolComponent();
     hero = HeroRunner()..position = Vector2(heroStartX, bridgeY + 40);

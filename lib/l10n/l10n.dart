@@ -32,6 +32,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForge,
     GameMode.runeBridge => modeRuneBridge,
     GameMode.bossBattle => modeBossBattle,
+    GameMode.starMatch => 'Star Match',
+    GameMode.skyHop => 'Sky Hopper',
+    GameMode.treasureQuest => 'Treasure Quest',
   };
 
   String modeTagline(GameMode mode) => switch (mode) {
@@ -39,6 +42,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeTagline,
     GameMode.runeBridge => modeRuneBridgeTagline,
     GameMode.bossBattle => modeBossBattleTagline,
+    GameMode.starMatch => 'Flip & match word pairs!',
+    GameMode.skyHop => 'Pop the rising word balloons!',
+    GameMode.treasureQuest => 'Crack crates to collect elemental gems!',
   };
 
   String modeInstruction(GameMode mode) => switch (mode) {
@@ -46,6 +52,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeInstruction,
     GameMode.runeBridge => modeRuneBridgeInstruction,
     GameMode.bossBattle => modeBossBattleInstruction,
+    GameMode.starMatch => 'Tap cards to flip them and match each English word with its meaning.',
+    GameMode.skyHop => 'Tap the rising balloon that matches the prompt before it floats away!',
+    GameMode.treasureQuest => 'Tap the mystery crate matching the prompt to unlock gems & coin combos!',
   };
 
   String achievementTitle(String id) => switch (id) {

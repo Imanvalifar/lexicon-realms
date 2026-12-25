@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/services/audio_service.dart';
 import '../../../../core/services/speech_service.dart';
@@ -16,6 +18,10 @@ class AppSettings extends Equatable {
     required this.ttsEnabled,
     required this.persianHintsEnabled,
     this.localeCode = 'en',
+    this.worldMode = WorldMode.adult,
+    this.hasSelectedWorld = false,
+    this.hasCompletedPlacement = false,
+    this.userCefrLevel = 'A1',
   });
 
   factory AppSettings.defaults() => const AppSettings(
@@ -24,6 +30,10 @@ class AppSettings extends Equatable {
         ttsEnabled: true,
         persianHintsEnabled: true,
         localeCode: 'en',
+        worldMode: WorldMode.adult,
+        hasSelectedWorld: false,
+        hasCompletedPlacement: false,
+        userCefrLevel: 'A1',
       );
 
   final bool sfxEnabled;
@@ -32,6 +42,10 @@ class AppSettings extends Equatable {
   final bool persianHintsEnabled;
   /// BCP-47 language code for the interface, e.g. 'en' or 'fa'.
   final String localeCode;
+  final WorldMode worldMode;
+  final bool hasSelectedWorld;
+  final bool hasCompletedPlacement;
+  final String userCefrLevel;
 
   Locale get locale => Locale(localeCode);
 
@@ -41,6 +55,10 @@ class AppSettings extends Equatable {
     bool? ttsEnabled,
     bool? persianHintsEnabled,
     String? localeCode,
+    WorldMode? worldMode,
+    bool? hasSelectedWorld,
+    bool? hasCompletedPlacement,
+    String? userCefrLevel,
   }) {
     return AppSettings(
       sfxEnabled: sfxEnabled ?? this.sfxEnabled,
@@ -48,6 +66,10 @@ class AppSettings extends Equatable {
       ttsEnabled: ttsEnabled ?? this.ttsEnabled,
       persianHintsEnabled: persianHintsEnabled ?? this.persianHintsEnabled,
       localeCode: localeCode ?? this.localeCode,
+      worldMode: worldMode ?? this.worldMode,
+      hasSelectedWorld: hasSelectedWorld ?? this.hasSelectedWorld,
+      hasCompletedPlacement: hasCompletedPlacement ?? this.hasCompletedPlacement,
+      userCefrLevel: userCefrLevel ?? this.userCefrLevel,
     );
   }
 
@@ -57,6 +79,10 @@ class AppSettings extends Equatable {
         'ttsEnabled': ttsEnabled,
         'persianHintsEnabled': persianHintsEnabled,
         'localeCode': localeCode,
+        'worldMode': worldMode.name,
+        'hasSelectedWorld': hasSelectedWorld,
+        'hasCompletedPlacement': hasCompletedPlacement,
+        'userCefrLevel': userCefrLevel,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -65,10 +91,24 @@ class AppSettings extends Equatable {
         ttsEnabled: json['ttsEnabled'] as bool? ?? true,
         persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
         localeCode: json['localeCode'] as String? ?? 'en',
+        worldMode: WorldMode.fromStorage(json['worldMode'] as String?),
+        hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
+        hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
+        userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
       );
 
   @override
-  List<Object?> get props => [sfxEnabled, musicEnabled, ttsEnabled, persianHintsEnabled, localeCode];
+  List<Object?> get props => [
+        sfxEnabled,
+        musicEnabled,
+        ttsEnabled,
+        persianHintsEnabled,
+        localeCode,
+        worldMode,
+        hasSelectedWorld,
+        hasCompletedPlacement,
+        userCefrLevel,
+      ];
 }
 
 class SettingsCubit extends Cubit<AppSettings> {
@@ -142,6 +182,27 @@ class SettingsCubit extends Cubit<AppSettings> {
   Future<void> setLocale(String code) async {
     if (code != 'en' && code != 'fa') return;
     final next = state.copyWith(localeCode: code);
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> selectWorld(WorldMode mode) async {
+    final next = state.copyWith(worldMode: mode, hasSelectedWorld: true);
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> completePlacement(String cefrLevel) async {
+    final next = state.copyWith(
+      hasCompletedPlacement: true,
+      userCefrLevel: cefrLevel,
+    );
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> reopenPlacement() async {
+    final next = state.copyWith(hasCompletedPlacement: false);
     emit(next);
     await _persist();
   }

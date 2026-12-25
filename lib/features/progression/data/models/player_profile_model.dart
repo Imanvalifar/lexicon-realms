@@ -1,3 +1,5 @@
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+
 import '../../domain/entities/player_profile.dart';
 import '../../domain/entities/stage_record.dart';
 
@@ -61,6 +63,13 @@ class PlayerProfileModel extends PlayerProfile {
     required super.dailyCorrect,
     required super.dailyStages,
     required super.dailyReviews,
+    super.activeAdultCompanionId,
+    super.activeChildCompanionId,
+    super.unlockedCompanionIds,
+    super.companionLevels,
+    super.ownedShopItemIds,
+    super.equippedItemsByCompanion,
+    super.claimedDailyWordDate,
   });
 
   factory PlayerProfileModel.fromEntity(PlayerProfile p) => PlayerProfileModel(
@@ -86,6 +95,13 @@ class PlayerProfileModel extends PlayerProfile {
         dailyCorrect: p.dailyCorrect,
         dailyStages: p.dailyStages,
         dailyReviews: p.dailyReviews,
+        activeAdultCompanionId: p.activeAdultCompanionId,
+        activeChildCompanionId: p.activeChildCompanionId,
+        unlockedCompanionIds: p.unlockedCompanionIds,
+        companionLevels: p.companionLevels,
+        ownedShopItemIds: p.ownedShopItemIds,
+        equippedItemsByCompanion: p.equippedItemsByCompanion,
+        claimedDailyWordDate: p.claimedDailyWordDate,
       );
 
   factory PlayerProfileModel.fromJson(Map<String, dynamic> json) {
@@ -94,6 +110,22 @@ class PlayerProfileModel extends PlayerProfile {
     recordsJson.forEach((k, v) {
       records[k] = StageRecordModel.fromJson(v as Map<String, dynamic>);
     });
+    final levelsRaw = json['companionLevels'] as Map<String, dynamic>? ?? {};
+    final companionLevels = <String, int>{
+      CompanionCatalog.defaultAdultId: 1,
+      CompanionCatalog.defaultChildId: 1,
+      for (final e in levelsRaw.entries) e.key: (e.value as num).toInt(),
+    };
+    final equippedRaw = json['equippedItemsByCompanion'] as Map<String, dynamic>? ?? {};
+    final equipped = <String, Map<String, String>>{
+      for (final e in equippedRaw.entries)
+        e.key: (e.value as Map<String, dynamic>).map((sk, sv) => MapEntry(sk, sv.toString())),
+    };
+    final unlockedCompanions =
+        (json['unlockedCompanionIds'] as List<dynamic>? ?? []).cast<String>().toSet()
+          ..add(CompanionCatalog.defaultAdultId)
+          ..add(CompanionCatalog.defaultChildId);
+
     return PlayerProfileModel(
       name: json['name'] as String? ?? 'Explorer',
       level: json['level'] as int? ?? 1,
@@ -117,6 +149,13 @@ class PlayerProfileModel extends PlayerProfile {
       dailyCorrect: json['dailyCorrect'] as int? ?? 0,
       dailyStages: json['dailyStages'] as int? ?? 0,
       dailyReviews: json['dailyReviews'] as int? ?? 0,
+      activeAdultCompanionId: json['activeAdultCompanionId'] as String? ?? CompanionCatalog.defaultAdultId,
+      activeChildCompanionId: json['activeChildCompanionId'] as String? ?? CompanionCatalog.defaultChildId,
+      unlockedCompanionIds: unlockedCompanions,
+      companionLevels: companionLevels,
+      ownedShopItemIds: (json['ownedShopItemIds'] as List<dynamic>? ?? []).cast<String>().toSet(),
+      equippedItemsByCompanion: equipped,
+      claimedDailyWordDate: json['claimedDailyWordDate'] as String?,
     );
   }
 
@@ -143,5 +182,12 @@ class PlayerProfileModel extends PlayerProfile {
         'dailyCorrect': dailyCorrect,
         'dailyStages': dailyStages,
         'dailyReviews': dailyReviews,
+        'activeAdultCompanionId': activeAdultCompanionId,
+        'activeChildCompanionId': activeChildCompanionId,
+        'unlockedCompanionIds': unlockedCompanionIds.toList(),
+        'companionLevels': companionLevels,
+        'ownedShopItemIds': ownedShopItemIds.toList(),
+        'equippedItemsByCompanion': equippedItemsByCompanion,
+        'claimedDailyWordDate': claimedDailyWordDate,
       };
 }

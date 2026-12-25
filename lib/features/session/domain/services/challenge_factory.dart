@@ -21,6 +21,9 @@ class ChallengeFactory {
               GameMode.spellForge: SpellForgeStrategy(),
               GameMode.runeBridge: RuneBridgeStrategy(),
               GameMode.bossBattle: BossBattleStrategy(),
+              GameMode.starMatch: WordCatcherStrategy(),
+              GameMode.skyHop: WordCatcherStrategy(),
+              GameMode.treasureQuest: WordCatcherStrategy(),
             };
 
   final Map<GameMode, ChallengeStrategy> _strategies;

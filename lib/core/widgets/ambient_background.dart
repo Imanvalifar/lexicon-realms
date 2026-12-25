@@ -2,9 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/world_palette.dart';
 
-/// Ambient twilight sky with slowly drifting glowing particles for menus.
+/// Ambient background that adapts to the active WorldMode:
+/// - Adult World: Deep twilight citadel sky with drifting arcane stars.
+/// - Children World: Sunlit meadow sky with floating warm clouds & golden motes.
 class AmbientBackground extends StatefulWidget {
   const AmbientBackground({super.key, required this.child, this.accentColor});
 
@@ -19,20 +21,20 @@ class _AmbientBackgroundState extends State<AmbientBackground>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 20),
+    duration: const Duration(seconds: 24),
   )..repeat();
 
-  late final List<_StarSpec> _stars = _generateStars(70);
+  late final List<_ParticleSpec> _particles = _generateParticles(56);
 
-  static List<_StarSpec> _generateStars(int count) {
+  static List<_ParticleSpec> _generateParticles(int count) {
     final rng = math.Random(42);
     return List.generate(
       count,
-      (_) => _StarSpec(
+      (_) => _ParticleSpec(
         dx: rng.nextDouble(),
         dy: rng.nextDouble(),
-        radius: 0.8 + rng.nextDouble() * 2.4,
-        speed: 0.2 + rng.nextDouble() * 0.8,
+        radius: 1.0 + rng.nextDouble() * 2.6,
+        speed: 0.15 + rng.nextDouble() * 0.65,
         phase: rng.nextDouble() * math.pi * 2,
       ),
     );
@@ -46,19 +48,11 @@ class _AmbientBackgroundState extends State<AmbientBackground>
 
   @override
   Widget build(BuildContext context) {
-    final accent = widget.accentColor ?? AppColors.primary;
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppColors.bgDeep,
-            Color.lerp(AppColors.bgSurface, accent.withValues(alpha: 0.35), 0.4)!,
-            AppColors.bgDeep,
-          ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+    final palette = context.worldPalette;
+    final accent = widget.accentColor ?? palette.primary;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(gradient: palette.backgroundGradient),
       child: Stack(
         children: [
           Positioned.fill(
@@ -66,9 +60,9 @@ class _AmbientBackgroundState extends State<AmbientBackground>
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   center: const Alignment(0.7, -0.8),
-                  radius: 1.3,
+                  radius: 1.35,
                   colors: [
-                    accent.withValues(alpha: 0.20),
+                    accent.withValues(alpha: palette.isDark ? 0.22 : 0.14),
                     Colors.transparent,
                   ],
                 ),
@@ -76,10 +70,17 @@ class _AmbientBackgroundState extends State<AmbientBackground>
             ),
           ),
           Positioned.fill(
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) => CustomPaint(
-                painter: _StarfieldPainter(_stars, _controller.value, accent),
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) => CustomPaint(
+                  painter: _AmbientPainter(
+                    particles: _particles,
+                    t: _controller.value,
+                    accent: accent,
+                    isDark: palette.isDark,
+                  ),
+                ),
               ),
             ),
           ),
@@ -90,8 +91,8 @@ class _AmbientBackgroundState extends State<AmbientBackground>
   }
 }
 
-class _StarSpec {
-  const _StarSpec({
+class _ParticleSpec {
+  const _ParticleSpec({
     required this.dx,
     required this.dy,
     required this.radius,
@@ -106,28 +107,53 @@ class _StarSpec {
   final double phase;
 }
 
-class _StarfieldPainter extends CustomPainter {
-  _StarfieldPainter(this.stars, this.t, this.accent);
+class _AmbientPainter extends CustomPainter {
+  const _AmbientPainter({
+    required this.particles,
+    required this.t,
+    required this.accent,
+    required this.isDark,
+  });
 
-  final List<_StarSpec> stars;
+  final List<_ParticleSpec> particles;
   final double t;
   final Color accent;
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final time = t * 2 * math.pi;
-    for (final s in stars) {
-      final x = ((s.dx + t * 0.04 * s.speed) % 1.0) * size.width;
-      final y = ((s.dy - t * 0.06 * s.speed) % 1.0 + 1.0) % 1.0 * size.height;
-      final twinkle = (math.sin(time * s.speed + s.phase) + 1) / 2;
-      final alpha = 0.18 + 0.55 * twinkle;
-      final paint = Paint()
-        ..color = Color.lerp(Colors.white, accent, 0.45)!.withValues(alpha: alpha);
-      canvas.drawCircle(Offset(x, y), s.radius, paint);
+    final paint = Paint();
+    if (!isDark) {
+      // Soft sunlit clouds in Children World
+      paint.color = Colors.white.withValues(alpha: 0.45);
+      final drift = math.sin(t * math.pi * 2) * 18;
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(size.width * 0.2 + drift, size.height * 0.12), width: 160, height: 48),
+        paint,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(size.width * 0.78 - drift, size.height * 0.2), width: 200, height: 56),
+        paint,
+      );
+    }
+
+    for (var i = 0; i < particles.length; i++) {
+      final p = particles[i];
+      final y = ((p.dy - t * p.speed) % 1.0 + 1.0) % 1.0 * size.height;
+      final x = p.dx * size.width + math.sin(t * math.pi * 2 + p.phase) * 10;
+      final twinkle = 0.25 + 0.55 * ((math.sin(t * math.pi * 4 + p.phase) + 1) / 2);
+
+      if (isDark) {
+        paint.color = (i.isEven ? Colors.white : accent).withValues(alpha: twinkle);
+      } else {
+        paint.color = (i % 3 == 0 ? const Color(0xFFF59E0B) : accent)
+            .withValues(alpha: twinkle * 0.45);
+      }
+      canvas.drawCircle(Offset(x, y), p.radius, paint);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _StarfieldPainter oldDelegate) =>
-      oldDelegate.t != t || oldDelegate.accent != accent;
+  bool shouldRepaint(covariant _AmbientPainter old) =>
+      old.t != t || old.accent != accent || old.isDark != isDark;
 }

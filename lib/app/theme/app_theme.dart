@@ -1,104 +1,125 @@
 import 'package:flutter/material.dart';
-
 import 'package:lexicon_realms/features/story_reader/presentation/theme/story_reader_theme.dart';
 
 import 'app_colors.dart';
+import 'world_mode.dart';
+import 'world_palette.dart';
 
 abstract final class AppTheme {
   static const String displayFont = 'Fredoka';
   static const String bodyFont = 'Nunito';
 
-  static ThemeData get darkTheme {
-    final base = ThemeData.dark(useMaterial3: true);
+  static ThemeData get darkTheme => themeFor(WorldMode.adult);
+
+  static ThemeData themeFor(WorldMode mode) {
+    final palette = WorldPalette.ofMode(mode);
+    final isDark = palette.isDark;
+    final base = isDark
+        ? ThemeData.dark(useMaterial3: true)
+        : ThemeData.light(useMaterial3: true);
+
     final textTheme = base.textTheme
         .apply(
           fontFamily: bodyFont,
-          bodyColor: AppColors.textPrimary,
-          displayColor: AppColors.textPrimary,
+          bodyColor: palette.textPrimary,
+          displayColor: palette.textPrimary,
         )
         .copyWith(
-          displayLarge: _fredoka(56, FontWeight.w700),
-          displayMedium: _fredoka(44, FontWeight.w700),
-          displaySmall: _fredoka(36, FontWeight.w600),
-          headlineLarge: _fredoka(30, FontWeight.w600),
-          headlineMedium: _fredoka(26, FontWeight.w600),
-          headlineSmall: _fredoka(22, FontWeight.w600),
-          titleLarge: _fredoka(20, FontWeight.w600),
-          titleMedium: const TextStyle(
+          displayLarge: _fredoka(52, FontWeight.w700, palette.textPrimary),
+          displayMedium: _fredoka(42, FontWeight.w700, palette.textPrimary),
+          displaySmall: _fredoka(34, FontWeight.w600, palette.textPrimary),
+          headlineLarge: _fredoka(28, FontWeight.w600, palette.textPrimary),
+          headlineMedium: _fredoka(24, FontWeight.w600, palette.textPrimary),
+          headlineSmall: _fredoka(20, FontWeight.w600, palette.textPrimary),
+          titleLarge: _fredoka(19, FontWeight.w600, palette.textPrimary),
+          titleMedium: TextStyle(
             fontFamily: bodyFont,
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
+            color: palette.textPrimary,
           ),
-          bodyLarge: const TextStyle(
+          bodyLarge: TextStyle(
             fontFamily: bodyFont,
             fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: palette.textPrimary,
           ),
-          bodyMedium: const TextStyle(
+          bodyMedium: TextStyle(
             fontFamily: bodyFont,
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: AppColors.textSecondary,
+            color: palette.textSecondary,
           ),
-          labelLarge: const TextStyle(
+          labelLarge: TextStyle(
             fontFamily: bodyFont,
             fontSize: 14,
             fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
+            color: palette.textPrimary,
           ),
         );
 
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.bgDeep,
-      primaryColor: AppColors.primary,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColors.primary,
-        secondary: AppColors.accent,
-        surface: AppColors.bgSurface,
-        error: AppColors.danger,
-        onPrimary: Colors.white,
-        onSecondary: AppColors.bgDeep,
-        onSurface: AppColors.textPrimary,
-      ),
+      scaffoldBackgroundColor: palette.bgDeep,
+      primaryColor: palette.primary,
+      colorScheme: isDark
+          ? ColorScheme.dark(
+              primary: palette.primary,
+              secondary: palette.accent,
+              surface: palette.bgSurface,
+              error: palette.danger,
+              onPrimary: Colors.white,
+              onSecondary: palette.bgDeep,
+              onSurface: palette.textPrimary,
+            )
+          : ColorScheme.light(
+              primary: palette.primary,
+              secondary: palette.accent,
+              surface: palette.bgSurface,
+              error: palette.danger,
+              onPrimary: Colors.white,
+              onSecondary: Colors.white,
+              onSurface: palette.textPrimary,
+            ),
       textTheme: textTheme,
-      cardColor: AppColors.bgElevated,
+      cardColor: palette.bgElevated,
       cardTheme: CardThemeData(
-        color: AppColors.bgElevated,
-        elevation: 0,
+        color: palette.bgElevated,
+        elevation: isDark ? 0 : 2,
+        shadowColor: isDark ? Colors.transparent : const Color(0x140F172A),
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: AppColors.borderSubtle),
+          side: BorderSide(color: palette.borderSubtle),
         ),
       ),
-      dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.bgSurface,
-        shape: RoundedRectangleBorder(
+      dialogTheme: DialogThemeData(
+        backgroundColor: palette.bgSurface,
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(28)),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.bgElevated,
-        contentTextStyle: textTheme.bodyLarge,
+        backgroundColor: isDark ? AppColors.bgElevated : const Color(0xFF1E293B),
+        contentTextStyle: textTheme.bodyLarge?.copyWith(color: Colors.white),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
-      splashColor: AppColors.primary.withValues(alpha: 0.2),
+      splashColor: palette.primary.withValues(alpha: 0.18),
       highlightColor: Colors.transparent,
-      extensions: const [StoryReaderTheme.defaults()],
+      extensions: [
+        palette,
+        const StoryReaderTheme.defaults(),
+      ],
     );
   }
 
-  static TextStyle _fredoka(double size, FontWeight weight) {
+  static TextStyle _fredoka(double size, FontWeight weight, Color color) {
     return TextStyle(
       fontFamily: displayFont,
       fontSize: size,
       fontWeight: weight,
-      letterSpacing: 0.4,
-      color: AppColors.textPrimary,
-      height: 1.12,
+      letterSpacing: 0.3,
+      color: color,
     );
   }
 }

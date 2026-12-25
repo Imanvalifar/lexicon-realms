@@ -6,6 +6,8 @@ import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
+import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
+import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
@@ -49,12 +51,16 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
           return MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.darkTheme,
-            themeMode: ThemeMode.dark,
+            theme: AppTheme.themeFor(settings.worldMode),
+            themeMode: settings.worldMode.isAdult ? ThemeMode.dark : ThemeMode.light,
             locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const RootShellPage(),
+            home: !settings.hasSelectedWorld
+                ? const WorldSelectionPage()
+                : !settings.hasCompletedPlacement
+                    ? const PlacementIntroPage()
+                    : const RootShellPage(),
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
         },

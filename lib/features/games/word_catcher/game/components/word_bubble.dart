@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flame/events.dart';
 import 'package:flame/text.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +12,7 @@ import '../word_catcher_game.dart';
 import 'player_catcher.dart';
 
 class WordBubble extends PositionComponent
-    with HasGameReference<WordCatcherGame>, CollisionCallbacks {
+    with HasGameReference<WordCatcherGame>, CollisionCallbacks, TapCallbacks {
   WordBubble({
     required Vector2 position,
     required this.word,
@@ -82,6 +83,16 @@ class WordBubble extends PositionComponent
       game.handleBubbleMissed(this);
       removeFromParent();
     }
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    if (isCaught || missedBottom) return;
+    if (game.sessionBloc.state.phase != SessionPhase.playing) return;
+    game.player.targetX = position.x;
+    isCaught = true;
+    game.handleBubbleCaught(this);
+    removeFromParent();
   }
 
   @override

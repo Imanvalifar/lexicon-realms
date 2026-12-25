@@ -1,10 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/world_palette.dart';
 
-/// Frosted-glass panel used across menus and HUDs.
+/// Performance-friendly themed surface card that adapts to Adult & Children worlds.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -27,31 +25,43 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.cardGlass,
-            gradient: gradient,
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(
-              color: borderColor ?? AppColors.borderSubtle,
-              width: 1.4,
-            ),
-          ),
-          padding: padding,
-          child: child,
+    final palette = context.worldPalette;
+    final card = Container(
+      decoration: BoxDecoration(
+        color: gradient == null ? palette.cardSurface : null,
+        gradient: gradient,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(
+          color: borderColor ?? palette.borderSubtle,
+          width: 1.4,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: palette.isDark
+                ? Colors.black.withValues(alpha: 0.28)
+                : const Color(0xFF0F172A).withValues(alpha: 0.06),
+            blurRadius: palette.isDark ? 16 : 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
+      padding: padding,
+      child: child,
     );
 
     return Padding(
       padding: margin ?? EdgeInsets.zero,
       child: onTap != null
-          ? GestureDetector(onTap: onTap, child: content)
-          : content,
+          ? Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(radius),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(radius),
+                onTap: onTap,
+                child: card,
+              ),
+            )
+          : card,
     );
   }
 }
