@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../utils/app_logger.dart';
+import 'sfx_data.dart';
 
 /// Every synthesized sound effect bundled in assets/audio/sfx/.
 enum SoundEffect {
@@ -66,11 +69,16 @@ final class AudioplayersAudioService implements AudioService {
   Future<void> init() async {
     if (_initialized) return;
     try {
-      for (var i = 0; i < _poolSize; i++) {
+      const poolSize = kIsWeb ? 4 : _poolSize;
+      for (var i = 0; i < poolSize; i++) {
         final player = AudioPlayer();
         _sfxPool.add(player);
       }
-      _musicPlayer = AudioPlayer();
+      // On web the looping WAV is never loaded over HTTP (download managers
+      // hijack .wav asset URLs), so skip creating the music player there.
+      if (!kIsWeb) {
+        _musicPlayer = AudioPlayer();
+      }
       await _musicPlayer!.setReleaseMode(ReleaseMode.loop);
       await _musicPlayer!.setVolume(0.22);
       _initialized = true;
@@ -86,13 +94,27 @@ final class AudioplayersAudioService implements AudioService {
     unawaited(_playInternal(effect, volume));
   }
 
+  final Map<String, Uint8List> _webSfxCache = {};
+
   Future<void> _playInternal(SoundEffect effect, double volume) async {
     try {
       final player = _sfxPool[_roundRobin % _sfxPool.length];
       _roundRobin++;
+      final vol = volume.clamp(0.0, 1.0);
+      if (kIsWeb) {
+        // Play from in-memory bytes (blob URL) so no `.wav` network request is
+        // made that download managers could intercept.
+        final bytes = _webSfxCache.putIfAbsent(
+          effect.fileName,
+          () => Uint8List.fromList(getBundledSfxBytes(effect.fileName) ?? const []),
+        );
+        if (bytes.isEmpty) return;
+        await player.play(BytesSource(bytes), volume: vol);
+        return;
+      }
       await player.stop();
-      await player.setVolume(volume.clamp(0.0, 1.0));
-      await player.play(AssetSource('sfx/${effect.fileName}'), volume: volume.clamp(0.0, 1.0));
+      await player.setVolume(vol);
+      await player.play(AssetSource('sfx/${effect.fileName}'), volume: vol);
     } catch (e, st) {
       AppLogger.error('Error playing SFX ${effect.name}', error: e, stackTrace: st);
     }

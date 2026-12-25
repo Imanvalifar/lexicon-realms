@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 
 import '../../data/services/narration_player.dart';
+import '../../data/services/narration_player_factory.dart';
 import '../../data/services/story_knowledge_store.dart';
 import '../../domain/entities/reader_word_status.dart';
 import '../../domain/entities/story_models.dart';
@@ -24,7 +25,7 @@ final class StoryReaderCubit extends Cubit<StoryReaderState>
        _knowledge = knowledge,
        _speech = speech,
        _narrationFactory =
-           narrationFactory ?? (() => AudioplayersNarrationPlayer()),
+           narrationFactory ?? (() => createNarrationPlayer()),
        super(const StoryReaderState());
 
   final StoryRepository _repository;
@@ -200,7 +201,8 @@ final class StoryReaderCubit extends Cubit<StoryReaderState>
       final asset = section.bundledAudioAsset;
       final remote = section.remoteAudioUrl;
 
-      if (localPath != null &&
+      if (!kIsWeb &&
+          localPath != null &&
           localPath.isNotEmpty &&
           File(localPath).existsSync()) {
         await player.playFile(localPath);

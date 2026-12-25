@@ -184,14 +184,14 @@ final class AudioCacheService {
     await file.writeAsString(json.encode(payload), flush: true);
   }
 
-  /// Deterministic FNV-1a hash so cache file names are stable across launches.
+  /// Deterministic 32-bit hash (djb2) so cache file names are stable across
+  /// launches. 32-bit arithmetic is exact on both the VM and JavaScript.
   static String _fileName(String url) {
-    var hash = 0xcbf29ce484222325;
+    var hash = 5381;
     for (final unit in url.codeUnits) {
-      hash ^= unit;
-      hash = (hash * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
+      hash = ((hash * 33) + unit) & 0xFFFFFFFF;
     }
-    return '${hash.toRadixString(16).padLeft(16, '0')}.mp3';
+    return '${hash.toRadixString(16).padLeft(8, '0')}.mp3';
   }
 }
 

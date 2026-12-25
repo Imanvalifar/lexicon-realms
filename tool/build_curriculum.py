@@ -123,105 +123,10 @@ def build_cloze() -> list[dict]:
 
 
 def build_campaign() -> dict:
-    realms = [
-        {
-            "id": "verdant_woods",
-            "name": "Verdant Woods",
-            "subtitle": "Catch the falling words of nature",
-            "mode": "wordCatcher",
-            "unlockStars": 0,
-            "primaryColor": 0xFF10B981,
-            "secondaryColor": 0xFF0D9488,
-            "iconCodePoint": 0xE9A1,
-            "emoji": "🌲",
-        },
-        {
-            "id": "crystal_caverns",
-            "name": "Crystal Caverns",
-            "subtitle": "Forge letters into powerful words",
-            "mode": "spellForge",
-            "unlockStars": 3,
-            "primaryColor": 0xFF8B5CF6,
-            "secondaryColor": 0xFFEC4899,
-            "iconCodePoint": 0xEA3C,
-            "emoji": "💎",
-        },
-        {
-            "id": "sky_citadel",
-            "name": "Sky Citadel",
-            "subtitle": "Build bridges of perfect grammar",
-            "mode": "runeBridge",
-            "unlockStars": 8,
-            "primaryColor": 0xFF0EA5E9,
-            "secondaryColor": 0xFF6366F1,
-            "iconCodePoint": 0xF05E,
-            "emoji": "🌉",
-        },
-        {
-            "id": "babel_citadel",
-            "name": "Citadel of Babel",
-            "subtitle": "Defeat the word bosses in battle",
-            "mode": "bossBattle",
-            "unlockStars": 15,
-            "primaryColor": 0xFFF59E0B,
-            "secondaryColor": 0xFFEF4444,
-            "iconCodePoint": 0xE9E8,
-            "emoji": "👑",
-        },
-    ]
+    """Builds the category treasure-map campaign (see tool/campaign_data.py)."""
+    from campaign_data import build_campaign as _build_category_campaign
 
-    stages = []
-
-    def add_stage(realm_id, idx, title, mode, levels, cats, goal, hearts, coins, xp, boss_name=None, boss_sub=None):
-        stages.append({
-            "id": f"{realm_id}_{idx}",
-            "realmId": realm_id,
-            "index": idx,
-            "title": title,
-            "mode": mode,
-            "cefrLevels": levels,
-            "categories": cats,
-            "goalCount": goal,
-            "maxHearts": hearts,
-            "rewardCoins": coins,
-            "rewardXp": xp,
-            "bossName": boss_name,
-            "bossTitle": boss_sub,
-        })
-
-    # Realm 1: Word Catcher
-    add_stage("verdant_woods", 1, "First Light", "wordCatcher", ["A1"], ["Animals", "Nature", "Colors & Adjectives"], 7, 4, 50, 120)
-    add_stage("verdant_woods", 2, "Picnic Glade", "wordCatcher", ["A1"], ["Food & Drink", "Daily Actions"], 8, 4, 60, 140)
-    add_stage("verdant_woods", 3, "Forest Family", "wordCatcher", ["A1"], ["People & Family", "Body & Clothes", "Home & Objects"], 8, 4, 70, 160)
-    add_stage("verdant_woods", 4, "Village Roads", "wordCatcher", ["A1", "A2"], ["Places & Travel", "Travel", "Work & Jobs"], 9, 3, 80, 180)
-    add_stage("verdant_woods", 5, "Canyon Winds", "wordCatcher", ["A2"], [], 10, 3, 90, 200)
-    add_stage("verdant_woods", 6, "Grove Guardian", "wordCatcher", ["A1", "A2"], [], 12, 4, 150, 300, "Bramble Beast", "Keeper of the Whispering Woods")
-
-    # Realm 2: Spell Forge
-    add_stage("crystal_caverns", 1, "Spark Stones", "spellForge", ["A1"], ["Animals", "Food & Drink"], 6, 4, 60, 150)
-    add_stage("crystal_caverns", 2, "Ruby Runes", "spellForge", ["A1"], ["People & Family", "Home & Objects", "Daily Actions"], 7, 4, 70, 170)
-    add_stage("crystal_caverns", 3, "Amethyst Hall", "spellForge", ["A1", "A2"], [], 7, 3, 80, 190)
-    add_stage("crystal_caverns", 4, "Obsidian Depths", "spellForge", ["A2"], [], 8, 3, 95, 220)
-    add_stage("crystal_caverns", 5, "Prism Labyrinth", "spellForge", ["A2", "B1"], [], 8, 3, 110, 250)
-    add_stage("crystal_caverns", 6, "The Crystal Titan", "spellForge", ["A2", "B1"], [], 10, 4, 180, 360, "Prism Golem", "Guardian of the Molten Anvil")
-
-    # Realm 3: Rune Bridge
-    add_stage("sky_citadel", 1, "Meadow Steps", "runeBridge", ["A1"], [], 5, 4, 70, 180)
-    add_stage("sky_citadel", 2, "River Crossing", "runeBridge", ["A1", "A2"], [], 6, 4, 80, 200)
-    add_stage("sky_citadel", 3, "Cloud Walk", "runeBridge", ["A2"], [], 6, 3, 90, 230)
-    add_stage("sky_citadel", 4, "Echo Canyon", "runeBridge", ["A2", "B1"], [], 7, 3, 105, 260)
-    add_stage("sky_citadel", 5, "Starlit Arch", "runeBridge", ["B1"], [], 7, 3, 120, 300)
-    add_stage("sky_citadel", 6, "Archon of Order", "runeBridge", ["B1", "B2"], [], 8, 4, 200, 420, "Lord Syntax", "Architect of the Sky Bridges")
-
-    # Realm 4: Boss Battles
-    add_stage("babel_citadel", 1, "Lexical Scout", "bossBattle", ["A2"], [], 6, 4, 100, 250, "Captain Vocab", "Scout of the Lexicon Guard")
-    add_stage("babel_citadel", 2, "Collocation Keep", "bossBattle", ["A2", "B1"], [], 7, 4, 120, 290, "Colonel Collocate", "Master of Fixed Phrases")
-    add_stage("babel_citadel", 3, "Tense Tower", "bossBattle", ["A2", "B1"], [], 8, 3, 140, 330, "Chrono Wraith", "Twister of Verb Tenses")
-    add_stage("babel_citadel", 4, "Idiom Sanctum", "bossBattle", ["B1"], [], 8, 3, 160, 380, "Madame Metaphor", "Weaver of Phrasal Magic")
-    add_stage("babel_citadel", 5, "Subjunctive Spire", "bossBattle", ["B1", "B2"], [], 9, 3, 180, 430, "Duke Doubt", "Sovereign of Conditionals")
-    add_stage("babel_citadel", 6, "Emperor of Babel", "bossBattle", ["A2", "B1", "B2"], [], 10, 4, 300, 650, "Emperor Babel", "Final Sovereign of the English Tongue")
-
-    return {"realms": realms, "stages": stages}
+    return _build_category_campaign()
 
 
 if __name__ == "__main__":
@@ -244,4 +149,4 @@ if __name__ == "__main__":
     ant_count = sum(1 for w in vocab if w["antonyms"])
     print(f"Vocabulary: {len(vocab)} unique words by level {lvls}; with synonyms={syn_count}, with antonyms={ant_count}")
     print(f"Grammar sentences: {len(sentences)}; Cloze items: {len(cloze)}")
-    print(f"Realms: {len(campaign['realms'])}; Stages: {len(campaign['stages'])}")
+    print(f"Maps: {len(campaign['maps'])}; Stages: {len(campaign['stages'])}")

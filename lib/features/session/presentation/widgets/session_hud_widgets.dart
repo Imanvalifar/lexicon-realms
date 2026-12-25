@@ -101,16 +101,37 @@ class SessionTopBar extends StatelessWidget {
                   HeroBustAvatar(companionId: heroId, size: compact ? 34 : 40),
                   SizedBox(width: compact ? 5 : 8),
                   Flexible(
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Fredoka',
-                        fontWeight: FontWeight.w600,
-                        fontSize: compact ? 13 : 17,
-                        color: Colors.white,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontWeight: FontWeight.w600,
+                            fontSize: compact ? 13 : 17,
+                            height: 1.1,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Text(
+                          context.l10n.modeLabel(mode).toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontWeight: FontWeight.w900,
+                            fontSize: compact ? 7.5 : 8.5,
+                            letterSpacing: 0.8,
+                            height: 1.1,
+                            color: Color.lerp(mode.accentColor, Colors.white, 0.35),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   if (!compact) ...[

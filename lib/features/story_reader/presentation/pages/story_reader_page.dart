@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -485,14 +486,15 @@ class _NarrationBar extends StatelessWidget {
                           color: AppColors.gold,
                         ),
                       ),
-                      IconButton(
-                        tooltip: l10n.storyDownloadAudio,
-                        onPressed: downloadingAudio ? null : onDownloadAudio,
-                        icon: const Icon(
-                          Icons.download_for_offline_rounded,
-                          color: AppColors.success,
+                      if (!kIsWeb)
+                        IconButton(
+                          tooltip: l10n.storyDownloadAudio,
+                          onPressed: downloadingAudio ? null : onDownloadAudio,
+                          icon: const Icon(
+                            Icons.download_for_offline_rounded,
+                            color: AppColors.success,
+                          ),
                         ),
-                      ),
                     ],
                   );
                 },

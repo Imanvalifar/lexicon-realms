@@ -165,15 +165,13 @@ class _JourneyTabState extends State<JourneyTab> {
 
     const policy = StageUnlockPolicy();
     final recommended = (bundle?.stages.isNotEmpty ?? false)
-        ? policy.recommendedNextStage(bundle!.realms, bundle.stages, profile)
+        ? policy.recommendedNextStage(bundle!.maps, bundle.stages, profile)
         : null;
-    final matchingRealms = recommended == null
+    final matchingMaps = recommended == null
         ? const []
-        : (bundle?.realms.where((r) => r.id == recommended.realmId).toList() ??
+        : (bundle?.maps.where((m) => m.id == recommended.mapId).toList() ??
               const []);
-    final recommendedRealm = matchingRealms.isEmpty
-        ? null
-        : matchingRealms.first;
+    final recommendedMap = matchingMaps.isEmpty ? null : matchingMaps.first;
 
     final isMax = compLevel >= 10;
     final upgradeCost = CompanionSpec.upgradeCostCoins(compLevel);
@@ -182,7 +180,7 @@ class _JourneyTabState extends State<JourneyTab> {
     final coinBonus = profile.totalCoinBonusPercent(palette.mode);
     final continueSubtitle = recommended == null
         ? null
-        : '${recommendedRealm == null ? 'Realm' : context.l10n.realmName(recommendedRealm.id, fallback: recommendedRealm.name)} · ${context.l10n.stageTitle(recommended.id, fallback: recommended.title)}';
+        : '${recommendedMap == null ? context.l10n.stageTitle(recommended.id, fallback: recommended.title) : context.l10n.mapName(recommendedMap.id, fallback: recommendedMap.name)} · ${context.l10n.modeLabel(recommended.mode)}';
 
     return Stack(
       children: [

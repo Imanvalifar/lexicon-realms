@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/extensions/date_extensions.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
-import 'package:lexicon_realms/features/curriculum/domain/entities/realm.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
+import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/stage_record.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
@@ -126,58 +126,76 @@ void main() {
 
   group('StageUnlockPolicy', () {
     const policy = StageUnlockPolicy();
-    const realm1 = Realm(
+    const map1 = TreasureMap(
       id: 'r1',
-      name: 'Woods',
+      order: 1,
+      category: 'Animals',
+      name: 'Map One',
       subtitle: '',
-      mode: GameMode.wordCatcher,
-      unlockStars: 0,
-      primaryColor: 0xFF00FF00,
-      secondaryColor: 0xFF00AA00,
-      emoji: '🌲',
+      theme: 'jungle',
+      emoji: '🐾',
     );
-    const realm2 = Realm(
+    const map2 = TreasureMap(
       id: 'r2',
-      name: 'Caves',
+      order: 2,
+      category: 'Food & Drink',
+      name: 'Map Two',
       subtitle: '',
-      mode: GameMode.spellForge,
-      unlockStars: 3,
-      primaryColor: 0xFFAA00FF,
-      secondaryColor: 0xFF5500FF,
-      emoji: '💎',
+      theme: 'feast',
+      emoji: '🍉',
     );
     final s1 = _stage('s1', 'r1', 1);
     final s2 = _stage('s2', 'r1', 2);
     final s3 = _stage('s3', 'r2', 1);
     final stages = [s1, s2, s3];
+    final maps = [map2, map1]; // deliberately unsorted
 
-    test('sequential unlock requires previous stage stars and realm unlock stars', () {
+    test('places unlock sequentially inside a category map', () {
       final p = PlayerProfile.initial();
-      expect(policy.isStageUnlocked(s1, realm1, stages, p), true);
-      expect(policy.isStageUnlocked(s2, realm1, stages, p), false);
-      expect(policy.isStageUnlocked(s3, realm2, stages, p), false);
+      expect(policy.isMapUnlocked(map1, maps, stages, p), true);
+      expect(policy.isStageUnlocked(s1, map1, maps, stages, p), true);
+      expect(policy.isStageUnlocked(s2, map1, maps, stages, p), false);
 
-      var profile = p.copyWith(
-        stageRecords: {s1.id: const StageRecord(stageId: 's1', stars: 3)},
+      final afterS1 = p.copyWith(
+        stageRecords: {s1.id: const StageRecord(stageId: 's1', stars: 2)},
       );
-      expect(policy.isStageUnlocked(s2, realm1, stages, profile), true);
-      expect(policy.isRealmUnlocked(realm2, profile), true); // 3 stars
-      expect(policy.isStageUnlocked(s3, realm2, stages, profile), true);
+      expect(policy.isStageUnlocked(s2, map1, maps, stages, afterS1), true);
+      // Category is not finished yet, so the next map stays locked.
+      expect(policy.isMapCompleted(map1, stages, afterS1), false);
+      expect(policy.isMapUnlocked(map2, maps, stages, afterS1), false);
+      expect(policy.isStageUnlocked(s3, map2, maps, stages, afterS1), false);
+      expect(policy.activeMap(maps, stages, afterS1)?.id, 'r1');
+    });
 
-      profile = profile.copyWith(
+    test('finishing every place in a category unlocks the next map and advances activeMap', () {
+      final p = PlayerProfile.initial().copyWith(
         stageRecords: {
-          ...profile.stageRecords,
-          s2.id: const StageRecord(stageId: 's2', stars: 2),
+          s1.id: const StageRecord(stageId: 's1', stars: 3),
+          s2.id: const StageRecord(stageId: 's2', stars: 1),
         },
       );
-      expect(policy.recommendedNextStage([realm1, realm2], stages, profile)?.id, 's3');
+      expect(policy.isMapCompleted(map1, stages, p), true);
+      expect(policy.isMapUnlocked(map2, maps, stages, p), true);
+      expect(policy.isStageUnlocked(s3, map2, maps, stages, p), true);
+      expect(policy.activeMap(maps, stages, p)?.id, 'r2');
+      expect(policy.recommendedNextStage(maps, stages, p)?.id, 's3');
+      expect(policy.nextStageAfter(s2, maps, stages, p)?.id, 's3');
+    });
+
+    test('nextStageAfter stays inside the map until its final place', () {
+      final p = PlayerProfile.initial().copyWith(
+        stageRecords: {s1.id: const StageRecord(stageId: 's1', stars: 3)},
+      );
+      expect(policy.nextStageAfter(s1, maps, stages, p)?.id, 's2');
+      expect(policy.nextStageAfter(s2, maps, stages, p), isNull);
+      expect(policy.recommendedNextStage(maps, stages, p)?.id, 's2');
     });
   });
 }
 
-Stage _stage(String id, String realmId, int index) => Stage(
+Stage _stage(String id, String mapId, int index) => Stage(
       id: id,
-      realmId: realmId,
+      mapId: mapId,
       index: index,
       title: id,
       mode: GameMode.wordCatcher,
@@ -188,4 +206,3 @@ Stage _stage(String id, String realmId, int index) => Stage(
       rewardCoins: 50,
       rewardXp: 100,
     );
-

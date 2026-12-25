@@ -5,7 +5,7 @@ import 'game_mode.dart';
 class Stage extends Equatable {
   const Stage({
     required this.id,
-    required this.realmId,
+    required this.mapId,
     required this.index,
     required this.title,
     required this.mode,
@@ -20,9 +20,13 @@ class Stage extends Equatable {
   });
 
   final String id;
-  final String realmId;
+
+  /// Id of the [TreasureMap] this stage's landmark sits on.
+  final String mapId;
   final int index;
   final String title;
+
+  /// The exact mini-game played on this stage — deterministic, never random.
   final GameMode mode;
   final List<String> cefrLevels;
   final List<String> categories;
@@ -38,7 +42,7 @@ class Stage extends Equatable {
   @override
   List<Object?> get props => [
         id,
-        realmId,
+        mapId,
         index,
         title,
         mode,

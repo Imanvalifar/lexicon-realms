@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navJourney => 'Journey';
 
   @override
-  String get navRealms => 'Realms';
+  String get navRealms => 'Map';
 
   @override
   String get navLexicon => 'Lexicon';
@@ -73,9 +73,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String stageSummary(String mode, int index, String levels) {
     return '$mode • Stage $index • $levels';
   }
-
-  @override
-  String get bossChallengeSuffix => '• Boss Challenge';
 
   @override
   String get smartReviewDojo => 'Smart Review Dojo';
@@ -209,9 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perfectRuns => 'Perfect Runs';
 
   @override
-  String get bossesSlain => 'Bosses Slain';
-
-  @override
   String get totalStars => 'Total Stars';
 
   @override
@@ -219,11 +213,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get longestStreak => 'Longest Streak';
-
-  @override
-  String realmStars(int earned, int total) {
-    return '$earned/$total Stars';
-  }
 
   @override
   String unlockRealmWithStars(String realm, int stars) {
@@ -645,156 +634,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get floatHeartLost => '-1 Heart';
-
-  @override
-  String get realmVerdantWoods => 'Verdant Woods';
-
-  @override
-  String get realmCrystalCaverns => 'Crystal Caverns';
-
-  @override
-  String get realmSkyCitadel => 'Sky Citadel';
-
-  @override
-  String get realmBabelCitadel => 'Citadel of Babel';
-
-  @override
-  String get realmVerdantWoodsSub => 'Catch the falling words of nature';
-
-  @override
-  String get realmCrystalCavernsSub => 'Forge letters into powerful words';
-
-  @override
-  String get realmSkyCitadelSub => 'Build bridges of perfect grammar';
-
-  @override
-  String get realmBabelCitadelSub => 'Defeat the word bosses in battle';
-
-  @override
-  String get stageVerdantWoods1 => 'First Light';
-
-  @override
-  String get stageVerdantWoods2 => 'Picnic Glade';
-
-  @override
-  String get stageVerdantWoods3 => 'Forest Family';
-
-  @override
-  String get stageVerdantWoods4 => 'Village Roads';
-
-  @override
-  String get stageVerdantWoods5 => 'Canyon Winds';
-
-  @override
-  String get stageVerdantWoods6 => 'Grove Guardian';
-
-  @override
-  String get stageCrystalCaverns1 => 'Spark Stones';
-
-  @override
-  String get stageCrystalCaverns2 => 'Ruby Runes';
-
-  @override
-  String get stageCrystalCaverns3 => 'Amethyst Hall';
-
-  @override
-  String get stageCrystalCaverns4 => 'Obsidian Depths';
-
-  @override
-  String get stageCrystalCaverns5 => 'Prism Labyrinth';
-
-  @override
-  String get stageCrystalCaverns6 => 'The Crystal Titan';
-
-  @override
-  String get stageSkyCitadel1 => 'Meadow Steps';
-
-  @override
-  String get stageSkyCitadel2 => 'River Crossing';
-
-  @override
-  String get stageSkyCitadel3 => 'Cloud Walk';
-
-  @override
-  String get stageSkyCitadel4 => 'Echo Canyon';
-
-  @override
-  String get stageSkyCitadel5 => 'Starlit Arch';
-
-  @override
-  String get stageSkyCitadel6 => 'Archon of Order';
-
-  @override
-  String get stageBabelCitadel1 => 'Lexical Scout';
-
-  @override
-  String get stageBabelCitadel2 => 'Collocation Keep';
-
-  @override
-  String get stageBabelCitadel3 => 'Tense Tower';
-
-  @override
-  String get stageBabelCitadel4 => 'Idiom Sanctum';
-
-  @override
-  String get stageBabelCitadel5 => 'Subjunctive Spire';
-
-  @override
-  String get stageBabelCitadel6 => 'Emperor of Babel';
-
-  @override
-  String get bossBrambleBeast => 'Bramble Beast';
-
-  @override
-  String get bossPrismGolem => 'Prism Golem';
-
-  @override
-  String get bossLordSyntax => 'Lord Syntax';
-
-  @override
-  String get bossCaptainVocab => 'Captain Vocab';
-
-  @override
-  String get bossColonelCollocate => 'Colonel Collocate';
-
-  @override
-  String get bossChronoWraith => 'Chrono Wraith';
-
-  @override
-  String get bossMadameMetaphor => 'Madame Metaphor';
-
-  @override
-  String get bossDukeDoubt => 'Duke Doubt';
-
-  @override
-  String get bossEmperorBabel => 'Emperor Babel';
-
-  @override
-  String get bossTitleBrambleBeast => 'Keeper of the Whispering Woods';
-
-  @override
-  String get bossTitlePrismGolem => 'Guardian of the Molten Anvil';
-
-  @override
-  String get bossTitleLordSyntax => 'Architect of the Sky Bridges';
-
-  @override
-  String get bossTitleCaptainVocab => 'Scout of the Lexicon Guard';
-
-  @override
-  String get bossTitleColonelCollocate => 'Master of Fixed Phrases';
-
-  @override
-  String get bossTitleChronoWraith => 'Twister of Verb Tenses';
-
-  @override
-  String get bossTitleMadameMetaphor => 'Weaver of Phrasal Magic';
-
-  @override
-  String get bossTitleDukeDoubt => 'Sovereign of Conditionals';
-
-  @override
-  String get bossTitleEmperorBabel => 'Final Sovereign of the English Tongue';
 
   @override
   String get categoryAdvancedConcepts => 'Advanced Concepts';
@@ -1287,4 +1126,838 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get booksTextDownloadFailed =>
       'Could not download book text from Project Gutenberg (network or TLS restriction). Check your connection and try again.';
+
+  @override
+  String get treasureAtlas => 'Treasure Atlas';
+
+  @override
+  String get atlasShort => 'Atlas';
+
+  @override
+  String get treasureAtlasSub =>
+      'Every category is an island. Master one map to reveal the next.';
+
+  @override
+  String mapCounter(int index, int total) {
+    return 'Map $index of $total';
+  }
+
+  @override
+  String mapPlacesProgress(int found, int total) {
+    return '$found/$total places';
+  }
+
+  @override
+  String get mapStatusMastered => 'Mastered';
+
+  @override
+  String get mapStatusExploring => 'Exploring';
+
+  @override
+  String get mapStatusLocked => 'Locked';
+
+  @override
+  String get mapCurrent => 'Current';
+
+  @override
+  String get returnToCurrentMap => 'Back to current map';
+
+  @override
+  String get newMapUnlocked => 'New map unlocked!';
+
+  @override
+  String get categoryMastered => 'Category mastered!';
+
+  @override
+  String get startHere => 'START HERE';
+
+  @override
+  String get stageGameHeading => 'Game you\'ll play';
+
+  @override
+  String get studyKeyWords => 'Key words on this map';
+
+  @override
+  String playGame(String mode) {
+    return 'Play $mode';
+  }
+
+  @override
+  String get stageGoalsShort => 'goals';
+
+  @override
+  String get heartsShort => 'hearts';
+
+  @override
+  String get mapWildpawIsle => 'Wildpaw Isle';
+
+  @override
+  String get mapWildpawIsleSub => 'Track the creatures of the tangled jungle';
+
+  @override
+  String get stageWildpawIsle1 => 'Pawprint Shore';
+
+  @override
+  String get stageWildpawIsle2 => 'Chittering Canopy';
+
+  @override
+  String get stageWildpawIsle3 => 'Mossy Burrow';
+
+  @override
+  String get bossGrumbleclaw => 'Grumbleclaw';
+
+  @override
+  String get bossTitleGrumbleclaw => 'Guardian of the Wildpaw Grove';
+
+  @override
+  String get mapFeastHarbor => 'Feast Harbor';
+
+  @override
+  String get mapFeastHarborSub => 'Sail to the island of sizzling flavors';
+
+  @override
+  String get stageFeastHarbor1 => 'Sizzle Dock';
+
+  @override
+  String get stageFeastHarbor2 => 'Spice Market Row';
+
+  @override
+  String get stageFeastHarbor3 => 'Apple Orchard';
+
+  @override
+  String get bossChefMarrowbone => 'Chef Marrowbone';
+
+  @override
+  String get bossTitleChefMarrowbone => 'Sovereign of the Spice Cauldron';
+
+  @override
+  String get mapEmeraldWilds => 'Emerald Wilds';
+
+  @override
+  String get mapEmeraldWildsSub => 'Follow the rivers through ancient woods';
+
+  @override
+  String get stageEmeraldWilds1 => 'Mossy Landing';
+
+  @override
+  String get stageEmeraldWilds2 => 'Whispering Falls';
+
+  @override
+  String get stageEmeraldWilds3 => 'Fern Trail';
+
+  @override
+  String get bossThornback => 'Thornback';
+
+  @override
+  String get bossTitleThornback => 'Keeper of the Emerald Heart';
+
+  @override
+  String get mapPrismReef => 'Prism Reef';
+
+  @override
+  String get mapPrismReefSub => 'Chase colors across the painted lagoon';
+
+  @override
+  String get stagePrismReef1 => 'Painted Shoals';
+
+  @override
+  String get stagePrismReef2 => 'Rainbow Lagoon';
+
+  @override
+  String get stagePrismReef3 => 'Coral Garden';
+
+  @override
+  String get bossLadyChroma => 'Lady Chroma';
+
+  @override
+  String get bossTitleLadyChroma => 'Mistress of the Prism Storm';
+
+  @override
+  String get mapHearthstoneVillage => 'Hearthstone Village';
+
+  @override
+  String get mapHearthstoneVillageSub =>
+      'Find the warm hearts of the old village';
+
+  @override
+  String get stageHearthstoneVillage1 => 'Welcome Gate';
+
+  @override
+  String get stageHearthstoneVillage2 => 'Kinfolk Square';
+
+  @override
+  String get stageHearthstoneVillage3 => 'Apple Cart';
+
+  @override
+  String get bossMatriarchMira => 'Matriarch Mira';
+
+  @override
+  String get bossTitleMatriarchMira => 'Warden of Hearthstone';
+
+  @override
+  String get mapTailorsCove => 'Tailor\'s Cove';
+
+  @override
+  String get mapTailorsCoveSub => 'Unravel the secrets of the velvet vault';
+
+  @override
+  String get stageTailorsCove1 => 'Threadneedle Beach';
+
+  @override
+  String get stageTailorsCove2 => 'Patchwork Bazaar';
+
+  @override
+  String get stageTailorsCove3 => 'Satin Shop';
+
+  @override
+  String get bossBaronButtonhook => 'Baron Buttonhook';
+
+  @override
+  String get bossTitleBaronButtonhook => 'Master of the Tailor\'s Loom';
+
+  @override
+  String get mapCobbleCottageIsle => 'Cobble Cottage Isle';
+
+  @override
+  String get mapCobbleCottageIsleSub =>
+      'Search every cozy corner of the cottage';
+
+  @override
+  String get stageCobbleCottageIsle1 => 'Copper Kettle Pier';
+
+  @override
+  String get stageCobbleCottageIsle2 => 'Lantern Lane';
+
+  @override
+  String get stageCobbleCottageIsle3 => 'Garden Gate';
+
+  @override
+  String get bossMadameMantelpiece => 'Madame Mantelpiece';
+
+  @override
+  String get bossTitleMadameMantelpiece => 'Spirit of the Old Cottage';
+
+  @override
+  String get mapWayfarersArchipelago => 'Wayfarer\'s Archipelago';
+
+  @override
+  String get mapWayfarersArchipelagoSub =>
+      'Chart a course across uncharted isles';
+
+  @override
+  String get stageWayfarersArchipelago1 => 'Departure Quay';
+
+  @override
+  String get stageWayfarersArchipelago2 => 'Compass Crossing';
+
+  @override
+  String get stageWayfarersArchipelago3 => 'Anchor Bay';
+
+  @override
+  String get bossCaptainWayfarer => 'Captain Wayfarer';
+
+  @override
+  String get bossTitleCaptainWayfarer => 'Admiral of the Endless Compass';
+
+  @override
+  String get mapClockworkQuay => 'Clockwork Quay';
+
+  @override
+  String get mapClockworkQuaySub => 'Keep pace with the bustling harbor town';
+
+  @override
+  String get stageClockworkQuay1 => 'Morning Wharf';
+
+  @override
+  String get stageClockworkQuay2 => 'Hustle & Bustle Row';
+
+  @override
+  String get stageClockworkQuay3 => 'Courier Alley';
+
+  @override
+  String get bossClockworkQuill => 'Clockwork Quill';
+
+  @override
+  String get bossTitleClockworkQuill => 'Overseer of the Busy Quay';
+
+  @override
+  String get mapApothecaryAtoll => 'Apothecary Atoll';
+
+  @override
+  String get mapApothecaryAtollSub => 'Gather remedies for body and heart';
+
+  @override
+  String get stageApothecaryAtoll1 => 'Calmwater Cove';
+
+  @override
+  String get stageApothecaryAtoll2 => 'Herb Garden Terraces';
+
+  @override
+  String get stageApothecaryAtoll3 => 'Mint Brook';
+
+  @override
+  String get bossDoctorDoldrum => 'Doctor Doldrum';
+
+  @override
+  String get bossTitleDoctorDoldrum => 'Apothecary of Aching Hearts';
+
+  @override
+  String get mapArtisansDockyard => 'Artisan\'s Dockyard';
+
+  @override
+  String get mapArtisansDockyardSub =>
+      'Learn the trades of the master builders';
+
+  @override
+  String get stageArtisansDockyard1 => 'Hammerhead Pier';
+
+  @override
+  String get stageArtisansDockyard2 => 'Toolmaker\'s Row';
+
+  @override
+  String get stageArtisansDockyard3 => 'Copper Yard';
+
+  @override
+  String get bossForemanIronhand => 'Foreman Ironhand';
+
+  @override
+  String get bossTitleForemanIronhand => 'Boss of the Artisan Dockyard';
+
+  @override
+  String get mapScholarsSpire => 'Scholar\'s Spire';
+
+  @override
+  String get mapScholarsSpireSub => 'Climb the tower of books and lessons';
+
+  @override
+  String get stageScholarsSpire1 => 'Library Landing';
+
+  @override
+  String get stageScholarsSpire2 => 'Lecture Hall Steps';
+
+  @override
+  String get stageScholarsSpire3 => 'Quill Square';
+
+  @override
+  String get bossProfessorPonder => 'Professor Ponder';
+
+  @override
+  String get bossTitleProfessorPonder => 'Headmaster of the Scholar\'s Spire';
+
+  @override
+  String get mapMerchantGuildIsle => 'Merchant Guild Isle';
+
+  @override
+  String get mapMerchantGuildIsleSub =>
+      'Strike a bargain at the guild\'s vault';
+
+  @override
+  String get stageMerchantGuildIsle1 => 'Coinpurse Quay';
+
+  @override
+  String get stageMerchantGuildIsle2 => 'Bargain Bazaar';
+
+  @override
+  String get stageMerchantGuildIsle3 => 'Weighhouse Pier';
+
+  @override
+  String get bossGuildmasterGoldscale => 'Guildmaster Goldscale';
+
+  @override
+  String get bossTitleGuildmasterGoldscale => 'Treasurer of the Merchant Isle';
+
+  @override
+  String get mapParleyPoint => 'Parley Point';
+
+  @override
+  String get mapParleyPointSub => 'Send your voice across the echoing bay';
+
+  @override
+  String get stageParleyPoint1 => 'Signal Fire Shore';
+
+  @override
+  String get stageParleyPoint2 => 'Echoing Cliffs';
+
+  @override
+  String get stageParleyPoint3 => 'Drum Beach';
+
+  @override
+  String get bossSignalmasterEcho => 'Signalmaster Echo';
+
+  @override
+  String get bossTitleSignalmasterEcho => 'Voice of Parley Point';
+
+  @override
+  String get mapSummitOfTrials => 'Summit of Trials';
+
+  @override
+  String get mapSummitOfTrialsSub => 'Climb higher and sharpen every skill';
+
+  @override
+  String get stageSummitOfTrials1 => 'Basecamp Landing';
+
+  @override
+  String get stageSummitOfTrials2 => 'The Climbing Rungs';
+
+  @override
+  String get stageSummitOfTrials3 => 'Stone Steps';
+
+  @override
+  String get bossSummitSage => 'Summit Sage';
+
+  @override
+  String get bossTitleSummitSage => 'Trial-Maker of the Rising Peak';
+
+  @override
+  String get mapCrownOfHonor => 'Crown of Honor';
+
+  @override
+  String get mapCrownOfHonorSub => 'Prove your mettle in the halls of honor';
+
+  @override
+  String get stageCrownOfHonor1 => 'Oathkeeper Gate';
+
+  @override
+  String get stageCrownOfHonor2 => 'Hall of Banners';
+
+  @override
+  String get stageCrownOfHonor3 => 'Banner Court';
+
+  @override
+  String get bossTheHollowCrown => 'The Hollow Crown';
+
+  @override
+  String get bossTitleTheHollowCrown => 'Warden of the Honor Keep';
+
+  @override
+  String get mapIsleOfRiddles => 'Isle of Riddles';
+
+  @override
+  String get mapIsleOfRiddlesSub =>
+      'Outsmart the maze and its ink-black sphinx';
+
+  @override
+  String get stageIsleOfRiddles1 => 'Question Mark Bay';
+
+  @override
+  String get stageIsleOfRiddles2 => 'The Twisting Maze';
+
+  @override
+  String get stageIsleOfRiddles3 => 'Puzzle Gate';
+
+  @override
+  String get bossTheSphinxOfInk => 'The Sphinx of Ink';
+
+  @override
+  String get bossTitleTheSphinxOfInk => 'Weaver of the Isle\'s Riddles';
+
+  @override
+  String get mapAstralObservatory => 'Astral Observatory';
+
+  @override
+  String get mapAstralObservatorySub => 'Decode the stars above the final isle';
+
+  @override
+  String get stageAstralObservatory1 => 'Starlight Pier';
+
+  @override
+  String get stageAstralObservatory2 => 'Orbit Gardens';
+
+  @override
+  String get stageAstralObservatory3 => 'Meteor Beach';
+
+  @override
+  String get bossAstralArchon => 'Astral Archon';
+
+  @override
+  String get bossTitleAstralArchon => 'Keeper of the Cosmic Observatory';
+
+  @override
+  String get bossChallengeSuffix => '• Boss Challenge';
+
+  @override
+  String get bossesSlain => 'Bosses Slain';
+
+  @override
+  String realmStars(int earned, int total) {
+    return '$earned/$total Stars';
+  }
+
+  @override
+  String get stageWildpawIsle5 => 'Honey Hollow';
+
+  @override
+  String get stageWildpawIsle4 => 'Feather Falls';
+
+  @override
+  String get stageFeastHarbor5 => 'Spice Mill';
+
+  @override
+  String get stageFeastHarbor4 => 'Cheese Cellar';
+
+  @override
+  String get stageEmeraldWilds5 => 'Sunlit Meadow';
+
+  @override
+  String get stageEmeraldWilds4 => 'Willow Brook';
+
+  @override
+  String get stagePrismReef5 => 'Indigo Bay';
+
+  @override
+  String get stagePrismReef4 => 'Amber Cove';
+
+  @override
+  String get stageHearthstoneVillage5 => 'Wellside Lane';
+
+  @override
+  String get stageHearthstoneVillage4 => 'Bakery Corner';
+
+  @override
+  String get stageTailorsCove5 => 'Loom House';
+
+  @override
+  String get stageTailorsCove4 => 'Button Bridge';
+
+  @override
+  String get stageCobbleCottageIsle5 => 'Broomstick Yard';
+
+  @override
+  String get stageCobbleCottageIsle4 => 'Pantry Row';
+
+  @override
+  String get stageWayfarersArchipelago5 => 'Turtle Reef';
+
+  @override
+  String get stageWayfarersArchipelago4 => 'Sailmaker\'s Dock';
+
+  @override
+  String get stageClockworkQuay5 => 'Tea Break Square';
+
+  @override
+  String get stageClockworkQuay4 => 'Bell Foundry';
+
+  @override
+  String get stageApothecaryAtoll5 => 'Rosehip Path';
+
+  @override
+  String get stageApothecaryAtoll4 => 'Willow Shade';
+
+  @override
+  String get stageArtisansDockyard5 => 'Shipwright Pier';
+
+  @override
+  String get stageArtisansDockyard4 => 'Sawmill Lane';
+
+  @override
+  String get stageScholarsSpire5 => 'Bookbinder Lane';
+
+  @override
+  String get stageScholarsSpire4 => 'Map Room';
+
+  @override
+  String get stageMerchantGuildIsle5 => 'Tally House';
+
+  @override
+  String get stageMerchantGuildIsle4 => 'Silk Road Quay';
+
+  @override
+  String get stageParleyPoint5 => 'Megaphone Rock';
+
+  @override
+  String get stageParleyPoint4 => 'Pigeon Loft';
+
+  @override
+  String get stageSummitOfTrials5 => 'Eagle Ledge';
+
+  @override
+  String get stageSummitOfTrials4 => 'Pine Camp';
+
+  @override
+  String get stageCrownOfHonor5 => 'Shield Gallery';
+
+  @override
+  String get stageCrownOfHonor4 => 'Squire\'s Yard';
+
+  @override
+  String get stageIsleOfRiddles5 => 'Number Obelisks';
+
+  @override
+  String get stageIsleOfRiddles4 => 'Mirror Maze';
+
+  @override
+  String get stageAstralObservatory5 => 'Star Chart Hall';
+
+  @override
+  String get stageAstralObservatory4 => 'Lunar Steps';
+
+  @override
+  String get stageWildpawIsle6 => 'Deer Track Path';
+
+  @override
+  String get stageWildpawIsle7 => 'Owl Roost';
+
+  @override
+  String get stageWildpawIsle8 => 'Tall Grass Field';
+
+  @override
+  String get stageWildpawIsle9 => 'Moonlit Clearing';
+
+  @override
+  String get stageWildpawIsle10 => 'The Great Beast\'s Den';
+
+  @override
+  String get stageFeastHarbor6 => 'Bread Oven Lane';
+
+  @override
+  String get stageFeastHarbor7 => 'Fishing Pier';
+
+  @override
+  String get stageFeastHarbor8 => 'Honey Tavern';
+
+  @override
+  String get stageFeastHarbor9 => 'Citrus Grove';
+
+  @override
+  String get stageFeastHarbor10 => 'The Gilded Galley';
+
+  @override
+  String get stageEmeraldWilds6 => 'Pine Ridge';
+
+  @override
+  String get stageEmeraldWilds7 => 'Lily Pond';
+
+  @override
+  String get stageEmeraldWilds8 => 'Cedar Pass';
+
+  @override
+  String get stageEmeraldWilds9 => 'Stargazer Hill';
+
+  @override
+  String get stageEmeraldWilds10 => 'Heart of the Grove';
+
+  @override
+  String get stagePrismReef6 => 'Cotton Candy Reef';
+
+  @override
+  String get stagePrismReef7 => 'Sapphire Pool';
+
+  @override
+  String get stagePrismReef8 => 'Sunset Dunes';
+
+  @override
+  String get stagePrismReef9 => 'Opal Steps';
+
+  @override
+  String get stagePrismReef10 => 'The Prism Grotto';
+
+  @override
+  String get stageHearthstoneVillage6 => 'Grandma\'s Porch';
+
+  @override
+  String get stageHearthstoneVillage7 => 'Lantern Bridge';
+
+  @override
+  String get stageHearthstoneVillage8 => 'Harvest Barn';
+
+  @override
+  String get stageHearthstoneVillage9 => 'Festival Green';
+
+  @override
+  String get stageHearthstoneVillage10 => 'The Longhouse Feast';
+
+  @override
+  String get stageTailorsCove6 => 'Silk Market';
+
+  @override
+  String get stageTailorsCove7 => 'Dyer\'s Basin';
+
+  @override
+  String get stageTailorsCove8 => 'Velvet Stairs';
+
+  @override
+  String get stageTailorsCove9 => 'Ribbon Pier';
+
+  @override
+  String get stageTailorsCove10 => 'The Velvet Vault';
+
+  @override
+  String get stageCobbleCottageIsle6 => 'Clockwork Nook';
+
+  @override
+  String get stageCobbleCottageIsle7 => 'Bookshelf Lane';
+
+  @override
+  String get stageCobbleCottageIsle8 => 'Windowbox Walk';
+
+  @override
+  String get stageCobbleCottageIsle9 => 'Tea Rose Path';
+
+  @override
+  String get stageCobbleCottageIsle10 => 'The Attic Vault';
+
+  @override
+  String get stageWayfarersArchipelago6 => 'Trade Winds Point';
+
+  @override
+  String get stageWayfarersArchipelago7 => 'Shell Beach';
+
+  @override
+  String get stageWayfarersArchipelago8 => 'Compass Reef';
+
+  @override
+  String get stageWayfarersArchipelago9 => 'Horizon Cape';
+
+  @override
+  String get stageWayfarersArchipelago10 => 'The Edge of the Map';
+
+  @override
+  String get stageClockworkQuay6 => 'Bicycle Wharf';
+
+  @override
+  String get stageClockworkQuay7 => 'Newspaper Stand';
+
+  @override
+  String get stageClockworkQuay8 => 'Tram Turn';
+
+  @override
+  String get stageClockworkQuay9 => 'Evening Market';
+
+  @override
+  String get stageClockworkQuay10 => 'The Great Clocktower';
+
+  @override
+  String get stageApothecaryAtoll6 => 'Crystal Spring';
+
+  @override
+  String get stageApothecaryAtoll7 => 'Lavender Field';
+
+  @override
+  String get stageApothecaryAtoll8 => 'Chamomile Bay';
+
+  @override
+  String get stageApothecaryAtoll9 => 'Moonflower Dock';
+
+  @override
+  String get stageApothecaryAtoll10 => 'The Remedy Grotto';
+
+  @override
+  String get stageArtisansDockyard6 => 'Ropewalk Quay';
+
+  @override
+  String get stageArtisansDockyard7 => 'Gearhouse Court';
+
+  @override
+  String get stageArtisansDockyard8 => 'Lantern Foundry';
+
+  @override
+  String get stageArtisansDockyard9 => 'Flagmast Point';
+
+  @override
+  String get stageArtisansDockyard10 => 'The Master\'s Drydock';
+
+  @override
+  String get stageScholarsSpire6 => 'Observatory Steps';
+
+  @override
+  String get stageScholarsSpire7 => 'Ink Fountain';
+
+  @override
+  String get stageScholarsSpire8 => 'Latin Courtyard';
+
+  @override
+  String get stageScholarsSpire9 => 'Sundial Lawn';
+
+  @override
+  String get stageScholarsSpire10 => 'The Astronomer\'s Tower';
+
+  @override
+  String get stageMerchantGuildIsle6 => 'Spice Bourse';
+
+  @override
+  String get stageMerchantGuildIsle7 => 'Anchor Treasury';
+
+  @override
+  String get stageMerchantGuildIsle8 => 'Caravan Court';
+
+  @override
+  String get stageMerchantGuildIsle9 => 'Crown Auction';
+
+  @override
+  String get stageMerchantGuildIsle10 => 'The Vault of Scales';
+
+  @override
+  String get stageParleyPoint6 => 'Mirror Beacon';
+
+  @override
+  String get stageParleyPoint7 => 'Story Circle';
+
+  @override
+  String get stageParleyPoint8 => 'Horn Cliff';
+
+  @override
+  String get stageParleyPoint9 => 'Voice Gallery';
+
+  @override
+  String get stageParleyPoint10 => 'The Lighthouse of Voices';
+
+  @override
+  String get stageSummitOfTrials6 => 'Bridge of Nerves';
+
+  @override
+  String get stageSummitOfTrials7 => 'Icefall Pass';
+
+  @override
+  String get stageSummitOfTrials8 => 'Mist Ridge';
+
+  @override
+  String get stageSummitOfTrials9 => 'Star Camp';
+
+  @override
+  String get stageSummitOfTrials10 => 'The Peak of Mastery';
+
+  @override
+  String get stageCrownOfHonor6 => 'Swordsmith Hall';
+
+  @override
+  String get stageCrownOfHonor7 => 'Falcon Mews';
+
+  @override
+  String get stageCrownOfHonor8 => 'Crown Bridge';
+
+  @override
+  String get stageCrownOfHonor9 => 'Laurel Arch';
+
+  @override
+  String get stageCrownOfHonor10 => 'The Throne of Honor';
+
+  @override
+  String get stageIsleOfRiddles6 => 'Riddle Fountain';
+
+  @override
+  String get stageIsleOfRiddles7 => 'Cipher Library';
+
+  @override
+  String get stageIsleOfRiddles8 => 'Sphinx Causeway';
+
+  @override
+  String get stageIsleOfRiddles9 => 'Logic Spire';
+
+  @override
+  String get stageIsleOfRiddles10 => 'The Sphinx\'s Library';
+
+  @override
+  String get stageAstralObservatory6 => 'Comet Bridge';
+
+  @override
+  String get stageAstralObservatory7 => 'Planet Ring';
+
+  @override
+  String get stageAstralObservatory8 => 'Eclipse Plaza';
+
+  @override
+  String get stageAstralObservatory9 => 'Galaxy Gate';
+
+  @override
+  String get stageAstralObservatory10 => 'The Cosmos Dome';
 }

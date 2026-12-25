@@ -12,12 +12,11 @@ import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cub
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
+/// Launches the exact mini-game authored for [stage] — deterministic, never
+/// random — with the player's placed CEFR level included.
 void launchStage(BuildContext context, Stage stage) {
   final settings = context.read<SettingsCubit>().state;
-  final selectedMode = GameModeSelector.pickModeForStage(
-    stage: stage,
-    worldMode: settings.worldMode,
-  );
+  final selectedMode = GameModeSelector.modeForStage(stage);
   final effectiveLevels = GameModeSelector.effectiveCefrLevels(
     stage.cefrLevels,
     settings.userCefrLevel,

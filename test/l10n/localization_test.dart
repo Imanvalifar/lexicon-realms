@@ -49,27 +49,40 @@ void main() {
       }
     });
 
-    test('realm, stage, boss, category and POS names are localized', () {
+    test('map, stage, boss, category and POS names are localized', () {
       final en = lookupAppLocalizations(const Locale('en'));
       final fa = lookupAppLocalizations(const Locale('fa'));
 
-      expect(en.realmName('verdant_woods'), 'Verdant Woods');
-      expect(fa.realmName('verdant_woods'), isNot('Verdant Woods'));
-      expect(fa.realmName('crystal_caverns'), isNot('Crystal Caverns'));
-      expect(fa.realmName('sky_citadel'), isNot('Sky Citadel'));
-      expect(fa.realmName('babel_citadel'), isNot('Citadel of Babel'));
-      expect(fa.realmSubtitle('verdant_woods'), isNot('Catch the falling words of nature'));
+      expect(en.mapName('wildpaw_isle'), 'Wildpaw Isle');
+      expect(fa.mapName('wildpaw_isle'), isNot('Wildpaw Isle'));
+      expect(fa.mapName('feast_harbor'), isNot('Feast Harbor'));
+      expect(fa.mapName('astral_observatory'), isNot('Astral Observatory'));
+      expect(fa.mapSubtitle('wildpaw_isle'), isNot('Track the creatures of the tangled jungle'));
+      expect(en.mapSubtitle('unknown', fallback: 'Fallback'), 'Fallback');
 
       // Every campaign stage id resolves to a non-English Persian title.
-      const stageIds = [
-        'verdant_woods_1', 'verdant_woods_2', 'verdant_woods_3',
-        'verdant_woods_4', 'verdant_woods_5', 'verdant_woods_6',
-        'crystal_caverns_1', 'crystal_caverns_2', 'crystal_caverns_3',
-        'crystal_caverns_4', 'crystal_caverns_5', 'crystal_caverns_6',
-        'sky_citadel_1', 'sky_citadel_2', 'sky_citadel_3',
-        'sky_citadel_4', 'sky_citadel_5', 'sky_citadel_6',
-        'babel_citadel_1', 'babel_citadel_2', 'babel_citadel_3',
-        'babel_citadel_4', 'babel_citadel_5', 'babel_citadel_6',
+      const mapIds = [
+        'wildpaw_isle',
+        'feast_harbor',
+        'emerald_wilds',
+        'prism_reef',
+        'hearthstone_village',
+        'tailors_cove',
+        'cobble_cottage_isle',
+        'wayfarers_archipelago',
+        'clockwork_quay',
+        'apothecary_atoll',
+        'artisans_dockyard',
+        'scholars_spire',
+        'merchant_guild_isle',
+        'parley_point',
+        'summit_of_trials',
+        'crown_of_honor',
+        'isle_of_riddles',
+        'astral_observatory',
+      ];
+      final stageIds = [
+        for (final mapId in mapIds) for (var i = 1; i <= 10; i++) '${mapId}_$i',
       ];
       for (final id in stageIds) {
         final title = fa.stageTitle(id);
@@ -79,9 +92,10 @@ void main() {
       expect(fa.stageTitle('unknown_stage', fallback: 'Fallback'), 'Fallback');
       expect(fa.sessionTitle(null, 'Smart SRS Review', isSrsReview: true), fa.srsReviewTitle);
 
-      expect(fa.bossName('Bramble Beast'), isNot('Bramble Beast'));
+      expect(fa.bossName('Grumbleclaw'), isNot('Grumbleclaw'));
+      expect(fa.bossName('Astral Archon'), isNot('Astral Archon'));
       expect(fa.bossName(null), fa.babelTitan);
-      expect(fa.bossTitle('Final Sovereign of the English Tongue'), isNot('Final Sovereign of the English Tongue'));
+      expect(fa.bossTitle('Keeper of the Cosmic Observatory'), isNot('Keeper of the Cosmic Observatory'));
 
       expect(fa.categoryLabel('Animals'), isNot('Animals'));
       expect(fa.categoryLabel('Food & Drink'), isNot('Food & Drink'));

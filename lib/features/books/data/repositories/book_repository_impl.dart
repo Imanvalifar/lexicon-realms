@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
@@ -542,6 +543,14 @@ final class BookRepositoryImpl implements BookRepository {
     int chapterNumber, {
     void Function(double progress)? onProgress,
   }) async {
+    if (kIsWeb) {
+      // Browsers cannot persist downloaded MP3 files for offline playback;
+      // chapters still stream directly from LibriVox.
+      throw UnsupportedError(
+        'Offline audio downloads are not available on the web. '
+        'Use streaming playback instead.',
+      );
+    }
     var book = await _local.getBook(uid);
     if (book == null) throw StateError('Book not found: $uid');
 

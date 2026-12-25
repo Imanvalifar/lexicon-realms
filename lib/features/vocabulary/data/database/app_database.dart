@@ -1,7 +1,8 @@
-import 'dart:io';
+import 'dart:io' show File;
 
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
+
+import 'app_database_executor.dart';
 
 part 'app_database.g.dart';
 
@@ -284,10 +285,10 @@ class AppDatabase extends _$AppDatabase {
   /// Opens a database backed by [file], running SQLite on a background isolate
   /// so bulk imports and heavy queries never block the UI.
   factory AppDatabase.openFile(File file) =>
-      AppDatabase(NativeDatabase.createInBackground(file));
+      AppDatabase(openNativeFileExecutor(file));
 
   /// In-memory database for tests.
-  factory AppDatabase.memory() => AppDatabase(NativeDatabase.memory());
+  factory AppDatabase.memory() => AppDatabase(openNativeMemoryExecutor());
 
   @override
   int get schemaVersion => 1;

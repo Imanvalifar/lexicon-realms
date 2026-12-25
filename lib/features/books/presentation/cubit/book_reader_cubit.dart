@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 
 import '../../../story_reader/data/services/narration_player.dart';
+import '../../../story_reader/data/services/narration_player_factory.dart';
 import '../../../story_reader/data/services/story_knowledge_store.dart';
 import '../../../story_reader/domain/entities/reader_word_status.dart';
 import '../../../story_reader/domain/entities/story_models.dart';
@@ -24,7 +25,7 @@ final class BookReaderCubit extends Cubit<BookReaderState>
        _knowledge = knowledge,
        _speech = speech,
        _narrationFactory =
-           narrationFactory ?? (() => AudioplayersNarrationPlayer()),
+           narrationFactory ?? (() => createNarrationPlayer()),
        super(const BookReaderState());
 
   final BookRepository _repository;
@@ -224,7 +225,10 @@ final class BookReaderCubit extends Cubit<BookReaderState>
     try {
       await p.stop();
       final local = chapter.localAudioPath;
-      if (local != null && local.isNotEmpty && File(local).existsSync()) {
+      if (!kIsWeb &&
+          local != null &&
+          local.isNotEmpty &&
+          File(local).existsSync()) {
         await p.playFile(local);
       } else if (chapter.listenUrl.isNotEmpty) {
         await p.playUrl(chapter.listenUrl);

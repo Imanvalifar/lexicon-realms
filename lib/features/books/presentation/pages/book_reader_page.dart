@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -98,7 +99,9 @@ class _BookReaderPageState extends State<BookReaderPage> {
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (!ch.isDownloaded && ch.listenUrl.isNotEmpty)
+                              if (!kIsWeb &&
+                                  !ch.isDownloaded &&
+                                  ch.listenUrl.isNotEmpty)
                                 IconButton(
                                   tooltip: l10n.booksDownloadChapter,
                                   onPressed: liveState.isDownloadingAudio
@@ -613,7 +616,8 @@ class _ChapterAudioBar extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (canDownloadAudio || currentChapter?.isDownloaded == true)
+                  if (!kIsWeb &&
+                      (canDownloadAudio || currentChapter?.isDownloaded == true))
                     IconButton(
                       tooltip: l10n.booksDownloadChapter,
                       onPressed: canDownloadAudio && !state.isDownloadingAudio

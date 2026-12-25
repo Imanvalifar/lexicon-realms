@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
@@ -10,6 +11,7 @@ import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_mo
 import 'package:lexicon_realms/l10n/l10n.dart';
 
 import '../../data/services/story_word_lookup.dart';
+import '../../data/services/url_audio_player.dart';
 import '../../domain/entities/reader_word_status.dart';
 import '../../domain/entities/story_models.dart';
 import '../theme/story_reader_theme.dart';
@@ -189,15 +191,24 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
     final entry = _entry;
     final word = entry?.english ?? widget.token.text;
     final url = entry?.audioUrl;
-    if (url != null && url.isNotEmpty && sl.isRegistered<AudioCacheService>()) {
+    if (url != null && url.isNotEmpty) {
       try {
-        final file = await sl<AudioCacheService>().resolve(url);
-        if (!mounted) return;
-        if (file != null && file.existsSync()) {
-          final p = _audioPlayer ??= AudioPlayer();
-          await p.stop();
-          await p.play(DeviceFileSource(file.path));
+        if (kIsWeb) {
+          // Stream directly via a plain <audio> element (no CORS needed).
+          if (await playUrlAudioDirect(url)) return;
+          if (!mounted) return;
+          await sl<SpeechService>().speak(word);
           return;
+        }
+        final p = _audioPlayer ??= AudioPlayer();
+        await p.stop();
+        if (sl.isRegistered<AudioCacheService>()) {
+          final file = await sl<AudioCacheService>().resolve(url);
+          if (!mounted) return;
+          if (file != null && file.existsSync()) {
+            await p.play(DeviceFileSource(file.path));
+            return;
+          }
         }
       } catch (_) {}
     }

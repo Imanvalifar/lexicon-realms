@@ -6,7 +6,9 @@ import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum
 import 'package:lexicon_realms/features/home/presentation/widgets/journey_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/library_tab.dart';
-import 'package:lexicon_realms/features/home/presentation/widgets/realms_map_tab.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/themed_bottom_nav_bar.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
@@ -22,6 +24,14 @@ class RootShellPage extends StatefulWidget {
 
 class _RootShellPageState extends State<RootShellPage> {
   int _index = 0;
+  late final ValueNotifier<TreasureMapTheme?> _mapThemeNotifier =
+      ValueNotifier<TreasureMapTheme?>(null);
+
+  @override
+  void dispose() {
+    _mapThemeNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +53,7 @@ class _RootShellPageState extends State<RootShellPage> {
     return AmbientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: _index == 0
+        appBar: (_index == 0 || _index == 1)
             ? null
             : AppBar(
                 backgroundColor: Colors.transparent,
@@ -153,6 +163,7 @@ class _RootShellPageState extends State<RootShellPage> {
                   const SizedBox(width: 6),
                 ],
               ),
+        extendBody: _index == 1,
         body: curriculumStatus == CurriculumStatus.failure
             ? Center(
                 child: Column(
@@ -178,63 +189,22 @@ class _RootShellPageState extends State<RootShellPage> {
               )
             : IndexedStack(
                 index: _index,
-                children: const [
-                  JourneyTab(),
-                  RealmsMapTab(),
-                  LibraryTab(),
-                  LexiconBookTab(),
-                  TrophiesTab(),
+                children: [
+                  const JourneyTab(),
+                  TreasureMapTab(
+                    themeNotifier: _mapThemeNotifier,
+                    isActive: _index == 1,
+                  ),
+                  const LibraryTab(),
+                  const LexiconBookTab(),
+                  const TrophiesTab(),
                 ],
               ),
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: ThemedBottomNavBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
-          height: 66,
-          elevation: 0,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          backgroundColor: palette.bgSurface.withValues(alpha: 0.97),
-          indicatorColor: palette.primary.withValues(alpha: 0.22),
-          surfaceTintColor: Colors.transparent,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded, color: palette.primary),
-              label: context.l10n.navJourney,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.map_outlined),
-              selectedIcon: Icon(Icons.map_rounded, color: palette.primary),
-              label: context.l10n.navRealms,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.local_library_outlined),
-              selectedIcon: Icon(
-                Icons.local_library_rounded,
-                color: palette.primary,
-              ),
-              label: 'Library',
-            ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: dueCount > 0,
-                label: Text('$dueCount'),
-                child: const Icon(Icons.menu_book_outlined),
-              ),
-              selectedIcon: Icon(
-                Icons.menu_book_rounded,
-                color: palette.primary,
-              ),
-              label: context.l10n.navLexicon,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.emoji_events_outlined),
-              selectedIcon: Icon(
-                Icons.emoji_events_rounded,
-                color: palette.primary,
-              ),
-              label: context.l10n.navTrophies,
-            ),
-          ],
+          dueCount: dueCount,
+          mapThemeNotifier: _mapThemeNotifier,
         ),
       ),
     );

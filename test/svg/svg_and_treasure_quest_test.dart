@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
@@ -22,13 +21,13 @@ void main() {
     expect(parsed.paths[1].color.a, closeTo(0.18, 0.01));
   });
 
-  test('GameModeSelector can pick GameMode.treasureQuest', () {
+  test('GameModeSelector never randomises: treasureQuest stage always launches treasureQuest', () {
     const stage = Stage(
       id: 'stage_test',
-      realmId: 'verdant_woods',
+      mapId: 'feast_harbor',
       index: 1,
       title: 'Test Stage',
-      mode: GameMode.wordCatcher,
+      mode: GameMode.treasureQuest,
       goalCount: 8,
       maxHearts: 4,
       cefrLevels: ['A1'],
@@ -39,13 +38,8 @@ void main() {
 
     final modes = <GameMode>{};
     for (var i = 0; i < 30; i++) {
-      modes.add(
-        GameModeSelector.pickModeForStage(
-          stage: stage,
-          worldMode: WorldMode.adult,
-        ),
-      );
+      modes.add(GameModeSelector.modeForStage(stage));
     }
-    expect(modes.contains(GameMode.treasureQuest), isTrue);
+    expect(modes, {GameMode.treasureQuest});
   });
 }

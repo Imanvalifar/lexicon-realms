@@ -1,6 +1,6 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:get_it/get_it.dart';
+import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
@@ -43,7 +43,6 @@ import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabu
 import 'package:lexicon_realms/features/vocabulary/data/datasources/remote_vocabulary_data_source.dart';
 import 'package:lexicon_realms/features/vocabulary/data/repositories/player_progress_repository_impl.dart';
 import 'package:lexicon_realms/features/vocabulary/data/repositories/vocabulary_repository_impl.dart';
-import 'package:lexicon_realms/features/vocabulary/data/seed/seed_database_installer.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/audio_cache_service.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
@@ -69,16 +68,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerLazySingleton<SpeechService>(() => FlutterTtsSpeechService());
 
   // 2. Vocabulary database (offline-first)
-  File? databaseFile;
-  if (databaseOverride == null) {
-    final installed = await SeedDatabaseInstaller().ensureInstalled();
-    databaseFile = installed.databaseFile;
-    sl.registerSingleton<AppDatabase>(
-      AppDatabase.openFile(installed.databaseFile),
-    );
-  } else {
-    sl.registerSingleton<AppDatabase>(databaseOverride);
-  }
+  final opened = databaseOverride == null ? await openPlatformDatabase() : null;
+  final databaseFile = opened?.databaseFile;
+  sl.registerSingleton<AppDatabase>(databaseOverride ?? opened!.database);
   sl.registerLazySingleton<LocalVocabularyDataSource>(
     () => LocalVocabularyDataSource(sl()),
   );
@@ -94,19 +86,23 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerLazySingleton<GameQuestionGenerator>(
     () => const GameQuestionGenerator(),
   );
-  sl.registerLazySingleton<AudioCacheService>(
-    () => AudioCacheService(
-      download: (url) => sl<RemoteVocabularyDataSource>().downloadBytes(url),
-      directoryProvider: getApplicationCacheDirectory,
-    ),
-  );
+  if (!kIsWeb) {
+    // File-backed pronunciation cache is native-only; the web plays audio URLs
+    // directly instead of caching MP3 files on disk.
+    sl.registerLazySingleton<AudioCacheService>(
+      () => AudioCacheService(
+        download: (url) => sl<RemoteVocabularyDataSource>().downloadBytes(url),
+        directoryProvider: getApplicationCacheDirectory,
+      ),
+    );
+  }
   if (databaseFile != null) {
     sl.registerLazySingleton<VocabularySyncService>(
       () => VocabularySyncService(
         db: sl(),
         local: sl(),
         remote: sl(),
-        databaseFile: databaseFile!,
+        databaseFile: databaseFile,
       ),
     );
   }

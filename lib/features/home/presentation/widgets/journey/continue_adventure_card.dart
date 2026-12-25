@@ -3,8 +3,8 @@ import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
-import 'package:lexicon_realms/features/curriculum/domain/entities/realm.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
+import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
@@ -14,12 +14,12 @@ class ContinueAdventureCard extends StatelessWidget {
   const ContinueAdventureCard({
     super.key,
     required this.stages,
-    required this.realms,
+    required this.maps,
     required this.profile,
   });
 
   final List<Stage> stages;
-  final List<Realm> realms;
+  final List<TreasureMap> maps;
   final PlayerProfile profile;
 
   @override
@@ -28,7 +28,7 @@ class ContinueAdventureCard extends StatelessWidget {
     const policy = StageUnlockPolicy();
     final recommended = stages.isEmpty
         ? null
-        : policy.recommendedNextStage(realms, stages, profile);
+        : policy.recommendedNextStage(maps, stages, profile);
 
     if (recommended == null) {
       return GlassCard(
@@ -39,11 +39,11 @@ class ContinueAdventureCard extends StatelessWidget {
       );
     }
 
-    final realmMatches = realms.where((r) => r.id == recommended.realmId).toList();
-    final realmEmoji = realmMatches.isNotEmpty ? realmMatches.first.emoji : '🗺️';
-    final realmName = realmMatches.isNotEmpty
-        ? context.l10n.realmName(realmMatches.first.id, fallback: realmMatches.first.name)
-        : recommended.realmId;
+    final mapMatches = maps.where((m) => m.id == recommended.mapId).toList();
+    final mapEmoji = mapMatches.isNotEmpty ? mapMatches.first.emoji : '🗺️';
+    final mapName = mapMatches.isNotEmpty
+        ? context.l10n.mapName(mapMatches.first.id, fallback: mapMatches.first.name)
+        : recommended.mapId;
 
     return GlassCard(
       borderColor: palette.accent.withValues(alpha: 0.45),
@@ -52,14 +52,14 @@ class ContinueAdventureCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(realmEmoji, style: const TextStyle(fontSize: 34)),
+              Text(mapEmoji, style: const TextStyle(fontSize: 34)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      realmName.toUpperCase(),
+                      mapName.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 11,

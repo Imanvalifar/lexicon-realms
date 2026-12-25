@@ -8,8 +8,8 @@ import 'package:lexicon_realms/core/services/storage_service.dart';
 import 'package:lexicon_realms/features/curriculum/data/models/curriculum_models.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/cloze_item.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/grammar_sentence.dart';
-import 'package:lexicon_realms/features/curriculum/domain/entities/realm.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
+import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dart';
 import 'package:lexicon_realms/features/curriculum/domain/repositories/curriculum_repository.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
@@ -102,14 +102,14 @@ CurriculumBundle loadBundleFromDisk() {
       .toList();
 
   final campaign = json.decode(File('assets/data/campaign.json').readAsStringSync()) as Map<String, dynamic>;
-  final realms = (campaign['realms'] as List<dynamic>)
-      .map((e) => RealmModel.fromJson(e as Map<String, dynamic>))
+  final maps = (campaign['maps'] as List<dynamic>)
+      .map((e) => TreasureMapModel.fromJson(e as Map<String, dynamic>))
       .toList();
   final stages = (campaign['stages'] as List<dynamic>)
       .map((e) => StageModel.fromJson(e as Map<String, dynamic>))
       .toList();
 
-  return CurriculumBundle(words: words, sentences: sentences, clozeItems: cloze, realms: realms, stages: stages);
+  return CurriculumBundle(words: words, sentences: sentences, clozeItems: cloze, maps: maps, stages: stages);
 }
 
 class FakeCurriculumRepository implements CurriculumRepository {
@@ -124,7 +124,7 @@ class FakeCurriculumRepository implements CurriculumRepository {
   Future<Result<List<GrammarSentence>>> getSentences() async => Success(bundle.sentences);
 
   @override
-  Future<Result<List<Realm>>> getRealms() async => Success(bundle.realms);
+  Future<Result<List<TreasureMap>>> getMaps() async => Success(bundle.maps);
 
   @override
   Future<Result<List<Stage>>> getStages() async => Success(bundle.stages);

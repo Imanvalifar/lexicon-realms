@@ -4,21 +4,21 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../../domain/entities/cloze_item.dart';
 import '../../domain/entities/grammar_sentence.dart';
-import '../../domain/entities/realm.dart';
 import '../../domain/entities/stage.dart';
+import '../../domain/entities/treasure_map.dart';
 import '../models/curriculum_models.dart';
 
 abstract interface class CurriculumLocalDataSource {
   Future<List<GrammarSentence>> loadSentences();
   Future<List<ClozeItem>> loadClozeItems();
-  Future<List<Realm>> loadRealms();
+  Future<List<TreasureMap>> loadMaps();
   Future<List<Stage>> loadStages();
 }
 
 final class CurriculumLocalDataSourceImpl implements CurriculumLocalDataSource {
   List<GrammarSentence>? _sentencesCache;
   List<ClozeItem>? _clozeCache;
-  List<Realm>? _realmsCache;
+  List<TreasureMap>? _mapsCache;
   List<Stage>? _stagesCache;
 
   Map<String, dynamic>? _grammarRaw;
@@ -57,12 +57,12 @@ final class CurriculumLocalDataSourceImpl implements CurriculumLocalDataSource {
   }
 
   @override
-  Future<List<Realm>> loadRealms() async {
-    if (_realmsCache != null) return _realmsCache!;
+  Future<List<TreasureMap>> loadMaps() async {
+    if (_mapsCache != null) return _mapsCache!;
     final campaign = await _loadCampaign();
-    final list = (campaign['realms'] as List<dynamic>).cast<Map<String, dynamic>>();
-    _realmsCache = list.map(RealmModel.fromJson).toList(growable: false);
-    return _realmsCache!;
+    final list = (campaign['maps'] as List<dynamic>).cast<Map<String, dynamic>>();
+    _mapsCache = list.map(TreasureMapModel.fromJson).toList(growable: false);
+    return _mapsCache!;
   }
 
   @override

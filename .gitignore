@@ -53,3 +53,5 @@ app.*.map.json
 # Openjam build cache
 /tool/.openjam_cache/
 /tool/.story_cache/
+.workbuddy/
+web_release/

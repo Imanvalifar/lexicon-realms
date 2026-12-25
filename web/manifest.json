@@ -1,12 +1,12 @@
 {
-    "name": "lexicon_realms",
-    "short_name": "lexicon_realms",
+    "name": "Lexicon Realms",
+    "short_name": "Lexicon Realms",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#141a2e",
+    "theme_color": "#141a2e",
+    "description": "Lexicon Realms — an epic English-learning adventure RPG.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

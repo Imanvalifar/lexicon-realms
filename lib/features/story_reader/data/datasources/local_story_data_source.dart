@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 
 import '../../domain/entities/reader_word_status.dart';
@@ -238,7 +239,7 @@ final class LocalStoryDataSource {
     if (s != null) {
       for (final sec in s.content.sections) {
         final p = sec.localAudioPath;
-        if (p != null && p.isNotEmpty) {
+        if (!kIsWeb && p != null && p.isNotEmpty) {
           try {
             // Delete downloaded MP3 files only (bundled assets are never files).
             final file = File(p);
@@ -268,7 +269,7 @@ final class LocalStoryDataSource {
         .get();
     for (final r in rows) {
       final path = r.readNullable<String>('local_audio_path');
-      if (path != null && path.isNotEmpty) {
+      if (!kIsWeb && path != null && path.isNotEmpty) {
         try {
           final f = File(path);
           if (f.existsSync()) {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 
 import '../../domain/entities/book_models.dart';
@@ -507,7 +508,7 @@ class BookLocalDataSource {
         .get();
     for (final r in rows) {
       final path = r.readNullable<String>('local_audio_path');
-      if (path != null && path.isNotEmpty) {
+      if (!kIsWeb && path != null && path.isNotEmpty) {
         try {
           final f = File(path);
           if (f.existsSync()) f.deleteSync();

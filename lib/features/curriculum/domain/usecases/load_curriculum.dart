@@ -3,8 +3,8 @@ import 'package:lexicon_realms/core/result/result.dart';
 
 import '../entities/cloze_item.dart';
 import '../entities/grammar_sentence.dart';
-import '../entities/realm.dart';
 import '../entities/stage.dart';
+import '../entities/treasure_map.dart';
 import '../entities/word_item.dart';
 import '../repositories/curriculum_repository.dart';
 
@@ -14,14 +14,14 @@ class CurriculumBundle {
     required this.words,
     required this.sentences,
     required this.clozeItems,
-    required this.realms,
+    required this.maps,
     required this.stages,
   });
 
   final List<WordItem> words;
   final List<GrammarSentence> sentences;
   final List<ClozeItem> clozeItems;
-  final List<Realm> realms;
+  final List<TreasureMap> maps;
   final List<Stage> stages;
 }
 
@@ -45,9 +45,9 @@ class LoadCurriculumUseCase {
     final clozeData = cloze.dataOrNull;
     if (clozeData == null) return ErrorResult(cloze.failureOrNull ?? const DataLoadFailure('Cloze missing'));
 
-    final realms = await _repository.getRealms();
-    final realmsData = realms.dataOrNull;
-    if (realmsData == null) return ErrorResult(realms.failureOrNull ?? const DataLoadFailure('Realms missing'));
+    final maps = await _repository.getMaps();
+    final mapsData = maps.dataOrNull;
+    if (mapsData == null) return ErrorResult(maps.failureOrNull ?? const DataLoadFailure('Maps missing'));
 
     final stages = await _repository.getStages();
     final stagesData = stages.dataOrNull;
@@ -58,7 +58,7 @@ class LoadCurriculumUseCase {
         words: wordsData,
         sentences: sentencesData,
         clozeItems: clozeData,
-        realms: realmsData,
+        maps: mapsData,
         stages: stagesData,
       ),
     );

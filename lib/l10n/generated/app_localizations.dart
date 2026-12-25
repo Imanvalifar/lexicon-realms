@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @navRealms.
   ///
   /// In en, this message translates to:
-  /// **'Realms'**
+  /// **'Map'**
   String get navRealms;
 
   /// No description provided for @navLexicon.
@@ -211,12 +211,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{mode} • Stage {index} • {levels}'**
   String stageSummary(String mode, int index, String levels);
-
-  /// No description provided for @bossChallengeSuffix.
-  ///
-  /// In en, this message translates to:
-  /// **'• Boss Challenge'**
-  String get bossChallengeSuffix;
 
   /// No description provided for @smartReviewDojo.
   ///
@@ -434,12 +428,6 @@ abstract class AppLocalizations {
   /// **'Perfect Runs'**
   String get perfectRuns;
 
-  /// No description provided for @bossesSlain.
-  ///
-  /// In en, this message translates to:
-  /// **'Bosses Slain'**
-  String get bossesSlain;
-
   /// No description provided for @totalStars.
   ///
   /// In en, this message translates to:
@@ -457,12 +445,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Longest Streak'**
   String get longestStreak;
-
-  /// No description provided for @realmStars.
-  ///
-  /// In en, this message translates to:
-  /// **'{earned}/{total} Stars'**
-  String realmStars(int earned, int total);
 
   /// No description provided for @unlockRealmWithStars.
   ///
@@ -1189,306 +1171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'-1 Heart'**
   String get floatHeartLost;
-
-  /// No description provided for @realmVerdantWoods.
-  ///
-  /// In en, this message translates to:
-  /// **'Verdant Woods'**
-  String get realmVerdantWoods;
-
-  /// No description provided for @realmCrystalCaverns.
-  ///
-  /// In en, this message translates to:
-  /// **'Crystal Caverns'**
-  String get realmCrystalCaverns;
-
-  /// No description provided for @realmSkyCitadel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sky Citadel'**
-  String get realmSkyCitadel;
-
-  /// No description provided for @realmBabelCitadel.
-  ///
-  /// In en, this message translates to:
-  /// **'Citadel of Babel'**
-  String get realmBabelCitadel;
-
-  /// No description provided for @realmVerdantWoodsSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Catch the falling words of nature'**
-  String get realmVerdantWoodsSub;
-
-  /// No description provided for @realmCrystalCavernsSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Forge letters into powerful words'**
-  String get realmCrystalCavernsSub;
-
-  /// No description provided for @realmSkyCitadelSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Build bridges of perfect grammar'**
-  String get realmSkyCitadelSub;
-
-  /// No description provided for @realmBabelCitadelSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Defeat the word bosses in battle'**
-  String get realmBabelCitadelSub;
-
-  /// No description provided for @stageVerdantWoods1.
-  ///
-  /// In en, this message translates to:
-  /// **'First Light'**
-  String get stageVerdantWoods1;
-
-  /// No description provided for @stageVerdantWoods2.
-  ///
-  /// In en, this message translates to:
-  /// **'Picnic Glade'**
-  String get stageVerdantWoods2;
-
-  /// No description provided for @stageVerdantWoods3.
-  ///
-  /// In en, this message translates to:
-  /// **'Forest Family'**
-  String get stageVerdantWoods3;
-
-  /// No description provided for @stageVerdantWoods4.
-  ///
-  /// In en, this message translates to:
-  /// **'Village Roads'**
-  String get stageVerdantWoods4;
-
-  /// No description provided for @stageVerdantWoods5.
-  ///
-  /// In en, this message translates to:
-  /// **'Canyon Winds'**
-  String get stageVerdantWoods5;
-
-  /// No description provided for @stageVerdantWoods6.
-  ///
-  /// In en, this message translates to:
-  /// **'Grove Guardian'**
-  String get stageVerdantWoods6;
-
-  /// No description provided for @stageCrystalCaverns1.
-  ///
-  /// In en, this message translates to:
-  /// **'Spark Stones'**
-  String get stageCrystalCaverns1;
-
-  /// No description provided for @stageCrystalCaverns2.
-  ///
-  /// In en, this message translates to:
-  /// **'Ruby Runes'**
-  String get stageCrystalCaverns2;
-
-  /// No description provided for @stageCrystalCaverns3.
-  ///
-  /// In en, this message translates to:
-  /// **'Amethyst Hall'**
-  String get stageCrystalCaverns3;
-
-  /// No description provided for @stageCrystalCaverns4.
-  ///
-  /// In en, this message translates to:
-  /// **'Obsidian Depths'**
-  String get stageCrystalCaverns4;
-
-  /// No description provided for @stageCrystalCaverns5.
-  ///
-  /// In en, this message translates to:
-  /// **'Prism Labyrinth'**
-  String get stageCrystalCaverns5;
-
-  /// No description provided for @stageCrystalCaverns6.
-  ///
-  /// In en, this message translates to:
-  /// **'The Crystal Titan'**
-  String get stageCrystalCaverns6;
-
-  /// No description provided for @stageSkyCitadel1.
-  ///
-  /// In en, this message translates to:
-  /// **'Meadow Steps'**
-  String get stageSkyCitadel1;
-
-  /// No description provided for @stageSkyCitadel2.
-  ///
-  /// In en, this message translates to:
-  /// **'River Crossing'**
-  String get stageSkyCitadel2;
-
-  /// No description provided for @stageSkyCitadel3.
-  ///
-  /// In en, this message translates to:
-  /// **'Cloud Walk'**
-  String get stageSkyCitadel3;
-
-  /// No description provided for @stageSkyCitadel4.
-  ///
-  /// In en, this message translates to:
-  /// **'Echo Canyon'**
-  String get stageSkyCitadel4;
-
-  /// No description provided for @stageSkyCitadel5.
-  ///
-  /// In en, this message translates to:
-  /// **'Starlit Arch'**
-  String get stageSkyCitadel5;
-
-  /// No description provided for @stageSkyCitadel6.
-  ///
-  /// In en, this message translates to:
-  /// **'Archon of Order'**
-  String get stageSkyCitadel6;
-
-  /// No description provided for @stageBabelCitadel1.
-  ///
-  /// In en, this message translates to:
-  /// **'Lexical Scout'**
-  String get stageBabelCitadel1;
-
-  /// No description provided for @stageBabelCitadel2.
-  ///
-  /// In en, this message translates to:
-  /// **'Collocation Keep'**
-  String get stageBabelCitadel2;
-
-  /// No description provided for @stageBabelCitadel3.
-  ///
-  /// In en, this message translates to:
-  /// **'Tense Tower'**
-  String get stageBabelCitadel3;
-
-  /// No description provided for @stageBabelCitadel4.
-  ///
-  /// In en, this message translates to:
-  /// **'Idiom Sanctum'**
-  String get stageBabelCitadel4;
-
-  /// No description provided for @stageBabelCitadel5.
-  ///
-  /// In en, this message translates to:
-  /// **'Subjunctive Spire'**
-  String get stageBabelCitadel5;
-
-  /// No description provided for @stageBabelCitadel6.
-  ///
-  /// In en, this message translates to:
-  /// **'Emperor of Babel'**
-  String get stageBabelCitadel6;
-
-  /// No description provided for @bossBrambleBeast.
-  ///
-  /// In en, this message translates to:
-  /// **'Bramble Beast'**
-  String get bossBrambleBeast;
-
-  /// No description provided for @bossPrismGolem.
-  ///
-  /// In en, this message translates to:
-  /// **'Prism Golem'**
-  String get bossPrismGolem;
-
-  /// No description provided for @bossLordSyntax.
-  ///
-  /// In en, this message translates to:
-  /// **'Lord Syntax'**
-  String get bossLordSyntax;
-
-  /// No description provided for @bossCaptainVocab.
-  ///
-  /// In en, this message translates to:
-  /// **'Captain Vocab'**
-  String get bossCaptainVocab;
-
-  /// No description provided for @bossColonelCollocate.
-  ///
-  /// In en, this message translates to:
-  /// **'Colonel Collocate'**
-  String get bossColonelCollocate;
-
-  /// No description provided for @bossChronoWraith.
-  ///
-  /// In en, this message translates to:
-  /// **'Chrono Wraith'**
-  String get bossChronoWraith;
-
-  /// No description provided for @bossMadameMetaphor.
-  ///
-  /// In en, this message translates to:
-  /// **'Madame Metaphor'**
-  String get bossMadameMetaphor;
-
-  /// No description provided for @bossDukeDoubt.
-  ///
-  /// In en, this message translates to:
-  /// **'Duke Doubt'**
-  String get bossDukeDoubt;
-
-  /// No description provided for @bossEmperorBabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Emperor Babel'**
-  String get bossEmperorBabel;
-
-  /// No description provided for @bossTitleBrambleBeast.
-  ///
-  /// In en, this message translates to:
-  /// **'Keeper of the Whispering Woods'**
-  String get bossTitleBrambleBeast;
-
-  /// No description provided for @bossTitlePrismGolem.
-  ///
-  /// In en, this message translates to:
-  /// **'Guardian of the Molten Anvil'**
-  String get bossTitlePrismGolem;
-
-  /// No description provided for @bossTitleLordSyntax.
-  ///
-  /// In en, this message translates to:
-  /// **'Architect of the Sky Bridges'**
-  String get bossTitleLordSyntax;
-
-  /// No description provided for @bossTitleCaptainVocab.
-  ///
-  /// In en, this message translates to:
-  /// **'Scout of the Lexicon Guard'**
-  String get bossTitleCaptainVocab;
-
-  /// No description provided for @bossTitleColonelCollocate.
-  ///
-  /// In en, this message translates to:
-  /// **'Master of Fixed Phrases'**
-  String get bossTitleColonelCollocate;
-
-  /// No description provided for @bossTitleChronoWraith.
-  ///
-  /// In en, this message translates to:
-  /// **'Twister of Verb Tenses'**
-  String get bossTitleChronoWraith;
-
-  /// No description provided for @bossTitleMadameMetaphor.
-  ///
-  /// In en, this message translates to:
-  /// **'Weaver of Phrasal Magic'**
-  String get bossTitleMadameMetaphor;
-
-  /// No description provided for @bossTitleDukeDoubt.
-  ///
-  /// In en, this message translates to:
-  /// **'Sovereign of Conditionals'**
-  String get bossTitleDukeDoubt;
-
-  /// No description provided for @bossTitleEmperorBabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Final Sovereign of the English Tongue'**
-  String get bossTitleEmperorBabel;
 
   /// No description provided for @categoryAdvancedConcepts.
   ///
@@ -2395,6 +2077,1644 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not download book text from Project Gutenberg (network or TLS restriction). Check your connection and try again.'**
   String get booksTextDownloadFailed;
+
+  /// No description provided for @treasureAtlas.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasure Atlas'**
+  String get treasureAtlas;
+
+  /// No description provided for @atlasShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Atlas'**
+  String get atlasShort;
+
+  /// No description provided for @treasureAtlasSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every category is an island. Master one map to reveal the next.'**
+  String get treasureAtlasSub;
+
+  /// No description provided for @mapCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Map {index} of {total}'**
+  String mapCounter(int index, int total);
+
+  /// No description provided for @mapPlacesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{found}/{total} places'**
+  String mapPlacesProgress(int found, int total);
+
+  /// No description provided for @mapStatusMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get mapStatusMastered;
+
+  /// No description provided for @mapStatusExploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploring'**
+  String get mapStatusExploring;
+
+  /// No description provided for @mapStatusLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get mapStatusLocked;
+
+  /// No description provided for @mapCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get mapCurrent;
+
+  /// No description provided for @returnToCurrentMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to current map'**
+  String get returnToCurrentMap;
+
+  /// No description provided for @newMapUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'New map unlocked!'**
+  String get newMapUnlocked;
+
+  /// No description provided for @categoryMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Category mastered!'**
+  String get categoryMastered;
+
+  /// No description provided for @startHere.
+  ///
+  /// In en, this message translates to:
+  /// **'START HERE'**
+  String get startHere;
+
+  /// No description provided for @stageGameHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Game you\'ll play'**
+  String get stageGameHeading;
+
+  /// No description provided for @studyKeyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Key words on this map'**
+  String get studyKeyWords;
+
+  /// No description provided for @playGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {mode}'**
+  String playGame(String mode);
+
+  /// No description provided for @stageGoalsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'goals'**
+  String get stageGoalsShort;
+
+  /// No description provided for @heartsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'hearts'**
+  String get heartsShort;
+
+  /// No description provided for @mapWildpawIsle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildpaw Isle'**
+  String get mapWildpawIsle;
+
+  /// No description provided for @mapWildpawIsleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Track the creatures of the tangled jungle'**
+  String get mapWildpawIsleSub;
+
+  /// No description provided for @stageWildpawIsle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pawprint Shore'**
+  String get stageWildpawIsle1;
+
+  /// No description provided for @stageWildpawIsle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Chittering Canopy'**
+  String get stageWildpawIsle2;
+
+  /// No description provided for @stageWildpawIsle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mossy Burrow'**
+  String get stageWildpawIsle3;
+
+  /// No description provided for @bossGrumbleclaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Grumbleclaw'**
+  String get bossGrumbleclaw;
+
+  /// No description provided for @bossTitleGrumbleclaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian of the Wildpaw Grove'**
+  String get bossTitleGrumbleclaw;
+
+  /// No description provided for @mapFeastHarbor.
+  ///
+  /// In en, this message translates to:
+  /// **'Feast Harbor'**
+  String get mapFeastHarbor;
+
+  /// No description provided for @mapFeastHarborSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sail to the island of sizzling flavors'**
+  String get mapFeastHarborSub;
+
+  /// No description provided for @stageFeastHarbor1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizzle Dock'**
+  String get stageFeastHarbor1;
+
+  /// No description provided for @stageFeastHarbor2.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice Market Row'**
+  String get stageFeastHarbor2;
+
+  /// No description provided for @stageFeastHarbor3.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Orchard'**
+  String get stageFeastHarbor3;
+
+  /// No description provided for @bossChefMarrowbone.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef Marrowbone'**
+  String get bossChefMarrowbone;
+
+  /// No description provided for @bossTitleChefMarrowbone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sovereign of the Spice Cauldron'**
+  String get bossTitleChefMarrowbone;
+
+  /// No description provided for @mapEmeraldWilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald Wilds'**
+  String get mapEmeraldWilds;
+
+  /// No description provided for @mapEmeraldWildsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the rivers through ancient woods'**
+  String get mapEmeraldWildsSub;
+
+  /// No description provided for @stageEmeraldWilds1.
+  ///
+  /// In en, this message translates to:
+  /// **'Mossy Landing'**
+  String get stageEmeraldWilds1;
+
+  /// No description provided for @stageEmeraldWilds2.
+  ///
+  /// In en, this message translates to:
+  /// **'Whispering Falls'**
+  String get stageEmeraldWilds2;
+
+  /// No description provided for @stageEmeraldWilds3.
+  ///
+  /// In en, this message translates to:
+  /// **'Fern Trail'**
+  String get stageEmeraldWilds3;
+
+  /// No description provided for @bossThornback.
+  ///
+  /// In en, this message translates to:
+  /// **'Thornback'**
+  String get bossThornback;
+
+  /// No description provided for @bossTitleThornback.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Emerald Heart'**
+  String get bossTitleThornback;
+
+  /// No description provided for @mapPrismReef.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism Reef'**
+  String get mapPrismReef;
+
+  /// No description provided for @mapPrismReefSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Chase colors across the painted lagoon'**
+  String get mapPrismReefSub;
+
+  /// No description provided for @stagePrismReef1.
+  ///
+  /// In en, this message translates to:
+  /// **'Painted Shoals'**
+  String get stagePrismReef1;
+
+  /// No description provided for @stagePrismReef2.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainbow Lagoon'**
+  String get stagePrismReef2;
+
+  /// No description provided for @stagePrismReef3.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral Garden'**
+  String get stagePrismReef3;
+
+  /// No description provided for @bossLadyChroma.
+  ///
+  /// In en, this message translates to:
+  /// **'Lady Chroma'**
+  String get bossLadyChroma;
+
+  /// No description provided for @bossTitleLadyChroma.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistress of the Prism Storm'**
+  String get bossTitleLadyChroma;
+
+  /// No description provided for @mapHearthstoneVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearthstone Village'**
+  String get mapHearthstoneVillage;
+
+  /// No description provided for @mapHearthstoneVillageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the warm hearts of the old village'**
+  String get mapHearthstoneVillageSub;
+
+  /// No description provided for @stageHearthstoneVillage1.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Gate'**
+  String get stageHearthstoneVillage1;
+
+  /// No description provided for @stageHearthstoneVillage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinfolk Square'**
+  String get stageHearthstoneVillage2;
+
+  /// No description provided for @stageHearthstoneVillage3.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Cart'**
+  String get stageHearthstoneVillage3;
+
+  /// No description provided for @bossMatriarchMira.
+  ///
+  /// In en, this message translates to:
+  /// **'Matriarch Mira'**
+  String get bossMatriarchMira;
+
+  /// No description provided for @bossTitleMatriarchMira.
+  ///
+  /// In en, this message translates to:
+  /// **'Warden of Hearthstone'**
+  String get bossTitleMatriarchMira;
+
+  /// No description provided for @mapTailorsCove.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor\'s Cove'**
+  String get mapTailorsCove;
+
+  /// No description provided for @mapTailorsCoveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Unravel the secrets of the velvet vault'**
+  String get mapTailorsCoveSub;
+
+  /// No description provided for @stageTailorsCove1.
+  ///
+  /// In en, this message translates to:
+  /// **'Threadneedle Beach'**
+  String get stageTailorsCove1;
+
+  /// No description provided for @stageTailorsCove2.
+  ///
+  /// In en, this message translates to:
+  /// **'Patchwork Bazaar'**
+  String get stageTailorsCove2;
+
+  /// No description provided for @stageTailorsCove3.
+  ///
+  /// In en, this message translates to:
+  /// **'Satin Shop'**
+  String get stageTailorsCove3;
+
+  /// No description provided for @bossBaronButtonhook.
+  ///
+  /// In en, this message translates to:
+  /// **'Baron Buttonhook'**
+  String get bossBaronButtonhook;
+
+  /// No description provided for @bossTitleBaronButtonhook.
+  ///
+  /// In en, this message translates to:
+  /// **'Master of the Tailor\'s Loom'**
+  String get bossTitleBaronButtonhook;
+
+  /// No description provided for @mapCobbleCottageIsle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cobble Cottage Isle'**
+  String get mapCobbleCottageIsle;
+
+  /// No description provided for @mapCobbleCottageIsleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Search every cozy corner of the cottage'**
+  String get mapCobbleCottageIsleSub;
+
+  /// No description provided for @stageCobbleCottageIsle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper Kettle Pier'**
+  String get stageCobbleCottageIsle1;
+
+  /// No description provided for @stageCobbleCottageIsle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Lane'**
+  String get stageCobbleCottageIsle2;
+
+  /// No description provided for @stageCobbleCottageIsle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Garden Gate'**
+  String get stageCobbleCottageIsle3;
+
+  /// No description provided for @bossMadameMantelpiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Madame Mantelpiece'**
+  String get bossMadameMantelpiece;
+
+  /// No description provided for @bossTitleMadameMantelpiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit of the Old Cottage'**
+  String get bossTitleMadameMantelpiece;
+
+  /// No description provided for @mapWayfarersArchipelago.
+  ///
+  /// In en, this message translates to:
+  /// **'Wayfarer\'s Archipelago'**
+  String get mapWayfarersArchipelago;
+
+  /// No description provided for @mapWayfarersArchipelagoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart a course across uncharted isles'**
+  String get mapWayfarersArchipelagoSub;
+
+  /// No description provided for @stageWayfarersArchipelago1.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure Quay'**
+  String get stageWayfarersArchipelago1;
+
+  /// No description provided for @stageWayfarersArchipelago2.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass Crossing'**
+  String get stageWayfarersArchipelago2;
+
+  /// No description provided for @stageWayfarersArchipelago3.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor Bay'**
+  String get stageWayfarersArchipelago3;
+
+  /// No description provided for @bossCaptainWayfarer.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain Wayfarer'**
+  String get bossCaptainWayfarer;
+
+  /// No description provided for @bossTitleCaptainWayfarer.
+  ///
+  /// In en, this message translates to:
+  /// **'Admiral of the Endless Compass'**
+  String get bossTitleCaptainWayfarer;
+
+  /// No description provided for @mapClockworkQuay.
+  ///
+  /// In en, this message translates to:
+  /// **'Clockwork Quay'**
+  String get mapClockworkQuay;
+
+  /// No description provided for @mapClockworkQuaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep pace with the bustling harbor town'**
+  String get mapClockworkQuaySub;
+
+  /// No description provided for @stageClockworkQuay1.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Wharf'**
+  String get stageClockworkQuay1;
+
+  /// No description provided for @stageClockworkQuay2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hustle & Bustle Row'**
+  String get stageClockworkQuay2;
+
+  /// No description provided for @stageClockworkQuay3.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier Alley'**
+  String get stageClockworkQuay3;
+
+  /// No description provided for @bossClockworkQuill.
+  ///
+  /// In en, this message translates to:
+  /// **'Clockwork Quill'**
+  String get bossClockworkQuill;
+
+  /// No description provided for @bossTitleClockworkQuill.
+  ///
+  /// In en, this message translates to:
+  /// **'Overseer of the Busy Quay'**
+  String get bossTitleClockworkQuill;
+
+  /// No description provided for @mapApothecaryAtoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Apothecary Atoll'**
+  String get mapApothecaryAtoll;
+
+  /// No description provided for @mapApothecaryAtollSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Gather remedies for body and heart'**
+  String get mapApothecaryAtollSub;
+
+  /// No description provided for @stageApothecaryAtoll1.
+  ///
+  /// In en, this message translates to:
+  /// **'Calmwater Cove'**
+  String get stageApothecaryAtoll1;
+
+  /// No description provided for @stageApothecaryAtoll2.
+  ///
+  /// In en, this message translates to:
+  /// **'Herb Garden Terraces'**
+  String get stageApothecaryAtoll2;
+
+  /// No description provided for @stageApothecaryAtoll3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mint Brook'**
+  String get stageApothecaryAtoll3;
+
+  /// No description provided for @bossDoctorDoldrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Doldrum'**
+  String get bossDoctorDoldrum;
+
+  /// No description provided for @bossTitleDoctorDoldrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Apothecary of Aching Hearts'**
+  String get bossTitleDoctorDoldrum;
+
+  /// No description provided for @mapArtisansDockyard.
+  ///
+  /// In en, this message translates to:
+  /// **'Artisan\'s Dockyard'**
+  String get mapArtisansDockyard;
+
+  /// No description provided for @mapArtisansDockyardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the trades of the master builders'**
+  String get mapArtisansDockyardSub;
+
+  /// No description provided for @stageArtisansDockyard1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead Pier'**
+  String get stageArtisansDockyard1;
+
+  /// No description provided for @stageArtisansDockyard2.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolmaker\'s Row'**
+  String get stageArtisansDockyard2;
+
+  /// No description provided for @stageArtisansDockyard3.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper Yard'**
+  String get stageArtisansDockyard3;
+
+  /// No description provided for @bossForemanIronhand.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreman Ironhand'**
+  String get bossForemanIronhand;
+
+  /// No description provided for @bossTitleForemanIronhand.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss of the Artisan Dockyard'**
+  String get bossTitleForemanIronhand;
+
+  /// No description provided for @mapScholarsSpire.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar\'s Spire'**
+  String get mapScholarsSpire;
+
+  /// No description provided for @mapScholarsSpireSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb the tower of books and lessons'**
+  String get mapScholarsSpireSub;
+
+  /// No description provided for @stageScholarsSpire1.
+  ///
+  /// In en, this message translates to:
+  /// **'Library Landing'**
+  String get stageScholarsSpire1;
+
+  /// No description provided for @stageScholarsSpire2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lecture Hall Steps'**
+  String get stageScholarsSpire2;
+
+  /// No description provided for @stageScholarsSpire3.
+  ///
+  /// In en, this message translates to:
+  /// **'Quill Square'**
+  String get stageScholarsSpire3;
+
+  /// No description provided for @bossProfessorPonder.
+  ///
+  /// In en, this message translates to:
+  /// **'Professor Ponder'**
+  String get bossProfessorPonder;
+
+  /// No description provided for @bossTitleProfessorPonder.
+  ///
+  /// In en, this message translates to:
+  /// **'Headmaster of the Scholar\'s Spire'**
+  String get bossTitleProfessorPonder;
+
+  /// No description provided for @mapMerchantGuildIsle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant Guild Isle'**
+  String get mapMerchantGuildIsle;
+
+  /// No description provided for @mapMerchantGuildIsleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Strike a bargain at the guild\'s vault'**
+  String get mapMerchantGuildIsleSub;
+
+  /// No description provided for @stageMerchantGuildIsle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Coinpurse Quay'**
+  String get stageMerchantGuildIsle1;
+
+  /// No description provided for @stageMerchantGuildIsle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Bargain Bazaar'**
+  String get stageMerchantGuildIsle2;
+
+  /// No description provided for @stageMerchantGuildIsle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighhouse Pier'**
+  String get stageMerchantGuildIsle3;
+
+  /// No description provided for @bossGuildmasterGoldscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Guildmaster Goldscale'**
+  String get bossGuildmasterGoldscale;
+
+  /// No description provided for @bossTitleGuildmasterGoldscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasurer of the Merchant Isle'**
+  String get bossTitleGuildmasterGoldscale;
+
+  /// No description provided for @mapParleyPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Parley Point'**
+  String get mapParleyPoint;
+
+  /// No description provided for @mapParleyPointSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your voice across the echoing bay'**
+  String get mapParleyPointSub;
+
+  /// No description provided for @stageParleyPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal Fire Shore'**
+  String get stageParleyPoint1;
+
+  /// No description provided for @stageParleyPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Echoing Cliffs'**
+  String get stageParleyPoint2;
+
+  /// No description provided for @stageParleyPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum Beach'**
+  String get stageParleyPoint3;
+
+  /// No description provided for @bossSignalmasterEcho.
+  ///
+  /// In en, this message translates to:
+  /// **'Signalmaster Echo'**
+  String get bossSignalmasterEcho;
+
+  /// No description provided for @bossTitleSignalmasterEcho.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice of Parley Point'**
+  String get bossTitleSignalmasterEcho;
+
+  /// No description provided for @mapSummitOfTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Summit of Trials'**
+  String get mapSummitOfTrials;
+
+  /// No description provided for @mapSummitOfTrialsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb higher and sharpen every skill'**
+  String get mapSummitOfTrialsSub;
+
+  /// No description provided for @stageSummitOfTrials1.
+  ///
+  /// In en, this message translates to:
+  /// **'Basecamp Landing'**
+  String get stageSummitOfTrials1;
+
+  /// No description provided for @stageSummitOfTrials2.
+  ///
+  /// In en, this message translates to:
+  /// **'The Climbing Rungs'**
+  String get stageSummitOfTrials2;
+
+  /// No description provided for @stageSummitOfTrials3.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone Steps'**
+  String get stageSummitOfTrials3;
+
+  /// No description provided for @bossSummitSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Summit Sage'**
+  String get bossSummitSage;
+
+  /// No description provided for @bossTitleSummitSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial-Maker of the Rising Peak'**
+  String get bossTitleSummitSage;
+
+  /// No description provided for @mapCrownOfHonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown of Honor'**
+  String get mapCrownOfHonor;
+
+  /// No description provided for @mapCrownOfHonorSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Prove your mettle in the halls of honor'**
+  String get mapCrownOfHonorSub;
+
+  /// No description provided for @stageCrownOfHonor1.
+  ///
+  /// In en, this message translates to:
+  /// **'Oathkeeper Gate'**
+  String get stageCrownOfHonor1;
+
+  /// No description provided for @stageCrownOfHonor2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall of Banners'**
+  String get stageCrownOfHonor2;
+
+  /// No description provided for @stageCrownOfHonor3.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner Court'**
+  String get stageCrownOfHonor3;
+
+  /// No description provided for @bossTheHollowCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hollow Crown'**
+  String get bossTheHollowCrown;
+
+  /// No description provided for @bossTitleTheHollowCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Warden of the Honor Keep'**
+  String get bossTitleTheHollowCrown;
+
+  /// No description provided for @mapIsleOfRiddles.
+  ///
+  /// In en, this message translates to:
+  /// **'Isle of Riddles'**
+  String get mapIsleOfRiddles;
+
+  /// No description provided for @mapIsleOfRiddlesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Outsmart the maze and its ink-black sphinx'**
+  String get mapIsleOfRiddlesSub;
+
+  /// No description provided for @stageIsleOfRiddles1.
+  ///
+  /// In en, this message translates to:
+  /// **'Question Mark Bay'**
+  String get stageIsleOfRiddles1;
+
+  /// No description provided for @stageIsleOfRiddles2.
+  ///
+  /// In en, this message translates to:
+  /// **'The Twisting Maze'**
+  String get stageIsleOfRiddles2;
+
+  /// No description provided for @stageIsleOfRiddles3.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle Gate'**
+  String get stageIsleOfRiddles3;
+
+  /// No description provided for @bossTheSphinxOfInk.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sphinx of Ink'**
+  String get bossTheSphinxOfInk;
+
+  /// No description provided for @bossTitleTheSphinxOfInk.
+  ///
+  /// In en, this message translates to:
+  /// **'Weaver of the Isle\'s Riddles'**
+  String get bossTitleTheSphinxOfInk;
+
+  /// No description provided for @mapAstralObservatory.
+  ///
+  /// In en, this message translates to:
+  /// **'Astral Observatory'**
+  String get mapAstralObservatory;
+
+  /// No description provided for @mapAstralObservatorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode the stars above the final isle'**
+  String get mapAstralObservatorySub;
+
+  /// No description provided for @stageAstralObservatory1.
+  ///
+  /// In en, this message translates to:
+  /// **'Starlight Pier'**
+  String get stageAstralObservatory1;
+
+  /// No description provided for @stageAstralObservatory2.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Gardens'**
+  String get stageAstralObservatory2;
+
+  /// No description provided for @stageAstralObservatory3.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteor Beach'**
+  String get stageAstralObservatory3;
+
+  /// No description provided for @bossAstralArchon.
+  ///
+  /// In en, this message translates to:
+  /// **'Astral Archon'**
+  String get bossAstralArchon;
+
+  /// No description provided for @bossTitleAstralArchon.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Cosmic Observatory'**
+  String get bossTitleAstralArchon;
+
+  /// No description provided for @bossChallengeSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'• Boss Challenge'**
+  String get bossChallengeSuffix;
+
+  /// No description provided for @bossesSlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Bosses Slain'**
+  String get bossesSlain;
+
+  /// No description provided for @realmStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned}/{total} Stars'**
+  String realmStars(int earned, int total);
+
+  /// No description provided for @stageWildpawIsle5.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey Hollow'**
+  String get stageWildpawIsle5;
+
+  /// No description provided for @stageWildpawIsle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Feather Falls'**
+  String get stageWildpawIsle4;
+
+  /// No description provided for @stageFeastHarbor5.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice Mill'**
+  String get stageFeastHarbor5;
+
+  /// No description provided for @stageFeastHarbor4.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheese Cellar'**
+  String get stageFeastHarbor4;
+
+  /// No description provided for @stageEmeraldWilds5.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlit Meadow'**
+  String get stageEmeraldWilds5;
+
+  /// No description provided for @stageEmeraldWilds4.
+  ///
+  /// In en, this message translates to:
+  /// **'Willow Brook'**
+  String get stageEmeraldWilds4;
+
+  /// No description provided for @stagePrismReef5.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo Bay'**
+  String get stagePrismReef5;
+
+  /// No description provided for @stagePrismReef4.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber Cove'**
+  String get stagePrismReef4;
+
+  /// No description provided for @stageHearthstoneVillage5.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellside Lane'**
+  String get stageHearthstoneVillage5;
+
+  /// No description provided for @stageHearthstoneVillage4.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery Corner'**
+  String get stageHearthstoneVillage4;
+
+  /// No description provided for @stageTailorsCove5.
+  ///
+  /// In en, this message translates to:
+  /// **'Loom House'**
+  String get stageTailorsCove5;
+
+  /// No description provided for @stageTailorsCove4.
+  ///
+  /// In en, this message translates to:
+  /// **'Button Bridge'**
+  String get stageTailorsCove4;
+
+  /// No description provided for @stageCobbleCottageIsle5.
+  ///
+  /// In en, this message translates to:
+  /// **'Broomstick Yard'**
+  String get stageCobbleCottageIsle5;
+
+  /// No description provided for @stageCobbleCottageIsle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Row'**
+  String get stageCobbleCottageIsle4;
+
+  /// No description provided for @stageWayfarersArchipelago5.
+  ///
+  /// In en, this message translates to:
+  /// **'Turtle Reef'**
+  String get stageWayfarersArchipelago5;
+
+  /// No description provided for @stageWayfarersArchipelago4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sailmaker\'s Dock'**
+  String get stageWayfarersArchipelago4;
+
+  /// No description provided for @stageClockworkQuay5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea Break Square'**
+  String get stageClockworkQuay5;
+
+  /// No description provided for @stageClockworkQuay4.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell Foundry'**
+  String get stageClockworkQuay4;
+
+  /// No description provided for @stageApothecaryAtoll5.
+  ///
+  /// In en, this message translates to:
+  /// **'Rosehip Path'**
+  String get stageApothecaryAtoll5;
+
+  /// No description provided for @stageApothecaryAtoll4.
+  ///
+  /// In en, this message translates to:
+  /// **'Willow Shade'**
+  String get stageApothecaryAtoll4;
+
+  /// No description provided for @stageArtisansDockyard5.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipwright Pier'**
+  String get stageArtisansDockyard5;
+
+  /// No description provided for @stageArtisansDockyard4.
+  ///
+  /// In en, this message translates to:
+  /// **'Sawmill Lane'**
+  String get stageArtisansDockyard4;
+
+  /// No description provided for @stageScholarsSpire5.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookbinder Lane'**
+  String get stageScholarsSpire5;
+
+  /// No description provided for @stageScholarsSpire4.
+  ///
+  /// In en, this message translates to:
+  /// **'Map Room'**
+  String get stageScholarsSpire4;
+
+  /// No description provided for @stageMerchantGuildIsle5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tally House'**
+  String get stageMerchantGuildIsle5;
+
+  /// No description provided for @stageMerchantGuildIsle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Silk Road Quay'**
+  String get stageMerchantGuildIsle4;
+
+  /// No description provided for @stageParleyPoint5.
+  ///
+  /// In en, this message translates to:
+  /// **'Megaphone Rock'**
+  String get stageParleyPoint5;
+
+  /// No description provided for @stageParleyPoint4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pigeon Loft'**
+  String get stageParleyPoint4;
+
+  /// No description provided for @stageSummitOfTrials5.
+  ///
+  /// In en, this message translates to:
+  /// **'Eagle Ledge'**
+  String get stageSummitOfTrials5;
+
+  /// No description provided for @stageSummitOfTrials4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pine Camp'**
+  String get stageSummitOfTrials4;
+
+  /// No description provided for @stageCrownOfHonor5.
+  ///
+  /// In en, this message translates to:
+  /// **'Shield Gallery'**
+  String get stageCrownOfHonor5;
+
+  /// No description provided for @stageCrownOfHonor4.
+  ///
+  /// In en, this message translates to:
+  /// **'Squire\'s Yard'**
+  String get stageCrownOfHonor4;
+
+  /// No description provided for @stageIsleOfRiddles5.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Obelisks'**
+  String get stageIsleOfRiddles5;
+
+  /// No description provided for @stageIsleOfRiddles4.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Maze'**
+  String get stageIsleOfRiddles4;
+
+  /// No description provided for @stageAstralObservatory5.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Chart Hall'**
+  String get stageAstralObservatory5;
+
+  /// No description provided for @stageAstralObservatory4.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar Steps'**
+  String get stageAstralObservatory4;
+
+  /// No description provided for @stageWildpawIsle6.
+  ///
+  /// In en, this message translates to:
+  /// **'Deer Track Path'**
+  String get stageWildpawIsle6;
+
+  /// No description provided for @stageWildpawIsle7.
+  ///
+  /// In en, this message translates to:
+  /// **'Owl Roost'**
+  String get stageWildpawIsle7;
+
+  /// No description provided for @stageWildpawIsle8.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall Grass Field'**
+  String get stageWildpawIsle8;
+
+  /// No description provided for @stageWildpawIsle9.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlit Clearing'**
+  String get stageWildpawIsle9;
+
+  /// No description provided for @stageWildpawIsle10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Great Beast\'s Den'**
+  String get stageWildpawIsle10;
+
+  /// No description provided for @stageFeastHarbor6.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread Oven Lane'**
+  String get stageFeastHarbor6;
+
+  /// No description provided for @stageFeastHarbor7.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing Pier'**
+  String get stageFeastHarbor7;
+
+  /// No description provided for @stageFeastHarbor8.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey Tavern'**
+  String get stageFeastHarbor8;
+
+  /// No description provided for @stageFeastHarbor9.
+  ///
+  /// In en, this message translates to:
+  /// **'Citrus Grove'**
+  String get stageFeastHarbor9;
+
+  /// No description provided for @stageFeastHarbor10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Gilded Galley'**
+  String get stageFeastHarbor10;
+
+  /// No description provided for @stageEmeraldWilds6.
+  ///
+  /// In en, this message translates to:
+  /// **'Pine Ridge'**
+  String get stageEmeraldWilds6;
+
+  /// No description provided for @stageEmeraldWilds7.
+  ///
+  /// In en, this message translates to:
+  /// **'Lily Pond'**
+  String get stageEmeraldWilds7;
+
+  /// No description provided for @stageEmeraldWilds8.
+  ///
+  /// In en, this message translates to:
+  /// **'Cedar Pass'**
+  String get stageEmeraldWilds8;
+
+  /// No description provided for @stageEmeraldWilds9.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazer Hill'**
+  String get stageEmeraldWilds9;
+
+  /// No description provided for @stageEmeraldWilds10.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart of the Grove'**
+  String get stageEmeraldWilds10;
+
+  /// No description provided for @stagePrismReef6.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton Candy Reef'**
+  String get stagePrismReef6;
+
+  /// No description provided for @stagePrismReef7.
+  ///
+  /// In en, this message translates to:
+  /// **'Sapphire Pool'**
+  String get stagePrismReef7;
+
+  /// No description provided for @stagePrismReef8.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset Dunes'**
+  String get stagePrismReef8;
+
+  /// No description provided for @stagePrismReef9.
+  ///
+  /// In en, this message translates to:
+  /// **'Opal Steps'**
+  String get stagePrismReef9;
+
+  /// No description provided for @stagePrismReef10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prism Grotto'**
+  String get stagePrismReef10;
+
+  /// No description provided for @stageHearthstoneVillage6.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandma\'s Porch'**
+  String get stageHearthstoneVillage6;
+
+  /// No description provided for @stageHearthstoneVillage7.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Bridge'**
+  String get stageHearthstoneVillage7;
+
+  /// No description provided for @stageHearthstoneVillage8.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest Barn'**
+  String get stageHearthstoneVillage8;
+
+  /// No description provided for @stageHearthstoneVillage9.
+  ///
+  /// In en, this message translates to:
+  /// **'Festival Green'**
+  String get stageHearthstoneVillage9;
+
+  /// No description provided for @stageHearthstoneVillage10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Longhouse Feast'**
+  String get stageHearthstoneVillage10;
+
+  /// No description provided for @stageTailorsCove6.
+  ///
+  /// In en, this message translates to:
+  /// **'Silk Market'**
+  String get stageTailorsCove6;
+
+  /// No description provided for @stageTailorsCove7.
+  ///
+  /// In en, this message translates to:
+  /// **'Dyer\'s Basin'**
+  String get stageTailorsCove7;
+
+  /// No description provided for @stageTailorsCove8.
+  ///
+  /// In en, this message translates to:
+  /// **'Velvet Stairs'**
+  String get stageTailorsCove8;
+
+  /// No description provided for @stageTailorsCove9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ribbon Pier'**
+  String get stageTailorsCove9;
+
+  /// No description provided for @stageTailorsCove10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Velvet Vault'**
+  String get stageTailorsCove10;
+
+  /// No description provided for @stageCobbleCottageIsle6.
+  ///
+  /// In en, this message translates to:
+  /// **'Clockwork Nook'**
+  String get stageCobbleCottageIsle6;
+
+  /// No description provided for @stageCobbleCottageIsle7.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookshelf Lane'**
+  String get stageCobbleCottageIsle7;
+
+  /// No description provided for @stageCobbleCottageIsle8.
+  ///
+  /// In en, this message translates to:
+  /// **'Windowbox Walk'**
+  String get stageCobbleCottageIsle8;
+
+  /// No description provided for @stageCobbleCottageIsle9.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea Rose Path'**
+  String get stageCobbleCottageIsle9;
+
+  /// No description provided for @stageCobbleCottageIsle10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Attic Vault'**
+  String get stageCobbleCottageIsle10;
+
+  /// No description provided for @stageWayfarersArchipelago6.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade Winds Point'**
+  String get stageWayfarersArchipelago6;
+
+  /// No description provided for @stageWayfarersArchipelago7.
+  ///
+  /// In en, this message translates to:
+  /// **'Shell Beach'**
+  String get stageWayfarersArchipelago7;
+
+  /// No description provided for @stageWayfarersArchipelago8.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass Reef'**
+  String get stageWayfarersArchipelago8;
+
+  /// No description provided for @stageWayfarersArchipelago9.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizon Cape'**
+  String get stageWayfarersArchipelago9;
+
+  /// No description provided for @stageWayfarersArchipelago10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Edge of the Map'**
+  String get stageWayfarersArchipelago10;
+
+  /// No description provided for @stageClockworkQuay6.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle Wharf'**
+  String get stageClockworkQuay6;
+
+  /// No description provided for @stageClockworkQuay7.
+  ///
+  /// In en, this message translates to:
+  /// **'Newspaper Stand'**
+  String get stageClockworkQuay7;
+
+  /// No description provided for @stageClockworkQuay8.
+  ///
+  /// In en, this message translates to:
+  /// **'Tram Turn'**
+  String get stageClockworkQuay8;
+
+  /// No description provided for @stageClockworkQuay9.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Market'**
+  String get stageClockworkQuay9;
+
+  /// No description provided for @stageClockworkQuay10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Great Clocktower'**
+  String get stageClockworkQuay10;
+
+  /// No description provided for @stageApothecaryAtoll6.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal Spring'**
+  String get stageApothecaryAtoll6;
+
+  /// No description provided for @stageApothecaryAtoll7.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender Field'**
+  String get stageApothecaryAtoll7;
+
+  /// No description provided for @stageApothecaryAtoll8.
+  ///
+  /// In en, this message translates to:
+  /// **'Chamomile Bay'**
+  String get stageApothecaryAtoll8;
+
+  /// No description provided for @stageApothecaryAtoll9.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonflower Dock'**
+  String get stageApothecaryAtoll9;
+
+  /// No description provided for @stageApothecaryAtoll10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Remedy Grotto'**
+  String get stageApothecaryAtoll10;
+
+  /// No description provided for @stageArtisansDockyard6.
+  ///
+  /// In en, this message translates to:
+  /// **'Ropewalk Quay'**
+  String get stageArtisansDockyard6;
+
+  /// No description provided for @stageArtisansDockyard7.
+  ///
+  /// In en, this message translates to:
+  /// **'Gearhouse Court'**
+  String get stageArtisansDockyard7;
+
+  /// No description provided for @stageArtisansDockyard8.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Foundry'**
+  String get stageArtisansDockyard8;
+
+  /// No description provided for @stageArtisansDockyard9.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagmast Point'**
+  String get stageArtisansDockyard9;
+
+  /// No description provided for @stageArtisansDockyard10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Master\'s Drydock'**
+  String get stageArtisansDockyard10;
+
+  /// No description provided for @stageScholarsSpire6.
+  ///
+  /// In en, this message translates to:
+  /// **'Observatory Steps'**
+  String get stageScholarsSpire6;
+
+  /// No description provided for @stageScholarsSpire7.
+  ///
+  /// In en, this message translates to:
+  /// **'Ink Fountain'**
+  String get stageScholarsSpire7;
+
+  /// No description provided for @stageScholarsSpire8.
+  ///
+  /// In en, this message translates to:
+  /// **'Latin Courtyard'**
+  String get stageScholarsSpire8;
+
+  /// No description provided for @stageScholarsSpire9.
+  ///
+  /// In en, this message translates to:
+  /// **'Sundial Lawn'**
+  String get stageScholarsSpire9;
+
+  /// No description provided for @stageScholarsSpire10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Astronomer\'s Tower'**
+  String get stageScholarsSpire10;
+
+  /// No description provided for @stageMerchantGuildIsle6.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice Bourse'**
+  String get stageMerchantGuildIsle6;
+
+  /// No description provided for @stageMerchantGuildIsle7.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor Treasury'**
+  String get stageMerchantGuildIsle7;
+
+  /// No description provided for @stageMerchantGuildIsle8.
+  ///
+  /// In en, this message translates to:
+  /// **'Caravan Court'**
+  String get stageMerchantGuildIsle8;
+
+  /// No description provided for @stageMerchantGuildIsle9.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown Auction'**
+  String get stageMerchantGuildIsle9;
+
+  /// No description provided for @stageMerchantGuildIsle10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Vault of Scales'**
+  String get stageMerchantGuildIsle10;
+
+  /// No description provided for @stageParleyPoint6.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Beacon'**
+  String get stageParleyPoint6;
+
+  /// No description provided for @stageParleyPoint7.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Circle'**
+  String get stageParleyPoint7;
+
+  /// No description provided for @stageParleyPoint8.
+  ///
+  /// In en, this message translates to:
+  /// **'Horn Cliff'**
+  String get stageParleyPoint8;
+
+  /// No description provided for @stageParleyPoint9.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Gallery'**
+  String get stageParleyPoint9;
+
+  /// No description provided for @stageParleyPoint10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lighthouse of Voices'**
+  String get stageParleyPoint10;
+
+  /// No description provided for @stageSummitOfTrials6.
+  ///
+  /// In en, this message translates to:
+  /// **'Bridge of Nerves'**
+  String get stageSummitOfTrials6;
+
+  /// No description provided for @stageSummitOfTrials7.
+  ///
+  /// In en, this message translates to:
+  /// **'Icefall Pass'**
+  String get stageSummitOfTrials7;
+
+  /// No description provided for @stageSummitOfTrials8.
+  ///
+  /// In en, this message translates to:
+  /// **'Mist Ridge'**
+  String get stageSummitOfTrials8;
+
+  /// No description provided for @stageSummitOfTrials9.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Camp'**
+  String get stageSummitOfTrials9;
+
+  /// No description provided for @stageSummitOfTrials10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Peak of Mastery'**
+  String get stageSummitOfTrials10;
+
+  /// No description provided for @stageCrownOfHonor6.
+  ///
+  /// In en, this message translates to:
+  /// **'Swordsmith Hall'**
+  String get stageCrownOfHonor6;
+
+  /// No description provided for @stageCrownOfHonor7.
+  ///
+  /// In en, this message translates to:
+  /// **'Falcon Mews'**
+  String get stageCrownOfHonor7;
+
+  /// No description provided for @stageCrownOfHonor8.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown Bridge'**
+  String get stageCrownOfHonor8;
+
+  /// No description provided for @stageCrownOfHonor9.
+  ///
+  /// In en, this message translates to:
+  /// **'Laurel Arch'**
+  String get stageCrownOfHonor9;
+
+  /// No description provided for @stageCrownOfHonor10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Throne of Honor'**
+  String get stageCrownOfHonor10;
+
+  /// No description provided for @stageIsleOfRiddles6.
+  ///
+  /// In en, this message translates to:
+  /// **'Riddle Fountain'**
+  String get stageIsleOfRiddles6;
+
+  /// No description provided for @stageIsleOfRiddles7.
+  ///
+  /// In en, this message translates to:
+  /// **'Cipher Library'**
+  String get stageIsleOfRiddles7;
+
+  /// No description provided for @stageIsleOfRiddles8.
+  ///
+  /// In en, this message translates to:
+  /// **'Sphinx Causeway'**
+  String get stageIsleOfRiddles8;
+
+  /// No description provided for @stageIsleOfRiddles9.
+  ///
+  /// In en, this message translates to:
+  /// **'Logic Spire'**
+  String get stageIsleOfRiddles9;
+
+  /// No description provided for @stageIsleOfRiddles10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sphinx\'s Library'**
+  String get stageIsleOfRiddles10;
+
+  /// No description provided for @stageAstralObservatory6.
+  ///
+  /// In en, this message translates to:
+  /// **'Comet Bridge'**
+  String get stageAstralObservatory6;
+
+  /// No description provided for @stageAstralObservatory7.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet Ring'**
+  String get stageAstralObservatory7;
+
+  /// No description provided for @stageAstralObservatory8.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipse Plaza'**
+  String get stageAstralObservatory8;
+
+  /// No description provided for @stageAstralObservatory9.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy Gate'**
+  String get stageAstralObservatory9;
+
+  /// No description provided for @stageAstralObservatory10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Cosmos Dome'**
+  String get stageAstralObservatory10;
 }
 
 class _AppLocalizationsDelegate

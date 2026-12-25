@@ -1,8 +1,8 @@
 import '../../domain/entities/cloze_item.dart';
 import '../../domain/entities/game_mode.dart';
 import '../../domain/entities/grammar_sentence.dart';
-import '../../domain/entities/realm.dart';
 import '../../domain/entities/stage.dart';
+import '../../domain/entities/treasure_map.dart';
 import '../../domain/entities/word_item.dart';
 
 class WordModel extends WordItem {
@@ -95,28 +95,26 @@ class ClozeModel extends ClozeItem {
   }
 }
 
-class RealmModel extends Realm {
-  const RealmModel({
+class TreasureMapModel extends TreasureMap {
+  const TreasureMapModel({
     required super.id,
+    required super.order,
+    required super.category,
     required super.name,
     required super.subtitle,
-    required super.mode,
-    required super.unlockStars,
-    required super.primaryColor,
-    required super.secondaryColor,
+    required super.theme,
     required super.emoji,
   });
 
-  factory RealmModel.fromJson(Map<String, dynamic> json) {
-    return RealmModel(
+  factory TreasureMapModel.fromJson(Map<String, dynamic> json) {
+    return TreasureMapModel(
       id: json['id'] as String,
+      order: json['order'] as int? ?? 1,
+      category: json['category'] as String? ?? 'General',
       name: json['name'] as String,
       subtitle: json['subtitle'] as String? ?? '',
-      mode: GameMode.fromDb(json['mode'] as String? ?? 'wordCatcher'),
-      unlockStars: json['unlockStars'] as int? ?? 0,
-      primaryColor: json['primaryColor'] as int? ?? 0xFF7C5CFF,
-      secondaryColor: json['secondaryColor'] as int? ?? 0xFF22D3EE,
-      emoji: json['emoji'] as String? ?? '🌍',
+      theme: json['theme'] as String? ?? 'jungle',
+      emoji: json['emoji'] as String? ?? '🗺️',
     );
   }
 }
@@ -124,7 +122,7 @@ class RealmModel extends Realm {
 class StageModel extends Stage {
   const StageModel({
     required super.id,
-    required super.realmId,
+    required super.mapId,
     required super.index,
     required super.title,
     required super.mode,
@@ -141,7 +139,7 @@ class StageModel extends Stage {
   factory StageModel.fromJson(Map<String, dynamic> json) {
     return StageModel(
       id: json['id'] as String,
-      realmId: json['realmId'] as String,
+      mapId: json['mapId'] as String,
       index: json['index'] as int? ?? 1,
       title: json['title'] as String,
       mode: GameMode.fromDb(json['mode'] as String? ?? 'wordCatcher'),

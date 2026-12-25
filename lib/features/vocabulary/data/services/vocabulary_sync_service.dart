@@ -8,7 +8,8 @@ import '../../domain/entities/vocabulary_models.dart';
 import '../database/app_database.dart';
 import '../datasources/local_vocabulary_data_source.dart';
 import '../datasources/remote_vocabulary_data_source.dart';
-import 'openjam_dataset_builder.dart';
+import 'openjam_dataset_builder_stub.dart'
+    if (dart.library.io) 'openjam_dataset_builder.dart' as dataset_builder;
 
 /// Checks `/v1/meta` and, when a newer compatible dataset exists, downloads the
 /// bulk exports listed in `/v1/bulk/manifest`, validates them and swaps the
@@ -216,7 +217,7 @@ final class VocabularySyncService {
         'vocabulary_sync_${DateTime.now().microsecondsSinceEpoch}.sqlite',
       );
       final counts = await Isolate.run(
-        () => buildTemporaryOpenjamDatabase(
+        () => dataset_builder.buildTemporaryOpenjamDatabase(
           outPath: tempPath,
           meta: meta,
           files: files,

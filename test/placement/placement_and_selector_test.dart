@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
@@ -25,13 +24,13 @@ void main() {
     expect(PlacementExamBuilder.previousLevelsFor('A1'), isEmpty);
   });
 
-  test('GameModeSelector avoids repeating the same mode consecutively and includes user CEFR level', () {
+  test('GameModeSelector always returns the exact authored stage game and includes user CEFR level', () {
     const stage = Stage(
       id: 's1',
-      realmId: 'woods',
+      mapId: 'wildpaw_isle',
       index: 1,
       title: 'Test Stage',
-      mode: GameMode.wordCatcher,
+      mode: GameMode.spellForge,
       cefrLevels: ['A1'],
       categories: [],
       goalCount: 6,
@@ -40,15 +39,9 @@ void main() {
       rewardXp: 60,
     );
 
-    final first = GameModeSelector.pickModeForStage(
-      stage: stage,
-      worldMode: WorldMode.children,
-    );
-    final second = GameModeSelector.pickModeForStage(
-      stage: stage,
-      worldMode: WorldMode.children,
-    );
-    expect(second, isNot(first));
+    for (var i = 0; i < 10; i++) {
+      expect(GameModeSelector.modeForStage(stage), GameMode.spellForge);
+    }
 
     final levels = GameModeSelector.effectiveCefrLevels(['A1'], 'B1');
     expect(levels, containsAll(['A1', 'B1']));

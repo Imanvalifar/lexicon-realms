@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
@@ -456,6 +457,14 @@ final class StoryRepositoryImpl implements StoryRepository {
     String uid, {
     void Function(double progress)? onProgress,
   }) async {
+    if (kIsWeb) {
+      // Browsers cannot persist downloaded MP3 files for offline playback;
+      // narration still streams from the remote audio URL.
+      throw UnsupportedError(
+        'Offline audio downloads are not available on the web. '
+        'Narration streams online instead.',
+      );
+    }
     final local = await getLocalStory(uid);
     if (local == null) {
       throw const StoryAudioDownloadException('Download story text first.');

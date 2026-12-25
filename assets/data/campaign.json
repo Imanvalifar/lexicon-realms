@@ -1,66 +1,183 @@
 {
-  "realms": [
+  "version": 2,
+  "maps": [
     {
-      "id": "verdant_woods",
-      "name": "Verdant Woods",
-      "subtitle": "Catch the falling words of nature",
-      "mode": "wordCatcher",
-      "unlockStars": 0,
-      "primaryColor": 4279286145,
-      "secondaryColor": 4279080072,
-      "iconCodePoint": 59809,
-      "emoji": "🌲"
+      "id": "wildpaw_isle",
+      "order": 1,
+      "category": "Animals",
+      "name": "Wildpaw Isle",
+      "subtitle": "Track the creatures of the tangled jungle",
+      "theme": "jungle",
+      "emoji": "🐾"
     },
     {
-      "id": "crystal_caverns",
-      "name": "Crystal Caverns",
-      "subtitle": "Forge letters into powerful words",
-      "mode": "spellForge",
-      "unlockStars": 3,
-      "primaryColor": 4287323382,
-      "secondaryColor": 4293675161,
-      "iconCodePoint": 59964,
-      "emoji": "💎"
+      "id": "feast_harbor",
+      "order": 2,
+      "category": "Food & Drink",
+      "name": "Feast Harbor",
+      "subtitle": "Sail to the island of sizzling flavors",
+      "theme": "feast",
+      "emoji": "🍉"
     },
     {
-      "id": "sky_citadel",
-      "name": "Sky Citadel",
-      "subtitle": "Build bridges of perfect grammar",
-      "mode": "runeBridge",
-      "unlockStars": 8,
-      "primaryColor": 4279150057,
-      "secondaryColor": 4284704497,
-      "iconCodePoint": 61534,
-      "emoji": "🌉"
+      "id": "emerald_wilds",
+      "order": 3,
+      "category": "Nature",
+      "name": "Emerald Wilds",
+      "subtitle": "Follow the rivers through ancient woods",
+      "theme": "wilds",
+      "emoji": "🌿"
     },
     {
-      "id": "babel_citadel",
-      "name": "Citadel of Babel",
-      "subtitle": "Defeat the word bosses in battle",
-      "mode": "bossBattle",
-      "unlockStars": 15,
-      "primaryColor": 4294286859,
-      "secondaryColor": 4293870660,
-      "iconCodePoint": 59880,
+      "id": "prism_reef",
+      "order": 4,
+      "category": "Colors & Adjectives",
+      "name": "Prism Reef",
+      "subtitle": "Chase colors across the painted lagoon",
+      "theme": "prism",
+      "emoji": "🌈"
+    },
+    {
+      "id": "hearthstone_village",
+      "order": 5,
+      "category": "People & Family",
+      "name": "Hearthstone Village",
+      "subtitle": "Find the warm hearts of the old village",
+      "theme": "village",
+      "emoji": "🏡"
+    },
+    {
+      "id": "tailors_cove",
+      "order": 6,
+      "category": "Body & Clothes",
+      "name": "Tailor's Cove",
+      "subtitle": "Unravel the secrets of the velvet vault",
+      "theme": "tailor",
+      "emoji": "🧵"
+    },
+    {
+      "id": "cobble_cottage_isle",
+      "order": 7,
+      "category": "Home & Objects",
+      "name": "Cobble Cottage Isle",
+      "subtitle": "Search every cozy corner of the cottage",
+      "theme": "cottage",
+      "emoji": "🫖"
+    },
+    {
+      "id": "wayfarers_archipelago",
+      "order": 8,
+      "category": "Places & Travel",
+      "name": "Wayfarer's Archipelago",
+      "subtitle": "Chart a course across uncharted isles",
+      "theme": "voyage",
+      "emoji": "🧭"
+    },
+    {
+      "id": "clockwork_quay",
+      "order": 9,
+      "category": "Daily Actions",
+      "name": "Clockwork Quay",
+      "subtitle": "Keep pace with the bustling harbor town",
+      "theme": "harbor",
+      "emoji": "⚙️"
+    },
+    {
+      "id": "apothecary_atoll",
+      "order": 10,
+      "category": "Health & Feelings",
+      "name": "Apothecary Atoll",
+      "subtitle": "Gather remedies for body and heart",
+      "theme": "apothecary",
+      "emoji": "🧪"
+    },
+    {
+      "id": "artisans_dockyard",
+      "order": 11,
+      "category": "Work & Jobs",
+      "name": "Artisan's Dockyard",
+      "subtitle": "Learn the trades of the master builders",
+      "theme": "dockyard",
+      "emoji": "🔨"
+    },
+    {
+      "id": "scholars_spire",
+      "order": 12,
+      "category": "Education",
+      "name": "Scholar's Spire",
+      "subtitle": "Climb the tower of books and lessons",
+      "theme": "academy",
+      "emoji": "📚"
+    },
+    {
+      "id": "merchant_guild_isle",
+      "order": 13,
+      "category": "Work & Business",
+      "name": "Merchant Guild Isle",
+      "subtitle": "Strike a bargain at the guild's vault",
+      "theme": "guild",
+      "emoji": "⚖️"
+    },
+    {
+      "id": "parley_point",
+      "order": 14,
+      "category": "Communication",
+      "name": "Parley Point",
+      "subtitle": "Send your voice across the echoing bay",
+      "theme": "parley",
+      "emoji": "📣"
+    },
+    {
+      "id": "summit_of_trials",
+      "order": 15,
+      "category": "Growth & Skills",
+      "name": "Summit of Trials",
+      "subtitle": "Climb higher and sharpen every skill",
+      "theme": "summit",
+      "emoji": "⛰️"
+    },
+    {
+      "id": "crown_of_honor",
+      "order": 16,
+      "category": "Character",
+      "name": "Crown of Honor",
+      "subtitle": "Prove your mettle in the halls of honor",
+      "theme": "crown",
       "emoji": "👑"
+    },
+    {
+      "id": "isle_of_riddles",
+      "order": 17,
+      "category": "Thinking",
+      "name": "Isle of Riddles",
+      "subtitle": "Outsmart the maze and its ink-black sphinx",
+      "theme": "riddle",
+      "emoji": "🧩"
+    },
+    {
+      "id": "astral_observatory",
+      "order": 18,
+      "category": "Advanced Concepts",
+      "name": "Astral Observatory",
+      "subtitle": "Decode the stars above the final isle",
+      "theme": "astral",
+      "emoji": "🔭"
     }
   ],
   "stages": [
     {
-      "id": "verdant_woods_1",
-      "realmId": "verdant_woods",
+      "id": "wildpaw_isle_1",
+      "mapId": "wildpaw_isle",
       "index": 1,
-      "title": "First Light",
+      "title": "Pawprint Shore",
       "mode": "wordCatcher",
       "cefrLevels": [
         "A1"
       ],
       "categories": [
-        "Animals",
-        "Nature",
-        "Colors & Adjectives"
+        "Animals"
       ],
-      "goalCount": 7,
+      "goalCount": 5,
       "maxHearts": 4,
       "rewardCoins": 50,
       "rewardXp": 120,
@@ -68,40 +185,18 @@
       "bossTitle": null
     },
     {
-      "id": "verdant_woods_2",
-      "realmId": "verdant_woods",
+      "id": "wildpaw_isle_2",
+      "mapId": "wildpaw_isle",
       "index": 2,
-      "title": "Picnic Glade",
-      "mode": "wordCatcher",
+      "title": "Chittering Canopy",
+      "mode": "spellForge",
       "cefrLevels": [
         "A1"
       ],
       "categories": [
-        "Food & Drink",
-        "Daily Actions"
+        "Animals"
       ],
-      "goalCount": 8,
-      "maxHearts": 4,
-      "rewardCoins": 60,
-      "rewardXp": 140,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "verdant_woods_3",
-      "realmId": "verdant_woods",
-      "index": 3,
-      "title": "Forest Family",
-      "mode": "wordCatcher",
-      "cefrLevels": [
-        "A1"
-      ],
-      "categories": [
-        "People & Family",
-        "Body & Clothes",
-        "Home & Objects"
-      ],
-      "goalCount": 8,
+      "goalCount": 5,
       "maxHearts": 4,
       "rewardCoins": 70,
       "rewardXp": 160,
@@ -109,385 +204,3472 @@
       "bossTitle": null
     },
     {
-      "id": "verdant_woods_4",
-      "realmId": "verdant_woods",
-      "index": 4,
-      "title": "Village Roads",
-      "mode": "wordCatcher",
+      "id": "wildpaw_isle_3",
+      "mapId": "wildpaw_isle",
+      "index": 3,
+      "title": "Mossy Burrow",
+      "mode": "starMatch",
       "cefrLevels": [
-        "A1",
-        "A2"
+        "A1"
       ],
       "categories": [
-        "Places & Travel",
-        "Travel",
-        "Work & Jobs"
+        "Animals"
       ],
-      "goalCount": 9,
-      "maxHearts": 3,
-      "rewardCoins": 80,
-      "rewardXp": 180,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "verdant_woods_5",
-      "realmId": "verdant_woods",
-      "index": 5,
-      "title": "Canyon Winds",
-      "mode": "wordCatcher",
-      "cefrLevels": [
-        "A2"
-      ],
-      "categories": [],
-      "goalCount": 10,
-      "maxHearts": 3,
+      "goalCount": 6,
+      "maxHearts": 4,
       "rewardCoins": 90,
       "rewardXp": 200,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "verdant_woods_6",
-      "realmId": "verdant_woods",
-      "index": 6,
-      "title": "Grove Guardian",
-      "mode": "wordCatcher",
+      "id": "wildpaw_isle_4",
+      "mapId": "wildpaw_isle",
+      "index": 4,
+      "title": "Feather Falls",
+      "mode": "treasureQuest",
       "cefrLevels": [
-        "A1",
-        "A2"
+        "A1"
       ],
-      "categories": [],
-      "goalCount": 12,
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 6,
       "maxHearts": 4,
-      "rewardCoins": 150,
-      "rewardXp": 300,
-      "bossName": "Bramble Beast",
-      "bossTitle": "Keeper of the Whispering Woods"
+      "rewardCoins": 110,
+      "rewardXp": 240,
+      "bossName": null,
+      "bossTitle": null
     },
     {
-      "id": "crystal_caverns_1",
-      "realmId": "crystal_caverns",
-      "index": 1,
-      "title": "Spark Stones",
+      "id": "wildpaw_isle_5",
+      "mapId": "wildpaw_isle",
+      "index": 5,
+      "title": "Honey Hollow",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 130,
+      "rewardXp": 280,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wildpaw_isle_6",
+      "mapId": "wildpaw_isle",
+      "index": 6,
+      "title": "Deer Track Path",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 150,
+      "rewardXp": 320,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wildpaw_isle_7",
+      "mapId": "wildpaw_isle",
+      "index": 7,
+      "title": "Owl Roost",
       "mode": "spellForge",
       "cefrLevels": [
         "A1"
       ],
       "categories": [
-        "Animals",
+        "Animals"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 170,
+      "rewardXp": 360,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wildpaw_isle_8",
+      "mapId": "wildpaw_isle",
+      "index": 8,
+      "title": "Tall Grass Field",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 190,
+      "rewardXp": 400,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wildpaw_isle_9",
+      "mapId": "wildpaw_isle",
+      "index": 9,
+      "title": "Moonlit Clearing",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 210,
+      "rewardXp": 440,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wildpaw_isle_10",
+      "mapId": "wildpaw_isle",
+      "index": 10,
+      "title": "The Great Beast's Den",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Animals"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 290,
+      "rewardXp": 600,
+      "bossName": "Grumbleclaw",
+      "bossTitle": "Guardian of the Wildpaw Grove"
+    },
+    {
+      "id": "feast_harbor_1",
+      "mapId": "feast_harbor",
+      "index": 1,
+      "title": "Sizzle Dock",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 58,
+      "rewardXp": 135,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_2",
+      "mapId": "feast_harbor",
+      "index": 2,
+      "title": "Spice Market Row",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 78,
+      "rewardXp": 175,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_3",
+      "mapId": "feast_harbor",
+      "index": 3,
+      "title": "Apple Orchard",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
         "Food & Drink"
       ],
       "goalCount": 6,
       "maxHearts": 4,
-      "rewardCoins": 60,
+      "rewardCoins": 98,
+      "rewardXp": 215,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_4",
+      "mapId": "feast_harbor",
+      "index": 4,
+      "title": "Cheese Cellar",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 118,
+      "rewardXp": 255,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_5",
+      "mapId": "feast_harbor",
+      "index": 5,
+      "title": "Spice Mill",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 138,
+      "rewardXp": 295,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_6",
+      "mapId": "feast_harbor",
+      "index": 6,
+      "title": "Bread Oven Lane",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 158,
+      "rewardXp": 335,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_7",
+      "mapId": "feast_harbor",
+      "index": 7,
+      "title": "Fishing Pier",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 178,
+      "rewardXp": 375,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_8",
+      "mapId": "feast_harbor",
+      "index": 8,
+      "title": "Honey Tavern",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 198,
+      "rewardXp": 415,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_9",
+      "mapId": "feast_harbor",
+      "index": 9,
+      "title": "Citrus Grove",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 218,
+      "rewardXp": 455,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "feast_harbor_10",
+      "mapId": "feast_harbor",
+      "index": 10,
+      "title": "The Gilded Galley",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Food & Drink"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 298,
+      "rewardXp": 615,
+      "bossName": "Chef Marrowbone",
+      "bossTitle": "Sovereign of the Spice Cauldron"
+    },
+    {
+      "id": "emerald_wilds_1",
+      "mapId": "emerald_wilds",
+      "index": 1,
+      "title": "Mossy Landing",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 66,
       "rewardXp": 150,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "crystal_caverns_2",
-      "realmId": "crystal_caverns",
+      "id": "emerald_wilds_2",
+      "mapId": "emerald_wilds",
       "index": 2,
-      "title": "Ruby Runes",
+      "title": "Whispering Falls",
       "mode": "spellForge",
       "cefrLevels": [
         "A1"
       ],
       "categories": [
-        "People & Family",
-        "Home & Objects",
-        "Daily Actions"
+        "Nature"
       ],
-      "goalCount": 7,
+      "goalCount": 5,
       "maxHearts": 4,
-      "rewardCoins": 70,
-      "rewardXp": 170,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "crystal_caverns_3",
-      "realmId": "crystal_caverns",
-      "index": 3,
-      "title": "Amethyst Hall",
-      "mode": "spellForge",
-      "cefrLevels": [
-        "A1",
-        "A2"
-      ],
-      "categories": [],
-      "goalCount": 7,
-      "maxHearts": 3,
-      "rewardCoins": 80,
+      "rewardCoins": 86,
       "rewardXp": 190,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "crystal_caverns_4",
-      "realmId": "crystal_caverns",
-      "index": 4,
-      "title": "Obsidian Depths",
-      "mode": "spellForge",
-      "cefrLevels": [
-        "A2"
-      ],
-      "categories": [],
-      "goalCount": 8,
-      "maxHearts": 3,
-      "rewardCoins": 95,
-      "rewardXp": 220,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "crystal_caverns_5",
-      "realmId": "crystal_caverns",
-      "index": 5,
-      "title": "Prism Labyrinth",
-      "mode": "spellForge",
-      "cefrLevels": [
-        "A2",
-        "B1"
-      ],
-      "categories": [],
-      "goalCount": 8,
-      "maxHearts": 3,
-      "rewardCoins": 110,
-      "rewardXp": 250,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "crystal_caverns_6",
-      "realmId": "crystal_caverns",
-      "index": 6,
-      "title": "The Crystal Titan",
-      "mode": "spellForge",
-      "cefrLevels": [
-        "A2",
-        "B1"
-      ],
-      "categories": [],
-      "goalCount": 10,
-      "maxHearts": 4,
-      "rewardCoins": 180,
-      "rewardXp": 360,
-      "bossName": "Prism Golem",
-      "bossTitle": "Guardian of the Molten Anvil"
-    },
-    {
-      "id": "sky_citadel_1",
-      "realmId": "sky_citadel",
-      "index": 1,
-      "title": "Meadow Steps",
-      "mode": "runeBridge",
+      "id": "emerald_wilds_3",
+      "mapId": "emerald_wilds",
+      "index": 3,
+      "title": "Fern Trail",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1"
       ],
-      "categories": [],
-      "goalCount": 5,
-      "maxHearts": 4,
-      "rewardCoins": 70,
-      "rewardXp": 180,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "sky_citadel_2",
-      "realmId": "sky_citadel",
-      "index": 2,
-      "title": "River Crossing",
-      "mode": "runeBridge",
-      "cefrLevels": [
-        "A1",
-        "A2"
+      "categories": [
+        "Nature"
       ],
-      "categories": [],
       "goalCount": 6,
       "maxHearts": 4,
-      "rewardCoins": 80,
-      "rewardXp": 200,
-      "bossName": null,
-      "bossTitle": null
-    },
-    {
-      "id": "sky_citadel_3",
-      "realmId": "sky_citadel",
-      "index": 3,
-      "title": "Cloud Walk",
-      "mode": "runeBridge",
-      "cefrLevels": [
-        "A2"
-      ],
-      "categories": [],
-      "goalCount": 6,
-      "maxHearts": 3,
-      "rewardCoins": 90,
+      "rewardCoins": 106,
       "rewardXp": 230,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "sky_citadel_4",
-      "realmId": "sky_citadel",
+      "id": "emerald_wilds_4",
+      "mapId": "emerald_wilds",
       "index": 4,
-      "title": "Echo Canyon",
-      "mode": "runeBridge",
+      "title": "Willow Brook",
+      "mode": "starMatch",
       "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 126,
+      "rewardXp": 270,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_5",
+      "mapId": "emerald_wilds",
+      "index": 5,
+      "title": "Sunlit Meadow",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 146,
+      "rewardXp": 310,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_6",
+      "mapId": "emerald_wilds",
+      "index": 6,
+      "title": "Pine Ridge",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 166,
+      "rewardXp": 350,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_7",
+      "mapId": "emerald_wilds",
+      "index": 7,
+      "title": "Lily Pond",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 186,
+      "rewardXp": 390,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_8",
+      "mapId": "emerald_wilds",
+      "index": 8,
+      "title": "Cedar Pass",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 206,
+      "rewardXp": 430,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_9",
+      "mapId": "emerald_wilds",
+      "index": 9,
+      "title": "Stargazer Hill",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 226,
+      "rewardXp": 470,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "emerald_wilds_10",
+      "mapId": "emerald_wilds",
+      "index": 10,
+      "title": "Heart of the Grove",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Nature"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 306,
+      "rewardXp": 630,
+      "bossName": "Thornback",
+      "bossTitle": "Keeper of the Emerald Heart"
+    },
+    {
+      "id": "prism_reef_1",
+      "mapId": "prism_reef",
+      "index": 1,
+      "title": "Painted Shoals",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 74,
+      "rewardXp": 165,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_2",
+      "mapId": "prism_reef",
+      "index": 2,
+      "title": "Rainbow Lagoon",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 94,
+      "rewardXp": 205,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_3",
+      "mapId": "prism_reef",
+      "index": 3,
+      "title": "Coral Garden",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 114,
+      "rewardXp": 245,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_4",
+      "mapId": "prism_reef",
+      "index": 4,
+      "title": "Amber Cove",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 134,
+      "rewardXp": 285,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_5",
+      "mapId": "prism_reef",
+      "index": 5,
+      "title": "Indigo Bay",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 154,
+      "rewardXp": 325,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_6",
+      "mapId": "prism_reef",
+      "index": 6,
+      "title": "Cotton Candy Reef",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 174,
+      "rewardXp": 365,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_7",
+      "mapId": "prism_reef",
+      "index": 7,
+      "title": "Sapphire Pool",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 194,
+      "rewardXp": 405,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_8",
+      "mapId": "prism_reef",
+      "index": 8,
+      "title": "Sunset Dunes",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1",
         "A2",
         "B1"
       ],
-      "categories": [],
+      "categories": [
+        "Colors & Adjectives"
+      ],
       "goalCount": 7,
-      "maxHearts": 3,
-      "rewardCoins": 105,
+      "maxHearts": 4,
+      "rewardCoins": 214,
+      "rewardXp": 445,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_9",
+      "mapId": "prism_reef",
+      "index": 9,
+      "title": "Opal Steps",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 234,
+      "rewardXp": 485,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "prism_reef_10",
+      "mapId": "prism_reef",
+      "index": 10,
+      "title": "The Prism Grotto",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Colors & Adjectives"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 314,
+      "rewardXp": 645,
+      "bossName": "Lady Chroma",
+      "bossTitle": "Mistress of the Prism Storm"
+    },
+    {
+      "id": "hearthstone_village_1",
+      "mapId": "hearthstone_village",
+      "index": 1,
+      "title": "Welcome Gate",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 82,
+      "rewardXp": 180,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_2",
+      "mapId": "hearthstone_village",
+      "index": 2,
+      "title": "Kinfolk Square",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 102,
+      "rewardXp": 220,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_3",
+      "mapId": "hearthstone_village",
+      "index": 3,
+      "title": "Apple Cart",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 122,
       "rewardXp": 260,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "sky_citadel_5",
-      "realmId": "sky_citadel",
-      "index": 5,
-      "title": "Starlit Arch",
-      "mode": "runeBridge",
+      "id": "hearthstone_village_4",
+      "mapId": "hearthstone_village",
+      "index": 4,
+      "title": "Bakery Corner",
+      "mode": "wordCatcher",
       "cefrLevels": [
-        "B1"
+        "A1"
       ],
-      "categories": [],
-      "goalCount": 7,
-      "maxHearts": 3,
-      "rewardCoins": 120,
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 142,
       "rewardXp": 300,
       "bossName": null,
       "bossTitle": null
     },
     {
-      "id": "sky_citadel_6",
-      "realmId": "sky_citadel",
+      "id": "hearthstone_village_5",
+      "mapId": "hearthstone_village",
+      "index": 5,
+      "title": "Wellside Lane",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 162,
+      "rewardXp": 340,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_6",
+      "mapId": "hearthstone_village",
       "index": 6,
-      "title": "Archon of Order",
-      "mode": "runeBridge",
+      "title": "Grandma's Porch",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 182,
+      "rewardXp": 380,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_7",
+      "mapId": "hearthstone_village",
+      "index": 7,
+      "title": "Lantern Bridge",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 202,
+      "rewardXp": 420,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_8",
+      "mapId": "hearthstone_village",
+      "index": 8,
+      "title": "Harvest Barn",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 222,
+      "rewardXp": 460,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_9",
+      "mapId": "hearthstone_village",
+      "index": 9,
+      "title": "Festival Green",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 242,
+      "rewardXp": 500,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hearthstone_village_10",
+      "mapId": "hearthstone_village",
+      "index": 10,
+      "title": "The Longhouse Feast",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "People & Family"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 322,
+      "rewardXp": 660,
+      "bossName": "Matriarch Mira",
+      "bossTitle": "Warden of Hearthstone"
+    },
+    {
+      "id": "tailors_cove_1",
+      "mapId": "tailors_cove",
+      "index": 1,
+      "title": "Threadneedle Beach",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 90,
+      "rewardXp": 195,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_2",
+      "mapId": "tailors_cove",
+      "index": 2,
+      "title": "Patchwork Bazaar",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 110,
+      "rewardXp": 235,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_3",
+      "mapId": "tailors_cove",
+      "index": 3,
+      "title": "Satin Shop",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 130,
+      "rewardXp": 275,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_4",
+      "mapId": "tailors_cove",
+      "index": 4,
+      "title": "Button Bridge",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 150,
+      "rewardXp": 315,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_5",
+      "mapId": "tailors_cove",
+      "index": 5,
+      "title": "Loom House",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 170,
+      "rewardXp": 355,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_6",
+      "mapId": "tailors_cove",
+      "index": 6,
+      "title": "Silk Market",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 190,
+      "rewardXp": 395,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_7",
+      "mapId": "tailors_cove",
+      "index": 7,
+      "title": "Dyer's Basin",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 210,
+      "rewardXp": 435,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_8",
+      "mapId": "tailors_cove",
+      "index": 8,
+      "title": "Velvet Stairs",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 230,
+      "rewardXp": 475,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_9",
+      "mapId": "tailors_cove",
+      "index": 9,
+      "title": "Ribbon Pier",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 250,
+      "rewardXp": 515,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "tailors_cove_10",
+      "mapId": "tailors_cove",
+      "index": 10,
+      "title": "The Velvet Vault",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Body & Clothes"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 330,
+      "rewardXp": 675,
+      "bossName": "Baron Buttonhook",
+      "bossTitle": "Master of the Tailor's Loom"
+    },
+    {
+      "id": "cobble_cottage_isle_1",
+      "mapId": "cobble_cottage_isle",
+      "index": 1,
+      "title": "Copper Kettle Pier",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 98,
+      "rewardXp": 210,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_2",
+      "mapId": "cobble_cottage_isle",
+      "index": 2,
+      "title": "Lantern Lane",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 118,
+      "rewardXp": 250,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_3",
+      "mapId": "cobble_cottage_isle",
+      "index": 3,
+      "title": "Garden Gate",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 138,
+      "rewardXp": 290,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_4",
+      "mapId": "cobble_cottage_isle",
+      "index": 4,
+      "title": "Pantry Row",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 158,
+      "rewardXp": 330,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_5",
+      "mapId": "cobble_cottage_isle",
+      "index": 5,
+      "title": "Broomstick Yard",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 178,
+      "rewardXp": 370,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_6",
+      "mapId": "cobble_cottage_isle",
+      "index": 6,
+      "title": "Clockwork Nook",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 198,
+      "rewardXp": 410,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_7",
+      "mapId": "cobble_cottage_isle",
+      "index": 7,
+      "title": "Bookshelf Lane",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 218,
+      "rewardXp": 450,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_8",
+      "mapId": "cobble_cottage_isle",
+      "index": 8,
+      "title": "Windowbox Walk",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 238,
+      "rewardXp": 490,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_9",
+      "mapId": "cobble_cottage_isle",
+      "index": 9,
+      "title": "Tea Rose Path",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 258,
+      "rewardXp": 530,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "cobble_cottage_isle_10",
+      "mapId": "cobble_cottage_isle",
+      "index": 10,
+      "title": "The Attic Vault",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Home & Objects"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 338,
+      "rewardXp": 690,
+      "bossName": "Madame Mantelpiece",
+      "bossTitle": "Spirit of the Old Cottage"
+    },
+    {
+      "id": "wayfarers_archipelago_1",
+      "mapId": "wayfarers_archipelago",
+      "index": 1,
+      "title": "Departure Quay",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 106,
+      "rewardXp": 225,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_2",
+      "mapId": "wayfarers_archipelago",
+      "index": 2,
+      "title": "Compass Crossing",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 5,
+      "maxHearts": 4,
+      "rewardCoins": 126,
+      "rewardXp": 265,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_3",
+      "mapId": "wayfarers_archipelago",
+      "index": 3,
+      "title": "Anchor Bay",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 146,
+      "rewardXp": 305,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_4",
+      "mapId": "wayfarers_archipelago",
+      "index": 4,
+      "title": "Sailmaker's Dock",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 166,
+      "rewardXp": 345,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_5",
+      "mapId": "wayfarers_archipelago",
+      "index": 5,
+      "title": "Turtle Reef",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 186,
+      "rewardXp": 385,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_6",
+      "mapId": "wayfarers_archipelago",
+      "index": 6,
+      "title": "Trade Winds Point",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 206,
+      "rewardXp": 425,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_7",
+      "mapId": "wayfarers_archipelago",
+      "index": 7,
+      "title": "Shell Beach",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 226,
+      "rewardXp": 465,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_8",
+      "mapId": "wayfarers_archipelago",
+      "index": 8,
+      "title": "Compass Reef",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 246,
+      "rewardXp": 505,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_9",
+      "mapId": "wayfarers_archipelago",
+      "index": 9,
+      "title": "Horizon Cape",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 266,
+      "rewardXp": 545,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wayfarers_archipelago_10",
+      "mapId": "wayfarers_archipelago",
+      "index": 10,
+      "title": "The Edge of the Map",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Places & Travel"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 346,
+      "rewardXp": 705,
+      "bossName": "Captain Wayfarer",
+      "bossTitle": "Admiral of the Endless Compass"
+    },
+    {
+      "id": "clockwork_quay_1",
+      "mapId": "clockwork_quay",
+      "index": 1,
+      "title": "Morning Wharf",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 114,
+      "rewardXp": 240,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_2",
+      "mapId": "clockwork_quay",
+      "index": 2,
+      "title": "Hustle & Bustle Row",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 134,
+      "rewardXp": 280,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_3",
+      "mapId": "clockwork_quay",
+      "index": 3,
+      "title": "Courier Alley",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 154,
+      "rewardXp": 320,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_4",
+      "mapId": "clockwork_quay",
+      "index": 4,
+      "title": "Bell Foundry",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 174,
+      "rewardXp": 360,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_5",
+      "mapId": "clockwork_quay",
+      "index": 5,
+      "title": "Tea Break Square",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A1",
+        "A2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 194,
+      "rewardXp": 400,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_6",
+      "mapId": "clockwork_quay",
+      "index": 6,
+      "title": "Bicycle Wharf",
+      "mode": "spellForge",
       "cefrLevels": [
         "B1",
         "B2"
       ],
-      "categories": [],
+      "categories": [
+        "Daily Actions"
+      ],
       "goalCount": 8,
-      "maxHearts": 4,
-      "rewardCoins": 200,
-      "rewardXp": 420,
-      "bossName": "Lord Syntax",
-      "bossTitle": "Architect of the Sky Bridges"
+      "maxHearts": 3,
+      "rewardCoins": 214,
+      "rewardXp": 440,
+      "bossName": null,
+      "bossTitle": null
     },
     {
-      "id": "babel_citadel_1",
-      "realmId": "babel_citadel",
+      "id": "clockwork_quay_7",
+      "mapId": "clockwork_quay",
+      "index": 7,
+      "title": "Newspaper Stand",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 234,
+      "rewardXp": 480,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_8",
+      "mapId": "clockwork_quay",
+      "index": 8,
+      "title": "Tram Turn",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 254,
+      "rewardXp": 520,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_9",
+      "mapId": "clockwork_quay",
+      "index": 9,
+      "title": "Evening Market",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 274,
+      "rewardXp": 560,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "clockwork_quay_10",
+      "mapId": "clockwork_quay",
+      "index": 10,
+      "title": "The Great Clocktower",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 354,
+      "rewardXp": 720,
+      "bossName": "Clockwork Quill",
+      "bossTitle": "Overseer of the Busy Quay"
+    },
+    {
+      "id": "apothecary_atoll_1",
+      "mapId": "apothecary_atoll",
       "index": 1,
-      "title": "Lexical Scout",
+      "title": "Calmwater Cove",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 122,
+      "rewardXp": 255,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_2",
+      "mapId": "apothecary_atoll",
+      "index": 2,
+      "title": "Herb Garden Terraces",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 142,
+      "rewardXp": 295,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_3",
+      "mapId": "apothecary_atoll",
+      "index": 3,
+      "title": "Mint Brook",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 162,
+      "rewardXp": 335,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_4",
+      "mapId": "apothecary_atoll",
+      "index": 4,
+      "title": "Willow Shade",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 182,
+      "rewardXp": 375,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_5",
+      "mapId": "apothecary_atoll",
+      "index": 5,
+      "title": "Rosehip Path",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 202,
+      "rewardXp": 415,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_6",
+      "mapId": "apothecary_atoll",
+      "index": 6,
+      "title": "Crystal Spring",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 222,
+      "rewardXp": 455,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_7",
+      "mapId": "apothecary_atoll",
+      "index": 7,
+      "title": "Lavender Field",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 242,
+      "rewardXp": 495,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_8",
+      "mapId": "apothecary_atoll",
+      "index": 8,
+      "title": "Chamomile Bay",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 262,
+      "rewardXp": 535,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_9",
+      "mapId": "apothecary_atoll",
+      "index": 9,
+      "title": "Moonflower Dock",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Health & Feelings"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 282,
+      "rewardXp": 575,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "apothecary_atoll_10",
+      "mapId": "apothecary_atoll",
+      "index": 10,
+      "title": "The Remedy Grotto",
       "mode": "bossBattle",
       "cefrLevels": [
         "A2"
       ],
-      "categories": [],
-      "goalCount": 6,
-      "maxHearts": 4,
-      "rewardCoins": 100,
-      "rewardXp": 250,
-      "bossName": "Captain Vocab",
-      "bossTitle": "Scout of the Lexicon Guard"
-    },
-    {
-      "id": "babel_citadel_2",
-      "realmId": "babel_citadel",
-      "index": 2,
-      "title": "Collocation Keep",
-      "mode": "bossBattle",
-      "cefrLevels": [
-        "A2",
-        "B1"
+      "categories": [
+        "Health & Feelings"
       ],
-      "categories": [],
-      "goalCount": 7,
-      "maxHearts": 4,
-      "rewardCoins": 120,
-      "rewardXp": 290,
-      "bossName": "Colonel Collocate",
-      "bossTitle": "Master of Fixed Phrases"
-    },
-    {
-      "id": "babel_citadel_3",
-      "realmId": "babel_citadel",
-      "index": 3,
-      "title": "Tense Tower",
-      "mode": "bossBattle",
-      "cefrLevels": [
-        "A2",
-        "B1"
-      ],
-      "categories": [],
-      "goalCount": 8,
-      "maxHearts": 3,
-      "rewardCoins": 140,
-      "rewardXp": 330,
-      "bossName": "Chrono Wraith",
-      "bossTitle": "Twister of Verb Tenses"
-    },
-    {
-      "id": "babel_citadel_4",
-      "realmId": "babel_citadel",
-      "index": 4,
-      "title": "Idiom Sanctum",
-      "mode": "bossBattle",
-      "cefrLevels": [
-        "B1"
-      ],
-      "categories": [],
-      "goalCount": 8,
-      "maxHearts": 3,
-      "rewardCoins": 160,
-      "rewardXp": 380,
-      "bossName": "Madame Metaphor",
-      "bossTitle": "Weaver of Phrasal Magic"
-    },
-    {
-      "id": "babel_citadel_5",
-      "realmId": "babel_citadel",
-      "index": 5,
-      "title": "Subjunctive Spire",
-      "mode": "bossBattle",
-      "cefrLevels": [
-        "B1",
-        "B2"
-      ],
-      "categories": [],
-      "goalCount": 9,
-      "maxHearts": 3,
-      "rewardCoins": 180,
-      "rewardXp": 430,
-      "bossName": "Duke Doubt",
-      "bossTitle": "Sovereign of Conditionals"
-    },
-    {
-      "id": "babel_citadel_6",
-      "realmId": "babel_citadel",
-      "index": 6,
-      "title": "Emperor of Babel",
-      "mode": "bossBattle",
-      "cefrLevels": [
-        "A2",
-        "B1",
-        "B2"
-      ],
-      "categories": [],
       "goalCount": 10,
       "maxHearts": 4,
-      "rewardCoins": 300,
+      "rewardCoins": 362,
+      "rewardXp": 735,
+      "bossName": "Doctor Doldrum",
+      "bossTitle": "Apothecary of Aching Hearts"
+    },
+    {
+      "id": "artisans_dockyard_1",
+      "mapId": "artisans_dockyard",
+      "index": 1,
+      "title": "Hammerhead Pier",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 130,
+      "rewardXp": 270,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_2",
+      "mapId": "artisans_dockyard",
+      "index": 2,
+      "title": "Toolmaker's Row",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 150,
+      "rewardXp": 310,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_3",
+      "mapId": "artisans_dockyard",
+      "index": 3,
+      "title": "Copper Yard",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 170,
+      "rewardXp": 350,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_4",
+      "mapId": "artisans_dockyard",
+      "index": 4,
+      "title": "Sawmill Lane",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 190,
+      "rewardXp": 390,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_5",
+      "mapId": "artisans_dockyard",
+      "index": 5,
+      "title": "Shipwright Pier",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 210,
+      "rewardXp": 430,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_6",
+      "mapId": "artisans_dockyard",
+      "index": 6,
+      "title": "Ropewalk Quay",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 230,
+      "rewardXp": 470,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_7",
+      "mapId": "artisans_dockyard",
+      "index": 7,
+      "title": "Gearhouse Court",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 250,
+      "rewardXp": 510,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_8",
+      "mapId": "artisans_dockyard",
+      "index": 8,
+      "title": "Lantern Foundry",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 270,
+      "rewardXp": 550,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_9",
+      "mapId": "artisans_dockyard",
+      "index": 9,
+      "title": "Flagmast Point",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 290,
+      "rewardXp": 590,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "artisans_dockyard_10",
+      "mapId": "artisans_dockyard",
+      "index": 10,
+      "title": "The Master's Drydock",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2"
+      ],
+      "categories": [
+        "Work & Jobs"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 370,
+      "rewardXp": 750,
+      "bossName": "Foreman Ironhand",
+      "bossTitle": "Boss of the Artisan Dockyard"
+    },
+    {
+      "id": "scholars_spire_1",
+      "mapId": "scholars_spire",
+      "index": 1,
+      "title": "Library Landing",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 138,
+      "rewardXp": 285,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_2",
+      "mapId": "scholars_spire",
+      "index": 2,
+      "title": "Lecture Hall Steps",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 158,
+      "rewardXp": 325,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_3",
+      "mapId": "scholars_spire",
+      "index": 3,
+      "title": "Quill Square",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 178,
+      "rewardXp": 365,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_4",
+      "mapId": "scholars_spire",
+      "index": 4,
+      "title": "Map Room",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 198,
+      "rewardXp": 405,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_5",
+      "mapId": "scholars_spire",
+      "index": 5,
+      "title": "Bookbinder Lane",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "A2",
+        "B1"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 218,
+      "rewardXp": 445,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_6",
+      "mapId": "scholars_spire",
+      "index": 6,
+      "title": "Observatory Steps",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 238,
+      "rewardXp": 485,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_7",
+      "mapId": "scholars_spire",
+      "index": 7,
+      "title": "Ink Fountain",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 258,
+      "rewardXp": 525,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_8",
+      "mapId": "scholars_spire",
+      "index": 8,
+      "title": "Latin Courtyard",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 278,
+      "rewardXp": 565,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_9",
+      "mapId": "scholars_spire",
+      "index": 9,
+      "title": "Sundial Lawn",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 298,
+      "rewardXp": 605,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "scholars_spire_10",
+      "mapId": "scholars_spire",
+      "index": 10,
+      "title": "The Astronomer's Tower",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 378,
+      "rewardXp": 765,
+      "bossName": "Professor Ponder",
+      "bossTitle": "Headmaster of the Scholar's Spire"
+    },
+    {
+      "id": "merchant_guild_isle_1",
+      "mapId": "merchant_guild_isle",
+      "index": 1,
+      "title": "Coinpurse Quay",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 146,
+      "rewardXp": 300,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_2",
+      "mapId": "merchant_guild_isle",
+      "index": 2,
+      "title": "Bargain Bazaar",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 166,
+      "rewardXp": 340,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_3",
+      "mapId": "merchant_guild_isle",
+      "index": 3,
+      "title": "Weighhouse Pier",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 186,
+      "rewardXp": 380,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_4",
+      "mapId": "merchant_guild_isle",
+      "index": 4,
+      "title": "Silk Road Quay",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 206,
+      "rewardXp": 420,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_5",
+      "mapId": "merchant_guild_isle",
+      "index": 5,
+      "title": "Tally House",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 226,
+      "rewardXp": 460,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_6",
+      "mapId": "merchant_guild_isle",
+      "index": 6,
+      "title": "Spice Bourse",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 246,
+      "rewardXp": 500,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_7",
+      "mapId": "merchant_guild_isle",
+      "index": 7,
+      "title": "Anchor Treasury",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 266,
+      "rewardXp": 540,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_8",
+      "mapId": "merchant_guild_isle",
+      "index": 8,
+      "title": "Caravan Court",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 286,
+      "rewardXp": 580,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_9",
+      "mapId": "merchant_guild_isle",
+      "index": 9,
+      "title": "Crown Auction",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 306,
+      "rewardXp": 620,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "merchant_guild_isle_10",
+      "mapId": "merchant_guild_isle",
+      "index": 10,
+      "title": "The Vault of Scales",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 386,
+      "rewardXp": 780,
+      "bossName": "Guildmaster Goldscale",
+      "bossTitle": "Treasurer of the Merchant Isle"
+    },
+    {
+      "id": "parley_point_1",
+      "mapId": "parley_point",
+      "index": 1,
+      "title": "Signal Fire Shore",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 154,
+      "rewardXp": 315,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_2",
+      "mapId": "parley_point",
+      "index": 2,
+      "title": "Echoing Cliffs",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 174,
+      "rewardXp": 355,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_3",
+      "mapId": "parley_point",
+      "index": 3,
+      "title": "Drum Beach",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 194,
+      "rewardXp": 395,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_4",
+      "mapId": "parley_point",
+      "index": 4,
+      "title": "Pigeon Loft",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 214,
+      "rewardXp": 435,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_5",
+      "mapId": "parley_point",
+      "index": 5,
+      "title": "Megaphone Rock",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 234,
+      "rewardXp": 475,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_6",
+      "mapId": "parley_point",
+      "index": 6,
+      "title": "Mirror Beacon",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 254,
+      "rewardXp": 515,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_7",
+      "mapId": "parley_point",
+      "index": 7,
+      "title": "Story Circle",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 274,
+      "rewardXp": 555,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_8",
+      "mapId": "parley_point",
+      "index": 8,
+      "title": "Horn Cliff",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 294,
+      "rewardXp": 595,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_9",
+      "mapId": "parley_point",
+      "index": 9,
+      "title": "Voice Gallery",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 314,
+      "rewardXp": 635,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "parley_point_10",
+      "mapId": "parley_point",
+      "index": 10,
+      "title": "The Lighthouse of Voices",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 394,
+      "rewardXp": 795,
+      "bossName": "Signalmaster Echo",
+      "bossTitle": "Voice of Parley Point"
+    },
+    {
+      "id": "summit_of_trials_1",
+      "mapId": "summit_of_trials",
+      "index": 1,
+      "title": "Basecamp Landing",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 162,
+      "rewardXp": 330,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_2",
+      "mapId": "summit_of_trials",
+      "index": 2,
+      "title": "The Climbing Rungs",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 182,
+      "rewardXp": 370,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_3",
+      "mapId": "summit_of_trials",
+      "index": 3,
+      "title": "Stone Steps",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 202,
+      "rewardXp": 410,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_4",
+      "mapId": "summit_of_trials",
+      "index": 4,
+      "title": "Pine Camp",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 222,
+      "rewardXp": 450,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_5",
+      "mapId": "summit_of_trials",
+      "index": 5,
+      "title": "Eagle Ledge",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 242,
+      "rewardXp": 490,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_6",
+      "mapId": "summit_of_trials",
+      "index": 6,
+      "title": "Bridge of Nerves",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 262,
+      "rewardXp": 530,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_7",
+      "mapId": "summit_of_trials",
+      "index": 7,
+      "title": "Icefall Pass",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 282,
+      "rewardXp": 570,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_8",
+      "mapId": "summit_of_trials",
+      "index": 8,
+      "title": "Mist Ridge",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 302,
+      "rewardXp": 610,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_9",
+      "mapId": "summit_of_trials",
+      "index": 9,
+      "title": "Star Camp",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 322,
       "rewardXp": 650,
-      "bossName": "Emperor Babel",
-      "bossTitle": "Final Sovereign of the English Tongue"
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "summit_of_trials_10",
+      "mapId": "summit_of_trials",
+      "index": 10,
+      "title": "The Peak of Mastery",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 402,
+      "rewardXp": 810,
+      "bossName": "Summit Sage",
+      "bossTitle": "Trial-Maker of the Rising Peak"
+    },
+    {
+      "id": "crown_of_honor_1",
+      "mapId": "crown_of_honor",
+      "index": 1,
+      "title": "Oathkeeper Gate",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 170,
+      "rewardXp": 345,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_2",
+      "mapId": "crown_of_honor",
+      "index": 2,
+      "title": "Hall of Banners",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 190,
+      "rewardXp": 385,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_3",
+      "mapId": "crown_of_honor",
+      "index": 3,
+      "title": "Banner Court",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 210,
+      "rewardXp": 425,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_4",
+      "mapId": "crown_of_honor",
+      "index": 4,
+      "title": "Squire's Yard",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 230,
+      "rewardXp": 465,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_5",
+      "mapId": "crown_of_honor",
+      "index": 5,
+      "title": "Shield Gallery",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 250,
+      "rewardXp": 505,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_6",
+      "mapId": "crown_of_honor",
+      "index": 6,
+      "title": "Swordsmith Hall",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 270,
+      "rewardXp": 545,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_7",
+      "mapId": "crown_of_honor",
+      "index": 7,
+      "title": "Falcon Mews",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 290,
+      "rewardXp": 585,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_8",
+      "mapId": "crown_of_honor",
+      "index": 8,
+      "title": "Crown Bridge",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 310,
+      "rewardXp": 625,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_9",
+      "mapId": "crown_of_honor",
+      "index": 9,
+      "title": "Laurel Arch",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 330,
+      "rewardXp": 665,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "crown_of_honor_10",
+      "mapId": "crown_of_honor",
+      "index": 10,
+      "title": "The Throne of Honor",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Character"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 410,
+      "rewardXp": 825,
+      "bossName": "The Hollow Crown",
+      "bossTitle": "Warden of the Honor Keep"
+    },
+    {
+      "id": "isle_of_riddles_1",
+      "mapId": "isle_of_riddles",
+      "index": 1,
+      "title": "Question Mark Bay",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 178,
+      "rewardXp": 360,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_2",
+      "mapId": "isle_of_riddles",
+      "index": 2,
+      "title": "The Twisting Maze",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 198,
+      "rewardXp": 400,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_3",
+      "mapId": "isle_of_riddles",
+      "index": 3,
+      "title": "Puzzle Gate",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 218,
+      "rewardXp": 440,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_4",
+      "mapId": "isle_of_riddles",
+      "index": 4,
+      "title": "Mirror Maze",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 238,
+      "rewardXp": 480,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_5",
+      "mapId": "isle_of_riddles",
+      "index": 5,
+      "title": "Number Obelisks",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 258,
+      "rewardXp": 520,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_6",
+      "mapId": "isle_of_riddles",
+      "index": 6,
+      "title": "Riddle Fountain",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 278,
+      "rewardXp": 560,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_7",
+      "mapId": "isle_of_riddles",
+      "index": 7,
+      "title": "Cipher Library",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 298,
+      "rewardXp": 600,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_8",
+      "mapId": "isle_of_riddles",
+      "index": 8,
+      "title": "Sphinx Causeway",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 318,
+      "rewardXp": 640,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_9",
+      "mapId": "isle_of_riddles",
+      "index": 9,
+      "title": "Logic Spire",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 338,
+      "rewardXp": 680,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "isle_of_riddles_10",
+      "mapId": "isle_of_riddles",
+      "index": 10,
+      "title": "The Sphinx's Library",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 418,
+      "rewardXp": 840,
+      "bossName": "The Sphinx of Ink",
+      "bossTitle": "Weaver of the Isle's Riddles"
+    },
+    {
+      "id": "astral_observatory_1",
+      "mapId": "astral_observatory",
+      "index": 1,
+      "title": "Starlight Pier",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 186,
+      "rewardXp": 375,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_2",
+      "mapId": "astral_observatory",
+      "index": 2,
+      "title": "Orbit Gardens",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 206,
+      "rewardXp": 415,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_3",
+      "mapId": "astral_observatory",
+      "index": 3,
+      "title": "Meteor Beach",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 226,
+      "rewardXp": 455,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_4",
+      "mapId": "astral_observatory",
+      "index": 4,
+      "title": "Lunar Steps",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 246,
+      "rewardXp": 495,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_5",
+      "mapId": "astral_observatory",
+      "index": 5,
+      "title": "Star Chart Hall",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 266,
+      "rewardXp": 535,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_6",
+      "mapId": "astral_observatory",
+      "index": 6,
+      "title": "Comet Bridge",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 286,
+      "rewardXp": 575,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_7",
+      "mapId": "astral_observatory",
+      "index": 7,
+      "title": "Planet Ring",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 306,
+      "rewardXp": 615,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_8",
+      "mapId": "astral_observatory",
+      "index": 8,
+      "title": "Eclipse Plaza",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 326,
+      "rewardXp": 655,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_9",
+      "mapId": "astral_observatory",
+      "index": 9,
+      "title": "Galaxy Gate",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 346,
+      "rewardXp": 695,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "astral_observatory_10",
+      "mapId": "astral_observatory",
+      "index": 10,
+      "title": "The Cosmos Dome",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B2"
+      ],
+      "categories": [
+        "Advanced Concepts"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 426,
+      "rewardXp": 855,
+      "bossName": "Astral Archon",
+      "bossTitle": "Keeper of the Cosmic Observatory"
     }
   ]
 }

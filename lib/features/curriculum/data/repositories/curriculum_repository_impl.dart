@@ -4,8 +4,8 @@ import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabular
 
 import '../../domain/entities/cloze_item.dart';
 import '../../domain/entities/grammar_sentence.dart';
-import '../../domain/entities/realm.dart';
 import '../../domain/entities/stage.dart';
+import '../../domain/entities/treasure_map.dart';
 import '../../domain/entities/word_item.dart';
 import '../../domain/repositories/curriculum_repository.dart';
 import '../datasources/curriculum_local_data_source.dart';
@@ -31,7 +31,7 @@ final class CurriculumRepositoryImpl implements CurriculumRepository {
       _guard(() => _localDataSource.loadClozeItems(), 'cloze items');
 
   @override
-  Future<Result<List<Realm>>> getRealms() => _guard(() => _localDataSource.loadRealms(), 'realms');
+  Future<Result<List<TreasureMap>>> getMaps() => _guard(() => _localDataSource.loadMaps(), 'maps');
 
   @override
   Future<Result<List<Stage>>> getStages() => _guard(() => _localDataSource.loadStages(), 'stages');

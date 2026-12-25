@@ -5,7 +5,7 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/library_tab.dart';
-import 'package:lexicon_realms/features/home/presentation/widgets/realms_map_tab.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,13 +49,15 @@ void main() {
     expect(find.text('Explorer'), findsOneWidget);
     expect(find.text('Continue Adventure'), findsOneWidget);
 
-    // Switch to Realms tab
+    // Switch to Treasure Map tab (active category map + authored game labels)
     await tester.tap(find.byIcon(Icons.map_outlined));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byType(RealmsMapTab), findsOneWidget);
-    expect(find.text('Verdant Woods'), findsWidgets);
+    expect(find.byType(TreasureMapTab), findsOneWidget);
+    expect(find.text('Wildpaw Isle'), findsOneWidget);
+    expect(find.text('Word Catcher'), findsWidgets);
+    expect(find.text('Boss Battle'), findsWidgets);
 
     // Switch to Library tab (merged Stories & Books)
     await tester.tap(find.byIcon(Icons.local_library_outlined));

@@ -19,7 +19,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get navJourney => 'سفر';
 
   @override
-  String get navRealms => 'سرزمین‌ها';
+  String get navRealms => 'نقشه';
 
   @override
   String get navLexicon => 'واژه‌نامه';
@@ -73,9 +73,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String stageSummary(String mode, int index, String levels) {
     return '$mode • مرحلهٔ $index • $levels';
   }
-
-  @override
-  String get bossChallengeSuffix => '• چالش رئیس';
 
   @override
   String get smartReviewDojo => 'کارگاه مرور هوشمند';
@@ -210,9 +207,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get perfectRuns => 'اجرای بی‌نقص';
 
   @override
-  String get bossesSlain => 'رئیسان شکست‌خورده';
-
-  @override
   String get totalStars => 'کل ستاره‌ها';
 
   @override
@@ -220,11 +214,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get longestStreak => 'طولانی‌ترین زنجیره';
-
-  @override
-  String realmStars(int earned, int total) {
-    return '$earned/$total ستاره';
-  }
 
   @override
   String unlockRealmWithStars(String realm, int stars) {
@@ -645,156 +634,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get floatHeartLost => '-1 جان';
-
-  @override
-  String get realmVerdantWoods => 'جنگل‌های سرسبز';
-
-  @override
-  String get realmCrystalCaverns => 'غارهای بلورین';
-
-  @override
-  String get realmSkyCitadel => 'دژ آسمانی';
-
-  @override
-  String get realmBabelCitadel => 'دژ بابل';
-
-  @override
-  String get realmVerdantWoodsSub => 'واژه‌های طبیعت را در حال سقوط بگیر';
-
-  @override
-  String get realmCrystalCavernsSub => 'حروف را به واژه‌های نیرومند بدل کن';
-
-  @override
-  String get realmSkyCitadelSub => 'پل‌هایی از دستور زبان بی‌نقص بساز';
-
-  @override
-  String get realmBabelCitadelSub => 'در نبرد، غول‌های واژه را شکست بده';
-
-  @override
-  String get stageVerdantWoods1 => 'نخستین روشنایی';
-
-  @override
-  String get stageVerdantWoods2 => 'چمن‌زار پیک‌نیک';
-
-  @override
-  String get stageVerdantWoods3 => 'خانوادهٔ جنگل';
-
-  @override
-  String get stageVerdantWoods4 => 'راه‌های روستا';
-
-  @override
-  String get stageVerdantWoods5 => 'بادهای دره';
-
-  @override
-  String get stageVerdantWoods6 => 'نگهبان بیشه';
-
-  @override
-  String get stageCrystalCaverns1 => 'سنگ‌های درخشان';
-
-  @override
-  String get stageCrystalCaverns2 => 'رون‌های یاقوتی';
-
-  @override
-  String get stageCrystalCaverns3 => 'تالار یاقوت ارغوانی';
-
-  @override
-  String get stageCrystalCaverns4 => 'ژرفای ابسیدین';
-
-  @override
-  String get stageCrystalCaverns5 => 'هزارتوی منشور';
-
-  @override
-  String get stageCrystalCaverns6 => 'غول بلورین';
-
-  @override
-  String get stageSkyCitadel1 => 'پله‌های چمن‌زار';
-
-  @override
-  String get stageSkyCitadel2 => 'گذرگاه رود';
-
-  @override
-  String get stageSkyCitadel3 => 'گام در ابرها';
-
-  @override
-  String get stageSkyCitadel4 => 'درهٔ پژواک';
-
-  @override
-  String get stageSkyCitadel5 => 'طاق ستاره‌بار';
-
-  @override
-  String get stageSkyCitadel6 => 'فرمانروای نظم';
-
-  @override
-  String get stageBabelCitadel1 => 'پیشاهنگ واژگان';
-
-  @override
-  String get stageBabelCitadel2 => 'قلعهٔ همنشینی';
-
-  @override
-  String get stageBabelCitadel3 => 'برج زمان‌ها';
-
-  @override
-  String get stageBabelCitadel4 => 'حریم اصطلاحات';
-
-  @override
-  String get stageBabelCitadel5 => 'منارهٔ التزامی';
-
-  @override
-  String get stageBabelCitadel6 => 'امپراتور بابل';
-
-  @override
-  String get bossBrambleBeast => 'جانور خاردار';
-
-  @override
-  String get bossPrismGolem => 'گولم منشوری';
-
-  @override
-  String get bossLordSyntax => 'سردار نحو';
-
-  @override
-  String get bossCaptainVocab => 'سروان واژگان';
-
-  @override
-  String get bossColonelCollocate => 'سرهنگ همنشین';
-
-  @override
-  String get bossChronoWraith => 'روح زمان';
-
-  @override
-  String get bossMadameMetaphor => 'بانو استعاره';
-
-  @override
-  String get bossDukeDoubt => 'دوک تردید';
-
-  @override
-  String get bossEmperorBabel => 'امپراتور بابل';
-
-  @override
-  String get bossTitleBrambleBeast => 'نگهبان جنگل‌های نجواگر';
-
-  @override
-  String get bossTitlePrismGolem => 'نگهبان سندان گداخته';
-
-  @override
-  String get bossTitleLordSyntax => 'معمار پل‌های آسمانی';
-
-  @override
-  String get bossTitleCaptainVocab => 'پیشاهنگ گارد واژگان';
-
-  @override
-  String get bossTitleColonelCollocate => 'استاد عبارات ثابت';
-
-  @override
-  String get bossTitleChronoWraith => 'چرخانندهٔ زمان‌های فعل';
-
-  @override
-  String get bossTitleMadameMetaphor => 'بافندهٔ جادوی عبارات';
-
-  @override
-  String get bossTitleDukeDoubt => 'فرمانروای جملات شرطی';
-
-  @override
-  String get bossTitleEmperorBabel => 'آخرین فرمانروای زبان انگلیسی';
 
   @override
   String get categoryAdvancedConcepts => 'مفاهیم پیشرفته';
@@ -1288,4 +1127,834 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get booksTextDownloadFailed =>
       'دانلود متن کتاب از گوتنبرگ ناموفق بود (محدودیت شبکه یا گواهی TLS). اتصال اینترنت را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get treasureAtlas => 'اطلس گنج';
+
+  @override
+  String get atlasShort => 'اطلس';
+
+  @override
+  String get treasureAtlasSub =>
+      'هر دسته یک جزیره است. با تسخیر هر نقشه، نقشهٔ بعدی آشکار می‌شود.';
+
+  @override
+  String mapCounter(int index, int total) {
+    return 'نقشهٔ $index از $total';
+  }
+
+  @override
+  String mapPlacesProgress(int found, int total) {
+    return '$found/$total مکان';
+  }
+
+  @override
+  String get mapStatusMastered => 'تسخیرشده';
+
+  @override
+  String get mapStatusExploring => 'در حال کاوش';
+
+  @override
+  String get mapStatusLocked => 'قفل';
+
+  @override
+  String get mapCurrent => 'فعلی';
+
+  @override
+  String get returnToCurrentMap => 'بازگشت به نقشهٔ فعلی';
+
+  @override
+  String get newMapUnlocked => 'نقشهٔ جدید باز شد!';
+
+  @override
+  String get categoryMastered => 'دسته تسخیر شد!';
+
+  @override
+  String get startHere => 'از اینجا شروع کن';
+
+  @override
+  String get stageGameHeading => 'بازی این مرحله';
+
+  @override
+  String get studyKeyWords => 'واژه‌های کلیدی این نقشه';
+
+  @override
+  String playGame(String mode) {
+    return 'بازی $mode';
+  }
+
+  @override
+  String get stageGoalsShort => 'هدف';
+
+  @override
+  String get heartsShort => 'جان';
+
+  @override
+  String get mapWildpawIsle => 'جزیرهٔ پنجهٔ وحش';
+
+  @override
+  String get mapWildpawIsleSub => 'جانوران جنگل پیچ‌درپیچ را دنبال کن';
+
+  @override
+  String get stageWildpawIsle1 => 'ساحل ردپا';
+
+  @override
+  String get stageWildpawIsle2 => 'سقف جیغ‌جیغو';
+
+  @override
+  String get stageWildpawIsle3 => 'سوراخ خزه‌ای';
+
+  @override
+  String get bossGrumbleclaw => 'غرغروچنگال';
+
+  @override
+  String get bossTitleGrumbleclaw => 'نگهبان بیشهٔ پنجهٔ وحش';
+
+  @override
+  String get mapFeastHarbor => 'بندر ضیافت';
+
+  @override
+  String get mapFeastHarborSub => 'به جزیرهٔ طعم‌های آتشین سفر کن';
+
+  @override
+  String get stageFeastHarbor1 => 'اسکلهٔ جوشان';
+
+  @override
+  String get stageFeastHarbor2 => 'گذر بازار ادویه';
+
+  @override
+  String get stageFeastHarbor3 => 'باغ سیب';
+
+  @override
+  String get bossChefMarrowbone => 'سرآشپز استخوان‌مغز';
+
+  @override
+  String get bossTitleChefMarrowbone => 'فرمانروای دیگ ادویه';
+
+  @override
+  String get mapEmeraldWilds => 'دشت‌های زمردین';
+
+  @override
+  String get mapEmeraldWildsSub =>
+      'از میان جنگل‌های کهن رودخانه‌ها را دنبال کن';
+
+  @override
+  String get stageEmeraldWilds1 => 'ساحل خزه‌پوش';
+
+  @override
+  String get stageEmeraldWilds2 => 'آبشار نجوا';
+
+  @override
+  String get stageEmeraldWilds3 => 'مسیر سرخس';
+
+  @override
+  String get bossThornback => 'خارپشت‌کوه';
+
+  @override
+  String get bossTitleThornback => 'نگهبان قلب زمردین';
+
+  @override
+  String get mapPrismReef => 'صخره‌های منشوری';
+
+  @override
+  String get mapPrismReefSub => 'رنگ‌ها را در تالاب نقاشی‌شده دنبال کن';
+
+  @override
+  String get stagePrismReef1 => 'آب‌های نقاشی‌شده';
+
+  @override
+  String get stagePrismReef2 => 'تالاب رنگین‌کمان';
+
+  @override
+  String get stagePrismReef3 => 'باغ مرجان';
+
+  @override
+  String get bossLadyChroma => 'بانوی رنگین';
+
+  @override
+  String get bossTitleLadyChroma => 'بانوی طوفان منشوری';
+
+  @override
+  String get mapHearthstoneVillage => 'دهکدهٔ سنگ اجاق';
+
+  @override
+  String get mapHearthstoneVillageSub => 'دل‌های گرم دهکدهٔ قدیمی را پیدا کن';
+
+  @override
+  String get stageHearthstoneVillage1 => 'دروازهٔ خوش‌آمد';
+
+  @override
+  String get stageHearthstoneVillage2 => 'میدان خویشان';
+
+  @override
+  String get stageHearthstoneVillage3 => 'چرخ سیب';
+
+  @override
+  String get bossMatriarchMira => 'مادرسالار میرا';
+
+  @override
+  String get bossTitleMatriarchMira => 'نگهبان دهکدهٔ سنگ اجاق';
+
+  @override
+  String get mapTailorsCove => 'خلیج خیاط';
+
+  @override
+  String get mapTailorsCoveSub => 'رازهای گنجینهٔ مخمل را بگشا';
+
+  @override
+  String get stageTailorsCove1 => 'ساحل سوزن‌ونخ';
+
+  @override
+  String get stageTailorsCove2 => 'بازار وصله‌ها';
+
+  @override
+  String get stageTailorsCove3 => 'مغازهٔ ساتن';
+
+  @override
+  String get bossBaronButtonhook => 'بارون دکمه‌قلاب';
+
+  @override
+  String get bossTitleBaronButtonhook => 'استاد کارگاه بافندگی';
+
+  @override
+  String get mapCobbleCottageIsle => 'جزیرهٔ کلبهٔ سنگفرش';
+
+  @override
+  String get mapCobbleCottageIsleSub => 'هر گوشهٔ دنج کلبه را بگرد';
+
+  @override
+  String get stageCobbleCottageIsle1 => 'اسکلهٔ کتری مسی';
+
+  @override
+  String get stageCobbleCottageIsle2 => 'کوچهٔ فانوس';
+
+  @override
+  String get stageCobbleCottageIsle3 => 'دروازهٔ باغ';
+
+  @override
+  String get bossMadameMantelpiece => 'مادام بخاری‌دیوار';
+
+  @override
+  String get bossTitleMadameMantelpiece => 'روح کلبهٔ قدیمی';
+
+  @override
+  String get mapWayfarersArchipelago => 'مجمع‌الجزایر رهرو';
+
+  @override
+  String get mapWayfarersArchipelagoSub => 'مسیری میان جزیره‌های ناشناخته بگشا';
+
+  @override
+  String get stageWayfarersArchipelago1 => 'اسکلهٔ حرکت';
+
+  @override
+  String get stageWayfarersArchipelago2 => 'گذرگاه قطب‌نما';
+
+  @override
+  String get stageWayfarersArchipelago3 => 'خلیج لنگر';
+
+  @override
+  String get bossCaptainWayfarer => 'ناخدا رهرو';
+
+  @override
+  String get bossTitleCaptainWayfarer => 'دریاسالار قطب‌نمای بی‌پایان';
+
+  @override
+  String get mapClockworkQuay => 'اسکلهٔ ساعت‌ساز';
+
+  @override
+  String get mapClockworkQuaySub => 'هم‌گام با بندر پرجنب‌وجوش پیش برو';
+
+  @override
+  String get stageClockworkQuay1 => 'بندرگاه صبح';
+
+  @override
+  String get stageClockworkQuay2 => 'گذر شلوغی';
+
+  @override
+  String get stageClockworkQuay3 => 'کوچهٔ پیک‌ها';
+
+  @override
+  String get bossClockworkQuill => 'قلم ساعت‌ساز';
+
+  @override
+  String get bossTitleClockworkQuill => 'ناظر اسکلهٔ شلوغ';
+
+  @override
+  String get mapApothecaryAtoll => 'آب‌سنگ داروساز';
+
+  @override
+  String get mapApothecaryAtollSub => 'داروهایی برای تن و دل گردآور';
+
+  @override
+  String get stageApothecaryAtoll1 => 'خلیج آب آرام';
+
+  @override
+  String get stageApothecaryAtoll2 => 'باغچه‌های گیاهان دارویی';
+
+  @override
+  String get stageApothecaryAtoll3 => 'نهر نعناع';
+
+  @override
+  String get bossDoctorDoldrum => 'دکتر دل‌درد';
+
+  @override
+  String get bossTitleDoctorDoldrum => 'داروساز دل‌های دردمند';
+
+  @override
+  String get mapArtisansDockyard => 'کشتی‌سازی صنعتگران';
+
+  @override
+  String get mapArtisansDockyardSub => 'پیشه‌های استادکاران را بیاموز';
+
+  @override
+  String get stageArtisansDockyard1 => 'اسکلهٔ پتک';
+
+  @override
+  String get stageArtisansDockyard2 => 'گذر ابزارسازان';
+
+  @override
+  String get stageArtisansDockyard3 => 'حیاط مس';
+
+  @override
+  String get bossForemanIronhand => 'سرکارگر دست‌آهنین';
+
+  @override
+  String get bossTitleForemanIronhand => 'رئیس کشتی‌سازی صنعتگران';
+
+  @override
+  String get mapScholarsSpire => 'منارهٔ دانش‌پژوه';
+
+  @override
+  String get mapScholarsSpireSub => 'از برج کتاب‌ها و درس‌ها بالا برو';
+
+  @override
+  String get stageScholarsSpire1 => 'سکوی کتابخانه';
+
+  @override
+  String get stageScholarsSpire2 => 'پله‌های تالار درس';
+
+  @override
+  String get stageScholarsSpire3 => 'میدان خودنویس';
+
+  @override
+  String get bossProfessorPonder => 'پروفسور اندیشمند';
+
+  @override
+  String get bossTitleProfessorPonder => 'مدیر منارهٔ دانش‌پژوه';
+
+  @override
+  String get mapMerchantGuildIsle => 'جزیرهٔ صنف بازرگانان';
+
+  @override
+  String get mapMerchantGuildIsleSub => 'در گنجینهٔ صنف چانه بزن';
+
+  @override
+  String get stageMerchantGuildIsle1 => 'اسکلهٔ کیسهٔ سکه';
+
+  @override
+  String get stageMerchantGuildIsle2 => 'بازار چانه‌زنی';
+
+  @override
+  String get stageMerchantGuildIsle3 => 'اسکلهٔ وزن‌سنجی';
+
+  @override
+  String get bossGuildmasterGoldscale => 'رئیس صنف ترازوی‌زرین';
+
+  @override
+  String get bossTitleGuildmasterGoldscale => 'خزانه‌دار جزیرهٔ بازرگانان';
+
+  @override
+  String get mapParleyPoint => 'دماغهٔ گفت‌وگو';
+
+  @override
+  String get mapParleyPointSub => 'صدایت را به آن سوی خلیج پژواک بفرست';
+
+  @override
+  String get stageParleyPoint1 => 'ساحل آتش علامت';
+
+  @override
+  String get stageParleyPoint2 => 'صخره‌های پژواک';
+
+  @override
+  String get stageParleyPoint3 => 'ساحل طبل';
+
+  @override
+  String get bossSignalmasterEcho => 'علامت‌دهندهٔ پژواک';
+
+  @override
+  String get bossTitleSignalmasterEcho => 'صدای دماغهٔ گفت‌وگو';
+
+  @override
+  String get mapSummitOfTrials => 'قلهٔ آزمون‌ها';
+
+  @override
+  String get mapSummitOfTrialsSub => 'بالاتر برو و هر مهارت را تیزتر کن';
+
+  @override
+  String get stageSummitOfTrials1 => 'سکوی اردوگاه';
+
+  @override
+  String get stageSummitOfTrials2 => 'پله‌های صعود';
+
+  @override
+  String get stageSummitOfTrials3 => 'پله‌های سنگی';
+
+  @override
+  String get bossSummitSage => 'خردمند قله';
+
+  @override
+  String get bossTitleSummitSage => 'آزمون‌ساز قلهٔ برافراشته';
+
+  @override
+  String get mapCrownOfHonor => 'تاج افتخار';
+
+  @override
+  String get mapCrownOfHonorSub => 'شایستگی‌ات را در تالار افتخار ثابت کن';
+
+  @override
+  String get stageCrownOfHonor1 => 'دروازهٔ پاسدار سوگند';
+
+  @override
+  String get stageCrownOfHonor2 => 'تالار درفش‌ها';
+
+  @override
+  String get stageCrownOfHonor3 => 'حیاط درفش';
+
+  @override
+  String get bossTheHollowCrown => 'تاج توخالی';
+
+  @override
+  String get bossTitleTheHollowCrown => 'نگهبان قلعهٔ افتخار';
+
+  @override
+  String get mapIsleOfRiddles => 'جزیرهٔ معماها';
+
+  @override
+  String get mapIsleOfRiddlesSub => 'از هزارتو و ابوالهول سیاه‌مرکب جلو بزن';
+
+  @override
+  String get stageIsleOfRiddles1 => 'خلیج علامت سؤال';
+
+  @override
+  String get stageIsleOfRiddles2 => 'هزارتوی پیچ‌درپیچ';
+
+  @override
+  String get stageIsleOfRiddles3 => 'دروازهٔ پازل';
+
+  @override
+  String get bossTheSphinxOfInk => 'ابوالهول مرکب';
+
+  @override
+  String get bossTitleTheSphinxOfInk => 'بافندهٔ معماهای جزیره';
+
+  @override
+  String get mapAstralObservatory => 'رصدخانهٔ ستارگان';
+
+  @override
+  String get mapAstralObservatorySub =>
+      'ستارگان بالای جزیرهٔ آخر را رمزگشایی کن';
+
+  @override
+  String get stageAstralObservatory1 => 'اسکلهٔ نور ستاره';
+
+  @override
+  String get stageAstralObservatory2 => 'باغ‌های مدار';
+
+  @override
+  String get stageAstralObservatory3 => 'ساحل شهاب';
+
+  @override
+  String get bossAstralArchon => 'فرمانروای اختران';
+
+  @override
+  String get bossTitleAstralArchon => 'نگهبان رصدخانهٔ کیهان';
+
+  @override
+  String get bossChallengeSuffix => '• چالش رئیس';
+
+  @override
+  String get bossesSlain => 'رئیسان شکست‌خورده';
+
+  @override
+  String realmStars(int earned, int total) {
+    return '$earned/$total ستاره';
+  }
+
+  @override
+  String get stageWildpawIsle5 => 'درهٔ عسل';
+
+  @override
+  String get stageWildpawIsle4 => 'آبشار پرها';
+
+  @override
+  String get stageFeastHarbor5 => 'آسیاب ادویه';
+
+  @override
+  String get stageFeastHarbor4 => 'انبار پنیر';
+
+  @override
+  String get stageEmeraldWilds5 => 'چمنزار آفتابی';
+
+  @override
+  String get stageEmeraldWilds4 => 'نهر بید';
+
+  @override
+  String get stagePrismReef5 => 'خلیج نیلی';
+
+  @override
+  String get stagePrismReef4 => 'خلیج کهربا';
+
+  @override
+  String get stageHearthstoneVillage5 => 'کوچهٔ چاه';
+
+  @override
+  String get stageHearthstoneVillage4 => 'گوشهٔ نانوایی';
+
+  @override
+  String get stageTailorsCove5 => 'خانهٔ بافندگی';
+
+  @override
+  String get stageTailorsCove4 => 'پل دکمه‌ها';
+
+  @override
+  String get stageCobbleCottageIsle5 => 'حیاط جاروها';
+
+  @override
+  String get stageCobbleCottageIsle4 => 'انبار خشکبار';
+
+  @override
+  String get stageWayfarersArchipelago5 => 'صخرهٔ لاک‌پشت';
+
+  @override
+  String get stageWayfarersArchipelago4 => 'اسکلهٔ چترباف';
+
+  @override
+  String get stageClockworkQuay5 => 'میدان چای';
+
+  @override
+  String get stageClockworkQuay4 => 'کارگاه ناقوس';
+
+  @override
+  String get stageApothecaryAtoll5 => 'مسیر گل سرخ';
+
+  @override
+  String get stageApothecaryAtoll4 => 'سایهٔ بید';
+
+  @override
+  String get stageArtisansDockyard5 => 'اسکلهٔ کشتی‌ساز';
+
+  @override
+  String get stageArtisansDockyard4 => 'کوچهٔ اره‌شکن';
+
+  @override
+  String get stageScholarsSpire5 => 'کوچهٔ صحافی';
+
+  @override
+  String get stageScholarsSpire4 => 'اتاق نقشه‌ها';
+
+  @override
+  String get stageMerchantGuildIsle5 => 'خانهٔ حساب';
+
+  @override
+  String get stageMerchantGuildIsle4 => 'اسکلهٔ جاده ابریشم';
+
+  @override
+  String get stageParleyPoint5 => 'صخرهٔ بلندگو';
+
+  @override
+  String get stageParleyPoint4 => 'کبوترخانه';
+
+  @override
+  String get stageSummitOfTrials5 => 'لبهٔ عقاب';
+
+  @override
+  String get stageSummitOfTrials4 => 'اردوگاه کاج';
+
+  @override
+  String get stageCrownOfHonor5 => 'تالار سپرها';
+
+  @override
+  String get stageCrownOfHonor4 => 'حیاط شاگردان';
+
+  @override
+  String get stageIsleOfRiddles5 => 'سنگ‌نوشته‌های عدد';
+
+  @override
+  String get stageIsleOfRiddles4 => 'هزارتو آینه‌ها';
+
+  @override
+  String get stageAstralObservatory5 => 'تالار نقشه ستارگان';
+
+  @override
+  String get stageAstralObservatory4 => 'پله‌های ماه';
+
+  @override
+  String get stageWildpawIsle6 => 'مسیر رد گوزن';
+
+  @override
+  String get stageWildpawIsle7 => 'لانهٔ جغد';
+
+  @override
+  String get stageWildpawIsle8 => 'دشت علف بلند';
+
+  @override
+  String get stageWildpawIsle9 => 'چمنزار مهتاب';
+
+  @override
+  String get stageWildpawIsle10 => 'لانهٔ جانور بزرگ';
+
+  @override
+  String get stageFeastHarbor6 => 'کوچهٔ تنور نان';
+
+  @override
+  String get stageFeastHarbor7 => 'اسکلهٔ ماهیگیری';
+
+  @override
+  String get stageFeastHarbor8 => 'میخانهٔ عسل';
+
+  @override
+  String get stageFeastHarbor9 => 'باغ مرکبات';
+
+  @override
+  String get stageFeastHarbor10 => 'آشپزخانهٔ زراندود';
+
+  @override
+  String get stageEmeraldWilds6 => 'خط الرأس کاج';
+
+  @override
+  String get stageEmeraldWilds7 => 'حوض نیلوفر';
+
+  @override
+  String get stageEmeraldWilds8 => 'گذرگاه سرو';
+
+  @override
+  String get stageEmeraldWilds9 => 'تپهٔ ستاره‌نگر';
+
+  @override
+  String get stageEmeraldWilds10 => 'قلب بیشه';
+
+  @override
+  String get stagePrismReef6 => 'صخرهٔ پنبه‌قندی';
+
+  @override
+  String get stagePrismReef7 => 'حوض یاقوت';
+
+  @override
+  String get stagePrismReef8 => 'رمل‌های غروب';
+
+  @override
+  String get stagePrismReef9 => 'پله‌های اوپال';
+
+  @override
+  String get stagePrismReef10 => 'غار منشور';
+
+  @override
+  String get stageHearthstoneVillage6 => 'ایوان مادربزرگ';
+
+  @override
+  String get stageHearthstoneVillage7 => 'پل فانوس‌ها';
+
+  @override
+  String get stageHearthstoneVillage8 => 'انبار برداشت';
+
+  @override
+  String get stageHearthstoneVillage9 => 'چمنزار جشن';
+
+  @override
+  String get stageHearthstoneVillage10 => 'ضیافت خانهٔ بزرگ';
+
+  @override
+  String get stageTailorsCove6 => 'بازار ابریشم';
+
+  @override
+  String get stageTailorsCove7 => 'حوض رنگرزی';
+
+  @override
+  String get stageTailorsCove8 => 'پله‌های مخمل';
+
+  @override
+  String get stageTailorsCove9 => 'اسکلهٔ روبان';
+
+  @override
+  String get stageTailorsCove10 => 'گنجینهٔ مخمل';
+
+  @override
+  String get stageCobbleCottageIsle6 => 'گوشهٔ ساعت';
+
+  @override
+  String get stageCobbleCottageIsle7 => 'کوچهٔ قفسه کتاب';
+
+  @override
+  String get stageCobbleCottageIsle8 => 'مسیر گلدان‌ها';
+
+  @override
+  String get stageCobbleCottageIsle9 => 'مسیر گل سرخ';
+
+  @override
+  String get stageCobbleCottageIsle10 => 'گنجینهٔ زیرشیروانی';
+
+  @override
+  String get stageWayfarersArchipelago6 => 'دماغهٔ باد';
+
+  @override
+  String get stageWayfarersArchipelago7 => 'ساحل صدف';
+
+  @override
+  String get stageWayfarersArchipelago8 => 'صخرهٔ قطب‌نما';
+
+  @override
+  String get stageWayfarersArchipelago9 => 'دماغهٔ افق';
+
+  @override
+  String get stageWayfarersArchipelago10 => 'لبهٔ نقشه';
+
+  @override
+  String get stageClockworkQuay6 => 'اسکلهٔ دوچرخه';
+
+  @override
+  String get stageClockworkQuay7 => 'کیوسک روزنامه';
+
+  @override
+  String get stageClockworkQuay8 => 'پیچ تراموا';
+
+  @override
+  String get stageClockworkQuay9 => 'بازار عصر';
+
+  @override
+  String get stageClockworkQuay10 => 'برج ساعت بزرگ';
+
+  @override
+  String get stageApothecaryAtoll6 => 'چشمهٔ بلورین';
+
+  @override
+  String get stageApothecaryAtoll7 => 'دشت اسطوخودوس';
+
+  @override
+  String get stageApothecaryAtoll8 => 'خلیج بابونه';
+
+  @override
+  String get stageApothecaryAtoll9 => 'اسکلهٔ شب‌پر';
+
+  @override
+  String get stageApothecaryAtoll10 => 'غار درمان';
+
+  @override
+  String get stageArtisansDockyard6 => 'اسکلهٔ طناب‌بافی';
+
+  @override
+  String get stageArtisansDockyard7 => 'حیاط چرخ‌دنده';
+
+  @override
+  String get stageArtisansDockyard8 => 'کارگاه فانوس';
+
+  @override
+  String get stageArtisansDockyard9 => 'دماغهٔ پرچم';
+
+  @override
+  String get stageArtisansDockyard10 => 'حوضچهٔ استاد';
+
+  @override
+  String get stageScholarsSpire6 => 'پله‌های رصدخانه';
+
+  @override
+  String get stageScholarsSpire7 => 'فوارهٔ مرکب';
+
+  @override
+  String get stageScholarsSpire8 => 'حیاط لاتین';
+
+  @override
+  String get stageScholarsSpire9 => 'چمنزار ساعت آفتابی';
+
+  @override
+  String get stageScholarsSpire10 => 'برج ستاره‌شناس';
+
+  @override
+  String get stageMerchantGuildIsle6 => 'بورس ادویه';
+
+  @override
+  String get stageMerchantGuildIsle7 => 'گنجینهٔ لنگر';
+
+  @override
+  String get stageMerchantGuildIsle8 => 'حیاط کاروان';
+
+  @override
+  String get stageMerchantGuildIsle9 => 'حراج تاج';
+
+  @override
+  String get stageMerchantGuildIsle10 => 'گنجینهٔ ترازو';
+
+  @override
+  String get stageParleyPoint6 => 'فانوس آینه‌ای';
+
+  @override
+  String get stageParleyPoint7 => 'حلقهٔ داستان';
+
+  @override
+  String get stageParleyPoint8 => 'صخرهٔ بوق';
+
+  @override
+  String get stageParleyPoint9 => 'رواق صداها';
+
+  @override
+  String get stageParleyPoint10 => 'فانوس دریایی صداها';
+
+  @override
+  String get stageSummitOfTrials6 => 'پل شجاعت';
+
+  @override
+  String get stageSummitOfTrials7 => 'گذرگاه یخ';
+
+  @override
+  String get stageSummitOfTrials8 => 'خط الرأس مه';
+
+  @override
+  String get stageSummitOfTrials9 => 'اردوگاه ستارگان';
+
+  @override
+  String get stageSummitOfTrials10 => 'قلهٔ تسلط';
+
+  @override
+  String get stageCrownOfHonor6 => 'تالار شمشیرساز';
+
+  @override
+  String get stageCrownOfHonor7 => 'شاهین‌خانه';
+
+  @override
+  String get stageCrownOfHonor8 => 'پل تاج';
+
+  @override
+  String get stageCrownOfHonor9 => 'طاق برگ بو';
+
+  @override
+  String get stageCrownOfHonor10 => 'تخت افتخار';
+
+  @override
+  String get stageIsleOfRiddles6 => 'فوارهٔ معما';
+
+  @override
+  String get stageIsleOfRiddles7 => 'کتابخانهٔ رمز';
+
+  @override
+  String get stageIsleOfRiddles8 => 'راه ابوالهول';
+
+  @override
+  String get stageIsleOfRiddles9 => 'منارهٔ منطق';
+
+  @override
+  String get stageIsleOfRiddles10 => 'کتابخانهٔ ابوالهول';
+
+  @override
+  String get stageAstralObservatory6 => 'پل دنباله‌دار';
+
+  @override
+  String get stageAstralObservatory7 => 'حلقه سیارات';
+
+  @override
+  String get stageAstralObservatory8 => 'میدان خسوف';
+
+  @override
+  String get stageAstralObservatory9 => 'درگاه کهکشان';
+
+  @override
+  String get stageAstralObservatory10 => 'گنبد کیهان';
 }

@@ -146,31 +146,13 @@ class _SessionResultPageState extends State<SessionResultPage> {
                               .where((s) => s.id == result.stageId)
                               .toList();
                           if (matches.isNotEmpty) {
-                            final cur = matches.first;
-                            final nexts = bundle.stages
-                                .where(
-                                  (s) =>
-                                      s.realmId == cur.realmId &&
-                                      s.index == cur.index + 1,
-                                )
-                                .toList();
-                            if (nexts.isNotEmpty) {
-                              final realms = bundle.realms
-                                  .where((r) => r.id == cur.realmId)
-                                  .toList();
-                              if (realms.isNotEmpty) {
-                                final candidate = nexts.first;
-                                const policy = StageUnlockPolicy();
-                                if (policy.isStageUnlocked(
-                                  candidate,
-                                  realms.first,
-                                  bundle.stages,
-                                  profile,
-                                )) {
-                                  nextStage = candidate;
-                                }
-                              }
-                            }
+                            const policy = StageUnlockPolicy();
+                            nextStage = policy.nextStageAfter(
+                              matches.first,
+                              bundle.maps,
+                              bundle.stages,
+                              profile,
+                            );
                           }
                         }
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
@@ -637,7 +638,7 @@ class _StoryCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (onDownloadAudio != null) ...[
+              if (onDownloadAudio != null && !kIsWeb) ...[
                 const SizedBox(width: 8),
                 IconButton.outlined(
                   tooltip: l10n.storyDownloadAudio,
