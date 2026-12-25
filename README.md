@@ -71,6 +71,28 @@ Four Flame mini-games map to four realms, plus a review mode selector:
 - `assets/audio/music/ambient_loop.wav` — 16-second crossfaded ambient loop.
 - Fonts: `Fredoka` (display), `Nunito` (body).
 
+### Interactive Story Reader
+
+Accessible from the Journey dashboard ("Stories / داستان‌ها"). Built as a reusable, provider-agnostic feature (`lib/features/story_reader/`):
+
+- **No bundled story data:** the APK contains **zero** pre-packed stories, story catalog files or narration MP3s. Users browse the **Online Stories** tab (live catalog from official `global-asp/lida-source` and `global-asp/sbc-source` GitHub repositories) and explicitly download stories.
+- **Downloaded & persisted locally:** downloaded story text, lemma-mapped tokens and metadata are stored in SQLite (`reader_stories`, `reader_sections`); optional narration MP3 downloads are saved to app storage (`story_audio/`). They appear in the **Downloaded** tab and work offline across restarts. Users can delete individual downloads or wipe all downloaded stories with one tap (vocabulary knowledge is preserved).
+- **Tokenization & rendering:** `StoryTokenizer` produces individually tappable `TextSpan` tokens whose concatenation equals the exact original text (punctuation, spacing, sentence and paragraph boundaries preserved). Only sections containing a changed lemma or spoken word rebuild (`buildWhen` on per-section version counters), and scroll position is preserved.
+- **Lemma mapping:** `StoryLemmaResolver` uses Openjam `word_forms` inflections and exact `words.english` lemmas (`went → go`, `children → child`), explicit possessive/contraction rules, and `expressions` multiword matching. No blind stemming; unresolved words stay unlinked. Multi-candidate forms (`better → good/well`) expose alternative lemma chips.
+- **Knowledge model:** explicit `ReaderWordStatus` (`unknown`, `learning`, `known`, `ignored`) stored per canonical `words.id` in `reader_word_knowledge` and merged with `learning_progress`. Self-reviews feed SM-2 `learning_progress` via `PlayerProgressRepository`. Colors come from `StoryReaderTheme` (`ThemeExtension`).
+- **Audio & word timings:** downloaded narration MP3s play offline from local files (`DeviceFileSource`); remote audio streams only when online; failures never affect reading (non-blocking message + offline device TTS fallback). Word-level playback highlighting runs **only** when verified forced-alignment timings exist (never duration-ratio estimates).
+- **Licenses & attribution:** per-story Creative Commons licenses read from official Markdown metadata; attribution credits and license/source URLs are displayed in the library and in every story footer. (Non-commercial / share-alike story licenses are shown as-is and never redistributed inside the app binary.)
+
+Developer build-time forced alignment pipeline (optional, outputs outside `assets/`):
+
+```bash
+pip install "faster-whisper>=1.2" "av<16"
+python tool/build_stories.py --model base.en     # writes manifest/audio to tool/.story_cache/
+python tool/align_story_audio.py --model base.en # verified word timings (separate JSON)
+# Optional manual corrections: tool/story_alignment_overrides.json
+```
+
+
 No network connection is required at runtime.
 
 ---
@@ -202,7 +224,7 @@ dart run tool/verify_openjam_live.dart  # live-check /v1/meta, /v1/bulk/manifest
 ## Testing & Quality
 
 - `flutter analyze` → **No issues found!**
-- `flutter test` → **70 tests passed**, covering:
+- `flutter test` → **89 tests passed**, covering:
   - SM-2 scheduler (intervals, EF, lapses, `Result.fold`)
   - `ProgressionDomainService` (level-up loops, streaks, daily rollover, quests, achievements, loss consolation)
   - `StageUnlockPolicy`

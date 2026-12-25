@@ -4,6 +4,12 @@ import 'package:get_it/get_it.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
+import 'package:lexicon_realms/features/books/data/datasources/book_local_data_source.dart';
+import 'package:lexicon_realms/features/books/data/datasources/gutenberg_api.dart';
+import 'package:lexicon_realms/features/books/data/datasources/librivox_api.dart';
+import 'package:lexicon_realms/features/books/data/repositories/book_repository_impl.dart';
+import 'package:lexicon_realms/features/books/domain/repositories/book_repository.dart';
+import 'package:lexicon_realms/features/books/presentation/cubit/book_reader_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/curriculum/data/repositories/curriculum_repository_impl.dart';
 import 'package:lexicon_realms/features/curriculum/domain/repositories/curriculum_repository.dart';
@@ -25,6 +31,13 @@ import 'package:lexicon_realms/features/srs/domain/repositories/srs_repository.d
 import 'package:lexicon_realms/features/srs/domain/services/sm2_scheduler.dart';
 import 'package:lexicon_realms/features/srs/domain/usecases/srs_use_cases.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:lexicon_realms/features/story_reader/data/datasources/local_story_data_source.dart';
+import 'package:lexicon_realms/features/story_reader/data/repositories/story_repository_impl.dart';
+import 'package:lexicon_realms/features/story_reader/data/services/story_knowledge_store.dart';
+import 'package:lexicon_realms/features/story_reader/data/services/story_word_lookup.dart';
+import 'package:lexicon_realms/features/story_reader/domain/repositories/story_repository.dart';
+import 'package:lexicon_realms/features/story_reader/domain/services/story_lemma_resolver.dart';
+import 'package:lexicon_realms/features/story_reader/presentation/cubit/story_reader_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/remote_vocabulary_data_source.dart';
@@ -160,5 +173,66 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
       progressRepository: sl(),
       l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
     ),
+  );
+
+  // 8. Interactive Story Reader (offline-first, lemma-linked knowledge)
+  sl.registerLazySingleton<LocalStoryDataSource>(
+    () => LocalStoryDataSource(sl<AppDatabase>()),
+  );
+  Future<StoryLemmaResolver>? storyLemmaFuture;
+  String? storyLemmaVersion;
+  Future<StoryLemmaResolver> loadStoryLemmaResolver() async {
+    final db = sl<AppDatabase>();
+    final version = await db.readAppMeta('local_dataset_version') ?? 'default';
+    if (storyLemmaFuture == null || storyLemmaVersion != version) {
+      storyLemmaVersion = version;
+      storyLemmaFuture = StoryLemmaSnapshot.load(db)
+          .then(StoryLemmaResolver.new);
+    }
+    return storyLemmaFuture!;
+  }
+
+  sl.registerLazySingleton<StoryKnowledgeStore>(
+    () => StoryKnowledgeStore(
+      local: sl(),
+      srsProgress: sl<PlayerProgressRepository>(),
+    ),
+  );
+  sl.registerLazySingleton<StoryWordLookup>(
+    () => StoryWordLookup(
+      repository: sl<VocabularyRepository>(),
+      local: sl<LocalVocabularyDataSource>(),
+    ),
+  );
+  sl.registerLazySingleton<StoryRepository>(
+    () => StoryRepositoryImpl(
+      local: sl(),
+      resolverProvider: loadStoryLemmaResolver,
+      audioDirectoryProvider: getApplicationSupportDirectory,
+    ),
+  );
+  sl.registerFactory<StoryReaderCubit>(
+    () => StoryReaderCubit(repository: sl(), knowledge: sl(), speech: sl()),
+  );
+
+  // 9. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
+  sl.registerLazySingleton<BookLocalDataSource>(
+    () => BookLocalDataSource(sl<AppDatabase>()),
+  );
+  sl.registerLazySingleton<LibriVoxApi>(() => LibriVoxApi());
+  sl.registerLazySingleton<GutendexClient>(() => GutendexClient());
+  sl.registerLazySingleton<GutenbergOpdsClient>(() => GutenbergOpdsClient());
+  sl.registerLazySingleton<BookRepository>(
+    () => BookRepositoryImpl(
+      local: sl(),
+      librivox: sl(),
+      gutendex: sl(),
+      opds: sl(),
+      resolverProvider: loadStoryLemmaResolver,
+      audioDirectoryProvider: getApplicationSupportDirectory,
+    ),
+  );
+  sl.registerFactory<BookReaderCubit>(
+    () => BookReaderCubit(repository: sl(), knowledge: sl(), speech: sl()),
   );
 }

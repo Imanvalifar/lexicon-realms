@@ -984,4 +984,307 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get posInterjection => 'interjection';
+
+  @override
+  String get storiesTitle => 'Stories';
+
+  @override
+  String get storiesSubtitle => 'Read with personalized word highlights';
+
+  @override
+  String get storyOfflineTab => 'Downloaded';
+
+  @override
+  String get storyCatalogTab => 'Online Stories';
+
+  @override
+  String get storyDownload => 'Download';
+
+  @override
+  String get storyDownloadAudio => 'Download audio offline';
+
+  @override
+  String get storyDownloadedBadge => 'Offline ready';
+
+  @override
+  String get storyAudioOfflineBadge => 'Audio offline';
+
+  @override
+  String get storyBuiltInBadge => 'Built-in';
+
+  @override
+  String get storyLicenseLabel => 'License';
+
+  @override
+  String storySectionsCount(int count) {
+    return '$count sections';
+  }
+
+  @override
+  String get storyPlayNarration => 'Play narration';
+
+  @override
+  String get storyStop => 'Stop';
+
+  @override
+  String get storyReadSpeed => 'Speed';
+
+  @override
+  String get storyDownloadAudioDone =>
+      'Narration audio saved for offline playback.';
+
+  @override
+  String get storyDownloadAudioPartial =>
+      'Some audio files could not be saved. Story text remains available offline.';
+
+  @override
+  String get storyDownloadTextDone => 'Story saved — ready offline.';
+
+  @override
+  String get storyNoAudioNotice =>
+      'Recorded audio is not available for this section. Reading is unaffected.';
+
+  @override
+  String get storyAudioFailedNotice =>
+      'Audio playback failed (network or source restriction). You can keep reading or use device voice.';
+
+  @override
+  String get storyUseTts => 'Read with device voice';
+
+  @override
+  String get storyLegendUnknown => 'New / to learn';
+
+  @override
+  String get storyLegendLearning => 'Learning';
+
+  @override
+  String get storyLegendKnown => 'Known';
+
+  @override
+  String get storyMarkKnown => 'Mark as known';
+
+  @override
+  String get storyLearnOrReview => 'Review / Learn';
+
+  @override
+  String get storyIgnore => 'Ignore';
+
+  @override
+  String get storyResetStatus => 'Auto from progress';
+
+  @override
+  String get storyShowMeaning => 'Reveal meaning';
+
+  @override
+  String get storyIKnewIt => 'I knew it';
+
+  @override
+  String get storyStillLearning => 'Still learning';
+
+  @override
+  String get storyMeaningInContext => 'Best match in context';
+
+  @override
+  String get storyAllSenses => 'Meanings';
+
+  @override
+  String get storyOriginalForm => 'Form in story';
+
+  @override
+  String get storyExpressionLabel => 'Expression';
+
+  @override
+  String get storyAlternativeLemmas => 'Alternative base words';
+
+  @override
+  String get storyNotInDict =>
+      'Not linked to a dictionary lemma (e.g. proper noun). Shown in normal color.';
+
+  @override
+  String get storyStatusUpdatedAll =>
+      'Status updated for every occurrence of this lemma.';
+
+  @override
+  String get storyStatusLabel => 'Status';
+
+  @override
+  String get storyStatusUnknown => 'Unknown / New';
+
+  @override
+  String get storyStatusLearning => 'Learning';
+
+  @override
+  String get storyStatusKnown => 'Known';
+
+  @override
+  String get storyStatusIgnored => 'Ignored';
+
+  @override
+  String get storyEmptyOffline =>
+      'No downloaded stories yet. Open Online Stories and download a story to keep it offline.';
+
+  @override
+  String get storyTextSize => 'Font size';
+
+  @override
+  String get storyDeleteOffline => 'Remove offline copy';
+
+  @override
+  String get storyDownloadFailed =>
+      'Download failed. Check internet and try again.';
+
+  @override
+  String get storyOpenReader => 'Read';
+
+  @override
+  String get storyNoAudioBadge =>
+      'No narration for this story yet — device voice available';
+
+  @override
+  String get storyPlaySection => 'Play section';
+
+  @override
+  String get storyRetry => 'Try again';
+
+  @override
+  String get storyDownloadedOnly =>
+      'Stories you download are saved on this device and work offline.';
+
+  @override
+  String get storyRefreshCatalog => 'Refresh catalog';
+
+  @override
+  String get storyEmptyCatalog =>
+      'No catalog loaded yet. Connect to the internet to load stories from LIDA and Global Storybooks.';
+
+  @override
+  String get storyDeleteAllDownloads => 'Delete all downloaded stories';
+
+  @override
+  String get storyDeleteAllConfirm =>
+      'Remove all downloaded stories and their audio from this device? Vocabulary progress is kept.';
+
+  @override
+  String get booksTitle => 'Books & Audiobooks';
+
+  @override
+  String get booksSubtitle => 'Discover real books with matching narrations';
+
+  @override
+  String get booksSearchHint =>
+      'Search title or author (e.g. Alice in Wonderland)';
+
+  @override
+  String get booksSearch => 'Search';
+
+  @override
+  String get booksTabSearch => 'Discover';
+
+  @override
+  String get booksTabDownloaded => 'My Books';
+
+  @override
+  String get booksDownloadText => 'Download book text';
+
+  @override
+  String get booksDownloadChapter => 'Download chapter audio';
+
+  @override
+  String get booksReadChapter => 'Read chapter';
+
+  @override
+  String get booksChapters => 'Chapters';
+
+  @override
+  String get booksLegalInfo => 'License & attribution';
+
+  @override
+  String get booksMatchedBySource => 'Matched by source text';
+
+  @override
+  String get booksEditionWarning => 'Edition check needed';
+
+  @override
+  String get booksNoAudio => 'No chapter audio';
+
+  @override
+  String get booksAudioDownloadFailed =>
+      'Audio download failed — tap again to resume from saved progress.';
+
+  @override
+  String get booksPlaybackFailed =>
+      'Audio playback failed. Reading and vocabulary highlights still work; use device voice.';
+
+  @override
+  String get booksNoAudioSource =>
+      'No narration recorded for this chapter. Read offline or use device voice.';
+
+  @override
+  String get booksOfflineOnly => 'Saved on device — available offline';
+
+  @override
+  String get booksEmptyDownloaded =>
+      'No downloaded books yet. Search for a book and download its text to read offline.';
+
+  @override
+  String get booksEmptySearch =>
+      'Search for a classic title or author to discover live Gutenberg texts and LibriVox recordings.';
+
+  @override
+  String get booksSourceGutenberg => 'Gutenberg';
+
+  @override
+  String get booksSourceLibrivox => 'LibriVox';
+
+  @override
+  String get booksReader => 'Reader';
+
+  @override
+  String get booksDuration => 'Duration';
+
+  @override
+  String get booksCopyrightStatus => 'Copyright status';
+
+  @override
+  String get booksLicenseStatus => 'License verification';
+
+  @override
+  String get booksAttribution => 'Attribution';
+
+  @override
+  String get booksRecordingUrl => 'Recording URL';
+
+  @override
+  String get booksSourceTextUrl => 'Source text URL';
+
+  @override
+  String get booksDeleteBook => 'Delete downloaded book';
+
+  @override
+  String get booksDeleteConfirm =>
+      'Remove this book text and all its downloaded chapter audio from this device? Vocabulary progress is kept.';
+
+  @override
+  String get booksTtsSpeak => 'Read with device voice';
+
+  @override
+  String booksChapterLabel(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String booksMatchScore(int score) {
+    return 'Match $score%';
+  }
+
+  @override
+  String get booksNetworkHint =>
+      'Gutendex is a third-party catalog; official Gutenberg OPDS is used as fallback.';
+
+  @override
+  String get booksRefresh => 'Refresh search';
+
+  @override
+  String get booksTextDownloadFailed =>
+      'Could not download book text from Project Gutenberg (network or TLS restriction). Check your connection and try again.';
 }

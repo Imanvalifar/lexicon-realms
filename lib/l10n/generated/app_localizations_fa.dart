@@ -985,4 +985,307 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get posInterjection => 'بینام / ندا';
+
+  @override
+  String get storiesTitle => 'داستان‌ها';
+
+  @override
+  String get storiesSubtitle => 'با رنگ‌بندی هوشمند واژگان بخوانید';
+
+  @override
+  String get storyOfflineTab => 'دانلودشده‌ها';
+
+  @override
+  String get storyCatalogTab => 'داستان‌های آنلاین';
+
+  @override
+  String get storyDownload => 'دانلود';
+
+  @override
+  String get storyDownloadAudio => 'دانلود صدا برای آفلاین';
+
+  @override
+  String get storyDownloadedBadge => 'آمادهٔ آفلاین';
+
+  @override
+  String get storyAudioOfflineBadge => 'صدا آفلاین';
+
+  @override
+  String get storyBuiltInBadge => 'داخلی';
+
+  @override
+  String get storyLicenseLabel => 'مجوز';
+
+  @override
+  String storySectionsCount(int count) {
+    return '$count بخش';
+  }
+
+  @override
+  String get storyPlayNarration => 'پخش صدای داستان';
+
+  @override
+  String get storyStop => 'توقف';
+
+  @override
+  String get storyReadSpeed => 'سرعت';
+
+  @override
+  String get storyDownloadAudioDone => 'صدای داستان برای پخش آفلاین ذخیره شد.';
+
+  @override
+  String get storyDownloadAudioPartial =>
+      'برخی فایل‌های صوتی ذخیره نشدند؛ متن داستان همچنان آفلاین در دسترس است.';
+
+  @override
+  String get storyDownloadTextDone => 'داستان ذخیره شد و آفلاین آماده است.';
+
+  @override
+  String get storyNoAudioNotice =>
+      'صدای ضبط‌شده برای این بخش موجود نیست. خواندن بدون اینترنت همچنان ممکن است.';
+
+  @override
+  String get storyAudioFailedNotice =>
+      'پخش صدا ناموفق بود. می‌توانید خواندن را ادامه دهید یا از صدای دستگاه استفاده کنید.';
+
+  @override
+  String get storyUseTts => 'خوانش با صدای دستگاه';
+
+  @override
+  String get storyLegendUnknown => 'جدید / برای یادگیری';
+
+  @override
+  String get storyLegendLearning => 'در حال یادگیری';
+
+  @override
+  String get storyLegendKnown => 'بلد';
+
+  @override
+  String get storyMarkKnown => 'بلد بودن';
+
+  @override
+  String get storyLearnOrReview => 'مرور و یادگیری';
+
+  @override
+  String get storyIgnore => 'نادیده گرفتن';
+
+  @override
+  String get storyResetStatus => 'خودکار از پیشرفت';
+
+  @override
+  String get storyShowMeaning => 'نمایش معنی';
+
+  @override
+  String get storyIKnewIt => 'می‌دانستم';
+
+  @override
+  String get storyStillLearning => 'هنوز یاد نگرفته‌ام';
+
+  @override
+  String get storyMeaningInContext => 'محتمل‌ترین معنی در این متن';
+
+  @override
+  String get storyAllSenses => 'معانی';
+
+  @override
+  String get storyOriginalForm => 'شکل در داستان';
+
+  @override
+  String get storyExpressionLabel => 'عبارت';
+
+  @override
+  String get storyAlternativeLemmas => 'واژه‌های پایه جایگزین';
+
+  @override
+  String get storyNotInDict =>
+      'به لِم دیکشنری متصل نیست (مثل اسم خاص). با رنگ عادی نمایش داده می‌شود.';
+
+  @override
+  String get storyStatusUpdatedAll =>
+      'وضعیت برای همه جاهای این واژه به‌روز شد.';
+
+  @override
+  String get storyStatusLabel => 'وضعیت';
+
+  @override
+  String get storyStatusUnknown => 'جدید / ناشناخته';
+
+  @override
+  String get storyStatusLearning => 'در حال یادگیری';
+
+  @override
+  String get storyStatusKnown => 'بلد';
+
+  @override
+  String get storyStatusIgnored => 'نادیده گرفته‌شده';
+
+  @override
+  String get storyEmptyOffline =>
+      'هنوز داستان دانلودشده‌ای نداری. به «داستان‌های آنلاین» برو و داستان دلخواه را دانلود کن تا آفلاین ذخیره بماند.';
+
+  @override
+  String get storyTextSize => 'اندازه قلم';
+
+  @override
+  String get storyDeleteOffline => 'حذف نسخه آفلاین';
+
+  @override
+  String get storyDownloadFailed =>
+      'دانلود ناموفق بود. اتصال اینترنت را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get storyOpenReader => 'بخوانید';
+
+  @override
+  String get storyNoAudioBadge =>
+      'صدای ضبط‌شده برای این داستان هنوز ندارد — صدای دستگاه در دسترس است';
+
+  @override
+  String get storyPlaySection => 'پخش این بخش';
+
+  @override
+  String get storyRetry => 'تلاش دوباره';
+
+  @override
+  String get storyDownloadedOnly =>
+      'داستان‌هایی که دانلود می‌کنی روی همین دستگاه ذخیره می‌شوند و آفلاین کار می‌کنند.';
+
+  @override
+  String get storyRefreshCatalog => 'به‌روزرسانی فهرست';
+
+  @override
+  String get storyEmptyCatalog =>
+      'فهرستی بارگذاری نشده است. برای دریافت داستان‌ها از منابع LIDA و Global Storybooks به اینترنت متصل شو.';
+
+  @override
+  String get storyDeleteAllDownloads => 'حذف همه داستان‌های دانلودشده';
+
+  @override
+  String get storyDeleteAllConfirm =>
+      'همه داستان‌های دانلودشده و فایل‌های صوتی آن‌ها از دستگاه حذف شوند؟ پیشرفت واژگان حفظ می‌شود.';
+
+  @override
+  String get booksTitle => 'کتاب‌ها و کتاب‌های صوتی';
+
+  @override
+  String get booksSubtitle =>
+      'کتاب‌های واقعی را با روایت‌های صوتی متناظر بیابید';
+
+  @override
+  String get booksSearchHint =>
+      'جستجوی عنوان یا نویسنده (مثلاً Alice in Wonderland)';
+
+  @override
+  String get booksSearch => 'جستجو';
+
+  @override
+  String get booksTabSearch => 'کشف';
+
+  @override
+  String get booksTabDownloaded => 'کتاب‌های من';
+
+  @override
+  String get booksDownloadText => 'دانلود متن کتاب';
+
+  @override
+  String get booksDownloadChapter => 'دانلود صدای این فصل';
+
+  @override
+  String get booksReadChapter => 'خواندن فصل';
+
+  @override
+  String get booksChapters => 'فصل‌ها';
+
+  @override
+  String get booksLegalInfo => 'مجوز و منبع';
+
+  @override
+  String get booksMatchedBySource => 'تطابق از طریق متن منبع';
+
+  @override
+  String get booksEditionWarning => 'بررسی ویرایش لازم است';
+
+  @override
+  String get booksNoAudio => 'صدای فصل موجود نیست';
+
+  @override
+  String get booksAudioDownloadFailed =>
+      'دانلود صدا ناموفق بود — دوباره بزنید تا از محل ذخیره‌شده ادامه یابد.';
+
+  @override
+  String get booksPlaybackFailed =>
+      'پخش صدا ناموفق بود. خواندن و رنگ‌بندی واژگان همچنان کار می‌کند؛ از صدای دستگاه استفاده کنید.';
+
+  @override
+  String get booksNoAudioSource =>
+      'روایت صوتی برای این فصل موجود نیست. آفلاین بخوانید یا از صدای دستگاه استفاده کنید.';
+
+  @override
+  String get booksOfflineOnly => 'روی دستگاه ذخیره شده — آفلاین در دسترس است';
+
+  @override
+  String get booksEmptyDownloaded =>
+      'هنوز کتاب دانلودشده‌ای نداری. کتابی را جستجو و متن آن را برای خواندن آفلاین دانلود کن.';
+
+  @override
+  String get booksEmptySearch =>
+      'برای یافتن متن‌های Gutenberg و ضبط‌های LibriVox، عنوان یا نویسنده‌ای را جستجو کن.';
+
+  @override
+  String get booksSourceGutenberg => 'گوتنبرگ';
+
+  @override
+  String get booksSourceLibrivox => 'لایبری‌وکس';
+
+  @override
+  String get booksReader => 'راوی';
+
+  @override
+  String get booksDuration => 'مدت';
+
+  @override
+  String get booksCopyrightStatus => 'وضعیت کپی‌رایت';
+
+  @override
+  String get booksLicenseStatus => 'تأیید مجوز';
+
+  @override
+  String get booksAttribution => 'منبع و نسبت';
+
+  @override
+  String get booksRecordingUrl => 'نشانی ضبط';
+
+  @override
+  String get booksSourceTextUrl => 'نشانی متن منبع';
+
+  @override
+  String get booksDeleteBook => 'حذف کتاب دانلودشده';
+
+  @override
+  String get booksDeleteConfirm =>
+      'متن این کتاب و همه فصل‌های صوتی دانلودشده آن از دستگاه حذف شوند؟ پیشرفت واژگان حفظ می‌شود.';
+
+  @override
+  String get booksTtsSpeak => 'خوانش با صدای دستگاه';
+
+  @override
+  String booksChapterLabel(int number) {
+    return 'فصل $number';
+  }
+
+  @override
+  String booksMatchScore(int score) {
+    return 'تطابق $score%';
+  }
+
+  @override
+  String get booksNetworkHint =>
+      'Gutendex یک فهرست شخص ثالث است؛ در صورت عدم دسترسی از کاتالوگ رسمی OPDS گوتنبرگ استفاده می‌شود.';
+
+  @override
+  String get booksRefresh => 'به‌روزرسانی جستجو';
+
+  @override
+  String get booksTextDownloadFailed =>
+      'دانلود متن کتاب از گوتنبرگ ناموفق بود (محدودیت شبکه یا گواهی TLS). اتصال اینترنت را بررسی و دوباره تلاش کنید.';
 }

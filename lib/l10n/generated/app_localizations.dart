@@ -1843,6 +1843,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'interjection'**
   String get posInterjection;
+
+  /// No description provided for @storiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get storiesTitle;
+
+  /// No description provided for @storiesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read with personalized word highlights'**
+  String get storiesSubtitle;
+
+  /// No description provided for @storyOfflineTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get storyOfflineTab;
+
+  /// No description provided for @storyCatalogTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Online Stories'**
+  String get storyCatalogTab;
+
+  /// No description provided for @storyDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get storyDownload;
+
+  /// No description provided for @storyDownloadAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Download audio offline'**
+  String get storyDownloadAudio;
+
+  /// No description provided for @storyDownloadedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline ready'**
+  String get storyDownloadedBadge;
+
+  /// No description provided for @storyAudioOfflineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio offline'**
+  String get storyAudioOfflineBadge;
+
+  /// No description provided for @storyBuiltInBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get storyBuiltInBadge;
+
+  /// No description provided for @storyLicenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'License'**
+  String get storyLicenseLabel;
+
+  /// No description provided for @storySectionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sections'**
+  String storySectionsCount(int count);
+
+  /// No description provided for @storyPlayNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Play narration'**
+  String get storyPlayNarration;
+
+  /// No description provided for @storyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get storyStop;
+
+  /// No description provided for @storyReadSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get storyReadSpeed;
+
+  /// No description provided for @storyDownloadAudioDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration audio saved for offline playback.'**
+  String get storyDownloadAudioDone;
+
+  /// No description provided for @storyDownloadAudioPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some audio files could not be saved. Story text remains available offline.'**
+  String get storyDownloadAudioPartial;
+
+  /// No description provided for @storyDownloadTextDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Story saved — ready offline.'**
+  String get storyDownloadTextDone;
+
+  /// No description provided for @storyNoAudioNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded audio is not available for this section. Reading is unaffected.'**
+  String get storyNoAudioNotice;
+
+  /// No description provided for @storyAudioFailedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio playback failed (network or source restriction). You can keep reading or use device voice.'**
+  String get storyAudioFailedNotice;
+
+  /// No description provided for @storyUseTts.
+  ///
+  /// In en, this message translates to:
+  /// **'Read with device voice'**
+  String get storyUseTts;
+
+  /// No description provided for @storyLegendUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'New / to learn'**
+  String get storyLegendUnknown;
+
+  /// No description provided for @storyLegendLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get storyLegendLearning;
+
+  /// No description provided for @storyLegendKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get storyLegendKnown;
+
+  /// No description provided for @storyMarkKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as known'**
+  String get storyMarkKnown;
+
+  /// No description provided for @storyLearnOrReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review / Learn'**
+  String get storyLearnOrReview;
+
+  /// No description provided for @storyIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get storyIgnore;
+
+  /// No description provided for @storyResetStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto from progress'**
+  String get storyResetStatus;
+
+  /// No description provided for @storyShowMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal meaning'**
+  String get storyShowMeaning;
+
+  /// No description provided for @storyIKnewIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get storyIKnewIt;
+
+  /// No description provided for @storyStillLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Still learning'**
+  String get storyStillLearning;
+
+  /// No description provided for @storyMeaningInContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match in context'**
+  String get storyMeaningInContext;
+
+  /// No description provided for @storyAllSenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanings'**
+  String get storyAllSenses;
+
+  /// No description provided for @storyOriginalForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form in story'**
+  String get storyOriginalForm;
+
+  /// No description provided for @storyExpressionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expression'**
+  String get storyExpressionLabel;
+
+  /// No description provided for @storyAlternativeLemmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative base words'**
+  String get storyAlternativeLemmas;
+
+  /// No description provided for @storyNotInDict.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to a dictionary lemma (e.g. proper noun). Shown in normal color.'**
+  String get storyNotInDict;
+
+  /// No description provided for @storyStatusUpdatedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Status updated for every occurrence of this lemma.'**
+  String get storyStatusUpdatedAll;
+
+  /// No description provided for @storyStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get storyStatusLabel;
+
+  /// No description provided for @storyStatusUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown / New'**
+  String get storyStatusUnknown;
+
+  /// No description provided for @storyStatusLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get storyStatusLearning;
+
+  /// No description provided for @storyStatusKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get storyStatusKnown;
+
+  /// No description provided for @storyStatusIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignored'**
+  String get storyStatusIgnored;
+
+  /// No description provided for @storyEmptyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloaded stories yet. Open Online Stories and download a story to keep it offline.'**
+  String get storyEmptyOffline;
+
+  /// No description provided for @storyTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Font size'**
+  String get storyTextSize;
+
+  /// No description provided for @storyDeleteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copy'**
+  String get storyDeleteOffline;
+
+  /// No description provided for @storyDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check internet and try again.'**
+  String get storyDownloadFailed;
+
+  /// No description provided for @storyOpenReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get storyOpenReader;
+
+  /// No description provided for @storyNoAudioBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'No narration for this story yet — device voice available'**
+  String get storyNoAudioBadge;
+
+  /// No description provided for @storyPlaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Play section'**
+  String get storyPlaySection;
+
+  /// No description provided for @storyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get storyRetry;
+
+  /// No description provided for @storyDownloadedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories you download are saved on this device and work offline.'**
+  String get storyDownloadedOnly;
+
+  /// No description provided for @storyRefreshCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get storyRefreshCatalog;
+
+  /// No description provided for @storyEmptyCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'No catalog loaded yet. Connect to the internet to load stories from LIDA and Global Storybooks.'**
+  String get storyEmptyCatalog;
+
+  /// No description provided for @storyDeleteAllDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all downloaded stories'**
+  String get storyDeleteAllDownloads;
+
+  /// No description provided for @storyDeleteAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all downloaded stories and their audio from this device? Vocabulary progress is kept.'**
+  String get storyDeleteAllConfirm;
+
+  /// No description provided for @booksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Books & Audiobooks'**
+  String get booksTitle;
+
+  /// No description provided for @booksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover real books with matching narrations'**
+  String get booksSubtitle;
+
+  /// No description provided for @booksSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search title or author (e.g. Alice in Wonderland)'**
+  String get booksSearchHint;
+
+  /// No description provided for @booksSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get booksSearch;
+
+  /// No description provided for @booksTabSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get booksTabSearch;
+
+  /// No description provided for @booksTabDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'My Books'**
+  String get booksTabDownloaded;
+
+  /// No description provided for @booksDownloadText.
+  ///
+  /// In en, this message translates to:
+  /// **'Download book text'**
+  String get booksDownloadText;
+
+  /// No description provided for @booksDownloadChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Download chapter audio'**
+  String get booksDownloadChapter;
+
+  /// No description provided for @booksReadChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Read chapter'**
+  String get booksReadChapter;
+
+  /// No description provided for @booksChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get booksChapters;
+
+  /// No description provided for @booksLegalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'License & attribution'**
+  String get booksLegalInfo;
+
+  /// No description provided for @booksMatchedBySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched by source text'**
+  String get booksMatchedBySource;
+
+  /// No description provided for @booksEditionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Edition check needed'**
+  String get booksEditionWarning;
+
+  /// No description provided for @booksNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'No chapter audio'**
+  String get booksNoAudio;
+
+  /// No description provided for @booksAudioDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio download failed — tap again to resume from saved progress.'**
+  String get booksAudioDownloadFailed;
+
+  /// No description provided for @booksPlaybackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio playback failed. Reading and vocabulary highlights still work; use device voice.'**
+  String get booksPlaybackFailed;
+
+  /// No description provided for @booksNoAudioSource.
+  ///
+  /// In en, this message translates to:
+  /// **'No narration recorded for this chapter. Read offline or use device voice.'**
+  String get booksNoAudioSource;
+
+  /// No description provided for @booksOfflineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on device — available offline'**
+  String get booksOfflineOnly;
+
+  /// No description provided for @booksEmptyDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloaded books yet. Search for a book and download its text to read offline.'**
+  String get booksEmptyDownloaded;
+
+  /// No description provided for @booksEmptySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a classic title or author to discover live Gutenberg texts and LibriVox recordings.'**
+  String get booksEmptySearch;
+
+  /// No description provided for @booksSourceGutenberg.
+  ///
+  /// In en, this message translates to:
+  /// **'Gutenberg'**
+  String get booksSourceGutenberg;
+
+  /// No description provided for @booksSourceLibrivox.
+  ///
+  /// In en, this message translates to:
+  /// **'LibriVox'**
+  String get booksSourceLibrivox;
+
+  /// No description provided for @booksReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reader'**
+  String get booksReader;
+
+  /// No description provided for @booksDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get booksDuration;
+
+  /// No description provided for @booksCopyrightStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright status'**
+  String get booksCopyrightStatus;
+
+  /// No description provided for @booksLicenseStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'License verification'**
+  String get booksLicenseStatus;
+
+  /// No description provided for @booksAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution'**
+  String get booksAttribution;
+
+  /// No description provided for @booksRecordingUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording URL'**
+  String get booksRecordingUrl;
+
+  /// No description provided for @booksSourceTextUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Source text URL'**
+  String get booksSourceTextUrl;
+
+  /// No description provided for @booksDeleteBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete downloaded book'**
+  String get booksDeleteBook;
+
+  /// No description provided for @booksDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this book text and all its downloaded chapter audio from this device? Vocabulary progress is kept.'**
+  String get booksDeleteConfirm;
+
+  /// No description provided for @booksTtsSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Read with device voice'**
+  String get booksTtsSpeak;
+
+  /// No description provided for @booksChapterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String booksChapterLabel(int number);
+
+  /// No description provided for @booksMatchScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Match {score}%'**
+  String booksMatchScore(int score);
+
+  /// No description provided for @booksNetworkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gutendex is a third-party catalog; official Gutenberg OPDS is used as fallback.'**
+  String get booksNetworkHint;
+
+  /// No description provided for @booksRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh search'**
+  String get booksRefresh;
+
+  /// No description provided for @booksTextDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download book text from Project Gutenberg (network or TLS restriction). Check your connection and try again.'**
+  String get booksTextDownloadFailed;
 }
 
 class _AppLocalizationsDelegate
