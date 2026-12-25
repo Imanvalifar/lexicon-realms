@@ -9,6 +9,8 @@ import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -25,6 +27,7 @@ class SkyHopBoard extends StatefulWidget {
     required this.speechService,
     this.topClearance = 210,
     this.hintTrigger,
+    this.playerProfile,
   });
 
   final GameSessionBloc sessionBloc;
@@ -32,6 +35,7 @@ class SkyHopBoard extends StatefulWidget {
   final SpeechService speechService;
   final double topClearance;
   final ValueListenable<int>? hintTrigger;
+  final PlayerProfile? playerProfile;
 
   @override
   State<SkyHopBoard> createState() => _SkyHopBoardState();
@@ -94,7 +98,12 @@ class _SkyHopBoardState extends State<SkyHopBoard>
     _hintedIndex = null;
   }
 
-  void _onPop(GameSessionState state, int index, String selected, Challenge challenge) {
+  void _onPop(
+    GameSessionState state,
+    int index,
+    String selected,
+    Challenge challenge,
+  ) {
     if (state.phase != SessionPhase.playing || _resolved) return;
     setState(() {
       _resolved = true;
@@ -132,12 +141,20 @@ class _SkyHopBoardState extends State<SkyHopBoard>
               decoration: BoxDecoration(
                 gradient: palette.isDark
                     ? const LinearGradient(
-                        colors: [Color(0xFF0F172A), Color(0xFF1E3A8A), Color(0xFF312E81)],
+                        colors: [
+                          Color(0xFF0F172A),
+                          Color(0xFF1E3A8A),
+                          Color(0xFF312E81),
+                        ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                       )
                     : const LinearGradient(
-                        colors: [Color(0xFF0284C7), Color(0xFF38BDF8), Color(0xFFBAE6FD)],
+                        colors: [
+                          Color(0xFF0284C7),
+                          Color(0xFF38BDF8),
+                          Color(0xFFBAE6FD),
+                        ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                       ),
@@ -155,7 +172,11 @@ class _SkyHopBoardState extends State<SkyHopBoard>
                       left: -20 + t * 90,
                       child: const Opacity(
                         opacity: 0.55,
-                        child: SvgAsset(GameSvgAssets.cloud1, width: 110, height: 60),
+                        child: SvgAsset(
+                          GameSvgAssets.cloud1,
+                          width: 110,
+                          height: 60,
+                        ),
                       ),
                     ),
                     Positioned(
@@ -163,7 +184,11 @@ class _SkyHopBoardState extends State<SkyHopBoard>
                       right: -10 + (1 - t) * 80,
                       child: const Opacity(
                         opacity: 0.45,
-                        child: SvgAsset(GameSvgAssets.cloud3, width: 130, height: 56),
+                        child: SvgAsset(
+                          GameSvgAssets.cloud3,
+                          width: 130,
+                          height: 56,
+                        ),
                       ),
                     ),
                   ],
@@ -173,37 +198,64 @@ class _SkyHopBoardState extends State<SkyHopBoard>
             SafeArea(
               top: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(16, widget.topClearance + 8, 16, 20),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  widget.topClearance + 8,
+                  16,
+                  20,
+                ),
                 child: Center(
                   child: SingleChildScrollView(
                     child: AnimatedBuilder(
                       animation: _floatCtrl,
                       builder: (context, _) {
                         final t = _floatCtrl.value * math.pi * 2;
-                        return Wrap(
-                          spacing: 16,
-                          runSpacing: 18,
-                          alignment: WrapAlignment.center,
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            for (var i = 0; i < options.length; i++)
-                              Transform.translate(
-                                offset: Offset(
-                                  math.sin(t + i * 1.4) * 5,
-                                  math.cos(t + i * 1.1) * 10,
-                                ),
-                                child: SkyBalloonWidget(
-                                  label: options[i],
-                                  balloonIndex: i,
-                                  popState: _tappedIndex == i
-                                      ? (options[i] == challenge.correctAnswer
-                                          ? BalloonPopState.correct
-                                          : BalloonPopState.wrong)
-                                      : (_hintedIndex == i
-                                          ? BalloonPopState.hinted
-                                          : BalloonPopState.idle),
-                                  onTap: () => _onPop(state, i, options[i], challenge),
-                                ),
+                            IgnorePointer(
+                              child: ActiveHeroPreview(
+                                profile:
+                                    widget.playerProfile ??
+                                    PlayerProfile.initial(),
+                                size: 98,
                               ),
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Wrap(
+                                spacing: 16,
+                                runSpacing: 18,
+                                alignment: WrapAlignment.center,
+                                children: [
+                                  for (var i = 0; i < options.length; i++)
+                                    Transform.translate(
+                                      offset: Offset(
+                                        math.sin(t + i * 1.4) * 5,
+                                        math.cos(t + i * 1.1) * 10,
+                                      ),
+                                      child: SkyBalloonWidget(
+                                        label: options[i],
+                                        balloonIndex: i,
+                                        popState: _tappedIndex == i
+                                            ? (options[i] ==
+                                                      challenge.correctAnswer
+                                                  ? BalloonPopState.correct
+                                                  : BalloonPopState.wrong)
+                                            : (_hintedIndex == i
+                                                  ? BalloonPopState.hinted
+                                                  : BalloonPopState.idle),
+                                        onTap: () => _onPop(
+                                          state,
+                                          i,
+                                          options[i],
+                                          challenge,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
                           ],
                         );
                       },

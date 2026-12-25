@@ -25,21 +25,22 @@ class AppSettings extends Equatable {
   });
 
   factory AppSettings.defaults() => const AppSettings(
-        sfxEnabled: true,
-        musicEnabled: true,
-        ttsEnabled: true,
-        persianHintsEnabled: true,
-        localeCode: 'en',
-        worldMode: WorldMode.adult,
-        hasSelectedWorld: false,
-        hasCompletedPlacement: false,
-        userCefrLevel: 'A1',
-      );
+    sfxEnabled: true,
+    musicEnabled: true,
+    ttsEnabled: true,
+    persianHintsEnabled: true,
+    localeCode: 'en',
+    worldMode: WorldMode.adult,
+    hasSelectedWorld: false,
+    hasCompletedPlacement: false,
+    userCefrLevel: 'A1',
+  );
 
   final bool sfxEnabled;
   final bool musicEnabled;
   final bool ttsEnabled;
   final bool persianHintsEnabled;
+
   /// BCP-47 language code for the interface, e.g. 'en' or 'fa'.
   final String localeCode;
   final WorldMode worldMode;
@@ -68,47 +69,48 @@ class AppSettings extends Equatable {
       localeCode: localeCode ?? this.localeCode,
       worldMode: worldMode ?? this.worldMode,
       hasSelectedWorld: hasSelectedWorld ?? this.hasSelectedWorld,
-      hasCompletedPlacement: hasCompletedPlacement ?? this.hasCompletedPlacement,
+      hasCompletedPlacement:
+          hasCompletedPlacement ?? this.hasCompletedPlacement,
       userCefrLevel: userCefrLevel ?? this.userCefrLevel,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'sfxEnabled': sfxEnabled,
-        'musicEnabled': musicEnabled,
-        'ttsEnabled': ttsEnabled,
-        'persianHintsEnabled': persianHintsEnabled,
-        'localeCode': localeCode,
-        'worldMode': worldMode.name,
-        'hasSelectedWorld': hasSelectedWorld,
-        'hasCompletedPlacement': hasCompletedPlacement,
-        'userCefrLevel': userCefrLevel,
-      };
+    'sfxEnabled': sfxEnabled,
+    'musicEnabled': musicEnabled,
+    'ttsEnabled': ttsEnabled,
+    'persianHintsEnabled': persianHintsEnabled,
+    'localeCode': localeCode,
+    'worldMode': worldMode.name,
+    'hasSelectedWorld': hasSelectedWorld,
+    'hasCompletedPlacement': hasCompletedPlacement,
+    'userCefrLevel': userCefrLevel,
+  };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
-        sfxEnabled: json['sfxEnabled'] as bool? ?? true,
-        musicEnabled: json['musicEnabled'] as bool? ?? true,
-        ttsEnabled: json['ttsEnabled'] as bool? ?? true,
-        persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
-        localeCode: json['localeCode'] as String? ?? 'en',
-        worldMode: WorldMode.fromStorage(json['worldMode'] as String?),
-        hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
-        hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
-        userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
-      );
+    sfxEnabled: json['sfxEnabled'] as bool? ?? true,
+    musicEnabled: json['musicEnabled'] as bool? ?? true,
+    ttsEnabled: json['ttsEnabled'] as bool? ?? true,
+    persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
+    localeCode: json['localeCode'] as String? ?? 'en',
+    worldMode: WorldMode.fromStorage(json['worldMode'] as String?),
+    hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
+    hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
+    userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
+  );
 
   @override
   List<Object?> get props => [
-        sfxEnabled,
-        musicEnabled,
-        ttsEnabled,
-        persianHintsEnabled,
-        localeCode,
-        worldMode,
-        hasSelectedWorld,
-        hasCompletedPlacement,
-        userCefrLevel,
-      ];
+    sfxEnabled,
+    musicEnabled,
+    ttsEnabled,
+    persianHintsEnabled,
+    localeCode,
+    worldMode,
+    hasSelectedWorld,
+    hasCompletedPlacement,
+    userCefrLevel,
+  ];
 }
 
 class SettingsCubit extends Cubit<AppSettings> {
@@ -116,10 +118,10 @@ class SettingsCubit extends Cubit<AppSettings> {
     required StorageService storage,
     required AudioService audioService,
     required SpeechService speechService,
-  })  : _storage = storage,
-        _audioService = audioService,
-        _speechService = speechService,
-        super(AppSettings.defaults()) {
+  }) : _storage = storage,
+       _audioService = audioService,
+       _speechService = speechService,
+       super(AppSettings.defaults()) {
     _load();
   }
 
@@ -132,17 +134,24 @@ class SettingsCubit extends Cubit<AppSettings> {
     AppSettings settings = AppSettings.defaults();
     if (raw != null && raw.isNotEmpty) {
       try {
-        settings = AppSettings.fromJson(json.decode(raw) as Map<String, dynamic>);
+        settings = AppSettings.fromJson(
+          json.decode(raw) as Map<String, dynamic>,
+        );
       } catch (_) {
         settings = AppSettings.defaults();
       }
     }
-    emit(settings);
-    _apply(settings);
+    // English-first UI on app launch (manual language switch still works in-session).
+    final englishSettings = settings.copyWith(localeCode: 'en');
+    emit(englishSettings);
+    _apply(englishSettings);
   }
 
   Future<void> _persist() async {
-    await _storage.writeString(AppConstants.kSettingsKey, json.encode(state.toJson()));
+    await _storage.writeString(
+      AppConstants.kSettingsKey,
+      json.encode(state.toJson()),
+    );
   }
 
   void _apply(AppSettings settings) {
@@ -173,7 +182,9 @@ class SettingsCubit extends Cubit<AppSettings> {
   }
 
   Future<void> togglePersianHints() async {
-    final next = state.copyWith(persianHintsEnabled: !state.persianHintsEnabled);
+    final next = state.copyWith(
+      persianHintsEnabled: !state.persianHintsEnabled,
+    );
     emit(next);
     _apply(next);
     await _persist();

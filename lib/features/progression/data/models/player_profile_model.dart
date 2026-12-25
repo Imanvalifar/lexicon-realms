@@ -13,12 +13,12 @@ class StageRecordModel extends StageRecord {
   });
 
   factory StageRecordModel.fromEntity(StageRecord r) => StageRecordModel(
-        stageId: r.stageId,
-        stars: r.stars,
-        bestScore: r.bestScore,
-        attempts: r.attempts,
-        completions: r.completions,
-      );
+    stageId: r.stageId,
+    stars: r.stars,
+    bestScore: r.bestScore,
+    attempts: r.attempts,
+    completions: r.completions,
+  );
 
   factory StageRecordModel.fromJson(Map<String, dynamic> json) {
     return StageRecordModel(
@@ -31,12 +31,12 @@ class StageRecordModel extends StageRecord {
   }
 
   Map<String, dynamic> toJson() => {
-        'stageId': stageId,
-        'stars': stars,
-        'bestScore': bestScore,
-        'attempts': attempts,
-        'completions': completions,
-      };
+    'stageId': stageId,
+    'stars': stars,
+    'bestScore': bestScore,
+    'attempts': attempts,
+    'completions': completions,
+  };
 }
 
 class PlayerProfileModel extends PlayerProfile {
@@ -73,36 +73,36 @@ class PlayerProfileModel extends PlayerProfile {
   });
 
   factory PlayerProfileModel.fromEntity(PlayerProfile p) => PlayerProfileModel(
-        name: p.name,
-        level: p.level,
-        xp: p.xp,
-        totalXp: p.totalXp,
-        coins: p.coins,
-        gems: p.gems,
-        streakDays: p.streakDays,
-        lastActiveDate: p.lastActiveDate,
-        longestStreak: p.longestStreak,
-        totalCorrectAnswers: p.totalCorrectAnswers,
-        totalWrongAnswers: p.totalWrongAnswers,
-        totalStagesCompleted: p.totalStagesCompleted,
-        bossesDefeated: p.bossesDefeated,
-        bestCombo: p.bestCombo,
-        perfectStages: p.perfectStages,
-        encounteredWordIds: p.encounteredWordIds,
-        stageRecords: p.stageRecords,
-        unlockedAchievementIds: p.unlockedAchievementIds,
-        questDate: p.questDate,
-        dailyCorrect: p.dailyCorrect,
-        dailyStages: p.dailyStages,
-        dailyReviews: p.dailyReviews,
-        activeAdultCompanionId: p.activeAdultCompanionId,
-        activeChildCompanionId: p.activeChildCompanionId,
-        unlockedCompanionIds: p.unlockedCompanionIds,
-        companionLevels: p.companionLevels,
-        ownedShopItemIds: p.ownedShopItemIds,
-        equippedItemsByCompanion: p.equippedItemsByCompanion,
-        claimedDailyWordDate: p.claimedDailyWordDate,
-      );
+    name: p.name,
+    level: p.level,
+    xp: p.xp,
+    totalXp: p.totalXp,
+    coins: p.coins,
+    gems: p.gems,
+    streakDays: p.streakDays,
+    lastActiveDate: p.lastActiveDate,
+    longestStreak: p.longestStreak,
+    totalCorrectAnswers: p.totalCorrectAnswers,
+    totalWrongAnswers: p.totalWrongAnswers,
+    totalStagesCompleted: p.totalStagesCompleted,
+    bossesDefeated: p.bossesDefeated,
+    bestCombo: p.bestCombo,
+    perfectStages: p.perfectStages,
+    encounteredWordIds: p.encounteredWordIds,
+    stageRecords: p.stageRecords,
+    unlockedAchievementIds: p.unlockedAchievementIds,
+    questDate: p.questDate,
+    dailyCorrect: p.dailyCorrect,
+    dailyStages: p.dailyStages,
+    dailyReviews: p.dailyReviews,
+    activeAdultCompanionId: p.activeAdultCompanionId,
+    activeChildCompanionId: p.activeChildCompanionId,
+    unlockedCompanionIds: p.unlockedCompanionIds,
+    companionLevels: p.companionLevels,
+    ownedShopItemIds: p.ownedShopItemIds,
+    equippedItemsByCompanion: p.equippedItemsByCompanion,
+    claimedDailyWordDate: p.claimedDailyWordDate,
+  );
 
   factory PlayerProfileModel.fromJson(Map<String, dynamic> json) {
     final recordsJson = (json['stageRecords'] as Map<String, dynamic>? ?? {});
@@ -111,18 +111,40 @@ class PlayerProfileModel extends PlayerProfile {
       records[k] = StageRecordModel.fromJson(v as Map<String, dynamic>);
     });
     final levelsRaw = json['companionLevels'] as Map<String, dynamic>? ?? {};
+    final activeStored = CompanionCatalog.resolveId(
+      json['activeAdultCompanionId'] as String?,
+    );
+    final storedLevels = [
+      (levelsRaw[CompanionCatalog.progressionKey] as num?)?.toInt(),
+      (levelsRaw[activeStored] as num?)?.toInt(),
+      (levelsRaw['knight_lyra'] as num?)?.toInt(),
+    ].whereType<int>().toList();
+    final sharedLevel = storedLevels.isEmpty
+        ? 1
+        : storedLevels.reduce((a, b) => a > b ? a : b);
     final companionLevels = <String, int>{
-      CompanionCatalog.defaultAdultId: 1,
-      CompanionCatalog.defaultChildId: 1,
-      for (final e in levelsRaw.entries) e.key: (e.value as num).toInt(),
+      CompanionCatalog.progressionKey: sharedLevel,
     };
-    final equippedRaw = json['equippedItemsByCompanion'] as Map<String, dynamic>? ?? {};
+
+    final equippedRaw =
+        json['equippedItemsByCompanion'] as Map<String, dynamic>? ?? {};
+    Map<String, String> parseEquipped(Object? key) {
+      final raw = key == null ? null : equippedRaw[key];
+      if (raw is! Map<String, dynamic>) return const {};
+      return raw.map((sk, sv) => MapEntry(sk, sv.toString()));
+    }
+
+    // Migrates legacy per-gender gear into one shared avatar gear set.
     final equipped = <String, Map<String, String>>{
-      for (final e in equippedRaw.entries)
-        e.key: (e.value as Map<String, dynamic>).map((sk, sv) => MapEntry(sk, sv.toString())),
+      CompanionCatalog.progressionKey: {
+        ...parseEquipped(activeStored),
+        ...parseEquipped(CompanionCatalog.progressionKey),
+      },
     };
     final unlockedCompanions =
-        (json['unlockedCompanionIds'] as List<dynamic>? ?? []).cast<String>().toSet()
+        (json['unlockedCompanionIds'] as List<dynamic>? ?? [])
+            .cast<String>()
+            .toSet()
           ..add(CompanionCatalog.defaultAdultId)
           ..add(CompanionCatalog.defaultChildId);
 
@@ -142,52 +164,67 @@ class PlayerProfileModel extends PlayerProfile {
       bossesDefeated: json['bossesDefeated'] as int? ?? 0,
       bestCombo: json['bestCombo'] as int? ?? 0,
       perfectStages: json['perfectStages'] as int? ?? 0,
-      encounteredWordIds: (json['encounteredWordIds'] as List<dynamic>? ?? []).cast<String>().toSet(),
+      encounteredWordIds: (json['encounteredWordIds'] as List<dynamic>? ?? [])
+          .cast<String>()
+          .toSet(),
       stageRecords: records,
-      unlockedAchievementIds: (json['unlockedAchievementIds'] as List<dynamic>? ?? []).cast<String>().toSet(),
+      unlockedAchievementIds:
+          (json['unlockedAchievementIds'] as List<dynamic>? ?? [])
+              .cast<String>()
+              .toSet(),
       questDate: json['questDate'] as String?,
       dailyCorrect: json['dailyCorrect'] as int? ?? 0,
       dailyStages: json['dailyStages'] as int? ?? 0,
       dailyReviews: json['dailyReviews'] as int? ?? 0,
-      activeAdultCompanionId: json['activeAdultCompanionId'] as String? ?? CompanionCatalog.defaultAdultId,
-      activeChildCompanionId: json['activeChildCompanionId'] as String? ?? CompanionCatalog.defaultChildId,
+      activeAdultCompanionId: CompanionCatalog.resolveId(
+        json['activeAdultCompanionId'] as String? ??
+            CompanionCatalog.defaultAdultId,
+      ),
+      activeChildCompanionId: CompanionCatalog.resolveId(
+        json['activeChildCompanionId'] as String? ??
+            CompanionCatalog.defaultChildId,
+      ),
       unlockedCompanionIds: unlockedCompanions,
       companionLevels: companionLevels,
-      ownedShopItemIds: (json['ownedShopItemIds'] as List<dynamic>? ?? []).cast<String>().toSet(),
+      ownedShopItemIds: (json['ownedShopItemIds'] as List<dynamic>? ?? [])
+          .cast<String>()
+          .toSet(),
       equippedItemsByCompanion: equipped,
       claimedDailyWordDate: json['claimedDailyWordDate'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'level': level,
-        'xp': xp,
-        'totalXp': totalXp,
-        'coins': coins,
-        'gems': gems,
-        'streakDays': streakDays,
-        'lastActiveDate': lastActiveDate,
-        'longestStreak': longestStreak,
-        'totalCorrectAnswers': totalCorrectAnswers,
-        'totalWrongAnswers': totalWrongAnswers,
-        'totalStagesCompleted': totalStagesCompleted,
-        'bossesDefeated': bossesDefeated,
-        'bestCombo': bestCombo,
-        'perfectStages': perfectStages,
-        'encounteredWordIds': encounteredWordIds.toList(),
-        'stageRecords': stageRecords.map((k, v) => MapEntry(k, StageRecordModel.fromEntity(v).toJson())),
-        'unlockedAchievementIds': unlockedAchievementIds.toList(),
-        'questDate': questDate,
-        'dailyCorrect': dailyCorrect,
-        'dailyStages': dailyStages,
-        'dailyReviews': dailyReviews,
-        'activeAdultCompanionId': activeAdultCompanionId,
-        'activeChildCompanionId': activeChildCompanionId,
-        'unlockedCompanionIds': unlockedCompanionIds.toList(),
-        'companionLevels': companionLevels,
-        'ownedShopItemIds': ownedShopItemIds.toList(),
-        'equippedItemsByCompanion': equippedItemsByCompanion,
-        'claimedDailyWordDate': claimedDailyWordDate,
-      };
+    'name': name,
+    'level': level,
+    'xp': xp,
+    'totalXp': totalXp,
+    'coins': coins,
+    'gems': gems,
+    'streakDays': streakDays,
+    'lastActiveDate': lastActiveDate,
+    'longestStreak': longestStreak,
+    'totalCorrectAnswers': totalCorrectAnswers,
+    'totalWrongAnswers': totalWrongAnswers,
+    'totalStagesCompleted': totalStagesCompleted,
+    'bossesDefeated': bossesDefeated,
+    'bestCombo': bestCombo,
+    'perfectStages': perfectStages,
+    'encounteredWordIds': encounteredWordIds.toList(),
+    'stageRecords': stageRecords.map(
+      (k, v) => MapEntry(k, StageRecordModel.fromEntity(v).toJson()),
+    ),
+    'unlockedAchievementIds': unlockedAchievementIds.toList(),
+    'questDate': questDate,
+    'dailyCorrect': dailyCorrect,
+    'dailyStages': dailyStages,
+    'dailyReviews': dailyReviews,
+    'activeAdultCompanionId': activeAdultCompanionId,
+    'activeChildCompanionId': activeChildCompanionId,
+    'unlockedCompanionIds': unlockedCompanionIds.toList(),
+    'companionLevels': companionLevels,
+    'ownedShopItemIds': ownedShopItemIds.toList(),
+    'equippedItemsByCompanion': equippedItemsByCompanion,
+    'claimedDailyWordDate': claimedDailyWordDate,
+  };
 }

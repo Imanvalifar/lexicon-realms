@@ -1,12 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 
-import '../painters/animal_painter.dart';
-import '../painters/knight_painter.dart';
+import '../catalog/hero_visual_catalog.dart';
+import '../painters/hero_character_painter.dart';
 
-/// Animated, hardware-accelerated companion figure (Knight or Animal)
-/// that renders its current evolution tier and equipped items.
+/// Live, animated layered-SVG hero figure used on Home and inside every game.
+/// Renders independent cape/weapon/torso/head/offhand transforms, natural
+/// blinking, gaze tracking and tap reactions with equipped gear.
 class CompanionFigure extends StatefulWidget {
   const CompanionFigure({
     super.key,
@@ -15,6 +17,9 @@ class CompanionFigure extends StatefulWidget {
     this.equippedItems = const {},
     this.size = 140,
     this.animate = true,
+    this.interactive = false,
+    this.reactionTrigger = 0,
+    this.onCharacterTap,
   });
 
   final String companionId;
@@ -22,72 +27,151 @@ class CompanionFigure extends StatefulWidget {
   final Map<String, String> equippedItems;
   final double size;
   final bool animate;
+  final bool interactive;
+
+  /// Increment from a parent widget to play a reaction without a direct tap.
+  final int reactionTrigger;
+
+  /// Called when the figure is tapped. Passes local tap position and reaction kind.
+  final void Function(Offset localPosition, int reactionKind)? onCharacterTap;
 
   @override
   State<CompanionFigure> createState() => _CompanionFigureState();
 }
 
 class _CompanionFigureState extends State<CompanionFigure>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+    with TickerProviderStateMixin {
+  late final AnimationController _idle;
+  late final AnimationController _reaction;
+  final Stopwatch _stopwatch = Stopwatch();
+  Timer? _gazeTimer;
+  Offset _gaze = Offset.zero;
+  int _tapCounter = 0;
+  int _reactionKind = 0;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _idle = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2800),
+      duration: const Duration(seconds: 20),
     );
-    if (widget.animate) _controller.repeat();
+    _reaction = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 920),
+    );
+    if (widget.animate) {
+      _idle.repeat();
+      _stopwatch.start();
+    }
+    _syncParts();
   }
 
   @override
   void didUpdateWidget(covariant CompanionFigure oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.animate && !_controller.isAnimating) {
-      _controller.repeat();
-    } else if (!widget.animate && _controller.isAnimating) {
-      _controller.stop();
+    if (widget.animate && !_idle.isAnimating) {
+      _idle.repeat();
+      _stopwatch.start();
+    } else if (!widget.animate && _idle.isAnimating) {
+      _idle.stop();
+      _stopwatch.stop();
     }
+    if (widget.reactionTrigger != oldWidget.reactionTrigger) {
+      _startReaction(_reactionKind);
+    }
+    final nextSpec = _layerSpec();
+    final oldSpec = HeroVisualCatalog.resolveLayers(
+      oldWidget.companionId,
+      oldWidget.equippedItems,
+    );
+    if (oldWidget.companionId != widget.companionId ||
+        oldSpec.allPaths.join('|') != nextSpec.allPaths.join('|')) {
+      _syncParts();
+    }
+  }
+
+  HeroLayerSpec _layerSpec() =>
+      HeroVisualCatalog.resolveLayers(widget.companionId, widget.equippedItems);
+
+  Future<void> _syncParts() async {
+    final spec = _layerSpec();
+    final cached = HeroPartCache.peek(spec.allPaths);
+    if (cached.length == spec.allPaths.length) return;
+    await HeroPartCache.preload(spec.allPaths);
+    if (mounted) setState(() {});
+  }
+
+  void _startReaction(int kind) {
+    setState(() => _reactionKind = kind);
+    _reaction.forward(from: 0);
+  }
+
+  void _handleTapUp(TapUpDetails details) {
+    if (!widget.interactive) return;
+    final box = context.findRenderObject() as RenderBox?;
+    final local = details.localPosition;
+    final cx = (box?.size.width ?? widget.size) / 2;
+    final cy = (box?.size.height ?? widget.size) * 0.42;
+    final nextGaze = Offset(
+      ((local.dx - cx) / (widget.size * 0.5)).clamp(-1.0, 1.0),
+      ((local.dy - cy) / (widget.size * 0.5)).clamp(-1.0, 1.0),
+    );
+
+    final kind = _tapCounter % 3;
+    _tapCounter++;
+    _gazeTimer?.cancel();
+    _gazeTimer = Timer(const Duration(milliseconds: 1900), () {
+      if (mounted) setState(() => _gaze = Offset.zero);
+    });
+
+    setState(() => _gaze = nextGaze);
+    _startReaction(kind);
+    widget.onCharacterTap?.call(local, kind);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _gazeTimer?.cancel();
+    _idle.dispose();
+    _reaction.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final spec = CompanionCatalog.byId(widget.companionId);
-    return RepaintBoundary(
+    final figure = RepaintBoundary(
       child: SizedBox(
         width: widget.size,
         height: widget.size,
         child: AnimatedBuilder(
-          animation: _controller,
+          animation: Listenable.merge([_idle, _reaction]),
           builder: (context, _) {
-            final CustomPainter painter = spec.worldMode == WorldMode.adult
-                ? KnightPainter(
-                    companionId: spec.id,
-                    level: widget.level,
-                    equippedItems: widget.equippedItems,
-                    animValue: _controller.value,
-                    primaryColor: spec.primaryColor,
-                    secondaryColor: spec.secondaryColor,
-                  )
-                : AnimalPainter(
-                    companionId: spec.id,
-                    level: widget.level,
-                    equippedItems: widget.equippedItems,
-                    animValue: _controller.value,
-                    primaryColor: spec.primaryColor,
-                    secondaryColor: spec.secondaryColor,
-                  );
-            return CustomPaint(painter: painter);
+            final tSec = _stopwatch.elapsedMilliseconds / 1000.0;
+            return CustomPaint(
+              painter: HeroCharacterPainter(
+                parts: HeroPartCache.peek(_layerSpec().allPaths),
+                layer: _layerSpec(),
+                timeSec: widget.animate ? tSec : 0,
+                level: widget.level,
+                reactionProgress: _reaction.isAnimating ? _reaction.value : 0,
+                reactionKind: _reactionKind,
+                gaze: _gaze,
+                primaryColor: spec.primaryColor,
+                secondaryColor: spec.secondaryColor,
+              ),
+            );
           },
         ),
       ),
+    );
+
+    if (!widget.interactive) return figure;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapUp: _handleTapUp,
+      child: figure,
     );
   }
 }

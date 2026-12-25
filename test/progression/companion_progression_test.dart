@@ -23,8 +23,7 @@ class _MemoryProgressionRepo implements ProgressionRepository {
 }
 
 void main() {
-  test('Companion upgrade, unlock, and armory item purchase/equip update profile and bonuses',
-      () async {
+  test('Companion upgrade, unlock, and armory item purchase/equip update profile and bonuses', () async {
     final repo = _MemoryProgressionRepo();
     final bloc = ProgressionBloc(
       repository: repo,
@@ -39,27 +38,54 @@ void main() {
     final upgradeCost = CompanionSpec.upgradeCostCoins(1);
     bloc.add(const CompanionUpgraded(CompanionCatalog.defaultAdultId));
     await Future<void>.delayed(const Duration(milliseconds: 30));
-    expect(bloc.state.profile.companionLevel(CompanionCatalog.defaultAdultId), 2);
+    expect(
+      bloc.state.profile.companionLevel(CompanionCatalog.defaultAdultId),
+      2,
+    );
     expect(bloc.state.profile.coins, 1000 - upgradeCost);
 
     // Unlock Lady Lyra
     bloc.add(const CompanionUnlocked('knight_lyra'));
     await Future<void>.delayed(const Duration(milliseconds: 30));
-    expect(bloc.state.profile.unlockedCompanionIds.contains('knight_lyra'), isTrue);
+    expect(
+      bloc.state.profile.unlockedCompanionIds.contains('knight_lyra'),
+      isTrue,
+    );
     expect(bloc.state.profile.activeAdultCompanionId, 'knight_lyra');
 
     // Purchase & equip Sunfire Greatsword
-    bloc.add(const ShopItemPurchasedOrEquipped(
-      companionId: 'knight_lyra',
-      itemId: 'armory_sunfire_blade',
-    ));
+    bloc.add(
+      const ShopItemPurchasedOrEquipped(
+        companionId: 'knight_lyra',
+        itemId: 'armory_sunfire_blade',
+      ),
+    );
     await Future<void>.delayed(const Duration(milliseconds: 30));
-    expect(bloc.state.profile.ownedShopItemIds.contains('armory_sunfire_blade'), isTrue);
     expect(
-      bloc.state.profile.equippedItemsFor('knight_lyra')[CompanionItemSlot.weaponOrToy.storageKey],
+      bloc.state.profile.ownedShopItemIds.contains('armory_sunfire_blade'),
+      isTrue,
+    );
+    expect(
+      bloc.state.profile.equippedItemsFor(
+        'knight_lyra',
+      )[CompanionItemSlot.weaponOrToy.storageKey],
       'armory_sunfire_blade',
     );
-    expect(bloc.state.profile.totalXpBonusPercent(WorldMode.adult), greaterThan(12));
+    expect(
+      bloc.state.profile.totalXpBonusPercent(WorldMode.adult),
+      greaterThan(12),
+    );
+    // Gender is cosmetic: both avatars share the same level and equipped gear.
+    expect(
+      bloc.state.profile.companionLevel('knight_aldric'),
+      bloc.state.profile.companionLevel('knight_lyra'),
+    );
+    expect(
+      bloc.state.profile.equippedItemsFor(
+        'knight_aldric',
+      )[CompanionItemSlot.weaponOrToy.storageKey],
+      'armory_sunfire_blade',
+    );
 
     await bloc.close();
   });

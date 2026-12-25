@@ -57,6 +57,9 @@ flutter:
     - assets/images/game_elements/rewards/
     - assets/images/game_elements/props/
     - assets/images/game_elements/characters/
+    - assets/images/companions/
+    - assets/images/companions/icons/
+    - assets/images/enemies/
 
   fonts:
     - family: Fredoka

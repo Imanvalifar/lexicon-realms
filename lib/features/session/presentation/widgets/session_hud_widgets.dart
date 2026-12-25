@@ -6,7 +6,10 @@ import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/utils/persian_text.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -19,6 +22,7 @@ class SessionTopBar extends StatelessWidget {
     required this.title,
     required this.onPause,
     this.compact = false,
+    this.playerProfile,
   });
 
   final GameSessionState state;
@@ -26,9 +30,13 @@ class SessionTopBar extends StatelessWidget {
   final String title;
   final VoidCallback onPause;
   final bool compact;
+  final PlayerProfile? playerProfile;
 
   @override
   Widget build(BuildContext context) {
+    final heroId = CompanionCatalog.resolveId(
+      playerProfile?.activeAdultCompanionId,
+    );
     return SizedBox(
       height: compact ? 50 : 58,
       child: Row(
@@ -90,11 +98,7 @@ class SessionTopBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    mode.icon,
-                    color: mode.accentColor,
-                    size: compact ? 18 : 22,
-                  ),
+                  HeroBustAvatar(companionId: heroId, size: compact ? 34 : 40),
                   SizedBox(width: compact ? 5 : 8),
                   Flexible(
                     child: Text(

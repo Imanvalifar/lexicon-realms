@@ -5,6 +5,8 @@ import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
@@ -121,23 +123,35 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 onSubmitted: (value) =>
                     progression.add(PlayerNameChanged(value)),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
+              const _HeroGenderPicker(),
+              const SizedBox(height: 12),
               _WorldModePicker(
                 value: settings.worldMode,
                 onChanged: settingsCubit.selectWorld,
               ),
               const SizedBox(height: 10),
               ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 tileColor: palette.bgElevated.withValues(alpha: 0.7),
                 leading: Icon(Icons.school_rounded, color: palette.gold),
                 title: Text(
                   'English Level: ${settings.userCefrLevel}',
-                  style: TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w800, color: palette.textPrimary),
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    color: palette.textPrimary,
+                  ),
                 ),
                 subtitle: Text(
                   'Tap to retake placement exam',
-                  style: TextStyle(fontFamily: 'Nunito', fontSize: 12, color: palette.textSecondary),
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 12,
+                    color: palette.textSecondary,
+                  ),
                 ),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                 onTap: () {
@@ -189,6 +203,197 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   progression.add(PlayerNameChanged(_nameController.text));
                   Navigator.of(context).pop();
                 },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Character gender selector placed directly below the player name.
+/// Switching gender switches the active hero's look across Home, Armory and
+/// every game while keeping the player's own name and progress.
+class _HeroGenderPicker extends StatelessWidget {
+  const _HeroGenderPicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.worldPalette;
+    final activeId = context.select(
+      (ProgressionBloc b) => b.state.profile.activeAdultCompanionId,
+    );
+    final selected = CompanionCatalog.resolveId(activeId);
+    final progression = context.read<ProgressionBloc>();
+
+    return Material(
+      color: palette.bgElevated.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.person_rounded, color: palette.accent, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Character Gender',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: palette.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _GenderOption(
+                    label: CompanionCatalog.genderLabelFor(
+                      CompanionCatalog.defaultAdultId,
+                    ),
+                    subtitle: CompanionCatalog.byId(
+                      CompanionCatalog.defaultAdultId,
+                    ).title,
+                    companionId: CompanionCatalog.defaultAdultId,
+                    selected: selected == CompanionCatalog.defaultAdultId,
+                    accent: palette.accent,
+                    onTap: () => progression.add(
+                      const CompanionSelected(CompanionCatalog.defaultAdultId),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _GenderOption(
+                    label: CompanionCatalog.genderLabelFor(
+                      CompanionCatalog.defaultChildId,
+                    ),
+                    subtitle: CompanionCatalog.byId(
+                      CompanionCatalog.defaultChildId,
+                    ).title,
+                    companionId: CompanionCatalog.defaultChildId,
+                    selected: selected == CompanionCatalog.defaultChildId,
+                    accent: palette.gold,
+                    onTap: () => progression.add(
+                      const CompanionSelected(CompanionCatalog.defaultChildId),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GenderOption extends StatelessWidget {
+  const _GenderOption({
+    required this.label,
+    required this.subtitle,
+    required this.companionId,
+    required this.selected,
+    required this.accent,
+    required this.onTap,
+  });
+
+  final String label;
+  final String subtitle;
+  final String companionId;
+  final bool selected;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.worldPalette;
+    return Material(
+      color: selected ? accent.withValues(alpha: 0.16) : Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: selected ? accent : palette.borderSubtle,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  HeroBustAvatar(
+                    companionId: companionId,
+                    size: 46,
+                    borderColor: selected
+                        ? accent
+                        : accent.withValues(alpha: 0.45),
+                  ),
+                  if (selected)
+                    Positioned(
+                      right: -3,
+                      bottom: -3,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: accent,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: palette.bgSurface,
+                            width: 2,
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.check_rounded,
+                          size: 12,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? accent : palette.textPrimary,
+                ),
+              ),
+              Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  color: palette.textSecondary,
+                ),
               ),
             ],
           ),

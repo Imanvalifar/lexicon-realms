@@ -163,8 +163,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
       generator: sl(),
     ),
   );
-  sl.registerFactoryParam<GameSessionBloc, SessionConfig, void>(
-    (config, _) => GameSessionBloc(
+  sl.registerFactoryParam<GameSessionBloc, SessionConfig, int?>(
+    (config, playerLevel) => GameSessionBloc(
+      playerLevel: playerLevel ?? 1,
       config: config,
       challengeFactory: sl(),
       loadCurriculum: sl(),

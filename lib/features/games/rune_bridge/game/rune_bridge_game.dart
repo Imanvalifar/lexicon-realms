@@ -12,6 +12,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -29,14 +30,16 @@ class RuneBridgeGame extends FlameGame {
     AppLocalizations? l10n,
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
-  })  : layout = layout ?? GameLayout.landscape(),
-        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
-        super(
-          camera: CameraComponent.withFixedResolution(
-            width: (layout ?? GameLayout.landscape()).width,
-            height: (layout ?? GameLayout.landscape()).height,
-          ),
-        );
+    PlayerProfile? playerProfile,
+  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+       layout = layout ?? GameLayout.landscape(),
+       _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
+       super(
+         camera: CameraComponent.withFixedResolution(
+           width: (layout ?? GameLayout.landscape()).width,
+           height: (layout ?? GameLayout.landscape()).height,
+         ),
+       );
 
   final GameSessionBloc sessionBloc;
   final AudioService audioService;
@@ -44,6 +47,7 @@ class RuneBridgeGame extends FlameGame {
   final AppLocalizations _l10n;
   final GameLayout layout;
   final WorldMode worldMode;
+  final PlayerProfile playerProfile;
 
   late final ParticlePoolComponent particles;
   late final HeroRunner hero;
@@ -63,7 +67,8 @@ class RuneBridgeGame extends FlameGame {
       layout.hudBottomY + layout.playHeight * (layout.isPortrait ? 0.36 : 0.40);
 
   double get heroStartX => layout.isPortrait ? 52.0 : layout.padX * 0.65;
-  double get heroEndX => size.x - (layout.isPortrait ? 52.0 : layout.padX * 0.65);
+  double get heroEndX =>
+      size.x - (layout.isPortrait ? 52.0 : layout.padX * 0.65);
   double get bridgeStartX => layout.isPortrait ? 104.0 : size.x * 0.16;
   double get bridgeEndX => layout.isPortrait ? size.x - 104.0 : size.x * 0.84;
 
@@ -73,10 +78,18 @@ class RuneBridgeGame extends FlameGame {
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.sky, layout: layout, worldMode: worldMode, priority: -1000));
+    await world.add(
+      WorldBackdrop(
+        style: BackdropStyle.sky,
+        layout: layout,
+        worldMode: worldMode,
+        priority: -1000,
+      ),
+    );
     scenery = BridgeScenery(game: this)..priority = -500;
     particles = ParticlePoolComponent();
-    hero = HeroRunner()..position = Vector2(heroStartX, bridgeY + 40);
+    hero = HeroRunner(profile: playerProfile, worldMode: worldMode)
+      ..position = Vector2(heroStartX, bridgeY + 40);
     await world.addAll([scenery, particles, hero]);
   }
 
@@ -86,7 +99,8 @@ class RuneBridgeGame extends FlameGame {
     _time += dt;
 
     final state = sessionBloc.state;
-    if (state.phase == SessionPhase.playing && _loadedIndex != state.currentIndex) {
+    if (state.phase == SessionPhase.playing &&
+        _loadedIndex != state.currentIndex) {
       _setupChallenge(state.currentChallenge);
     }
 
@@ -99,7 +113,12 @@ class RuneBridgeGame extends FlameGame {
       if (hero.position.x >= heroEndX) {
         hero.position.x = heroEndX;
         hero.isWalking = false;
-        particles.burst(Vector2(heroEndX, bridgeY - 36), color: GamePalette.gold, count: 40, speed: 380);
+        particles.burst(
+          Vector2(heroEndX, bridgeY - 36),
+          color: GamePalette.gold,
+          count: 40,
+          speed: 380,
+        );
       } else {
         particles.burst(
           hero.position - Vector2(0, 30),
@@ -109,7 +128,9 @@ class RuneBridgeGame extends FlameGame {
           gravity: 20,
         );
       }
-    } else if (state.phase == SessionPhase.playing && !bridgeConfirmed && hero.position.x != heroStartX) {
+    } else if (state.phase == SessionPhase.playing &&
+        !bridgeConfirmed &&
+        hero.position.x != heroStartX) {
       hero.position = Vector2(heroStartX, bridgeY + 40);
     }
   }
@@ -127,14 +148,19 @@ class RuneBridgeGame extends FlameGame {
     if (count == 0) return;
 
     final fontSize = count >= 11 ? 17.0 : (count >= 9 ? 20.0 : 23.0);
-    final baseWidths = [for (final t in tokens) WordRune.measureTileWidth(t, fontSize)];
+    final baseWidths = [
+      for (final t in tokens) WordRune.measureTileWidth(t, fontSize),
+    ];
     const gap = 10.0;
-    var totalWidth = baseWidths.fold<double>(0, (a, b) => a + b) + gap * (count - 1);
+    var totalWidth =
+        baseWidths.fold<double>(0, (a, b) => a + b) + gap * (count - 1);
 
     final bridgeStart = bridgeStartX;
     final bridgeEnd = bridgeEndX;
     final maxBridgeWidth = bridgeEnd - bridgeStart;
-    final bridgeScale = totalWidth > maxBridgeWidth ? maxBridgeWidth / totalWidth : 1.0;
+    final bridgeScale = totalWidth > maxBridgeWidth
+        ? maxBridgeWidth / totalWidth
+        : 1.0;
     totalWidth *= bridgeScale;
 
     var cursor = bridgeStart + (maxBridgeWidth - totalWidth) / 2;
@@ -149,7 +175,13 @@ class RuneBridgeGame extends FlameGame {
     final optionWords = [...challenge.options];
     final temp = <WordRune>[];
     for (var i = 0; i < optionWords.length; i++) {
-      temp.add(WordRune(position: Vector2.zero(), word: optionWords[i], fontSize: fontSize)..bankOrder = i);
+      temp.add(
+        WordRune(
+          position: Vector2.zero(),
+          word: optionWords[i],
+          fontSize: fontSize,
+        )..bankOrder = i,
+      );
     }
     _layoutBank(temp, fontSize);
 
@@ -173,8 +205,12 @@ class RuneBridgeGame extends FlameGame {
     const gap = 12.0;
     for (var r = 0; r < rows.length; r++) {
       final row = rows[r];
-      final naturalWidths = [for (final w in row) WordRune.measureTileWidth(w.word, fontSize)];
-      final naturalTotal = naturalWidths.fold<double>(0, (a, b) => a + b) + gap * (row.length - 1);
+      final naturalWidths = [
+        for (final w in row) WordRune.measureTileWidth(w.word, fontSize),
+      ];
+      final naturalTotal =
+          naturalWidths.fold<double>(0, (a, b) => a + b) +
+          gap * (row.length - 1);
       final maxBankWidth = size.x - 120;
       final s = naturalTotal > maxBankWidth ? maxBankWidth / naturalTotal : 1.0;
       final scaledTotal = naturalTotal * s;
@@ -204,7 +240,11 @@ class RuneBridgeGame extends FlameGame {
   }
 
   void onRuneTapped(WordRune rune) {
-    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed || rune.falling) return;
+    if (sessionBloc.state.phase != SessionPhase.playing ||
+        bridgeConfirmed ||
+        rune.falling) {
+      return;
+    }
     audioService.playSfx(SoundEffect.bridge, volume: 0.65);
 
     if (!rune.isPlaced) {
@@ -216,7 +256,12 @@ class RuneBridgeGame extends FlameGame {
       final slotScale = (_slotWidths[emptyIndex] / naturalW).clamp(0.5, 1.0);
       rune.scale.setAll(slotScale);
       rune.targetPosition.setFrom(_slotCenters[emptyIndex]);
-      particles.burst(_slotCenters[emptyIndex], color: GamePalette.cyan, count: 8, speed: 140);
+      particles.burst(
+        _slotCenters[emptyIndex],
+        color: GamePalette.cyan,
+        count: 8,
+        speed: 140,
+      );
     } else {
       final idx = _placed.indexOf(rune);
       if (idx >= 0) _placed[idx] = null;
@@ -243,7 +288,10 @@ class RuneBridgeGame extends FlameGame {
       ..addAll(List.filled(_slotCenters.length - nonNull.length, null));
     for (var i = 0; i < nonNull.length; i++) {
       nonNull[i].targetPosition.setFrom(_slotCenters[i]);
-      final naturalW = WordRune.measureTileWidth(nonNull[i].word, nonNull[i].fontSize);
+      final naturalW = WordRune.measureTileWidth(
+        nonNull[i].word,
+        nonNull[i].fontSize,
+      );
       final slotScale = (_slotWidths[i] / naturalW).clamp(0.55, 1.0);
       nonNull[i].scale.setAll(slotScale);
     }
@@ -253,7 +301,8 @@ class RuneBridgeGame extends FlameGame {
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null) return;
     final built = _placed.map((r) => r!.word).join(' ');
-    final isCorrect = built.toLowerCase() == challenge.correctAnswer.toLowerCase();
+    final isCorrect =
+        built.toLowerCase() == challenge.correctAnswer.toLowerCase();
 
     if (isCorrect) {
       bridgeConfirmed = true;
@@ -261,7 +310,13 @@ class RuneBridgeGame extends FlameGame {
       audioService.playSfx(SoundEffect.correct, volume: 0.95);
       unawaited(speechService.speak(challenge.correctAnswer));
       for (final c in _slotCenters) {
-        particles.burst(c, color: GamePalette.emerald, secondaryColor: GamePalette.cyan, count: 14, speed: 240);
+        particles.burst(
+          c,
+          color: GamePalette.emerald,
+          secondaryColor: GamePalette.cyan,
+          count: 14,
+          speed: 240,
+        );
       }
       world.add(
         FloatingLabel(
@@ -277,7 +332,12 @@ class RuneBridgeGame extends FlameGame {
       for (final r in _placed.whereType<WordRune>()) {
         r.startFalling();
       }
-      particles.burst(Vector2(size.x / 2, bridgeY), color: GamePalette.coral, count: 36, speed: 360);
+      particles.burst(
+        Vector2(size.x / 2, bridgeY),
+        color: GamePalette.coral,
+        count: 36,
+        speed: 360,
+      );
       world.add(
         FloatingLabel(
           position: Vector2(size.x / 2, bridgeY - 90),
@@ -291,7 +351,9 @@ class RuneBridgeGame extends FlameGame {
   }
 
   void clearAllPlaced() {
-    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) return;
+    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) {
+      return;
+    }
     for (final r in _placed.whereType<WordRune>()) {
       r.isPlaced = false;
       r.scale.setAll(r.bankScale);
@@ -304,8 +366,11 @@ class RuneBridgeGame extends FlameGame {
   }
 
   void useHint() {
-    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) return;
-    final target = sessionBloc.state.currentChallenge?.correctAnswer.split(' ') ?? [];
+    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) {
+      return;
+    }
+    final target =
+        sessionBloc.state.currentChallenge?.correctAnswer.split(' ') ?? [];
     for (var i = 0; i < target.length; i++) {
       final placedWord = i < _placed.length ? _placed[i]?.word : null;
       if (placedWord?.toLowerCase() != target[i].toLowerCase()) {
@@ -319,7 +384,9 @@ class RuneBridgeGame extends FlameGame {
           return useHint();
         }
         for (final r in _bankRunes) {
-          if (!r.isPlaced && !r.falling && r.word.toLowerCase() == target[i].toLowerCase()) {
+          if (!r.isPlaced &&
+              !r.falling &&
+              r.word.toLowerCase() == target[i].toLowerCase()) {
             sessionBloc.add(const HintUsed());
             onRuneTapped(r);
             return;
@@ -389,7 +456,10 @@ class BridgeScenery extends Component {
 
     // Emerald turf caps
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, deckY - 6, leftEdge + 2, 14), const Radius.circular(7)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, deckY - 6, leftEdge + 2, 14),
+        const Radius.circular(7),
+      ),
       Paint()..color = const Color(0xFF10B981),
     );
     canvas.drawRRect(
@@ -402,7 +472,11 @@ class BridgeScenery extends Component {
 
     // Circular glowing portal on right cliff (true aspect ratio)
     final portalCenter = Offset(game.heroEndX, deckY - 68);
-    canvas.drawCircle(portalCenter, 58, Paint()..color = const Color(0xFF22D3EE).withValues(alpha: 0.14));
+    canvas.drawCircle(
+      portalCenter,
+      58,
+      Paint()..color = const Color(0xFF22D3EE).withValues(alpha: 0.14),
+    );
     canvas.drawCircle(
       portalCenter,
       40 + math.sin(game._time * 3) * 3,
@@ -427,7 +501,8 @@ class BridgeScenery extends Component {
       final first = game._slotCenters.first;
       final last = game._slotCenters.last;
       final ropePaint = Paint()
-        ..color = const Color(0xFF94A3B8).withValues(alpha: game.bridgeConfirmed ? 0.8 : 0.35)
+        ..color = const Color(0xFF94A3B8)
+            .withValues(alpha: game.bridgeConfirmed ? 0.8 : 0.35)
         ..strokeWidth = 3;
       canvas.drawLine(
         Offset(first.x - 36, bridgeY + 38),
@@ -441,7 +516,11 @@ class BridgeScenery extends Component {
       final slotW = game._slotWidths[i];
       if (!game.bridgeConfirmed) {
         final r = RRect.fromRectAndRadius(
-          Rect.fromCenter(center: Offset(c.x, bridgeY), width: slotW - 2, height: WordRune.tileHeight),
+          Rect.fromCenter(
+            center: Offset(c.x, bridgeY),
+            width: slotW - 2,
+            height: WordRune.tileHeight,
+          ),
           const Radius.circular(14),
         );
         canvas.drawRRect(
@@ -454,7 +533,11 @@ class BridgeScenery extends Component {
       } else {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset(c.x, bridgeY + 32), width: slotW - 4, height: 6),
+            Rect.fromCenter(
+              center: Offset(c.x, bridgeY + 32),
+              width: slotW - 4,
+              height: 6,
+            ),
             const Radius.circular(3),
           ),
           Paint()..color = const Color(0xFF34D399).withValues(alpha: 0.65),

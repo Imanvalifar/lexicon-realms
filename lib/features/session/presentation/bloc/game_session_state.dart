@@ -6,15 +6,7 @@ import 'package:lexicon_realms/features/session/domain/entities/session_result.d
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
 
 /// Finite State Machine phases for every game session.
-enum SessionPhase {
-  loading,
-  countdown,
-  playing,
-  feedback,
-  paused,
-  won,
-  lost,
-}
+enum SessionPhase { loading, countdown, playing, feedback, paused, won, lost }
 
 class GameSessionState extends Equatable {
   const GameSessionState({
@@ -41,7 +33,10 @@ class GameSessionState extends Equatable {
     required this.startedAt,
   });
 
-  factory GameSessionState.initial(SessionConfig config) {
+  factory GameSessionState.initial(
+    SessionConfig config, {
+    DifficultyProfile? initialDifficulty,
+  }) {
     return GameSessionState(
       config: config,
       phase: SessionPhase.loading,
@@ -59,7 +54,7 @@ class GameSessionState extends Equatable {
       feedbackIsCorrect: null,
       lastPoints: 0,
       feedbackMessage: '',
-      difficulty: DifficultyProfile.normal(),
+      difficulty: initialDifficulty ?? DifficultyProfile.normal(),
       encounteredWordIds: const [],
       reviewedWordQualities: const {},
       mistakes: const [],
@@ -103,7 +98,8 @@ class GameSessionState extends Equatable {
   }
 
   /// Remaining boss HP ratio (for bossBattle mode) from 1.0 down to 0.0.
-  double get bossHpRatio => (1 - correctCount / config.goalCount).clamp(0.0, 1.0);
+  double get bossHpRatio =>
+      (1 - correctCount / config.goalCount).clamp(0.0, 1.0);
 
   GameSessionState copyWith({
     SessionPhase? phase,
@@ -142,12 +138,15 @@ class GameSessionState extends Equatable {
       wrongCount: wrongCount ?? this.wrongCount,
       consecutiveMisses: consecutiveMisses ?? this.consecutiveMisses,
       hintsUsed: hintsUsed ?? this.hintsUsed,
-      feedbackIsCorrect: clearFeedback ? null : (feedbackIsCorrect ?? this.feedbackIsCorrect),
+      feedbackIsCorrect: clearFeedback
+          ? null
+          : (feedbackIsCorrect ?? this.feedbackIsCorrect),
       lastPoints: lastPoints ?? this.lastPoints,
       feedbackMessage: feedbackMessage ?? this.feedbackMessage,
       difficulty: difficulty ?? this.difficulty,
       encounteredWordIds: encounteredWordIds ?? this.encounteredWordIds,
-      reviewedWordQualities: reviewedWordQualities ?? this.reviewedWordQualities,
+      reviewedWordQualities:
+          reviewedWordQualities ?? this.reviewedWordQualities,
       mistakes: mistakes ?? this.mistakes,
       startedAt: startedAt ?? this.startedAt,
     );
@@ -181,26 +180,26 @@ class GameSessionState extends Equatable {
 
   @override
   List<Object?> get props => [
-        config,
-        phase,
-        challenges,
-        currentIndex,
-        score,
-        combo,
-        maxCombo,
-        multiplier,
-        hearts,
-        correctCount,
-        wrongCount,
-        consecutiveMisses,
-        hintsUsed,
-        feedbackIsCorrect,
-        lastPoints,
-        feedbackMessage,
-        difficulty,
-        encounteredWordIds,
-        reviewedWordQualities,
-        mistakes,
-        startedAt,
-      ];
+    config,
+    phase,
+    challenges,
+    currentIndex,
+    score,
+    combo,
+    maxCombo,
+    multiplier,
+    hearts,
+    correctCount,
+    wrongCount,
+    consecutiveMisses,
+    hintsUsed,
+    feedbackIsCorrect,
+    lastPoints,
+    feedbackMessage,
+    difficulty,
+    encounteredWordIds,
+    reviewedWordQualities,
+    mistakes,
+    startedAt,
+  ];
 }

@@ -94,7 +94,7 @@ class CompanionShowcaseCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      spec.name,
+                      profile.name,
                       style: TextStyle(
                         fontFamily: 'Fredoka',
                         fontSize: 24,

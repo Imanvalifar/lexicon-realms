@@ -11,9 +11,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ProgressionBloc({
     required ProgressionRepository repository,
     required ProgressionDomainService domainService,
-  })  : _repository = repository,
-        _domainService = domainService,
-        super(ProgressionState.initial()) {
+  }) : _repository = repository,
+       _domainService = domainService,
+       super(ProgressionState.initial()) {
     on<ProgressionStarted>(_onStarted);
     on<ProgressionSessionCompleted>(_onSessionCompleted);
     on<ProgressionOutcomeConsumed>(_onOutcomeConsumed);
@@ -22,13 +22,17 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     on<CompanionUnlocked>(_onCompanionUnlocked);
     on<CompanionUpgraded>(_onCompanionUpgraded);
     on<ShopItemPurchasedOrEquipped>(_onShopItemPurchasedOrEquipped);
+    on<CompanionSlotOverridden>(_onCompanionSlotOverridden);
     on<DailyWordStudied>(_onDailyWordStudied);
   }
 
   final ProgressionRepository _repository;
   final ProgressionDomainService _domainService;
 
-  Future<void> _onStarted(ProgressionStarted event, Emitter<ProgressionState> emit) async {
+  Future<void> _onStarted(
+    ProgressionStarted event,
+    Emitter<ProgressionState> emit,
+  ) async {
     emit(state.copyWith(status: ProgressionStatus.loading));
     final result = await _repository.loadProfile();
     final loaded = result.dataOrNull ?? state.profile;
@@ -36,74 +40,99 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     if (reconciled.coinsGained > 0) {
       await _repository.saveProfile(reconciled.profile);
     }
-    emit(ProgressionState(
-      profile: reconciled.profile,
-      status: ProgressionStatus.ready,
-    ));
+    emit(
+      ProgressionState(
+        profile: reconciled.profile,
+        status: ProgressionStatus.ready,
+      ),
+    );
   }
 
   Future<void> _onSessionCompleted(
     ProgressionSessionCompleted event,
     Emitter<ProgressionState> emit,
   ) async {
-    final update = _domainService.applySessionReward(state.profile, event.input);
+    final update = _domainService.applySessionReward(
+      state.profile,
+      event.input,
+    );
     await _repository.saveProfile(update.profile);
-    emit(ProgressionState(
-      profile: update.profile,
-      status: ProgressionStatus.ready,
-      lastUpdateResult: update,
-    ));
+    emit(
+      ProgressionState(
+        profile: update.profile,
+        status: ProgressionStatus.ready,
+        lastUpdateResult: update,
+      ),
+    );
   }
 
-  void _onOutcomeConsumed(ProgressionOutcomeConsumed event, Emitter<ProgressionState> emit) {
+  void _onOutcomeConsumed(
+    ProgressionOutcomeConsumed event,
+    Emitter<ProgressionState> emit,
+  ) {
     emit(state.copyWith(clearLastUpdate: true));
   }
 
-  Future<void> _onPlayerNameChanged(PlayerNameChanged event, Emitter<ProgressionState> emit) async {
+  Future<void> _onPlayerNameChanged(
+    PlayerNameChanged event,
+    Emitter<ProgressionState> emit,
+  ) async {
     final clean = event.name.trim();
     if (clean.isEmpty) return;
-    final updated = state.profile.copyWith(name: clean.length > 20 ? clean.substring(0, 20) : clean);
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
-  }
-
-  Future<void> _onCompanionSelected(CompanionSelected event, Emitter<ProgressionState> emit) async {
-    final p = state.profile;
-    if (!p.unlockedCompanionIds.contains(event.companionId)) return;
-    final spec = CompanionCatalog.byId(event.companionId);
-    final updated = spec.worldMode.isAdult
-        ? p.copyWith(activeAdultCompanionId: event.companionId)
-        : p.copyWith(activeChildCompanionId: event.companionId);
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
-  }
-
-  Future<void> _onCompanionUnlocked(CompanionUnlocked event, Emitter<ProgressionState> emit) async {
-    final p = state.profile;
-    if (p.unlockedCompanionIds.contains(event.companionId)) return;
-    final spec = CompanionCatalog.byId(event.companionId);
-    if (p.coins < spec.unlockCostCoins) return;
-    final updatedUnlocked = {...p.unlockedCompanionIds, event.companionId};
-    final updatedLevels = {...p.companionLevels, event.companionId: 1};
-    final updated = p.copyWith(
-      coins: p.coins - spec.unlockCostCoins,
-      unlockedCompanionIds: updatedUnlocked,
-      companionLevels: updatedLevels,
-      activeAdultCompanionId: spec.worldMode.isAdult ? event.companionId : p.activeAdultCompanionId,
-      activeChildCompanionId: spec.worldMode.isChildren ? event.companionId : p.activeChildCompanionId,
+    final updated = state.profile.copyWith(
+      name: clean.length > 20 ? clean.substring(0, 20) : clean,
     );
     await _repository.saveProfile(updated);
     emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
   }
 
-  Future<void> _onCompanionUpgraded(CompanionUpgraded event, Emitter<ProgressionState> emit) async {
+  Future<void> _onCompanionSelected(
+    CompanionSelected event,
+    Emitter<ProgressionState> emit,
+  ) async {
     final p = state.profile;
-    if (!p.unlockedCompanionIds.contains(event.companionId)) return;
-    final currentLevel = p.companionLevel(event.companionId);
+    final spec = CompanionCatalog.byId(event.companionId);
+    final unlocked = {...p.unlockedCompanionIds, spec.id};
+    if (!unlocked.contains(spec.id)) return;
+    final updated = p.copyWith(
+      activeAdultCompanionId: spec.id,
+      activeChildCompanionId: spec.id,
+      unlockedCompanionIds: unlocked,
+    );
+    await _repository.saveProfile(updated);
+    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+  }
+
+  Future<void> _onCompanionUnlocked(
+    CompanionUnlocked event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final p = state.profile;
+    final spec = CompanionCatalog.byId(event.companionId);
+    final alreadyOwned = p.unlockedCompanionIds.contains(spec.id);
+    if (!alreadyOwned && p.coins < spec.unlockCostCoins) return;
+    final updated = p.copyWith(
+      coins: alreadyOwned ? p.coins : p.coins - spec.unlockCostCoins,
+      unlockedCompanionIds: {...p.unlockedCompanionIds, spec.id},
+      activeAdultCompanionId: spec.id,
+      activeChildCompanionId: spec.id,
+    );
+    await _repository.saveProfile(updated);
+    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+  }
+
+  Future<void> _onCompanionUpgraded(
+    CompanionUpgraded event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final p = state.profile;
+    const bucket = CompanionCatalog.progressionKey;
+    if (!p.unlockedCompanionIds.contains(bucket)) return;
+    final currentLevel = p.companionLevel(bucket);
     if (currentLevel >= 10) return;
     final cost = CompanionSpec.upgradeCostCoins(currentLevel);
     if (p.coins < cost) return;
-    final updatedLevels = {...p.companionLevels, event.companionId: currentLevel + 1};
+    final updatedLevels = {...p.companionLevels, bucket: currentLevel + 1};
     final updated = p.copyWith(
       coins: p.coins - cost,
       companionLevels: updatedLevels,
@@ -128,15 +157,17 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       owned.add(item.id);
     }
 
-    final currentForComp = Map<String, String>.from(p.equippedItemsFor(event.companionId));
+    const bucket = CompanionCatalog.progressionKey;
+    final currentForComp = Map<String, String>.from(p.equippedItemsFor(bucket));
     if (currentForComp[item.slot.storageKey] == item.id) {
       currentForComp.remove(item.slot.storageKey);
     } else {
       currentForComp[item.slot.storageKey] = item.id;
     }
 
-    final updatedMap = Map<String, Map<String, String>>.from(p.equippedItemsByCompanion)
-      ..[event.companionId] = currentForComp;
+    final updatedMap = Map<String, Map<String, String>>.from(
+      p.equippedItemsByCompanion,
+    )..[bucket] = currentForComp;
 
     final updated = p.copyWith(
       coins: coins,
@@ -147,7 +178,40 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
   }
 
-  Future<void> _onDailyWordStudied(DailyWordStudied event, Emitter<ProgressionState> emit) async {
+  Future<void> _onCompanionSlotOverridden(
+    CompanionSlotOverridden event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final p = state.profile;
+    if (event.itemId != null && event.itemId != 'none') {
+      final item = CompanionCatalog.itemById(event.itemId!);
+      if (item == null ||
+          item.slot.storageKey != event.slotKey ||
+          !p.ownedShopItemIds.contains(item.id)) {
+        return;
+      }
+    }
+
+    const bucket = CompanionCatalog.progressionKey;
+    final currentForComp = Map<String, String>.from(p.equippedItemsFor(bucket));
+    if (event.itemId == null) {
+      currentForComp.remove(event.slotKey);
+    } else {
+      currentForComp[event.slotKey] = event.itemId!;
+    }
+
+    final updatedMap = Map<String, Map<String, String>>.from(
+      p.equippedItemsByCompanion,
+    )..[bucket] = currentForComp;
+    final updated = p.copyWith(equippedItemsByCompanion: updatedMap);
+    await _repository.saveProfile(updated);
+    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+  }
+
+  Future<void> _onDailyWordStudied(
+    DailyWordStudied event,
+    Emitter<ProgressionState> emit,
+  ) async {
     final p = state.profile;
     if (p.claimedDailyWordDate == event.dateKey) return;
     final updated = p.copyWith(

@@ -46,7 +46,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
 
-    expect(find.text('Sir Aldric'), findsOneWidget);
+    expect(find.text('Explorer'), findsOneWidget);
     expect(find.text('Continue Adventure'), findsOneWidget);
 
     // Switch to Realms tab

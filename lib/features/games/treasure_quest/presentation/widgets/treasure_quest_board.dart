@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
+import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
@@ -25,6 +27,7 @@ class TreasureQuestBoard extends StatefulWidget {
     required this.worldMode,
     this.topClearance = 210,
     this.hintTrigger,
+    this.playerProfile,
   });
 
   final GameSessionBloc sessionBloc;
@@ -33,6 +36,7 @@ class TreasureQuestBoard extends StatefulWidget {
   final WorldMode worldMode;
   final double topClearance;
   final ValueListenable<int>? hintTrigger;
+  final PlayerProfile? playerProfile;
 
   @override
   State<TreasureQuestBoard> createState() => _TreasureQuestBoardState();
@@ -95,8 +99,9 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard>
     final isCorrect = option == challenge.correctAnswer;
     setState(() {
       _tappedIndex = index;
-      _tappedState =
-          isCorrect ? CrateRevealState.correct : CrateRevealState.wrong;
+      _tappedState = isCorrect
+          ? CrateRevealState.correct
+          : CrateRevealState.wrong;
     });
 
     widget.audioService.playSfx(
@@ -135,7 +140,12 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard>
             SafeArea(
               top: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(16, widget.topClearance + 6, 16, 18),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  widget.topClearance + 6,
+                  16,
+                  18,
+                ),
                 child: Column(
                   children: [
                     GemComboBar(combo: state.combo),
@@ -148,37 +158,61 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard>
                               ? options.length.clamp(2, 4)
                               : 2;
                           final aspect = compact ? 1.32 : 1.24;
-                          return Center(
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxWidth: compact ? 780 : 620,
-                              ),
-                              child: GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: cols,
-                                  mainAxisSpacing: 12,
-                                  crossAxisSpacing: 12,
-                                  childAspectRatio: aspect,
+                          final laneW = constraints.maxWidth < 420
+                              ? 76.0
+                              : 118.0;
+                          return Row(
+                            children: [
+                              SizedBox(
+                                width: laneW,
+                                child: Center(
+                                  child: IgnorePointer(
+                                    child: ActiveHeroPreview(
+                                      profile:
+                                          widget.playerProfile ??
+                                          PlayerProfile.initial(),
+                                      size: laneW - 4,
+                                    ),
+                                  ),
                                 ),
-                                itemCount: options.length,
-                                itemBuilder: (context, i) {
-                                  final reveal = _tappedIndex == i
-                                      ? _tappedState
-                                      : CrateRevealState.idle;
-                                  return TreasureCrateTile(
-                                    label: options[i],
-                                    index: i,
-                                    worldMode: widget.worldMode,
-                                    revealState: reveal,
-                                    isHintHighlighted: _hintIndex == i,
-                                    onTap: () => _onCrateTap(state, i, options[i]),
-                                  );
-                                },
                               ),
-                            ),
+                              Expanded(
+                                child: Center(
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxWidth: compact ? 780 : 620,
+                                    ),
+                                    child: GridView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: cols,
+                                            mainAxisSpacing: 12,
+                                            crossAxisSpacing: 12,
+                                            childAspectRatio: aspect,
+                                          ),
+                                      itemCount: options.length,
+                                      itemBuilder: (context, i) {
+                                        final reveal = _tappedIndex == i
+                                            ? _tappedState
+                                            : CrateRevealState.idle;
+                                        return TreasureCrateTile(
+                                          label: options[i],
+                                          index: i,
+                                          worldMode: widget.worldMode,
+                                          revealState: reveal,
+                                          isHintHighlighted: _hintIndex == i,
+                                          onTap: () =>
+                                              _onCrateTap(state, i, options[i]),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           );
                         },
                       ),

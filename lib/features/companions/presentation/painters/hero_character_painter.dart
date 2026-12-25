@@ -1,0 +1,586 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
+import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+
+import '../catalog/hero_visual_catalog.dart';
+
+/// In-memory synchronous lookup for already-decoded [ParsedSvg] layers so
+/// 60fps [CustomPainter] ticks never perform async work or rebuild widgets.
+class HeroPartCache {
+  HeroPartCache._();
+
+  static final Map<String, ParsedSvg> _ready = {};
+
+  static Map<String, ParsedSvg> peek(Iterable<String> paths) {
+    final result = <String, ParsedSvg>{};
+    for (final p in paths) {
+      final svg = _ready[p];
+      if (svg != null) result[p] = svg;
+    }
+    return result;
+  }
+
+  static Future<Map<String, ParsedSvg>> preload(Iterable<String> paths) async {
+    final unique = paths.toSet().toList(growable: false);
+    await Future.wait(
+      unique.map((p) async {
+        final svg = await SvgPictureCache.load(p);
+        _ready[p] = svg;
+        return svg;
+      }),
+    );
+    return Map<String, ParsedSvg>.unmodifiable(peek(paths));
+  }
+}
+
+/// Rigged layered SVG character renderer.
+///
+/// All parts share a 360x460 coordinate space. Independent transform pivots
+/// animate the cape/wings/halo, weapon arm, torso breathing, floating offhand,
+/// head tilt, eye gaze and blinking without re-generating artwork.
+class HeroCharacterPainter extends CustomPainter {
+  const HeroCharacterPainter({
+    required this.parts,
+    required this.layer,
+    required this.timeSec,
+    required this.level,
+    required this.primaryColor,
+    required this.secondaryColor,
+    this.reactionProgress = 0,
+    this.reactionKind = 0,
+    this.gaze = Offset.zero,
+    this.showPedestal = true,
+  });
+
+  final Map<String, ParsedSvg> parts;
+  final HeroLayerSpec layer;
+  final double timeSec;
+  final int level;
+  final Color primaryColor;
+  final Color secondaryColor;
+
+  /// 0 -> 1 progress of a one-shot tap reaction (0 means idle).
+  final double reactionProgress;
+
+  /// 0 = weapon flourish, 1 = joyful hop & hearts, 2 = spellcast burst.
+  final int reactionKind;
+  final Offset gaze;
+  final bool showPedestal;
+
+  static const Size _vbSize = Size(360, 460);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = math.min(
+      size.width / _vbSize.width,
+      size.height / _vbSize.height,
+    );
+    final ox = (size.width - _vbSize.width * s) / 2;
+    final oy = size.height - _vbSize.height * s;
+    final fitRect = Rect.fromLTWH(
+      ox,
+      oy,
+      _vbSize.width * s,
+      _vbSize.height * s,
+    );
+
+    final rp = reactionProgress.clamp(0.0, 1.0).toDouble();
+    final active = rp > 0 && rp < 1;
+    final pulse = active ? math.sin(math.pi * rp) : 0.0;
+    final hop = reactionKind == 1 ? pulse * 34 * s : pulse * 10 * s;
+
+    final t = timeSec;
+    final tier = CompanionSpec.tierForLevel(level);
+
+    // ── 1. Optional stone dais, contact shadow & arcane sigil ────────
+    final groundCenter = Offset(ox + 180 * s, oy + 412 * s);
+    if (showPedestal) {
+      final daisW = 176 * s;
+      final daisH = 46 * s;
+      final daisDepth = 14 * s;
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: groundCenter.translate(0, daisDepth),
+          width: daisW * 2.16,
+          height: daisH * 2.2,
+        ),
+        Paint()..color = const Color(0xFF0B1124),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: groundCenter.translate(0, daisDepth * 0.55),
+          width: daisW * 2.08,
+          height: daisH * 2.08,
+        ),
+        Paint()..color = const Color(0xFF16203C),
+      );
+      final topRect = Rect.fromCenter(
+        center: groundCenter,
+        width: daisW * 2,
+        height: daisH * 2,
+      );
+      canvas.drawOval(
+        topRect,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0xFF34426B), Color(0xFF1D2849)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ).createShader(topRect),
+      );
+      canvas.drawOval(
+        topRect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2 * s
+          ..color = secondaryColor.withValues(alpha: 0.38),
+      );
+    }
+    final shadowW = (112 - 22 * (hop / (34 * s).clamp(1, 100))) * s;
+    final shadowPaint = Paint()
+      ..shader =
+          RadialGradient(
+            colors: [
+              Colors.black.withValues(alpha: 0.5),
+              Colors.black.withValues(alpha: 0.0),
+            ],
+          ).createShader(
+            Rect.fromCenter(
+              center: groundCenter,
+              width: shadowW * 2,
+              height: 36 * s,
+            ),
+          );
+    canvas.drawOval(
+      Rect.fromCenter(center: groundCenter, width: shadowW * 2, height: 36 * s),
+      shadowPaint,
+    );
+
+    final ringColor = layer.isHalo || layer.isWings
+        ? const Color(0xFF67E8F9)
+        : (tier >= 2 ? secondaryColor : primaryColor);
+    final ringAlpha = (0.26 + tier * 0.05 + pulse * 0.35).clamp(0.0, 0.9);
+    final ringPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2 * s
+      ..color = ringColor.withValues(alpha: ringAlpha);
+    canvas.drawOval(
+      Rect.fromCenter(center: groundCenter, width: 178 * s, height: 44 * s),
+      ringPaint,
+    );
+
+    // Rotating rune ticks along the ground ellipse
+    canvas.save();
+    canvas.translate(groundCenter.dx, groundCenter.dy);
+    canvas.scale(1, 0.245);
+    for (var i = 0; i < 12; i++) {
+      final a = (i / 12) * math.pi * 2 + t * 0.55;
+      final r1 = 80 * s;
+      final r2 = (i.isEven ? 91 : 86) * s;
+      canvas.drawLine(
+        Offset(math.cos(a) * r1, math.sin(a) * r1),
+        Offset(math.cos(a) * r2, math.sin(a) * r2),
+        ringPaint..strokeWidth = 2.6 * s,
+      );
+    }
+    canvas.restore();
+
+    // Soft ambient aura behind the hero, synced to class & gear
+    final auraCenter = Offset(ox + 180 * s, oy + 245 * s);
+    canvas.drawRect(
+      Rect.fromCenter(center: auraCenter, width: 320 * s, height: 360 * s),
+      Paint()
+        ..shader =
+            RadialGradient(
+              colors: [
+                (layer.isWings ? const Color(0xFF38BDF8) : primaryColor)
+                    .withValues(alpha: 0.16 + tier * 0.03 + pulse * 0.18),
+                Colors.transparent,
+              ],
+            ).createShader(
+              Rect.fromCenter(
+                center: auraCenter,
+                width: 320 * s,
+                height: 360 * s,
+              ),
+            ),
+    );
+
+    // Whole-body reaction hop + subtle rotation
+    final rootTilt = active
+        ? (reactionKind == 1
+              ? math.sin(rp * math.pi * 4) * 0.08
+              : math.sin(rp * math.pi * 2) * 0.05)
+        : math.sin(t * 0.9) * 0.008;
+
+    void withRoot(VoidCallback body) {
+      canvas.save();
+      canvas.translate(ox + 180 * s, oy + 406 * s);
+      canvas.rotate(rootTilt);
+      canvas.translate(-(ox + 180 * s), -(oy + 406 * s) + hop * -1);
+      body();
+      canvas.restore();
+    }
+
+    withRoot(() {
+      // ── 2. Back layer (cape / wings / rotating arcane halo) ──────────
+      if (layer.backPath != null) {
+        final backPath = layer.backPath!;
+        if (layer.isHalo) {
+          _paintPart(
+            canvas,
+            backPath,
+            fitRect,
+            s,
+            ox,
+            oy,
+            pivot: const Offset(180, 224),
+            angle: t * 0.45,
+            opacity: 0.92,
+          );
+        } else if (layer.isWings) {
+          _paintPart(
+            canvas,
+            backPath,
+            fitRect,
+            s,
+            ox,
+            oy,
+            pivot: const Offset(180, 222),
+            angle: math.sin(t * 1.6) * 0.03,
+            scaleX: 1 + math.sin(t * 2.5) * 0.045,
+            scaleY: 1 + math.cos(t * 2.5) * 0.02,
+          );
+        } else {
+          _paintPart(
+            canvas,
+            backPath,
+            fitRect,
+            s,
+            ox,
+            oy,
+            pivot: const Offset(180, 212),
+            angle: math.sin(t * 1.5) * 0.032,
+            scaleX: 1 + math.sin(t * 1.9 + 1) * 0.012,
+            dy: 1.2 + math.sin(t * 2.5) * 1.4,
+          );
+        }
+      }
+
+      // ── 3. Weapon (rotates around right-hand grip 264,276) ───────────
+      if (layer.weaponPath != null) {
+        final swing = active
+            ? (reactionKind == 2
+                  ? -math.sin(rp * math.pi) * 0.95
+                  : -math.sin(rp * math.pi) *
+                        0.62 *
+                        math.cos(rp * math.pi * 1.5))
+            : 0.0;
+        _paintPart(
+          canvas,
+          layer.weaponPath!,
+          fitRect,
+          s,
+          ox,
+          oy,
+          pivot: const Offset(264, 276),
+          angle: math.sin(t * 1.6 + 0.5) * 0.042 + swing,
+          dy: math.sin(t * 2.5) * 1.6,
+        );
+      }
+
+      // ── 4. Torso, legs & boots (breathing) ───────────────────────────
+      final breath = math.sin(t * 2.5);
+      _paintPart(
+        canvas,
+        layer.bodyPath,
+        fitRect,
+        s,
+        ox,
+        oy,
+        pivot: const Offset(180, 396),
+        scaleY: 1 + breath * 0.011,
+        dy: breath * 1.5,
+      );
+
+      // ── 5. Offhand (shield / grimoire / orb / lantern) ───────────────
+      final offPath = layer.offhandPath;
+      if (offPath != null) {
+        final floats = offPath.contains('tome') || offPath.contains('orb');
+        final offBob = floats
+            ? math.sin(t * 2.2) * 5.0
+            : math.sin(t * 2.5 + 1) * 2.0;
+        if (floats) {
+          final glowCenter = Offset(ox + 84 * s, oy + (240 + offBob) * s);
+          canvas.drawCircle(
+            glowCenter,
+            48 * s,
+            Paint()
+              ..shader =
+                  RadialGradient(
+                    colors: [
+                      secondaryColor.withValues(alpha: 0.32 + pulse * 0.2),
+                      Colors.transparent,
+                    ],
+                  ).createShader(
+                    Rect.fromCircle(center: glowCenter, radius: 48 * s),
+                  ),
+          );
+        }
+        _paintPart(
+          canvas,
+          offPath,
+          fitRect,
+          s,
+          ox,
+          oy,
+          pivot: const Offset(96, 276),
+          angle:
+              (floats ? math.sin(t * 1.8) * 0.06 : -math.sin(t * 1.5) * 0.03) +
+              (active && reactionKind == 2 ? pulse * 0.12 : 0),
+          dy: offBob + breath * 1.2,
+        );
+      }
+
+      // ── 6. Head, eyes & headgear sharing one head transform ──────────
+      final headAngle =
+          math.sin(t * 0.85) * 0.04 +
+          (active ? math.sin(rp * math.pi * 4) * 0.1 : 0) +
+          gaze.dx * 0.03;
+      const headPivot = Offset(180, 190);
+      final headDy = breath * 2.0 + math.sin(t * 1.3) * 0.8;
+
+      void paintOnHead(
+        String path, {
+        Offset localShift = Offset.zero,
+        double opacity = 1,
+      }) {
+        _paintPart(
+          canvas,
+          path,
+          fitRect,
+          s,
+          ox,
+          oy,
+          pivot: headPivot,
+          angle: headAngle,
+          localShift: localShift,
+          dy: headDy,
+          opacity: opacity,
+        );
+      }
+
+      paintOnHead(layer.headPath);
+
+      final blinkPhase = (t + 1.3) % 3.7;
+      final doubleBlink = (t % 11.3) % 11.3;
+      final isBlinking =
+          blinkPhase < 0.13 || (doubleBlink > 7.86 && doubleBlink < 7.98);
+
+      if (layer.enableBlink && isBlinking) {
+        _drawClosedEye(
+          canvas,
+          _headToCanvas(
+            const Offset(157, 131),
+            headPivot,
+            headAngle,
+            headDy,
+            ox,
+            oy,
+            s,
+          ),
+          headAngle,
+          s,
+        );
+        _drawClosedEye(
+          canvas,
+          _headToCanvas(
+            const Offset(203, 131),
+            headPivot,
+            headAngle,
+            headDy,
+            ox,
+            oy,
+            s,
+          ),
+          headAngle,
+          s,
+        );
+      } else if (layer.eyesPath != null) {
+        paintOnHead(
+          layer.eyesPath!,
+          localShift: Offset(gaze.dx * 3.0, gaze.dy * 2.4),
+        );
+      }
+
+      if (layer.hatPath != null) paintOnHead(layer.hatPath!);
+    });
+
+    // ── 7. Reaction particle burst (stars or hearts) ────────────────────
+    if (active) {
+      final burstCenter = reactionKind == 2
+          ? Offset(ox + 248 * s, oy + 120 * s)
+          : Offset(ox + 180 * s, oy + 150 * s);
+      for (var i = 0; i < 14; i++) {
+        final angle = -math.pi / 2 + (i - 6.5) * 0.32;
+        final speed = 58.0 + (i % 4) * 18.0;
+        final dist = speed * rp * s;
+        final pos = Offset(
+          burstCenter.dx + math.cos(angle) * dist,
+          burstCenter.dy + math.sin(angle) * dist + 34 * rp * rp * s,
+        );
+        final alpha = ((1 - rp) * 0.95).clamp(0.0, 1.0);
+        final color = i.isEven ? const Color(0xFFFDE047) : secondaryColor;
+        if (reactionKind == 1 && i % 3 == 0) {
+          _drawHeart(
+            canvas,
+            pos,
+            8 * s * (0.7 + (i % 3) * 0.2),
+            const Color(0xFFFB7185).withValues(alpha: alpha),
+          );
+        } else {
+          _drawStar(
+            canvas,
+            pos,
+            (5.5 + (i % 3) * 2) * s * (1 - rp * 0.4),
+            color.withValues(alpha: alpha),
+          );
+        }
+      }
+    }
+  }
+
+  void _paintPart(
+    Canvas canvas,
+    String path,
+    Rect fitRect,
+    double s,
+    double ox,
+    double oy, {
+    required Offset pivot,
+    double angle = 0,
+    double scaleX = 1,
+    double scaleY = 1,
+    double dy = 0,
+    Offset localShift = Offset.zero,
+    double opacity = 1,
+  }) {
+    final svg = parts[path];
+    if (svg == null) return;
+
+    final px = ox + pivot.dx * s;
+    final py = oy + pivot.dy * s;
+
+    canvas.save();
+    if (opacity < 0.999) {
+      canvas.saveLayer(
+        fitRect,
+        Paint()
+          ..color = Colors.white.withValues(alpha: opacity.clamp(0.0, 1.0)),
+      );
+    }
+    canvas.translate(px, py + dy * s);
+    if (angle != 0) canvas.rotate(angle);
+    if (localShift != Offset.zero) {
+      canvas.translate(localShift.dx * s, localShift.dy * s);
+    }
+    canvas.scale(scaleX, scaleY);
+    canvas.translate(-px, -py);
+
+    SvgPictureCache.paintInto(canvas, svg, fitRect, fit: BoxFit.contain);
+    canvas.restore();
+  }
+
+  Offset _headToCanvas(
+    Offset pt,
+    Offset pivot,
+    double angle,
+    double dy,
+    double ox,
+    double oy,
+    double s,
+  ) {
+    final dx = (pt.dx - pivot.dx) * s;
+    final dyy = (pt.dy - pivot.dy) * s;
+    final cosA = math.cos(angle);
+    final sinA = math.sin(angle);
+    return Offset(
+      ox + pivot.dx * s + dx * cosA - dyy * sinA,
+      oy + pivot.dy * s + dy * s + dx * sinA + dyy * cosA,
+    );
+  }
+
+  void _drawClosedEye(Canvas canvas, Offset c, double angle, double s) {
+    final path = Path()
+      ..moveTo(-10 * s, -1 * s)
+      ..quadraticBezierTo(0, 6 * s, 10 * s, -1 * s);
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(angle);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.6 * s
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFF2B1826),
+    );
+    canvas.restore();
+  }
+
+  void _drawStar(Canvas canvas, Offset center, double r, Color color) {
+    if (r <= 0 || color.a <= 0) return;
+    final path = Path();
+    for (var i = 0; i < 8; i++) {
+      final rad = i.isEven ? r : r * 0.38;
+      final a = i * math.pi / 4 - math.pi / 2;
+      final x = center.dx + math.cos(a) * rad;
+      final y = center.dy + math.sin(a) * rad;
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    path.close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  void _drawHeart(Canvas canvas, Offset c, double r, Color color) {
+    if (color.a <= 0) return;
+    final path = Path()
+      ..moveTo(c.dx, c.dy + r * 0.9)
+      ..cubicTo(
+        c.dx - r * 1.5,
+        c.dy - r * 0.1,
+        c.dx - r * 0.7,
+        c.dy - r * 1.2,
+        c.dx,
+        c.dy - r * 0.4,
+      )
+      ..cubicTo(
+        c.dx + r * 0.7,
+        c.dy - r * 1.2,
+        c.dx + r * 1.5,
+        c.dy - r * 0.1,
+        c.dx,
+        c.dy + r * 0.9,
+      )
+      ..close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(covariant HeroCharacterPainter old) {
+    return old.timeSec != timeSec ||
+        old.parts.length != parts.length ||
+        old.layer != layer ||
+        old.level != level ||
+        old.reactionProgress != reactionProgress ||
+        old.reactionKind != reactionKind ||
+        old.gaze != gaze ||
+        old.showPedestal != showPedestal;
+  }
+}

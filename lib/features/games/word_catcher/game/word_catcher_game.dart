@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -31,14 +32,16 @@ class WordCatcherGame extends FlameGame
     AppLocalizations? l10n,
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
-  })  : layout = layout ?? GameLayout.landscape(),
-        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
-        super(
-          camera: CameraComponent.withFixedResolution(
-            width: (layout ?? GameLayout.landscape()).width,
-            height: (layout ?? GameLayout.landscape()).height,
-          ),
-        );
+    PlayerProfile? playerProfile,
+  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+       layout = layout ?? GameLayout.landscape(),
+       _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
+       super(
+         camera: CameraComponent.withFixedResolution(
+           width: (layout ?? GameLayout.landscape()).width,
+           height: (layout ?? GameLayout.landscape()).height,
+         ),
+       );
 
   final GameSessionBloc sessionBloc;
   final AudioService audioService;
@@ -46,6 +49,7 @@ class WordCatcherGame extends FlameGame
   final GameLayout layout;
   final AppLocalizations _l10n;
   final WorldMode worldMode;
+  final PlayerProfile playerProfile;
 
   late final PlayerCatcher player;
   late final ParticlePoolComponent particles;
@@ -71,10 +75,17 @@ class WordCatcherGame extends FlameGame
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.woods, layout: layout, worldMode: worldMode, priority: -1000));
+    await world.add(
+      WorldBackdrop(
+        style: BackdropStyle.woods,
+        layout: layout,
+        worldMode: worldMode,
+        priority: -1000,
+      ),
+    );
     particles = ParticlePoolComponent();
     await world.add(particles);
-    player = PlayerCatcher()
+    player = PlayerCatcher(profile: playerProfile, worldMode: worldMode)
       ..position = Vector2(size.x / 2, layout.groundY)
       ..targetX = size.x / 2;
     await world.add(player);
@@ -86,7 +97,8 @@ class WordCatcherGame extends FlameGame
     final state = sessionBloc.state;
 
     if (state.phase != SessionPhase.playing) {
-      if (state.phase == SessionPhase.feedback || state.phase == SessionPhase.countdown) {
+      if (state.phase == SessionPhase.feedback ||
+          state.phase == SessionPhase.countdown) {
         _acceptingCollisions = false;
       }
       return;
@@ -159,11 +171,15 @@ class WordCatcherGame extends FlameGame
   }
 
   void handleBubbleCaught(WordBubble bubble) {
-    if (!_acceptingCollisions || sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_acceptingCollisions ||
+        sessionBloc.state.phase != SessionPhase.playing) {
+      return;
+    }
     _acceptingCollisions = false;
     _activeBubbles.remove(bubble);
 
-    final isCorrect = bubble.word == sessionBloc.state.currentChallenge?.correctAnswer;
+    final isCorrect =
+        bubble.word == sessionBloc.state.currentChallenge?.correctAnswer;
     audioService.playSfx(SoundEffect.pop, volume: 0.85);
     particles.burst(
       bubble.position,
@@ -175,7 +191,8 @@ class WordCatcherGame extends FlameGame
 
     if (isCorrect) {
       player.celebrate();
-      final answer = sessionBloc.state.currentChallenge?.correctAnswer ?? bubble.word;
+      final answer =
+          sessionBloc.state.currentChallenge?.correctAnswer ?? bubble.word;
       unawaited(speechService.speak(answer));
       audioService.playSfx(SoundEffect.correct, volume: 0.9);
       particles.burst(
@@ -194,7 +211,12 @@ class WordCatcherGame extends FlameGame
       );
     } else {
       audioService.playSfx(SoundEffect.wrong, volume: 0.8);
-      particles.burst(bubble.position, color: GamePalette.coral, count: 26, speed: 280);
+      particles.burst(
+        bubble.position,
+        color: GamePalette.coral,
+        count: 26,
+        speed: 280,
+      );
     }
 
     _clearBubbles();
@@ -203,7 +225,10 @@ class WordCatcherGame extends FlameGame
 
   void handleBubbleMissed(WordBubble bubble) {
     _activeBubbles.remove(bubble);
-    if (!_acceptingCollisions || sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_acceptingCollisions ||
+        sessionBloc.state.phase != SessionPhase.playing) {
+      return;
+    }
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null) return;
     final isCorrectBubble = bubble.word == challenge.correctAnswer;
@@ -220,13 +245,20 @@ class WordCatcherGame extends FlameGame
       _clearBubbles();
       sessionBloc.add(const AnswerSubmitted(isCorrect: false));
     } else {
-      particles.burst(Vector2(bubble.position.x, size.y - 20), color: bubble.tint, count: 10, speed: 160);
+      particles.burst(
+        Vector2(bubble.position.x, size.y - 20),
+        color: bubble.tint,
+        count: 10,
+        speed: 160,
+      );
     }
   }
 
   void useHintRevealCorrect() {
     final challenge = sessionBloc.state.currentChallenge;
-    if (challenge == null || sessionBloc.state.phase != SessionPhase.playing) return;
+    if (challenge == null || sessionBloc.state.phase != SessionPhase.playing) {
+      return;
+    }
     if (_activeBubbles.isEmpty) {
       // If still in the 0.45s breather, spawn immediately so the hint is never wasted.
       _spawnTimer = -1;
@@ -239,7 +271,13 @@ class WordCatcherGame extends FlameGame
     for (final b in _activeBubbles) {
       if (b.word == challenge.correctAnswer) {
         b.markHinted();
-        particles.burst(b.position, color: GamePalette.gold, count: 44, speed: 260, gravity: 40);
+        particles.burst(
+          b.position,
+          color: GamePalette.gold,
+          count: 44,
+          speed: 260,
+          gravity: 40,
+        );
         world.add(
           FloatingLabel(
             position: b.position - Vector2(0, 70),

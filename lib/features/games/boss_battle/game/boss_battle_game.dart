@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -30,14 +31,16 @@ class BossBattleGame extends FlameGame {
     AppLocalizations? l10n,
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
-  })  : layout = layout ?? GameLayout.landscape(),
-        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
-        super(
-          camera: CameraComponent.withFixedResolution(
-            width: (layout ?? GameLayout.landscape()).width,
-            height: (layout ?? GameLayout.landscape()).height,
-          ),
-        );
+    PlayerProfile? playerProfile,
+  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+       layout = layout ?? GameLayout.landscape(),
+       _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
+       super(
+         camera: CameraComponent.withFixedResolution(
+           width: (layout ?? GameLayout.landscape()).width,
+           height: (layout ?? GameLayout.landscape()).height,
+         ),
+       );
 
   final GameSessionBloc sessionBloc;
   final AudioService audioService;
@@ -45,6 +48,7 @@ class BossBattleGame extends FlameGame {
   final AppLocalizations _l10n;
   final GameLayout layout;
   final WorldMode worldMode;
+  final PlayerProfile playerProfile;
 
   /// World Y of the arena floor where hero and boss stand, cleanly below HUD
   /// and above the 2x2 answer grid.
@@ -78,7 +82,8 @@ class BossBattleGame extends FlameGame {
 
   double get turnSecondsLeft => _turnTimeLeft.clamp(0.0, _turnTimeTotal);
   double get turnSecondsTotal => _turnTimeTotal;
-  double get turnProgressRatio => (_turnTimeLeft / _turnTimeTotal).clamp(0.0, 1.0);
+  double get turnProgressRatio =>
+      (_turnTimeLeft / _turnTimeTotal).clamp(0.0, 1.0);
 
   @override
   Future<void> onLoad() async {
@@ -86,13 +91,22 @@ class BossBattleGame extends FlameGame {
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(WorldBackdrop(style: BackdropStyle.citadel, layout: layout, worldMode: worldMode, priority: -1000));
+    await world.add(
+      WorldBackdrop(
+        style: BackdropStyle.citadel,
+        layout: layout,
+        worldMode: worldMode,
+        priority: -1000,
+      ),
+    );
     await world.add(_ArenaFloor(this)..priority = -400);
     await world.add(_TurnTimerBar(this)..priority = 90);
     particles = ParticlePoolComponent();
     _boltLayer = _BoltLayer(this)..priority = 95;
-    hero = HeroMage()..position = Vector2(heroX, actorY);
-    boss = BabelBoss()..position = Vector2(bossX, actorY);
+    hero = HeroMage(profile: playerProfile, worldMode: worldMode)
+      ..position = Vector2(heroX, actorY);
+    boss = BabelBoss(playerLevel: playerProfile.level)
+      ..position = Vector2(bossX, actorY);
     await world.addAll([particles, _boltLayer, hero, boss]);
   }
 
@@ -135,11 +149,19 @@ class BossBattleGame extends FlameGame {
       bolt.elapsed += dt;
       final t = (bolt.elapsed / bolt.duration).clamp(0.0, 1.0);
       final curved = Curves.easeInQuad.transform(t);
-      bolt.current = bolt.start + (bolt.end - bolt.start) * curved +
+      bolt.current =
+          bolt.start +
+          (bolt.end - bolt.start) * curved +
           Vector2(0, math.sin(t * math.pi) * bolt.arcHeight);
       // Trail particles
       if (math.Random().nextDouble() < 0.6) {
-        particles.burst(bolt.current, color: bolt.color, count: 2, speed: 45, gravity: 0);
+        particles.burst(
+          bolt.current,
+          color: bolt.color,
+          count: 2,
+          speed: 45,
+          gravity: 0,
+        );
       }
       if (t >= 1.0) {
         _bolts.remove(bolt);
@@ -160,7 +182,9 @@ class BossBattleGame extends FlameGame {
     if (challenge == null) return;
 
     final options = challenge.options.take(4).toList();
-    final fontSize = challenge.kind == ChallengeKind.cloze && options.any((o) => o.length > 18)
+    final fontSize =
+        challenge.kind == ChallengeKind.cloze &&
+            options.any((o) => o.length > 18)
         ? (layout.isPortrait ? 18.0 : 20.0)
         : (layout.isPortrait ? 20.0 : 24.0);
     final w = size.x;
@@ -200,11 +224,19 @@ class BossBattleGame extends FlameGame {
   void onOptionPressed(int index) {
     if (index < 0 || index >= _buttons.length) return;
     final btn = _buttons[index];
-    if (!btn.enabled || sessionBloc.state.phase != SessionPhase.playing || _roundResolved) return;
+    if (!btn.enabled ||
+        sessionBloc.state.phase != SessionPhase.playing ||
+        _roundResolved) {
+      return;
+    }
     _resolveAnswer(btn.label, pressedButton: btn);
   }
 
-  void _resolveAnswer(String answer, {GlowButton? pressedButton, bool timedOut = false}) {
+  void _resolveAnswer(
+    String answer, {
+    GlowButton? pressedButton,
+    bool timedOut = false,
+  }) {
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null || _roundResolved) return;
     _roundResolved = true;
@@ -243,7 +275,13 @@ class BossBattleGame extends FlameGame {
             boss.takeHit();
             triggerScreenShake(0.45);
             audioService.playSfx(SoundEffect.bossHit, volume: 0.95);
-            particles.burst(bossTarget, color: GamePalette.gold, secondaryColor: GamePalette.cyan, count: 52, speed: 460);
+            particles.burst(
+              bossTarget,
+              color: GamePalette.gold,
+              secondaryColor: GamePalette.cyan,
+              count: 52,
+              speed: 460,
+            );
             world.add(
               FloatingLabel(
                 position: Vector2(boss.position.x, boss.position.y - 260),
@@ -269,7 +307,12 @@ class BossBattleGame extends FlameGame {
             hero.takeDamage();
             triggerScreenShake(0.35);
             audioService.playSfx(SoundEffect.bossHit, volume: 0.7);
-            particles.burst(heroTarget, color: GamePalette.coral, count: 34, speed: 340);
+            particles.burst(
+              heroTarget,
+              color: GamePalette.coral,
+              count: 34,
+              speed: 340,
+            );
             world.add(
               FloatingLabel(
                 position: Vector2(hero.position.x, hero.position.y - 210),
@@ -288,14 +331,21 @@ class BossBattleGame extends FlameGame {
 
   /// Hint removes up to two incorrect answer runes from the board.
   void useHint() {
-    if (sessionBloc.state.phase != SessionPhase.playing || _roundResolved) return;
+    if (sessionBloc.state.phase != SessionPhase.playing || _roundResolved) {
+      return;
+    }
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null) return;
     var removed = 0;
     for (final b in _buttons) {
       if (b.enabled && b.label != challenge.correctAnswer && removed < 2) {
         b.enabled = false;
-        particles.burst(b.position + Vector2(b.size.x / 2, b.size.y / 2), color: GamePalette.violet, count: 18, speed: 200);
+        particles.burst(
+          b.position + Vector2(b.size.x / 2, b.size.y / 2),
+          color: GamePalette.violet,
+          count: 18,
+          speed: 200,
+        );
         removed++;
       }
     }
@@ -305,7 +355,6 @@ class BossBattleGame extends FlameGame {
       unawaited(speechService.speak(challenge.spokenText));
     }
   }
-
 }
 
 class _ArenaFloor extends Component {
@@ -342,8 +391,14 @@ class _TurnTimerBar extends Component {
     final left = (game.size.x - barWidth) / 2;
     // Place timer bar cleanly just below HUD, above the characters.
     final top = game.layout.hudBottomY + 12;
-    final rect = RRect.fromRectAndRadius(Rect.fromLTWH(left, top, barWidth, 12), const Radius.circular(6));
-    canvas.drawRRect(rect, Paint()..color = const Color(0xFF1E1B4B).withValues(alpha: 0.85));
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(left, top, barWidth, 12),
+      const Radius.circular(6),
+    );
+    canvas.drawRRect(
+      rect,
+      Paint()..color = const Color(0xFF1E1B4B).withValues(alpha: 0.85),
+    );
     final ratio = game.turnProgressRatio;
     if (ratio > 0.005) {
       final fillRect = RRect.fromRectAndRadius(
@@ -353,8 +408,8 @@ class _TurnTimerBar extends Component {
       final color = ratio > 0.5
           ? GamePalette.cyan
           : ratio > 0.25
-              ? GamePalette.gold
-              : GamePalette.coral;
+          ? GamePalette.gold
+          : GamePalette.coral;
       canvas.drawRRect(fillRect, Paint()..color = color);
     }
   }
@@ -368,9 +423,21 @@ class _BoltLayer extends Component {
   @override
   void render(Canvas canvas) {
     for (final b in game._bolts) {
-      canvas.drawCircle(Offset(b.current.x, b.current.y), 32, Paint()..color = b.color.withValues(alpha: 0.22));
-      canvas.drawCircle(Offset(b.current.x, b.current.y), 19, Paint()..color = b.color);
-      canvas.drawCircle(Offset(b.current.x, b.current.y), 9, Paint()..color = Colors.white);
+      canvas.drawCircle(
+        Offset(b.current.x, b.current.y),
+        32,
+        Paint()..color = b.color.withValues(alpha: 0.22),
+      );
+      canvas.drawCircle(
+        Offset(b.current.x, b.current.y),
+        19,
+        Paint()..color = b.color,
+      );
+      canvas.drawCircle(
+        Offset(b.current.x, b.current.y),
+        9,
+        Paint()..color = Colors.white,
+      );
     }
   }
 }

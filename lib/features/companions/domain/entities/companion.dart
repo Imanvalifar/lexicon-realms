@@ -5,7 +5,9 @@ import 'package:lexicon_realms/app/theme/world_mode.dart';
 enum CompanionItemSlot {
   weaponOrToy,
   shieldOrBadge,
-  cloakOrAura;
+  cloakOrAura,
+  headgear,
+  outfit;
 
   String get storageKey => name;
 }

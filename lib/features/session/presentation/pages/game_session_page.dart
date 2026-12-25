@@ -6,9 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
@@ -18,6 +21,7 @@ import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.
 import 'package:lexicon_realms/features/games/star_match/presentation/widgets/star_match_board.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
 import 'package:lexicon_realms/features/games/word_catcher/game/word_catcher_game.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -68,8 +72,11 @@ class _GameSessionPageState extends State<GameSessionPage>
   void _initSession() {
     final persian = context.read<SettingsCubit>().state.persianHintsEnabled;
     final effectiveConfig = widget.config.withPersianPrompts(persian);
-    _sessionBloc = sl<GameSessionBloc>(param1: effectiveConfig)
-      ..add(SessionStarted(priorityWordIds: widget.priorityWordIds));
+    final playerLevel = context.read<ProgressionBloc>().state.profile.level;
+    _sessionBloc = sl<GameSessionBloc>(
+      param1: effectiveConfig,
+      param2: playerLevel,
+    )..add(SessionStarted(priorityWordIds: widget.priorityWordIds));
     _navigatedToResult = false;
     _layout = null;
   }
@@ -97,6 +104,7 @@ class _GameSessionPageState extends State<GameSessionPage>
 
     final audio = sl<AudioService>();
     final worldMode = context.read<SettingsCubit>().state.worldMode;
+    final profile = context.read<ProgressionBloc>().state.profile;
     switch (_sessionBloc.state.config.mode) {
       case GameMode.wordCatcher:
         final g = WordCatcherGame(
@@ -106,6 +114,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           l10n: l10n,
           layout: layout,
           worldMode: worldMode,
+          playerProfile: profile,
         );
         _wordCatcher = g;
         _game = g;
@@ -117,6 +126,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           l10n: l10n,
           layout: layout,
           worldMode: worldMode,
+          playerProfile: profile,
         );
         _spellForge = g;
         _game = g;
@@ -128,6 +138,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           l10n: l10n,
           layout: layout,
           worldMode: worldMode,
+          playerProfile: profile,
         );
         _runeBridge = g;
         _game = g;
@@ -139,6 +150,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           l10n: l10n,
           layout: layout,
           worldMode: worldMode,
+          playerProfile: profile,
         );
         _bossBattle = g;
         _game = g;
@@ -403,6 +415,7 @@ class _GameSessionPageState extends State<GameSessionPage>
         .watch<SettingsCubit>()
         .state
         .persianHintsEnabled;
+    final playerProfile = context.watch<ProgressionBloc>().state.profile;
 
     return Focus(
       autofocus: true,
@@ -429,8 +442,9 @@ class _GameSessionPageState extends State<GameSessionPage>
                   ? 132.0
                   : (compact ? 104.0 : 132.0);
               const promptPad = 12.0;
-              final portraitInstrH =
-                  (isPortrait && mode != GameMode.bossBattle) ? 32.0 : 0.0;
+              final portraitInstrH = (isPortrait && mode != GameMode.bossBattle)
+                  ? 32.0
+                  : 0.0;
               final hudTopDp =
                   safePadding.top +
                   topBarH +
@@ -467,30 +481,33 @@ class _GameSessionPageState extends State<GameSessionPage>
                             speechService: _speechService,
                             topClearance: hudTopDp,
                             hintTrigger: _hintTrigger,
+                            playerProfile: playerProfile,
                           )
                         : mode == GameMode.skyHop
-                            ? SkyHopBoard(
-                                sessionBloc: _sessionBloc,
-                                audioService: sl<AudioService>(),
-                                speechService: _speechService,
-                                topClearance: hudTopDp,
-                                hintTrigger: _hintTrigger,
-                              )
-                            : mode == GameMode.treasureQuest
-                                ? TreasureQuestBoard(
-                                    sessionBloc: _sessionBloc,
-                                    audioService: sl<AudioService>(),
-                                    speechService: _speechService,
-                                    worldMode: context
-                                        .read<SettingsCubit>()
-                                        .state
-                                        .worldMode,
-                                    topClearance: hudTopDp,
-                                    hintTrigger: _hintTrigger,
-                                  )
-                                : (_game != null
-                                    ? GameWidget<FlameGame>(game: _game!)
-                                    : const ColoredBox(color: AppColors.bgDeep)),
+                        ? SkyHopBoard(
+                            sessionBloc: _sessionBloc,
+                            audioService: sl<AudioService>(),
+                            speechService: _speechService,
+                            topClearance: hudTopDp,
+                            hintTrigger: _hintTrigger,
+                            playerProfile: playerProfile,
+                          )
+                        : mode == GameMode.treasureQuest
+                        ? TreasureQuestBoard(
+                            sessionBloc: _sessionBloc,
+                            audioService: sl<AudioService>(),
+                            speechService: _speechService,
+                            worldMode: context
+                                .read<SettingsCubit>()
+                                .state
+                                .worldMode,
+                            topClearance: hudTopDp,
+                            hintTrigger: _hintTrigger,
+                            playerProfile: playerProfile,
+                          )
+                        : (_game != null
+                              ? GameWidget<FlameGame>(game: _game!)
+                              : const ColoredBox(color: AppColors.bgDeep)),
                   ),
                   // HUD overlays stay inside the safe area.
                   SafeArea(
@@ -540,6 +557,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                     compact: compact,
                                     title: title,
                                     onPause: _openPauseDialog,
+                                    playerProfile: playerProfile,
                                   ),
                                 ),
                                 // Boss HP bar for Boss Battle
@@ -553,7 +571,12 @@ class _GameSessionPageState extends State<GameSessionPage>
                                       children: [
                                         if (layout.isLandscape)
                                           Text(
-                                            context.l10n.heroMage,
+                                            CompanionCatalog.byId(
+                                              playerProfile
+                                                  .activeCompanionIdFor(
+                                                    WorldMode.adult,
+                                                  ),
+                                            ).name,
                                             style: TextStyle(
                                               fontFamily: 'Fredoka',
                                               fontWeight: FontWeight.w700,
@@ -568,6 +591,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                           width: layout.isPortrait ? 220 : 480,
                                           child: _BossHealthHeader(
                                             state: state,
+                                            playerLevel: playerProfile.level,
                                           ),
                                         ),
                                       ],
@@ -711,41 +735,51 @@ class _GameSessionPageState extends State<GameSessionPage>
 }
 
 class _BossHealthHeader extends StatelessWidget {
-  const _BossHealthHeader({required this.state});
+  const _BossHealthHeader({required this.state, required this.playerLevel});
 
   final GameSessionState state;
+  final int playerLevel;
 
   @override
   Widget build(BuildContext context) {
     final ratio = state.bossHpRatio;
     final enraged = ratio < 0.5 && ratio > 0;
-    final bossName = context.l10n.bossName(state.config.bossName);
+    final enemy = EnemyScaling.forLevel(playerLevel);
+    final bossName = enemy.name;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            if (enraged)
-              Text(
-                context.l10n.enraged,
-                style: const TextStyle(
+            Expanded(
+              child: Text(
+                enraged
+                    ? context.l10n.enraged
+                    : 'LV.${enemy.playerLevel} · ${enemy.suitLabel}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
                   fontFamily: 'Fredoka',
-                  fontSize: 14,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.danger,
+                  color: enraged ? AppColors.danger : const Color(0xFFFDE68A),
                 ),
-              )
-            else
-              const SizedBox.shrink(),
-            Text(
-              bossName.toUpperCase(),
-              style: const TextStyle(
-                fontFamily: 'Fredoka',
-                fontWeight: FontWeight.w700,
-                fontSize: 17,
-                letterSpacing: 1.4,
-                color: Color(0xFFFCA5A5),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                bossName.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontWeight: FontWeight.w700,
+                  fontSize: playerLevel >= 6 ? 14 : 16,
+                  letterSpacing: 1.1,
+                  color: const Color(0xFFFCA5A5),
+                ),
               ),
             ),
           ],

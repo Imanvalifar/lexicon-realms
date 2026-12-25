@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
+import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -25,6 +27,7 @@ class StarMatchBoard extends StatefulWidget {
     required this.speechService,
     this.topClearance = 210,
     this.hintTrigger,
+    this.playerProfile,
   });
 
   final GameSessionBloc sessionBloc;
@@ -32,6 +35,7 @@ class StarMatchBoard extends StatefulWidget {
   final SpeechService speechService;
   final double topClearance;
   final ValueListenable<int>? hintTrigger;
+  final PlayerProfile? playerProfile;
 
   @override
   State<StarMatchBoard> createState() => _StarMatchBoardState();
@@ -190,34 +194,56 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
                       ? _options.length.clamp(2, 4)
                       : 2;
                   final aspect = compact ? 1.45 : 1.38;
-                  return Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: compact ? 760 : 520,
-                      ),
-                      child: GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: _options.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: cols,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: aspect,
+                  final laneW = constraints.maxWidth < 420 ? 76.0 : 118.0;
+                  return Row(
+                    children: [
+                      SizedBox(
+                        width: laneW,
+                        child: Center(
+                          child: IgnorePointer(
+                            child: ActiveHeroPreview(
+                              profile:
+                                  widget.playerProfile ??
+                                  PlayerProfile.initial(),
+                              size: laneW - 4,
+                            ),
+                          ),
                         ),
-                        itemBuilder: (context, i) {
-                          return StarMatchCardTile(
-                            label: _options[i],
-                            isRevealed: _revealed.contains(i),
-                            isMatched: _matchedIndex == i,
-                            isError: _errorIndex == i,
-                            isHinted: _hintedIndex == i,
-                            accentColor: cardColors[i % cardColors.length],
-                            onTap: () => _onCardTap(state, i, challenge),
-                          );
-                        },
                       ),
-                    ),
+                      Expanded(
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: compact ? 760 : 520,
+                            ),
+                            child: GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: _options.length,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: cols,
+                                    mainAxisSpacing: 12,
+                                    crossAxisSpacing: 12,
+                                    childAspectRatio: aspect,
+                                  ),
+                              itemBuilder: (context, i) {
+                                return StarMatchCardTile(
+                                  label: _options[i],
+                                  isRevealed: _revealed.contains(i),
+                                  isMatched: _matchedIndex == i,
+                                  isError: _errorIndex == i,
+                                  isHinted: _hintedIndex == i,
+                                  accentColor:
+                                      cardColors[i % cardColors.length],
+                                  onTap: () => _onCardTap(state, i, challenge),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),

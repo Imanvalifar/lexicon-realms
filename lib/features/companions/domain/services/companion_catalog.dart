@@ -5,18 +5,23 @@ import '../entities/companion.dart';
 
 abstract final class CompanionCatalog {
   static const String defaultAdultId = 'knight_aldric';
-  static const String defaultChildId = 'animal_bear';
+  static const String defaultChildId = 'knight_lyra';
 
+  /// Gender only changes the avatar's look. Level, XP, coins and equipped gear
+  /// live in one shared progression bucket regardless of selected gender.
+  static const String progressionKey = 'knight_aldric';
+
+  /// Exactly two heroes: one male (Sir Aldric) and one female (Lady Lyra).
+  /// Both are free to switch at any time; only gear items are purchased.
   static const List<CompanionSpec> allCompanions = [
-    // Adult World: Knights
     CompanionSpec(
       id: 'knight_aldric',
       worldMode: WorldMode.adult,
       name: 'Sir Aldric',
-      title: 'Vanguard of the Citadel',
-      lore: 'A steadfast paladin whose rune-etched blade grows brighter with every mastered word.',
+      title: 'Knight of the Citadel',
+      lore: 'A brave knight who starts with worn clothes and a rusty blade, growing stronger with every piece of armor you earn.',
       primaryColor: Color(0xFF3B82F6),
-      secondaryColor: Color(0xFFF59E0B),
+      secondaryColor: Color(0xFFFBBF24),
       unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
@@ -25,74 +30,24 @@ abstract final class CompanionCatalog {
       id: 'knight_lyra',
       worldMode: WorldMode.adult,
       name: 'Lady Lyra',
-      title: 'Arcane Spell-Knight',
-      lore: 'Master of celestial lexicons, channeling sapphire starlight through her crystal halberd.',
-      primaryColor: Color(0xFF8B5CF6),
-      secondaryColor: Color(0xFF38BDF8),
-      unlockCostCoins: 240,
-      baseXpBonusPercent: 12,
-      baseCoinBonusPercent: 8,
-    ),
-    CompanionSpec(
-      id: 'knight_kael',
-      worldMode: WorldMode.adult,
-      name: 'Shadowblade Kael',
-      title: 'Emerald Ranger',
-      lore: 'Swift sentinel of the Whispering Woods who strikes with twin emerald-forged daggers.',
-      primaryColor: Color(0xFF10B981),
-      secondaryColor: Color(0xFF34D399),
-      unlockCostCoins: 420,
-      baseXpBonusPercent: 15,
-      baseCoinBonusPercent: 15,
-    ),
-
-    // Children World: Animals
-    CompanionSpec(
-      id: 'animal_bear',
-      worldMode: WorldMode.children,
-      name: 'Barnaby',
-      title: 'Brave Explorer Bear',
-      lore: 'A warm-hearted bear cub who loves collecting shiny stars and new English words!',
-      primaryColor: Color(0xFFD97706),
-      secondaryColor: Color(0xFF0EA5E9),
+      title: 'Paladin of the Dawn',
+      lore: 'A kind-hearted warrior-maiden whose humble staff shines brighter with every spell of words she masters.',
+      primaryColor: Color(0xFFF59E0B),
+      secondaryColor: Color(0xFFFEF3C7),
       unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
-    CompanionSpec(
-      id: 'animal_fox',
-      worldMode: WorldMode.children,
-      name: 'Pip',
-      title: 'Clever Sky Fox',
-      lore: 'Zippy orange fox with brass explorer goggles who spots hidden words in a flash!',
-      primaryColor: Color(0xFFF97316),
-      secondaryColor: Color(0xFF14B8A6),
-      unlockCostCoins: 220,
-      baseXpBonusPercent: 12,
-      baseCoinBonusPercent: 10,
-    ),
-    CompanionSpec(
-      id: 'animal_owl',
-      worldMode: WorldMode.children,
-      name: 'Luna',
-      title: 'Starlight Owl',
-      lore: 'A wise little owl with a starry wizard hat who knows every bedtime story.',
-      primaryColor: Color(0xFF8B5CF6),
-      secondaryColor: Color(0xFFFBBF24),
-      unlockCostCoins: 380,
-      baseXpBonusPercent: 16,
-      baseCoinBonusPercent: 14,
-    ),
   ];
 
   static const List<CompanionShopItem> allItems = [
-    // Adult Armory Items
+    // ─── Adult Weapons ──────────────────────────────────────────────
     CompanionShopItem(
       id: 'armory_sunfire_blade',
       worldMode: WorldMode.adult,
       slot: CompanionItemSlot.weaponOrToy,
       name: 'Sunfire Greatsword',
-      description: 'Forged in solar embers. Illuminates your knight with golden flame.',
+      description: 'Forged in solar embers. Burns with golden flame.',
       costCoins: 140,
       xpBonusPercent: 8,
       coinBonusPercent: 4,
@@ -112,23 +67,109 @@ abstract final class CompanionCatalog {
       accentColor: Color(0xFF8B5CF6),
     ),
     CompanionShopItem(
+      id: 'weapon_elven_bow',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Elven Longbow',
+      description: 'Carved heartwood bow that never misses a syllable.',
+      costCoins: 150,
+      xpBonusPercent: 10,
+      coinBonusPercent: 5,
+      primaryColor: Color(0xFF22C55E),
+      accentColor: Color(0xFFA3E635),
+    ),
+    CompanionShopItem(
+      id: 'weapon_azure_staff',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Azure Orb Staff',
+      description: 'Channeling staff crowned with a swirling sapphire orb.',
+      costCoins: 180,
+      xpBonusPercent: 12,
+      coinBonusPercent: 5,
+      primaryColor: Color(0xFF0EA5E9),
+      accentColor: Color(0xFFA5F3FC),
+    ),
+    CompanionShopItem(
+      id: 'weapon_solar_staff',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Solar Scepter',
+      description: 'Regal sun-gold scepter set with a radiant dawn crystal.',
+      costCoins: 230,
+      xpBonusPercent: 15,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFFF59E0B),
+      accentColor: Color(0xFFFEF08A),
+    ),
+    CompanionShopItem(
+      id: 'weapon_shadow_daggers',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Shadowfang Daggers',
+      description: 'Twin curved blades balanced for swift strikes.',
+      costCoins: 170,
+      xpBonusPercent: 11,
+      coinBonusPercent: 9,
+      primaryColor: Color(0xFF10B981),
+      accentColor: Color(0xFF94A3B8),
+    ),
+    CompanionShopItem(
+      id: 'weapon_frost_axe',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Frostbite Greataxe',
+      description: 'Twin-bearded ice steel axe chilled in northern winds.',
+      costCoins: 210,
+      xpBonusPercent: 13,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFF22D3EE),
+      accentColor: Color(0xFFE0F2FE),
+    ),
+    CompanionShopItem(
+      id: 'weapon_dwarf_hammer',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Runed Warhammer',
+      description: 'Dwarven-forged maul etched with ancient word runes.',
+      costCoins: 240,
+      xpBonusPercent: 14,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFFF59E0B),
+      accentColor: Color(0xFF94A3B8),
+    ),
+    CompanionShopItem(
+      id: 'weapon_void_greatsword',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Voidbringer Greatsword',
+      description: 'Massive obsidian blade pulsing with crimson runes.',
+      costCoins: 380,
+      xpBonusPercent: 22,
+      coinBonusPercent: 12,
+      primaryColor: Color(0xFFEF4444),
+      accentColor: Color(0xFF450A0A),
+    ),
+
+    // ─── Adult Offhands (Shield / Relic slot) ───────────────────────
+    CompanionShopItem(
       id: 'armory_aegis_shield',
       worldMode: WorldMode.adult,
       slot: CompanionItemSlot.shieldOrBadge,
       name: 'Aegis of Dawn',
-      description: 'Crested royal shield that radiates a protective golden rim.',
+      description: 'Suncrest shield that radiates a protective golden rim.',
       costCoins: 130,
       xpBonusPercent: 4,
       coinBonusPercent: 8,
       primaryColor: Color(0xFFFBBF24),
-      accentColor: Color(0xFF3B82F6),
+      accentColor: Color(0xFF38BDF8),
     ),
     CompanionShopItem(
       id: 'armory_arcane_tome',
       worldMode: WorldMode.adult,
       slot: CompanionItemSlot.shieldOrBadge,
       name: 'Runed Grimoire',
-      description: 'Orbiting lexicon tome that boosts wisdom and coin rewards.',
+      description: 'Levitating lexicon tome brimming with word magic.',
       costCoins: 240,
       xpBonusPercent: 10,
       coinBonusPercent: 12,
@@ -136,11 +177,221 @@ abstract final class CompanionCatalog {
       accentColor: Color(0xFF22D3EE),
     ),
     CompanionShopItem(
+      id: 'offhand_citadel_shield',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Citadel Kite Shield',
+      description: 'Royal blue shield bearing the golden cross of the citadel.',
+      costCoins: 90,
+      xpBonusPercent: 4,
+      coinBonusPercent: 6,
+      primaryColor: Color(0xFF3B82F6),
+      accentColor: Color(0xFFFBBF24),
+    ),
+    CompanionShopItem(
+      id: 'offhand_oak_buckler',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Oak & Iron Buckler',
+      description: 'Sturdy round shield bound in forged iron.',
+      costCoins: 70,
+      xpBonusPercent: 3,
+      coinBonusPercent: 5,
+      primaryColor: Color(0xFFB45309),
+      accentColor: Color(0xFFCBD5E1),
+    ),
+    CompanionShopItem(
+      id: 'offhand_mana_orb',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Levitating Mana Orb',
+      description: 'A hovering crystal sphere ringed by orbital light.',
+      costCoins: 190,
+      xpBonusPercent: 12,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFF8B5CF6),
+      accentColor: Color(0xFF38BDF8),
+    ),
+    CompanionShopItem(
+      id: 'offhand_lantern',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Firefly Lantern',
+      description: 'Warm brass lantern that lights the darkest word paths.',
+      costCoins: 110,
+      xpBonusPercent: 7,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFFF59E0B),
+      accentColor: Color(0xFFFDE047),
+    ),
+
+    // ─── Adult Headgear ─────────────────────────────────────────────
+    CompanionShopItem(
+      id: 'head_steel_helm',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Vanguard Greathelm',
+      description: 'Polished knight helm crested with a crimson plume.',
+      costCoins: 120,
+      xpBonusPercent: 5,
+      coinBonusPercent: 4,
+      primaryColor: Color(0xFFCBD5E1),
+      accentColor: Color(0xFFDC2626),
+    ),
+    CompanionShopItem(
+      id: 'head_ranger_hood',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Sylvan Ranger Hood',
+      description: 'Forest-green hood clasped with a golden leaf.',
+      costCoins: 120,
+      xpBonusPercent: 6,
+      coinBonusPercent: 5,
+      primaryColor: Color(0xFF22C55E),
+      accentColor: Color(0xFFFBBF24),
+    ),
+    CompanionShopItem(
+      id: 'head_wizard_hat',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: "Archmage's Hat",
+      description: 'Star-spangled purple hat for true word wizards.',
+      costCoins: 160,
+      xpBonusPercent: 10,
+      coinBonusPercent: 4,
+      primaryColor: Color(0xFF8B5CF6),
+      accentColor: Color(0xFFFDE047),
+    ),
+    CompanionShopItem(
+      id: 'head_shadow_cowl',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Nightstalker Cowl',
+      description: 'Deep midnight cowl for swift, silent adventurers.',
+      costCoins: 150,
+      xpBonusPercent: 9,
+      coinBonusPercent: 6,
+      primaryColor: Color(0xFF475569),
+      accentColor: Color(0xFF10B981),
+    ),
+    CompanionShopItem(
+      id: 'head_gold_tiara',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Celestial Tiara',
+      description: 'Delicate gold filigree tiara set with a star crystal.',
+      costCoins: 140,
+      xpBonusPercent: 7,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFFFBBF24),
+      accentColor: Color(0xFF38BDF8),
+    ),
+    CompanionShopItem(
+      id: 'head_royal_crown',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Sovereign Crown',
+      description: 'Jewel-encrusted crown of ruby, sapphire and pure gold.',
+      costCoins: 280,
+      xpBonusPercent: 16,
+      coinBonusPercent: 14,
+      primaryColor: Color(0xFFF59E0B),
+      accentColor: Color(0xFFEF4444),
+    ),
+    CompanionShopItem(
+      id: 'head_horned_helm',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Dreadhorn Helm',
+      description: 'Obsidian horned helm with a blazing crimson visor.',
+      costCoins: 340,
+      xpBonusPercent: 20,
+      coinBonusPercent: 12,
+      primaryColor: Color(0xFFEF4444),
+      accentColor: Color(0xFF18181B),
+    ),
+
+    // ─── Adult Outfits ──────────────────────────────────────────────
+    CompanionShopItem(
+      id: 'outfit_citadel_plate',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Citadel Vanguard Plate',
+      description: 'Silver steel plate with royal blue surcoat and gold cross.',
+      costCoins: 150,
+      xpBonusPercent: 8,
+      coinBonusPercent: 6,
+      primaryColor: Color(0xFF3B82F6),
+      accentColor: Color(0xFFE2E8F0),
+    ),
+    CompanionShopItem(
+      id: 'outfit_sylvan_garb',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Sylvan Ranger Leathers',
+      description: 'Leaf-trimmed forest tunic with cross-body leather straps.',
+      costCoins: 160,
+      xpBonusPercent: 9,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFF16A34A),
+      accentColor: Color(0xFFA3E635),
+    ),
+    CompanionShopItem(
+      id: 'outfit_archon_robes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Archon Starweave Robes',
+      description: 'Flowing violet robes embroidered in gold starlight.',
+      costCoins: 200,
+      xpBonusPercent: 13,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFF8B5CF6),
+      accentColor: Color(0xFFFBBF24),
+    ),
+    CompanionShopItem(
+      id: 'outfit_night_garb',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Nightstalker Leathers',
+      description: 'Strapped dark leathers cinched with a crimson sash.',
+      costCoins: 200,
+      xpBonusPercent: 12,
+      coinBonusPercent: 9,
+      primaryColor: Color(0xFF3F3F46),
+      accentColor: Color(0xFFEF4444),
+    ),
+    CompanionShopItem(
+      id: 'outfit_dawn_regalia',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Dawn Paladin Regalia',
+      description: 'Ivory and gold regalia with a sapphire breastplate gem.',
+      costCoins: 250,
+      xpBonusPercent: 16,
+      coinBonusPercent: 12,
+      primaryColor: Color(0xFFF59E0B),
+      accentColor: Color(0xFFFFFFFF),
+    ),
+    CompanionShopItem(
+      id: 'outfit_obsidian_plate',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Obsidian Warplate',
+      description: 'Spiked black warplate veined with molten crimson.',
+      costCoins: 340,
+      xpBonusPercent: 22,
+      coinBonusPercent: 15,
+      primaryColor: Color(0xFFDC2626),
+      accentColor: Color(0xFF18181B),
+    ),
+
+    // ─── Adult Cloaks, Wings & Auras ────────────────────────────────
+    CompanionShopItem(
       id: 'armory_royal_cloak',
       worldMode: WorldMode.adult,
       slot: CompanionItemSlot.cloakOrAura,
       name: 'Crimson Sovereign Mantle',
-      description: 'Regal flowing cape worn by knights of the high citadel.',
+      description: 'Regal crimson cape trimmed in woven gold.',
       costCoins: 160,
       xpBonusPercent: 6,
       coinBonusPercent: 10,
@@ -152,15 +403,40 @@ abstract final class CompanionCatalog {
       worldMode: WorldMode.adult,
       slot: CompanionItemSlot.cloakOrAura,
       name: 'Celestial Aura Wings',
-      description: 'Luminous arcane wings that shimmer behind your knight.',
+      description: 'Luminous crystal-feather wings that shimmer behind you.',
       costCoins: 340,
       xpBonusPercent: 16,
       coinBonusPercent: 16,
       primaryColor: Color(0xFF38BDF8),
       accentColor: Color(0xFFFDE68A),
     ),
+    CompanionShopItem(
+      id: 'aura_emerald_mantle',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Ranger Mantle & Quiver',
+      description:
+          'Forest cloak complete with a quiver of silver-fletched arrows.',
+      costCoins: 130,
+      xpBonusPercent: 7,
+      coinBonusPercent: 6,
+      primaryColor: Color(0xFF22C55E),
+      accentColor: Color(0xFFF59E0B),
+    ),
+    CompanionShopItem(
+      id: 'aura_arcane_halo',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Arcane Rune Halo',
+      description: 'A slowly turning magic circle woven from starlight runes.',
+      costCoins: 280,
+      xpBonusPercent: 16,
+      coinBonusPercent: 14,
+      primaryColor: Color(0xFF38BDF8),
+      accentColor: Color(0xFFA855F7),
+    ),
 
-    // Children Treasure Chest Items
+    // ─── Children Treasure Chest Items ──────────────────────────────
     CompanionShopItem(
       id: 'toy_star_wand',
       worldMode: WorldMode.children,
@@ -235,16 +511,33 @@ abstract final class CompanionCatalog {
     ),
   ];
 
-  static List<CompanionSpec> companionsFor(WorldMode mode) =>
-      allCompanions.where((c) => c.worldMode == mode).toList(growable: false);
+  /// Maps retired hero/animal IDs from older saves onto the two canonical heroes.
+  /// The hero's displayed name is always the player's own name; the two specs
+  /// only differ by gender look, so UI labels them by gender.
+  static String genderLabelFor(String id) =>
+      resolveId(id) == defaultChildId ? 'Female' : 'Male';
 
-  static List<CompanionShopItem> itemsFor(WorldMode mode) =>
-      allItems.where((i) => i.worldMode == mode).toList(growable: false);
+  static String resolveId(String? id) {
+    switch (id) {
+      case 'knight_lyra':
+      case 'hero_ranger_sylva':
+        return 'knight_lyra';
+      default:
+        return 'knight_aldric';
+    }
+  }
 
-  static CompanionSpec byId(String id) => allCompanions.firstWhere(
-        (c) => c.id == id,
-        orElse: () => allCompanions.first,
-      );
+  static List<CompanionSpec> companionsFor(WorldMode _) => allCompanions;
+
+  /// Only real purchasable gear appears in the shop (for both themes).
+  static List<CompanionShopItem> itemsFor(WorldMode _) => allItems
+      .where((i) => i.worldMode == WorldMode.adult)
+      .toList(growable: false);
+
+  static CompanionSpec byId(String id) {
+    final resolved = resolveId(id);
+    return allCompanions.firstWhere((c) => c.id == resolved);
+  }
 
   static CompanionShopItem? itemById(String id) {
     for (final item in allItems) {

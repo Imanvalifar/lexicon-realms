@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
@@ -29,18 +30,29 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     SessionQuestionSource? questionSource,
     PlayerProgressRepository? progressRepository,
     String? sessionId,
+    int? playerLevel,
     Duration feedbackCorrectDuration = const Duration(milliseconds: 1200),
     Duration feedbackWrongDuration = const Duration(milliseconds: 1900),
-  })  : _challengeFactory = challengeFactory,
-        _loadCurriculum = loadCurriculum,
-        _difficultyStrategy = difficultyStrategy,
-        _questionSource = questionSource,
-        _progress = progressRepository,
-        _sessionId = sessionId ?? 'session_${DateTime.now().microsecondsSinceEpoch}',
-        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
-        _feedbackCorrectDuration = feedbackCorrectDuration,
-        _feedbackWrongDuration = feedbackWrongDuration,
-        super(GameSessionState.initial(config)) {
+  }) : _playerLevel = playerLevel,
+       _challengeFactory = challengeFactory,
+       _loadCurriculum = loadCurriculum,
+       _difficultyStrategy = difficultyStrategy,
+       _questionSource = questionSource,
+       _progress = progressRepository,
+       _sessionId =
+           sessionId ?? 'session_${DateTime.now().microsecondsSinceEpoch}',
+       _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
+       _feedbackCorrectDuration = feedbackCorrectDuration,
+       _feedbackWrongDuration = feedbackWrongDuration,
+       super(
+         GameSessionState.initial(
+           config,
+           initialDifficulty: playerLevel == null
+               ? null
+               : EnemyScaling.forLevel(playerLevel)
+                     .applyToDifficulty(DifficultyProfile.normal()),
+         ),
+       ) {
     on<SessionStarted>(_onStarted);
     on<CountdownCompleted>(_onCountdownCompleted);
     on<AnswerSubmitted>(_onAnswerSubmitted);
@@ -55,6 +67,7 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
   final DifficultyStrategy _difficultyStrategy;
   final SessionQuestionSource? _questionSource;
   final PlayerProgressRepository? _progress;
+  final int? _playerLevel;
   final String _sessionId;
   final AppLocalizations _l10n;
   final Duration _feedbackCorrectDuration;
@@ -63,11 +76,19 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
   Timer? _feedbackTimer;
   SessionPhase _pausedFrom = SessionPhase.playing;
 
-  Future<void> _onStarted(SessionStarted event, Emitter<GameSessionState> emit) async {
+  Future<void> _onStarted(
+    SessionStarted event,
+    Emitter<GameSessionState> emit,
+  ) async {
     final result = await _loadCurriculum();
     final bundle = result.dataOrNull;
     if (bundle == null) {
-      emit(state.copyWith(phase: SessionPhase.lost, feedbackMessage: _l10n.errorFailedCurriculum));
+      emit(
+        state.copyWith(
+          phase: SessionPhase.lost,
+          feedbackMessage: _l10n.errorFailedCurriculum,
+        ),
+      );
       return;
     }
     // Prefer the reusable vocabulary question generator when available; fall
@@ -92,27 +113,41 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
             priorityWordIds: event.priorityWordIds,
           );
     if (challenges.isEmpty) {
-      emit(state.copyWith(phase: SessionPhase.lost, feedbackMessage: _l10n.errorNoChallenges));
+      emit(
+        state.copyWith(
+          phase: SessionPhase.lost,
+          feedbackMessage: _l10n.errorNoChallenges,
+        ),
+      );
       return;
     }
     final startedAt = DateTime.now();
     final progress = _progress;
     if (progress != null) {
-      unawaited(progress.ensureSession(
-        _sessionId,
-        gameType: state.config.mode.dbValue,
-        stageId: state.config.stageId,
-        startedAt: startedAt,
-      ));
+      unawaited(
+        progress.ensureSession(
+          _sessionId,
+          gameType: state.config.mode.dbValue,
+          stageId: state.config.stageId,
+          startedAt: startedAt,
+        ),
+      );
     }
-    emit(state.copyWith(
-      phase: SessionPhase.countdown,
-      challenges: challenges,
-      startedAt: startedAt,
-    ));
+    emit(
+      state.copyWith(
+        phase: SessionPhase.countdown,
+        challenges: challenges,
+        startedAt: startedAt,
+      ),
+    );
   }
 
-  Future<void> _completeSession(int score, int correct, int wrong, {required bool victory}) async {
+  Future<void> _completeSession(
+    int score,
+    int correct,
+    int wrong, {
+    required bool victory,
+  }) async {
     final progress = _progress;
     if (progress == null) return;
     await progress.completeSession(
@@ -126,12 +161,18 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     );
   }
 
-  void _onCountdownCompleted(CountdownCompleted event, Emitter<GameSessionState> emit) {
+  void _onCountdownCompleted(
+    CountdownCompleted event,
+    Emitter<GameSessionState> emit,
+  ) {
     if (state.phase != SessionPhase.countdown) return;
     emit(state.copyWith(phase: SessionPhase.playing));
   }
 
-  void _onAnswerSubmitted(AnswerSubmitted event, Emitter<GameSessionState> emit) {
+  void _onAnswerSubmitted(
+    AnswerSubmitted event,
+    Emitter<GameSessionState> emit,
+  ) {
     if (state.phase != SessionPhase.playing) return;
     final challenge = state.currentChallenge;
     if (challenge == null) return;
@@ -167,8 +208,8 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
           promptSummary: challenge.kind == ChallengeKind.spelling
               ? challenge.prompt
               : challenge.prompt.length > 60
-                  ? '${challenge.prompt.substring(0, 60)}…'
-                  : challenge.prompt,
+              ? '${challenge.prompt.substring(0, 60)}…'
+              : challenge.prompt,
           correctAnswer: challenge.correctAnswer,
           explanation: challenge.explanationEn,
           emoji: challenge.emoji,
@@ -177,13 +218,17 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
       if (mistakes.length > 8) mistakes.removeLast();
     }
 
-    final adjusted = _difficultyStrategy.adjust(
+    var adjusted = _difficultyStrategy.adjust(
       currentStreak: newCombo,
       consecutiveMisses: newConsecutiveMisses,
       accuracySoFar: (newCorrectCount + newWrongCount) == 0
           ? 1
           : newCorrectCount / (newCorrectCount + newWrongCount),
     );
+    final level = _playerLevel;
+    if (level != null) {
+      adjusted = EnemyScaling.forLevel(level).applyToDifficulty(adjusted);
+    }
 
     final won = newCorrectCount >= state.config.goalCount;
     final lost = !won && newHearts <= 0;
@@ -206,31 +251,53 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
 
     final progress = _progress;
     if (progress != null) {
-      unawaited(progress.recordAnswer(
-        sessionId: _sessionId,
-        wordId: challenge.wordId,
-        correctAnswer: challenge.correctAnswer,
-        isCorrect: isCorrect,
-      ));
+      unawaited(
+        progress.recordAnswer(
+          sessionId: _sessionId,
+          wordId: challenge.wordId,
+          correctAnswer: challenge.correctAnswer,
+          isCorrect: isCorrect,
+        ),
+      );
     }
 
     if (won) {
-      unawaited(_completeSession(newScore, newCorrectCount, newWrongCount, victory: true));
+      unawaited(
+        _completeSession(
+          newScore,
+          newCorrectCount,
+          newWrongCount,
+          victory: true,
+        ),
+      );
       emit(baseNext.copyWith(phase: SessionPhase.won, feedbackIsCorrect: true));
       return;
     }
     if (lost) {
-      unawaited(_completeSession(newScore, newCorrectCount, newWrongCount, victory: false));
-      emit(baseNext.copyWith(phase: SessionPhase.lost, feedbackIsCorrect: false));
+      unawaited(
+        _completeSession(
+          newScore,
+          newCorrectCount,
+          newWrongCount,
+          victory: false,
+        ),
+      );
+      emit(
+        baseNext.copyWith(phase: SessionPhase.lost, feedbackIsCorrect: false),
+      );
       return;
     }
 
-    final message = isCorrect ? _praiseFor(newCombo) : _l10n.correctAnswerPrefix(challenge.correctAnswer);
-    emit(baseNext.copyWith(
-      phase: SessionPhase.feedback,
-      feedbackIsCorrect: isCorrect,
-      feedbackMessage: message,
-    ));
+    final message = isCorrect
+        ? _praiseFor(newCombo)
+        : _l10n.correctAnswerPrefix(challenge.correctAnswer);
+    emit(
+      baseNext.copyWith(
+        phase: SessionPhase.feedback,
+        feedbackIsCorrect: isCorrect,
+        feedbackMessage: message,
+      ),
+    );
 
     _feedbackTimer?.cancel();
     _feedbackTimer = Timer(
@@ -239,15 +306,20 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     );
   }
 
-  void _onFeedbackCompleted(FeedbackCompleted event, Emitter<GameSessionState> emit) {
+  void _onFeedbackCompleted(
+    FeedbackCompleted event,
+    Emitter<GameSessionState> emit,
+  ) {
     if (state.phase != SessionPhase.feedback) return;
     _feedbackTimer?.cancel();
-    emit(state.copyWith(
-      phase: SessionPhase.playing,
-      currentIndex: state.currentIndex + 1,
-      clearFeedback: true,
-      feedbackMessage: '',
-    ));
+    emit(
+      state.copyWith(
+        phase: SessionPhase.playing,
+        currentIndex: state.currentIndex + 1,
+        clearFeedback: true,
+        feedbackMessage: '',
+      ),
+    );
   }
 
   void _onPauseRequested(PauseRequested event, Emitter<GameSessionState> emit) {
@@ -262,15 +334,20 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     emit(state.copyWith(phase: SessionPhase.paused));
   }
 
-  void _onResumeRequested(ResumeRequested event, Emitter<GameSessionState> emit) {
+  void _onResumeRequested(
+    ResumeRequested event,
+    Emitter<GameSessionState> emit,
+  ) {
     if (state.phase != SessionPhase.paused) return;
     if (_pausedFrom == SessionPhase.feedback) {
-      emit(state.copyWith(
-        phase: SessionPhase.playing,
-        currentIndex: state.currentIndex + 1,
-        clearFeedback: true,
-        feedbackMessage: '',
-      ));
+      emit(
+        state.copyWith(
+          phase: SessionPhase.playing,
+          currentIndex: state.currentIndex + 1,
+          clearFeedback: true,
+          feedbackMessage: '',
+        ),
+      );
     } else {
       emit(state.copyWith(phase: _pausedFrom));
     }

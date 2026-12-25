@@ -75,6 +75,24 @@ final class ShopItemPurchasedOrEquipped extends ProgressionEvent {
   List<Object?> get props => [companionId, itemId];
 }
 
+final class CompanionSlotOverridden extends ProgressionEvent {
+  const CompanionSlotOverridden({
+    required this.companionId,
+    required this.slotKey,
+    this.itemId,
+  });
+
+  final String companionId;
+  final String slotKey;
+
+  /// `null` restores the companion's signature default for the slot;
+  /// `'none'` explicitly hides optional layers (headgear, offhand, cloak).
+  final String? itemId;
+
+  @override
+  List<Object?> get props => [companionId, slotKey, itemId];
+}
+
 final class DailyWordStudied extends ProgressionEvent {
   const DailyWordStudied({required this.wordId, required this.dateKey});
 

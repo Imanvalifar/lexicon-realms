@@ -10,19 +10,36 @@ class DifficultyProfile extends Equatable {
   });
 
   factory DifficultyProfile.normal() => const DifficultyProfile(
-        speedMultiplier: 1.0,
-        maxMultiplierCap: 5,
-        decoyLetters: 2,
-        turnSeconds: 30,
-      );
+    speedMultiplier: 1.0,
+    maxMultiplierCap: 5,
+    decoyLetters: 2,
+    turnSeconds: 30,
+  );
 
   final double speedMultiplier;
   final int maxMultiplierCap;
   final int decoyLetters;
   final double turnSeconds;
 
+  DifficultyProfile scaledBy({
+    double speedFactor = 1.0,
+    double turnFactor = 1.0,
+  }) {
+    return DifficultyProfile(
+      speedMultiplier: speedMultiplier * speedFactor,
+      maxMultiplierCap: maxMultiplierCap,
+      decoyLetters: decoyLetters,
+      turnSeconds: turnSeconds * turnFactor,
+    );
+  }
+
   @override
-  List<Object?> get props => [speedMultiplier, maxMultiplierCap, decoyLetters, turnSeconds];
+  List<Object?> get props => [
+    speedMultiplier,
+    maxMultiplierCap,
+    decoyLetters,
+    turnSeconds,
+  ];
 }
 
 abstract interface class DifficultyStrategy {

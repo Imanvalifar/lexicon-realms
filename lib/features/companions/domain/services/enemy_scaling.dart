@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
+
+import '../../presentation/catalog/hero_visual_catalog.dart';
+
+/// Enemy progression tier derived from the player's level.
+///
+/// Enemies start weak in plain ragged clothes and graduate through leather,
+/// blackened plate and obsidian warlord suits while their real-time pressure
+/// (wave speed and answer timer) scales up with them.
+@immutable
+class EnemyScaling {
+  const EnemyScaling({
+    required this.playerLevel,
+    required this.tier,
+    required this.name,
+    required this.suitLabel,
+    required this.power,
+    required this.speedFactor,
+    required this.turnTimeFactor,
+    required this.sizeScale,
+    required this.primaryColor,
+    required this.secondaryColor,
+    required this.headPath,
+    required this.bodyPath,
+    required this.weaponPath,
+    this.offhandPath,
+    this.backPath,
+    this.hatPath,
+  });
+
+  final int playerLevel;
+  final int tier;
+  final String name;
+  final String suitLabel;
+  final int power;
+
+  /// Multiplier applied to falling-word / wave speed and boss pressure.
+  final double speedFactor;
+
+  /// Multiplier applied to answer turn duration (higher = more time).
+  final double turnTimeFactor;
+
+  /// Relative visual stature on screen.
+  final double sizeScale;
+  final Color primaryColor;
+  final Color secondaryColor;
+  final String headPath;
+  final String bodyPath;
+  final String weaponPath;
+  final String? offhandPath;
+  final String? backPath;
+  final String? hatPath;
+
+  static const String _enemiesRoot = 'assets/images/enemies';
+  static const String _companionsRoot = 'assets/images/companions';
+
+  static EnemyScaling forLevel(int rawLevel) {
+    final level = rawLevel < 1 ? 1 : rawLevel;
+    final power = 10 + level * 8;
+
+    if (level >= 10) {
+      return EnemyScaling(
+        playerLevel: level,
+        tier: 4,
+        name: 'Crimson Warlord',
+        suitLabel: 'Obsidian Warlord Suit',
+        power: power,
+        speedFactor: 1.32,
+        turnTimeFactor: 0.78,
+        sizeScale: 1.2,
+        primaryColor: const Color(0xFFEF4444),
+        secondaryColor: const Color(0xFFFCA5A5),
+        headPath: '$_companionsRoot/head_malakor.svg',
+        bodyPath: '$_companionsRoot/outfit_darklord.svg',
+        weaponPath: '$_companionsRoot/weapon_crimson_greatsword.svg',
+        backPath: '$_companionsRoot/back_crimson.svg',
+        hatPath: '$_companionsRoot/hat_horned_helm.svg',
+      );
+    }
+    if (level >= 6) {
+      return EnemyScaling(
+        playerLevel: level,
+        tier: 3,
+        name: 'Iron Dark Knight',
+        suitLabel: 'Blackened Plate Suit',
+        power: power,
+        speedFactor: 1.16,
+        turnTimeFactor: 0.88,
+        sizeScale: 1.08,
+        primaryColor: const Color(0xFFDC2626),
+        secondaryColor: const Color(0xFF94A3B8),
+        headPath: '$_enemiesRoot/enemy_head_t3.svg',
+        bodyPath: '$_enemiesRoot/enemy_body_t3.svg',
+        weaponPath: '$_enemiesRoot/enemy_weapon_dark_sword.svg',
+        offhandPath: '$_enemiesRoot/enemy_shield_t3.svg',
+        backPath: '$_companionsRoot/cloak_crimson.svg',
+      );
+    }
+    if (level >= 3) {
+      return EnemyScaling(
+        playerLevel: level,
+        tier: 2,
+        name: 'Leather Raider',
+        suitLabel: 'Leather Raider Suit',
+        power: power,
+        speedFactor: 1.0,
+        turnTimeFactor: 1.0,
+        sizeScale: 1.0,
+        primaryColor: const Color(0xFFD97706),
+        secondaryColor: const Color(0xFFCBD5E1),
+        headPath: '$_enemiesRoot/enemy_head_t2.svg',
+        bodyPath: '$_enemiesRoot/enemy_body_t2.svg',
+        weaponPath: '$_enemiesRoot/enemy_weapon_axe.svg',
+        offhandPath: '$_companionsRoot/offhand_wooden_buckler.svg',
+      );
+    }
+    return EnemyScaling(
+      playerLevel: level,
+      tier: 1,
+      name: 'Ragged Scout',
+      suitLabel: 'Plain Torn Clothes',
+      power: power,
+      speedFactor: 0.9,
+      turnTimeFactor: 1.14,
+      sizeScale: 0.92,
+      primaryColor: const Color(0xFF78716C),
+      secondaryColor: const Color(0xFFFCD34D),
+      headPath: '$_enemiesRoot/enemy_head_t1.svg',
+      bodyPath: '$_enemiesRoot/enemy_body_t1.svg',
+      weaponPath: '$_enemiesRoot/enemy_weapon_club.svg',
+    );
+  }
+
+  /// Layer spec consumed by [HeroCharacterPainter] and Flame rigs.
+  HeroLayerSpec toLayerSpec() => HeroLayerSpec(
+    backPath: backPath,
+    weaponPath: weaponPath,
+    bodyPath: bodyPath,
+    offhandPath: offhandPath,
+    headPath: headPath,
+    eyesPath: null,
+    hatPath: hatPath,
+    enableBlink: false,
+  );
+
+  List<String> get assetPaths => [
+    ?backPath,
+    weaponPath,
+    bodyPath,
+    ?offhandPath,
+    headPath,
+    ?hatPath,
+  ];
+
+  /// Scales flow-adapted difficulty with level progression.
+  DifficultyProfile applyToDifficulty(DifficultyProfile base) =>
+      base.scaledBy(speedFactor: speedFactor, turnFactor: turnTimeFactor);
+}

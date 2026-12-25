@@ -9,6 +9,7 @@ class JuicyButton extends StatefulWidget {
   const JuicyButton({
     super.key,
     required this.label,
+    this.subtitle,
     this.onPressed,
     this.icon,
     this.color = AppColors.primary,
@@ -23,6 +24,9 @@ class JuicyButton extends StatefulWidget {
   });
 
   final String label;
+
+  /// Optional smaller second line rendered under [label] inside the button.
+  final String? subtitle;
   final VoidCallback? onPressed;
   final IconData? icon;
   final Color color;
@@ -99,17 +103,40 @@ class _JuicyButtonState extends State<JuicyButton> {
                     const SizedBox(width: 10),
                   ],
                   Flexible(
-                    child: Text(
-                      widget.label,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: widget.fontSize,
-                        fontWeight: FontWeight.w900,
-                        color: widget.textColor,
-                        letterSpacing: 0.3,
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: widget.subtitle == null
+                          ? CrossAxisAlignment.center
+                          : CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.label,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: widget.fontSize,
+                            fontWeight: FontWeight.w900,
+                            color: widget.textColor,
+                            letterSpacing: 0.3,
+                            height: 1.1,
+                          ),
+                        ),
+                        if (widget.subtitle != null)
+                          Text(
+                            widget.subtitle!,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontFamily: 'Nunito',
+                              fontSize: (widget.fontSize - 8).clamp(10.0, 14.0),
+                              fontWeight: FontWeight.w800,
+                              color: widget.textColor.withValues(alpha: 0.92),
+                              letterSpacing: 0.2,
+                              height: 1.2,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ],

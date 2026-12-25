@@ -115,29 +115,40 @@ class PlayerProfile extends Equatable {
   final Map<String, Map<String, String>> equippedItemsByCompanion;
   final String? claimedDailyWordDate;
 
+  /// Both themes share the two heroes, so one active hero selection drives both.
   String activeCompanionIdFor(WorldMode mode) =>
-      mode.isAdult ? activeAdultCompanionId : activeChildCompanionId;
+      CompanionCatalog.resolveId(activeAdultCompanionId);
 
-  int companionLevel(String companionId) => companionLevels[companionId] ?? 1;
+  /// Gender is cosmetic only: both avatars share one level and gear bucket.
+  int companionLevel(String companionId) =>
+      companionLevels[CompanionCatalog.progressionKey] ?? 1;
 
   Map<String, String> equippedItemsFor(String companionId) =>
-      equippedItemsByCompanion[companionId] ?? const {};
+      equippedItemsByCompanion[CompanionCatalog.progressionKey] ?? const {};
 
   int totalXpBonusPercent(WorldMode mode) {
-    final compId = activeCompanionIdFor(mode);
-    final spec = CompanionCatalog.byId(compId);
-    var total = CompanionSpec.xpBonusPercent(spec, companionLevel(compId));
-    for (final itemId in equippedItemsFor(compId).values) {
+    final spec = CompanionCatalog.byId(activeCompanionIdFor(mode));
+    var total = CompanionSpec.xpBonusPercent(
+      spec,
+      companionLevel(CompanionCatalog.progressionKey),
+    );
+    for (final itemId in equippedItemsFor(
+      CompanionCatalog.progressionKey,
+    ).values) {
       total += CompanionCatalog.itemById(itemId)?.xpBonusPercent ?? 0;
     }
     return total;
   }
 
   int totalCoinBonusPercent(WorldMode mode) {
-    final compId = activeCompanionIdFor(mode);
-    final spec = CompanionCatalog.byId(compId);
-    var total = CompanionSpec.coinBonusPercent(spec, companionLevel(compId));
-    for (final itemId in equippedItemsFor(compId).values) {
+    final spec = CompanionCatalog.byId(activeCompanionIdFor(mode));
+    var total = CompanionSpec.coinBonusPercent(
+      spec,
+      companionLevel(CompanionCatalog.progressionKey),
+    );
+    for (final itemId in equippedItemsFor(
+      CompanionCatalog.progressionKey,
+    ).values) {
       total += CompanionCatalog.itemById(itemId)?.coinBonusPercent ?? 0;
     }
     return total;
@@ -209,51 +220,55 @@ class PlayerProfile extends Equatable {
       perfectStages: perfectStages ?? this.perfectStages,
       encounteredWordIds: encounteredWordIds ?? this.encounteredWordIds,
       stageRecords: stageRecords ?? this.stageRecords,
-      unlockedAchievementIds: unlockedAchievementIds ?? this.unlockedAchievementIds,
+      unlockedAchievementIds:
+          unlockedAchievementIds ?? this.unlockedAchievementIds,
       questDate: questDate ?? this.questDate,
       dailyCorrect: dailyCorrect ?? this.dailyCorrect,
       dailyStages: dailyStages ?? this.dailyStages,
       dailyReviews: dailyReviews ?? this.dailyReviews,
-      activeAdultCompanionId: activeAdultCompanionId ?? this.activeAdultCompanionId,
-      activeChildCompanionId: activeChildCompanionId ?? this.activeChildCompanionId,
+      activeAdultCompanionId:
+          activeAdultCompanionId ?? this.activeAdultCompanionId,
+      activeChildCompanionId:
+          activeChildCompanionId ?? this.activeChildCompanionId,
       unlockedCompanionIds: unlockedCompanionIds ?? this.unlockedCompanionIds,
       companionLevels: companionLevels ?? this.companionLevels,
       ownedShopItemIds: ownedShopItemIds ?? this.ownedShopItemIds,
-      equippedItemsByCompanion: equippedItemsByCompanion ?? this.equippedItemsByCompanion,
+      equippedItemsByCompanion:
+          equippedItemsByCompanion ?? this.equippedItemsByCompanion,
       claimedDailyWordDate: claimedDailyWordDate ?? this.claimedDailyWordDate,
     );
   }
 
   @override
   List<Object?> get props => [
-        name,
-        level,
-        xp,
-        totalXp,
-        coins,
-        gems,
-        streakDays,
-        lastActiveDate,
-        longestStreak,
-        totalCorrectAnswers,
-        totalWrongAnswers,
-        totalStagesCompleted,
-        bossesDefeated,
-        bestCombo,
-        perfectStages,
-        encounteredWordIds,
-        stageRecords,
-        unlockedAchievementIds,
-        questDate,
-        dailyCorrect,
-        dailyStages,
-        dailyReviews,
-        activeAdultCompanionId,
-        activeChildCompanionId,
-        unlockedCompanionIds,
-        companionLevels,
-        ownedShopItemIds,
-        equippedItemsByCompanion,
-        claimedDailyWordDate,
-      ];
+    name,
+    level,
+    xp,
+    totalXp,
+    coins,
+    gems,
+    streakDays,
+    lastActiveDate,
+    longestStreak,
+    totalCorrectAnswers,
+    totalWrongAnswers,
+    totalStagesCompleted,
+    bossesDefeated,
+    bestCombo,
+    perfectStages,
+    encounteredWordIds,
+    stageRecords,
+    unlockedAchievementIds,
+    questDate,
+    dailyCorrect,
+    dailyStages,
+    dailyReviews,
+    activeAdultCompanionId,
+    activeChildCompanionId,
+    unlockedCompanionIds,
+    companionLevels,
+    ownedShopItemIds,
+    equippedItemsByCompanion,
+    claimedDailyWordDate,
+  ];
 }

@@ -27,18 +27,26 @@ class WorldSelectionPage extends StatelessWidget {
               final wide = constraints.maxWidth >= 780;
               return Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 28,
+                  ),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 980),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.2),
+                            ),
                           ),
                           child: const Text(
                             'LEXICON REALMS',
@@ -84,18 +92,23 @@ class WorldSelectionPage extends StatelessWidget {
                                     mode: WorldMode.adult,
                                     title: 'Knight’s Citadel',
                                     subtitle: 'Adults & Teens',
-                                    description:
-                                        'Sleek obsidian-and-gold RPG theme. Command noble Knights, forge arcane armor, and master rich vocabulary & classic books.',
-                                    companionId: CompanionCatalog.defaultAdultId,
+                                    description: 'Sleek obsidian-and-gold RPG theme. Make the hero your own, dress them from ragged starter clothes into legendary armor, and master English.',
+                                    companionId:
+                                        CompanionCatalog.defaultAdultId,
                                     gradient: const LinearGradient(
-                                      colors: [Color(0xFF1E1B4B), Color(0xFF0F172A)],
+                                      colors: [
+                                        Color(0xFF1E1B4B),
+                                        Color(0xFF0F172A),
+                                      ],
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     ),
                                     accentColor: const Color(0xFFF59E0B),
                                     textColor: Colors.white,
                                     subtitleColor: const Color(0xFFCBD5E1),
-                                    onSelect: () => context.read<SettingsCubit>().selectWorld(WorldMode.adult),
+                                    onSelect: () => context
+                                        .read<SettingsCubit>()
+                                        .selectWorld(WorldMode.adult),
                                   ),
                                 ),
                                 const SizedBox(width: 20),
@@ -104,18 +117,23 @@ class WorldSelectionPage extends StatelessWidget {
                                     mode: WorldMode.children,
                                     title: 'Animal Kingdom',
                                     subtitle: 'Kids & Young Explorers',
-                                    description:
-                                        'Bright sunlit storybook world! Team up with cute Animal friends, collect shiny treasures, and enjoy illustrated tales.',
-                                    companionId: CompanionCatalog.defaultChildId,
+                                    description: 'Bright sunlit storybook world! Adventure with your own hero, earn hero gear, and enjoy illustrated tales.',
+                                    companionId:
+                                        CompanionCatalog.defaultChildId,
                                     gradient: const LinearGradient(
-                                      colors: [Color(0xFFE0F2FE), Color(0xFFDCFCE7)],
+                                      colors: [
+                                        Color(0xFFE0F2FE),
+                                        Color(0xFFDCFCE7),
+                                      ],
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     ),
                                     accentColor: const Color(0xFF10B981),
                                     textColor: const Color(0xFF0F172A),
                                     subtitleColor: const Color(0xFF334155),
-                                    onSelect: () => context.read<SettingsCubit>().selectWorld(WorldMode.children),
+                                    onSelect: () => context
+                                        .read<SettingsCubit>()
+                                        .selectWorld(WorldMode.children),
                                   ),
                                 ),
                               ],
@@ -126,8 +144,7 @@ class WorldSelectionPage extends StatelessWidget {
                             mode: WorldMode.adult,
                             title: 'Knight’s Citadel',
                             subtitle: 'Adults & Teens',
-                            description:
-                                'Sleek obsidian-and-gold RPG theme. Command noble Knights, forge arcane armor, and master rich vocabulary & classic books.',
+                            description: 'Sleek obsidian-and-gold RPG theme. Make the hero your own, dress them from ragged starter clothes into legendary armor, and master English.',
                             companionId: CompanionCatalog.defaultAdultId,
                             gradient: const LinearGradient(
                               colors: [Color(0xFF1E1B4B), Color(0xFF0F172A)],
@@ -137,15 +154,16 @@ class WorldSelectionPage extends StatelessWidget {
                             accentColor: const Color(0xFFF59E0B),
                             textColor: Colors.white,
                             subtitleColor: const Color(0xFFCBD5E1),
-                            onSelect: () => context.read<SettingsCubit>().selectWorld(WorldMode.adult),
+                            onSelect: () => context
+                                .read<SettingsCubit>()
+                                .selectWorld(WorldMode.adult),
                           ),
                           const SizedBox(height: 18),
                           _WorldCard(
                             mode: WorldMode.children,
                             title: 'Animal Kingdom',
                             subtitle: 'Kids & Young Explorers',
-                            description:
-                                'Bright sunlit storybook world! Team up with cute Animal friends, collect shiny treasures, and enjoy illustrated tales.',
+                            description: 'Bright sunlit storybook world! Adventure with your own hero, earn hero gear, and enjoy illustrated tales.',
                             companionId: CompanionCatalog.defaultChildId,
                             gradient: const LinearGradient(
                               colors: [Color(0xFFE0F2FE), Color(0xFFDCFCE7)],
@@ -155,7 +173,9 @@ class WorldSelectionPage extends StatelessWidget {
                             accentColor: const Color(0xFF10B981),
                             textColor: const Color(0xFF0F172A),
                             subtitleColor: const Color(0xFF334155),
-                            onSelect: () => context.read<SettingsCubit>().selectWorld(WorldMode.children),
+                            onSelect: () => context
+                                .read<SettingsCubit>()
+                                .selectWorld(WorldMode.children),
                           ),
                         ],
                       ],
@@ -209,7 +229,10 @@ class _WorldCard extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: gradient,
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: accentColor.withValues(alpha: 0.65), width: 2),
+            border: Border.all(
+              color: accentColor.withValues(alpha: 0.65),
+              width: 2,
+            ),
             boxShadow: [
               BoxShadow(
                 color: accentColor.withValues(alpha: 0.22),
@@ -222,7 +245,10 @@ class _WorldCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   color: accentColor.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(14),
