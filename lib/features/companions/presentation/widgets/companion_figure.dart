@@ -141,6 +141,7 @@ class _CompanionFigureState extends State<CompanionFigure>
   @override
   Widget build(BuildContext context) {
     final spec = CompanionCatalog.byId(widget.companionId);
+    final layer = _layerSpec();
     final figure = RepaintBoundary(
       child: SizedBox(
         width: widget.size,
@@ -151,8 +152,8 @@ class _CompanionFigureState extends State<CompanionFigure>
             final tSec = _stopwatch.elapsedMilliseconds / 1000.0;
             return CustomPaint(
               painter: HeroCharacterPainter(
-                parts: HeroPartCache.peek(_layerSpec().allPaths),
-                layer: _layerSpec(),
+                parts: HeroPartCache.peek(layer.allPaths),
+                layer: layer,
                 timeSec: widget.animate ? tSec : 0,
                 level: widget.level,
                 reactionProgress: _reaction.isAnimating ? _reaction.value : 0,

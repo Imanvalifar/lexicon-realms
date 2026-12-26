@@ -60,10 +60,56 @@ void main() {
     expect(heads, hasLength(4));
   });
 
+  test('Play Box items, scenes and challengers use only animal artwork', () {
+    final animals = CompanionCatalog.companionsFor(WorldMode.children);
+    final items = CompanionCatalog.itemsFor(WorldMode.children);
+    expect(animals.where((pet) => pet.unlockCostCoins == 0), hasLength(2));
+    expect(items.map((item) => item.id).toSet(), hasLength(20));
+    expect(items.map((item) => item.slot).toSet(), hasLength(5));
+    final sets = <String>{};
+    void checkPaths(Iterable<String> paths) {
+      for (final path in paths) {
+        expect(path, matches(RegExp(r'/companions/(pet|kid)_')));
+        expect(File(path).existsSync(), isTrue, reason: path);
+      }
+    }
+
+    for (final pet in animals) {
+      final clean = HeroVisualCatalog.resolveLayers(pet.id, {
+        'weaponOrToy': 'armory_sunfire_blade',
+        'outfit': 'outfit_obsidian_plate',
+        'headgear': 'head_steel_helm',
+      });
+      expect(clean.weaponPath, isNull);
+      expect(clean.toyPath, isNull);
+      expect(clean.costumePath, isNull);
+      expect(clean.hatPath, isNull);
+      checkPaths(clean.allPaths);
+      for (final item in items) {
+        final rig = HeroVisualCatalog.resolveLayers(
+          pet.id, {item.slot.storageKey: item.id},
+        );
+        expect(rig.weaponPath, isNull);
+        expect(rig.allPaths, contains(HeroVisualCatalog.itemAssetPath(item.id)));
+        checkPaths(rig.allPaths);
+      }
+    }
+    for (final stage in bundle.stages.where((s) => s.isBossStage)) {
+      final friend = EnemyScaling.forEncounter(8, stage.id, children: true);
+      expect(friend.weaponPath, isNull);
+      checkPaths(friend.assetPaths);
+      final scene = RealmArt.path(stage.id, children: true);
+      expect(scene, isNot(RealmArt.path(stage.id)));
+      expect(File(scene).existsSync(), isTrue);
+      sets.add(scene);
+    }
+    expect(sets, hasLength(4));
+  });
+
   test('Every recruit can wear each shop item in its designated slot', () {
     final items = CompanionCatalog.itemsFor(WorldMode.adult);
     expect(items.map((item) => item.id).toSet(), hasLength(52));
-    for (final hero in CompanionCatalog.allCompanions) {
+    for (final hero in CompanionCatalog.companionsFor(WorldMode.adult)) {
       for (final item in items) {
         final layers = HeroVisualCatalog.resolveLayers(
           hero.id, {item.slot.storageKey: item.id},

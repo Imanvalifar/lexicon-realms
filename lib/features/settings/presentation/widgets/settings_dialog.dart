@@ -223,7 +223,7 @@ class _HeroPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     final activeId = context.select(
-      (ProgressionBloc b) => b.state.profile.activeAdultCompanionId,
+      (ProgressionBloc b) => b.state.profile.activeCompanionIdFor(palette.mode),
     );
     final selected = CompanionCatalog.resolveId(activeId);
     final owned = context.select(
@@ -245,7 +245,7 @@ class _HeroPicker extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Active Hero',
+                    palette.mode.isChildren ? 'My Buddy' : 'Active Hero',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -264,7 +264,7 @@ class _HeroPicker extends StatelessWidget {
                 spacing: 10,
                 runSpacing: 10,
                 children: [
-                  for (final hero in CompanionCatalog.allCompanions)
+                  for (final hero in CompanionCatalog.companionsFor(palette.mode))
                     if (owned.contains(hero.id))
                       SizedBox(
                         width: (constraints.maxWidth - 10) / 2,

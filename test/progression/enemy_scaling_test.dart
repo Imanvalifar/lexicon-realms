@@ -8,16 +8,16 @@ import 'package:lexicon_realms/features/session/domain/services/difficulty_adjus
 void main() {
   group('Expedition roster', () {
     test('Both starters are free and recruits keep distinct save IDs', () {
-      final heroes = CompanionCatalog.allCompanions;
+      final heroes = CompanionCatalog.companionsFor(WorldMode.adult);
       expect(heroes, hasLength(8));
-      expect(CompanionCatalog.companionsFor(WorldMode.children), heroes);
+      expect(CompanionCatalog.companionsFor(WorldMode.children), hasLength(8));
       expect(heroes.map((c) => c.id).toSet(), hasLength(8));
       expect(heroes.where((c) => c.unlockCostCoins == 0).map((c) => c.id),
           ['knight_aldric', 'knight_lyra']);
       for (final hero in heroes) {
         expect(CompanionCatalog.byId(hero.id), hero);
       }
-      expect(CompanionCatalog.byId('animal_bear').id, 'knight_aldric');
+      expect(CompanionCatalog.byId('animal_bear').id, 'animal_bear');
       expect(CompanionCatalog.byId('hero_ranger_sylva').id, 'knight_lyra');
       expect(CompanionCatalog.byId('knight_lyra').name, 'Lady Lyra');
       final male = CompanionCatalog.byId('knight_aldric');
@@ -65,9 +65,9 @@ void main() {
     test('Shop exposes only purchasable gear items in every mode', () {
       for (final mode in WorldMode.values) {
         final items = CompanionCatalog.itemsFor(mode);
-        expect(items.length, greaterThan(20));
+        expect(items, hasLength(mode.isAdult ? 52 : 20));
         expect(items.every((i) => i.costCoins > 0), isTrue);
-        expect(items.every((i) => i.worldMode == WorldMode.adult), isTrue);
+        expect(items.every((i) => i.worldMode == mode), isTrue);
       }
     });
   });

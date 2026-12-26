@@ -328,6 +328,26 @@ class HeroCharacterPainter extends CustomPainter {
         dy: breath * 1.5,
       );
 
+      final costume = layer.costumePath;
+      if (costume != null) {
+        _paintPart(
+          canvas, costume, fitRect, s, ox, oy,
+          pivot: const Offset(180, 396),
+          scaleY: 1 + breath * 0.011,
+          dy: breath * 1.5,
+        );
+      }
+      final toy = layer.toyPath;
+      if (toy != null) {
+        // A plush toy bobs gently in front of the paw.
+        _paintPart(
+          canvas, toy, fitRect, s, ox, oy,
+          pivot: const Offset(282, 280),
+          angle: math.sin(t * 1.6) * 0.06,
+          dy: breath * 2 - pulse * 8,
+        );
+      }
+
       // ── 5. Offhand (shield / grimoire / orb / lantern) ───────────────
       final offPath = layer.offhandPath;
       if (offPath != null) {
@@ -404,7 +424,7 @@ class HeroCharacterPainter extends CustomPainter {
         _drawClosedEye(
           canvas,
           _headToCanvas(
-            const Offset(157, 131),
+            layer.isAnimal ? const Offset(132, 132) : const Offset(157, 131),
             headPivot,
             headAngle,
             headDy,
@@ -418,7 +438,7 @@ class HeroCharacterPainter extends CustomPainter {
         _drawClosedEye(
           canvas,
           _headToCanvas(
-            const Offset(203, 131),
+            layer.isAnimal ? const Offset(228, 132) : const Offset(203, 131),
             headPivot,
             headAngle,
             headDy,

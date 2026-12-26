@@ -36,6 +36,14 @@ class JourneyTab extends StatefulWidget {
 
 class _JourneyTabState extends State<JourneyTab> {
   static const Map<String, List<String>> _classLines = {
+    'animal_bear': ['I packed a word picnic!', 'Another word together?'],
+    'animal_fox': ['Can you find a leaf shaped like a letter?', 'Another word together?'],
+    'animal_owl': ['Whoo is ready for a story?', 'Another word together?'],
+    'animal_bunny': ['Hop along with me!', 'Another word together?'],
+    'animal_panda': ['Which letter should we bake today?', 'Another word together?'],
+    'animal_lion': ['My little roar sounds like a giggle!', 'Another word together?'],
+    'animal_elephant': ['Let us make a bubble rainbow!', 'Another word together?'],
+    'animal_kitten': ['That cloud looks like a cupcake!', 'Another word together?'],
     'knight_aldric': [
       'New words make my sword shine!',
       'Stand tall! We can do this.',
@@ -496,7 +504,7 @@ class _JourneyTabState extends State<JourneyTab> {
                                             ),
                                             const SizedBox(width: 5),
                                             Text(
-                                              'Tap your hero to talk',
+                                              palette.mode.isChildren ? 'Tap your buddy to talk' : 'Tap your hero to talk',
                                               style: TextStyle(
                                                 fontFamily: 'Nunito',
                                                 fontSize: 11.5,
@@ -665,7 +673,7 @@ class _CustomizeHeroButtonState extends State<_CustomizeHeroButton> {
   Widget build(BuildContext context) {
     final shadow = Color.lerp(widget.color, Colors.black, 0.42)!;
     return Tooltip(
-      message: 'Customize Hero',
+      message: context.worldPalette.mode.isChildren ? 'Open Play Box' : 'Customize Hero',
       child: GestureDetector(
         onTapDown: (_) => setState(() => _pressed = true),
         onTapCancel: () => setState(() => _pressed = false),
@@ -702,7 +710,7 @@ class _CustomizeHeroButtonState extends State<_CustomizeHeroButton> {
               ),
               child: Center(
                 child: SvgAsset(
-                  HeroVisualCatalog.iconAsset('armor'),
+                  HeroVisualCatalog.iconAsset(context.worldPalette.mode.isChildren ? 'chest' : 'armor'),
                   width: 34,
                   height: 34,
                 ),

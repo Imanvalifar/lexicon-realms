@@ -15,7 +15,7 @@ extension GameModeVisuals on GameMode {
       case GameMode.runeBridge:
         return GameSvgAssets.gemBlue;
       case GameMode.bossBattle:
-        return GameSvgAssets.sword;
+        return GameSvgAssets.gemOrange;
       case GameMode.starMatch:
         return GameSvgAssets.star;
       case GameMode.skyHop:

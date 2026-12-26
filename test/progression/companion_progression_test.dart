@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
-import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
@@ -32,6 +32,57 @@ void main() {
     repository: repo,
     domainService: const ProgressionDomainService(),
   );
+
+  test('Two wardrobes survive restart and reject cross-world purchases', () async {
+    final repo = _MemoryProgressionRepo();
+    final bloc = makeBloc(repo);
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Pals');
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(const CompanionSelected('knight_lyra'))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'knight_lyra', itemId: 'armory_sunfire_blade',
+      ))
+      ..add(const CompanionSelected('animal_fox'))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'animal_fox', itemId: 'kid_toy_honey',
+      ))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'animal_fox', itemId: 'weapon_frost_axe',
+      ))
+      ..add(const CompanionSlotOverridden(
+        companionId: 'animal_fox',
+        slotKey: 'weaponOrToy',
+        itemId: 'armory_sunfire_blade',
+      ))
+      ..add(const PlayerNameChanged('Pals'));
+    await done;
+    final restored = PlayerProfileModel.fromJson(
+        PlayerProfileModel.fromEntity(repo.stored).toJson());
+    expect(restored.activeCompanionIdFor(WorldMode.children), 'animal_fox');
+    expect(restored.activeCompanionIdFor(WorldMode.adult), 'knight_lyra');
+    expect(restored.coins, 1000 - 140 - 210);
+    expect(restored.equippedItemsFor('animal_bear')['weaponOrToy'], 'kid_toy_honey');
+    expect(restored.equippedItemsFor('knight_lyra')['weaponOrToy'], 'armory_sunfire_blade');
+    expect(restored.ownedShopItemIds, isNot(contains('weapon_frost_axe')));
+    await bloc.close();
+  });
+
+  test('Old mirrored hero saves keep their gear in the adult wardrobe', () {
+    final profile = PlayerProfileModel.fromJson({
+      'activeAdultCompanionId': 'knight_lyra',
+      'activeChildCompanionId': 'knight_lyra',
+      'equippedItemsByCompanion': {
+        'knight_aldric': {'weaponOrToy': 'armory_sunfire_blade'},
+        'animal_bear': {'weaponOrToy': 'weapon_frost_axe'},
+      },
+      'ownedShopItemIds': ['toy_star_wand'],
+    });
+    expect(profile.activeCompanionIdFor(WorldMode.children), 'animal_bear');
+    expect(profile.equippedItemsFor('animal_bear'), isEmpty);
+    expect(profile.ownedShopItemIds, contains('kid_toy_picnic'));
+    expect(profile.equippedItemsFor('knight_lyra')['weaponOrToy'], 'armory_sunfire_blade');
+  });
 
   test('Selecting a locked hero cannot bypass payment', () async {
     final repo = _MemoryProgressionRepo();

@@ -2,10 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
-import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:flutter/services.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 
 enum BackdropStyle { woods, crystal, sky, citadel }
@@ -31,9 +31,9 @@ class WorldBackdrop extends Component {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    if (stageId == null) return;
+    if (stageId == null && worldMode.isAdult) return;
     try {
-      final data = await rootBundle.load(RealmArt.path(stageId));
+      final data = await rootBundle.load(RealmArt.path(stageId, children: worldMode.isChildren));
       final codec = await ui.instantiateImageCodec(
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
@@ -96,6 +96,9 @@ class WorldBackdrop extends Component {
         fit: BoxFit.cover,
         filterQuality: FilterQuality.low,
       );
+      _shade.color = worldMode.isChildren
+          ? const Color(0x33100F29)
+          : const Color(0x73100F29);
       canvas.drawRect(fullRect, _shade);
       return;
     }

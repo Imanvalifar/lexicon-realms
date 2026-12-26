@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/utils/persian_text.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
@@ -34,9 +35,9 @@ class SessionTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final heroId = CompanionCatalog.resolveId(
-      playerProfile?.activeAdultCompanionId,
-    );
+    final world = context.worldPalette.mode;
+    final heroId = playerProfile?.activeCompanionIdFor(world) ??
+        (world.isChildren ? CompanionCatalog.defaultChildId : CompanionCatalog.defaultAdultId);
     return SizedBox(
       height: compact ? 50 : 58,
       child: Row(
@@ -98,7 +99,11 @@ class SessionTopBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  HeroBustAvatar(companionId: heroId, size: compact ? 34 : 40),
+                  HeroBustAvatar(
+                    companionId: heroId,
+                    size: compact ? 34 : 40,
+                    equippedItems: playerProfile?.equippedItemsFor(heroId) ?? const {},
+                  ),
                   SizedBox(width: compact ? 5 : 8),
                   Flexible(
                     child: Column(

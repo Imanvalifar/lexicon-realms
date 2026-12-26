@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
@@ -608,7 +609,13 @@ class _NewMapBanner extends StatelessWidget {
                     color: theme.paperTop.withValues(alpha: 0.92),
                     shape: BoxShape.circle,
                   ),
-                  child: Text(map.emoji, style: const TextStyle(fontSize: 22)),
+                  child: ClipOval(
+                    child: RealmScene(
+                      location: map.id,
+                      thumbnail: true,
+                      shade: Colors.transparent,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 11),
                 Expanded(

@@ -134,19 +134,46 @@ class PlayerProfileModel extends PlayerProfile {
       return raw.map((sk, sv) => MapEntry(sk, sv.toString()));
     }
 
-    // Migrates legacy per-gender gear into one shared avatar gear set.
-    final equipped = <String, Map<String, String>>{
-      CompanionCatalog.progressionKey: {
-        ...parseEquipped(activeStored),
-        ...parseEquipped(CompanionCatalog.progressionKey),
-      },
+    final childStored = CompanionCatalog.resolveId(
+      json['activeChildCompanionId'] as String?,
+    );
+    final unlockedCompanions = {
+      ...CompanionCatalog.starters,
+      ...(json['unlockedCompanionIds'] as List<dynamic>? ?? []).whereType<String>(),
     };
-    final unlockedCompanions =
-        (json['unlockedCompanionIds'] as List<dynamic>? ?? [])
-            .cast<String>()
-            .toSet()
-          ..add(CompanionCatalog.defaultAdultId)
-          ..add(CompanionCatalog.defaultChildId);
+    final adult = CompanionCatalog.byId(activeStored).worldMode.isAdult &&
+            unlockedCompanions.contains(activeStored)
+        ? activeStored
+        : CompanionCatalog.defaultAdultId;
+    final animal = [childStored, activeStored].firstWhere(
+      (id) => CompanionCatalog.byId(id).worldMode.isChildren &&
+          unlockedCompanions.contains(id),
+      orElse: () => CompanionCatalog.defaultChildId,
+    );
+
+    // Migrate old per-character saves. Never import adult gear into a play box.
+    Map<String, String> wardrobe(String id) {
+      final bucket = CompanionCatalog.wardrobeFor(id);
+      final raw = {...parseEquipped(id), ...parseEquipped(bucket)};
+      final result = <String, String>{};
+      for (final entry in raw.entries) {
+        if (entry.value == 'none') {
+          result[entry.key] = 'none';
+          continue;
+        }
+        final key = CompanionCatalog.currentItemId(entry.value);
+        final item = CompanionCatalog.itemById(key);
+        if (item != null && item.worldMode == CompanionCatalog.byId(id).worldMode) {
+          result[item.slot.storageKey] = key;
+        }
+      }
+      return result;
+    }
+
+    final equipped = {
+      CompanionCatalog.defaultAdultId: wardrobe(adult),
+      CompanionCatalog.defaultChildId: wardrobe(animal),
+    };
 
     return PlayerProfileModel(
       name: json['name'] as String? ?? 'Explorer',
@@ -176,16 +203,13 @@ class PlayerProfileModel extends PlayerProfile {
       dailyCorrect: json['dailyCorrect'] as int? ?? 0,
       dailyStages: json['dailyStages'] as int? ?? 0,
       dailyReviews: json['dailyReviews'] as int? ?? 0,
-      activeAdultCompanionId: unlockedCompanions.contains(activeStored)
-          ? activeStored
-          : CompanionCatalog.defaultAdultId,
-      activeChildCompanionId: unlockedCompanions.contains(activeStored)
-          ? activeStored
-          : CompanionCatalog.defaultChildId,
+      activeAdultCompanionId: adult,
+      activeChildCompanionId: animal,
       unlockedCompanionIds: unlockedCompanions,
       companionLevels: companionLevels,
       ownedShopItemIds: (json['ownedShopItemIds'] as List<dynamic>? ?? [])
-          .cast<String>()
+          .whereType<String>()
+          .map(CompanionCatalog.currentItemId)
           .toSet(),
       equippedItemsByCompanion: equipped,
       claimedDailyWordDate: json['claimedDailyWordDate'] as String?,

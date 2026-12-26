@@ -184,6 +184,7 @@ class HeroBustAvatar extends StatelessWidget {
     final layer = HeroVisualCatalog.resolveLayers(companionId, equippedItems);
     final assets = [
       layer.bodyPath,
+      ?layer.costumePath,
       layer.headPath,
       ?layer.eyesPath,
       ?layer.hatPath,
@@ -207,7 +208,9 @@ class HeroBustAvatar extends StatelessWidget {
       child: ClipOval(
         child: HeroSvgCrop(
           assetPaths: assets,
-          cropRect: const Rect.fromLTWH(78, 20, 204, 204),
+          cropRect: layer.isAnimal
+              ? const Rect.fromLTWH(23, -8, 314, 314)
+              : const Rect.fromLTWH(78, 20, 204, 204),
           width: size,
           height: size,
         ),

@@ -4,6 +4,7 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
@@ -62,7 +63,15 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
     ArmoryTab.cloaks,
   ];
 
-  String _tabLabel(ArmoryTab tab, WorldPalette palette) => switch (tab) {
+  String _tabLabel(ArmoryTab tab, WorldPalette palette) =>
+      palette.mode.isChildren ? switch (tab) {
+        ArmoryTab.heroes => 'Buddies',
+        ArmoryTab.weapons => 'Toys',
+        ArmoryTab.outfits => 'Outfits',
+        ArmoryTab.headgear => 'Hats',
+        ArmoryTab.offhand => 'Treasures',
+        ArmoryTab.cloaks => 'Wings',
+      } : switch (tab) {
     ArmoryTab.heroes => 'Heroes',
     ArmoryTab.weapons => 'Weapons',
     ArmoryTab.outfits => 'Outfits',
@@ -71,7 +80,15 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
     ArmoryTab.cloaks => 'Cloaks',
   };
 
-  String _tabIcon(ArmoryTab tab) => switch (tab) {
+  String _tabIcon(ArmoryTab tab, WorldPalette palette) =>
+      palette.mode.isChildren ? HeroVisualCatalog.iconAsset(switch (tab) {
+        ArmoryTab.heroes => 'heart',
+        ArmoryTab.weapons => 'star',
+        ArmoryTab.outfits => 'cape',
+        ArmoryTab.headgear => 'crown',
+        ArmoryTab.offhand => 'chest',
+        ArmoryTab.cloaks => 'gem',
+      }) : switch (tab) {
     ArmoryTab.heroes => HeroVisualCatalog.iconAsset('helmet'),
     ArmoryTab.weapons => HeroVisualCatalog.iconAsset('sword'),
     ArmoryTab.outfits => HeroVisualCatalog.iconAsset('armor'),
@@ -152,7 +169,9 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Hero Armory',
+                        palette.mode.isChildren ? 'Play Box' : 'Hero Armory',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Fredoka',
                           fontSize: 24,
@@ -179,6 +198,14 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                 Container(
                   padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
                   decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(RealmArt.path(
+                        null,
+                        fallback: palette.mode.isChildren ? 'meadow' : 'academy',
+                      )),
+                      opacity: palette.isDark ? 0.21 : 0.14,
+                      fit: BoxFit.cover,
+                    ),
                     gradient: LinearGradient(
                       colors: [
                         previewSpec.primaryColor.withValues(
@@ -197,7 +224,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                   child: Row(
                     children: [
                       SizedBox(
-                        width: 150,
+                        width: MediaQuery.sizeOf(context).width < 380 ? 108 : 150,
                         height: 168,
                         child: Center(
                           child: FittedBox(
@@ -344,7 +371,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                             width: pillW,
                             child: _CategoryPill(
                               label: _tabLabel(t, palette),
-                              svgIcon: _tabIcon(t),
+                              svgIcon: _tabIcon(t, palette),
                               selected: _tab == t,
                               accent: previewSpec.primaryColor,
                               textColor: palette.textPrimary,
@@ -444,10 +471,10 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                       final currentValue = profile.equippedItemsFor(
                         activeId,
                       )[slot.storageKey];
-                      final allowNone =
-                          slot == CompanionItemSlot.headgear ||
-                          slot == CompanionItemSlot.shieldOrBadge ||
-                          slot == CompanionItemSlot.cloakOrAura;
+                      final allowNone = palette.mode.isAdult &&
+                          (slot == CompanionItemSlot.headgear ||
+                              slot == CompanionItemSlot.shieldOrBadge ||
+                              slot == CompanionItemSlot.cloakOrAura);
 
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,7 +484,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                             runSpacing: 8,
                             children: [
                               _SlotResetChip(
-                                label: 'Starter Rags',
+                                label: palette.mode.isChildren ? 'Put away' : 'Default',
                                 selected: currentValue == null,
                                 onTap: () {
                                   _sfx(SoundEffect.tap);
@@ -657,7 +684,7 @@ class _HeroPreviewAction extends StatelessWidget {
     }
     if (isPreviewUnlocked) {
       return JuicyButton(
-        label: 'Select Hero',
+        label: palette.mode.isChildren ? 'Pick buddy' : 'Select Hero',
         height: 40,
         fontSize: 14,
         color: spec.primaryColor,
@@ -688,7 +715,7 @@ class _HeroPreviewAction extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'Back to active hero',
+            palette.mode.isChildren ? 'My buddy' : 'Back to active hero',
             style: TextStyle(fontSize: 11, color: palette.textMuted),
           ),
         ),

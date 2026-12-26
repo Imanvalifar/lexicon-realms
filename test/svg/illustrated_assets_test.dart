@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
@@ -31,7 +30,7 @@ void main() {
   });
 
   test('No gear shape falls entirely outside its shop crop', () {
-    for (final item in CompanionCatalog.itemsFor(WorldMode.adult)) {
+    for (final item in CompanionCatalog.allItems) {
       final path = HeroVisualCatalog.itemAssetPath(item.id);
       expect(path, isNotNull, reason: item.id);
       final svg = SvgPictureCache.parseString(File(path!).readAsStringSync());
@@ -46,12 +45,12 @@ void main() {
   test('Repeated rig paints keep the canvas balanced across gear swaps', () {
     final parts = <String, ParsedSvg>{};
     final rigs = <HeroLayerSpec>[
-      for (final hero in CompanionCatalog.companionsFor(WorldMode.adult))
+      for (final hero in CompanionCatalog.allCompanions)
         HeroVisualCatalog.resolveLayers(hero.id, const {}),
       for (final level in [1, 3, 6, 10])
         EnemyScaling.forLevel(level).toLayerSpec(),
-      for (final item in CompanionCatalog.itemsFor(WorldMode.adult))
-        HeroVisualCatalog.resolveLayers('knight_lyra', {
+      for (final item in CompanionCatalog.allItems)
+        HeroVisualCatalog.resolveLayers(item.worldMode.isAdult ? 'knight_lyra' : 'animal_bear', {
           item.slot.storageKey: item.id,
         }),
     ];

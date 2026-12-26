@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff6a6"/>
+<stop offset="0.5" stop-color="#ffcc45"/>
+<stop offset="1" stop-color="#f5953c"/>
+</linearGradient>
+<linearGradient id="g1" x2="0" y2="1">
+<stop offset="0" stop-color="#fffdf6"/>
+<stop offset="1" stop-color="#c5e9ff"/>
+</linearGradient>
+<linearGradient id="g2" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd3c4"/>
+<stop offset="0.5" stop-color="#ff8b92"/>
+<stop offset="1" stop-color="#e95775"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#2b7c98" stroke-width="4" d="M249 290Q290 309 330 278L316 309Q291 329 266 310Z"/>
+<path fill="url(#g1)" stroke="#2b7c98" stroke-width="4" d="M284 226L285 289 244 275Z"/>
+<path fill="url(#g2)" stroke="#2b7c98" stroke-width="3" d="M292 234L329 271 292 284Z"/>
+<path fill="none" stroke="#2b7c98" stroke-width="3" d="M288 219V296"/>
+<path fill="url(#g2)" d="M290 216L313 224 290 232Z"/>
+<path fill="none" stroke="#fff8dc" stroke-width="4" d="M267 303L301 303"/>
+</svg>

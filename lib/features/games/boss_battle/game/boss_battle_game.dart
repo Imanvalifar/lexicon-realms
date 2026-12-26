@@ -107,6 +107,7 @@ class BossBattleGame extends FlameGame {
     hero = HeroMage(profile: playerProfile, worldMode: worldMode)
       ..position = Vector2(heroX, actorY);
     boss = BabelBoss(
+      children: worldMode.isChildren,
       playerLevel: playerProfile.level,
       stageId: sessionBloc.state.config.stageId,
     )

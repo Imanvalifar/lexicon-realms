@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/ambient_background.dart';
+import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
@@ -137,10 +139,10 @@ class _RootShellPageState extends State<RootShellPage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              Icons.monetization_on_rounded,
-                              color: palette.gold,
-                              size: 18,
+                            SvgAsset(
+                              HeroVisualCatalog.iconAsset('coin'),
+                              width: 20,
+                              height: 20,
                             ),
                             const SizedBox(width: 4),
                             Text(

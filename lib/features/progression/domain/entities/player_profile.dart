@@ -33,10 +33,7 @@ class PlayerProfile extends Equatable {
     required this.dailyReviews,
     this.activeAdultCompanionId = CompanionCatalog.defaultAdultId,
     this.activeChildCompanionId = CompanionCatalog.defaultChildId,
-    this.unlockedCompanionIds = const {
-      CompanionCatalog.defaultAdultId,
-      CompanionCatalog.defaultChildId,
-    },
+    this.unlockedCompanionIds = CompanionCatalog.starters,
     this.companionLevels = const {
       CompanionCatalog.defaultAdultId: 1,
       CompanionCatalog.defaultChildId: 1,
@@ -71,10 +68,7 @@ class PlayerProfile extends Equatable {
       dailyReviews: 0,
       activeAdultCompanionId: CompanionCatalog.defaultAdultId,
       activeChildCompanionId: CompanionCatalog.defaultChildId,
-      unlockedCompanionIds: {
-        CompanionCatalog.defaultAdultId,
-        CompanionCatalog.defaultChildId,
-      },
+      unlockedCompanionIds: CompanionCatalog.starters,
       companionLevels: {
         CompanionCatalog.defaultAdultId: 1,
         CompanionCatalog.defaultChildId: 1,
@@ -115,16 +109,26 @@ class PlayerProfile extends Equatable {
   final Map<String, Map<String, String>> equippedItemsByCompanion;
   final String? claimedDailyWordDate;
 
-  /// Both themes share the two heroes, so one active hero selection drives both.
-  String activeCompanionIdFor(WorldMode mode) =>
-      CompanionCatalog.resolveId(activeAdultCompanionId);
+  /// Keep the active friend and wardrobe independent in each world.
+  String activeCompanionIdFor(WorldMode mode) {
+    final id = CompanionCatalog.resolveId(
+      mode.isChildren ? activeChildCompanionId : activeAdultCompanionId,
+    );
+    if (CompanionCatalog.byId(id).worldMode == mode &&
+        unlockedCompanionIds.contains(id)) {
+      return id;
+    }
+    return mode.isChildren
+        ? CompanionCatalog.defaultChildId
+        : CompanionCatalog.defaultAdultId;
+  }
 
-  /// Gender is cosmetic only: both avatars share one level and gear bucket.
+  /// Learning progress and upgrade levels remain shared across worlds.
   int companionLevel(String companionId) =>
       companionLevels[CompanionCatalog.progressionKey] ?? 1;
 
   Map<String, String> equippedItemsFor(String companionId) =>
-      equippedItemsByCompanion[CompanionCatalog.progressionKey] ?? const {};
+      equippedItemsByCompanion[CompanionCatalog.wardrobeFor(companionId)] ?? const {};
 
   int totalXpBonusPercent(WorldMode mode) {
     final spec = CompanionCatalog.byId(activeCompanionIdFor(mode));
@@ -132,9 +136,8 @@ class PlayerProfile extends Equatable {
       spec,
       companionLevel(CompanionCatalog.progressionKey),
     );
-    for (final itemId in equippedItemsFor(
-      CompanionCatalog.progressionKey,
-    ).values) {
+    for (final itemId in equippedItemsFor(spec.id).values) {
+      if (CompanionCatalog.itemById(itemId)?.worldMode != mode) continue;
       total += CompanionCatalog.itemById(itemId)?.xpBonusPercent ?? 0;
     }
     return total;
@@ -146,9 +149,8 @@ class PlayerProfile extends Equatable {
       spec,
       companionLevel(CompanionCatalog.progressionKey),
     );
-    for (final itemId in equippedItemsFor(
-      CompanionCatalog.progressionKey,
-    ).values) {
+    for (final itemId in equippedItemsFor(spec.id).values) {
+      if (CompanionCatalog.itemById(itemId)?.worldMode != mode) continue;
       total += CompanionCatalog.itemById(itemId)?.coinBonusPercent ?? 0;
     }
     return total;

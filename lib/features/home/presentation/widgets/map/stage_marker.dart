@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
@@ -54,7 +55,7 @@ class StageMarker extends StatelessWidget {
                   top: 2,
                   left: 0,
                   right: 0,
-                  child: Center(child: _buildSeal()),
+                  child: Center(child: _buildSeal(context)),
                 )
               else
                 Positioned(
@@ -115,7 +116,7 @@ class StageMarker extends StatelessWidget {
     );
   }
 
-  Widget _buildSeal() {
+  Widget _buildSeal(BuildContext context) {
     final locked = !state.unlocked;
     if (state.completed) {
       return _CompletedSeal(accent: theme.accent, isBoss: stage.isBossStage);
@@ -164,7 +165,9 @@ class StageMarker extends StatelessWidget {
             ),
           ],
         ),
-        child: const SvgAsset(GameSvgAssets.skull),
+        child: SvgAsset(context.worldPalette.mode.isChildren
+            ? GameSvgAssets.star
+            : GameSvgAssets.skull),
       );
     }
     return Container(

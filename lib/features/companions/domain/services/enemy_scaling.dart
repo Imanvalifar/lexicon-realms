@@ -23,7 +23,8 @@ class EnemyScaling {
     required this.secondaryColor,
     required this.headPath,
     required this.bodyPath,
-    required this.weaponPath,
+    this.weaponPath,
+    this.eyesPath,
     this.offhandPath,
     this.backPath,
     this.hatPath,
@@ -47,7 +48,8 @@ class EnemyScaling {
   final Color secondaryColor;
   final String headPath;
   final String bodyPath;
-  final String weaponPath;
+  final String? weaponPath;
+  final String? eyesPath;
   final String? offhandPath;
   final String? backPath;
   final String? hatPath;
@@ -56,8 +58,43 @@ class EnemyScaling {
   static const String _companionsRoot = 'assets/images/companions';
 
   /// A boss may have a signature costume without changing the level curve.
-  static EnemyScaling forEncounter(int level, String? stageId) {
+  static EnemyScaling forEncounter(
+    int level,
+    String? stageId, {
+    bool children = false,
+  }) {
     final stats = forLevel(level);
+    if (children) {
+      final (species, name, set) = switch (stageId) {
+        'frostbound_fjord_10' => ('elephant', 'Puddle', 'ocean'),
+        'hourglass_sands_10' => ('fox', 'Maple', 'picnic'),
+        'wyrmfire_forge_10' => ('lion', 'Sunny', 'honey'),
+        'celestial_archive_10' => ('owl', 'Lumi', 'berry'),
+        _ => switch (stats.tier) {
+          1 => ('bunny', 'Clover', 'picnic'),
+          2 => ('kitten', 'Peaches', 'ocean'),
+          3 => ('panda', 'Boba', 'berry'),
+          _ => ('bear', 'Pip', 'honey'),
+        },
+      };
+      return EnemyScaling(
+        playerLevel: stats.playerLevel,
+        tier: stats.tier,
+        power: stats.power,
+        speedFactor: stats.speedFactor,
+        turnTimeFactor: stats.turnTimeFactor,
+        sizeScale: 1,
+        name: name,
+        suitLabel: 'Word Buddy',
+        primaryColor: const Color(0xFF75D8CF),
+        secondaryColor: const Color(0xFFFFCF78),
+        headPath: '$_companionsRoot/pet_face_$species.svg',
+        bodyPath: '$_companionsRoot/pet_body_$species.svg',
+        eyesPath: '$_companionsRoot/pet_eyes_$species.svg',
+        hatPath: '$_companionsRoot/kid_hat_$set.svg',
+        backPath: '$_companionsRoot/kid_back_$set.svg',
+      );
+    }
     final look = switch (stageId) {
       'frostbound_fjord_10' => ('frost', 'Veyra', 0xFF36AFE1, 0xFFD8FCFF),
       'hourglass_sands_10' => ('dunes', 'Samir of the Glass', 0xFF0EB7AC, 0xFFFFBE49),
@@ -171,19 +208,12 @@ class EnemyScaling {
     bodyPath: bodyPath,
     offhandPath: offhandPath,
     headPath: headPath,
-    eyesPath: null,
+    eyesPath: eyesPath,
     hatPath: hatPath,
-    enableBlink: false,
+    enableBlink: eyesPath != null,
   );
 
-  List<String> get assetPaths => [
-    ?backPath,
-    weaponPath,
-    bodyPath,
-    ?offhandPath,
-    headPath,
-    ?hatPath,
-  ];
+  List<String> get assetPaths => toLayerSpec().allPaths;
 
   /// Scales flow-adapted difficulty with level progression.
   DifficultyProfile applyToDifficulty(DifficultyProfile base) =>

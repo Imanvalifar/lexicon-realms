@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
@@ -171,7 +172,7 @@ class ActiveHeroPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final id = profile.activeCompanionIdFor(WorldMode.adult);
+    final id = profile.activeCompanionIdFor(context.worldPalette.mode);
     final level = profile.companionLevel(id);
     final equipped = profile.equippedItemsFor(id);
     return CompanionFigure(

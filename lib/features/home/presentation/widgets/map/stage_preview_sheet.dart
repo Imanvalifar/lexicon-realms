@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
+import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dart';
@@ -138,7 +141,7 @@ class _StagePreviewSheet extends StatelessWidget {
               _buildHeader(context, l10n, stars),
               if (stage.isBossStage) ...[
                 const SizedBox(height: 12),
-                _buildBossBanner(l10n, ink),
+                _buildBossBanner(context, l10n, ink),
               ],
               const SizedBox(height: 14),
               _buildGameCard(context, l10n, ink, inkSoft, accent),
@@ -261,7 +264,14 @@ class _StagePreviewSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildBossBanner(AppLocalizations l10n, Color ink) {
+  Widget _buildBossBanner(BuildContext context, AppLocalizations l10n, Color ink) {
+    final children = context.worldPalette.mode.isChildren;
+    final rival = EnemyScaling.forEncounter(
+      context.read<ProgressionBloc>().state.profile.level,
+      stage.id,
+      children: children,
+    );
+    final layers = rival.toLayerSpec();
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -272,14 +282,19 @@ class _StagePreviewSheet extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Text('💀', style: TextStyle(fontSize: 20)),
+          HeroSvgCrop(
+            assetPaths: [layers.headPath, ?layers.eyesPath, ?layers.hatPath],
+            cropRect: const Rect.fromLTWH(14, 0, 332, 248),
+            width: 66,
+            height: 50,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.bossName(stage.bossName),
+                  children ? rival.name : l10n.bossName(stage.bossName),
                   style: TextStyle(
                     fontFamily: 'Fredoka',
                     fontSize: 15,
@@ -288,7 +303,9 @@ class _StagePreviewSheet extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  l10n.bossTitle(stage.bossTitle),
+                  children
+                      ? (l10n.isPersian ? 'دوست واژه‌ها' : 'Word Buddy')
+                      : l10n.bossTitle(stage.bossTitle),
                   style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 11.5,

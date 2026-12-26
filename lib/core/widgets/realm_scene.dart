@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
 /// Practice sessions without a campaign stage retain their own fallback.
 abstract final class RealmArt {
-  static String path(String? mapOrStage, {String fallback = 'grove'}) {
+  static String path(
+    String? mapOrStage, {
+    String fallback = 'grove',
+    bool children = false,
+  }) {
     final map = mapOrStage?.replaceFirst(RegExp(r'_\d+$'), '');
     final scene = switch (map) {
       'wildpaw_isle' || 'emerald_wilds' || 'apothecary_atoll' => 'grove',
@@ -18,6 +23,15 @@ abstract final class RealmArt {
       'wyrmfire_forge' => 'forge',
       _ => fallback,
     };
+    if (children) {
+      final soft = switch (scene) {
+        'harbor' || 'dunes' || 'beach' => 'beach',
+        'frost' || 'snow' => 'snow',
+        'archive' || 'academy' || 'forge' || 'storybook' => 'storybook',
+        _ => 'meadow',
+      };
+      return 'assets/images/realms/$soft.webp';
+    }
     return 'assets/images/realms/$scene.webp';
   }
 }
@@ -45,7 +59,11 @@ class RealmScene extends StatelessWidget {
     children: [
       RepaintBoundary(
         child: Image.asset(
-          RealmArt.path(location, fallback: fallback),
+          RealmArt.path(
+            location,
+            fallback: fallback,
+            children: context.worldPalette.mode.isChildren,
+          ),
           fit: BoxFit.cover,
           cacheWidth: thumbnail ? 176 : null,
           filterQuality: FilterQuality.low,

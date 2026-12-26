@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
-import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
@@ -574,7 +574,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                             CompanionCatalog.byId(
                                               playerProfile
                                                   .activeCompanionIdFor(
-                                                    WorldMode.adult,
+                                                    context.worldPalette.mode,
                                                   ),
                                             ).name,
                                             style: TextStyle(
@@ -744,8 +744,15 @@ class _BossHealthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final ratio = state.bossHpRatio;
     final enraged = ratio < 0.5 && ratio > 0;
-    final enemy = EnemyScaling.forLevel(playerLevel);
-    final bossName = enemy.name;
+    final children = context.worldPalette.mode.isChildren;
+    final enemy = EnemyScaling.forEncounter(
+      playerLevel,
+      state.config.stageId,
+      children: children,
+    );
+    final bossName = children || state.config.bossName == null
+        ? enemy.name
+        : context.l10n.bossName(state.config.bossName);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -754,7 +761,7 @@ class _BossHealthHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                enraged
+                enraged && !children
                     ? context.l10n.enraged
                     : 'LV.${enemy.playerLevel} · ${enemy.suitLabel}',
                 maxLines: 1,

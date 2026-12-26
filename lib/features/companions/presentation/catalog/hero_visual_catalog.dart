@@ -14,6 +14,8 @@ class HeroLayerSpec {
     required this.bodyPath,
     required this.headPath,
     this.eyesPath,
+    this.costumePath,
+    this.toyPath,
     this.offhandPath,
     this.hatPath,
     this.isHalo = false,
@@ -26,6 +28,10 @@ class HeroLayerSpec {
   final String bodyPath;
   final String headPath;
   final String? eyesPath;
+  final String? costumePath;
+  final String? toyPath;
+
+  bool get isAnimal => headPath.contains('/pet_face_');
   final String? offhandPath;
   final String? hatPath;
   final bool isHalo;
@@ -36,6 +42,8 @@ class HeroLayerSpec {
     ?backPath,
     ?weaponPath,
     bodyPath,
+    ?costumePath,
+    ?toyPath,
     ?offhandPath,
     headPath,
     ?eyesPath,
@@ -106,6 +114,26 @@ abstract final class HeroVisualCatalog {
     'hat_archive': 'hat_archive',
     'offhand_archive': 'offhand_archive',
     'back_archive': 'back_archive',
+    'kid_toy_picnic': 'kid_toy_picnic',
+    'kid_outfit_picnic': 'kid_outfit_picnic',
+    'kid_hat_picnic': 'kid_hat_picnic',
+    'kid_pocket_picnic': 'kid_pocket_picnic',
+    'kid_back_picnic': 'kid_back_picnic',
+    'kid_toy_ocean': 'kid_toy_ocean',
+    'kid_outfit_ocean': 'kid_outfit_ocean',
+    'kid_hat_ocean': 'kid_hat_ocean',
+    'kid_pocket_ocean': 'kid_pocket_ocean',
+    'kid_back_ocean': 'kid_back_ocean',
+    'kid_toy_berry': 'kid_toy_berry',
+    'kid_outfit_berry': 'kid_outfit_berry',
+    'kid_hat_berry': 'kid_hat_berry',
+    'kid_pocket_berry': 'kid_pocket_berry',
+    'kid_back_berry': 'kid_back_berry',
+    'kid_toy_honey': 'kid_toy_honey',
+    'kid_outfit_honey': 'kid_outfit_honey',
+    'kid_hat_honey': 'kid_hat_honey',
+    'kid_pocket_honey': 'kid_pocket_honey',
+    'kid_back_honey': 'kid_back_honey',
     // Weapons
     'armory_sunfire_blade': 'weapon_sunfire',
     'armory_astral_lance': 'weapon_halberd',
@@ -150,8 +178,9 @@ abstract final class HeroVisualCatalog {
     return stem == null ? null : _asset(stem);
   }
 
-  static String defaultWeaponAsset(String companionId) {
+  static String? defaultWeaponAsset(String companionId) {
     final id = CompanionCatalog.resolveId(companionId);
+    if (CompanionCatalog.byId(id).worldMode.isChildren) return null;
     return _asset(_defaultWeapon[id] ?? 'weapon_rusty_sword');
   }
 
@@ -160,10 +189,36 @@ abstract final class HeroVisualCatalog {
     Map<String, String> equipped,
   ) {
     final canonicalId = CompanionCatalog.resolveId(companionId);
+    final world = CompanionCatalog.byId(canonicalId).worldMode;
+    if (world.isChildren) {
+      final species = canonicalId.substring('animal_'.length);
+      String? part(CompanionItemSlot slot) {
+        final id = equipped[slot.storageKey];
+        if (id == null) return null;
+        final item = CompanionCatalog.itemById(id);
+        if (item == null || item.worldMode != world || item.slot != slot) {
+          return null;
+        }
+        return itemAssetPath(id);
+      }
+
+      return HeroLayerSpec(
+        backPath: part(CompanionItemSlot.cloakOrAura),
+        weaponPath: null,
+        toyPath: part(CompanionItemSlot.weaponOrToy),
+        bodyPath: _asset('pet_body_$species'),
+        costumePath: part(CompanionItemSlot.outfit),
+        offhandPath: part(CompanionItemSlot.shieldOrBadge),
+        headPath: _asset('pet_face_$species'),
+        eyesPath: _asset('pet_eyes_$species'),
+        hatPath: part(CompanionItemSlot.headgear),
+      );
+    }
     final headKey = _headKeyById[canonicalId] ?? 'aldric';
 
     String? fromItem(String? itemId) {
       if (itemId == null || itemId == 'none') return null;
+      if (CompanionCatalog.itemById(itemId)?.worldMode != world) return null;
       return itemAssetPath(itemId);
     }
 
@@ -206,6 +261,26 @@ abstract final class HeroVisualCatalog {
       return const Rect.fromLTWH(54, 136, 244, 284);
     }
     return switch (stem) {
+      'kid_toy_picnic' => const Rect.fromLTWH(237, 222, 102, 117),
+      'kid_outfit_picnic' => const Rect.fromLTWH(81, 197, 198, 170),
+      'kid_hat_picnic' => const Rect.fromLTWH(83, 14, 194, 80),
+      'kid_pocket_picnic' => const Rect.fromLTWH(27, 216, 102, 118),
+      'kid_back_picnic' => const Rect.fromLTWH(27, 183, 306, 201),
+      'kid_toy_ocean' => const Rect.fromLTWH(236, 210, 102, 118),
+      'kid_outfit_ocean' => const Rect.fromLTWH(94, 197, 171, 157),
+      'kid_hat_ocean' => const Rect.fromLTWH(105, 4, 149, 89),
+      'kid_pocket_ocean' => const Rect.fromLTWH(21, 216, 112, 110),
+      'kid_back_ocean' => const Rect.fromLTWH(18, 152, 324, 176),
+      'kid_toy_berry' => const Rect.fromLTWH(234, 232, 98, 98),
+      'kid_outfit_berry' => const Rect.fromLTWH(84, 197, 192, 172),
+      'kid_hat_berry' => const Rect.fromLTWH(113, 5, 140, 87),
+      'kid_pocket_berry' => const Rect.fromLTWH(29, 223, 98, 109),
+      'kid_back_berry' => const Rect.fromLTWH(14, 179, 332, 174),
+      'kid_toy_honey' => const Rect.fromLTWH(236, 227, 103, 95),
+      'kid_outfit_honey' => const Rect.fromLTWH(93, 197, 174, 168),
+      'kid_hat_honey' => const Rect.fromLTWH(99, 3, 162, 99),
+      'kid_pocket_honey' => const Rect.fromLTWH(34, 228, 87, 103),
+      'kid_back_honey' => const Rect.fromLTWH(13, 162, 334, 165),
       'weapon_frost' => const Rect.fromLTWH(216, 39, 119, 304),
       'hat_frost' => const Rect.fromLTWH(56, 28, 248, 92),
       'offhand_frost' => const Rect.fromLTWH(29, 212, 128, 147),

@@ -345,18 +345,20 @@ void main() {
       expect(find.byType(HeroBustAvatar), findsNothing);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byTooltip('Customize Hero'));
+      await tester.tap(find.byTooltip('Open Play Box'));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Hero Armory'), findsOneWidget);
+      expect(find.text('Play Box'), findsOneWidget);
+      expect(find.text('Weapons'), findsNothing);
+      expect(find.text('Shields'), findsNothing);
       for (final label in [
-        'Heroes',
-        'Weapons',
+        'Buddies',
+        'Toys',
         'Outfits',
-        'Headgear',
-        'Shields',
-        'Cloaks',
+        'Hats',
+        'Treasures',
+        'Wings',
       ]) {
         expect(find.text(label), findsOneWidget);
       }

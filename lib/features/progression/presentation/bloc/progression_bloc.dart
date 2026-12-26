@@ -131,8 +131,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final spec = CompanionCatalog.byId(event.companionId);
     if (!p.unlockedCompanionIds.contains(spec.id)) return;
     final updated = p.copyWith(
-      activeAdultCompanionId: spec.id,
-      activeChildCompanionId: spec.id,
+      activeAdultCompanionId: spec.worldMode.isAdult ? spec.id : p.activeAdultCompanionId,
+      activeChildCompanionId: spec.worldMode.isChildren ? spec.id : p.activeChildCompanionId,
     );
     await _saveChange(updated, emit);
   }
@@ -148,8 +148,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final updated = p.copyWith(
       coins: alreadyOwned ? p.coins : p.coins - spec.unlockCostCoins,
       unlockedCompanionIds: {...p.unlockedCompanionIds, spec.id},
-      activeAdultCompanionId: spec.id,
-      activeChildCompanionId: spec.id,
+      activeAdultCompanionId: spec.worldMode.isAdult ? spec.id : p.activeAdultCompanionId,
+      activeChildCompanionId: spec.worldMode.isChildren ? spec.id : p.activeChildCompanionId,
     );
     await _saveChange(updated, emit);
   }
@@ -179,9 +179,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ) async {
     final p = state.profile;
     final item = CompanionCatalog.itemById(event.itemId);
-    if (item == null || !p.unlockedCompanionIds.contains(
-      CompanionCatalog.resolveId(event.companionId),
-    )) {
+    final hero = CompanionCatalog.byId(event.companionId);
+    if (item == null || item.worldMode != hero.worldMode ||
+        !p.unlockedCompanionIds.contains(hero.id)) {
       return;
     }
 
@@ -193,7 +193,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       owned.add(item.id);
     }
 
-    const bucket = CompanionCatalog.progressionKey;
+    final bucket = CompanionCatalog.wardrobeFor(event.companionId);
     final currentForComp = Map<String, String>.from(p.equippedItemsFor(bucket));
     if (currentForComp[item.slot.storageKey] == item.id) {
       currentForComp.remove(item.slot.storageKey);
@@ -218,19 +218,22 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     Emitter<ProgressionState> emit,
   ) async {
     final p = state.profile;
+    final hero = CompanionCatalog.byId(event.companionId);
+    if (!p.unlockedCompanionIds.contains(hero.id)) return;
     if (!CompanionItemSlot.values.any((slot) => slot.storageKey == event.slotKey)) {
       return;
     }
     if (event.itemId != null && event.itemId != 'none') {
       final item = CompanionCatalog.itemById(event.itemId!);
       if (item == null ||
+          item.worldMode != hero.worldMode ||
           item.slot.storageKey != event.slotKey ||
           !p.ownedShopItemIds.contains(item.id)) {
         return;
       }
     }
 
-    const bucket = CompanionCatalog.progressionKey;
+    final bucket = CompanionCatalog.wardrobeFor(event.companionId);
     final currentForComp = Map<String, String>.from(p.equippedItemsFor(bucket));
     if (event.itemId == null) {
       currentForComp.remove(event.slotKey);
