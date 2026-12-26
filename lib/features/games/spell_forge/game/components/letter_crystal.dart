@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
@@ -78,6 +79,22 @@ class LetterCrystal extends PositionComponent
   @override
   void render(Canvas canvas) {
     if (isConsumed) return;
+    if (game.guideFor(char)) {
+      canvas.drawCircle(Offset(size.x / 2, size.y / 2), size.x * 0.54, _guide);
+    }
+    canvas.drawPicture(_face ??= _recordFace());
+  }
+
+  final _guide = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 5
+    ..color = const Color(0xFFFFED8D);
+  ui.Picture? _face;
+
+  // The crystal only moves. Record its facets, shading and glyph once.
+  ui.Picture _recordFace() {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
     final w = size.x;
     final h = size.y;
     const alpha = 1.0;
@@ -92,13 +109,6 @@ class LetterCrystal extends PositionComponent
       ..lineTo(w * 0.28, h * 0.94)
       ..lineTo(w * 0.04, h * 0.42)
       ..close();
-
-    if (game.guideFor(char)) {
-      canvas.drawCircle(center, w * 0.52, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5
-        ..color = const Color(0xFFFFED8D));
-    }
 
     // Glow behind gem
     canvas.drawCircle(center, w * 0.56, Paint()..color = crystalColor.withValues(alpha: 0.2 * alpha));
@@ -141,8 +151,14 @@ class LetterCrystal extends PositionComponent
         ..color = Colors.white.withValues(alpha: 0.6 * alpha),
     );
 
-    if (!isConsumed) {
-      _paint.render(canvas, char.toUpperCase(), Vector2(w / 2, h / 2 + 2), anchor: Anchor.center);
-    }
+    _paint.render(canvas, char.toUpperCase(), Vector2(w / 2, h / 2 + 2), anchor: Anchor.center);
+    return recorder.endRecording();
+  }
+
+  @override
+  void onRemove() {
+    _face?.dispose();
+    _face = null;
+    super.onRemove();
   }
 }

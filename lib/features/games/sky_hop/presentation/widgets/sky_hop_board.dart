@@ -16,7 +16,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'sky_balloon_widget.dart';
 
-/// Rising hot-air balloon arcade game with drifting SVG clouds and hint glow.
+/// Time a balloon tap to coincide with the gold band for an optional bonus.
 class SkyHopBoard extends StatefulWidget {
   const SkyHopBoard({
     super.key,

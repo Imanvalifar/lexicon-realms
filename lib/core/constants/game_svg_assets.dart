@@ -52,8 +52,6 @@ class GameSvgAssets {
   static const String chestClosed = '$_props/chest_closed.svg';
   static const String chestOpen = '$_props/chest_open.svg';
   static const String magicAnvil = '$_props/magic_anvil.svg';
-  static const String skyCatcher = '$_props/sky_catcher.svg';
-  static const String starCardBack = '$_props/star_card_back.svg';
 
   // Hot-air balloons
   static const String balloonCyan = '$_props/balloon_cyan.svg';

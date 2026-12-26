@@ -73,8 +73,9 @@ class LayeredCharacterRig {
     bool showPedestal = false,
     Offset gaze = Offset.zero,
   }) {
-    final loaded = HeroPartCache.peek(layer.allPaths);
-    if (loaded.length < layer.allPaths.length) {
+    final paths = layer.allPaths;
+    final loaded = HeroPartCache.peek(paths);
+    if (loaded.length < paths.length) {
       // Soft silhouette while uncached layers finish parsing.
       canvas.drawOval(
         Rect.fromCenter(
@@ -88,7 +89,7 @@ class LayeredCharacterRig {
     canvas.save();
     canvas.translate(bounds.left, bounds.top);
     HeroCharacterPainter(
-      parts: HeroPartCache.peek(layer.allPaths),
+      parts: loaded,
       layer: layer,
       timeSec: timeSec,
       level: level,

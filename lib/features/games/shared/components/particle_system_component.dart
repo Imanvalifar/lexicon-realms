@@ -11,6 +11,8 @@ class ParticlePoolComponent extends Component {
   final List<_Particle> _particles = List.generate(_capacity, (_) => _Particle());
   final math.Random _rng = math.Random();
   int _cursor = 0;
+  int _active = 0;
+  final _paint = Paint();
 
   void burst(
     Vector2 position, {
@@ -23,6 +25,7 @@ class ParticlePoolComponent extends Component {
     for (var i = 0; i < count; i++) {
       final p = _particles[_cursor % _capacity];
       _cursor++;
+      if (!p.active) _active++;
       final angle = _rng.nextDouble() * math.pi * 2;
       final magnitude = (0.35 + _rng.nextDouble() * 0.65) * speed;
       final life = 0.65 + _rng.nextDouble() * 0.55;
@@ -44,15 +47,18 @@ class ParticlePoolComponent extends Component {
   @override
   void update(double dt) {
     super.update(dt);
+    if (_active == 0) return;
+    final drag = math.pow(0.985, dt * 60).toDouble();
     for (final p in _particles) {
       if (!p.active) continue;
       p.life -= dt;
       if (p.life <= 0) {
         p.active = false;
+        _active--;
         continue;
       }
       p.vy += p.gravity * dt;
-      p.vx *= 0.985;
+      p.vx *= drag;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
     }
@@ -61,7 +67,8 @@ class ParticlePoolComponent extends Component {
   @override
   void render(Canvas canvas) {
     super.render(canvas);
-    final paint = Paint();
+    if (_active == 0) return;
+    final paint = _paint;
     for (final p in _particles) {
       if (!p.active) continue;
       final alpha = (p.life / p.maxLife).clamp(0.0, 1.0);

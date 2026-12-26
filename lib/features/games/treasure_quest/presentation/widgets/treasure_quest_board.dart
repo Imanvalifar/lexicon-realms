@@ -19,8 +19,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'treasure_crate_tile.dart';
 
-/// Playable SVG-powered Treasure Chest Quest board. Players crack open the
-/// chest matching the prompt word to collect gems and build combo multipliers.
+/// Trace a reversible route through gems before opening a labelled chest.
+/// A direct tap on the answer is always available as a motor-access alternative.
 class TreasureQuestBoard extends StatefulWidget {
   const TreasureQuestBoard({
     super.key,
@@ -162,6 +162,10 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
                   _pointer = null;
                 }
                 final grid = _TrailGrid(box.biggest, _trail);
+                final target = grid.tile(_trail.head);
+                final heroSize = math.min(100.0, grid.stride * 0.94);
+                final still = MediaQuery.disableAnimationsOf(context) ||
+                    MediaQuery.accessibleNavigationOf(context);
                 return Listener(
                   behavior: HitTestBehavior.opaque,
                   onPointerDown: (e) {
@@ -192,6 +196,23 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
                         rect: grid.tile(n).deflate(2),
                         child: _stone(n, grid),
                       ),
+                    AnimatedPositioned(
+                      key: ValueKey((_round, box.biggest)),
+                      duration: still ? Duration.zero : const Duration(milliseconds: 110),
+                      curve: Curves.easeOutCubic,
+                      left: target.center.dx - heroSize / 2,
+                      top: target.center.dy - heroSize / 2,
+                      width: heroSize,
+                      height: heroSize,
+                      child: IgnorePointer(
+                        child: RepaintBoundary(
+                          child: widget.playerProfile != null
+                              ? ActiveHeroPreview(profile: widget.playerProfile!,
+                                  size: heroSize, animate: false)
+                              : const Icon(Icons.pets_rounded, color: Colors.white),
+                        ),
+                      ),
+                    ),
                     for (var i = 0; i < options.length; i++)
                       Positioned.fromRect(
                         rect: grid.chest(i).deflate(2),
@@ -236,9 +257,7 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
       ),
       child: Center(
         child: n == _trail.head
-            ? widget.playerProfile != null
-                ? ActiveHeroPreview(profile: widget.playerProfile!, size: size, animate: false)
-                : const Icon(Icons.pets_rounded, color: Colors.white)
+            ? const SizedBox.shrink()
             : _trail.rocks.contains(n)
                 ? SvgAsset(GameSvgAssets.rockPeak, height: size, width: size)
                 : jewel && !used

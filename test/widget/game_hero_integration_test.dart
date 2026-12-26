@@ -119,39 +119,33 @@ void main() {
             bossName: null,
             seed: 14,
           );
-          await tester.runAsync(() async {
-            await tester.pumpWidget(
-              MaterialApp(
-                theme: ThemeData(extensions: [
-                  WorldPalette.of(world, isDark: world.isAdult),
-                ]),
-                locale: Locale(world.isChildren ? 'fa' : 'en'),
-                builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(disableAnimations: world.isChildren),
-                  child: child!,
-                ),
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                supportedLocales: AppLocalizations.supportedLocales,
-                home: MultiBlocProvider(
-                  providers: [
-                    BlocProvider<SettingsCubit>.value(value: sl<SettingsCubit>()),
-                    BlocProvider<ProgressionBloc>.value(value: progression),
-                    BlocProvider<CurriculumCubit>.value(value: curriculum),
-                    BlocProvider<SrsCubit>.value(value: srs),
-                  ],
-                  child: GameSessionPage(config: config),
-                ),
+          // Keep the countdown on the fake clock so a pump advances it.
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: ThemeData(extensions: [
+                WorldPalette.of(world, isDark: world.isAdult),
+              ]),
+              locale: Locale(world.isChildren ? 'fa' : 'en'),
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(disableAnimations: world.isChildren),
+                child: child!,
               ),
-            );
-          });
-          for (var attempt = 0; attempt < 16; attempt++) {
-            await tester.runAsync(
-              () async => Future<void>.delayed(const Duration(milliseconds: 160)),
-            );
-            await pumpFrames(4);
-            if (find.byType(SessionTopBar).evaluate().isNotEmpty) break;
-          }
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: MultiBlocProvider(
+                providers: [
+                  BlocProvider<SettingsCubit>.value(value: sl<SettingsCubit>()),
+                  BlocProvider<ProgressionBloc>.value(value: progression),
+                  BlocProvider<CurriculumCubit>.value(value: curriculum),
+                  BlocProvider<SrsCubit>.value(value: srs),
+                ],
+                child: GameSessionPage(config: config),
+              ),
+            ),
+          );
           await pumpFrames(34);
+          expect(find.byType(PromptCard), findsOneWidget,
+              reason: 'Waiting for $mode in $world to become playable');
           expect(
             tester.takeException(),
             isNull,

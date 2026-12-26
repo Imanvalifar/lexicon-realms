@@ -1,4 +1,6 @@
 
+import 'dart:ui' as ui;
+
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/text.dart';
@@ -88,8 +90,31 @@ class WordRune extends PositionComponent
     game.onRuneTapped(this);
   }
 
+  ui.Picture? _face;
+  (bool, bool, bool)? _style;
+
   @override
   void render(Canvas canvas) {
+    final guided = !isPlaced && game.guideFor(word);
+    final style = (isPlaced, game.bridgeConfirmed, guided);
+    if (_face == null || _style != style) {
+      _face?.dispose();
+      _style = style;
+      final recorder = ui.PictureRecorder();
+      _drawFace(Canvas(recorder), guided);
+      _face = recorder.endRecording();
+    }
+    canvas.drawPicture(_face!);
+  }
+
+  @override
+  void onRemove() {
+    _face?.dispose();
+    _face = null;
+    super.onRemove();
+  }
+
+  void _drawFace(Canvas canvas, bool guided) {
     final w = size.x;
     const h = tileHeight;
     final rrect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, w, h), const Radius.circular(15));
@@ -120,7 +145,7 @@ class WordRune extends PositionComponent
         ..color = isPlaced ? const Color(0xFF7DD3FC).withValues(alpha: 0.85) : Colors.white.withValues(alpha: 0.28),
     );
 
-    if (!isPlaced && game.guideFor(word)) {
+    if (guided) {
       canvas.drawRRect(rrect, Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 5

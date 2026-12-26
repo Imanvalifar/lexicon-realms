@@ -40,8 +40,9 @@ class _SvgAssetState extends State<SvgAsset> {
   }
 
   Future<void> _load() async {
-    final parsed = await SvgPictureCache.load(widget.assetPath);
-    if (mounted) {
+    final path = widget.assetPath;
+    final parsed = await SvgPictureCache.load(path);
+    if (mounted && path == widget.assetPath) {
       setState(() => _svg = parsed);
     }
   }
