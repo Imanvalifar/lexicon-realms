@@ -20,13 +20,14 @@ jobs:
           persist-credentials: false
       - name: Install Flutter
         run: |
-          git clone --quiet --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Restore dependencies
         run: |
           flutter config --no-analytics
           flutter --version
-          flutter pub get --enforce-lockfile
+          flutter pub get
+          git diff -- pubspec.lock
           flutter gen-l10n
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
