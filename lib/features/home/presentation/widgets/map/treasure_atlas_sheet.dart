@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
@@ -223,32 +224,22 @@ class _AtlasTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [theme.accent, theme.accentDark],
-                    ),
+                SizedBox(
+                  width: 64,
+                  height: 56,
+                  child: ClipRRect(
                     borderRadius: BorderRadius.circular(14),
-                    boxShadow: [
-                      BoxShadow(
-                        color: theme.accent.withValues(alpha: 0.35),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
+                    child: RealmScene(
+                      location: map.id,
+                      thumbnail: true,
+                      shade: unlocked ? Colors.transparent : Colors.black54,
+                      child: unlocked ? null : const Icon(
+                        Icons.lock_rounded,
+                        color: Colors.white,
+                        size: 21,
                       ),
-                    ],
+                    ),
                   ),
-                  child: unlocked
-                      ? Text(map.emoji, style: const TextStyle(fontSize: 22))
-                      : const Icon(
-                          Icons.lock_rounded,
-                          color: Colors.white70,
-                          size: 21,
-                        ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

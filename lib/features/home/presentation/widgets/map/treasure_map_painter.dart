@@ -694,6 +694,39 @@ class TreasureMapPainter extends CustomPainter {
     required TreasureMapTheme t,
   }) {
     switch (t.style) {
+      case MapArtStyle.archive:
+        final center = base.translate(0, -13);
+        canvas.drawCircle(center, 11, _fill(t.seaDeep));
+        canvas.drawCircle(center, 11, _stroke(t.accent, 2));
+        canvas.drawOval(Rect.fromCenter(center: center, width: 34, height: 9),
+            _stroke(t.paperTop, 1.5));
+        canvas.drawCircle(center, 4, _fill(t.accent));
+        break;
+      case MapArtStyle.dunes:
+        final glass = Path()
+          ..moveTo(-8, -23)..lineTo(8, -23)..lineTo(-8, 0)..lineTo(8, 0)
+          ..close();
+        canvas.drawPath(glass.shift(base), _fill(t.accent));
+        canvas.drawPath(glass.shift(base), _stroke(t.ink, 1.6));
+        for (final y in [-24.0, -1.0]) {
+          canvas.drawLine(base.translate(-10, y), base.translate(10, y),
+              _stroke(t.ink, 3));
+        }
+        break;
+      case MapArtStyle.forge:
+        final peak = Path()
+          ..moveTo(-16, 0)..lineTo(-5, -17)..lineTo(6, -17)..lineTo(15, 0)
+          ..close();
+        canvas.drawPath(peak.shift(base), _fill(t.ink));
+        final lava = Path()
+          ..moveTo(-8, -12)..lineTo(-5, -17)..lineTo(6, -17)
+          ..lineTo(11, -7)..lineTo(4, -13)..lineTo(0, -5)..lineTo(-3, -13)
+          ..close();
+        canvas.drawPath(lava.shift(base), _fill(t.accent));
+        canvas.drawCircle(base.translate(3, -23), 2.5, _fill(t.accent));
+        canvas.drawCircle(base.translate(-2, -28), 1.4, _fill(t.accent));
+        break;
+      case MapArtStyle.frost:
       case MapArtStyle.prism:
       case MapArtStyle.apothecary:
         // Small crystal cluster.

@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// A category treasure map.
 ///
-/// Each map is dedicated to exactly one vocabulary [category] and owns a
+/// Each map has a primary vocabulary [category] and owns a
 /// short dotted trail of [Stage]s. Mastering every place on the map completes
 /// the category and reveals the next map in [order].
 class TreasureMap extends Equatable {

@@ -93,6 +93,7 @@ class BossBattleGame extends FlameGame {
 
     await world.add(
       WorldBackdrop(
+        stageId: sessionBloc.state.config.stageId,
         style: BackdropStyle.citadel,
         layout: layout,
         worldMode: worldMode,

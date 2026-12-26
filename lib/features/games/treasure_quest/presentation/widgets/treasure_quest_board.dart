@@ -134,6 +134,7 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard>
           fit: StackFit.expand,
           children: [
             TreasureSceneryLayer(
+              stageId: state.config.stageId,
               worldMode: widget.worldMode,
               cloudAnimation: _cloudController,
             ),

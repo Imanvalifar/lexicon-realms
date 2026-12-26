@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
@@ -125,6 +126,29 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
               ),
             ),
           ),
+
+          if (grounds.isNotEmpty)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: math.max(0.0, grounds.last.dy - 60),
+              child: IgnorePointer(
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.white, Colors.white, Colors.transparent],
+                    stops: [0, 0.48, 1],
+                  ).createShader(rect),
+                  child: RealmScene(
+                    location: widget.map.id,
+                    shade: Colors.transparent,
+                  ),
+                ),
+              ),
+            ),
 
           // Treasure chest beside the boss platform (closed until mastered).
           if (bossIdx >= 0 && bossIdx < grounds.length)

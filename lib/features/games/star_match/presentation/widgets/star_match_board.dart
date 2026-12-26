@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
@@ -163,7 +163,6 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
     return BlocBuilder<GameSessionBloc, GameSessionState>(
       bloc: widget.sessionBloc,
       builder: (context, state) {
@@ -181,8 +180,9 @@ class _StarMatchBoardState extends State<StarMatchBoard> {
           Color(0xFFEC4899),
         ];
 
-        return Container(
-          decoration: BoxDecoration(gradient: palette.backgroundGradient),
+        return RealmScene(
+          location: state.config.stageId,
+          fallback: 'archive',
           child: SafeArea(
             top: false,
             child: Padding(

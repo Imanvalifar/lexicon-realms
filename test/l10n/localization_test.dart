@@ -80,6 +80,10 @@ void main() {
         'crown_of_honor',
         'isle_of_riddles',
         'astral_observatory',
+        'frostbound_fjord',
+        'hourglass_sands',
+        'wyrmfire_forge',
+        'celestial_archive',
       ];
       final stageIds = [
         for (final mapId in mapIds) for (var i = 1; i <= 10; i++) '${mapId}_$i',

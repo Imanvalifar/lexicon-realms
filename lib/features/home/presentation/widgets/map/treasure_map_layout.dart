@@ -25,11 +25,12 @@ class TreasureMapLayout {
     required int count,
   }) {
     if (count <= 0) return const [];
+    const bends = [0.30, 0.66, 0.37, 0.72, 0.28, 0.61, 0.34, 0.69, 0.29, 0.62];
     final list = <Offset>[];
     for (var i = 0; i < count; i++) {
-      final baseX = i.isEven ? 0.27 : 0.73;
+      final baseX = bends[i % bends.length];
       final x = (mirrored ? 1 - baseX : baseX) * mapSize.width;
-      final y = mapSize.height - 260 - i * lessonVerticalStep;
+      final y = mapSize.height - 260 - i * (mapSize.height - 520) / (count > 1 ? count - 1 : 1);
       list.add(Offset(x, y));
     }
     return list;

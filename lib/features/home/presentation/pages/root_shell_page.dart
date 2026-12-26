@@ -189,7 +189,7 @@ class _RootShellPageState extends State<RootShellPage> {
               )
             : IndexedStack(
                 index: _index,
-                children: [
+                children: <Widget>[
                   const JourneyTab(),
                   TreasureMapTab(
                     themeNotifier: _mapThemeNotifier,
@@ -198,7 +198,10 @@ class _RootShellPageState extends State<RootShellPage> {
                   const LibraryTab(),
                   const LexiconBookTab(),
                   const TrophiesTab(),
-                ],
+                ].indexed.map((entry) => TickerMode(
+                  enabled: entry.$1 == _index,
+                  child: entry.$2,
+                )).toList(growable: false),
               ),
         bottomNavigationBar: ThemedBottomNavBar(
           selectedIndex: _index,

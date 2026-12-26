@@ -77,6 +77,7 @@ class WordCatcherGame extends FlameGame
 
     await world.add(
       WorldBackdrop(
+        stageId: sessionBloc.state.config.stageId,
         style: BackdropStyle.woods,
         layout: layout,
         worldMode: worldMode,

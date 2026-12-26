@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
@@ -8,44 +9,25 @@ import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 class TreasureSceneryLayer extends StatelessWidget {
   const TreasureSceneryLayer({
     super.key,
+    this.stageId,
     required this.worldMode,
     required this.cloudAnimation,
   });
 
+  final String? stageId;
   final WorldMode worldMode;
   final Animation<double> cloudAnimation;
 
   @override
   Widget build(BuildContext context) {
     final isChildren = worldMode.isChildren;
-    final skyColors = isChildren
-        ? const [Color(0xFF0EA5E9), Color(0xFF38BDF8), Color(0xFF1E3A5F)]
-        : const [Color(0xFF0F172A), Color(0xFF1E1B4B), Color(0xFF312E81)];
-
     return Stack(
       fit: StackFit.expand,
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: skyColors,
-            ),
-          ),
-        ),
-        // Moon / Sun emblem
-        Positioned(
-          top: 90,
-          right: 28,
-          child: Opacity(
-            opacity: isChildren ? 0.92 : 0.85,
-            child: SvgAsset(
-              isChildren ? GameSvgAssets.moonFull : GameSvgAssets.moonCrescent,
-              width: 68,
-              height: 68,
-            ),
-          ),
+        RealmScene(
+          location: stageId,
+          fallback: isChildren ? 'village' : 'harbor',
+          shade: const Color(0x550F122D),
         ),
         // Drifting SVG clouds
         AnimatedBuilder(

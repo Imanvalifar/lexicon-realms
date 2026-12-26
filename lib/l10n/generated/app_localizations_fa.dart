@@ -1552,7 +1552,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mapAstralObservatorySub =>
-      'ستارگان بالای جزیرهٔ آخر را رمزگشایی کن';
+      'ستارگان بالای رصدخانه را رمزگشایی کن';
 
   @override
   String get stageAstralObservatory1 => 'اسکلهٔ نور ستاره';
@@ -1957,4 +1957,207 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get stageAstralObservatory10 => 'گنبد کیهان';
+
+  @override
+  String get mapFrostboundFjord => 'آبدرهٔ یخ‌بسته';
+
+  @override
+  String get mapFrostboundFjordSub =>
+      'رد شفق را روی یخ دنبال کن و مهارت‌های بقا را بیازما';
+
+  @override
+  String get bossFrostboundFjord => 'ویرا';
+
+  @override
+  String get bossTitleFrostboundFjord => 'نگهبان شفق قطبی';
+
+  @override
+  String get stageFrostboundFjord1 => 'اسکلهٔ آبی';
+
+  @override
+  String get stageFrostboundFjord2 => 'رد پای برفی';
+
+  @override
+  String get stageFrostboundFjord3 => 'دیدبان کاج‌ها';
+
+  @override
+  String get stageFrostboundFjord4 => 'دریاچهٔ آینه';
+
+  @override
+  String get stageFrostboundFjord5 => 'صخرهٔ فک‌ها';
+
+  @override
+  String get stageFrostboundFjord6 => 'گذرگاه شفق';
+
+  @override
+  String get stageFrostboundFjord7 => 'پلکان یخچال';
+
+  @override
+  String get stageFrostboundFjord8 => 'فانوس گم‌شده';
+
+  @override
+  String get stageFrostboundFjord9 => 'دروازهٔ زمستان';
+
+  @override
+  String get stageFrostboundFjord10 => 'کاخ یخ';
+
+  @override
+  String get mapHourglassSands => 'شنزار ساعت شنی';
+
+  @override
+  String get mapHourglassSandsSub =>
+      'در شهرهای کاروانی قصه بگو و با گفت‌وگو راهت را باز کن';
+
+  @override
+  String get bossHourglassSands => 'سمیر شیشه‌گر';
+
+  @override
+  String get bossTitleHourglassSands => 'نگهبان زمان عاریتی';
+
+  @override
+  String get stageHourglassSands1 => 'جادهٔ نمک';
+
+  @override
+  String get stageHourglassSands2 => 'چاه‌های کاروان';
+
+  @override
+  String get stageHourglassSands3 => 'بازار ابریشم';
+
+  @override
+  String get stageHourglassSands4 => 'حیاط نجواها';
+
+  @override
+  String get stageHourglassSands5 => 'میدان مدفون';
+
+  @override
+  String get stageHourglassSands6 => 'پیمان گمشده';
+
+  @override
+  String get stageHourglassSands7 => 'پلکان سراب';
+
+  @override
+  String get stageHourglassSands8 => 'کتابخانهٔ شن';
+
+  @override
+  String get stageHourglassSands9 => 'آخرین دانه';
+
+  @override
+  String get stageHourglassSands10 => 'بارگاه زمان';
+
+  @override
+  String get mapWyrmfireForge => 'آهنگری اژدها';
+
+  @override
+  String get mapWyrmfireForgeSub =>
+      'پیش از فوران کوه، کارگاه را دوباره راه بینداز';
+
+  @override
+  String get bossWyrmfireForge => 'کور سرخ';
+
+  @override
+  String get bossTitleWyrmfireForge => 'آهنگر نخستین شعله';
+
+  @override
+  String get stageWyrmfireForge1 => 'اسکلهٔ زغال';
+
+  @override
+  String get stageWyrmfireForge2 => 'کوچهٔ چکش';
+
+  @override
+  String get stageWyrmfireForge3 => 'کارگاه مس';
+
+  @override
+  String get stageWyrmfireForge4 => 'بالابر شکسته';
+
+  @override
+  String get stageWyrmfireForge5 => 'جوی گدازه';
+
+  @override
+  String get stageWyrmfireForge6 => 'بازار اخگر';
+
+  @override
+  String get stageWyrmfireForge7 => 'دم آهنگری';
+
+  @override
+  String get stageWyrmfireForge8 => 'پل بازالتی';
+
+  @override
+  String get stageWyrmfireForge9 => 'برج سندان';
+
+  @override
+  String get stageWyrmfireForge10 => 'قلب کوره';
+
+  @override
+  String get mapCelestialArchive => 'گنجینهٔ آسمانی';
+
+  @override
+  String get mapCelestialArchiveSub =>
+      'با کامل کردن آخرین استدلال، اطلس را بازسازی کن';
+
+  @override
+  String get bossCelestialArchive => 'ایدولون';
+
+  @override
+  String get bossTitleCelestialArchive => 'بایگان واژه‌های نانوشته';
+
+  @override
+  String get stageCelestialArchive1 => 'قفسه‌های مهتابی';
+
+  @override
+  String get stageCelestialArchive2 => 'آبشار جوهر';
+
+  @override
+  String get stageCelestialArchive3 => 'نگارخانهٔ خاموش';
+
+  @override
+  String get stageCelestialArchive4 => 'خزانهٔ پرسش‌ها';
+
+  @override
+  String get stageCelestialArchive5 => 'پل پرها';
+
+  @override
+  String get stageCelestialArchive6 => 'مدار اندیشه';
+
+  @override
+  String get stageCelestialArchive7 => 'فهرست پنهان';
+
+  @override
+  String get stageCelestialArchive8 => 'تالار برهان';
+
+  @override
+  String get stageCelestialArchive9 => 'آخرین صفحه';
+
+  @override
+  String get stageCelestialArchive10 => 'آسمان نانوشته';
+
+  @override
+  String get modeStarMatch => 'جفت ستاره‌ها';
+
+  @override
+  String get modeStarMatchTagline => 'کارت‌ها را برگردان و جفت‌ها را پیدا کن!';
+
+  @override
+  String get modeStarMatchInstruction =>
+      'هر واژهٔ انگلیسی را با معنی آن جفت کن. برای برگرداندن کارت، روی آن بزن.';
+
+  @override
+  String get modeSkyHop => 'پرش آسمانی';
+
+  @override
+  String get modeSkyHopTagline => 'بادکنک‌های واژه‌ها را بترکان!';
+
+  @override
+  String get modeSkyHopInstruction =>
+      'پیش از اینکه بادکنک از صفحه خارج شود، روی پاسخ درست بزن.';
+
+  @override
+  String get modeTreasureQuest => 'در جست‌وجوی گنج';
+
+  @override
+  String get modeTreasureQuestTagline =>
+      'صندوق‌ها را باز کن و گوهرها را جمع کن!';
+
+  @override
+  String get modeTreasureQuestInstruction =>
+      'صندوق پاسخ درست را انتخاب کن تا گوهر و سکه بگیری.';
 }

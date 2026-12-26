@@ -80,6 +80,7 @@ class RuneBridgeGame extends FlameGame {
 
     await world.add(
       WorldBackdrop(
+        stageId: sessionBloc.state.config.stageId,
         style: BackdropStyle.sky,
         layout: layout,
         worldMode: worldMode,

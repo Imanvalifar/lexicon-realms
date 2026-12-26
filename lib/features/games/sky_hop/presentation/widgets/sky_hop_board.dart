@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
@@ -123,7 +123,6 @@ class _SkyHopBoardState extends State<SkyHopBoard>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
     return BlocBuilder<GameSessionBloc, GameSessionState>(
       bloc: widget.sessionBloc,
       builder: (context, state) {
@@ -137,28 +136,10 @@ class _SkyHopBoardState extends State<SkyHopBoard>
         return Stack(
           fit: StackFit.expand,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: palette.isDark
-                    ? const LinearGradient(
-                        colors: [
-                          Color(0xFF0F172A),
-                          Color(0xFF1E3A8A),
-                          Color(0xFF312E81),
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      )
-                    : const LinearGradient(
-                        colors: [
-                          Color(0xFF0284C7),
-                          Color(0xFF38BDF8),
-                          Color(0xFFBAE6FD),
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
-              ),
+            RealmScene(
+              location: state.config.stageId,
+              fallback: 'frost',
+              shade: const Color(0x550A1C41),
             ),
             // Drifting SVG clouds
             AnimatedBuilder(

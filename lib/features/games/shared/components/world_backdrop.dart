@@ -1,7 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 
@@ -14,11 +17,42 @@ enum BackdropStyle { woods, crystal, sky, citadel }
 /// viewport in both portrait and landscape without letterboxing.
 class WorldBackdrop extends Component {
   WorldBackdrop({
+    this.stageId,
     required this.style,
     required this.layout,
     required super.priority,
     this.worldMode = WorldMode.adult,
   });
+
+  final String? stageId;
+  ui.Image? _scene;
+  final _shade = Paint()..color = const Color(0x73100F29);
+
+  @override
+  Future<void> onLoad() async {
+    await super.onLoad();
+    if (stageId == null) return;
+    try {
+      final data = await rootBundle.load(RealmArt.path(stageId));
+      final codec = await ui.instantiateImageCodec(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      );
+      try {
+        _scene = (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+    } catch (error) {
+      debugPrint('Using procedural background for $stageId: $error');
+    }
+  }
+
+  @override
+  void onRemove() {
+    _scene?.dispose();
+    _scene = null;
+    super.onRemove();
+  }
 
   final BackdropStyle style;
   final GameLayout layout;
@@ -53,6 +87,18 @@ class WorldBackdrop extends Component {
     // is never any edge gap, then scale the parallax art uniformly (cover)
     // centered horizontally so moons, stars, and clouds stay circular.
     final fullRect = Rect.fromLTWH(0, 0, layout.width, layout.height);
+    final scene = _scene;
+    if (scene != null) {
+      paintImage(
+        canvas: canvas,
+        rect: fullRect,
+        image: scene,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.low,
+      );
+      canvas.drawRect(fullRect, _shade);
+      return;
+    }
     final skyColors = worldMode.isChildren
         ? switch (style) {
             BackdropStyle.woods => [const Color(0xFF0284C7), const Color(0xFF0EA5E9), const Color(0xFF10B981)],

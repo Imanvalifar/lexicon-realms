@@ -32,9 +32,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForge,
     GameMode.runeBridge => modeRuneBridge,
     GameMode.bossBattle => modeBossBattle,
-    GameMode.starMatch => 'Star Match',
-    GameMode.skyHop => 'Sky Hopper',
-    GameMode.treasureQuest => 'Treasure Quest',
+    GameMode.starMatch => modeStarMatch,
+    GameMode.skyHop => modeSkyHop,
+    GameMode.treasureQuest => modeTreasureQuest,
   };
 
   String modeTagline(GameMode mode) => switch (mode) {
@@ -42,9 +42,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeTagline,
     GameMode.runeBridge => modeRuneBridgeTagline,
     GameMode.bossBattle => modeBossBattleTagline,
-    GameMode.starMatch => 'Flip & match word pairs!',
-    GameMode.skyHop => 'Pop the rising word balloons!',
-    GameMode.treasureQuest => 'Crack crates to collect elemental gems!',
+    GameMode.starMatch => modeStarMatchTagline,
+    GameMode.skyHop => modeSkyHopTagline,
+    GameMode.treasureQuest => modeTreasureQuestTagline,
   };
 
   String modeInstruction(GameMode mode) => switch (mode) {
@@ -52,9 +52,9 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeInstruction,
     GameMode.runeBridge => modeRuneBridgeInstruction,
     GameMode.bossBattle => modeBossBattleInstruction,
-    GameMode.starMatch => 'Tap cards to flip them and match each English word with its meaning.',
-    GameMode.skyHop => 'Tap the rising balloon that matches the prompt before it floats away!',
-    GameMode.treasureQuest => 'Tap the mystery crate matching the prompt to unlock gems & coin combos!',
+    GameMode.starMatch => modeStarMatchInstruction,
+    GameMode.skyHop => modeSkyHopInstruction,
+    GameMode.treasureQuest => modeTreasureQuestInstruction,
   };
 
   String achievementTitle(String id) => switch (id) {
@@ -119,6 +119,10 @@ extension LocalizedStrings on AppLocalizations {
   // ---------------------------------------------------------------------------
 
   String mapName(String mapId, {String? fallback}) => switch (mapId) {
+    'frostbound_fjord' => mapFrostboundFjord,
+    'hourglass_sands' => mapHourglassSands,
+    'wyrmfire_forge' => mapWyrmfireForge,
+    'celestial_archive' => mapCelestialArchive,
     'wildpaw_isle' => mapWildpawIsle,
     'feast_harbor' => mapFeastHarbor,
     'emerald_wilds' => mapEmeraldWilds,
@@ -141,6 +145,10 @@ extension LocalizedStrings on AppLocalizations {
   };
 
   String mapSubtitle(String mapId, {String? fallback}) => switch (mapId) {
+    'frostbound_fjord' => mapFrostboundFjordSub,
+    'hourglass_sands' => mapHourglassSandsSub,
+    'wyrmfire_forge' => mapWyrmfireForgeSub,
+    'celestial_archive' => mapCelestialArchiveSub,
     'wildpaw_isle' => mapWildpawIsleSub,
     'feast_harbor' => mapFeastHarborSub,
     'emerald_wilds' => mapEmeraldWildsSub,
@@ -163,6 +171,46 @@ extension LocalizedStrings on AppLocalizations {
   };
 
   String stageTitle(String? stageId, {String? fallback}) => switch (stageId) {
+    'frostbound_fjord_1' => stageFrostboundFjord1,
+    'frostbound_fjord_2' => stageFrostboundFjord2,
+    'frostbound_fjord_3' => stageFrostboundFjord3,
+    'frostbound_fjord_4' => stageFrostboundFjord4,
+    'frostbound_fjord_5' => stageFrostboundFjord5,
+    'frostbound_fjord_6' => stageFrostboundFjord6,
+    'frostbound_fjord_7' => stageFrostboundFjord7,
+    'frostbound_fjord_8' => stageFrostboundFjord8,
+    'frostbound_fjord_9' => stageFrostboundFjord9,
+    'frostbound_fjord_10' => stageFrostboundFjord10,
+    'hourglass_sands_1' => stageHourglassSands1,
+    'hourglass_sands_2' => stageHourglassSands2,
+    'hourglass_sands_3' => stageHourglassSands3,
+    'hourglass_sands_4' => stageHourglassSands4,
+    'hourglass_sands_5' => stageHourglassSands5,
+    'hourglass_sands_6' => stageHourglassSands6,
+    'hourglass_sands_7' => stageHourglassSands7,
+    'hourglass_sands_8' => stageHourglassSands8,
+    'hourglass_sands_9' => stageHourglassSands9,
+    'hourglass_sands_10' => stageHourglassSands10,
+    'wyrmfire_forge_1' => stageWyrmfireForge1,
+    'wyrmfire_forge_2' => stageWyrmfireForge2,
+    'wyrmfire_forge_3' => stageWyrmfireForge3,
+    'wyrmfire_forge_4' => stageWyrmfireForge4,
+    'wyrmfire_forge_5' => stageWyrmfireForge5,
+    'wyrmfire_forge_6' => stageWyrmfireForge6,
+    'wyrmfire_forge_7' => stageWyrmfireForge7,
+    'wyrmfire_forge_8' => stageWyrmfireForge8,
+    'wyrmfire_forge_9' => stageWyrmfireForge9,
+    'wyrmfire_forge_10' => stageWyrmfireForge10,
+    'celestial_archive_1' => stageCelestialArchive1,
+    'celestial_archive_2' => stageCelestialArchive2,
+    'celestial_archive_3' => stageCelestialArchive3,
+    'celestial_archive_4' => stageCelestialArchive4,
+    'celestial_archive_5' => stageCelestialArchive5,
+    'celestial_archive_6' => stageCelestialArchive6,
+    'celestial_archive_7' => stageCelestialArchive7,
+    'celestial_archive_8' => stageCelestialArchive8,
+    'celestial_archive_9' => stageCelestialArchive9,
+    'celestial_archive_10' => stageCelestialArchive10,
     'wildpaw_isle_1' => stageWildpawIsle1,
     'wildpaw_isle_2' => stageWildpawIsle2,
     'wildpaw_isle_3' => stageWildpawIsle3,
@@ -358,6 +406,10 @@ extension LocalizedStrings on AppLocalizations {
   }
 
   String bossName(String? canonical) => switch (canonical) {
+    'Veyra' => bossFrostboundFjord,
+    'Samir of the Glass' => bossHourglassSands,
+    'Korr the Red' => bossWyrmfireForge,
+    'Eidolon' => bossCelestialArchive,
     'Grumbleclaw' => bossGrumbleclaw,
     'Chef Marrowbone' => bossChefMarrowbone,
     'Thornback' => bossThornback,
@@ -381,6 +433,10 @@ extension LocalizedStrings on AppLocalizations {
   };
 
   String bossTitle(String? canonical) => switch (canonical) {
+    'Guardian of the Polar Lights' => bossTitleFrostboundFjord,
+    'Keeper of Borrowed Time' => bossTitleHourglassSands,
+    'Smith of the First Flame' => bossTitleWyrmfireForge,
+    'Archivist of Unwritten Words' => bossTitleCelestialArchive,
     'Guardian of the Wildpaw Grove' => bossTitleGrumbleclaw,
     'Sovereign of the Spice Cauldron' => bossTitleChefMarrowbone,
     'Keeper of the Emerald Heart' => bossTitleThornback,

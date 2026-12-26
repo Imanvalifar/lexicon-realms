@@ -2909,7 +2909,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapAstralObservatorySub.
   ///
   /// In en, this message translates to:
-  /// **'Decode the stars above the final isle'**
+  /// **'Decode the stars above the observatory'**
   String get mapAstralObservatorySub;
 
   /// No description provided for @stageAstralObservatory1.
@@ -3715,6 +3715,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Cosmos Dome'**
   String get stageAstralObservatory10;
+
+  /// No description provided for @mapFrostboundFjord.
+  ///
+  /// In en, this message translates to:
+  /// **'Frostbound Fjord'**
+  String get mapFrostboundFjord;
+
+  /// No description provided for @mapFrostboundFjordSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the lights through the ice and test your survival skills'**
+  String get mapFrostboundFjordSub;
+
+  /// No description provided for @bossFrostboundFjord.
+  ///
+  /// In en, this message translates to:
+  /// **'Veyra'**
+  String get bossFrostboundFjord;
+
+  /// No description provided for @bossTitleFrostboundFjord.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian of the Polar Lights'**
+  String get bossTitleFrostboundFjord;
+
+  /// No description provided for @stageFrostboundFjord1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluewater Landing'**
+  String get stageFrostboundFjord1;
+
+  /// No description provided for @stageFrostboundFjord2.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowshoe Trail'**
+  String get stageFrostboundFjord2;
+
+  /// No description provided for @stageFrostboundFjord3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinewatch'**
+  String get stageFrostboundFjord3;
+
+  /// No description provided for @stageFrostboundFjord4.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Lake'**
+  String get stageFrostboundFjord4;
+
+  /// No description provided for @stageFrostboundFjord5.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal Rock'**
+  String get stageFrostboundFjord5;
+
+  /// No description provided for @stageFrostboundFjord6.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora Pass'**
+  String get stageFrostboundFjord6;
+
+  /// No description provided for @stageFrostboundFjord7.
+  ///
+  /// In en, this message translates to:
+  /// **'Glacier Steps'**
+  String get stageFrostboundFjord7;
+
+  /// No description provided for @stageFrostboundFjord8.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lost Beacon'**
+  String get stageFrostboundFjord8;
+
+  /// No description provided for @stageFrostboundFjord9.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter Gate'**
+  String get stageFrostboundFjord9;
+
+  /// No description provided for @stageFrostboundFjord10.
+  ///
+  /// In en, this message translates to:
+  /// **'Palace of Rime'**
+  String get stageFrostboundFjord10;
+
+  /// No description provided for @mapHourglassSands.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourglass Sands'**
+  String get mapHourglassSands;
+
+  /// No description provided for @mapHourglassSandsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade stories and negotiate a path through the caravan cities'**
+  String get mapHourglassSandsSub;
+
+  /// No description provided for @bossHourglassSands.
+  ///
+  /// In en, this message translates to:
+  /// **'Samir of the Glass'**
+  String get bossHourglassSands;
+
+  /// No description provided for @bossTitleHourglassSands.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of Borrowed Time'**
+  String get bossTitleHourglassSands;
+
+  /// No description provided for @stageHourglassSands1.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt Road'**
+  String get stageHourglassSands1;
+
+  /// No description provided for @stageHourglassSands2.
+  ///
+  /// In en, this message translates to:
+  /// **'Caravan Wells'**
+  String get stageHourglassSands2;
+
+  /// No description provided for @stageHourglassSands3.
+  ///
+  /// In en, this message translates to:
+  /// **'Silk Bazaar'**
+  String get stageHourglassSands3;
+
+  /// No description provided for @stageHourglassSands4.
+  ///
+  /// In en, this message translates to:
+  /// **'Whispering Courtyard'**
+  String get stageHourglassSands4;
+
+  /// No description provided for @stageHourglassSands5.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunken Forum'**
+  String get stageHourglassSands5;
+
+  /// No description provided for @stageHourglassSands6.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lost Treaty'**
+  String get stageHourglassSands6;
+
+  /// No description provided for @stageHourglassSands7.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirage Steps'**
+  String get stageHourglassSands7;
+
+  /// No description provided for @stageHourglassSands8.
+  ///
+  /// In en, this message translates to:
+  /// **'Dune Library'**
+  String get stageHourglassSands8;
+
+  /// No description provided for @stageHourglassSands9.
+  ///
+  /// In en, this message translates to:
+  /// **'The Last Grain'**
+  String get stageHourglassSands9;
+
+  /// No description provided for @stageHourglassSands10.
+  ///
+  /// In en, this message translates to:
+  /// **'Court of Hours'**
+  String get stageHourglassSands10;
+
+  /// No description provided for @mapWyrmfireForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Wyrmfire Forge'**
+  String get mapWyrmfireForge;
+
+  /// No description provided for @mapWyrmfireForgeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the foundry back to work before the mountain erupts'**
+  String get mapWyrmfireForgeSub;
+
+  /// No description provided for @bossWyrmfireForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Korr the Red'**
+  String get bossWyrmfireForge;
+
+  /// No description provided for @bossTitleWyrmfireForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Smith of the First Flame'**
+  String get bossTitleWyrmfireForge;
+
+  /// No description provided for @stageWyrmfireForge1.
+  ///
+  /// In en, this message translates to:
+  /// **'Coal Wharf'**
+  String get stageWyrmfireForge1;
+
+  /// No description provided for @stageWyrmfireForge2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammer Alley'**
+  String get stageWyrmfireForge2;
+
+  /// No description provided for @stageWyrmfireForge3.
+  ///
+  /// In en, this message translates to:
+  /// **'Copperworks'**
+  String get stageWyrmfireForge3;
+
+  /// No description provided for @stageWyrmfireForge4.
+  ///
+  /// In en, this message translates to:
+  /// **'The Broken Lift'**
+  String get stageWyrmfireForge4;
+
+  /// No description provided for @stageWyrmfireForge5.
+  ///
+  /// In en, this message translates to:
+  /// **'Magma Channel'**
+  String get stageWyrmfireForge5;
+
+  /// No description provided for @stageWyrmfireForge6.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinder Market'**
+  String get stageWyrmfireForge6;
+
+  /// No description provided for @stageWyrmfireForge7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Bellows'**
+  String get stageWyrmfireForge7;
+
+  /// No description provided for @stageWyrmfireForge8.
+  ///
+  /// In en, this message translates to:
+  /// **'Basalt Bridge'**
+  String get stageWyrmfireForge8;
+
+  /// No description provided for @stageWyrmfireForge9.
+  ///
+  /// In en, this message translates to:
+  /// **'Anvil Spire'**
+  String get stageWyrmfireForge9;
+
+  /// No description provided for @stageWyrmfireForge10.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart of the Furnace'**
+  String get stageWyrmfireForge10;
+
+  /// No description provided for @mapCelestialArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Celestial Archive'**
+  String get mapCelestialArchive;
+
+  /// No description provided for @mapCelestialArchiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece together the final argument to restore the atlas'**
+  String get mapCelestialArchiveSub;
+
+  /// No description provided for @bossCelestialArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Eidolon'**
+  String get bossCelestialArchive;
+
+  /// No description provided for @bossTitleCelestialArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archivist of Unwritten Words'**
+  String get bossTitleCelestialArchive;
+
+  /// No description provided for @stageCelestialArchive1.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlit Stacks'**
+  String get stageCelestialArchive1;
+
+  /// No description provided for @stageCelestialArchive2.
+  ///
+  /// In en, this message translates to:
+  /// **'Inkfall'**
+  String get stageCelestialArchive2;
+
+  /// No description provided for @stageCelestialArchive3.
+  ///
+  /// In en, this message translates to:
+  /// **'The Quiet Gallery'**
+  String get stageCelestialArchive3;
+
+  /// No description provided for @stageCelestialArchive4.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault of Questions'**
+  String get stageCelestialArchive4;
+
+  /// No description provided for @stageCelestialArchive5.
+  ///
+  /// In en, this message translates to:
+  /// **'Feather Bridge'**
+  String get stageCelestialArchive5;
+
+  /// No description provided for @stageCelestialArchive6.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit of Ideas'**
+  String get stageCelestialArchive6;
+
+  /// No description provided for @stageCelestialArchive7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hidden Index'**
+  String get stageCelestialArchive7;
+
+  /// No description provided for @stageCelestialArchive8.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall of Proof'**
+  String get stageCelestialArchive8;
+
+  /// No description provided for @stageCelestialArchive9.
+  ///
+  /// In en, this message translates to:
+  /// **'The Final Page'**
+  String get stageCelestialArchive9;
+
+  /// No description provided for @stageCelestialArchive10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Unwritten Sky'**
+  String get stageCelestialArchive10;
+
+  /// No description provided for @modeStarMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Match'**
+  String get modeStarMatch;
+
+  /// No description provided for @modeStarMatchTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip & match word pairs!'**
+  String get modeStarMatchTagline;
+
+  /// No description provided for @modeStarMatchInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap cards to flip them and match each English word with its meaning.'**
+  String get modeStarMatchInstruction;
+
+  /// No description provided for @modeSkyHop.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky Hopper'**
+  String get modeSkyHop;
+
+  /// No description provided for @modeSkyHopTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop the rising word balloons!'**
+  String get modeSkyHopTagline;
+
+  /// No description provided for @modeSkyHopInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the rising balloon that matches the prompt before it floats away!'**
+  String get modeSkyHopInstruction;
+
+  /// No description provided for @modeTreasureQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasure Quest'**
+  String get modeTreasureQuest;
+
+  /// No description provided for @modeTreasureQuestTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Crack crates to collect elemental gems!'**
+  String get modeTreasureQuestTagline;
+
+  /// No description provided for @modeTreasureQuestInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mystery crate matching the prompt to unlock gems & coin combos!'**
+  String get modeTreasureQuestInstruction;
 }
 
 class _AppLocalizationsDelegate

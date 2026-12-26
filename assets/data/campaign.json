@@ -159,9 +159,45 @@
       "order": 18,
       "category": "Advanced Concepts",
       "name": "Astral Observatory",
-      "subtitle": "Decode the stars above the final isle",
+      "subtitle": "Decode the stars above the observatory",
       "theme": "astral",
       "emoji": "🔭"
+    },
+    {
+      "id": "frostbound_fjord",
+      "order": 19,
+      "category": "Environment",
+      "name": "Frostbound Fjord",
+      "subtitle": "Follow the lights through the ice and test your survival skills",
+      "theme": "frost",
+      "emoji": "❄️"
+    },
+    {
+      "id": "hourglass_sands",
+      "order": 20,
+      "category": "Society",
+      "name": "Hourglass Sands",
+      "subtitle": "Trade stories and negotiate a path through the caravan cities",
+      "theme": "dunes",
+      "emoji": "⏳"
+    },
+    {
+      "id": "wyrmfire_forge",
+      "order": 21,
+      "category": "Work & Business",
+      "name": "Wyrmfire Forge",
+      "subtitle": "Put the foundry back to work before the mountain erupts",
+      "theme": "forge",
+      "emoji": "🔥"
+    },
+    {
+      "id": "celestial_archive",
+      "order": 22,
+      "category": "Thinking",
+      "name": "Celestial Archive",
+      "subtitle": "Piece together the final argument to restore the atlas",
+      "theme": "archive",
+      "emoji": "🌌"
     }
   ],
   "stages": [
@@ -3670,6 +3706,886 @@
       "rewardXp": 855,
       "bossName": "Astral Archon",
       "bossTitle": "Keeper of the Cosmic Observatory"
+    },
+    {
+      "id": "frostbound_fjord_1",
+      "mapId": "frostbound_fjord",
+      "index": 1,
+      "title": "Bluewater Landing",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 194,
+      "rewardXp": 390,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_2",
+      "mapId": "frostbound_fjord",
+      "index": 2,
+      "title": "Snowshoe Trail",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 214,
+      "rewardXp": 430,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_3",
+      "mapId": "frostbound_fjord",
+      "index": 3,
+      "title": "Pinewatch",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 234,
+      "rewardXp": 470,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_4",
+      "mapId": "frostbound_fjord",
+      "index": 4,
+      "title": "Mirror Lake",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 254,
+      "rewardXp": 510,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_5",
+      "mapId": "frostbound_fjord",
+      "index": 5,
+      "title": "Seal Rock",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 274,
+      "rewardXp": 550,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_6",
+      "mapId": "frostbound_fjord",
+      "index": 6,
+      "title": "Aurora Pass",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 294,
+      "rewardXp": 590,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_7",
+      "mapId": "frostbound_fjord",
+      "index": 7,
+      "title": "Glacier Steps",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 314,
+      "rewardXp": 630,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_8",
+      "mapId": "frostbound_fjord",
+      "index": 8,
+      "title": "The Lost Beacon",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 334,
+      "rewardXp": 670,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_9",
+      "mapId": "frostbound_fjord",
+      "index": 9,
+      "title": "Winter Gate",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 354,
+      "rewardXp": 710,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "frostbound_fjord_10",
+      "mapId": "frostbound_fjord",
+      "index": 10,
+      "title": "Palace of Rime",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Growth & Skills",
+        "Character"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 434,
+      "rewardXp": 870,
+      "bossName": "Veyra",
+      "bossTitle": "Guardian of the Polar Lights"
+    },
+    {
+      "id": "hourglass_sands_1",
+      "mapId": "hourglass_sands",
+      "index": 1,
+      "title": "Salt Road",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 202,
+      "rewardXp": 405,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_2",
+      "mapId": "hourglass_sands",
+      "index": 2,
+      "title": "Caravan Wells",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 222,
+      "rewardXp": 445,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_3",
+      "mapId": "hourglass_sands",
+      "index": 3,
+      "title": "Silk Bazaar",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 242,
+      "rewardXp": 485,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_4",
+      "mapId": "hourglass_sands",
+      "index": 4,
+      "title": "Whispering Courtyard",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 262,
+      "rewardXp": 525,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_5",
+      "mapId": "hourglass_sands",
+      "index": 5,
+      "title": "Sunken Forum",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 282,
+      "rewardXp": 565,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_6",
+      "mapId": "hourglass_sands",
+      "index": 6,
+      "title": "The Lost Treaty",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 302,
+      "rewardXp": 605,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_7",
+      "mapId": "hourglass_sands",
+      "index": 7,
+      "title": "Mirage Steps",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 322,
+      "rewardXp": 645,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_8",
+      "mapId": "hourglass_sands",
+      "index": 8,
+      "title": "Dune Library",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 342,
+      "rewardXp": 685,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_9",
+      "mapId": "hourglass_sands",
+      "index": 9,
+      "title": "The Last Grain",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 362,
+      "rewardXp": 725,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "hourglass_sands_10",
+      "mapId": "hourglass_sands",
+      "index": 10,
+      "title": "Court of Hours",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Society",
+        "Communication",
+        "History & Culture"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 442,
+      "rewardXp": 885,
+      "bossName": "Samir of the Glass",
+      "bossTitle": "Keeper of Borrowed Time"
+    },
+    {
+      "id": "wyrmfire_forge_1",
+      "mapId": "wyrmfire_forge",
+      "index": 1,
+      "title": "Coal Wharf",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 210,
+      "rewardXp": 420,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_2",
+      "mapId": "wyrmfire_forge",
+      "index": 2,
+      "title": "Hammer Alley",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 230,
+      "rewardXp": 460,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_3",
+      "mapId": "wyrmfire_forge",
+      "index": 3,
+      "title": "Copperworks",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 250,
+      "rewardXp": 500,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_4",
+      "mapId": "wyrmfire_forge",
+      "index": 4,
+      "title": "The Broken Lift",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 270,
+      "rewardXp": 540,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_5",
+      "mapId": "wyrmfire_forge",
+      "index": 5,
+      "title": "Magma Channel",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 290,
+      "rewardXp": 580,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_6",
+      "mapId": "wyrmfire_forge",
+      "index": 6,
+      "title": "Cinder Market",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 310,
+      "rewardXp": 620,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_7",
+      "mapId": "wyrmfire_forge",
+      "index": 7,
+      "title": "The Bellows",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 330,
+      "rewardXp": 660,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_8",
+      "mapId": "wyrmfire_forge",
+      "index": 8,
+      "title": "Basalt Bridge",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 350,
+      "rewardXp": 700,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_9",
+      "mapId": "wyrmfire_forge",
+      "index": 9,
+      "title": "Anvil Spire",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 370,
+      "rewardXp": 740,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "wyrmfire_forge_10",
+      "mapId": "wyrmfire_forge",
+      "index": 10,
+      "title": "Heart of the Furnace",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Work & Business",
+        "Technology",
+        "Daily Actions"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 450,
+      "rewardXp": 900,
+      "bossName": "Korr the Red",
+      "bossTitle": "Smith of the First Flame"
+    },
+    {
+      "id": "celestial_archive_1",
+      "mapId": "celestial_archive",
+      "index": 1,
+      "title": "Moonlit Stacks",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 218,
+      "rewardXp": 435,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_2",
+      "mapId": "celestial_archive",
+      "index": 2,
+      "title": "Inkfall",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 238,
+      "rewardXp": 475,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_3",
+      "mapId": "celestial_archive",
+      "index": 3,
+      "title": "The Quiet Gallery",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 258,
+      "rewardXp": 515,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_4",
+      "mapId": "celestial_archive",
+      "index": 4,
+      "title": "Vault of Questions",
+      "mode": "wordCatcher",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 278,
+      "rewardXp": 555,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_5",
+      "mapId": "celestial_archive",
+      "index": 5,
+      "title": "Feather Bridge",
+      "mode": "skyHop",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 298,
+      "rewardXp": 595,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_6",
+      "mapId": "celestial_archive",
+      "index": 6,
+      "title": "Orbit of Ideas",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 318,
+      "rewardXp": 635,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_7",
+      "mapId": "celestial_archive",
+      "index": 7,
+      "title": "The Hidden Index",
+      "mode": "starMatch",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 338,
+      "rewardXp": 675,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_8",
+      "mapId": "celestial_archive",
+      "index": 8,
+      "title": "Hall of Proof",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 358,
+      "rewardXp": 715,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_9",
+      "mapId": "celestial_archive",
+      "index": 9,
+      "title": "The Final Page",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 378,
+      "rewardXp": 755,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "celestial_archive_10",
+      "mapId": "celestial_archive",
+      "index": 10,
+      "title": "The Unwritten Sky",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Thinking",
+        "Education",
+        "Advanced Concepts"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 458,
+      "rewardXp": 915,
+      "bossName": "Eidolon",
+      "bossTitle": "Archivist of Unwritten Words"
     }
   ]
 }

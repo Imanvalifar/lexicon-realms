@@ -1555,7 +1555,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapAstralObservatory => 'Astral Observatory';
 
   @override
-  String get mapAstralObservatorySub => 'Decode the stars above the final isle';
+  String get mapAstralObservatorySub => 'Decode the stars above the observatory';
 
   @override
   String get stageAstralObservatory1 => 'Starlight Pier';
@@ -1960,4 +1960,207 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stageAstralObservatory10 => 'The Cosmos Dome';
+
+  @override
+  String get mapFrostboundFjord => 'Frostbound Fjord';
+
+  @override
+  String get mapFrostboundFjordSub =>
+      'Follow the lights through the ice and test your survival skills';
+
+  @override
+  String get bossFrostboundFjord => 'Veyra';
+
+  @override
+  String get bossTitleFrostboundFjord => 'Guardian of the Polar Lights';
+
+  @override
+  String get stageFrostboundFjord1 => 'Bluewater Landing';
+
+  @override
+  String get stageFrostboundFjord2 => 'Snowshoe Trail';
+
+  @override
+  String get stageFrostboundFjord3 => 'Pinewatch';
+
+  @override
+  String get stageFrostboundFjord4 => 'Mirror Lake';
+
+  @override
+  String get stageFrostboundFjord5 => 'Seal Rock';
+
+  @override
+  String get stageFrostboundFjord6 => 'Aurora Pass';
+
+  @override
+  String get stageFrostboundFjord7 => 'Glacier Steps';
+
+  @override
+  String get stageFrostboundFjord8 => 'The Lost Beacon';
+
+  @override
+  String get stageFrostboundFjord9 => 'Winter Gate';
+
+  @override
+  String get stageFrostboundFjord10 => 'Palace of Rime';
+
+  @override
+  String get mapHourglassSands => 'Hourglass Sands';
+
+  @override
+  String get mapHourglassSandsSub =>
+      'Trade stories and negotiate a path through the caravan cities';
+
+  @override
+  String get bossHourglassSands => 'Samir of the Glass';
+
+  @override
+  String get bossTitleHourglassSands => 'Keeper of Borrowed Time';
+
+  @override
+  String get stageHourglassSands1 => 'Salt Road';
+
+  @override
+  String get stageHourglassSands2 => 'Caravan Wells';
+
+  @override
+  String get stageHourglassSands3 => 'Silk Bazaar';
+
+  @override
+  String get stageHourglassSands4 => 'Whispering Courtyard';
+
+  @override
+  String get stageHourglassSands5 => 'Sunken Forum';
+
+  @override
+  String get stageHourglassSands6 => 'The Lost Treaty';
+
+  @override
+  String get stageHourglassSands7 => 'Mirage Steps';
+
+  @override
+  String get stageHourglassSands8 => 'Dune Library';
+
+  @override
+  String get stageHourglassSands9 => 'The Last Grain';
+
+  @override
+  String get stageHourglassSands10 => 'Court of Hours';
+
+  @override
+  String get mapWyrmfireForge => 'Wyrmfire Forge';
+
+  @override
+  String get mapWyrmfireForgeSub =>
+      'Put the foundry back to work before the mountain erupts';
+
+  @override
+  String get bossWyrmfireForge => 'Korr the Red';
+
+  @override
+  String get bossTitleWyrmfireForge => 'Smith of the First Flame';
+
+  @override
+  String get stageWyrmfireForge1 => 'Coal Wharf';
+
+  @override
+  String get stageWyrmfireForge2 => 'Hammer Alley';
+
+  @override
+  String get stageWyrmfireForge3 => 'Copperworks';
+
+  @override
+  String get stageWyrmfireForge4 => 'The Broken Lift';
+
+  @override
+  String get stageWyrmfireForge5 => 'Magma Channel';
+
+  @override
+  String get stageWyrmfireForge6 => 'Cinder Market';
+
+  @override
+  String get stageWyrmfireForge7 => 'The Bellows';
+
+  @override
+  String get stageWyrmfireForge8 => 'Basalt Bridge';
+
+  @override
+  String get stageWyrmfireForge9 => 'Anvil Spire';
+
+  @override
+  String get stageWyrmfireForge10 => 'Heart of the Furnace';
+
+  @override
+  String get mapCelestialArchive => 'Celestial Archive';
+
+  @override
+  String get mapCelestialArchiveSub =>
+      'Piece together the final argument to restore the atlas';
+
+  @override
+  String get bossCelestialArchive => 'Eidolon';
+
+  @override
+  String get bossTitleCelestialArchive => 'Archivist of Unwritten Words';
+
+  @override
+  String get stageCelestialArchive1 => 'Moonlit Stacks';
+
+  @override
+  String get stageCelestialArchive2 => 'Inkfall';
+
+  @override
+  String get stageCelestialArchive3 => 'The Quiet Gallery';
+
+  @override
+  String get stageCelestialArchive4 => 'Vault of Questions';
+
+  @override
+  String get stageCelestialArchive5 => 'Feather Bridge';
+
+  @override
+  String get stageCelestialArchive6 => 'Orbit of Ideas';
+
+  @override
+  String get stageCelestialArchive7 => 'The Hidden Index';
+
+  @override
+  String get stageCelestialArchive8 => 'Hall of Proof';
+
+  @override
+  String get stageCelestialArchive9 => 'The Final Page';
+
+  @override
+  String get stageCelestialArchive10 => 'The Unwritten Sky';
+
+  @override
+  String get modeStarMatch => 'Star Match';
+
+  @override
+  String get modeStarMatchTagline => 'Flip & match word pairs!';
+
+  @override
+  String get modeStarMatchInstruction =>
+      'Tap cards to flip them and match each English word with its meaning.';
+
+  @override
+  String get modeSkyHop => 'Sky Hopper';
+
+  @override
+  String get modeSkyHopTagline => 'Pop the rising word balloons!';
+
+  @override
+  String get modeSkyHopInstruction =>
+      'Tap the rising balloon that matches the prompt before it floats away!';
+
+  @override
+  String get modeTreasureQuest => 'Treasure Quest';
+
+  @override
+  String get modeTreasureQuestTagline =>
+      'Crack crates to collect elemental gems!';
+
+  @override
+  String get modeTreasureQuestInstruction =>
+      'Tap the mystery crate matching the prompt to unlock gems & coin combos!';
 }

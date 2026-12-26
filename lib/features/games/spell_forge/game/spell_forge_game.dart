@@ -106,6 +106,7 @@ class SpellForgeGame extends FlameGame {
 
     await world.add(
       WorldBackdrop(
+        stageId: sessionBloc.state.config.stageId,
         style: BackdropStyle.crystal,
         layout: layout,
         worldMode: worldMode,
