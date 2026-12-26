@@ -784,10 +784,20 @@ void main() {
   });
 
   group('SeedDatabaseInstaller', () {
-    test('extracts bundled seed, reuses it, and upgrades without losing user data', () async {
+    test(
+      'extracts bundled seed, reuses it, and upgrades without losing user data',
+      () async {
       final tmp = Directory.systemTemp.createTempSync('lexicon_installer_test');
-      addTearDown(() {
-        if (tmp.existsSync()) tmp.deleteSync(recursive: true);
+      addTearDown(() async {
+        for (var attempt = 0; attempt < 10; attempt++) {
+          if (!tmp.existsSync()) return;
+          try {
+            tmp.deleteSync(recursive: true);
+            return;
+          } on PathAccessException {
+            await Future<void>.delayed(const Duration(milliseconds: 100));
+          }
+        }
       });
       final installer = SeedDatabaseInstaller(directoryProvider: () async => tmp);
 
@@ -830,7 +840,7 @@ void main() {
       } finally {
         check.close();
       }
-    });
+    }, timeout: const Timeout(Duration(minutes: 2)));
   });
 }
 

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/srs/domain/entities/review_card.dart';
 import 'package:lexicon_realms/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'generated/app_localizations.dart';
 

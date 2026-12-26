@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Rounded, glowing tappable Flame component with cached TextPainter rendering,
 /// 3D bottom lip, state highlighting and shake animation.

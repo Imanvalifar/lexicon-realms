@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
@@ -9,6 +8,7 @@ import 'package:lexicon_realms/features/progression/domain/entities/player_profi
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ContinueAdventureCard extends StatelessWidget {
   const ContinueAdventureCard({

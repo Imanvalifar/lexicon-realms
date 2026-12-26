@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
@@ -12,6 +11,7 @@ import 'package:lexicon_realms/features/progression/domain/services/stage_unlock
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'map_cartouche.dart';
 import 'map_stage_state.dart';

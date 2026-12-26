@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
 /// Practice sessions without a campaign stage retain their own fallback.

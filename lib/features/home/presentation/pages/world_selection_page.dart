@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// First-launch onboarding screen where the player chooses between the
 /// Adult Knight Citadel and the Children Animal Kingdom.

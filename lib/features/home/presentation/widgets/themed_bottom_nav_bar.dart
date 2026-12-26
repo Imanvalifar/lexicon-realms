@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'map/map_theme.dart';
 
@@ -47,7 +47,7 @@ class ThemedBottomNavBar extends StatelessWidget {
         final accent = _accentForTab(selectedIndex, mapTheme, palette);
         final bgColor = onMap
             ? Color.lerp(
-                mapTheme!.seaDeep,
+                mapTheme?.seaDeep ?? palette.bgSurface,
                 const Color(0xFF0B1424),
                 0.45,
               )!.withValues(alpha: 0.24)

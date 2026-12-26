@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// High-performance, allocation-friendly pooled particle burst system.
 class ParticlePoolComponent extends Component {

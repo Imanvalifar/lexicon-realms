@@ -1,5 +1,4 @@
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
@@ -8,6 +7,7 @@ import 'package:lexicon_realms/features/companions/presentation/catalog/hero_vis
 import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paints a layered SVG character (player hero or enemy) inside any Flame
 /// component's `render` method using the exact same rig and gear resolution

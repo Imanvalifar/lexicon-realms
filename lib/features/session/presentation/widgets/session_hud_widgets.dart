@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
@@ -14,6 +13,7 @@ import 'package:lexicon_realms/features/progression/domain/entities/player_profi
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SessionTopBar extends StatelessWidget {
   const SessionTopBar({

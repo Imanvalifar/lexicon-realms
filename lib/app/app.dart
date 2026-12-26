@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/router/app_router.dart';
@@ -13,6 +12,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Root widget providing single shared instances of app-wide BLoCs/Cubits.
 class LexiconRealmsApp extends StatefulWidget {

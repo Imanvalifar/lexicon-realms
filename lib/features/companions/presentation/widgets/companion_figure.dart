@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
 import '../painters/hero_character_painter.dart';

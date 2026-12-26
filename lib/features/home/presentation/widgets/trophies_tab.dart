@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
@@ -8,6 +7,7 @@ import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrophiesTab extends StatelessWidget {
   const TrophiesTab({super.key});

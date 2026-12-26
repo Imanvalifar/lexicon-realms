@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Animated SVG landscape backdrop for Treasure Quest, adapting between
 /// Knight's Citadel (twilight fortress) and Animal Kingdom (sunny meadow).

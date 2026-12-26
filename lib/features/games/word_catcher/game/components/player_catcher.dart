@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../word_catcher_game.dart';
 
@@ -33,7 +33,7 @@ class PlayerCatcher extends PositionComponent
   Future<void> onLoad() async {
     await super.onLoad();
     _rig.warmUp();
-    add(
+    await add(
       RectangleHitbox(
         size: Vector2(size.x * 0.72, size.y * 0.66),
         position: Vector2(size.x * 0.14, size.y * 0.28),

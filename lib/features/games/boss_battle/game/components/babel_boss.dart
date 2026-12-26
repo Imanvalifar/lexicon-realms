@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The enemy opponent in Boss Battle. Its suit/armor, stature and aura evolve
 /// with [playerLevel] — weak ragged scout at level 1, warlord suit at high level.

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/reader_word_status.dart';
 

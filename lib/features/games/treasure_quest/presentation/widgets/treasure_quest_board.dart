@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
@@ -11,6 +10,7 @@ import 'package:lexicon_realms/features/progression/domain/entities/player_profi
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gem_combo_bar.dart';
 import 'treasure_crate_tile.dart';

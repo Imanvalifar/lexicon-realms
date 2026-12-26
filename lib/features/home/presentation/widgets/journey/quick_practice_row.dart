@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
@@ -7,6 +6,7 @@ import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dar
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/pages/game_session_page.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuickPracticeRow extends StatelessWidget {
   const QuickPracticeRow({super.key});

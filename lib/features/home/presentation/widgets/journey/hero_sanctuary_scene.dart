@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The sanctuary follows the next unlocked lesson. The brightest part of the
 /// background sits behind the figure, away from the top and bottom controls.

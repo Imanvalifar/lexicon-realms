@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/ambient_background.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../widgets/placement_option_tile.dart';
 import '../widgets/placement_result_view.dart';

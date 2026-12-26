@@ -4,9 +4,8 @@ import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/text.dart';
-import 'package:flutter/material.dart';
-
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../word_catcher_game.dart';
 import 'player_catcher.dart';
@@ -64,7 +63,7 @@ class WordBubble extends PositionComponent
     size = Vector2(_width, bubbleHeight);
     scale.setAll(0.4);
 
-    add(
+    await add(
       RectangleHitbox(
         size: size * 0.88,
         position: (size * 0.06),

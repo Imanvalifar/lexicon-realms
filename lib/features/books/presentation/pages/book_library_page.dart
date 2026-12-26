@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/core/widgets/ambient_background.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/book_models.dart';
 import '../../domain/repositories/book_repository.dart';

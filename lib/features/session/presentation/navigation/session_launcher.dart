@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
@@ -11,6 +10,7 @@ import 'package:lexicon_realms/features/session/presentation/pages/game_session_
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Launches the exact mini-game authored for [stage] — deterministic, never
 /// random — with the player's placed CEFR level included.

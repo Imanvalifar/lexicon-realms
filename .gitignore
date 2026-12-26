@@ -55,3 +55,4 @@ app.*.map.json
 /tool/.story_cache/
 .workbuddy/
 web_release/
+android/build/

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
@@ -9,6 +8,7 @@ import 'package:lexicon_realms/features/progression/domain/entities/player_profi
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Motivational "Word of the Day" card that encourages active learning
 /// with pronunciation, meaning, example sentence, and a daily XP/Coin reward.

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
@@ -7,6 +6,7 @@ import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlacementResultView extends StatefulWidget {
   const PlacementResultView({

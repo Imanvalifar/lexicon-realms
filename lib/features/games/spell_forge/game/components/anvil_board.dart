@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/text.dart';
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/games/shared/components/flame_svg_renderer.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../spell_forge_game.dart';
 

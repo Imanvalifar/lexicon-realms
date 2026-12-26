@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dart';
 import 'package:lexicon_realms/features/srs/domain/entities/review_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LexiconWordCard extends StatelessWidget {
   const LexiconWordCard({

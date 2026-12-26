@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders an expressive, storybook-style Animal companion (Bear, Fox, Owl)
 /// with tier evolution (1-4) and visibly equipped Treasure Chest items.

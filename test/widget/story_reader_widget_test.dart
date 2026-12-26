@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
@@ -22,6 +21,7 @@ import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabu
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FakeSpeech implements SpeechService {
   final spoken = <String>[];

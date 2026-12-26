@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -22,6 +20,7 @@ import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cub
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/test_fixtures.dart';
@@ -65,10 +64,10 @@ void main() {
       // Use the fast on-disk curriculum bundle so tests do not wait for the
       // 20k-word seed DB extraction (the app installs that at first launch).
       if (sl.isRegistered<LoadCurriculumUseCase>()) {
-        sl.unregister<LoadCurriculumUseCase>();
+        await sl.unregister<LoadCurriculumUseCase>();
       }
       if (sl.isRegistered<SessionQuestionSource>()) {
-        sl.unregister<SessionQuestionSource>();
+        await sl.unregister<SessionQuestionSource>();
       }
       sl.registerSingleton<LoadCurriculumUseCase>(
         LoadCurriculumUseCase(FakeCurriculumRepository(loadBundleFromDisk())),
@@ -113,7 +112,7 @@ void main() {
           categories: const [],
           rewardXp: 100,
           rewardCoins: 50,
-          bossName: 'Babel Boss',
+          bossName: null,
           seed: 14,
         );
         await tester.runAsync(() async {

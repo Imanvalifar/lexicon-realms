@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
@@ -8,6 +7,7 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'companion_armory_sheet.dart';
 import 'companion_figure.dart';

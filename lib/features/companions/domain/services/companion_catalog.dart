@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../entities/companion.dart';
 

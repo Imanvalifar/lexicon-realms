@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
 import '../painters/hero_character_painter.dart';

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -8,6 +7,7 @@ import 'package:lexicon_realms/features/home/presentation/widgets/library_tab.da
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

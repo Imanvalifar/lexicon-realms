@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/session/domain/services/game_mode_selector.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('SvgPictureCache parses SVG viewBox, paths, opacity, and fill-rule', () {

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paints a realistic metallic/crystal trophy cup with laurel accents and pedestal.
 class TrophyEmblemPainter extends CustomPainter {

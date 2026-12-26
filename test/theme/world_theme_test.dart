@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_fixtures.dart';
 

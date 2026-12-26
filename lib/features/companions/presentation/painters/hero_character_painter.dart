@@ -1,10 +1,9 @@
-import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
 
@@ -18,7 +17,7 @@ class HeroPartCache {
   // Only live rigs record pictures. Shop thumbnails stay on the normal
   // color-filterable path renderer. Keep enough layers for several actors.
   static const _pictureLimit = 24;
-  static final _pictures = LinkedHashMap<ParsedSvg, ui.Picture>();
+  static final _pictures = <ParsedSvg, ui.Picture>{};
 
   static ui.Picture _pictureFor(ParsedSvg svg) {
     final hit = _pictures.remove(svg);

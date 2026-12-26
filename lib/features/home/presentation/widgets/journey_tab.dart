@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
@@ -22,6 +21,7 @@ import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cub
 import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'journey/hero_sanctuary_scene.dart';
 

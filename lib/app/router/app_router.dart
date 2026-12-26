@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Route names for application-level destinations.
 abstract final class AppRoutes {

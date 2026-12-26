@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 

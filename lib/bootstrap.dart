@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -10,6 +9,7 @@ import 'package:lexicon_realms/core/utils/app_logger.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();

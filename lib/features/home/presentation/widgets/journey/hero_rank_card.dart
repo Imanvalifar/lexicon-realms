@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
@@ -7,6 +6,7 @@ import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HeroRankCard extends StatelessWidget {
   const HeroRankCard({super.key, required this.profile});

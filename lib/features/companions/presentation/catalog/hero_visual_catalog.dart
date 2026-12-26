@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String kHeroAssetRoot = 'assets/images/companions';
 const String kHeroIconRoot = '$kHeroAssetRoot/icons';

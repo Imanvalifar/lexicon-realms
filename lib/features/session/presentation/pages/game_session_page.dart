@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -30,6 +29,7 @@ import 'package:lexicon_realms/features/session/presentation/pages/session_resul
 import 'package:lexicon_realms/features/session/presentation/widgets/session_hud_widgets.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Hosts the Flame world and Flutter HUD overlays inside a shared 1280x720
 /// coordinate frame scaled uniformly by FittedBox (zero letterbox drift).

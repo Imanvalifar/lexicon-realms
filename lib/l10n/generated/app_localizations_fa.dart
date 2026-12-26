@@ -1551,8 +1551,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mapAstralObservatory => 'رصدخانهٔ ستارگان';
 
   @override
-  String get mapAstralObservatorySub =>
-      'ستارگان بالای رصدخانه را رمزگشایی کن';
+  String get mapAstralObservatorySub => 'ستارگان بالای رصدخانه را رمزگشایی کن';
 
   @override
   String get stageAstralObservatory1 => 'اسکلهٔ نور ستاره';

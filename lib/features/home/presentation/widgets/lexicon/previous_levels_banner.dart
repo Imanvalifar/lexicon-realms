@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
@@ -6,6 +5,7 @@ import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dar
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
 import 'package:lexicon_realms/features/srs/domain/entities/review_card.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shown in the Lexicon tab when the user's CEFR level is above A1.
 /// Displays how many previous-level words remain unlearned and lets the user

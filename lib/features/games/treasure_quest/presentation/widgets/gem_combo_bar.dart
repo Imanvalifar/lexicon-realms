@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays the 4 elemental SVG gems that ignite sequentially as the player
 /// builds a streak, unlocking bonus coin multipliers.

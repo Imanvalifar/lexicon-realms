@@ -1,6 +1,6 @@
 
 import 'package:flame/text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class GamePalette {
   static const Color nightTop = Color(0xFF0B1026);

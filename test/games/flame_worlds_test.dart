@@ -1,5 +1,4 @@
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
@@ -13,6 +12,7 @@ import 'package:lexicon_realms/features/session/domain/services/difficulty_adjus
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_fixtures.dart';
 

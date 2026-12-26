@@ -1555,7 +1555,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapAstralObservatory => 'Astral Observatory';
 
   @override
-  String get mapAstralObservatorySub => 'Decode the stars above the observatory';
+  String get mapAstralObservatorySub =>
+      'Decode the stars above the observatory';
 
   @override
   String get stageAstralObservatory1 => 'Starlight Pier';

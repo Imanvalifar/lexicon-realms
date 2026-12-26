@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum CrateRevealState { idle, correct, wrong }
 

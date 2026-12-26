@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders an `.svg` asset from `assets/images/` using [SvgPictureCache].
 class SvgAsset extends StatefulWidget {

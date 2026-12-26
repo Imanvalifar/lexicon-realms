@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The player's active customized hero with arcane circle and SVG rig.
 class HeroMage extends PositionComponent {

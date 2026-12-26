@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CategoryStats {
   const CategoryStats({
