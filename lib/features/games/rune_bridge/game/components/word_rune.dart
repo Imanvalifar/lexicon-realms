@@ -31,7 +31,9 @@ class WordRune extends PositionComponent
         fontWeight: FontWeight.w600,
       ),
     ).toTextPainter(text);
-    return (tp.width + 34).clamp(68.0, 200.0);
+    final width = (tp.width + 34).clamp(74.0, 480.0);
+    tp.dispose();
+    return width;
   }
 
   static const double tileHeight = 62;
@@ -70,8 +72,9 @@ class WordRune extends PositionComponent
       position.x += (bankOrder.isEven ? -1 : 1) * 40 * dt;
       return;
     }
-    final diff = targetPosition - position;
-    position.addScaled(diff, (dt * 18).clamp(0.0, 1.0));
+    final t = (dt * 18).clamp(0.0, 1.0);
+    position.x += (targetPosition.x - position.x) * t;
+    position.y += (targetPosition.y - position.y) * t;
   }
 
   void startFalling() {
@@ -116,6 +119,13 @@ class WordRune extends PositionComponent
         ..strokeWidth = 2
         ..color = isPlaced ? const Color(0xFF7DD3FC).withValues(alpha: 0.85) : Colors.white.withValues(alpha: 0.28),
     );
+
+    if (!isPlaced && game.guideFor(word)) {
+      canvas.drawRRect(rrect, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..color = const Color(0xFFFFED8D));
+    }
 
     // Subtle rune notch on left
     canvas.drawCircle(

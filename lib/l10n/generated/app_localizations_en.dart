@@ -297,7 +297,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeSpellForgeInstruction =>
-      'Tap letter crystals (or type on keyboard) to spell the word. Tap a socket to remove it.';
+      'Tap or trace letters. Tap a slot to undo. A clean word earns +35.';
 
   @override
   String get modeRuneBridge => 'Rune Bridge';
@@ -308,7 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeRuneBridgeInstruction =>
-      'Tap runes in order to form the sentence. Tap a placed rune to return it.';
+      'Tap or trace words in order. Undo by tapping a rune. Clean bridge +35.';
 
   @override
   String get modeBossBattle => 'Boss Battle';
@@ -319,7 +319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeBossBattleInstruction =>
-      'Choose the correct answer before the turn timer runs out. Hints remove wrong runes.';
+      'Tap the star when the ring turns gold, then answer for +50.';
 
   @override
   String modeTaglineLine(String mode, String tagline) {

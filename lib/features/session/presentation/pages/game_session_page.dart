@@ -16,6 +16,8 @@ import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.
 import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
+import 'package:lexicon_realms/features/games/shared/round_memory.dart';
+import 'package:lexicon_realms/features/games/shared/tile_trace.dart';
 import 'package:lexicon_realms/features/games/sky_hop/presentation/widgets/sky_hop_board.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
@@ -58,6 +60,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   bool _navigatedToResult = false;
   bool _pauseDialogOpen = false;
   GameLayout? _layout;
+  final _memory = RoundMemory();
 
   @override
   void initState() {
@@ -110,6 +113,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          memory: _memory,
           worldMode: worldMode,
           playerProfile: profile,
         );
@@ -122,6 +126,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          memory: _memory,
           worldMode: worldMode,
           playerProfile: profile,
         );
@@ -134,6 +139,7 @@ class _GameSessionPageState extends State<GameSessionPage>
           speechService: _speechService,
           l10n: l10n,
           layout: layout,
+          memory: _memory,
           worldMode: worldMode,
           playerProfile: profile,
         );
@@ -488,7 +494,15 @@ class _GameSessionPageState extends State<GameSessionPage>
                             playerProfile: playerProfile,
                           )
                         : (_game != null
-                              ? GameWidget<FlameGame>(game: _game!)
+                              ? TileTrace(
+                                  key: ValueKey(_game),
+                                  layout: _layout!,
+                                  hit: (a, b) {
+                                    _spellForge?.trace(a, b);
+                                    _runeBridge?.trace(a, b);
+                                  },
+                                  child: GameWidget<FlameGame>(game: _game!),
+                                )
                               : const ColoredBox(color: AppColors.bgDeep)),
                   ),
                   // HUD overlays stay inside the safe area.

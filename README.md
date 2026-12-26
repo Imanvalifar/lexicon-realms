@@ -57,9 +57,9 @@ The campaign mixes three Flutter playfields with three Flame worlds.
 | **Orchard Rush** | Pick the matching fruit by swiping or tapping. Collect a star first for 40 bonus points. Kids get a second try. |
 | **Sky Hop** | Pop the matching balloon in the gold band for 30 extra points. Kids get slower flights and a wider window. |
 | **Treasure Quest** | Lead your character through gems to the matching chest. Backtrack to undo, or tap a chest directly. Adults navigate rocks. |
-| **Spell Forge** | Assemble a word from letter crystals. |
-| **Rune Bridge** | Arrange runes to build a sentence. |
-| **Boss Battle** | Answer questions to advance the encounter with your equipped character. |
+| **Spell Forge** | Tap, trace or type a word. Finish without hints or undo for 35 extra points. |
+| **Rune Bridge** | Tap or trace words to build a sentence. A clean crossing earns 35 extra points. Kids get a cue after a slip. |
+| **Boss Battle** | Tap the star when its ring turns gold, then answer correctly for 50 extra points. Adults have one attempt. In the kids’ world, the timer offers help. |
 
 **Smart SRS Review Dojo** pulls due cards from `SrsCubit` and lets the learner review them in Orchard Rush, Spell Forge, or Boss Battle mode, with priority sampling of overdue words.
 

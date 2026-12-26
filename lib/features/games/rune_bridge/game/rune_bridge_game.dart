@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -31,7 +32,9 @@ class RuneBridgeGame extends FlameGame {
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
     PlayerProfile? playerProfile,
-  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+    RoundMemory? memory,
+  }) : memory = memory ?? RoundMemory(),
+       playerProfile = playerProfile ?? PlayerProfile.initial(),
        layout = layout ?? GameLayout.landscape(),
        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
        super(
@@ -48,6 +51,7 @@ class RuneBridgeGame extends FlameGame {
   final GameLayout layout;
   final WorldMode worldMode;
   final PlayerProfile playerProfile;
+  final RoundMemory memory;
 
   late final ParticlePoolComponent particles;
   late final HeroRunner hero;
@@ -59,7 +63,32 @@ class RuneBridgeGame extends FlameGame {
   final List<double> _slotWidths = [];
 
   int _loadedIndex = -1;
+  bool _submitted = false;
   bool bridgeConfirmed = false;
+  List<String> _tokens = const [];
+  List<String> get placedWords => [for (final r in _placed.whereType<WordRune>()) r.word];
+  bool get _active => !_submitted && _loadedIndex == sessionBloc.state.currentIndex &&
+      sessionBloc.state.phase == SessionPhase.playing;
+
+  bool guideFor(String word) => memory.guide && _active &&
+      memory.picks.length < _tokens.length &&
+      word.toLowerCase() == _tokens[memory.picks.length].toLowerCase();
+
+  void trace(Offset from, Offset to) {
+    if (!_active) return;
+    for (final rune in _bankRunes) {
+      if (rune.isPlaced || rune.falling) continue;
+      final bounds = Rect.fromCenter(
+        center: Offset(rune.position.x, rune.position.y),
+        width: rune.size.x * rune.scale.x * 0.9,
+        height: rune.size.y * rune.scale.y * 0.86,
+      );
+      if (!bounds.contains(from) && bounds.contains(to)) {
+        onRuneTapped(rune);
+        return;
+      }
+    }
+  }
   double _time = 0;
 
   /// World Y of the bridge deck, derived from the responsive layout.
@@ -96,6 +125,7 @@ class RuneBridgeGame extends FlameGame {
 
   @override
   void update(double dt) {
+    if (sessionBloc.state.phase == SessionPhase.paused) return;
     super.update(dt);
     _time += dt;
 
@@ -139,16 +169,18 @@ class RuneBridgeGame extends FlameGame {
   void _setupChallenge(Challenge? challenge) {
     _clearRunes();
     _loadedIndex = sessionBloc.state.currentIndex;
+    memory.begin(_loadedIndex);
+    _submitted = false;
     bridgeConfirmed = false;
     hero.isWalking = false;
     hero.position = Vector2(heroStartX, bridgeY + 40);
     if (challenge == null) return;
 
-    final tokens = challenge.correctAnswer.split(' ');
+    final tokens = _tokens = challenge.correctAnswer.split(' ');
     final count = tokens.length;
     if (count == 0) return;
 
-    final fontSize = count >= 11 ? 17.0 : (count >= 9 ? 20.0 : 23.0);
+    final fontSize = layout.isPortrait ? 29.0 : 26.0;
     final baseWidths = [
       for (final t in tokens) WordRune.measureTileWidth(t, fontSize),
     ];
@@ -191,18 +223,28 @@ class RuneBridgeGame extends FlameGame {
       w.targetPosition.setFrom(w.bankHome);
       w.scale.setAll(w.bankScale);
       _bankRunes.add(w);
+      final slot = memory.picks.indexOf(w.bankOrder);
+      if (slot >= 0) {
+        w.isPlaced = true;
+        _placed[slot] = w;
+        w.position.setFrom(_slotCenters[slot]);
+        w.targetPosition.setFrom(w.position);
+        w.scale.setAll(math.min(1.0, _slotWidths[slot] /
+            WordRune.measureTileWidth(w.word, w.fontSize)));
+      }
       unawaited(Future<void>.value(world.add(w)));
     }
   }
 
   void _layoutBank(List<WordRune> runes, double fontSize) {
     final n = runes.length;
-    final twoRows = n > 6;
-    final firstRowCount = twoRows ? (n / 2).ceil() : n;
+    final rowCount = (n / (layout.isPortrait ? 3 : 6)).ceil().clamp(1, 4);
     final rows = <List<WordRune>>[
-      runes.take(firstRowCount).toList(),
-      if (twoRows) runes.skip(firstRowCount).toList(),
+      for (var r = 0; r < rowCount; r++)
+        runes.sublist(n * r ~/ rowCount, n * (r + 1) ~/ rowCount),
     ];
+    final bankTop = bridgeY + 68;
+    final rowHeight = math.max(1.0, size.y - layout.bottomInset - 10 - bankTop) / rowCount;
     const gap = 12.0;
     for (var r = 0; r < rows.length; r++) {
       final row = rows[r];
@@ -212,15 +254,12 @@ class RuneBridgeGame extends FlameGame {
       final naturalTotal =
           naturalWidths.fold<double>(0, (a, b) => a + b) +
           gap * (row.length - 1);
-      final maxBankWidth = size.x - 120;
-      final s = naturalTotal > maxBankWidth ? maxBankWidth / naturalTotal : 1.0;
+      final maxBankWidth = layout.contentWidth;
+      final s = math.min(math.min(rowHeight / 78, layout.isPortrait ? 1.36 : 1.20),
+          maxBankWidth / math.max(1.0, naturalTotal));
       final scaledTotal = naturalTotal * s;
       var cursorX = (size.x - scaledTotal) / 2;
-      final bankTop = bridgeY + 120;
-      final bankSpan = math.max(180.0, size.y - bankTop - 90);
-      final rowY = rows.length == 1
-          ? bankTop + bankSpan * 0.5
-          : bankTop + bankSpan * (r == 0 ? 0.28 : 0.72);
+      final rowY = bankTop + rowHeight * (r + 0.5);
       for (var i = 0; i < row.length; i++) {
         final effW = naturalWidths[i] * s;
         row[i].bankHome = Vector2(cursorX + effW / 2, rowY);
@@ -241,20 +280,25 @@ class RuneBridgeGame extends FlameGame {
   }
 
   void onRuneTapped(WordRune rune) {
-    if (sessionBloc.state.phase != SessionPhase.playing ||
+    if (!_active ||
         bridgeConfirmed ||
         rune.falling) {
       return;
     }
-    audioService.playSfx(SoundEffect.bridge, volume: 0.65);
+
 
     if (!rune.isPlaced) {
       final emptyIndex = _placed.indexOf(null);
       if (emptyIndex < 0) return;
+      if (!memory.accept(children: worldMode.isChildren,
+          matches: rune.word.toLowerCase() == _tokens[emptyIndex].toLowerCase())) {
+        audioService.playSfx(SoundEffect.tap);
+        return;
+      }
       rune.isPlaced = true;
       _placed[emptyIndex] = rune;
       final naturalW = WordRune.measureTileWidth(rune.word, rune.fontSize);
-      final slotScale = (_slotWidths[emptyIndex] / naturalW).clamp(0.5, 1.0);
+      final slotScale = (_slotWidths[emptyIndex] / naturalW).clamp(0.05, 1.0);
       rune.scale.setAll(slotScale);
       rune.targetPosition.setFrom(_slotCenters[emptyIndex]);
       particles.burst(
@@ -264,6 +308,8 @@ class RuneBridgeGame extends FlameGame {
         speed: 140,
       );
     } else {
+      memory.clean = false;
+      memory.guide = false;
       final idx = _placed.indexOf(rune);
       if (idx >= 0) _placed[idx] = null;
       rune.isPlaced = false;
@@ -271,6 +317,7 @@ class RuneBridgeGame extends FlameGame {
       rune.targetPosition.setFrom(rune.bankHome);
     }
 
+    audioService.playSfx(SoundEffect.bridge, volume: 0.65);
     _compactPlaced();
 
     if (!_placed.contains(null) && _placed.length == challengeWordCount) {
@@ -283,6 +330,9 @@ class RuneBridgeGame extends FlameGame {
 
   void _compactPlaced() {
     final nonNull = _placed.whereType<WordRune>().toList();
+    memory.picks
+      ..clear()
+      ..addAll(nonNull.map((r) => r.bankOrder));
     _placed
       ..clear()
       ..addAll(nonNull)
@@ -293,7 +343,7 @@ class RuneBridgeGame extends FlameGame {
         nonNull[i].word,
         nonNull[i].fontSize,
       );
-      final slotScale = (_slotWidths[i] / naturalW).clamp(0.55, 1.0);
+      final slotScale = (_slotWidths[i] / naturalW).clamp(0.05, 1.0);
       nonNull[i].scale.setAll(slotScale);
     }
   }
@@ -301,6 +351,7 @@ class RuneBridgeGame extends FlameGame {
   void _evaluateBridge() {
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null) return;
+    _submitted = true;
     final built = _placed.map((r) => r!.word).join(' ');
     final isCorrect =
         built.toLowerCase() == challenge.correctAnswer.toLowerCase();
@@ -322,12 +373,17 @@ class RuneBridgeGame extends FlameGame {
       world.add(
         FloatingLabel(
           position: Vector2(size.x / 2, bridgeY - 80),
-          text: _l10n.floatPerfectBridge(sessionBloc.state.multiplier * 100),
+          text: _l10n.floatPerfectBridge(sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0)),
           color: GamePalette.gold,
           fontSize: 34,
         ),
       );
-      sessionBloc.add(const AnswerSubmitted(isCorrect: true));
+      sessionBloc.add(AnswerSubmitted(
+        isCorrect: true,
+        challengeIndex: _loadedIndex,
+        userAnswer: built,
+        bonusPoints: memory.clean ? 35 : 0,
+      ));
     } else {
       audioService.playSfx(SoundEffect.wrong, volume: 0.85);
       for (final r in _placed.whereType<WordRune>()) {
@@ -347,12 +403,16 @@ class RuneBridgeGame extends FlameGame {
           fontSize: 32,
         ),
       );
-      sessionBloc.add(const AnswerSubmitted(isCorrect: false));
+      sessionBloc.add(AnswerSubmitted(
+        isCorrect: false,
+        challengeIndex: _loadedIndex,
+        userAnswer: built,
+      ));
     }
   }
 
   void clearAllPlaced() {
-    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) {
+    if (!_active || bridgeConfirmed) {
       return;
     }
     for (final r in _placed.whereType<WordRune>()) {
@@ -363,11 +423,14 @@ class RuneBridgeGame extends FlameGame {
     for (var i = 0; i < _placed.length; i++) {
       _placed[i] = null;
     }
+    memory.picks.clear();
+    memory.clean = false;
+    memory.guide = false;
     audioService.playSfx(SoundEffect.tap);
   }
 
   void useHint() {
-    if (sessionBloc.state.phase != SessionPhase.playing || bridgeConfirmed) {
+    if (!_active || bridgeConfirmed) {
       return;
     }
     final target =
@@ -388,6 +451,7 @@ class RuneBridgeGame extends FlameGame {
           if (!r.isPlaced &&
               !r.falling &&
               r.word.toLowerCase() == target[i].toLowerCase()) {
+            memory.clean = false;
             sessionBloc.add(const HintUsed());
             onRuneTapped(r);
             return;

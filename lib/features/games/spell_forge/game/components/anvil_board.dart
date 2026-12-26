@@ -46,7 +46,7 @@ class AnvilBoard extends PositionComponent with TapCallbacks, HasGameReference<S
       final c = slots[i];
       // Convert game-space slot center into this component's local space
       final rel = c - position;
-      if ((local.x - rel.x).abs() < 46 && (local.y - rel.y).abs() < 52) {
+      if ((local.x - rel.x).abs() <= game.slotWidth * 0.5 + 2 && (local.y - rel.y).abs() < 52) {
         game.onSocketTapped(i);
         return;
       }
@@ -149,7 +149,7 @@ class AnvilBoard extends PositionComponent with TapCallbacks, HasGameReference<S
     }
 
     // Compact SVG anvil emblem tucked cleanly under the slab above the crystal pool.
-    if (centers.isNotEmpty) {
+    if (centers.isNotEmpty && game.showAnvil) {
       final midX = (centers.first.x + centers.last.x) / 2;
       final topY = centers.first.y + slotH * 0.72 + 4;
       if (_anvilSvg.isLoaded) {

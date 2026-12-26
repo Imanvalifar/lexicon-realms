@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
@@ -94,76 +96,83 @@ void main() {
         }
       }
 
-      for (final mode in [
-        GameMode.bossBattle,
-        GameMode.orchardRush,
-        GameMode.runeBridge,
-        GameMode.spellForge,
-        GameMode.skyHop,
-        GameMode.treasureQuest,
-      ]) {
-        final config = SessionConfig(
-          title: 'Preview Quest',
-          mode: mode,
-          goalCount: 3,
-          maxHearts: 4,
-          cefrLevels: const ['A1', 'A2'],
-          categories: const [],
-          rewardXp: 100,
-          rewardCoins: 50,
-          bossName: null,
-          seed: 14,
-        );
-        await tester.runAsync(() async {
-          await tester.pumpWidget(
-            MaterialApp(
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: MultiBlocProvider(
-                providers: [
-                  BlocProvider<SettingsCubit>.value(value: sl<SettingsCubit>()),
-                  BlocProvider<ProgressionBloc>.value(value: progression),
-                  BlocProvider<CurriculumCubit>.value(value: curriculum),
-                  BlocProvider<SrsCubit>.value(value: srs),
-                ],
-                child: GameSessionPage(config: config),
-              ),
-            ),
-          );
-        });
-        for (var attempt = 0; attempt < 16; attempt++) {
-          await tester.runAsync(
-            () async => Future<void>.delayed(const Duration(milliseconds: 160)),
-          );
-          await pumpFrames(4);
-          if (find.byType(SessionTopBar).evaluate().isNotEmpty) break;
-        }
-        await pumpFrames(34);
-        expect(
-          tester.takeException(),
-          isNull,
-          reason: 'Mode $mode threw an error',
-        );
-        // Hero appears in HUD bust and/or in-board figure.
-        expect(
-          find.byType(HeroBustAvatar).evaluate().isNotEmpty ||
-              find.byType(CompanionFigure).evaluate().isNotEmpty,
-          isTrue,
-          reason: 'Hero missing from $mode',
-        );
-        if (mode == GameMode.bossBattle) {
-          expect(find.textContaining('Blackened Plate Suit'), findsOneWidget);
-          expect(find.textContaining('IRON DARK KNIGHT'), findsOneWidget);
-        }
-        for (final viewport in const [
-          Size(844, 390), Size(568, 320), Size(320, 568),
+      for (final world in WorldMode.values) {
+        await tester.runAsync(() => sl<SettingsCubit>().selectWorld(world));
+        for (final mode in [
+          GameMode.bossBattle,
+          GameMode.orchardRush,
+          GameMode.runeBridge,
+          GameMode.spellForge,
+          GameMode.skyHop,
+          GameMode.treasureQuest,
         ]) {
-          tester.view.physicalSize = viewport;
-          await pumpFrames(4);
-          expect(tester.takeException(), isNull, reason: '$mode at $viewport');
+          final config = SessionConfig(
+            title: 'Preview Quest',
+            mode: mode,
+            goalCount: 3,
+            maxHearts: 4,
+            cefrLevels: const ['A1', 'A2'],
+            categories: const [],
+            rewardXp: 100,
+            rewardCoins: 50,
+            bossName: null,
+            seed: 14,
+          );
+          await tester.runAsync(() async {
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: ThemeData(extensions: [
+                  WorldPalette.of(world, isDark: world.isAdult),
+                ]),
+                locale: Locale(world.isChildren ? 'fa' : 'en'),
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: MultiBlocProvider(
+                  providers: [
+                    BlocProvider<SettingsCubit>.value(value: sl<SettingsCubit>()),
+                    BlocProvider<ProgressionBloc>.value(value: progression),
+                    BlocProvider<CurriculumCubit>.value(value: curriculum),
+                    BlocProvider<SrsCubit>.value(value: srs),
+                  ],
+                  child: GameSessionPage(config: config),
+                ),
+              ),
+            );
+          });
+          for (var attempt = 0; attempt < 16; attempt++) {
+            await tester.runAsync(
+              () async => Future<void>.delayed(const Duration(milliseconds: 160)),
+            );
+            await pumpFrames(4);
+            if (find.byType(SessionTopBar).evaluate().isNotEmpty) break;
+          }
+          await pumpFrames(34);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'Mode $mode threw an error',
+          );
+          // Hero appears in HUD bust and/or in-board figure.
+          expect(
+            find.byType(HeroBustAvatar).evaluate().isNotEmpty ||
+                find.byType(CompanionFigure).evaluate().isNotEmpty,
+            isTrue,
+            reason: 'Hero missing from $mode',
+          );
+          if (mode == GameMode.bossBattle && world.isAdult) {
+            expect(find.textContaining('Blackened Plate Suit'), findsOneWidget);
+            expect(find.textContaining('IRON DARK KNIGHT'), findsOneWidget);
+          }
+          for (final viewport in const [
+            Size(844, 390), Size(568, 320), Size(320, 568),
+          ]) {
+            tester.view.physicalSize = viewport;
+            await pumpFrames(4);
+            expect(tester.takeException(), isNull, reason: '$mode at $viewport');
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+          tester.view.physicalSize = const Size(390, 844);
         }
-        await tester.pumpWidget(const SizedBox.shrink());
-        tester.view.physicalSize = const Size(390, 844);
       }
 
       await sl.reset();

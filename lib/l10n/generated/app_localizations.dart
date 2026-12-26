@@ -578,7 +578,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeSpellForgeInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Tap letter crystals (or type on keyboard) to spell the word. Tap a socket to remove it.'**
+  /// **'Tap or trace letters. Tap a slot to undo. A clean word earns +35.'**
   String get modeSpellForgeInstruction;
 
   /// No description provided for @modeRuneBridge.
@@ -596,7 +596,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeRuneBridgeInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Tap runes in order to form the sentence. Tap a placed rune to return it.'**
+  /// **'Tap or trace words in order. Undo by tapping a rune. Clean bridge +35.'**
   String get modeRuneBridgeInstruction;
 
   /// No description provided for @modeBossBattle.
@@ -614,7 +614,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeBossBattleInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Choose the correct answer before the turn timer runs out. Hints remove wrong runes.'**
+  /// **'Tap the star when the ring turns gold, then answer for +50.'**
   String get modeBossBattleInstruction;
 
   /// No description provided for @modeTaglineLine.

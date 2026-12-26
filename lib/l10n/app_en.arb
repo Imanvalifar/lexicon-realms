@@ -254,13 +254,13 @@
   "modeOrchardRushInstruction": "Swipe or tap the matching fruit. Collect the star first for bonus points.",
   "modeSpellForge": "Spell Forge",
   "modeSpellForgeTagline": "Tap letter crystals to forge the hidden word",
-  "modeSpellForgeInstruction": "Tap letter crystals (or type on keyboard) to spell the word. Tap a socket to remove it.",
+  "modeSpellForgeInstruction": "Tap or trace letters. Tap a slot to undo. A clean word earns +35.",
   "modeRuneBridge": "Rune Bridge",
   "modeRuneBridgeTagline": "Arrange word runes to build a grammar bridge",
-  "modeRuneBridgeInstruction": "Tap runes in order to form the sentence. Tap a placed rune to return it.",
+  "modeRuneBridgeInstruction": "Tap or trace words in order. Undo by tapping a rune. Clean bridge +35.",
   "modeBossBattle": "Boss Battle",
   "modeBossBattleTagline": "Cast English spells to vanquish the boss",
-  "modeBossBattleInstruction": "Choose the correct answer before the turn timer runs out. Hints remove wrong runes.",
+  "modeBossBattleInstruction": "Tap the star when the ring turns gold, then answer for +50.",
   "modeTaglineLine": "{mode} — {tagline}",
   "@modeTaglineLine": {
     "placeholders": {

@@ -1,9 +1,11 @@
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
+import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
@@ -140,6 +142,57 @@ void main() {
     await tearDownGame(tester, bloc);
   });
 
+  testWidgets('Rebuilding with portrait camera keeps a partial word and its bonus',
+      (tester) async {
+    final bloc = makeBloc(GameMode.spellForge);
+    final first = SpellForgeGame(
+      sessionBloc: bloc, audioService: FakeAudioService(), speechService: FakeSpeechService(),
+    );
+    await mountAndStart(tester, bloc, first);
+    final answer = bloc.state.currentChallenge!.correctAnswer;
+    first.typeLetterFromKeyboard(answer[0]);
+    expect(first.currentLetters, [answer[0]]);
+    tester.view.physicalSize = const Size(390, 844);
+    final second = SpellForgeGame(
+      sessionBloc: bloc, audioService: FakeAudioService(), speechService: FakeSpeechService(),
+      layout: GameLayout.fromViewport(const Size(390, 844), hudTopDp: 260),
+      memory: first.memory,
+    );
+    await tester.pumpWidget(MaterialApp(home: GameWidget<FlameGame>(game: second)));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 30));
+    }
+    expect(second.currentLetters, first.currentLetters);
+    for (final letter in answer.substring(1).split('')) {
+      second.typeLetterFromKeyboard(letter);
+    }
+    await tester.pump();
+    expect(bloc.state.score, 135);
+    await tearDownGame(tester, bloc);
+  });
+
+  testWidgets('Children get help on timeout, and a hint never eliminates the answer',
+      (tester) async {
+    final bloc = makeBloc(GameMode.bossBattle);
+    final game = BossBattleGame(
+      sessionBloc: bloc, audioService: FakeAudioService(), speechService: FakeSpeechService(),
+      worldMode: WorldMode.children,
+    );
+    await mountAndStart(tester, bloc, game);
+    for (var i = 0; i < 330; i++) {
+      game.update(0.1);
+    }
+    await tester.pump();
+    expect(bloc.state.hearts, 4);
+    expect(bloc.state.hintsUsed, 1);
+    expect(game.memory.hidden, isNotEmpty);
+    final q = bloc.state.currentChallenge!;
+    game.onOptionPressed(q.options.indexOf(q.correctAnswer));
+    await tester.pump();
+    expect(bloc.state.correctCount, 1);
+    await tearDownGame(tester, bloc);
+  });
+
   testWidgets('BossBattleGame mounts, resolves spell options and timer, renders cleanly',
       (tester) async {
     final bloc = makeBloc(GameMode.bossBattle);
@@ -150,6 +203,14 @@ void main() {
     );
     await mountAndStart(tester, bloc, game);
 
+    final time = game.turnSecondsLeft;
+    bloc.add(const PauseRequested());
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(game.turnSecondsLeft, time);
+    bloc.add(const ResumeRequested());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
     game.onOptionPressed(0);
     for (var i = 0; i < 25; i++) {
       await tester.pump(const Duration(milliseconds: 60));

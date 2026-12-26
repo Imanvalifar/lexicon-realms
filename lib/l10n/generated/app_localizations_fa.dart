@@ -298,7 +298,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get modeSpellForgeInstruction =>
-      'بلورهای حرف را لمس کنید (یا روی صفحه‌کلید تایپ کنید) تا واژه را بنویسید. برای حذف، جایگاه را لمس کنید.';
+      'حروف را لمس کنید یا روی آن‌ها بکشید. واژهٔ بدون اشتباه ۳۵ امتیاز بیشتر دارد.';
 
   @override
   String get modeRuneBridge => 'پل رون‌ها';
@@ -309,7 +309,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get modeRuneBridgeInstruction =>
-      'رون‌ها را به ترتیب لمس کنید تا جمله شکل بگیرد. برای بازگرداندن، رون جای‌گرفته را لمس کنید.';
+      'واژه‌ها را به ترتیب لمس کنید یا روی آن‌ها بکشید. پل بدون اشتباه ۳۵ امتیاز بیشتر دارد.';
 
   @override
   String get modeBossBattle => 'نبرد با رئیس';
@@ -319,7 +319,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get modeBossBattleInstruction =>
-      'پیش از پایان زمان، پاسخ درست را انتخاب کنید. راهنما گزینه‌های نادرست را حذف می‌کند.';
+      'وقتی حلقه طلایی شد ستاره را لمس کنید و با پاسخ درست ۵۰ امتیاز بیشتر بگیرید.';
 
   @override
   String modeTaglineLine(String mode, String tagline) {

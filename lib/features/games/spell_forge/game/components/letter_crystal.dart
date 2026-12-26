@@ -93,6 +93,13 @@ class LetterCrystal extends PositionComponent
       ..lineTo(w * 0.04, h * 0.42)
       ..close();
 
+    if (game.guideFor(char)) {
+      canvas.drawCircle(center, w * 0.52, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..color = const Color(0xFFFFED8D));
+    }
+
     // Glow behind gem
     canvas.drawCircle(center, w * 0.56, Paint()..color = crystalColor.withValues(alpha: 0.2 * alpha));
 

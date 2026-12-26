@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
+import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
@@ -12,6 +13,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -32,7 +34,9 @@ class BossBattleGame extends FlameGame {
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
     PlayerProfile? playerProfile,
-  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+    RoundMemory? memory,
+  }) : memory = memory ?? RoundMemory(),
+       playerProfile = playerProfile ?? PlayerProfile.initial(),
        layout = layout ?? GameLayout.landscape(),
        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
        super(
@@ -49,14 +53,19 @@ class BossBattleGame extends FlameGame {
   final GameLayout layout;
   final WorldMode worldMode;
   final PlayerProfile playerProfile;
+  final RoundMemory memory;
 
-  /// World Y of the arena floor where hero and boss stand, cleanly below HUD
-  /// and above the 2x2 answer grid.
-  double get arenaFloorY {
-    final answerTop = size.y - (layout.isPortrait ? 216.0 : 206.0);
-    final mid = layout.hudBottomY + (answerTop - layout.hudBottomY) * 0.86;
-    return mid.clamp(layout.hudBottomY + 130.0, answerTop - 16.0);
-  }
+  // The HUD, buttons and actors share one budget, even in a short window.
+  double get _room => math.max(1.0, size.y - layout.bottomInset - layout.hudBottomY);
+  bool get _singleRow => layout.isLandscape && layout.contentWidth > 900 && _room < 470;
+  double get _buttonH => math.min(_singleRow ? 102.0 : 90.0,
+      _room * (_singleRow ? 0.30 : 0.20));
+  double get _answerTop => size.y - layout.bottomInset - 14 -
+      (_singleRow ? _buttonH : _buttonH * 2 + 12);
+  double get arenaFloorY => layout.hudBottomY +
+      math.max(1.0, _answerTop - layout.hudBottomY - 20) * 0.92;
+  double get _actorScale =>
+      ((arenaFloorY - layout.hudBottomY - 26) / 265).clamp(0.1, 1.0);
 
   double get heroX => layout.isPortrait ? size.x * 0.24 : size.x * 0.16;
   double get bossX => layout.isPortrait ? size.x * 0.76 : size.x * 0.84;
@@ -70,14 +79,35 @@ class BossBattleGame extends FlameGame {
   final List<GlowButton> _buttons = [];
   final List<_SpellBolt> _bolts = [];
 
+  final _random = math.Random();
   int _loadedIndex = -1;
+  bool get _active => sessionBloc.state.phase == SessionPhase.playing &&
+      sessionBloc.state.currentIndex == _loadedIndex && !_roundResolved;
+
+  double get pulse => (math.cos(memory.rhythm * math.pi * 2) + 1) * 0.5;
+  bool get inWindow => pulse >= (worldMode.isChildren ? 0.50 : 0.85);
+  int get focusBonus => memory.charged == true && memory.hidden.isEmpty ? 50 : 0;
+
+  void focusStar() {
+    if (!_active || memory.charged != null || memory.hidden.isNotEmpty) return;
+    if (inWindow) {
+      memory.charged = true;
+      audioService.playSfx(SoundEffect.coin);
+      particles.burst(Vector2(size.x / 2, (arenaFloorY + layout.hudBottomY) / 2),
+          color: GamePalette.gold, count: 18, speed: 160);
+    } else {
+      if (!worldMode.isChildren) memory.charged = false;
+      audioService.playSfx(SoundEffect.tap);
+    }
+  }
+
   bool _roundResolved = false;
   double _turnTimeLeft = 30;
   double _turnTimeTotal = 30;
   double _screenShake = 0;
 
   void triggerScreenShake([double strength = 0.45]) {
-    _screenShake = math.max(_screenShake, strength);
+    if (!worldMode.isChildren) _screenShake = math.max(_screenShake, strength);
   }
 
   double get turnSecondsLeft => _turnTimeLeft.clamp(0.0, _turnTimeTotal);
@@ -112,11 +142,14 @@ class BossBattleGame extends FlameGame {
       stageId: sessionBloc.state.config.stageId,
     )
       ..position = Vector2(bossX, actorY);
-    await world.addAll([particles, _boltLayer, hero, boss]);
+    hero.scale.setAll(_actorScale);
+    boss.scale.setAll(_actorScale);
+    await world.addAll([particles, _boltLayer, hero, boss, _FocusStar(this)]);
   }
 
   @override
   void update(double dt) {
+    if (sessionBloc.state.phase == SessionPhase.paused) return;
     super.update(dt);
 
     if (_screenShake > 0) {
@@ -126,31 +159,37 @@ class BossBattleGame extends FlameGame {
         math.sin(_screenShake * 70) * mag,
         math.cos(_screenShake * 55) * mag * 0.6,
       );
-    } else if (camera.viewfinder.position != Vector2.zero()) {
-      camera.viewfinder.position = Vector2.zero();
+    } else if (camera.viewfinder.position.length2 > 0) {
+      camera.viewfinder.position.setZero();
     }
 
     final state = sessionBloc.state;
     boss.hpRatio = state.bossHpRatio;
 
-    // Sync button enabled state with phase
-    final canInteract = state.phase == SessionPhase.playing && !_roundResolved;
-    for (final b in _buttons) {
-      if (!canInteract) b.enabled = false;
+    if (state.phase == SessionPhase.playing && _loadedIndex != state.currentIndex) {
+      _setupQuestion(state.currentChallenge);
+    }
+    for (var i = 0; i < _buttons.length; i++) {
+      _buttons[i].enabled = _active && !memory.hidden.contains(i);
+    }
+    if (_active) {
+      final period = worldMode.isChildren ? 4.0 : (boss.hpRatio < 0.5 ? 1.55 : 2.2);
+      memory.rhythm = (memory.rhythm + dt / period) % 1;
+      if (_turnTimeLeft > 0) {
+        _turnTimeLeft = math.max(0.0, _turnTimeLeft - dt);
+        memory.seconds = _turnTimeLeft;
+        if (_turnTimeLeft == 0) {
+          if (worldMode.isChildren) {
+            useHint();
+          } else {
+            _resolveAnswer('', timedOut: true);
+          }
+        }
+      }
     }
 
-    if (state.phase == SessionPhase.playing) {
-      if (_loadedIndex != state.currentIndex) {
-        _setupQuestion(state.currentChallenge);
-      }
-      _turnTimeLeft -= dt;
-      if (_turnTimeLeft <= 0 && !_roundResolved) {
-        _resolveAnswer('', timedOut: true);
-      }
-    }
-
-    // Advance projectiles
-    for (final bolt in List<_SpellBolt>.of(_bolts)) {
+    for (var i = _bolts.length - 1; i >= 0; i--) {
+      final bolt = _bolts[i];
       bolt.elapsed += dt;
       final t = (bolt.elapsed / bolt.duration).clamp(0.0, 1.0);
       final curved = Curves.easeInQuad.transform(t);
@@ -159,7 +198,7 @@ class BossBattleGame extends FlameGame {
           (bolt.end - bolt.start) * curved +
           Vector2(0, math.sin(t * math.pi) * bolt.arcHeight);
       // Trail particles
-      if (math.Random().nextDouble() < 0.6) {
+      if (_random.nextDouble() < 0.6) {
         particles.burst(
           bolt.current,
           color: bolt.color,
@@ -169,7 +208,7 @@ class BossBattleGame extends FlameGame {
         );
       }
       if (t >= 1.0) {
-        _bolts.remove(bolt);
+        _bolts.removeAt(i);
         bolt.onArrive();
       }
     }
@@ -181,46 +220,39 @@ class BossBattleGame extends FlameGame {
     }
     _buttons.clear();
     _loadedIndex = sessionBloc.state.currentIndex;
+    memory.begin(_loadedIndex);
     _roundResolved = false;
     _turnTimeTotal = sessionBloc.state.difficulty.turnSeconds.toDouble();
-    _turnTimeLeft = _turnTimeTotal;
+    _turnTimeLeft = memory.seconds ?? _turnTimeTotal;
     if (challenge == null) return;
 
     final options = challenge.options.take(4).toList();
-    final fontSize =
-        challenge.kind == ChallengeKind.cloze &&
-            options.any((o) => o.length > 18)
-        ? (layout.isPortrait ? 18.0 : 20.0)
-        : (layout.isPortrait ? 20.0 : 24.0);
-    final w = size.x;
-    final h = size.y;
-    final gap = layout.isPortrait ? 16.0 : 40.0;
-    final sidePad = layout.isPortrait ? 24.0 : 140.0;
-    final btnW = (w - sidePad * 2 - gap) / 2;
-    final btnH = layout.isPortrait ? 78.0 : 72.0;
-    const rowGap = 14.0;
-    final bottomPad = layout.bottomInset + 22.0;
-    final row0Y = h - bottomPad - btnH * 2 - rowGap;
-    final row1Y = h - bottomPad - btnH;
-    final positions = [
-      Vector2(sidePad, row0Y),
-      Vector2(sidePad + btnW + gap, row0Y),
-      Vector2(sidePad, row1Y),
-      Vector2(sidePad + btnW + gap, row1Y),
-    ];
+    if (options.isNotEmpty && !options.contains(challenge.correctAnswer)) {
+      options.last = challenge.correctAnswer;
+    }
+    final long = options.any((o) => o.length > 18);
+    final fontSize = long ? 22.0 : 29.0;
+    final columns = _singleRow ? math.max(1, options.length) : 2;
+    const gap = 14.0;
+    final btnW = (layout.contentWidth - gap * (columns - 1)) / columns;
+    final btnH = _buttonH;
     for (var i = 0; i < options.length && i < 4; i++) {
       final opt = options[i];
       final btn = GlowButton(
-        position: positions[i].clone(),
+        position: Vector2(
+          layout.padX + i % columns * (btnW + gap),
+          _answerTop + (i ~/ columns) * (btnH + 12),
+        ),
         size: Vector2(btnW, btnH),
         label: opt,
         fontSize: fontSize,
-        color: const Color(0xFF2E1065),
+        color: worldMode.isChildren ? const Color(0xFF247982) : const Color(0xFF2E1065),
         borderRadius: 20,
         onPressed: () {
           if (i < _buttons.length) onOptionPressed(i);
         },
       );
+      btn.enabled = !memory.hidden.contains(i);
       _buttons.add(btn);
       unawaited(Future<void>.value(world.add(btn)));
     }
@@ -229,9 +261,7 @@ class BossBattleGame extends FlameGame {
   void onOptionPressed(int index) {
     if (index < 0 || index >= _buttons.length) return;
     final btn = _buttons[index];
-    if (!btn.enabled ||
-        sessionBloc.state.phase != SessionPhase.playing ||
-        _roundResolved) {
+    if (!btn.enabled || !_active) {
       return;
     }
     _resolveAnswer(btn.label, pressedButton: btn);
@@ -250,6 +280,7 @@ class BossBattleGame extends FlameGame {
     }
 
     final isCorrect = !timedOut && answer == challenge.correctAnswer;
+    final charged = focusBonus > 0;
     for (final b in _buttons) {
       if (b.label == challenge.correctAnswer) {
         b.highlightCorrect = true;
@@ -257,13 +288,13 @@ class BossBattleGame extends FlameGame {
     }
     if (pressedButton != null && !isCorrect) {
       pressedButton.highlightWrong = true;
-      pressedButton.shake();
+      if (!worldMode.isChildren) pressedButton.shake();
     }
 
-    final heroOrigin = Vector2(hero.position.x + 60, hero.position.y - 150);
-    final bossOrigin = Vector2(boss.position.x - 70, boss.position.y - 170);
-    final bossTarget = Vector2(boss.position.x - 10, boss.position.y - 140);
-    final heroTarget = Vector2(hero.position.x + 10, hero.position.y - 110);
+    final heroOrigin = Vector2(hero.position.x + 60, hero.position.y - 150 * _actorScale);
+    final bossOrigin = Vector2(boss.position.x - 70, boss.position.y - 170 * _actorScale);
+    final bossTarget = Vector2(boss.position.x - 10, boss.position.y - 140 * _actorScale);
+    final heroTarget = Vector2(hero.position.x + 10, hero.position.y - 110 * _actorScale);
 
     if (isCorrect) {
       hero.cast();
@@ -273,9 +304,9 @@ class BossBattleGame extends FlameGame {
         _SpellBolt(
           start: heroOrigin,
           end: bossTarget,
-          color: GamePalette.cyan,
+          color: charged ? GamePalette.gold : GamePalette.cyan,
           secondaryColor: GamePalette.gold,
-          arcHeight: -80,
+          arcHeight: -80 * _actorScale,
           onArrive: () {
             boss.takeHit();
             triggerScreenShake(0.45);
@@ -284,12 +315,12 @@ class BossBattleGame extends FlameGame {
               bossTarget,
               color: GamePalette.gold,
               secondaryColor: GamePalette.cyan,
-              count: 52,
+              count: charged ? 52 : 30,
               speed: 460,
             );
             world.add(
               FloatingLabel(
-                position: Vector2(boss.position.x, boss.position.y - 260),
+                position: Vector2(boss.position.x, boss.position.y - 260 * _actorScale),
                 text: _l10n.floatCrit(1200 * sessionBloc.state.multiplier),
                 color: GamePalette.gold,
                 fontSize: 38,
@@ -307,7 +338,7 @@ class BossBattleGame extends FlameGame {
           end: heroTarget,
           color: GamePalette.coral,
           secondaryColor: const Color(0xFF7F1D1D),
-          arcHeight: -50,
+          arcHeight: -50 * _actorScale,
           onArrive: () {
             hero.takeDamage();
             triggerScreenShake(0.35);
@@ -320,7 +351,7 @@ class BossBattleGame extends FlameGame {
             );
             world.add(
               FloatingLabel(
-                position: Vector2(hero.position.x, hero.position.y - 210),
+                position: Vector2(hero.position.x, hero.position.y - 210 * _actorScale),
                 text: timedOut ? _l10n.floatTimeUp : _l10n.floatHeartLost,
                 color: GamePalette.coral,
                 fontSize: 32,
@@ -331,12 +362,17 @@ class BossBattleGame extends FlameGame {
       );
     }
 
-    sessionBloc.add(AnswerSubmitted(isCorrect: isCorrect));
+    sessionBloc.add(AnswerSubmitted(
+      isCorrect: isCorrect,
+      userAnswer: answer,
+      challengeIndex: _loadedIndex,
+      bonusPoints: focusBonus,
+    ));
   }
 
   /// Hint removes up to two incorrect answer runes from the board.
   void useHint() {
-    if (sessionBloc.state.phase != SessionPhase.playing || _roundResolved) {
+    if (!_active || memory.hidden.isNotEmpty) {
       return;
     }
     final challenge = sessionBloc.state.currentChallenge;
@@ -345,6 +381,7 @@ class BossBattleGame extends FlameGame {
     for (final b in _buttons) {
       if (b.enabled && b.label != challenge.correctAnswer && removed < 2) {
         b.enabled = false;
+        memory.hidden.add(_buttons.indexOf(b));
         particles.burst(
           b.position + Vector2(b.size.x / 2, b.size.y / 2),
           color: GamePalette.violet,
@@ -359,6 +396,58 @@ class BossBattleGame extends FlameGame {
       audioService.playSfx(SoundEffect.coin, volume: 0.85);
       unawaited(speechService.speak(challenge.spokenText));
     }
+  }
+}
+
+/// An optional timing challenge. The ring contracts onto the star. Children
+/// can try again on the next pulse. Adults have one attempt per question.
+class _FocusStar extends PositionComponent with TapCallbacks {
+  _FocusStar(this.arena)
+      : super(
+          anchor: Anchor.center,
+          priority: 52,
+          position: Vector2(arena.size.x / 2,
+              (arena.layout.hudBottomY + 25 + arena.arenaFloorY) / 2),
+          size: Vector2.all(math.min(132.0, math.max(1.0,
+              arena.arenaFloorY - arena.layout.hudBottomY - 26))),
+        );
+
+  final BossBattleGame arena;
+  final _brush = Paint();
+  final _symbol = Path()..addPolygon([
+    for (var n = 0; n < 10; n++)
+      Offset.fromDirection((n / 5 - 0.5) * math.pi, n.isEven ? 24 : 12),
+  ], true);
+  final _points = GamePalette.text(26);
+
+  @override
+  void onTapDown(TapDownEvent event) => arena.focusStar();
+
+  @override
+  void render(Canvas canvas) {
+    if (!arena._active || arena.memory.hidden.isNotEmpty) return;
+    final ready = arena.inWindow;
+    final charged = arena.memory.charged;
+    canvas.save();
+    canvas.translate(size.x / 2, size.y / 2);
+    canvas.scale(size.x / 120);
+    canvas.drawCircle(Offset.zero, 38, _brush
+      ..color = const Color(0xDD24193C)
+      ..style = PaintingStyle.fill);
+    if (charged == true) {
+      _points.render(canvas, '+50', Vector2.zero(), anchor: Anchor.center);
+    } else {
+      canvas.drawPath(_symbol, _brush
+        ..color = charged == false ? Colors.white30
+            : ready ? GamePalette.gold : GamePalette.softBlue);
+    }
+    if (charged == null) {
+      canvas.drawCircle(Offset.zero, 55 - 20 * arena.pulse, _brush
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = ready ? 6 : 3
+        ..color = ready ? GamePalette.gold : Colors.white54);
+    }
+    canvas.restore();
   }
 }
 

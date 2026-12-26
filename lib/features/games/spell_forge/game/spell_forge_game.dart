@@ -12,6 +12,7 @@ import 'package:lexicon_realms/features/games/shared/components/particle_system_
 import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
+import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -32,7 +33,9 @@ class SpellForgeGame extends FlameGame {
     GameLayout? layout,
     this.worldMode = WorldMode.adult,
     PlayerProfile? playerProfile,
-  }) : playerProfile = playerProfile ?? PlayerProfile.initial(),
+    RoundMemory? memory,
+  }) : memory = memory ?? RoundMemory(),
+       playerProfile = playerProfile ?? PlayerProfile.initial(),
        layout = layout ?? GameLayout.landscape(),
        _l10n = l10n ?? lookupAppLocalizations(const Locale('en')),
        super(
@@ -49,6 +52,7 @@ class SpellForgeGame extends FlameGame {
   final GameLayout layout;
   final WorldMode worldMode;
   final PlayerProfile playerProfile;
+  final RoundMemory memory;
 
   late final ParticlePoolComponent particles;
   late final AnvilBoard anvilBoard;
@@ -59,16 +63,19 @@ class SpellForgeGame extends FlameGame {
   final List<Vector2> _slotCenters = [];
 
   int _loadedIndex = -1;
+  bool _submitted = false;
   double _shakeTime = 0;
   double _errorFlash = 0;
   double _successGlow = 0;
 
   /// World Y for the anvil slots, sitting cleanly below the Flutter HUD.
   double hudBottomForForge(double h) =>
-      (layout.hudBottomY + (layout.isPortrait ? 86.0 : 68.0)).clamp(
-        220.0,
-        h * 0.56,
-      );
+      layout.hudBottomY + math.min(88.0, _available * 0.21);
+
+  double get _available =>
+      math.max(1.0, size.y - layout.bottomInset - layout.hudBottomY);
+
+  bool get showAnvil => _available >= 520;
 
   double get forgeShakeOffset =>
       _shakeTime > 0 ? math.sin(_shakeTime * 65) * 18 * _shakeTime : 0;
@@ -78,8 +85,8 @@ class SpellForgeGame extends FlameGame {
   /// Dynamic slot size so even 10+ letter words fit without overlapping.
   double get slotWidth {
     final len = math.max(1, _slotCenters.length);
-    final maxAllowed = (size.x - 100) / len - 8;
-    return maxAllowed.clamp(48.0, 84.0);
+    final maxAllowed = layout.contentWidth / len - 5;
+    return math.max(10.0, math.min(84.0, math.min(maxAllowed, _available * 0.22)));
   }
 
   /// Slot centers in game-world coordinates.
@@ -125,6 +132,7 @@ class SpellForgeGame extends FlameGame {
 
   @override
   void update(double dt) {
+    if (sessionBloc.state.phase == SessionPhase.paused) return;
     super.update(dt);
     if (_shakeTime > 0) _shakeTime = (_shakeTime - dt * 2.2).clamp(0.0, 1.0);
     if (_errorFlash > 0) _errorFlash = (_errorFlash - dt * 2).clamp(0.0, 1.0);
@@ -142,6 +150,8 @@ class SpellForgeGame extends FlameGame {
   void _setupChallenge(Challenge? challenge) {
     _clearLetterComponents();
     _loadedIndex = sessionBloc.state.currentIndex;
+    memory.begin(_loadedIndex);
+    _submitted = false;
     _shakeTime = 0;
     _errorFlash = 0;
     if (challenge == null) return;
@@ -149,41 +159,33 @@ class SpellForgeGame extends FlameGame {
     final w = size.x;
     final h = size.y;
     final answerLen = challenge.correctAnswer.length;
-    final maxSlotStep = answerLen > 1 ? (w - 110) / (answerLen - 1) : 104.0;
+    final maxSlotStep = layout.contentWidth / math.max(1, answerLen);
     final slotSpacing = math.min(answerLen >= 9 ? 88.0 : 102.0, maxSlotStep);
     final halfSpan = (answerLen - 1) * slotSpacing / 2;
     final startX = w / 2 - halfSpan;
     final slotY = hudBottomForForge(h);
-    forgeHero.position = Vector2(w / 2 + 110, slotY + 132);
+    forgeHero.scale.setAll(0.74);
+    forgeHero.position = Vector2(w / 2 + 110, showAnvil ? slotY + 152 : -160);
 
     for (var i = 0; i < answerLen; i++) {
       _slots.add(null);
       _slotCenters.add(Vector2(startX + i * slotSpacing, slotY));
     }
 
-    // Arrange letter crystals into 1 or 2 neat centered rows below the anvil.
-    final letters = [...challenge.options];
+    final letters = challenge.options;
     final n = letters.length;
-    final twoRows = n > 7 || (layout.isPortrait && n > 5);
-    final rowCounts = twoRows ? [(n / 2).ceil(), n - (n / 2).ceil()] : [n];
+    final poolAreaTop = slotY + (showAnvil ? 158.0 : slotWidth * 0.95);
+    final poolAreaHeight = math.max(1.0, h - layout.bottomInset - poolAreaTop);
+    final columns = math.max(1, (layout.contentWidth / 102).floor());
+    final rows = (n / columns).ceil().clamp(1, layout.isPortrait ? 4 : 2);
+    final rowHeight = poolAreaHeight / rows;
     var letterIdx = 0;
-    final poolAreaTop = slotY + 134;
-    final poolBottom = h - layout.bottomInset - 28;
-    final poolAreaHeight = math.max(150.0, poolBottom - poolAreaTop);
-
-    for (var r = 0; r < rowCounts.length; r++) {
-      final countInRow = rowCounts[r];
-      const baseSpacing = 104.0;
-      final spacing = countInRow > 1
-          ? math.min(baseSpacing, (w - 120) / (countInRow - 1))
-          : baseSpacing;
+    for (var r = 0; r < rows; r++) {
+      final countInRow = ((n - letterIdx) / (rows - r)).ceil();
+      final spacing = math.min(114.0, layout.contentWidth / math.max(1, countInRow));
       final rowStart = w / 2 - (countInRow - 1) * spacing / 2;
-      final rowY = rowCounts.length == 1
-          ? poolAreaTop + poolAreaHeight * 0.45
-          : poolAreaTop + poolAreaHeight * (r == 0 ? 0.28 : 0.72);
-      final crystalScale = countInRow > 6
-          ? (spacing / 104.0).clamp(0.72, 1.0)
-          : 1.0;
+      final rowY = poolAreaTop + rowHeight * (r + 0.5);
+      final crystalScale = math.min(1.08, math.min(spacing / 101, rowHeight / 117));
 
       for (var c = 0; c < countInRow; c++) {
         final ch = letterIdx < letters.length ? letters[letterIdx] : '';
@@ -200,6 +202,38 @@ class SpellForgeGame extends FlameGame {
         letterIdx++;
       }
     }
+    for (final index in memory.picks) {
+      final c = _crystals[index];
+      final next = _slots.indexOf(null);
+      _slots[next] = c;
+      c.isConsumed = true;
+      c.snapToSocket(_slotCenters[next]);
+    }
+  }
+
+  bool get _active => !_submitted && _loadedIndex == sessionBloc.state.currentIndex &&
+      sessionBloc.state.phase == SessionPhase.playing;
+
+  bool guideFor(String char) {
+    if (!memory.guide || !_active) return false;
+    final index = _slots.indexOf(null);
+    return index >= 0 && sessionBloc.state.currentChallenge!.correctAnswer[index] == char;
+  }
+
+  void trace(Offset from, Offset to) {
+    if (!_active) return;
+    for (final c in _crystals) {
+      if (c.isConsumed) continue;
+      final bounds = Rect.fromCenter(
+        center: Offset(c.position.x, c.position.y),
+        width: c.size.x * c.scale.x * 0.78,
+        height: c.size.y * c.scale.y * 0.75,
+      );
+      if (!bounds.contains(from) && bounds.contains(to)) {
+        onCrystalTapped(c);
+        return;
+      }
+    }
   }
 
   void _clearLetterComponents() {
@@ -213,12 +247,19 @@ class SpellForgeGame extends FlameGame {
   }
 
   void onCrystalTapped(LetterCrystal crystal) {
-    if (sessionBloc.state.phase != SessionPhase.playing || crystal.isConsumed) {
+    if (!_active || crystal.isConsumed) {
       return;
     }
     final freeIndex = _slots.indexOf(null);
     if (freeIndex < 0) return;
 
+    final answer = sessionBloc.state.currentChallenge!.correctAnswer;
+    if (!memory.accept(children: worldMode.isChildren,
+        matches: answer[freeIndex] == crystal.char)) {
+      audioService.playSfx(SoundEffect.tap);
+      return;
+    }
+    memory.picks.add(_crystals.indexOf(crystal));
     _slots[freeIndex] = crystal;
     crystal.isConsumed = true;
     crystal.homePosition.setFrom(_slotCenters[freeIndex]);
@@ -236,7 +277,7 @@ class SpellForgeGame extends FlameGame {
   }
 
   void onSocketTapped(int index) {
-    if (sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_active) return;
     if (index < 0 || index >= _slots.length) return;
     final crystal = _slots[index];
     if (crystal == null) return;
@@ -250,6 +291,11 @@ class SpellForgeGame extends FlameGame {
   }
 
   void _compactSlots() {
+    memory.clean = false;
+    memory.guide = false;
+    memory.picks
+      ..clear()
+      ..addAll(_slots.whereType<LetterCrystal>().map((c) => _crystals.indexOf(c)));
     final nonNull = _slots.whereType<LetterCrystal>().toList();
     _slots
       ..clear()
@@ -266,6 +312,7 @@ class SpellForgeGame extends FlameGame {
   void _evaluateWord() {
     final challenge = sessionBloc.state.currentChallenge;
     if (challenge == null) return;
+    _submitted = true;
     final built = currentLetters.join('');
 
     if (built == challenge.correctAnswer) {
@@ -285,16 +332,21 @@ class SpellForgeGame extends FlameGame {
       }
       world.add(
         FloatingLabel(
-          position: Vector2(size.x / 2, hudBottomForForge(size.y) - 80),
-          text: _l10n.floatForged(sessionBloc.state.multiplier * 100),
+          position: Vector2(size.x / 2, hudBottomForForge(size.y) + 60),
+          text: _l10n.floatForged(sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0)),
           color: GamePalette.gold,
           fontSize: 42,
         ),
       );
       // Brief visual pause via feedback phase in bloc
-      sessionBloc.add(const AnswerSubmitted(isCorrect: true));
+      sessionBloc.add(AnswerSubmitted(
+        isCorrect: true,
+        challengeIndex: _loadedIndex,
+        userAnswer: built,
+        bonusPoints: memory.clean ? 35 : 0,
+      ));
     } else {
-      _shakeTime = 0.5;
+      _shakeTime = worldMode.isChildren ? 0 : 0.5;
       _errorFlash = 1.0;
       audioService.playSfx(SoundEffect.wrong, volume: 0.85);
       particles.burst(
@@ -310,12 +362,16 @@ class SpellForgeGame extends FlameGame {
       for (var i = 0; i < _slots.length; i++) {
         _slots[i] = null;
       }
-      sessionBloc.add(const AnswerSubmitted(isCorrect: false));
+      sessionBloc.add(AnswerSubmitted(
+        isCorrect: false,
+        challengeIndex: _loadedIndex,
+        userAnswer: built,
+      ));
     }
   }
 
   void backspace() {
-    if (sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_active) return;
     for (var i = _slots.length - 1; i >= 0; i--) {
       final c = _slots[i];
       if (c != null) {
@@ -335,7 +391,7 @@ class SpellForgeGame extends FlameGame {
   Vector2 _originalHome(LetterCrystal c) => _homePositions[c] ?? c.homePosition;
 
   void typeLetterFromKeyboard(String char) {
-    if (sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_active) return;
     final lower = char.toLowerCase();
     for (final crystal in _crystals) {
       if (!crystal.isConsumed && crystal.char == lower) {
@@ -346,7 +402,7 @@ class SpellForgeGame extends FlameGame {
   }
 
   void useHint() {
-    if (sessionBloc.state.phase != SessionPhase.playing) return;
+    if (!_active) return;
     final answer =
         sessionBloc.state.currentChallenge?.correctAnswer.toLowerCase() ?? '';
     if (answer.isEmpty) return;
@@ -367,6 +423,7 @@ class SpellForgeGame extends FlameGame {
         }
         for (final crystal in _crystals) {
           if (!crystal.isConsumed && crystal.char == answer[i]) {
+            memory.clean = false;
             sessionBloc.add(const HintUsed());
             audioService.playSfx(SoundEffect.coin, volume: 0.85);
             onCrystalTapped(crystal);

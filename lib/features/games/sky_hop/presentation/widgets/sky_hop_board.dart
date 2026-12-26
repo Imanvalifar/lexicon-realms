@@ -104,7 +104,9 @@ class _SkyHopBoardState extends State<SkyHopBoard>
     final state = widget.sessionBloc.state;
     final challenge = state.currentChallenge;
     if (challenge == null || state.currentIndex != round || _resolved ||
-        state.phase != SessionPhase.playing) return;
+        state.phase != SessionPhase.playing) {
+      return;
+    }
     final selected = challenge.options[index];
     final correct = selected == challenge.correctAnswer;
     final onBeat = still || _flight(index).abs() <= (kids ? 0.50 : 0.25);

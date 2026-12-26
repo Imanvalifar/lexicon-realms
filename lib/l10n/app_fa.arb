@@ -254,13 +254,13 @@
   "modeOrchardRushInstruction": "روی میوهٔ درست بکش یا بزن. برای امتیاز بیشتر اول ستاره را بگیر.",
   "modeSpellForge": "آهنگری املا",
   "modeSpellForgeTagline": "بلورهای حرف را لمس کنید تا واژهٔ پنهان را بسازید",
-  "modeSpellForgeInstruction": "بلورهای حرف را لمس کنید (یا روی صفحه‌کلید تایپ کنید) تا واژه را بنویسید. برای حذف، جایگاه را لمس کنید.",
+  "modeSpellForgeInstruction": "حروف را لمس کنید یا روی آن‌ها بکشید. واژهٔ بدون اشتباه ۳۵ امتیاز بیشتر دارد.",
   "modeRuneBridge": "پل رون‌ها",
   "modeRuneBridgeTagline": "رون‌های واژه را مرتب کنید تا پل دستور زبان بسازید",
-  "modeRuneBridgeInstruction": "رون‌ها را به ترتیب لمس کنید تا جمله شکل بگیرد. برای بازگرداندن، رون جای‌گرفته را لمس کنید.",
+  "modeRuneBridgeInstruction": "واژه‌ها را به ترتیب لمس کنید یا روی آن‌ها بکشید. پل بدون اشتباه ۳۵ امتیاز بیشتر دارد.",
   "modeBossBattle": "نبرد با رئیس",
   "modeBossBattleTagline": "با جادوهای انگلیسی رئیس را شکست دهید",
-  "modeBossBattleInstruction": "پیش از پایان زمان، پاسخ درست را انتخاب کنید. راهنما گزینه‌های نادرست را حذف می‌کند.",
+  "modeBossBattleInstruction": "وقتی حلقه طلایی شد ستاره را لمس کنید و با پاسخ درست ۵۰ امتیاز بیشتر بگیرید.",
   "modeTaglineLine": "{mode} — {tagline}",
   "@modeTaglineLine": {
     "placeholders": {

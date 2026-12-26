@@ -58,7 +58,9 @@ class GlowButton extends PositionComponent with TapCallbacks {
     _cachedSub = subLabel;
     _cachedFontSize = fontSize;
 
-    final width = size.x - 32;
+    _labelPainter?.dispose();
+    _subPainter?.dispose();
+    final width = math.max(1.0, size.x - 20);
     _labelPainter = TextPainter(
       text: TextSpan(
         text: label,
@@ -72,8 +74,7 @@ class GlowButton extends PositionComponent with TapCallbacks {
       ),
       textAlign: TextAlign.center,
       textDirection: TextDirection.ltr,
-      maxLines: subLabel != null ? 2 : 3,
-      ellipsis: '…',
+      maxLines: subLabel != null ? 2 : null,
     )..layout(maxWidth: width);
 
     if (subLabel != null && subLabel!.isNotEmpty) {
@@ -166,6 +167,10 @@ class GlowButton extends PositionComponent with TapCallbacks {
     final lp = _labelPainter!;
     final sp = _subPainter;
     final totalHeight = lp.height + (sp != null ? sp.height + 4 : 0);
+    final fit = math.min(1.0, (size.y - 10) / math.max(1.0, totalHeight));
+    canvas.translate(size.x / 2, size.y / 2);
+    canvas.scale(fit);
+    canvas.translate(-size.x / 2, -size.y / 2);
     var top = (size.y - totalHeight) / 2;
     lp.paint(canvas, Offset((size.x - lp.width) / 2, top));
     if (sp != null) {
@@ -174,6 +179,16 @@ class GlowButton extends PositionComponent with TapCallbacks {
     }
 
     canvas.restore();
+  }
+
+  @override
+  void onRemove() {
+    _labelPainter?.dispose();
+    _subPainter?.dispose();
+    _labelPainter = null;
+    _subPainter = null;
+    _cachedLabel = null;
+    super.onRemove();
   }
 
   @override
