@@ -17,9 +17,8 @@ import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/sky_hop/presentation/widgets/sky_hop_board.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
-import 'package:lexicon_realms/features/games/star_match/presentation/widgets/star_match_board.dart';
+import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
-import 'package:lexicon_realms/features/games/word_catcher/game/word_catcher_game.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -31,8 +30,7 @@ import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cub
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Hosts the Flame world and Flutter HUD overlays inside a shared 1280x720
-/// coordinate frame scaled uniformly by FittedBox (zero letterbox drift).
+/// Hosts the live playfield and reserves safe space for the session HUD.
 class GameSessionPage extends StatefulWidget {
   const GameSessionPage({
     super.key,
@@ -51,7 +49,7 @@ class _GameSessionPageState extends State<GameSessionPage>
     with WidgetsBindingObserver {
   late GameSessionBloc _sessionBloc;
   FlameGame? _game;
-  WordCatcherGame? _wordCatcher;
+  final _orchard = GlobalKey<OrchardBoardState>();
   SpellForgeGame? _spellForge;
   RuneBridgeGame? _runeBridge;
   BossBattleGame? _bossBattle;
@@ -87,7 +85,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   void _scheduleGameBuild(GameLayout layout, AppLocalizations l10n) {
     _layout = layout;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || !identical(layout, _layout)) return;
       setState(() => _buildGame(layout, l10n));
     });
   }
@@ -97,7 +95,6 @@ class _GameSessionPageState extends State<GameSessionPage>
   /// rebuild the world to fit the new viewport without losing progress.
   void _buildGame(GameLayout layout, AppLocalizations l10n) {
     _layout = layout;
-    _wordCatcher = null;
     _spellForge = null;
     _runeBridge = null;
     _bossBattle = null;
@@ -106,18 +103,6 @@ class _GameSessionPageState extends State<GameSessionPage>
     final worldMode = context.read<SettingsCubit>().state.worldMode;
     final profile = context.read<ProgressionBloc>().state.profile;
     switch (_sessionBloc.state.config.mode) {
-      case GameMode.wordCatcher:
-        final g = WordCatcherGame(
-          sessionBloc: _sessionBloc,
-          audioService: audio,
-          speechService: _speechService,
-          l10n: l10n,
-          layout: layout,
-          worldMode: worldMode,
-          playerProfile: profile,
-        );
-        _wordCatcher = g;
-        _game = g;
       case GameMode.spellForge:
         final g = SpellForgeGame(
           sessionBloc: _sessionBloc,
@@ -154,7 +139,7 @@ class _GameSessionPageState extends State<GameSessionPage>
         );
         _bossBattle = g;
         _game = g;
-      case GameMode.starMatch:
+      case GameMode.orchardRush:
       case GameMode.skyHop:
       case GameMode.treasureQuest:
         _game = null;
@@ -173,10 +158,9 @@ class _GameSessionPageState extends State<GameSessionPage>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Only a true background event should pause. `inactive` fires on rotation
-    // and transient system UI, and `hidden` is also emitted on the way back to
-    // the foreground, so neither may freeze the round. When we do pause we open
+    // and transient system UI. Hidden browser tabs also pause. We open
     // the dialog so the player always has a way to resume.
-    if (state == AppLifecycleState.paused) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
       if (!_pauseDialogOpen &&
           (_sessionBloc.state.phase == SessionPhase.playing ||
               _sessionBloc.state.phase == SessionPhase.feedback)) {
@@ -328,15 +312,13 @@ class _GameSessionPageState extends State<GameSessionPage>
 
   void _useHint() {
     if (_sessionBloc.state.phase != SessionPhase.playing) return;
-    final wc = _wordCatcher;
     final sf = _spellForge;
     final rb = _runeBridge;
     final bb = _bossBattle;
-    if (wc != null) wc.useHintRevealCorrect();
     if (sf != null) sf.useHint();
     if (rb != null) rb.useHint();
     if (bb != null) bb.useHint();
-    if (wc == null && sf == null && rb == null && bb == null) {
+    if (sf == null && rb == null && bb == null) {
       _hintTrigger.value++;
     }
   }
@@ -359,16 +341,10 @@ class _GameSessionPageState extends State<GameSessionPage>
 
     if (phase != SessionPhase.playing) return KeyEventResult.ignored;
 
-    final wc = _wordCatcher;
-    if (wc != null) {
-      if (key == LogicalKeyboardKey.arrowLeft ||
-          key == LogicalKeyboardKey.keyA) {
-        wc.setKeyboardDirection(event is KeyUpEvent ? 0 : -1);
-        return KeyEventResult.handled;
-      }
-      if (key == LogicalKeyboardKey.arrowRight ||
-          key == LogicalKeyboardKey.keyD) {
-        wc.setKeyboardDirection(event is KeyUpEvent ? 0 : 1);
+    if (event is KeyDownEvent && _orchard.currentState != null) {
+      final number = int.tryParse(event.character ?? '');
+      if (number != null && number >= 1 && number <= 4) {
+        _orchard.currentState!.pick(number - 1);
         return KeyEventResult.handled;
       }
     }
@@ -434,13 +410,12 @@ class _GameSessionPageState extends State<GameSessionPage>
               final viewport = constraints.biggest;
               final isPortrait = viewport.height > viewport.width;
               final compact = viewport.shortestSide < 600;
-              final topBarH = (compact ? 50.0 : 58.0) + 16.0;
+              final short = !isPortrait && viewport.height < 500;
+              final topBarH = short ? 48.0 : (compact ? 66.0 : 74.0);
               final bossBarH = mode == GameMode.bossBattle
-                  ? (compact ? 48.0 : 56.0)
+                  ? (short ? 36.0 : (compact ? 48.0 : 56.0))
                   : 0.0;
-              final promptCardH = isPortrait
-                  ? 132.0
-                  : (compact ? 104.0 : 132.0);
+              final promptCardH = short ? 78.0 : (compact && !isPortrait ? 104.0 : 132.0);
               const promptPad = 12.0;
               final portraitInstrH = (isPortrait && mode != GameMode.bossBattle)
                   ? 32.0
@@ -456,13 +431,19 @@ class _GameSessionPageState extends State<GameSessionPage>
               final layout = GameLayout.fromViewport(
                 viewport,
                 hudTopDp: hudTopDp,
-                bottomSafeDp: safePadding.bottom,
+                bottomSafeDp: safePadding.bottom + (isPortrait || short ? 0 : 30),
+                horizontalSafeDp: safePadding.left > safePadding.right
+                    ? safePadding.left : safePadding.right,
               );
               final current = _layout;
-              if (current == null ||
+              final usesFlame = mode == GameMode.spellForge ||
+                  mode == GameMode.runeBridge || mode == GameMode.bossBattle;
+              if (usesFlame && (current == null ||
                   (current.width - layout.width).abs() > 0.5 ||
                   (current.height - layout.height).abs() > 0.5 ||
-                  (current.hudBottomY - layout.hudBottomY).abs() > 1.0) {
+                  (current.hudBottomY - layout.hudBottomY).abs() > 1.0 ||
+                  (current.bottomInset - layout.bottomInset).abs() > 1.0 ||
+                  (current.padX - layout.padX).abs() > 1.0)) {
                 _scheduleGameBuild(layout, context.l10n);
               }
               final cardMaxWidth = layout.isPortrait
@@ -474,11 +455,12 @@ class _GameSessionPageState extends State<GameSessionPage>
                   // The Flame world is full-bleed: it fills the whole window,
                   // including the status bar, navigation bar and cutout areas.
                   Positioned.fill(
-                    child: mode == GameMode.starMatch
-                        ? StarMatchBoard(
+                    child: mode == GameMode.orchardRush
+                        ? OrchardBoard(
+                            key: _orchard,
                             sessionBloc: _sessionBloc,
-                            audioService: sl<AudioService>(),
-                            speechService: _speechService,
+                            audio: sl<AudioService>(),
+                            speech: _speechService,
                             topClearance: hudTopDp,
                             hintTrigger: _hintTrigger,
                             playerProfile: playerProfile,
@@ -525,7 +507,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                         final isFeedback =
                             state.phase == SessionPhase.feedback &&
                             challenge != null;
-                        final cardHeight = layout.isPortrait
+                        final cardHeight = short ? promptCardH : layout.isPortrait
                             ? (isFeedback ? 168.0 : 132.0)
                             : (compact
                                   ? (isFeedback ? 118.0 : 104.0)
@@ -549,15 +531,18 @@ class _GameSessionPageState extends State<GameSessionPage>
                                 Padding(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: compact ? 8 : 18,
-                                    vertical: 8,
+                                    vertical: short ? 1 : 8,
                                   ),
-                                  child: SessionTopBar(
+                                  child: SizedBox(
+                                    height: short ? 46 : (compact ? 50 : 58),
+                                    child: SessionTopBar(
                                     state: state,
                                     mode: mode,
                                     compact: compact,
                                     title: title,
                                     onPause: _openPauseDialog,
                                     playerProfile: playerProfile,
+                                    ),
                                   ),
                                 ),
                                 // Boss HP bar for Boss Battle
@@ -565,7 +550,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                   Padding(
                                     padding: EdgeInsets.symmetric(
                                       horizontal: compact ? 14 : 36,
-                                      vertical: 4,
+                                      vertical: short ? 0 : 4,
                                     ),
                                     child: Row(
                                       children: [
@@ -586,9 +571,8 @@ class _GameSessionPageState extends State<GameSessionPage>
                                               letterSpacing: 1.2,
                                             ),
                                           ),
-                                        const Spacer(),
-                                        SizedBox(
-                                          width: layout.isPortrait ? 220 : 480,
+                                        const SizedBox(width: 8),
+                                        Expanded(
                                           child: _BossHealthHeader(
                                             state: state,
                                             playerLevel: playerProfile.level,
@@ -613,7 +597,9 @@ class _GameSessionPageState extends State<GameSessionPage>
                                         ),
                                         child: SizedBox(
                                           height: cardHeight,
-                                          child: isFeedback
+                                          child: _ShortCard(
+                                            compact: short,
+                                            child: isFeedback
                                               ? FeedbackCard(
                                                   state: state,
                                                   persianEnabled:
@@ -642,12 +628,13 @@ class _GameSessionPageState extends State<GameSessionPage>
                                                             ?.clearAllPlaced()
                                                       : null,
                                                 ),
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 // Portrait: instruction sits under the prompt
-                                // card, clear of the player basket at the bottom.
+                                // card, clear of the interactive playfield.
                                 if (layout.isPortrait &&
                                     state.phase == SessionPhase.playing &&
                                     mode != GameMode.bossBattle)
@@ -677,7 +664,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                 // Landscape: subtle instruction strip at bottom
                                 if (!layout.isPortrait &&
                                     state.phase == SessionPhase.playing &&
-                                    mode != GameMode.bossBattle)
+                                    !short && mode != GameMode.bossBattle)
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 20,
@@ -731,6 +718,26 @@ class _GameSessionPageState extends State<GameSessionPage>
         ),
       ),
     );
+  }
+}
+
+/// Fit both sides of the prompt card on short landscape devices.
+class _ShortCard extends StatelessWidget {
+  const _ShortCard({required this.compact, required this.child});
+  final bool compact;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!compact) return child;
+    return LayoutBuilder(builder: (context, bounds) {
+      const height = 116.0;
+      final scale = bounds.maxHeight / height;
+      return FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(width: bounds.maxWidth / scale, height: height, child: child),
+      );
+    });
   }
 }
 

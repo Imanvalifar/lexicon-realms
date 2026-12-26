@@ -10,7 +10,7 @@ import '../../domain/services/game_question_generator.dart';
 /// Production [SessionQuestionSource] powered by the local vocabulary database
 /// and the reusable [GameQuestionGenerator].
 ///
-/// Word Catcher and Spell Forge draw their challenges from the full offline
+/// Orchard Rush and Spell Forge draw their challenges from the full offline
 /// dictionary (curated + Openjam). Rune Bridge (grammar sentences) and Boss
 /// Battle (grammar cloze + curated synonyms/antonyms) keep their classic
 /// strategies, so `generate` returns null for those modes.
@@ -92,7 +92,7 @@ final class VocabularyQuestionSource implements SessionQuestionSource {
         categories: config.categories,
         excludeWordIds: exclude,
         priorityWordIds: priority,
-        optionCount: config.mode == GameMode.wordCatcher ? 4 : 4,
+        optionCount: config.cefrLevels.every((level) => level == 'A1') ? 3 : 4,
         seed: config.seed,
       ),
     );

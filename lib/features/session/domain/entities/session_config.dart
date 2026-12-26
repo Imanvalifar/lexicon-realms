@@ -39,7 +39,7 @@ class SessionConfig extends Equatable {
   }
 
   factory SessionConfig.srsReview({
-    GameMode mode = GameMode.wordCatcher,
+    GameMode mode = GameMode.orchardRush,
     int goalCount = 10,
     bool usePersianPrompts = true,
   }) {

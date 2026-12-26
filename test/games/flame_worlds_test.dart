@@ -5,7 +5,6 @@ import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curricul
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
-import 'package:lexicon_realms/features/games/word_catcher/game/word_catcher_game.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
@@ -83,32 +82,6 @@ void main() {
     });
     await tester.pump(const Duration(milliseconds: 100));
   }
-
-  testWidgets('WordCatcherGame mounts, spawns bubbles, handles hints and renders over frames',
-      (tester) async {
-    final bloc = makeBloc(GameMode.wordCatcher);
-    final game = WordCatcherGame(
-      sessionBloc: bloc,
-      audioService: FakeAudioService(),
-      speechService: FakeSpeechService(),
-    );
-    await mountAndStart(tester, bloc, game);
-
-    game.useHintRevealCorrect();
-    for (var i = 0; i < 80; i++) {
-      await tester.pump(const Duration(milliseconds: 80));
-    }
-    expect(tester.takeException(), isNull);
-
-    bloc.add(const AnswerSubmitted(isCorrect: true));
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(bloc.state.correctCount, greaterThanOrEqualTo(1));
-    expect(tester.takeException(), isNull);
-
-    await tearDownGame(tester, bloc);
-  });
 
   testWidgets('SpellForgeGame mounts, spells word, clears wrong letters and renders',
       (tester) async {

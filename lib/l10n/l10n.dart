@@ -28,31 +28,28 @@ extension LocalizedStrings on AppLocalizations {
   }
 
   String modeLabel(GameMode mode) => switch (mode) {
-    GameMode.wordCatcher => modeWordCatcher,
+    GameMode.orchardRush => modeOrchardRush,
     GameMode.spellForge => modeSpellForge,
     GameMode.runeBridge => modeRuneBridge,
     GameMode.bossBattle => modeBossBattle,
-    GameMode.starMatch => modeStarMatch,
     GameMode.skyHop => modeSkyHop,
     GameMode.treasureQuest => modeTreasureQuest,
   };
 
   String modeTagline(GameMode mode) => switch (mode) {
-    GameMode.wordCatcher => modeWordCatcherTagline,
+    GameMode.orchardRush => modeOrchardRushTagline,
     GameMode.spellForge => modeSpellForgeTagline,
     GameMode.runeBridge => modeRuneBridgeTagline,
     GameMode.bossBattle => modeBossBattleTagline,
-    GameMode.starMatch => modeStarMatchTagline,
     GameMode.skyHop => modeSkyHopTagline,
     GameMode.treasureQuest => modeTreasureQuestTagline,
   };
 
   String modeInstruction(GameMode mode) => switch (mode) {
-    GameMode.wordCatcher => modeWordCatcherInstruction,
+    GameMode.orchardRush => modeOrchardRushInstruction,
     GameMode.spellForge => modeSpellForgeInstruction,
     GameMode.runeBridge => modeRuneBridgeInstruction,
     GameMode.bossBattle => modeBossBattleInstruction,
-    GameMode.starMatch => modeStarMatchInstruction,
     GameMode.skyHop => modeSkyHopInstruction,
     GameMode.treasureQuest => modeTreasureQuestInstruction,
   };

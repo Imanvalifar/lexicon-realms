@@ -3,8 +3,8 @@ import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dar
 import '../../entities/challenge.dart';
 import '../challenge_strategy.dart';
 
-final class WordCatcherStrategy implements ChallengeStrategy {
-  const WordCatcherStrategy();
+final class WordChoiceStrategy implements ChallengeStrategy {
+  const WordChoiceStrategy();
 
   @override
   List<Challenge> generate(ChallengeRequest request) {
@@ -52,7 +52,7 @@ final class WordCatcherStrategy implements ChallengeStrategy {
 
       challenges.add(
         Challenge(
-          id: 'wc_${config.mode.dbValue}_${i}_${target.id}',
+          id: 'pick_${config.mode.dbValue}_${i}_${target.id}',
           kind: ChallengeKind.meaningToWord,
           prompt: showPersian ? target.translationFa : target.definitionEn,
           promptFa: showPersian ? target.definitionEn : target.translationFa,

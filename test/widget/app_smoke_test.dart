@@ -56,7 +56,7 @@ void main() {
     }
     expect(find.byType(TreasureMapTab), findsOneWidget);
     expect(find.text('Wildpaw Isle'), findsOneWidget);
-    expect(find.text('Word Catcher'), findsWidgets);
+    expect(find.text('Orchard Rush'), findsWidgets);
     expect(find.text('Boss Battle'), findsWidgets);
 
     // Switch to Library tab (merged Stories & Books)

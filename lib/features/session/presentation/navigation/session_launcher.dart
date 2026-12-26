@@ -100,7 +100,7 @@ Future<void> showSrsModePicker(BuildContext context) async {
                 ],
               ),
               const SizedBox(height: 20),
-              for (final mode in const [GameMode.wordCatcher, GameMode.spellForge, GameMode.bossBattle])
+              for (final mode in const [GameMode.orchardRush, GameMode.spellForge, GameMode.bossBattle])
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: JuicyButton(

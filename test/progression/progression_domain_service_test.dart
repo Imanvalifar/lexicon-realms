@@ -198,7 +198,7 @@ Stage _stage(String id, String mapId, int index) => Stage(
       mapId: mapId,
       index: index,
       title: id,
-      mode: GameMode.wordCatcher,
+      mode: GameMode.orchardRush,
       cefrLevels: const ['A1'],
       categories: const [],
       goalCount: 5,

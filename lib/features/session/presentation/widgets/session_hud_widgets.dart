@@ -36,6 +36,7 @@ class SessionTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final world = context.worldPalette.mode;
+    final narrow = MediaQuery.sizeOf(context).width < 460;
     final heroId = playerProfile?.activeCompanionIdFor(world) ??
         (world.isChildren ? CompanionCatalog.defaultChildId : CompanionCatalog.defaultAdultId);
     return SizedBox(
@@ -71,7 +72,11 @@ class SessionTopBar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                for (var i = 0; i < state.config.maxHearts; i++)
+                if (narrow) ...[
+                  const Icon(Icons.favorite_rounded, color: AppColors.danger, size: 18),
+                  const SizedBox(width: 3),
+                  Text('${state.hearts}', style: const TextStyle(color: Colors.white)),
+                ] else for (var i = 0; i < state.config.maxHearts; i++)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2),
                     child: Icon(
@@ -165,7 +170,7 @@ class SessionTopBar extends StatelessWidget {
             ),
           ),
           SizedBox(width: compact ? 6 : 12),
-          if (state.multiplier > 1 || state.combo >= 2)
+          if (!narrow && (state.multiplier > 1 || state.combo >= 2))
             Container(
               height: compact ? 40 : 46,
               margin: EdgeInsets.only(right: compact ? 4 : 10),
@@ -256,8 +261,8 @@ class PromptCard extends StatelessWidget {
   String _kindLabel(AppLocalizations l10n) {
     switch (challenge.kind) {
       case ChallengeKind.meaningToWord:
-        return mode == GameMode.wordCatcher
-            ? l10n.kindCatchTheWord
+        return mode == GameMode.orchardRush
+            ? l10n.kindPickTheFruit
             : l10n.kindFindTheWord;
       case ChallengeKind.spelling:
         return l10n.kindSpellTheWord(challenge.correctAnswer.length);

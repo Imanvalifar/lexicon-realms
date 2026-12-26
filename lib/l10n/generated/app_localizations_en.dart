@@ -277,15 +277,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePersian => 'فارسی';
 
   @override
-  String get modeWordCatcher => 'Word Catcher';
+  String get modeOrchardRush =>
+      'Orchard Rush';
 
   @override
-  String get modeWordCatcherTagline =>
-      'Steer your spirit catcher and catch the right word';
+  String get modeOrchardRushTagline =>
+      'Sweep through the orchard and gather glowing stars';
 
   @override
-  String get modeWordCatcherInstruction =>
-      'Drag anywhere or use ← → / A D keys to catch the matching word bubble';
+  String get modeOrchardRushInstruction =>
+      'Swipe or tap the matching fruit. Collect the star first for bonus points.';
 
   @override
   String get modeSpellForge => 'Spell Forge';
@@ -465,7 +466,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearBridge => 'Clear bridge';
 
   @override
-  String get kindCatchTheWord => 'CATCH THE WORD';
+  String get kindPickTheFruit =>
+      'PICK THE FRUIT';
 
   @override
   String get kindFindTheWord => 'FIND THE WORD';
@@ -2134,34 +2136,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stageCelestialArchive10 => 'The Unwritten Sky';
 
-  @override
-  String get modeStarMatch => 'Star Match';
 
-  @override
-  String get modeStarMatchTagline => 'Flip & match word pairs!';
 
-  @override
-  String get modeStarMatchInstruction =>
-      'Tap cards to flip them and match each English word with its meaning.';
 
   @override
   String get modeSkyHop => 'Sky Hopper';
 
   @override
-  String get modeSkyHopTagline => 'Pop the rising word balloons!';
+  String get modeSkyHopTagline =>
+      'Ride the wind and time your landing';
 
   @override
   String get modeSkyHopInstruction =>
-      'Tap the rising balloon that matches the prompt before it floats away!';
+      'Pop the matching balloon. Catch it in the glowing band for a bonus.';
 
   @override
   String get modeTreasureQuest => 'Treasure Quest';
 
   @override
   String get modeTreasureQuestTagline =>
-      'Crack crates to collect elemental gems!';
+      'Find a path through the jewel garden';
 
   @override
   String get modeTreasureQuestInstruction =>
-      'Tap the mystery crate matching the prompt to unlock gems & coin combos!';
+      'Trace a trail to the right chest. Pick up jewels on the way.';
 }

@@ -206,7 +206,7 @@
       "mapId": "wildpaw_isle",
       "index": 1,
       "title": "Pawprint Shore",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -244,7 +244,7 @@
       "mapId": "wildpaw_isle",
       "index": 3,
       "title": "Mossy Burrow",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A1"
       ],
@@ -301,7 +301,7 @@
       "mapId": "wildpaw_isle",
       "index": 6,
       "title": "Deer Track Path",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -339,7 +339,7 @@
       "mapId": "wildpaw_isle",
       "index": 8,
       "title": "Tall Grass Field",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -415,7 +415,7 @@
       "mapId": "feast_harbor",
       "index": 2,
       "title": "Spice Market Row",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -453,7 +453,7 @@
       "mapId": "feast_harbor",
       "index": 4,
       "title": "Cheese Cellar",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1",
         "A2"
@@ -512,7 +512,7 @@
       "mapId": "feast_harbor",
       "index": 7,
       "title": "Fishing Pier",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1",
         "A2"
@@ -552,7 +552,7 @@
       "mapId": "feast_harbor",
       "index": 9,
       "title": "Citrus Grove",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A1",
         "A2"
@@ -592,7 +592,7 @@
       "mapId": "emerald_wilds",
       "index": 1,
       "title": "Mossy Landing",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1"
       ],
@@ -649,7 +649,7 @@
       "mapId": "emerald_wilds",
       "index": 4,
       "title": "Willow Brook",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A1",
         "A2"
@@ -669,7 +669,7 @@
       "mapId": "emerald_wilds",
       "index": 5,
       "title": "Sunlit Meadow",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -728,7 +728,7 @@
       "mapId": "emerald_wilds",
       "index": 8,
       "title": "Cedar Pass",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1",
         "A2"
@@ -807,7 +807,7 @@
       "mapId": "prism_reef",
       "index": 2,
       "title": "Rainbow Lagoon",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1"
       ],
@@ -826,7 +826,7 @@
       "mapId": "prism_reef",
       "index": 3,
       "title": "Coral Garden",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -883,7 +883,7 @@
       "mapId": "prism_reef",
       "index": 6,
       "title": "Cotton Candy Reef",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -902,7 +902,7 @@
       "mapId": "prism_reef",
       "index": 7,
       "title": "Sapphire Pool",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A2"
       ],
@@ -982,7 +982,7 @@
       "mapId": "hearthstone_village",
       "index": 1,
       "title": "Welcome Gate",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1039,7 +1039,7 @@
       "mapId": "hearthstone_village",
       "index": 4,
       "title": "Bakery Corner",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1058,7 +1058,7 @@
       "mapId": "hearthstone_village",
       "index": 5,
       "title": "Wellside Lane",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A1"
       ],
@@ -1134,7 +1134,7 @@
       "mapId": "hearthstone_village",
       "index": 9,
       "title": "Festival Green",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1191,7 +1191,7 @@
       "mapId": "tailors_cove",
       "index": 2,
       "title": "Patchwork Bazaar",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1210,7 +1210,7 @@
       "mapId": "tailors_cove",
       "index": 3,
       "title": "Satin Shop",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A1"
       ],
@@ -1267,7 +1267,7 @@
       "mapId": "tailors_cove",
       "index": 6,
       "title": "Silk Market",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1305,7 +1305,7 @@
       "mapId": "tailors_cove",
       "index": 8,
       "title": "Velvet Stairs",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1381,7 +1381,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 2,
       "title": "Lantern Lane",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1457,7 +1457,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 6,
       "title": "Clockwork Nook",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1476,7 +1476,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 7,
       "title": "Bookshelf Lane",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1514,7 +1514,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 9,
       "title": "Tea Rose Path",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1552,7 +1552,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 1,
       "title": "Departure Quay",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1609,7 +1609,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 4,
       "title": "Sailmaker's Dock",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1",
         "A2"
@@ -1629,7 +1629,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 5,
       "title": "Turtle Reef",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1"
       ],
@@ -1688,7 +1688,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 8,
       "title": "Compass Reef",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1",
         "A2"
@@ -1788,7 +1788,7 @@
       "mapId": "clockwork_quay",
       "index": 3,
       "title": "Courier Alley",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A1",
         "A2"
@@ -1869,7 +1869,7 @@
       "mapId": "clockwork_quay",
       "index": 7,
       "title": "Newspaper Stand",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A1",
         "A2",
@@ -1954,7 +1954,7 @@
       "mapId": "apothecary_atoll",
       "index": 1,
       "title": "Calmwater Cove",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A2"
       ],
@@ -1973,7 +1973,7 @@
       "mapId": "apothecary_atoll",
       "index": 2,
       "title": "Herb Garden Terraces",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -2011,7 +2011,7 @@
       "mapId": "apothecary_atoll",
       "index": 4,
       "title": "Willow Shade",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A2"
       ],
@@ -2030,7 +2030,7 @@
       "mapId": "apothecary_atoll",
       "index": 5,
       "title": "Rosehip Path",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "A2"
       ],
@@ -2049,7 +2049,7 @@
       "mapId": "apothecary_atoll",
       "index": 6,
       "title": "Crystal Spring",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -2106,7 +2106,7 @@
       "mapId": "apothecary_atoll",
       "index": 9,
       "title": "Moonflower Dock",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -2182,7 +2182,7 @@
       "mapId": "artisans_dockyard",
       "index": 3,
       "title": "Copper Yard",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -2277,7 +2277,7 @@
       "mapId": "artisans_dockyard",
       "index": 8,
       "title": "Lantern Foundry",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2"
       ],
@@ -2456,7 +2456,7 @@
       "mapId": "scholars_spire",
       "index": 7,
       "title": "Ink Fountain",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "A2",
         "B1",
@@ -2498,7 +2498,7 @@
       "mapId": "scholars_spire",
       "index": 9,
       "title": "Sundial Lawn",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "A2",
         "B1",
@@ -2560,7 +2560,7 @@
       "mapId": "merchant_guild_isle",
       "index": 2,
       "title": "Bargain Bazaar",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2620,7 +2620,7 @@
       "mapId": "merchant_guild_isle",
       "index": 5,
       "title": "Tally House",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2640,7 +2640,7 @@
       "mapId": "merchant_guild_isle",
       "index": 6,
       "title": "Spice Bourse",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2680,7 +2680,7 @@
       "mapId": "merchant_guild_isle",
       "index": 8,
       "title": "Caravan Court",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2740,7 +2740,7 @@
       "mapId": "parley_point",
       "index": 1,
       "title": "Signal Fire Shore",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1"
       ],
@@ -2759,7 +2759,7 @@
       "mapId": "parley_point",
       "index": 2,
       "title": "Echoing Cliffs",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1"
       ],
@@ -2778,7 +2778,7 @@
       "mapId": "parley_point",
       "index": 3,
       "title": "Drum Beach",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1"
       ],
@@ -2797,7 +2797,7 @@
       "mapId": "parley_point",
       "index": 4,
       "title": "Pigeon Loft",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2836,7 +2836,7 @@
       "mapId": "parley_point",
       "index": 6,
       "title": "Mirror Beacon",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2856,7 +2856,7 @@
       "mapId": "parley_point",
       "index": 7,
       "title": "Story Circle",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3013,7 +3013,7 @@
       "mapId": "summit_of_trials",
       "index": 5,
       "title": "Eagle Ledge",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1"
       ],
@@ -3092,7 +3092,7 @@
       "mapId": "summit_of_trials",
       "index": 9,
       "title": "Star Camp",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3132,7 +3132,7 @@
       "mapId": "crown_of_honor",
       "index": 1,
       "title": "Oathkeeper Gate",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1"
       ],
@@ -3170,7 +3170,7 @@
       "mapId": "crown_of_honor",
       "index": 3,
       "title": "Banner Court",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1"
       ],
@@ -3189,7 +3189,7 @@
       "mapId": "crown_of_honor",
       "index": 4,
       "title": "Squire's Yard",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3267,7 +3267,7 @@
       "mapId": "crown_of_honor",
       "index": 8,
       "title": "Crown Bridge",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3442,7 +3442,7 @@
       "mapId": "isle_of_riddles",
       "index": 7,
       "title": "Cipher Library",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3482,7 +3482,7 @@
       "mapId": "isle_of_riddles",
       "index": 9,
       "title": "Logic Spire",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3541,7 +3541,7 @@
       "mapId": "astral_observatory",
       "index": 2,
       "title": "Orbit Gardens",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B2"
       ],
@@ -3598,7 +3598,7 @@
       "mapId": "astral_observatory",
       "index": 5,
       "title": "Star Chart Hall",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B2"
       ],
@@ -3617,7 +3617,7 @@
       "mapId": "astral_observatory",
       "index": 6,
       "title": "Comet Bridge",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B2"
       ],
@@ -3655,7 +3655,7 @@
       "mapId": "astral_observatory",
       "index": 8,
       "title": "Eclipse Plaza",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B2"
       ],
@@ -3734,7 +3734,7 @@
       "mapId": "frostbound_fjord",
       "index": 2,
       "title": "Snowshoe Trail",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3756,7 +3756,7 @@
       "mapId": "frostbound_fjord",
       "index": 3,
       "title": "Pinewatch",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3844,7 +3844,7 @@
       "mapId": "frostbound_fjord",
       "index": 7,
       "title": "Glacier Steps",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3866,7 +3866,7 @@
       "mapId": "frostbound_fjord",
       "index": 8,
       "title": "The Lost Beacon",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3976,7 +3976,7 @@
       "mapId": "hourglass_sands",
       "index": 3,
       "title": "Silk Bazaar",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3998,7 +3998,7 @@
       "mapId": "hourglass_sands",
       "index": 4,
       "title": "Whispering Courtyard",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4108,7 +4108,7 @@
       "mapId": "hourglass_sands",
       "index": 9,
       "title": "The Last Grain",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4152,7 +4152,7 @@
       "mapId": "wyrmfire_forge",
       "index": 1,
       "title": "Coal Wharf",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4174,7 +4174,7 @@
       "mapId": "wyrmfire_forge",
       "index": 2,
       "title": "Hammer Alley",
-      "mode": "starMatch",
+      "mode": "treasureQuest",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4328,7 +4328,7 @@
       "mapId": "wyrmfire_forge",
       "index": 9,
       "title": "Anvil Spire",
-      "mode": "starMatch",
+      "mode": "skyHop",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4394,7 +4394,7 @@
       "mapId": "celestial_archive",
       "index": 2,
       "title": "Inkfall",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4438,7 +4438,7 @@
       "mapId": "celestial_archive",
       "index": 4,
       "title": "Vault of Questions",
-      "mode": "wordCatcher",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4504,7 +4504,7 @@
       "mapId": "celestial_archive",
       "index": 7,
       "title": "The Hidden Index",
-      "mode": "starMatch",
+      "mode": "orchardRush",
       "cefrLevels": [
         "B1",
         "B2"

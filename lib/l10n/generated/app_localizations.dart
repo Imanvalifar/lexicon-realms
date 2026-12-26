@@ -545,23 +545,23 @@ abstract class AppLocalizations {
   /// **'فارسی'**
   String get languagePersian;
 
-  /// No description provided for @modeWordCatcher.
+  /// No description provided for @modeOrchardRush.
   ///
   /// In en, this message translates to:
-  /// **'Word Catcher'**
-  String get modeWordCatcher;
+  /// **'Orchard Rush'**
+  String get modeOrchardRush;
 
-  /// No description provided for @modeWordCatcherTagline.
+  /// No description provided for @modeOrchardRushTagline.
   ///
   /// In en, this message translates to:
-  /// **'Steer your spirit catcher and catch the right word'**
-  String get modeWordCatcherTagline;
+  /// **'Sweep through the orchard and gather glowing stars'**
+  String get modeOrchardRushTagline;
 
-  /// No description provided for @modeWordCatcherInstruction.
+  /// No description provided for @modeOrchardRushInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Drag anywhere or use ← → / A D keys to catch the matching word bubble'**
-  String get modeWordCatcherInstruction;
+  /// **'Swipe or tap the matching fruit. Collect the star first for bonus points.'**
+  String get modeOrchardRushInstruction;
 
   /// No description provided for @modeSpellForge.
   ///
@@ -899,11 +899,11 @@ abstract class AppLocalizations {
   /// **'Clear bridge'**
   String get clearBridge;
 
-  /// No description provided for @kindCatchTheWord.
+  /// No description provided for @kindPickTheFruit.
   ///
   /// In en, this message translates to:
-  /// **'CATCH THE WORD'**
-  String get kindCatchTheWord;
+  /// **'PICK THE FRUIT'**
+  String get kindPickTheFruit;
 
   /// No description provided for @kindFindTheWord.
   ///
@@ -4049,23 +4049,8 @@ abstract class AppLocalizations {
   /// **'The Unwritten Sky'**
   String get stageCelestialArchive10;
 
-  /// No description provided for @modeStarMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Star Match'**
-  String get modeStarMatch;
 
-  /// No description provided for @modeStarMatchTagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Flip & match word pairs!'**
-  String get modeStarMatchTagline;
 
-  /// No description provided for @modeStarMatchInstruction.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap cards to flip them and match each English word with its meaning.'**
-  String get modeStarMatchInstruction;
 
   /// No description provided for @modeSkyHop.
   ///
@@ -4076,13 +4061,13 @@ abstract class AppLocalizations {
   /// No description provided for @modeSkyHopTagline.
   ///
   /// In en, this message translates to:
-  /// **'Pop the rising word balloons!'**
+  /// **'Ride the wind and time your landing'**
   String get modeSkyHopTagline;
 
   /// No description provided for @modeSkyHopInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Tap the rising balloon that matches the prompt before it floats away!'**
+  /// **'Pop the matching balloon. Catch it in the glowing band for a bonus.'**
   String get modeSkyHopInstruction;
 
   /// No description provided for @modeTreasureQuest.
@@ -4094,13 +4079,13 @@ abstract class AppLocalizations {
   /// No description provided for @modeTreasureQuestTagline.
   ///
   /// In en, this message translates to:
-  /// **'Crack crates to collect elemental gems!'**
+  /// **'Find a path through the jewel garden'**
   String get modeTreasureQuestTagline;
 
   /// No description provided for @modeTreasureQuestInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Tap the mystery crate matching the prompt to unlock gems & coin combos!'**
+  /// **'Trace a trail to the right chest. Pick up jewels on the way.'**
   String get modeTreasureQuestInstruction;
 }
 

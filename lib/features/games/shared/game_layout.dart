@@ -19,6 +19,7 @@ class GameLayout {
     required this.viewport,
     this.hudTopWorldY,
     this.bottomSafeWorldInset,
+    this.sideInset = 0,
   });
 
   /// Canonical landscape layout (16:9) — handy for tests and previews.
@@ -30,6 +31,7 @@ class GameLayout {
     Size viewport, {
     double? hudTopDp,
     double? bottomSafeDp,
+    double horizontalSafeDp = 0,
   }) {
     final w = viewport.width > 0 ? viewport.width : 1280.0;
     final h = viewport.height > 0 ? viewport.height : 720.0;
@@ -41,6 +43,7 @@ class GameLayout {
       width: worldW,
       height: worldH,
       viewport: viewport,
+      sideInset: horizontalSafeDp * dpToWorld,
       hudTopWorldY: hudTopDp != null ? hudTopDp * dpToWorld : null,
       bottomSafeWorldInset: bottomSafeDp != null ? bottomSafeDp * dpToWorld : null,
     );
@@ -52,6 +55,7 @@ class GameLayout {
   final double width;
   final double height;
   final Size viewport;
+  final double sideInset;
   final double? hudTopWorldY;
   final double? bottomSafeWorldInset;
 
@@ -62,7 +66,7 @@ class GameLayout {
   double get cy => height / 2;
 
   /// Horizontal safe margin for interactive content.
-  double get padX => isPortrait ? 34 : 90;
+  double get padX => sideInset + (isPortrait ? 34 : 68);
 
   /// Usable horizontal span inside [padX].
   double get contentWidth => width - padX * 2;

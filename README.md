@@ -1,6 +1,6 @@
 # Lexicon Realms: English Odyssey
 
-A production-grade, offline-first English-learning RPG built with **Flutter**, **Flame**, and **Clean Architecture**. Learners journey through four fantasy realms and 24 stages, mastering **482 CEFR-graded words (A1–B2)** and **99 grammar sentences** through four distinct arcade mini-games plus a **Smart SRS Review Dojo** — powered by **SM-2 spaced repetition**, active recall, dual coding, bilingual (EN/FA) scaffolding, immediate corrective feedback, adaptive difficulty, and a full progression/gamification loop.
+A production-grade, offline-first English-learning RPG built with **Flutter**, **Flame**, and **Clean Architecture**. Learners journey through 22 maps and 220 stages, mastering **482 CEFR-graded words (A1–B2)** and **99 grammar sentences** through six arcade games plus a **Smart SRS Review Dojo** — powered by **SM-2 spaced repetition**, active recall, dual coding, bilingual (EN/FA) scaffolding, immediate corrective feedback, adaptive difficulty, and a full progression/gamification loop.
 
 ---
 
@@ -50,16 +50,18 @@ else:      repetitions += 1
 
 ## Game Modes & Content
 
-Four Flame mini-games map to four realms, plus a review mode selector:
+The campaign mixes three Flutter playfields with three Flame worlds.
 
-| Realm | Mini-game | Mechanic | Challenge types |
-| --- | --- | --- | --- |
-| **Whispering Woods** | **Word Catcher** | Drag/move the catcher to collide with floating word bubbles matching the target | Receptive recognition, synonym/antonym, Persian→English |
-| **Crystal Forge** | **Spell Forge** | Drag letter crystals onto the anvil in order to spell the target word | Spelling, collocation completion |
-| **Skyward Ruins** | **Rune Bridge** | Place word runes in the correct sequence so the hero can cross the bridge | Syntax / word ordering, cloze grammar |
-| **Citadel of Babel** | **Boss Battle** | Answer 2×2 rune choices to cast spells at the Babel Titan before the turn timer / hearts run out | Grammar cloze, definition, synonym, collocation |
+| Game | How to play |
+| --- | --- |
+| **Orchard Rush** | Pick the matching fruit by swiping or tapping. Collect a star first for 40 bonus points. Kids get a second try. |
+| **Sky Hop** | Pop the balloon carrying the correct word. |
+| **Treasure Quest** | Open the chest with the matching answer. |
+| **Spell Forge** | Assemble a word from letter crystals. |
+| **Rune Bridge** | Arrange runes to build a sentence. |
+| **Boss Battle** | Answer questions to advance the encounter with your equipped character. |
 
-**Smart SRS Review Dojo** pulls due cards from `SrsCubit` and lets the learner review them in Word Catcher, Spell Forge, or Boss Battle mode, with priority sampling of overdue words.
+**Smart SRS Review Dojo** pulls due cards from `SrsCubit` and lets the learner review them in Orchard Rush, Spell Forge, or Boss Battle mode, with priority sampling of overdue words.
 
 ### Bundled offline assets
 
@@ -123,7 +125,7 @@ lib/
     ├── settings/              # SettingsCubit + SettingsDialog
     ├── session/               # domain (ChallengeFactory, strategies, difficulty, config)
     │                          # / presentation (GameSessionBloc, HUD, pages, launcher)
-    ├── games/                 # Flame worlds (shared + 4 mini-games)
+    ├── games/                 # Flutter and Flame games with shared layouts
     └── home/                  # RootShellPage + Journey / Realms / Lexicon / Trophies tabs
 ```
 
@@ -193,7 +195,7 @@ flutter build appbundle --release
 flutter build windows
 ```
 
-**Playing on a phone:** the game uses a landscape `1280 × 720` virtual stage scaled uniformly with `FittedBox`, so rotate your phone to landscape for the intended full-screen experience. Touch drags (Word Catcher, Spell Forge, Rune Bridge) are converted through the Flame camera so they stay accurate at any scale; keyboard shortcuts (`←/→`, `A–Z`, `Backspace`, `Esc/P`) work on desktop.
+**Phone controls** support portrait and landscape. In Orchard Rush, use the slow-motion button to give the fruit a longer flight. Reduced motion keeps the targets still. On a keyboard, keys 1–4 select fruit in reading order from the left.
 
 ---
 

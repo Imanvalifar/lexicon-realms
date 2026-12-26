@@ -17,7 +17,7 @@ void main() {
   GameSessionBloc buildBloc({int goal = 2, int hearts = 2}) {
     final config = SessionConfig(
       title: 'Test Stage',
-      mode: GameMode.wordCatcher,
+      mode: GameMode.orchardRush,
       goalCount: goal,
       maxHearts: hearts,
       cefrLevels: const ['A1', 'A2', 'B1', 'B2'],
@@ -37,6 +37,28 @@ void main() {
   }
 
   group('GameSessionBloc', () {
+    blocTest<GameSessionBloc, GameSessionState>(
+      'ignores stale input and caps optional skill rewards',
+      build: () => buildBloc(goal: 5),
+      act: (bloc) async {
+        bloc.add(const SessionStarted());
+        await bloc.stream.firstWhere((s) => s.phase == SessionPhase.countdown);
+        bloc.add(const CountdownCompleted());
+        await bloc.stream.firstWhere((s) => s.phase == SessionPhase.playing);
+        bloc.add(const AnswerSubmitted(isCorrect: false, challengeIndex: 3));
+        bloc.add(const AnswerSubmitted(
+          isCorrect: true, challengeIndex: 0, bonusPoints: 999,
+        ));
+        await bloc.stream.firstWhere((s) => s.currentIndex == 1);
+      },
+      verify: (bloc) {
+        expect(bloc.state.score, 150);
+        expect(bloc.state.correctCount, 1);
+        expect(bloc.state.hearts, 2);
+        expect(bloc.state.reviewedWordQualities.values, contains(4));
+      },
+    );
+
     blocTest<GameSessionBloc, GameSessionState>(
       'SessionStarted loads curriculum and enters countdown, CountdownCompleted starts playing',
       build: () => buildBloc(),

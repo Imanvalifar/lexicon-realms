@@ -20,8 +20,8 @@ void main() {
       expect(en.rankTitle(25), 'Grand Linguist');
       expect(fa.rankTitle(25), 'استاد بزرگ زبان');
 
-      expect(en.modeLabel(GameMode.wordCatcher), 'Word Catcher');
-      expect(fa.modeLabel(GameMode.wordCatcher), 'شکار واژه');
+      expect(en.modeLabel(GameMode.orchardRush), 'Orchard Rush');
+      expect(fa.modeLabel(GameMode.orchardRush), 'باغ واژه‌ها');
       expect(en.modeInstruction(GameMode.runeBridge), contains('Tap runes'));
       expect(fa.modeInstruction(GameMode.runeBridge), contains('رون'));
 

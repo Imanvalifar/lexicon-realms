@@ -382,7 +382,7 @@ void main() {
     tearDown(() async => db.close());
 
     test('answers update mastery, SM-2 schedule and answer history', () async {
-      await repo.ensureSession('s1', gameType: 'wordCatcher');
+      await repo.ensureSession('s1', gameType: 'orchardRush');
       await repo.recordAnswer(
         sessionId: 's1',
         wordId: 'a1_apple',

@@ -96,10 +96,9 @@ void main() {
 
       for (final mode in [
         GameMode.bossBattle,
-        GameMode.wordCatcher,
+        GameMode.orchardRush,
         GameMode.runeBridge,
         GameMode.spellForge,
-        GameMode.starMatch,
         GameMode.skyHop,
         GameMode.treasureQuest,
       ]) {

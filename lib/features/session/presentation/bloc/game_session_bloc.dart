@@ -177,12 +177,17 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     final challenge = state.currentChallenge;
     if (challenge == null) return;
 
+    if (event.challengeIndex != null && event.challengeIndex != state.currentIndex) {
+      return;
+    }
     final isCorrect = event.isCorrect;
     final newCombo = isCorrect ? state.combo + 1 : 0;
     final newMultiplier = isCorrect
         ? (1 + newCombo ~/ 3).clamp(1, state.difficulty.maxMultiplierCap)
         : 1;
-    final points = isCorrect ? 100 * newMultiplier : 0;
+    // Optional dexterity bonuses count toward score only, never mastery.
+    final bonus = event.bonusPoints.clamp(0, 50).toInt();
+    final points = isCorrect ? 100 * newMultiplier + bonus : 0;
     final newScore = state.score + points;
     final newHearts = isCorrect ? state.hearts : state.hearts - 1;
     final newCorrectCount = state.correctCount + (isCorrect ? 1 : 0);
@@ -354,6 +359,7 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
   }
 
   void _onHintUsed(HintUsed event, Emitter<GameSessionState> emit) {
+    if (state.phase != SessionPhase.playing) return;
     emit(state.copyWith(hintsUsed: state.hintsUsed + 1));
   }
 

@@ -75,7 +75,7 @@ void main() {
       expect(find.byType(ActiveHeroPreview), findsOneWidget);
 
       // Every place on the map states its exact mini-game.
-      expect(find.text('Word Catcher'), findsWidgets);
+      expect(find.text('Orchard Rush'), findsWidgets);
       expect(find.text('Spell Forge'), findsWidgets);
       expect(find.text('Boss Battle'), findsWidgets);
 
@@ -97,7 +97,7 @@ void main() {
       await _pumpFrames(tester, 8);
 
       expect(find.text('Game you\'ll play'.toUpperCase()), findsOneWidget);
-      expect(find.text('Play Word Catcher'), findsOneWidget);
+      expect(find.text('Play Orchard Rush'), findsOneWidget);
       expect(find.text('Pawprint Shore'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
@@ -131,7 +131,7 @@ void main() {
       expect(find.text('Wildpaw Isle'), findsNothing);
       expect(find.textContaining('New map unlocked!'), findsOneWidget);
       expect(find.text('Treasure Quest'), findsWidgets);
-      expect(find.text('Word Catcher'), findsWidgets);
+      expect(find.text('Orchard Rush'), findsWidgets);
       expect(find.text('Boss Battle'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
@@ -168,7 +168,7 @@ void main() {
         find.byKey(const ValueKey('stage_marker_wildpaw_isle_1')),
       );
       await _pumpFrames(tester, 8);
-      expect(find.text('Play Word Catcher'), findsOneWidget);
+      expect(find.text('Play Orchard Rush'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -142,7 +142,7 @@ class StageModel extends Stage {
       mapId: json['mapId'] as String,
       index: json['index'] as int? ?? 1,
       title: json['title'] as String,
-      mode: GameMode.fromDb(json['mode'] as String? ?? 'wordCatcher'),
+      mode: GameMode.fromDb(json['mode'] as String? ?? 'orchardRush'),
       cefrLevels: (json['cefrLevels'] as List<dynamic>? ?? []).cast<String>(),
       categories: (json['categories'] as List<dynamic>? ?? []).cast<String>(),
       goalCount: json['goalCount'] as int? ?? 6,

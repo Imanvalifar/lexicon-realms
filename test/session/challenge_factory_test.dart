@@ -45,8 +45,8 @@ void main() {
   group('ChallengeFactory strategies', () {
     final factory = ChallengeFactory();
 
-    test('WordCatcher builds unique options containing correctAnswer', () {
-      final list = factory.create(config: cfg(GameMode.wordCatcher), bundle: bundle);
+    test('OrchardRush builds unique options containing correctAnswer', () {
+      final list = factory.create(config: cfg(GameMode.orchardRush), bundle: bundle);
       expect(list.length, 8 + 14);
       for (final c in list) {
         expect(c.options, contains(c.correctAnswer));
@@ -102,7 +102,7 @@ void main() {
     test('priority SRS word IDs are prioritized at the front of target queue', () {
       final priority = bundle.words.take(5).map((w) => w.id).toList();
       final list = factory.create(
-        config: cfg(GameMode.wordCatcher),
+        config: cfg(GameMode.orchardRush),
         bundle: bundle,
         priorityWordIds: priority,
       );
@@ -111,8 +111,8 @@ void main() {
     });
 
     test('seeded factory produces deterministic challenge order', () {
-      final a = factory.create(config: cfg(GameMode.wordCatcher), bundle: bundle);
-      final b = factory.create(config: cfg(GameMode.wordCatcher), bundle: bundle);
+      final a = factory.create(config: cfg(GameMode.orchardRush), bundle: bundle);
+      final b = factory.create(config: cfg(GameMode.orchardRush), bundle: bundle);
       expect(a.map((e) => e.correctAnswer).toList(), b.map((e) => e.correctAnswer).toList());
     });
   });

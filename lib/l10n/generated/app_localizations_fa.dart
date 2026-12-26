@@ -278,15 +278,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languagePersian => 'فارسی';
 
   @override
-  String get modeWordCatcher => 'شکار واژه';
+  String get modeOrchardRush =>
+      'باغ واژه‌ها';
 
   @override
-  String get modeWordCatcherTagline =>
-      'گیرندهٔ روح خود را هدایت کنید و واژهٔ درست را بگیرید';
+  String get modeOrchardRushTagline =>
+      'در باغ ستاره‌های درخشان جمع کن';
 
   @override
-  String get modeWordCatcherInstruction =>
-      'هر جا بکشید یا از کلیدهای ← → / A D استفاده کنید تا حباب واژهٔ درست را بگیرید';
+  String get modeOrchardRushInstruction =>
+      'روی میوهٔ درست بکش یا بزن. برای امتیاز بیشتر اول ستاره را بگیر.';
 
   @override
   String get modeSpellForge => 'آهنگری املا';
@@ -465,7 +466,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get clearBridge => 'پاک‌کردن پل';
 
   @override
-  String get kindCatchTheWord => 'واژه را بگیرید';
+  String get kindPickTheFruit =>
+      'میوهٔ درست را پیدا کن';
 
   @override
   String get kindFindTheWord => 'واژه را بیابید';
@@ -2129,34 +2131,28 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stageCelestialArchive10 => 'آسمان نانوشته';
 
-  @override
-  String get modeStarMatch => 'جفت ستاره‌ها';
 
-  @override
-  String get modeStarMatchTagline => 'کارت‌ها را برگردان و جفت‌ها را پیدا کن!';
 
-  @override
-  String get modeStarMatchInstruction =>
-      'هر واژهٔ انگلیسی را با معنی آن جفت کن. برای برگرداندن کارت، روی آن بزن.';
 
   @override
   String get modeSkyHop => 'پرش آسمانی';
 
   @override
-  String get modeSkyHopTagline => 'بادکنک‌های واژه‌ها را بترکان!';
+  String get modeSkyHopTagline =>
+      'همراه باد به‌موقع فرود بیا';
 
   @override
   String get modeSkyHopInstruction =>
-      'پیش از اینکه بادکنک از صفحه خارج شود، روی پاسخ درست بزن.';
+      'بادکنک درست را بترکان. در نوار درخشان امتیاز بیشتری بگیر.';
 
   @override
   String get modeTreasureQuest => 'در جست‌وجوی گنج';
 
   @override
   String get modeTreasureQuestTagline =>
-      'صندوق‌ها را باز کن و گوهرها را جمع کن!';
+      'راهت را در باغ گوهرها پیدا کن';
 
   @override
   String get modeTreasureQuestInstruction =>
-      'صندوق پاسخ درست را انتخاب کن تا گوهر و سکه بگیری.';
+      'مسیر صندوق درست را بکش و در راه گوهر جمع کن.';
 }

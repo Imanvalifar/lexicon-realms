@@ -21,13 +21,22 @@ final class CountdownCompleted extends GameSessionEvent {
 }
 
 final class AnswerSubmitted extends GameSessionEvent {
-  const AnswerSubmitted({required this.isCorrect, this.userAnswer});
+  const AnswerSubmitted({
+    required this.isCorrect,
+    this.userAnswer,
+    this.challengeIndex,
+    this.bonusPoints = 0,
+  });
+
+  /// Ignore stale inputs from a previous round or a disposed playfield.
+  final int? challengeIndex;
+  final int bonusPoints;
 
   final bool isCorrect;
   final String? userAnswer;
 
   @override
-  List<Object?> get props => [isCorrect, userAnswer];
+  List<Object?> get props => [isCorrect, userAnswer, challengeIndex, bonusPoints];
 }
 
 final class FeedbackCompleted extends GameSessionEvent {
