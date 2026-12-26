@@ -4,6 +4,7 @@ import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
+import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_account_section.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -166,6 +167,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
                 value: settings.localeCode,
                 onChanged: settingsCubit.setLocale,
               ),
+              const SizedBox(height: 12),
+              const CloudAccountSection(),
               const SizedBox(height: 12),
               ListTile(
                 shape: RoundedRectangleBorder(

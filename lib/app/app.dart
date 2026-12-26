@@ -7,14 +7,17 @@ import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_state.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:lexicon_realms/features/story_reader/data/services/story_knowledge_store.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,7 +35,11 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   late final CurriculumCubit _curriculumCubit;
   late final SrsCubit _srsCubit;
   late final BillingCubit _billingCubit;
+  late final CloudCubit _cloudCubit;
   StreamSubscription<BillingReward>? _rewardSubscription;
+  StreamSubscription<void>? _cloudLocalSubscription;
+  StreamSubscription<ProgressionState>? _progressionSubscription;
+  Object? _lastRewardResult;
 
   @override
   void initState() {
@@ -53,11 +60,30 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
       }
     });
     unawaited(_billingCubit.initialize());
+    _cloudCubit = sl<CloudCubit>();
+    _cloudLocalSubscription = _cloudCubit.localDataChanged.listen((_) {
+      _progressionBloc.add(const ProgressionStarted());
+      unawaited(_srsCubit.load());
+      _settingsCubit.reloadFromStorage();
+      if (sl.isRegistered<StoryKnowledgeStore>()) {
+        sl<StoryKnowledgeStore>().invalidate();
+      }
+    });
+    _progressionSubscription = _progressionBloc.stream.listen((state) {
+      final reward = state.lastUpdateResult;
+      if (reward != null && !identical(reward, _lastRewardResult)) {
+        _lastRewardResult = reward;
+        _cloudCubit.scheduleAutoSync();
+      }
+    });
+    unawaited(_cloudCubit.restore());
   }
 
   @override
   void dispose() {
     _rewardSubscription?.cancel();
+    _cloudLocalSubscription?.cancel();
+    _progressionSubscription?.cancel();
     super.dispose();
   }
 
@@ -70,6 +96,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
         BlocProvider<CurriculumCubit>.value(value: _curriculumCubit),
         BlocProvider<SrsCubit>.value(value: _srsCubit),
         BlocProvider<BillingCubit>.value(value: _billingCubit),
+        BlocProvider<CloudCubit>.value(value: _cloudCubit),
       ],
       child: BlocBuilder<SettingsCubit, AppSettings>(
         builder: (context, settings) {

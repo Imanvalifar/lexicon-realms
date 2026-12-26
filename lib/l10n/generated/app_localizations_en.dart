@@ -2223,4 +2223,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeBazaarNote => 'Payments are processed securely by CafeBazaar';
+
+  @override
+  String get cloudTitle => 'Cloud Sync';
+
+  @override
+  String get cloudGuestStatus => 'Guest — playing offline';
+
+  @override
+  String get cloudGuestSubtitle =>
+      'Play offline anytime. Sign in to back up your progress and continue on another device.';
+
+  @override
+  String get cloudSignIn => 'Sign in';
+
+  @override
+  String get cloudCreateAccount => 'Create account';
+
+  @override
+  String get cloudSignOut => 'Sign out';
+
+  @override
+  String get cloudSyncNow => 'Sync now';
+
+  @override
+  String get cloudSyncing => 'Syncing…';
+
+  @override
+  String get cloudSynced => 'All changes saved';
+
+  @override
+  String get cloudSyncFailed => 'Sync failed — tap to retry';
+
+  @override
+  String get cloudNeverSynced => 'Not synced yet';
+
+  @override
+  String cloudLastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String cloudSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get cloudChangePassword => 'Change password';
+
+  @override
+  String get cloudChangePasswordTitle => 'Change password';
+
+  @override
+  String get cloudNewPasswordHint =>
+      'Enter a new password (at least 6 characters)';
+
+  @override
+  String get cloudSave => 'Save';
+
+  @override
+  String get authSignInTitle => 'Sign in to Cloud Sync';
+
+  @override
+  String get authSignUpTitle => 'Create your account';
+
+  @override
+  String get authResetTitle => 'Reset password';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authNewPasswordLabel => 'New password';
+
+  @override
+  String get authResetHint =>
+      'Enter your email and we will send you a recovery link.';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authNoAccount => 'New here? Create an account';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authSubmitSignIn => 'Sign in';
+
+  @override
+  String get authSubmitSignUp => 'Create account';
+
+  @override
+  String get authSubmitReset => 'Send recovery link';
+
+  @override
+  String get authErrorEmailRequired => 'Enter your email address';
+
+  @override
+  String get authErrorEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authErrorPasswordRequired => 'Enter your password';
+
+  @override
+  String get authErrorPasswordShort => 'Password must be at least 6 characters';
+
+  @override
+  String get authErrorInvalidCredentials => 'Email or password is incorrect';
+
+  @override
+  String get authErrorEmailNotConfirmed => 'Please confirm your email first';
+
+  @override
+  String get authErrorEmailInUse => 'An account with this email already exists';
+
+  @override
+  String get authErrorWeakPassword => 'Password is too weak';
+
+  @override
+  String get authErrorNetwork =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get authErrorRateLimit =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get cloudSignedInNotice =>
+      'Signed in. Your progress will be backed up.';
+
+  @override
+  String get cloudSignedOutNotice => 'Signed out. Your local progress is safe.';
+
+  @override
+  String get cloudSyncSuccessNotice => 'Progress synced';
+
+  @override
+  String get cloudSyncMergedNotice => 'Device and cloud progress were merged';
+
+  @override
+  String get cloudSignUpConfirmNotice =>
+      'Check your email to confirm your account, then sign in.';
+
+  @override
+  String get cloudPasswordResetNotice =>
+      'If that email exists, a recovery link was sent.';
+
+  @override
+  String get cloudPasswordChangedNotice => 'Password updated';
 }

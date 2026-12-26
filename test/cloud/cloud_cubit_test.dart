@@ -1,0 +1,249 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/core/error/failures.dart';
+import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dart';
+
+import 'fakes.dart';
+
+CloudSession makeSession() => CloudSession(
+      accessToken: 'access-1',
+      refreshToken: 'refresh-1',
+      expiresAt: DateTime.now().add(const Duration(hours: 1)),
+      user: const CloudUser(id: 'user-1', email: 'hero@test.com'),
+    );
+
+SyncReport report({
+  List<CloudDoc> uploaded = const [],
+  List<CloudDoc> downloaded = const [],
+  List<CloudDoc> merged = const [],
+}) {
+  return SyncReport(
+    uploaded: uploaded,
+    downloaded: downloaded,
+    merged: merged,
+    syncedAt: DateTime.now(),
+  );
+}
+
+void main() {
+  late FakeCloudAuthRepository auth;
+  late FakeCloudSyncRepository sync;
+
+  CloudCubit cubit({Duration autoSyncDelay = const Duration(seconds: 12)}) {
+    return CloudCubit(auth: auth, sync: sync, autoSyncDelay: autoSyncDelay);
+  }
+
+  setUp(() {
+    auth = FakeCloudAuthRepository();
+    sync = FakeCloudSyncRepository();
+  });
+
+  test('starts in guest mode when there is no stored session', () async {
+    final c = cubit();
+    await c.restore();
+    expect(c.state.authStatus, CloudAuthStatus.guest);
+    expect(c.state.isAuthenticated, isFalse);
+    expect(sync.syncCalls, 0);
+    await c.close();
+  });
+
+  test('restores a stored session and runs a silent sync', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report(uploaded: [CloudDoc.profile]));
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(c.state.authStatus, CloudAuthStatus.authenticated);
+    expect(c.state.user?.email, 'hero@test.com');
+    expect(sync.syncCalls, 1);
+    expect(c.state.syncStatus, CloudSyncStatus.synced);
+    expect(c.state.lastSyncedAt, isNotNull);
+    await c.close();
+  });
+
+  test('signIn success authenticates and syncs', () async {
+    auth.signInResult = Success(makeSession());
+    sync.nextResult = Success(report());
+    final c = cubit();
+
+    final ok = await c.signIn(email: ' hero@test.com ', password: 'secret1');
+    expect(ok, isTrue);
+    expect(auth.calls, contains('signIn:hero@test.com'));
+    expect(c.state.isAuthenticated, isTrue);
+    expect(c.state.notice, CloudNotice.syncSuccess);
+    expect(sync.syncCalls, 1);
+    await c.close();
+  });
+
+  test('signIn failure exposes the mapped error code and stays guest',
+      () async {
+    auth.signInResult = const ErrorResult(
+      CloudAuthFailure('Invalid login credentials', code: 'invalid_credentials'),
+    );
+    final c = cubit();
+
+    final ok = await c.signIn(email: 'hero@test.com', password: 'wrong');
+    expect(ok, isFalse);
+    expect(c.state.isAuthenticated, isFalse);
+    expect(c.state.notice, CloudNotice.error);
+    expect(c.state.errorCode, 'invalid_credentials');
+    await c.close();
+  });
+
+  test('signUp that needs email confirmation stays guest with a notice',
+      () async {
+    auth.signUpResult = const Success(AuthOutcome(needsEmailConfirmation: true));
+    final c = cubit();
+
+    final ok = await c.signUp(email: 'hero@test.com', password: 'secret1');
+    expect(ok, isFalse);
+    expect(c.state.isAuthenticated, isFalse);
+    expect(c.state.notice, CloudNotice.signUpNeedsConfirmation);
+    expect(sync.syncCalls, 0);
+    await c.close();
+  });
+
+  test('signOut returns to guest and never touches local progress', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    await c.signOut();
+    expect(c.state.authStatus, CloudAuthStatus.guest);
+    expect(c.state.user, isNull);
+    expect(c.state.lastSyncedAt, isNull);
+    expect(c.state.notice, CloudNotice.signedOut);
+    expect(auth.signOutCalls, 1);
+    await c.close();
+  });
+
+  test('sync failure marks the status failed without throwing', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    sync.nextResult = const ErrorResult(
+      CloudNetworkFailure('No internet connection', code: 'offline'),
+    );
+    await c.syncNow();
+    expect(c.state.syncStatus, CloudSyncStatus.failed);
+    expect(c.state.errorCode, 'offline');
+    expect(c.state.notice, CloudNotice.error);
+    expect(c.state.isAuthenticated, isTrue);
+    await c.close();
+  });
+
+  test('sync that changes local data notifies listeners', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report(downloaded: [CloudDoc.profile]));
+    final c = cubit();
+    var changes = 0;
+    final sub = c.localDataChanged.listen((_) => changes++);
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(changes, 1);
+    await sub.cancel();
+    await c.close();
+  });
+
+  test('merged sync surfaces the merge notice', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report(merged: [CloudDoc.profile]));
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(c.state.notice, CloudNotice.syncMerged);
+    await c.close();
+  });
+
+  test('auto sync is debounced to a single run', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit(autoSyncDelay: const Duration(milliseconds: 30));
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    final initialCalls = sync.syncCalls;
+
+    c.scheduleAutoSync();
+    c.scheduleAutoSync();
+    c.scheduleAutoSync();
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+
+    expect(sync.syncCalls, initialCalls + 1);
+    await c.close();
+  });
+
+  test('signing out during a pending sync ignores the late result', () async {
+    auth.session = makeSession();
+    final pending = Completer<Result<SyncReport>>();
+    sync.pendingSync = pending;
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    var changes = 0;
+    final sub = c.localDataChanged.listen((_) => changes++);
+
+    await c.signOut();
+    pending.complete(Success(report(downloaded: [CloudDoc.profile])));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(c.state.authStatus, CloudAuthStatus.guest);
+    expect(c.state.syncStatus, CloudSyncStatus.idle);
+    expect(changes, 0);
+    await sub.cancel();
+    await c.close();
+  });
+
+  test('a revoked session during sync returns the user to guest with an error',
+      () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(c.state.isAuthenticated, isTrue);
+
+    final pending = Completer<Result<SyncReport>>();
+    sync.pendingSync = pending;
+    final syncing = c.syncNow();
+    auth.session = null;
+    pending.complete(const ErrorResult(
+      CloudAuthFailure('Session expired', code: 'unauthorized'),
+    ));
+    await syncing;
+
+    expect(c.state.authStatus, CloudAuthStatus.guest);
+    expect(c.state.user, isNull);
+    expect(c.state.notice, CloudNotice.error);
+    expect(c.state.errorCode, 'unauthorized');
+    await c.close();
+  });
+
+  test('password reset and change password surface notices', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    await c.requestPasswordReset('hero@test.com');
+    expect(c.state.notice, CloudNotice.passwordResetSent);
+
+    final ok = await c.changePassword('newpass1');
+    expect(ok, isTrue);
+    expect(c.state.notice, CloudNotice.passwordChanged);
+    await c.close();
+  });
+}

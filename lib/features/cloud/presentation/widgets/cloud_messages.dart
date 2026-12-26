@@ -1,0 +1,36 @@
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
+
+String cloudErrorText(BuildContext context, CloudState state) {
+  final l10n = context.l10n;
+  return switch (state.errorCode) {
+    'invalid_credentials' => l10n.authErrorInvalidCredentials,
+    'email_not_confirmed' => l10n.authErrorEmailNotConfirmed,
+    'user_already_exists' => l10n.authErrorEmailInUse,
+    'weak_password' => l10n.authErrorWeakPassword,
+    'offline' || 'timeout' => l10n.authErrorNetwork,
+    'rate_limit_exceeded' ||
+    'over_email_send_rate_limit' ||
+    'over_request_rate_limit' =>
+      l10n.authErrorRateLimit,
+    _ => l10n.authErrorGeneric,
+  };
+}
+
+String cloudNoticeText(BuildContext context, CloudState state) {
+  final l10n = context.l10n;
+  return switch (state.notice) {
+    CloudNotice.none => '',
+    CloudNotice.signedIn || CloudNotice.signedUp => l10n.cloudSignedInNotice,
+    CloudNotice.signedOut => l10n.cloudSignedOutNotice,
+    CloudNotice.signUpNeedsConfirmation => l10n.cloudSignUpConfirmNotice,
+    CloudNotice.syncSuccess => l10n.cloudSyncSuccessNotice,
+    CloudNotice.syncMerged => l10n.cloudSyncMergedNotice,
+    CloudNotice.passwordResetSent => l10n.cloudPasswordResetNotice,
+    CloudNotice.passwordChanged => l10n.cloudPasswordChangedNotice,
+    CloudNotice.error => cloudErrorText(context, state),
+  };
+}
+
+bool cloudNoticeIsError(CloudState state) => state.notice == CloudNotice.error;

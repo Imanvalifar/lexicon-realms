@@ -239,4 +239,6 @@ class SettingsCubit extends Cubit<AppSettings> {
     emit(next);
     await _persist();
   }
+
+  void reloadFromStorage() => _load();
 }

@@ -2218,4 +2218,162 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get storeBazaarNote =>
       'پرداخت‌ها توسط کافه‌بازار به‌صورت امن انجام می‌شود';
+
+  @override
+  String get cloudTitle => 'همگام‌سازی ابری';
+
+  @override
+  String get cloudGuestStatus => 'مهمان — آفلاین بازی می‌کنید';
+
+  @override
+  String get cloudGuestSubtitle =>
+      'هر زمان آفلاین بازی کنید. برای پشتیبان‌گیری از پیشرفت و ادامه در دستگاه دیگر وارد شوید.';
+
+  @override
+  String get cloudSignIn => 'ورود';
+
+  @override
+  String get cloudCreateAccount => 'ساخت حساب';
+
+  @override
+  String get cloudSignOut => 'خروج از حساب';
+
+  @override
+  String get cloudSyncNow => 'همگام‌سازی';
+
+  @override
+  String get cloudSyncing => 'در حال همگام‌سازی…';
+
+  @override
+  String get cloudSynced => 'همه تغییرات ذخیره شد';
+
+  @override
+  String get cloudSyncFailed =>
+      'همگام‌سازی ناموفق بود — برای تلاش دوباره بزنید';
+
+  @override
+  String get cloudNeverSynced => 'هنوز همگام‌سازی نشده';
+
+  @override
+  String cloudLastSynced(String time) {
+    return 'آخرین همگام‌سازی: $time';
+  }
+
+  @override
+  String cloudSignedInAs(String email) {
+    return 'وارد شده با $email';
+  }
+
+  @override
+  String get cloudChangePassword => 'تغییر رمز عبور';
+
+  @override
+  String get cloudChangePasswordTitle => 'تغییر رمز عبور';
+
+  @override
+  String get cloudNewPasswordHint =>
+      'رمز عبور جدید را وارد کنید (حداقل ۶ کاراکتر)';
+
+  @override
+  String get cloudSave => 'ذخیره';
+
+  @override
+  String get authSignInTitle => 'ورود به همگام‌سازی ابری';
+
+  @override
+  String get authSignUpTitle => 'ساخت حساب کاربری';
+
+  @override
+  String get authResetTitle => 'بازیابی رمز عبور';
+
+  @override
+  String get authEmailLabel => 'ایمیل';
+
+  @override
+  String get authPasswordLabel => 'رمز عبور';
+
+  @override
+  String get authNewPasswordLabel => 'رمز عبور جدید';
+
+  @override
+  String get authResetHint =>
+      'ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود.';
+
+  @override
+  String get authForgotPassword => 'رمز عبور را فراموش کرده‌اید؟';
+
+  @override
+  String get authNoAccount => 'حساب ندارید؟ حساب بسازید';
+
+  @override
+  String get authHaveAccount => 'حساب دارید؟ وارد شوید';
+
+  @override
+  String get authSubmitSignIn => 'ورود';
+
+  @override
+  String get authSubmitSignUp => 'ساخت حساب';
+
+  @override
+  String get authSubmitReset => 'ارسال لینک بازیابی';
+
+  @override
+  String get authErrorEmailRequired => 'ایمیل خود را وارد کنید';
+
+  @override
+  String get authErrorEmailInvalid => 'ایمیل معتبر وارد کنید';
+
+  @override
+  String get authErrorPasswordRequired => 'رمز عبور را وارد کنید';
+
+  @override
+  String get authErrorPasswordShort => 'رمز عبور باید حداقل ۶ کاراکتر باشد';
+
+  @override
+  String get authErrorInvalidCredentials => 'ایمیل یا رمز عبور نادرست است';
+
+  @override
+  String get authErrorEmailNotConfirmed => 'ابتدا ایمیل خود را تأیید کنید';
+
+  @override
+  String get authErrorEmailInUse => 'حسابی با این ایمیل از قبل وجود دارد';
+
+  @override
+  String get authErrorWeakPassword => 'رمز عبور خیلی ساده است';
+
+  @override
+  String get authErrorNetwork =>
+      'اتصال اینترنت برقرار نیست. اتصال خود را بررسی کنید و دوباره تلاش کنید.';
+
+  @override
+  String get authErrorRateLimit =>
+      'تلاش‌های زیاد. کمی صبر کنید و دوباره امتحان کنید.';
+
+  @override
+  String get authErrorGeneric => 'مشکلی پیش آمد. دوباره تلاش کنید.';
+
+  @override
+  String get cloudSignedInNotice =>
+      'وارد شدید. پیشرفت شما پشتیبان‌گیری می‌شود.';
+
+  @override
+  String get cloudSignedOutNotice =>
+      'از حساب خارج شدید. پیشرفت محلی شما امن است.';
+
+  @override
+  String get cloudSyncSuccessNotice => 'پیشرفت همگام‌سازی شد';
+
+  @override
+  String get cloudSyncMergedNotice => 'پیشرفت دستگاه و فضای ابری ادغام شد';
+
+  @override
+  String get cloudSignUpConfirmNotice =>
+      'برای تأیید حساب، ایمیل خود را بررسی کنید و سپس وارد شوید.';
+
+  @override
+  String get cloudPasswordResetNotice =>
+      'اگر این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد.';
+
+  @override
+  String get cloudPasswordChangedNotice => 'رمز عبور به‌روزرسانی شد';
 }

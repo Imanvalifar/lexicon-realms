@@ -136,4 +136,11 @@ class StoryKnowledgeStore {
   void dispose() {
     unawaited(_changes.close());
   }
+
+  void invalidate() {
+    _statuses.clear();
+    _loadedIds.clear();
+    _lemmaNames.clear();
+    _changes.add('*');
+  }
 }

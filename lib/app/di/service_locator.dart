@@ -20,6 +20,16 @@ import 'package:lexicon_realms/features/books/data/datasources/librivox_api.dart
 import 'package:lexicon_realms/features/books/data/repositories/book_repository_impl.dart';
 import 'package:lexicon_realms/features/books/domain/repositories/book_repository.dart';
 import 'package:lexicon_realms/features/books/presentation/cubit/book_reader_cubit.dart';
+import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_client.dart';
+import 'package:lexicon_realms/features/cloud/data/repositories/cloud_auth_repository_impl.dart';
+import 'package:lexicon_realms/features/cloud/data/repositories/cloud_sync_repository_impl.dart';
+import 'package:lexicon_realms/features/cloud/data/services/local_sync_source_impl.dart';
+import 'package:lexicon_realms/features/cloud/data/services/sync_state_store.dart';
+import 'package:lexicon_realms/features/cloud/data/services/token_store.dart';
+import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
+import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
+import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/curriculum/data/repositories/curriculum_repository_impl.dart';
 import 'package:lexicon_realms/features/curriculum/domain/repositories/curriculum_repository.dart';
@@ -249,7 +259,29 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   );
   sl.registerLazySingleton<BillingCubit>(() => BillingCubit(repository: sl()));
 
-  // 10. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
+  // 10. Cloud account & sync (Arianet BaaS, optional)
+  sl.registerLazySingleton<ArianetApiClient>(() => ArianetApiClient());
+  sl.registerLazySingleton<TokenStore>(() => SecureTokenStore());
+  sl.registerLazySingleton<SyncStateStore>(() => SyncStateStore(sl()));
+  sl.registerLazySingleton<CloudAuthRepository>(
+    () => CloudAuthRepositoryImpl(api: sl(), tokenStore: sl()),
+  );
+  sl.registerLazySingleton<LocalSyncSource>(
+    () => LocalSyncSourceImpl(storage: sl(), db: sl(), storyLocal: sl()),
+  );
+  sl.registerLazySingleton<CloudSyncRepository>(
+    () => CloudSyncRepositoryImpl(
+      api: sl(),
+      local: sl(),
+      stateStore: sl(),
+      auth: sl(),
+    ),
+  );
+  sl.registerLazySingleton<CloudCubit>(
+    () => CloudCubit(auth: sl(), sync: sl()),
+  );
+
+  // 11. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
   sl.registerLazySingleton<BookLocalDataSource>(
     () => BookLocalDataSource(sl<AppDatabase>()),
   );

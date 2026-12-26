@@ -16,8 +16,9 @@ A production-grade, offline-first English-learning RPG built with **Flutter**, *
 8. [Building & Running](#building--running)
 9. [Content Generation](#content-generation)
 10. [In-App Billing](#in-app-billing)
-11. [Testing & Quality](#testing--quality)
-12. [Troubleshooting](#troubleshooting)
+11. [Cloud Account & Sync](#cloud-account--sync-optional-arianet-baas)
+12. [Testing & Quality](#testing--quality)
+13. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -264,6 +265,44 @@ Codes are single-use per device (tracked by code ID in `EntitlementStore`) and s
 - If Bazaar disconnects during a purchase or restore, `BillingCubit` reconnects once and keeps the error notice visible; the store page disables Buy/Restore until billing is ready while gift-code activation stays available offline.
 - On-device RSA checks are the practical limit of an offline-first app. CafeBazaar's security guidance recommends moving verification to a server using `https://pardakht.cafebazaar.ir/devapi/v2/api/validate/<package>/inapp/<product_id>/purchases/<purchase_token>/` (OAuth 2.0). To migrate, replace `PurchaseVerifier` with an HTTP implementation; no domain or UI code changes are required.
 - To add Myket or Google Play, implement `BillingPlatformDataSource` and `PurchaseVerifier` for that store and switch the DI registrations in `service_locator.dart`.
+
+## Cloud Account & Sync (optional, Arianet BaaS)
+
+The game stays fully offline-first and **guest mode is the default**. SQLite and SharedPreferences remain the single source of truth; Arianet PostgreSQL stores only account data and cloud backups of user progress. Signing in is voluntary, and signing out never touches local data.
+
+| Layer | Component | Responsibility |
+| --- | --- | --- |
+| Domain | `CloudAuthRepository`, `CloudSyncRepository`, `LocalSyncSource`, `CloudDoc`/`CloudSession`/`SyncReport` | Provider-neutral contracts for auth and sync |
+| Data | `ArianetApiClient`, `CloudAuthRepositoryImpl`, `CloudSyncRepositoryImpl`, `SyncMerger`, `LocalSyncSourceImpl`, `SyncStateStore`, `SecureTokenStore` | REST/Auth calls (`/auth/v1`, `/rest/v1`), versioned sync, per-domain merge rules, secure session storage |
+| Presentation | `CloudCubit`, `CloudAccountSection` (Settings), `AuthDialog`, `ChangePasswordDialog` | Guest/signed-in status, sign in / sign up / reset, sync now, last sync time, sign out |
+
+### Cloud schema
+
+`docs/arianet/schema.sql` (paste into the Arianet project's SQL Editor once; idempotent):
+
+- `public.profiles` — one row per `auth.users` user (`display_name`, timestamps), auto-created by trigger.
+- `public.user_documents` — one row per user and document (`doc_key` ∈ `profile`, `srs`, `vocabulary`, `reader`, `settings`; `payload jsonb`; `version bigint`; `client_id`; `updated_at`), primary key `(user_id, doc_key)`.
+- RLS is enabled on both tables with owner-only policies (`auth.uid() = user_id`); `anon` has no grants.
+- `version` provides optimistic concurrency; `updated_at` is maintained by trigger.
+
+### Sync engine
+
+- **Changed documents only**: each document is hashed (canonical JSON → SHA-256) and compared with the last synced hash stored in `cloud_sync_state_v1`; unchanged documents are neither uploaded nor downloaded.
+- **Idempotent & resumable**: documents are synced one at a time; a document is marked synced only after the server confirms. A failed or interrupted sync leaves local data untouched and resumes from the last successful document. Inserts use `POST` with `version = 1`; updates use `PATCH` filtered by `version=eq.<expected>` so a concurrent write returns zero rows and the engine refetches, merges and retries (bounded).
+- **Merge instead of blind overwrite**: `SyncMerger` merges conflicting documents per domain — profile keeps the further-progressed side as base and unions achievements/words/stages (max stars/scores/counters); SRS keeps the most recent review per word; vocabulary/reader union keys and max counters (newest note / override wins); settings OR progress flags and keep device preferences for an existing local player.
+- **Auth resilience**: access tokens are refreshed on expiry and once on `401`; refresh tokens rotate on every use. `503 project_resuming` (Free plan idle wake-up) is retried once after 5 s.
+- **Background sync**: `CloudCubit.scheduleAutoSync()` debounces 12 s after a completed game session; manual **Sync now** is always available. Gameplay never waits for the network.
+
+### Setup
+
+1. Run `docs/arianet/schema.sql` in the Arianet project's **SQL Editor**.
+2. In **Auth settings**: turn **Confirm email** off (the Free plan allows 50 emails/month; with confirmation on, signups need a web redirect page). Keep sign-ups open.
+3. Endpoint and Anon Key live in `lib/features/cloud/data/config/cloud_config.dart`. Only the **Anon Key** ships in the app — never the Service/Secret Key.
+4. Verify the project: `dart run tool/verify_arianet.dart --signup` (requires the schema and email confirmation off).
+
+### Free plan limits (Arianet, verified)
+
+1 project, 30 MB PostgreSQL, 200 monthly active auth users, 10 req/s, 20 GB ingress/month, egress unlimited, 50 auth emails/month, 10 SMS OTP/month. An idle project pauses after 7 days (data kept, first request wakes it) and a paused Free project is deleted after 30 days. Paid plans keep the same endpoint and keys.
 
 ## Testing & Quality
 

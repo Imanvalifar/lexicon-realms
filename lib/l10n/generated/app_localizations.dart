@@ -4222,6 +4222,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments are processed securely by CafeBazaar'**
   String get storeBazaarNote;
+
+  /// No description provided for @cloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Sync'**
+  String get cloudTitle;
+
+  /// No description provided for @cloudGuestStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest — playing offline'**
+  String get cloudGuestStatus;
+
+  /// No description provided for @cloudGuestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play offline anytime. Sign in to back up your progress and continue on another device.'**
+  String get cloudGuestSubtitle;
+
+  /// No description provided for @cloudSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get cloudSignIn;
+
+  /// No description provided for @cloudCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get cloudCreateAccount;
+
+  /// No description provided for @cloudSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get cloudSignOut;
+
+  /// No description provided for @cloudSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get cloudSyncNow;
+
+  /// No description provided for @cloudSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get cloudSyncing;
+
+  /// No description provided for @cloudSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'All changes saved'**
+  String get cloudSynced;
+
+  /// No description provided for @cloudSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed — tap to retry'**
+  String get cloudSyncFailed;
+
+  /// No description provided for @cloudNeverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get cloudNeverSynced;
+
+  /// No description provided for @cloudLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String cloudLastSynced(String time);
+
+  /// No description provided for @cloudSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String cloudSignedInAs(String email);
+
+  /// No description provided for @cloudChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get cloudChangePassword;
+
+  /// No description provided for @cloudChangePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get cloudChangePasswordTitle;
+
+  /// No description provided for @cloudNewPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new password (at least 6 characters)'**
+  String get cloudNewPasswordHint;
+
+  /// No description provided for @cloudSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cloudSave;
+
+  /// No description provided for @authSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Cloud Sync'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get authResetTitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNewPasswordLabel;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we will send you a recovery link.'**
+  String get authResetHint;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authSubmitSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSubmitSignIn;
+
+  /// No description provided for @authSubmitSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authSubmitSignUp;
+
+  /// No description provided for @authSubmitReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send recovery link'**
+  String get authSubmitReset;
+
+  /// No description provided for @authErrorEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get authErrorEmailRequired;
+
+  /// No description provided for @authErrorEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get authErrorEmailInvalid;
+
+  /// No description provided for @authErrorPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authErrorPasswordRequired;
+
+  /// No description provided for @authErrorPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get authErrorPasswordShort;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your email first'**
+  String get authErrorEmailNotConfirmed;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too weak'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a moment and try again.'**
+  String get authErrorRateLimit;
+
+  /// No description provided for @authErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authErrorGeneric;
+
+  /// No description provided for @cloudSignedInNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Your progress will be backed up.'**
+  String get cloudSignedInNotice;
+
+  /// No description provided for @cloudSignedOutNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your local progress is safe.'**
+  String get cloudSignedOutNotice;
+
+  /// No description provided for @cloudSyncSuccessNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress synced'**
+  String get cloudSyncSuccessNotice;
+
+  /// No description provided for @cloudSyncMergedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device and cloud progress were merged'**
+  String get cloudSyncMergedNotice;
+
+  /// No description provided for @cloudSignUpConfirmNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then sign in.'**
+  String get cloudSignUpConfirmNotice;
+
+  /// No description provided for @cloudPasswordResetNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'If that email exists, a recovery link was sent.'**
+  String get cloudPasswordResetNotice;
+
+  /// No description provided for @cloudPasswordChangedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated'**
+  String get cloudPasswordChangedNotice;
 }
 
 class _AppLocalizationsDelegate

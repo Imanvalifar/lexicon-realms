@@ -1071,5 +1071,67 @@
   "storePriceUnavailable": "Price unavailable",
   "storeOpen": "Store & Premium",
   "storeOpenSub": "Unlock extras or use a gift code",
-  "storeBazaarNote": "Payments are processed securely by CafeBazaar"
+  "storeBazaarNote": "Payments are processed securely by CafeBazaar",
+  "cloudTitle": "Cloud Sync",
+  "cloudGuestStatus": "Guest — playing offline",
+  "cloudGuestSubtitle": "Play offline anytime. Sign in to back up your progress and continue on another device.",
+  "cloudSignIn": "Sign in",
+  "cloudCreateAccount": "Create account",
+  "cloudSignOut": "Sign out",
+  "cloudSyncNow": "Sync now",
+  "cloudSyncing": "Syncing…",
+  "cloudSynced": "All changes saved",
+  "cloudSyncFailed": "Sync failed — tap to retry",
+  "cloudNeverSynced": "Not synced yet",
+  "cloudLastSynced": "Last synced {time}",
+  "@cloudLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSignedInAs": "Signed in as {email}",
+  "@cloudSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudChangePassword": "Change password",
+  "cloudChangePasswordTitle": "Change password",
+  "cloudNewPasswordHint": "Enter a new password (at least 6 characters)",
+  "cloudSave": "Save",
+  "authSignInTitle": "Sign in to Cloud Sync",
+  "authSignUpTitle": "Create your account",
+  "authResetTitle": "Reset password",
+  "authEmailLabel": "Email",
+  "authPasswordLabel": "Password",
+  "authNewPasswordLabel": "New password",
+  "authResetHint": "Enter your email and we will send you a recovery link.",
+  "authForgotPassword": "Forgot password?",
+  "authNoAccount": "New here? Create an account",
+  "authHaveAccount": "Already have an account? Sign in",
+  "authSubmitSignIn": "Sign in",
+  "authSubmitSignUp": "Create account",
+  "authSubmitReset": "Send recovery link",
+  "authErrorEmailRequired": "Enter your email address",
+  "authErrorEmailInvalid": "Enter a valid email address",
+  "authErrorPasswordRequired": "Enter your password",
+  "authErrorPasswordShort": "Password must be at least 6 characters",
+  "authErrorInvalidCredentials": "Email or password is incorrect",
+  "authErrorEmailNotConfirmed": "Please confirm your email first",
+  "authErrorEmailInUse": "An account with this email already exists",
+  "authErrorWeakPassword": "Password is too weak",
+  "authErrorNetwork": "No internet connection. Check your connection and try again.",
+  "authErrorRateLimit": "Too many attempts. Please wait a moment and try again.",
+  "authErrorGeneric": "Something went wrong. Please try again.",
+  "cloudSignedInNotice": "Signed in. Your progress will be backed up.",
+  "cloudSignedOutNotice": "Signed out. Your local progress is safe.",
+  "cloudSyncSuccessNotice": "Progress synced",
+  "cloudSyncMergedNotice": "Device and cloud progress were merged",
+  "cloudSignUpConfirmNotice": "Check your email to confirm your account, then sign in.",
+  "cloudPasswordResetNotice": "If that email exists, a recovery link was sent.",
+  "cloudPasswordChangedNotice": "Password updated"
 }

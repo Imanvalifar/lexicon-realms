@@ -55,3 +55,32 @@ final class BillingRedeemFailure extends BillingFailure {
 final class BillingPlatformFailure extends BillingFailure {
   const BillingPlatformFailure(super.message, {super.code});
 }
+
+sealed class CloudFailure extends Failure {
+  const CloudFailure(super.message, {this.code});
+
+  final String? code;
+
+  @override
+  List<Object?> get props => [message, code];
+}
+
+final class CloudAuthFailure extends CloudFailure {
+  const CloudAuthFailure(super.message, {super.code});
+}
+
+final class CloudNetworkFailure extends CloudFailure {
+  const CloudNetworkFailure(super.message, {super.code});
+}
+
+final class CloudRateLimitFailure extends CloudFailure {
+  const CloudRateLimitFailure(super.message, {super.code});
+}
+
+final class CloudUnavailableFailure extends CloudFailure {
+  const CloudUnavailableFailure(super.message, {super.code});
+}
+
+final class CloudSyncFailure extends CloudFailure {
+  const CloudSyncFailure(super.message, {super.code});
+}

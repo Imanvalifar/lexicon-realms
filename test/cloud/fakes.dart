@@ -1,0 +1,543 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:lexicon_realms/core/error/failures.dart';
+import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/core/services/storage_service.dart';
+import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_client.dart';
+import 'package:lexicon_realms/features/cloud/data/services/token_store.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
+import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
+import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
+import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
+
+class MemoryStorage implements StorageService {
+  final Map<String, String> values = {};
+
+  @override
+  String? readString(String key) => values[key];
+
+  @override
+  Future<void> writeString(String key, String value) async {
+    values[key] = value;
+  }
+
+  @override
+  bool containsKey(String key) => values.containsKey(key);
+
+  @override
+  Future<void> remove(String key) async {
+    values.remove(key);
+  }
+}
+
+class InMemoryTokenStore implements TokenStore {
+  CloudSession? session;
+
+  @override
+  Future<CloudSession?> read() async => session;
+
+  @override
+  Future<void> write(CloudSession value) async {
+    session = value;
+  }
+
+  @override
+  Future<void> clear() async {
+    session = null;
+  }
+}
+
+class FakeLocalSyncSource implements LocalSyncSource {
+  final Map<CloudDoc, Map<String, dynamic>> documents = {};
+  final List<CloudDoc> writes = [];
+
+  void seed(CloudDoc doc, Map<String, dynamic> payload) {
+    documents[doc] = _deepCopy(payload);
+  }
+
+  @override
+  Future<Map<String, dynamic>> read(CloudDoc doc) async {
+    return _deepCopy(documents[doc] ?? _defaultPayload(doc));
+  }
+
+  @override
+  Future<void> write(CloudDoc doc, Map<String, dynamic> payload) async {
+    writes.add(doc);
+    documents[doc] = _deepCopy(payload);
+  }
+
+  static Map<String, dynamic> _defaultPayload(CloudDoc doc) {
+    return switch (doc) {
+      CloudDoc.profile => {
+          'name': 'Explorer',
+          'level': 1,
+          'xp': 0,
+          'totalXp': 0,
+          'coins': 150,
+          'gems': 5,
+          'streakDays': 0,
+          'lastActiveDate': null,
+          'longestStreak': 0,
+          'totalCorrectAnswers': 0,
+          'totalWrongAnswers': 0,
+          'totalStagesCompleted': 0,
+          'bossesDefeated': 0,
+          'bestCombo': 0,
+          'perfectStages': 0,
+          'encounteredWordIds': <String>[],
+          'stageRecords': <String, dynamic>{},
+          'unlockedAchievementIds': <String>[],
+          'questDate': null,
+          'dailyCorrect': 0,
+          'dailyStages': 0,
+          'dailyReviews': 0,
+          'activeAdultCompanionId': 'knight_aldric',
+          'activeChildCompanionId': 'animal_bear',
+          'unlockedCompanionIds': <String>['knight_aldric', 'animal_bear'],
+          'companionLevels': {'shared': 1},
+          'ownedShopItemIds': <String>[],
+          'equippedItemsByCompanion': <String, dynamic>{},
+          'claimedDailyWordDate': null,
+        },
+      CloudDoc.srs => <String, dynamic>{},
+      CloudDoc.vocabulary => {'words': <String, dynamic>{}},
+      CloudDoc.reader => {'words': <String, dynamic>{}},
+      CloudDoc.settings => {
+          'sfxEnabled': true,
+          'musicEnabled': true,
+          'ttsEnabled': true,
+          'persianHintsEnabled': true,
+          'localeCode': 'en',
+          'worldMode': 'adult',
+          'darkMode': true,
+          'hasSelectedWorld': false,
+          'hasCompletedPlacement': false,
+          'userCefrLevel': 'A1',
+        },
+    };
+  }
+
+  static Map<String, dynamic> _deepCopy(Map<String, dynamic> source) =>
+      jsonDecode(jsonEncode(source)) as Map<String, dynamic>;
+}
+
+class FakeCloudAuthRepository implements CloudAuthRepository {
+  CloudSession? session;
+  bool restoreCalls = false;
+  Result<AuthOutcome>? signUpResult;
+  Result<CloudSession>? signInResult;
+  Result<void>? resetResult;
+  Result<void>? changePasswordResult;
+  Result<CloudSession>? refreshResult;
+  int signOutCalls = 0;
+  final List<String> calls = [];
+
+  @override
+  CloudSession? get currentSession => session;
+
+  @override
+  bool get isAuthenticated => session != null;
+
+  @override
+  Future<Result<CloudSession?>> restoreSession() async {
+    restoreCalls = true;
+    return Success(session);
+  }
+
+  @override
+  Future<Result<CloudSession>> refreshSession() async {
+    final result = refreshResult;
+    if (result == null) {
+      return const ErrorResult(CloudAuthFailure('No refresh configured'));
+    }
+    if (result case Success(:final data)) {
+      session = data;
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<AuthOutcome>> signUp({
+    required String email,
+    required String password,
+  }) async {
+    calls.add('signUp:$email');
+    final result = signUpResult;
+    if (result == null) {
+      return const ErrorResult(CloudAuthFailure('No signup configured'));
+    }
+    if (result case Success(:final data)) {
+      session = data.session;
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<CloudSession>> signIn({
+    required String email,
+    required String password,
+  }) async {
+    calls.add('signIn:$email');
+    final result = signInResult;
+    if (result == null) {
+      return const ErrorResult(CloudAuthFailure('No signin configured'));
+    }
+    if (result case Success(:final data)) {
+      session = data;
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<void>> signOut() async {
+    calls.add('signOut');
+    signOutCalls++;
+    session = null;
+    return const Success(null);
+  }
+
+  @override
+  Future<Result<void>> requestPasswordReset(String email) async {
+    calls.add('reset:$email');
+    return resetResult ?? const Success(null);
+  }
+
+  @override
+  Future<Result<void>> changePassword(String newPassword) async {
+    calls.add('changePassword');
+    return changePasswordResult ?? const Success(null);
+  }
+}
+
+class FakeCloudSyncRepository implements CloudSyncRepository {
+  bool localProgress = false;
+  bool remoteProgress = false;
+  Result<SyncReport>? nextResult;
+  int syncCalls = 0;
+  Completer<Result<SyncReport>>? pendingSync;
+  final List<FirstSyncPolicy> policies = [];
+
+  @override
+  Future<Result<bool>> hasLocalProgress() async => Success(localProgress);
+
+  @override
+  Future<Result<bool>> hasRemoteProgress(CloudSession session) async =>
+      Success(remoteProgress);
+
+  @override
+  Future<Result<SyncReport>> sync(
+    CloudSession session, {
+    FirstSyncPolicy policy = FirstSyncPolicy.merge,
+  }) async {
+    syncCalls++;
+    policies.add(policy);
+    final pending = pendingSync;
+    if (pending != null) return pending.future;
+    final result = nextResult;
+    if (result != null) return result;
+    return Success(SyncReport(
+      uploaded: const [],
+      downloaded: const [],
+      merged: const [],
+      syncedAt: DateTime.now(),
+    ));
+  }
+}
+
+class FakeArianetServer {
+  FakeArianetServer();
+
+  final Map<String, String> passwords = {};
+  final Map<String, String> emailToId = {};
+  final Map<String, String> idToEmail = {};
+  final Map<String, String> accessTokens = {};
+  final Map<String, String> refreshTokens = {};
+  final Set<String> expiredTokens = {};
+  final Map<String, Map<String, Map<String, dynamic>>> documents = {};
+  final List<String> requests = [];
+  bool autoConfirmSignup = true;
+  bool offline = false;
+  int transientResumingResponses = 0;
+  int conflictOnNextPatch = 0;
+  int failWritesAfter = -1;
+  Completer<void>? holdNextPatch;
+  Completer<void>? holdNextFetch;
+  int _sequence = 0;
+
+  http.Client get client => MockClient(_handle);
+
+  int get writeCount => requests
+      .where((r) => r.startsWith('POST /rest') || r.startsWith('PATCH /rest'))
+      .length;
+
+  void seedDocument(String userId, CloudDoc doc, Map<String, dynamic> payload,
+      {int version = 1}) {
+    documents.putIfAbsent(userId, () => {})[doc.wireName] = {
+      'user_id': userId,
+      'doc_key': doc.wireName,
+      'payload': payload,
+      'version': version,
+      'client_id': 'other-device',
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+  }
+
+  Future<http.Response> _handle(http.Request request) async {
+    final path = request.url.path;
+    requests.add('${request.method} $path');
+    if (offline) throw http.ClientException('offline');
+    if (path == '/rest/v1/user_documents' &&
+        (request.method == 'POST' || request.method == 'PATCH')) {
+      if (failWritesAfter == 0) throw http.ClientException('offline');
+      if (failWritesAfter > 0) failWritesAfter--;
+    }
+
+    if (path.startsWith('/rest') && request.method == 'GET') {
+      final hold = holdNextFetch;
+      if (hold != null) {
+        holdNextFetch = null;
+        await hold.future;
+      }
+    }
+    if (path.startsWith('/rest') && request.method == 'PATCH') {
+      final hold = holdNextPatch;
+      if (hold != null) {
+        holdNextPatch = null;
+        await hold.future;
+      }
+    }
+
+    if (_header(request, 'apikey') != FakeArianetServerConfig.anonKey) {
+      return _json(401, {'code': 'invalid_api_key', 'message': 'bad key'});
+    }
+
+    if (path == '/auth/v1/signup' && request.method == 'POST') {
+      return _signUp(request);
+    }
+    if (path == '/auth/v1/token' && request.method == 'POST') {
+      final grant = request.url.queryParameters['grant_type'];
+      return grant == 'refresh_token'
+          ? _refresh(request)
+          : _passwordGrant(request);
+    }
+    if (path == '/auth/v1/logout' && request.method == 'POST') {
+      return http.Response('', 204);
+    }
+    if (path == '/auth/v1/recover' && request.method == 'POST') {
+      return _json(200, {});
+    }
+    if (path == '/auth/v1/user' && request.method == 'PUT') {
+      return _changePassword(request);
+    }
+
+    final userId = _authenticatedUser(request);
+    if (userId == null) {
+      return _json(401, {
+        'code': 'invalid_token',
+        'message': 'invalid or expired token',
+      });
+    }
+
+    if (path == '/rest/v1/user_documents') {
+      switch (request.method) {
+        case 'GET':
+          return _listDocuments(request, userId);
+        case 'POST':
+          return _insertDocument(request, userId);
+        case 'PATCH':
+          return _updateDocument(request, userId);
+      }
+    }
+    return _json(404, {'code': 'not_found', 'message': 'no route $path'});
+  }
+
+  http.Response _signUp(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final email = body['email'] as String;
+    final password = body['password'] as String;
+    if (passwords.containsKey(email)) {
+      return _json(422, {
+        'error_code': 'user_already_exists',
+        'msg': 'User already registered',
+      });
+    }
+    if (password.length < 6) {
+      return _json(422, {'error_code': 'weak_password', 'msg': 'Weak password'});
+    }
+    final id = _newId('user');
+    passwords[email] = password;
+    emailToId[email] = id;
+    idToEmail[id] = email;
+    if (!autoConfirmSignup) {
+      return _json(200, {'id': id, 'email': email, 'role': 'authenticated'});
+    }
+    return _json(200, _sessionJson(id, email));
+  }
+
+  http.Response _passwordGrant(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final email = body['email'] as String;
+    final password = body['password'] as String;
+    if (passwords[email] != password) {
+      return _json(400, {
+        'error_code': 'invalid_credentials',
+        'msg': 'Invalid login credentials',
+      });
+    }
+    return _json(200, _sessionJson(emailToId[email]!, email));
+  }
+
+  http.Response _refresh(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final token = body['refresh_token'] as String;
+    final userId = refreshTokens.remove(token);
+    if (userId == null) {
+      return _json(400, {
+        'error_code': 'refresh_token_already_used',
+        'msg': 'Invalid refresh token',
+      });
+    }
+    return _json(200, _sessionJson(userId, idToEmail[userId]!));
+  }
+
+  http.Response _changePassword(http.Request request) {
+    final userId = _authenticatedUser(request);
+    if (userId == null) {
+      return _json(401, {'code': 'invalid_token'});
+    }
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final email = idToEmail[userId]!;
+    passwords[email] = body['password'] as String;
+    return _json(200, {'id': userId, 'email': email});
+  }
+
+  Map<String, dynamic> _sessionJson(String userId, String email) {
+    _sequence++;
+    final access = 'access-$userId-$_sequence';
+    final refresh = 'refresh-$userId-$_sequence';
+    accessTokens[access] = userId;
+    refreshTokens[refresh] = userId;
+    final expiresAt = DateTime.now().add(const Duration(hours: 1));
+    return {
+      'access_token': access,
+      'token_type': 'bearer',
+      'expires_in': 3600,
+      'expires_at': expiresAt.millisecondsSinceEpoch ~/ 1000,
+      'refresh_token': refresh,
+      'user': {'id': userId, 'email': email, 'role': 'authenticated'},
+    };
+  }
+
+  String? _authenticatedUser(http.Request request) {
+    final header = _header(request, 'Authorization');
+    if (header == null || !header.startsWith('Bearer ')) return null;
+    final token = header.substring('Bearer '.length);
+    if (expiredTokens.contains(token)) return null;
+    return accessTokens[token];
+  }
+
+  String? _header(http.Request request, String name) {
+    for (final entry in request.headers.entries) {
+      if (entry.key.toLowerCase() == name.toLowerCase()) return entry.value;
+    }
+    return null;
+  }
+
+  http.Response _listDocuments(http.Request request, String userId) {
+    final docFilter = _eqFilter(request.url.queryParameters['doc_key']);
+    final rows = (documents[userId] ?? {}).values
+        .where((row) => docFilter == null || row['doc_key'] == docFilter)
+        .map((row) => _publicRow(row))
+        .toList();
+    return _json(200, rows);
+  }
+
+  http.Response _insertDocument(http.Request request, String userId) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    if (body['user_id'] != userId) {
+      return _json(403, {
+        'code': '42501',
+        'message': 'new row violates row-level security policy',
+      });
+    }
+    final key = body['doc_key'] as String;
+    final userDocs = documents.putIfAbsent(userId, () => {});
+    if (userDocs.containsKey(key)) {
+      return _json(409, {'code': '23505', 'message': 'duplicate key value'});
+    }
+    userDocs[key] = {
+      'user_id': userId,
+      'doc_key': key,
+      'payload': body['payload'],
+      'version': (body['version'] as num?)?.toInt() ?? 1,
+      'client_id': body['client_id'] ?? '',
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    return _json(201, [_publicRow(userDocs[key]!)]);
+  }
+
+  http.Response _updateDocument(http.Request request, String userId) {
+    if (transientResumingResponses > 0) {
+      transientResumingResponses--;
+      return _json(503, {'code': 'project_resuming'});
+    }
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final key = _eqFilter(request.url.queryParameters['doc_key']);
+    final expectedVersion =
+        int.tryParse(_eqFilter(request.url.queryParameters['version']) ?? '');
+    final userDocs = documents[userId] ?? {};
+    final row = userDocs[key];
+    if (row == null || row['version'] != expectedVersion) {
+      return _json(200, []);
+    }
+    if (conflictOnNextPatch > 0) {
+      conflictOnNextPatch--;
+      row['version'] = (row['version'] as int) + 1;
+      row['client_id'] = 'concurrent-device';
+      row['updated_at'] = DateTime.now().toUtc().toIso8601String();
+      return _json(200, []);
+    }
+    row['payload'] = body['payload'];
+    row['version'] = body['version'];
+    row['client_id'] = body['client_id'] ?? '';
+    row['updated_at'] = DateTime.now().toUtc().toIso8601String();
+    return _json(200, [_publicRow(row)]);
+  }
+
+  Map<String, dynamic> _publicRow(Map<String, dynamic> row) => {
+        'doc_key': row['doc_key'],
+        'payload': row['payload'],
+        'version': row['version'],
+        'updated_at': row['updated_at'],
+        'client_id': row['client_id'],
+      };
+
+  String? _eqFilter(String? raw) {
+    if (raw == null || !raw.startsWith('eq.')) return null;
+    return raw.substring(3);
+  }
+
+  String _newId(String prefix) => '$prefix-${++_sequence}';
+
+  http.Response _json(int status, Object body) => http.Response(
+        jsonEncode(body),
+        status,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+}
+
+abstract final class FakeArianetServerConfig {
+  static const String anonKey = 'test-anon-key';
+  static const String baseUrl = 'https://fake.baas.arianet.app';
+}
+
+ArianetApiClient clientFor(FakeArianetServer server) => ArianetApiClient(
+      httpClient: server.client,
+      baseUrl: FakeArianetServerConfig.baseUrl,
+      anonKey: FakeArianetServerConfig.anonKey,
+      requestTimeout: const Duration(seconds: 2),
+      resumingRetryDelay: Duration.zero,
+    );

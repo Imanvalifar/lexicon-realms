@@ -996,5 +996,67 @@
   "storePriceUnavailable": "قیمت در دسترس نیست",
   "storeOpen": "فروشگاه و پریمیوم",
   "storeOpenSub": "امکانات ویژه یا کد هدیه",
-  "storeBazaarNote": "پرداخت‌ها توسط کافه‌بازار به‌صورت امن انجام می‌شود"
+  "storeBazaarNote": "پرداخت‌ها توسط کافه‌بازار به‌صورت امن انجام می‌شود",
+  "cloudTitle": "همگام‌سازی ابری",
+  "cloudGuestStatus": "مهمان — آفلاین بازی می‌کنید",
+  "cloudGuestSubtitle": "هر زمان آفلاین بازی کنید. برای پشتیبان‌گیری از پیشرفت و ادامه در دستگاه دیگر وارد شوید.",
+  "cloudSignIn": "ورود",
+  "cloudCreateAccount": "ساخت حساب",
+  "cloudSignOut": "خروج از حساب",
+  "cloudSyncNow": "همگام‌سازی",
+  "cloudSyncing": "در حال همگام‌سازی…",
+  "cloudSynced": "همه تغییرات ذخیره شد",
+  "cloudSyncFailed": "همگام‌سازی ناموفق بود — برای تلاش دوباره بزنید",
+  "cloudNeverSynced": "هنوز همگام‌سازی نشده",
+  "cloudLastSynced": "آخرین همگام‌سازی: {time}",
+  "@cloudLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSignedInAs": "وارد شده با {email}",
+  "@cloudSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudChangePassword": "تغییر رمز عبور",
+  "cloudChangePasswordTitle": "تغییر رمز عبور",
+  "cloudNewPasswordHint": "رمز عبور جدید را وارد کنید (حداقل ۶ کاراکتر)",
+  "cloudSave": "ذخیره",
+  "authSignInTitle": "ورود به همگام‌سازی ابری",
+  "authSignUpTitle": "ساخت حساب کاربری",
+  "authResetTitle": "بازیابی رمز عبور",
+  "authEmailLabel": "ایمیل",
+  "authPasswordLabel": "رمز عبور",
+  "authNewPasswordLabel": "رمز عبور جدید",
+  "authResetHint": "ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود.",
+  "authForgotPassword": "رمز عبور را فراموش کرده‌اید؟",
+  "authNoAccount": "حساب ندارید؟ حساب بسازید",
+  "authHaveAccount": "حساب دارید؟ وارد شوید",
+  "authSubmitSignIn": "ورود",
+  "authSubmitSignUp": "ساخت حساب",
+  "authSubmitReset": "ارسال لینک بازیابی",
+  "authErrorEmailRequired": "ایمیل خود را وارد کنید",
+  "authErrorEmailInvalid": "ایمیل معتبر وارد کنید",
+  "authErrorPasswordRequired": "رمز عبور را وارد کنید",
+  "authErrorPasswordShort": "رمز عبور باید حداقل ۶ کاراکتر باشد",
+  "authErrorInvalidCredentials": "ایمیل یا رمز عبور نادرست است",
+  "authErrorEmailNotConfirmed": "ابتدا ایمیل خود را تأیید کنید",
+  "authErrorEmailInUse": "حسابی با این ایمیل از قبل وجود دارد",
+  "authErrorWeakPassword": "رمز عبور خیلی ساده است",
+  "authErrorNetwork": "اتصال اینترنت برقرار نیست. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+  "authErrorRateLimit": "تلاش‌های زیاد. کمی صبر کنید و دوباره امتحان کنید.",
+  "authErrorGeneric": "مشکلی پیش آمد. دوباره تلاش کنید.",
+  "cloudSignedInNotice": "وارد شدید. پیشرفت شما پشتیبان‌گیری می‌شود.",
+  "cloudSignedOutNotice": "از حساب خارج شدید. پیشرفت محلی شما امن است.",
+  "cloudSyncSuccessNotice": "پیشرفت همگام‌سازی شد",
+  "cloudSyncMergedNotice": "پیشرفت دستگاه و فضای ابری ادغام شد",
+  "cloudSignUpConfirmNotice": "برای تأیید حساب، ایمیل خود را بررسی کنید و سپس وارد شوید.",
+  "cloudPasswordResetNotice": "اگر این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد.",
+  "cloudPasswordChangedNotice": "رمز عبور به‌روزرسانی شد"
 }
