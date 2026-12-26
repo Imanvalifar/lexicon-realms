@@ -10,15 +10,15 @@ class TreasureCrateTile extends StatelessWidget {
   const TreasureCrateTile({
     super.key,
     required this.label,
-    required this.index,
     required this.worldMode,
     required this.revealState,
     required this.isHintHighlighted,
     required this.onTap,
+    required this.horizontal,
   });
 
+  final bool horizontal;
   final String label;
-  final int index;
   final WorldMode worldMode;
   final CrateRevealState revealState;
   final bool isHintHighlighted;
@@ -26,11 +26,11 @@ class TreasureCrateTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gemAsset = GameSvgAssets.gems[index % GameSvgAssets.gems.length];
     final crateAsset = switch (revealState) {
       CrateRevealState.idle => GameSvgAssets.chestClosed,
       CrateRevealState.correct => GameSvgAssets.chestOpen,
-      CrateRevealState.wrong => GameSvgAssets.crateDanger,
+      CrateRevealState.wrong => worldMode.isChildren
+          ? GameSvgAssets.chestClosed : GameSvgAssets.crateDanger,
     };
 
     final borderColor = switch (revealState) {
@@ -41,93 +41,33 @@ class TreasureCrateTile extends StatelessWidget {
           : Colors.white.withValues(alpha: 0.24),
     };
 
-    final bgColor = switch (revealState) {
-      CrateRevealState.correct =>
-        const Color(0xFF065F46).withValues(alpha: 0.78),
-      CrateRevealState.wrong =>
-        const Color(0xFF7F1D1D).withValues(alpha: 0.78),
-      CrateRevealState.idle =>
-        const Color(0xFF0F172A).withValues(alpha: 0.62),
-    };
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutBack,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: borderColor,
-            width: isHintHighlighted || revealState != CrateRevealState.idle
-                ? 2.5
-                : 1.5,
+    final chest = SvgAsset(crateAsset, width: horizontal ? 44 : 68);
+    final text = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(label, maxLines: 1, style: const TextStyle(
+        color: Colors.white, fontWeight: FontWeight.w700,
+        fontFamily: 'Fredoka', fontSize: 17,
+      )),
+    );
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 170),
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: worldMode.isChildren ? const Color(0xED485681) : const Color(0xED201932),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: borderColor, width: isHintHighlighted ? 3 : 1.5),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: borderColor.withValues(alpha: 0.22),
-              blurRadius: 12,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Center(
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  alignment: Alignment.center,
-                  children: [
-                    AnimatedScale(
-                      scale: revealState == CrateRevealState.correct ? 1.16 : 1.0,
-                      duration: const Duration(milliseconds: 240),
-                      child: FittedBox(
-                        fit: BoxFit.contain,
-                        child: SvgAsset(crateAsset, width: 68, height: 64),
-                      ),
-                    ),
-                    if (revealState == CrateRevealState.correct)
-                      Positioned(
-                        top: -8,
-                        right: -14,
-                        child: SvgAsset(gemAsset, width: 28, height: 28),
-                      ),
-                    if (revealState == CrateRevealState.wrong)
-                      const Positioned(
-                        top: -6,
-                        right: -12,
-                        child: SvgAsset(GameSvgAssets.skull, width: 24, height: 24),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
+          child: horizontal
+              ? Row(children: [chest, Expanded(child: Center(child: text))])
+              : Column(children: [
+                  Expanded(child: Center(child: chest)),
+                  SizedBox(height: 22, child: text),
+                ]),
         ),
       ),
     );

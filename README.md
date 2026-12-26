@@ -55,8 +55,8 @@ The campaign mixes three Flutter playfields with three Flame worlds.
 | Game | How to play |
 | --- | --- |
 | **Orchard Rush** | Pick the matching fruit by swiping or tapping. Collect a star first for 40 bonus points. Kids get a second try. |
-| **Sky Hop** | Pop the balloon carrying the correct word. |
-| **Treasure Quest** | Open the chest with the matching answer. |
+| **Sky Hop** | Pop the matching balloon in the gold band for 30 extra points. Kids get slower flights and a wider window. |
+| **Treasure Quest** | Lead your character through gems to the matching chest. Backtrack to undo, or tap a chest directly. Adults navigate rocks. |
 | **Spell Forge** | Assemble a word from letter crystals. |
 | **Rune Bridge** | Arrange runes to build a sentence. |
 | **Boss Battle** | Answer questions to advance the encounter with your equipped character. |

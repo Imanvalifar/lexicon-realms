@@ -13,11 +13,11 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
+import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/sky_hop/presentation/widgets/sky_hop_board.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
-import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';

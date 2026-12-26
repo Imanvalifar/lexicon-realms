@@ -155,7 +155,15 @@ void main() {
           expect(find.textContaining('Blackened Plate Suit'), findsOneWidget);
           expect(find.textContaining('IRON DARK KNIGHT'), findsOneWidget);
         }
+        for (final viewport in const [
+          Size(844, 390), Size(568, 320), Size(320, 568),
+        ]) {
+          tester.view.physicalSize = viewport;
+          await pumpFrames(4);
+          expect(tester.takeException(), isNull, reason: '$mode at $viewport');
+        }
         await tester.pumpWidget(const SizedBox.shrink());
+        tester.view.physicalSize = const Size(390, 844);
       }
 
       await sl.reset();

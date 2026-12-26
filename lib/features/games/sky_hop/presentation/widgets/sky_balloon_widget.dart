@@ -40,6 +40,7 @@ class SkyBalloonWidget extends StatelessWidget {
     };
 
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: isPopped ? null : onTap,
       child: AnimatedScale(
         scale: popState == BalloonPopState.correct
@@ -54,43 +55,22 @@ class SkyBalloonWidget extends StatelessWidget {
         child: AnimatedOpacity(
           opacity: popState == BalloonPopState.wrong ? 0.45 : 1.0,
           duration: const Duration(milliseconds: 220),
-          child: SizedBox(
-            width: 146,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+          child: Column(
               children: [
-                Stack(
-                  clipBehavior: Clip.none,
-                  alignment: Alignment.center,
-                  children: [
-                    if (isHinted)
-                      Container(
-                        width: 108,
-                        height: 108,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFFFBBF24).withValues(alpha: 0.55),
-                              blurRadius: 24,
-                              spreadRadius: 4,
-                            ),
-                          ],
-                        ),
-                      ),
-                    SvgAsset(balloonSvg, width: 92, height: 112),
-                    if (popState == BalloonPopState.correct)
-                      const Positioned(
-                        top: -6,
-                        right: 10,
-                        child: SvgAsset(GameSvgAssets.star, width: 30, height: 30),
-                      ),
-                  ],
+                Expanded(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Positioned.fill(child: SvgAsset(balloonSvg)),
+                      if (popState == BalloonPopState.correct)
+                        const Icon(Icons.star_rounded, color: Color(0xFFFFED8E)),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 4),
                 Container(
+                  height: 32,
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
                   decoration: BoxDecoration(
                     color: badgeColor,
                     borderRadius: BorderRadius.circular(14),
@@ -106,21 +86,15 @@ class SkyBalloonWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label, maxLines: 1, style: const TextStyle(
+                      fontFamily: 'Fredoka', fontSize: 17,
+                      fontWeight: FontWeight.w700, color: Colors.white,
+                    )),
                   ),
                 ),
               ],
-            ),
           ),
         ),
       ),

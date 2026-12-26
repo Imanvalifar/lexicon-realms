@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/rendering.dart' show CustomPainterSemantics, SemanticsBuilderCallback;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart' show SemanticsProperties;
 import 'package:flutter/services.dart';
@@ -121,7 +120,9 @@ class OrchardBoardState extends State<OrchardBoard>
   void _prepare(GameSessionState state, bool children, bool still) {
     final challenge = state.currentChallenge!;
     if (_index == state.currentIndex && children == _round?.children &&
-        still == _round?.still) return;
+        still == _round?.still) {
+      return;
+    }
     _index = state.currentIndex;
     _round = OrchardRound(
       answers: challenge.options,
@@ -156,7 +157,9 @@ class OrchardBoardState extends State<OrchardBoard>
     if (last == null || round == null) return;
     final state = widget.sessionBloc.state;
     if (state.phase != SessionPhase.playing &&
-        !(round.complete && state.phase != SessionPhase.paused)) return;
+        !(round.complete && state.phase != SessionPhase.paused)) {
+      return;
+    }
     final dt = ((time - last).inMicroseconds / 1e6).clamp(0.0, 0.05);
     _age += dt;
     final hasTrail = _trail.isNotEmpty;

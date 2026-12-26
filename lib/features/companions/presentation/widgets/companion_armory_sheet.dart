@@ -201,6 +201,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                     image: DecorationImage(
                       image: AssetImage(RealmArt.path(
                         null,
+                        children: palette.mode.isChildren,
                         fallback: palette.mode.isChildren ? 'meadow' : 'academy',
                       )),
                       opacity: palette.isDark ? 0.21 : 0.14,
