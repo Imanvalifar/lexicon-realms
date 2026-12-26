@@ -1,0 +1,38 @@
+name: Flutter release checks
+on:
+  push:
+    branches: [main, feature/atlas-expansion]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Restore dependencies
+        run: |
+          flutter config --no-analytics
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        if: success() || failure()
+        run: flutter test --no-pub --reporter expanded
+      - name: Compile release web client
+        if: success() || failure()
+        run: flutter build web --no-pub --release
