@@ -2,8 +2,8 @@ import 'package:lexicon_realms/features/companions/domain/entities/companion.dar
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String kHeroAssetRoot = 'assets/images/companions';
-const String kHeroIconRoot = '$kHeroAssetRoot/icons';
+const String kImagesRoot = 'assets/images';
+const String kSharedIconRoot = '$kImagesRoot/shared/icons';
 
 /// Resolved SVG layer paths for a humanoid companion on the shared 360x460 rig.
 @immutable
@@ -54,9 +54,39 @@ class HeroLayerSpec {
 /// Maps domain companion & shop item IDs to layered SVG artwork and tight
 /// thumbnail crop rectangles on the shared 360x460 character canvas.
 abstract final class HeroVisualCatalog {
-  static String iconAsset(String name) => '$kHeroIconRoot/icon_$name.svg';
+  static String iconAsset(String name) => '$kSharedIconRoot/icon_$name.svg';
 
-  static String _asset(String stem) => '$kHeroAssetRoot/$stem.svg';
+  /// Part stem prefix -> folder under [kImagesRoot]. The first folder is the
+  /// world (`adult` or `kid`), the rest is the category path.
+  static const Map<String, String> _stemFolders = {
+    'kid_back_': 'kid/companions/backs',
+    'kid_hat_': 'kid/companions/hats',
+    'kid_outfit_': 'kid/companions/outfits',
+    'kid_pocket_': 'kid/companions/pockets',
+    'kid_toy_': 'kid/companions/toys',
+    'pet_': 'kid/companions/pets',
+    'outfit_': 'adult/companions/outfits',
+    'weapon_': 'adult/companions/weapons',
+    'offhand_': 'adult/companions/offhands',
+    'hat_': 'adult/companions/hats',
+    'head_': 'adult/companions/heads',
+    'eyes_': 'adult/companions/eyes',
+    'back_': 'adult/companions/backs',
+    'cloak_': 'adult/companions/backs',
+    'aura_': 'adult/companions/auras',
+    'wings_': 'adult/companions/auras',
+  };
+
+  /// Maps a part stem (for example `head_aldric`) to the SVG inside its
+  /// world and kind folders under `assets/images/`.
+  static String assetForStem(String stem) {
+    for (final entry in _stemFolders.entries) {
+      if (stem.startsWith(entry.key)) {
+        return '$kImagesRoot/${entry.value}/$stem.svg';
+      }
+    }
+    return '$kImagesRoot/$stem.svg';
+  }
 
   static const Map<String, String> _headKeyById = {
     'ranger_sylva': 'sylva',
@@ -92,7 +122,7 @@ abstract final class HeroVisualCatalog {
     'knight_lyra': 'weapon_worn_staff',
   };
 
-  /// Shop item ID -> part stem under `assets/images/companions/`.
+  /// Shop item ID -> part stem under `assets/images/<world>/companions/<kind>/`.
   static const Map<String, String> _itemStems = {
     'weapon_frost': 'weapon_frost',
     'outfit_frost': 'outfit_frost',
@@ -175,13 +205,13 @@ abstract final class HeroVisualCatalog {
 
   static String? itemAssetPath(String itemId) {
     final stem = _itemStems[itemId];
-    return stem == null ? null : _asset(stem);
+    return stem == null ? null : assetForStem(stem);
   }
 
   static String? defaultWeaponAsset(String companionId) {
     final id = CompanionCatalog.resolveId(companionId);
     if (CompanionCatalog.byId(id).worldMode.isChildren) return null;
-    return _asset(_defaultWeapon[id] ?? 'weapon_rusty_sword');
+    return assetForStem(_defaultWeapon[id] ?? 'weapon_rusty_sword');
   }
 
   static HeroLayerSpec resolveLayers(
@@ -206,11 +236,11 @@ abstract final class HeroVisualCatalog {
         backPath: part(CompanionItemSlot.cloakOrAura),
         weaponPath: null,
         toyPath: part(CompanionItemSlot.weaponOrToy),
-        bodyPath: _asset('pet_body_$species'),
+        bodyPath: assetForStem('pet_body_$species'),
         costumePath: part(CompanionItemSlot.outfit),
         offhandPath: part(CompanionItemSlot.shieldOrBadge),
-        headPath: _asset('pet_face_$species'),
-        eyesPath: _asset('pet_eyes_$species'),
+        headPath: assetForStem('pet_face_$species'),
+        eyesPath: assetForStem('pet_eyes_$species'),
         hatPath: part(CompanionItemSlot.headgear),
       );
     }
@@ -231,7 +261,7 @@ abstract final class HeroVisualCatalog {
     final outfitRaw = equipped[CompanionItemSlot.outfit.storageKey];
     final bodyPath =
         (outfitRaw == null ? null : fromItem(outfitRaw)) ??
-        _asset(_defaultBody[canonicalId] ?? 'outfit_rags_knight');
+        assetForStem(_defaultBody[canonicalId] ?? 'outfit_rags_knight');
 
     final offhandPath = fromItem(
       equipped[CompanionItemSlot.shieldOrBadge.storageKey],
@@ -246,8 +276,8 @@ abstract final class HeroVisualCatalog {
       weaponPath: weaponPath,
       bodyPath: bodyPath,
       offhandPath: offhandPath,
-      headPath: _asset('head_$headKey'),
-      eyesPath: _asset('eyes_$headKey'),
+      headPath: assetForStem('head_$headKey'),
+      eyesPath: assetForStem('eyes_$headKey'),
       hatPath: hatPath,
       isHalo: backPath != null && backPath.endsWith('aura_halo.svg'),
       isWings: backPath != null && backPath.endsWith('wings_celestial.svg'),

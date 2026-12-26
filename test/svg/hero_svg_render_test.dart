@@ -14,13 +14,13 @@ void main() {
 
   test('All layered hero, enemy and icon SVGs parse with non-empty paths', () {
     final dirs = [
-      Directory('assets/images/companions'),
-      Directory('assets/images/companions/icons'),
-      Directory('assets/images/enemies'),
+      Directory('assets/images/adult'),
+      Directory('assets/images/kid'),
+      Directory('assets/images/shared'),
     ];
     var count = 0;
     for (final dir in dirs) {
-      for (final entity in dir.listSync().whereType<File>()) {
+      for (final entity in dir.listSync(recursive: true).whereType<File>()) {
         if (!entity.path.endsWith('.svg')) continue;
         final parsed = SvgPictureCache.parseString(entity.readAsStringSync());
         expect(parsed.paths, isNotEmpty, reason: entity.path);
@@ -42,13 +42,13 @@ void main() {
     tester,
   ) async {
     final head = await SvgPictureCache.load(
-      'assets/images/companions/head_aldric.svg',
+      'assets/images/adult/companions/heads/head_aldric.svg',
     );
     final icon = await SvgPictureCache.load(
-      'assets/images/companions/icons/icon_sword.svg',
+      'assets/images/shared/icons/icon_sword.svg',
     );
     final enemy = await SvgPictureCache.load(
-      'assets/images/enemies/enemy_body_t1.svg',
+      'assets/images/adult/enemies/bodies/enemy_body_t1.svg',
     );
     expect(head.paths, isNotEmpty);
     expect(icon.paths, isNotEmpty);

@@ -47,6 +47,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // A separate package name lets the debug build install next to the release build.
+            applicationIdSuffix = ".debug"
+        }
         release {
             // CI builds unsigned bundles. Only the owner's upload key can sign.
             signingConfig = signingConfigs.findByName("release")

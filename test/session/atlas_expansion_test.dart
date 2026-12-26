@@ -69,7 +69,7 @@ void main() {
     final sets = <String>{};
     void checkPaths(Iterable<String> paths) {
       for (final path in paths) {
-        expect(path, matches(RegExp(r'/companions/(pet|kid)_')));
+        expect(path, matches(RegExp(r'/kid/companions/.+/(pet|kid)_')));
         expect(File(path).existsSync(), isTrue, reason: path);
       }
     }

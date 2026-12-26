@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
 /// Practice sessions without a campaign stage retain their own fallback.
 abstract final class RealmArt {
+  static const String _adultRealms = 'assets/images/adult/realms';
+  static const String _kidRealms = 'assets/images/kid/realms';
+
   static String path(
     String? mapOrStage, {
     String fallback = 'grove',
@@ -30,9 +33,9 @@ abstract final class RealmArt {
         'archive' || 'academy' || 'forge' || 'storybook' => 'storybook',
         _ => 'meadow',
       };
-      return 'assets/images/realms/$soft.webp';
+      return '$_kidRealms/$soft.webp';
     }
-    return 'assets/images/realms/$scene.webp';
+    return '$_adultRealms/$scene.webp';
   }
 }
 

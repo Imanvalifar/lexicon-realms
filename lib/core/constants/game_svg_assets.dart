@@ -1,9 +1,9 @@
 /// Typed catalog of vector `.svg` game assets grouped by folder under
-/// `assets/images/game_elements/`.
+/// `assets/images/shared/game_elements/`.
 class GameSvgAssets {
   GameSvgAssets._();
 
-  static const String _root = 'assets/images/game_elements';
+  static const String _root = 'assets/images/shared/game_elements';
   static const String _gems = '$_root/gems';
   static const String _sky = '$_root/sky';
   static const String _terrain = '$_root/terrain';

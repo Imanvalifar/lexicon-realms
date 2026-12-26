@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +15,6 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    const root = 'assets/images/companions';
     const heroes = <String, List<String>>{
       'ALDRIC': ['back_blue', 'weapon_steel_sword', 'outfit_knight', 'head_aldric', 'eyes_aldric'],
       'SYLVA': ['back_emerald', 'weapon_elven_bow', 'outfit_ranger', 'head_sylva', 'eyes_sylva'],
@@ -52,7 +52,10 @@ void main() {
                         Column(
                           children: [
                             HeroSvgCrop(
-                              assetPaths: [for (final stem in entry.value) '$root/$stem.svg'],
+                              assetPaths: [
+                                for (final stem in entry.value)
+                                  HeroVisualCatalog.assetForStem(stem),
+                              ],
                               cropRect: const Rect.fromLTWH(0, 0, 360, 460),
                               width: 220,
                               height: 280,
@@ -70,7 +73,7 @@ void main() {
                       children: [
                         for (final stem in gear)
                           HeroSvgCrop(
-                            assetPaths: ['$root/$stem.svg'],
+                            assetPaths: [HeroVisualCatalog.assetForStem(stem)],
                             cropRect: const Rect.fromLTWH(0, 0, 360, 460),
                             width: 130,
                             height: 130,

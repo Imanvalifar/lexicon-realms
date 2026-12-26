@@ -53,16 +53,34 @@ flutter:
     - assets/database/
     - assets/audio/sfx/
     - assets/audio/music/
-    - assets/images/game_elements/gems/
-    - assets/images/game_elements/sky/
-    - assets/images/game_elements/terrain/
-    - assets/images/game_elements/rewards/
-    - assets/images/game_elements/props/
-    - assets/images/game_elements/characters/
-    - assets/images/companions/
-    - assets/images/companions/icons/
-    - assets/images/enemies/
-    - assets/images/realms/
+    - assets/images/shared/game_elements/gems/
+    - assets/images/shared/game_elements/sky/
+    - assets/images/shared/game_elements/terrain/
+    - assets/images/shared/game_elements/rewards/
+    - assets/images/shared/game_elements/props/
+    - assets/images/shared/game_elements/characters/
+    - assets/images/adult/companions/auras/
+    - assets/images/adult/companions/backs/
+    - assets/images/adult/companions/eyes/
+    - assets/images/adult/companions/hats/
+    - assets/images/adult/companions/heads/
+    - assets/images/adult/companions/offhands/
+    - assets/images/adult/companions/outfits/
+    - assets/images/adult/companions/weapons/
+    - assets/images/adult/enemies/bosses/
+    - assets/images/adult/enemies/bodies/
+    - assets/images/adult/enemies/heads/
+    - assets/images/adult/enemies/shields/
+    - assets/images/adult/enemies/weapons/
+    - assets/images/adult/realms/
+    - assets/images/kid/companions/backs/
+    - assets/images/kid/companions/hats/
+    - assets/images/kid/companions/outfits/
+    - assets/images/kid/companions/pets/
+    - assets/images/kid/companions/pockets/
+    - assets/images/kid/companions/toys/
+    - assets/images/kid/realms/
+    - assets/images/shared/icons/
 
   fonts:
     - family: Fredoka
