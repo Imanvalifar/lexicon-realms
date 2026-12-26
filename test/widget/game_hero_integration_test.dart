@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/companions/presentation/widgets/hero_par
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/games/orchard_rush/domain/orchard_round.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
@@ -125,6 +126,10 @@ void main() {
                   WorldPalette.of(world, isDark: world.isAdult),
                 ]),
                 locale: Locale(world.isChildren ? 'fa' : 'en'),
+                builder: (context, child) => MediaQuery(
+                  data: MediaQuery.of(context).copyWith(disableAnimations: world.isChildren),
+                  child: child!,
+                ),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: MultiBlocProvider(
@@ -169,6 +174,30 @@ void main() {
             tester.view.physicalSize = viewport;
             await pumpFrames(4);
             expect(tester.takeException(), isNull, reason: '$mode at $viewport');
+          }
+          final session = tester.widget<SessionTopBar>(find.byType(SessionTopBar)).state;
+          final challenge = session.currentChallenge!;
+          final index = challenge.options.indexOf(challenge.correctAnswer);
+          if (mode == GameMode.treasureQuest || mode == GameMode.skyHop ||
+              (mode == GameMode.orchardRush && world.isChildren)) {
+            if (mode == GameMode.orchardRush) {
+              final field = tester.getRect(find.byKey(const ValueKey('orchard-field')));
+              final game = OrchardRound(answers: challenge.options, correctIndex: index,
+                  children: true, speed: 1, seed: 14, still: true);
+              final star = field.topLeft + game.star(field.size);
+              final end = field.topLeft + game.pose(index, field.size).center;
+              final gesture = await tester.startGesture(star);
+              await gesture.moveTo(end);
+              await gesture.up();
+            } else {
+              final key = mode == GameMode.skyHop ? 'sky-$index' : 'chest-$index';
+              await tester.tap(find.byKey(ValueKey(key)));
+            }
+            await pumpFrames(2);
+            final after = tester.widget<SessionTopBar>(find.byType(SessionTopBar)).state;
+            expect(after.correctCount, 1, reason: 'Touch delivery for $world $mode');
+            if (mode == GameMode.orchardRush) expect(after.score, 140);
+            expect(tester.takeException(), isNull);
           }
           await tester.pumpWidget(const SizedBox.shrink());
           tester.view.physicalSize = const Size(390, 844);

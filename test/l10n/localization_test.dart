@@ -22,8 +22,8 @@ void main() {
 
       expect(en.modeLabel(GameMode.orchardRush), 'Orchard Rush');
       expect(fa.modeLabel(GameMode.orchardRush), 'باغ واژه‌ها');
-      expect(en.modeInstruction(GameMode.runeBridge), contains('Tap runes'));
-      expect(fa.modeInstruction(GameMode.runeBridge), contains('رون'));
+      expect(en.modeInstruction(GameMode.runeBridge), contains('trace words'));
+      expect(fa.modeInstruction(GameMode.runeBridge), contains('واژه‌ها را به ترتیب'));
 
       expect(en.achievementTitle('first_words'), 'First Steps');
       expect(fa.achievementTitle('first_words'), 'گام‌های نخست');

@@ -550,12 +550,12 @@ class _GameSessionPageState extends State<GameSessionPage>
                                   child: SizedBox(
                                     height: short ? 46 : (compact ? 50 : 58),
                                     child: SessionTopBar(
-                                    state: state,
-                                    mode: mode,
-                                    compact: compact,
-                                    title: title,
-                                    onPause: _openPauseDialog,
-                                    playerProfile: playerProfile,
+                                      state: state,
+                                      mode: mode,
+                                      compact: compact,
+                                      title: title,
+                                      onPause: _openPauseDialog,
+                                      playerProfile: playerProfile,
                                     ),
                                   ),
                                 ),
@@ -709,6 +709,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                               Positioned.fill(
                                 child: state.phase == SessionPhase.countdown
                                     ? CountdownOverlay(
+                                        mode: mode,
                                         onCompleted: () => _sessionBloc.add(
                                           const CountdownCompleted(),
                                         ),

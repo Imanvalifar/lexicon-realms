@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -26,19 +27,30 @@ class WorldBackdrop extends Component {
 
   final String? stageId;
   ui.Image? _scene;
+  bool _removed = false;
   final _shade = Paint()..color = const Color(0x73100F29);
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
     if (stageId == null && worldMode.isAdult) return;
+    // The first input must never wait for disk I/O or a platform codec.
+    unawaited(_loadScene());
+  }
+
+  Future<void> _loadScene() async {
     try {
       final data = await rootBundle.load(RealmArt.path(stageId, children: worldMode.isChildren));
       final codec = await ui.instantiateImageCodec(
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
       try {
-        _scene = (await codec.getNextFrame()).image;
+        final image = (await codec.getNextFrame()).image;
+        if (_removed) {
+          image.dispose();
+        } else {
+          _scene = image;
+        }
       } finally {
         codec.dispose();
       }
@@ -49,6 +61,7 @@ class WorldBackdrop extends Component {
 
   @override
   void onRemove() {
+    _removed = true;
     _scene?.dispose();
     _scene = null;
     super.onRemove();

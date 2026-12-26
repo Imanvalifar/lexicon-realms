@@ -67,7 +67,8 @@ class OrchardRound {
         : count;
     final rows = (count / cols).ceil();
     final w = size.width / cols;
-    final h = size.height / rows;
+    final gutter = rows > 1 ? math.min(38.0, size.height * 0.13) : 0.0;
+    final h = (size.height - gutter) / rows;
     final row = index ~/ cols;
     final col = index % cols;
     final inRow = math.min(cols, count - row * cols);
@@ -78,7 +79,7 @@ class OrchardRound {
     final homeX = (col + 0.5 + (cols - inRow) / 2) * w;
     final x = homeX + (still ? 0 : math.sin(phase * 2 * math.pi) * w * 0.045);
     final travel = math.max(0.0, h - r * 2 - labelHeight - 14);
-    final y = (row + 1) * h - r - labelHeight - 6 - travel * height;
+    final y = (row + 1) * h + row * gutter - r - labelHeight - 6 - travel * height;
     return FruitPose(
       center: Offset(x, y),
       radius: r,
@@ -93,9 +94,7 @@ class OrchardRound {
 
   Offset star(Size size) {
     final split = size.width < 525 && size.height > size.width * 0.67;
-    final x = answers.length.isEven
-        ? size.width * 0.5
-        : size.width / (split ? 5 : 3);
+    final x = answers.length.isEven || split ? size.width * 0.5 : size.width / 3;
     return Offset(x, size.height * (0.50 + (still ? 0 :
         math.sin(elapsed * 1.7 + seed) * (split ? 0.0 : 0.21))));
   }
@@ -118,7 +117,7 @@ class OrchardRound {
       }
     }
     final spark = circleEntry(start, end, star(size), 18);
-    if (spark.isFinite && spark <= nearest) collected = true;
+    if (!hinted && spark.isFinite && spark <= nearest) collected = true;
     return hit != null && choose(hit);
   }
 

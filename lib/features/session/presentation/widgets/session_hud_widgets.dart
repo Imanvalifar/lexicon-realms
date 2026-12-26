@@ -314,8 +314,11 @@ class PromptCard extends StatelessWidget {
               ? (compact ? 26.0 : 34.0)
               : (compact ? 19.0 : 24.0));
     final emojiSize = compact ? 28.0 : 40.0;
-    final actionSize = compact ? 36.0 : 44.0;
-    final actionGap = compact ? 6.0 : 8.0;
+    final vertical = MediaQuery.sizeOf(context).width < 460 &&
+        MediaQuery.orientationOf(context) == Orientation.portrait;
+    final actionSize = vertical && (onBackspace != null || onClear != null)
+        ? 35.0 : (compact ? 42.0 : 44.0);
+    final actionGap = vertical ? 2.0 : (compact ? 6.0 : 8.0);
 
     return Container(
       decoration: BoxDecoration(
@@ -361,17 +364,17 @@ class PromptCard extends StatelessWidget {
                 ),
                 SizedBox(height: compact ? 2 : 4),
                 Flexible(
-                  child: Text(
-                    mainText,
+                  child: SingleChildScrollView(
+                    child: Text(
+                      mainText,
                     textDirection: directionForText(mainText),
-                    maxLines: mode == GameMode.runeBridge ? 2 : 2,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Fredoka',
                       fontWeight: FontWeight.w600,
                       fontSize: mainFontSize,
                       height: 1.12,
                       color: Colors.white,
+                    ),
                     ),
                   ),
                 ),
@@ -394,7 +397,8 @@ class PromptCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: compact ? 6 : 10),
-          Row(
+          Flex(
+            direction: vertical ? Axis.vertical : Axis.horizontal,
             mainAxisSize: MainAxisSize.min,
             children: [
               _RoundAction(
@@ -404,7 +408,7 @@ class PromptCard extends StatelessWidget {
                 onTap: () =>
                     unawaited(speechService.speak(challenge.spokenText)),
               ),
-              SizedBox(width: actionGap),
+              SizedBox(width: actionGap, height: actionGap),
               _RoundAction(
                 icon: Icons.lightbulb_rounded,
                 tooltip: l10n.hint,
@@ -413,7 +417,7 @@ class PromptCard extends StatelessWidget {
                 onTap: onHint,
               ),
               if (onBackspace != null) ...[
-                SizedBox(width: actionGap),
+                SizedBox(width: actionGap, height: actionGap),
                 _RoundAction(
                   icon: Icons.backspace_outlined,
                   tooltip: l10n.backspace,
@@ -423,7 +427,7 @@ class PromptCard extends StatelessWidget {
                 ),
               ],
               if (onClear != null) ...[
-                SizedBox(width: actionGap),
+                SizedBox(width: actionGap, height: actionGap),
                 _RoundAction(
                   icon: Icons.refresh_rounded,
                   tooltip: l10n.clearBridge,
@@ -646,7 +650,9 @@ class _RoundAction extends StatelessWidget {
 
 /// Self-contained 3-2-1 countdown widget that notifies the session bloc when done.
 class CountdownOverlay extends StatefulWidget {
-  const CountdownOverlay({super.key, required this.onCompleted});
+  const CountdownOverlay({super.key, required this.mode, required this.onCompleted});
+
+  final GameMode mode;
 
   final VoidCallback onCompleted;
 
@@ -680,42 +686,51 @@ class _CountdownOverlayState extends State<CountdownOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.black.withValues(alpha: 0.52),
-      alignment: Alignment.center,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            context.l10n.getReady,
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 32,
-              color: AppColors.gold,
-              fontWeight: FontWeight.w700,
+    final mode = widget.mode;
+    final kids = context.worldPalette.mode.isChildren;
+    final still = MediaQuery.disableAnimationsOf(context);
+    return ColoredBox(
+      color: const Color(0xB5111028),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Container(
+              width: 340,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: kids ? const Color(0xFF245772) : const Color(0xFF1E1C39),
+                borderRadius: BorderRadius.circular(kids ? 42 : 26),
+                border: Border.all(color: mode.accentColor, width: 2),
+              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(context.l10n.modeLabel(mode), textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: 'Fredoka', fontSize: 26,
+                      color: Colors.white, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Text(context.l10n.modeInstruction(mode), textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: 'Nunito', fontSize: 17,
+                      color: Color(0xFFE0EEFF), height: 1.28, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 16),
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(mode.icon, size: 28, color: AppColors.gold),
+                  const SizedBox(width: 8),
+                  Text(context.l10n.getReady, style: const TextStyle(
+                    fontFamily: 'Fredoka', fontSize: 19, color: AppColors.gold)),
+                  const SizedBox(width: 12),
+                  AnimatedSwitcher(
+                    duration: still ? Duration.zero : const Duration(milliseconds: 175),
+                    transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
+                    child: Text('$_count', key: ValueKey(_count), style: const TextStyle(
+                      fontFamily: 'Fredoka', fontSize: 34, color: Colors.white,
+                      fontWeight: FontWeight.w700)),
+                  ),
+                ]),
+              ]),
             ),
           ),
-          const SizedBox(height: 14),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 240),
-            transitionBuilder: (child, anim) => ScaleTransition(
-              scale: Tween(begin: 1.7, end: 1.0).animate(
-                CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
-              ),
-              child: child,
-            ),
-            child: Text(
-              '$_count',
-              key: ValueKey(_count),
-              style: const TextStyle(
-                fontFamily: 'Fredoka',
-                fontSize: 130,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

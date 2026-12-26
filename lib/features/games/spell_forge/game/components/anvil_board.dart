@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flame/components.dart';
@@ -28,7 +29,7 @@ class AnvilBoard extends PositionComponent with TapCallbacks, HasGameReference<S
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    await _anvilSvg.load();
+    unawaited(_anvilSvg.load());
   }
 
   @override
