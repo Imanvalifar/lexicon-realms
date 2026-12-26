@@ -4049,9 +4049,6 @@ abstract class AppLocalizations {
   /// **'The Unwritten Sky'**
   String get stageCelestialArchive10;
 
-
-
-
   /// No description provided for @modeSkyHop.
   ///
   /// In en, this message translates to:

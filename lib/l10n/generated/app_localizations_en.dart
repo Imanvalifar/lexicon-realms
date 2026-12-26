@@ -277,8 +277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languagePersian => 'فارسی';
 
   @override
-  String get modeOrchardRush =>
-      'Orchard Rush';
+  String get modeOrchardRush => 'Orchard Rush';
 
   @override
   String get modeOrchardRushTagline =>
@@ -466,8 +465,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearBridge => 'Clear bridge';
 
   @override
-  String get kindPickTheFruit =>
-      'PICK THE FRUIT';
+  String get kindPickTheFruit => 'PICK THE FRUIT';
 
   @override
   String get kindFindTheWord => 'FIND THE WORD';
@@ -2136,15 +2134,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stageCelestialArchive10 => 'The Unwritten Sky';
 
-
-
-
   @override
   String get modeSkyHop => 'Sky Hopper';
 
   @override
-  String get modeSkyHopTagline =>
-      'Ride the wind and time your landing';
+  String get modeSkyHopTagline => 'Ride the wind and time your landing';
 
   @override
   String get modeSkyHopInstruction =>
@@ -2154,8 +2148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeTreasureQuest => 'Treasure Quest';
 
   @override
-  String get modeTreasureQuestTagline =>
-      'Find a path through the jewel garden';
+  String get modeTreasureQuestTagline => 'Find a path through the jewel garden';
 
   @override
   String get modeTreasureQuestInstruction =>

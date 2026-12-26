@@ -278,12 +278,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get languagePersian => 'فارسی';
 
   @override
-  String get modeOrchardRush =>
-      'باغ واژه‌ها';
+  String get modeOrchardRush => 'باغ واژه‌ها';
 
   @override
-  String get modeOrchardRushTagline =>
-      'در باغ ستاره‌های درخشان جمع کن';
+  String get modeOrchardRushTagline => 'در باغ ستاره‌های درخشان جمع کن';
 
   @override
   String get modeOrchardRushInstruction =>
@@ -466,8 +464,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get clearBridge => 'پاک‌کردن پل';
 
   @override
-  String get kindPickTheFruit =>
-      'میوهٔ درست را پیدا کن';
+  String get kindPickTheFruit => 'میوهٔ درست را پیدا کن';
 
   @override
   String get kindFindTheWord => 'واژه را بیابید';
@@ -2131,15 +2128,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stageCelestialArchive10 => 'آسمان نانوشته';
 
-
-
-
   @override
   String get modeSkyHop => 'پرش آسمانی';
 
   @override
-  String get modeSkyHopTagline =>
-      'همراه باد به‌موقع فرود بیا';
+  String get modeSkyHopTagline => 'همراه باد به‌موقع فرود بیا';
 
   @override
   String get modeSkyHopInstruction =>
@@ -2149,8 +2142,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get modeTreasureQuest => 'در جست‌وجوی گنج';
 
   @override
-  String get modeTreasureQuestTagline =>
-      'راهت را در باغ گوهرها پیدا کن';
+  String get modeTreasureQuestTagline => 'راهت را در باغ گوهرها پیدا کن';
 
   @override
   String get modeTreasureQuestInstruction =>
