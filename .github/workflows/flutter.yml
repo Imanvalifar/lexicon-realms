@@ -28,9 +28,15 @@ jobs:
           flutter --version
           flutter pub get --enforce-lockfile
           flutter gen-l10n
+      - name: Verify the campaign generator
+        run: |
+          python3 tool/campaign_data.py
+          git diff --exit-code -- assets/data/campaign.json
       - name: Analyze
         run: flutter analyze --no-fatal-infos
       - name: Test
         run: flutter test --no-pub --reporter expanded
       - name: Compile release web client
-        run: flutter build web --no-pub --release
+        run: python3 tool/build_web_release.py
+      - name: Compile unsigned Android App Bundle
+        run: flutter build appbundle --no-pub --release

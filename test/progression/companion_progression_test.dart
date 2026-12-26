@@ -21,7 +21,7 @@ class _MemoryProgressionRepo implements ProgressionRepository {
   @override
   Future<Result<void>> saveProfile(PlayerProfile profile) async {
     await Future<void>.delayed(const Duration(milliseconds: 2));
-    if (failWrites) return ErrorResult(StorageFailure('Full'));
+    if (failWrites) return const ErrorResult(StorageFailure('Full'));
     stored = profile;
     return const Success(null);
   }

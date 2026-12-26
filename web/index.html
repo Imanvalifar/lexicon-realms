@@ -43,6 +43,7 @@
       transition: opacity 0.35s ease;
     }
     #boot-splash.hidden { opacity: 0; pointer-events: none; }
+    .boot-mark { width: 104px; height: 104px; border-radius: 26%; }
     .boot-title {
       font-size: 26px;
       font-weight: 700;
@@ -60,33 +61,45 @@
       border-top-color: #f5ecd7;
       animation: boot-spin 0.9s linear infinite;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .boot-spinner { animation: none; }
+      #boot-splash { transition: none; }
+    }
+    #boot-retry {
+      background: #ffe198; color: #141a2e; border-radius: 14px;
+      padding: 10px 24px; font: 600 16px system-ui; border: 0;
+    }
     @keyframes boot-spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-  <div id="boot-splash">
+  <div id="boot-splash" role="status">
+    <img class="boot-mark" src="icons/Icon-192.png" alt="">
     <div class="boot-title">Lexicon Realms</div>
     <div class="boot-spinner"></div>
+    <button id="boot-retry" type="button" hidden>Try again</button>
     <div class="boot-sub" id="boot-sub">Summoning your realm&hellip;</div>
   </div>
 
   <script>
-    // Remove the HTML splash once Flutter paints its first frame.
-    window.addEventListener('flutter-first-frame', function () {
-      var splash = document.getElementById('boot-splash');
-      if (splash) {
-        splash.classList.add('hidden');
-        setTimeout(function () { splash.remove(); }, 400);
-      }
-    });
-    // If startup fails, tell the user instead of spinning forever.
-    window.addEventListener('error', function (e) {
-      var sub = document.getElementById('boot-sub');
-      if (sub && !window._flutterFirstFrame) {
-        sub.textContent = 'Still loading\u2026 this can take a few seconds on first launch.';
-      }
-    });
-    window.addEventListener('flutter-first-frame', function () { window._flutterFirstFrame = true; });
+    const splash = document.getElementById('boot-splash');
+    const retry = document.getElementById('boot-retry');
+    retry.addEventListener('click', () => location.reload());
+    function offerRetry() {
+      if (!splash.isConnected) return;
+      document.getElementById('boot-sub').textContent =
+        'Taking longer than expected. Check your connection or try again.';
+      retry.hidden = false;
+    }
+    const timeout = setTimeout(offerRetry, 30000);
+    window.addEventListener('error', event => {
+      if (event.target instanceof HTMLScriptElement) offerRetry();
+    }, true);
+    window.addEventListener('flutter-first-frame', () => {
+      clearTimeout(timeout);
+      splash.classList.add('hidden');
+      setTimeout(() => splash.remove(), 400);
+    }, {once: true});
   </script>
   <!-- Inline dictionary seed as a script so download managers (IDM) never
        intercept it as a binary file download. -->

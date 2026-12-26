@@ -181,7 +181,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final item = CompanionCatalog.itemById(event.itemId);
     if (item == null || !p.unlockedCompanionIds.contains(
       CompanionCatalog.resolveId(event.companionId),
-    )) return;
+    )) {
+      return;
+    }
 
     var coins = p.coins;
     final owned = {...p.ownedShopItemIds};

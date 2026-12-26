@@ -24,7 +24,7 @@ void main() {
       final stages = bundle.stages.where((stage) => stage.mapId == map.id);
       expect(stages, hasLength(10));
       expect(stages.last.mode, GameMode.bossBattle);
-      expect(TreasureMapTheme.byKey, contains(map.theme));
+      expect(TreasureMapThemes.byKey, contains(map.theme));
       final scene = RealmArt.path(map.id);
       expect(File(scene).existsSync(), isTrue, reason: scene);
       scenes.add(scene);
