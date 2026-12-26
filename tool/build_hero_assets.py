@@ -1,4 +1,6 @@
-"""Generates layered fantasy RPG character & gear SVG assets.
+"""Legacy reference generator. Writes only to build/legacy_art/.
+
+Generates layered fantasy RPG character & gear SVG assets.
 
 All character layers share a 360x460 canvas so they can be rigged with separate
 transform pivots (cape sway, breathing, head tilt, blinking, weapon flourish).
@@ -7,7 +9,7 @@ Uses gradients, strokes and closed paths supported by SvgPictureCache.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "assets" / "images" / "companions"
+OUT = ROOT / "build" / "legacy_art" / "companions"
 ICON_DIR = OUT / "icons"
 OUT.mkdir(parents=True, exist_ok=True)
 ICON_DIR.mkdir(parents=True, exist_ok=True)

@@ -207,7 +207,7 @@ class HeroBustAvatar extends StatelessWidget {
       child: ClipOval(
         child: HeroSvgCrop(
           assetPaths: assets,
-          cropRect: const Rect.fromLTWH(94, 28, 172, 186),
+          cropRect: const Rect.fromLTWH(78, 20, 204, 204),
           width: size,
           height: size,
         ),

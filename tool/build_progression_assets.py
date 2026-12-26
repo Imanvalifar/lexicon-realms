@@ -1,12 +1,13 @@
-"""Generates torn starter hero outfits and four enemy suit progression tiers."""
-from pathlib import Path
+"""Legacy reference generator. Writes only to build/legacy_art/.
+
+Generates torn starter hero outfits and four enemy suit progression tiers."""
 
 from build_hero_assets import (
     DEFS, INK, OUT, _lin, arm_pair, boots_and_legs, brows, circ, doc, ell, face_base,
     gem_facet, p, polygon, rrect, star_pts, write_part,
 )
 
-ENEMY_OUT = Path(__file__).resolve().parents[1] / "assets" / "images" / "enemies"
+ENEMY_OUT = OUT.parent / "enemies"
 ENEMY_OUT.mkdir(parents=True, exist_ok=True)
 
 

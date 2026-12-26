@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460"><defs><linearGradient id="green" x1="8%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#A4D65E"/><stop offset="50%" stop-color="#4C913E"/><stop offset="100%" stop-color="#28562E"/></linearGradient></defs><path d="M111 168C96 133 98 86 126 57Q175 15 222 51C249 75 257 122 243 169L221 190L136 187Z" fill="url(#green)" stroke="#251B2C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M137 91Q177 53 218 88L229 132L213 169L144 168L124 137Z" fill="#17251F" stroke="#251B2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 69Q153 45 179 46M113 127L119 93M229 71L240 109" fill="none" stroke="#C0DF75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M118 158L137 179M239 157L220 180" fill="none" stroke="#D5AE54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#a0eb83"/>
+<stop offset="0.5" stop-color="#159786"/>
+<stop offset="1" stop-color="#0c4859"/>
+</linearGradient>
+<linearGradient id="g1" x2="0" y2="1">
+<stop offset="0" stop-color="#fff18a"/>
+<stop offset="0.5" stop-color="#f9aa32"/>
+<stop offset="1" stop-color="#a94323"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="5" d="M90 180Q52 127 79 73L126 16 175 9Q257 1 277 72L286 154 260 195 219 170 234 151 232 109 187 84 138 107 124 144 142 168Z"/>
+<path fill="#8fde72" d="M93 89L98 72 137 25 172 19 145 32 148 38 116 62 124 46ZM183 24Q238 25 261 70L226 44 227 53Z"/>
+<path fill="#1b1534" d="M93 173L111 100 180 63 180 84 138 111 126 146 144 170Z"/>
+<path fill="#8fde72" d="M97 168L87 136 101 107ZM110 101L152 72 172 72 134 88Z"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path fill="#1b1534" d="M93 173L111 100 180 63 180 84 138 111 126 146 144 170Z"/>
+<path fill="#8fde72" d="M97 168L87 136 101 107ZM110 101L152 72 172 72 134 88Z"/>
+</g>
+<path fill="url(#g1)" stroke="#160f28" stroke-width="3" d="M100 149Q74 99 127 72Q141 105 100 149Z"/>
+<path fill="#9c421f" d="M100 143L105 109 120 86 109 114 123 103Z"/>
+<g transform="translate(101 144) scale(0.92)">
+<path fill="url(#g0)" stroke="#160f28" stroke-width="2" d="M0-14L10-2 7 7 0 14-8 6-10-2Z"/>
+<path fill="#fff" d="M-9-2L0-13-3-3 0 1ZM1-10L8-2 4-3"/>
+<path fill="#160f28" d="M-7 5L0 12 7 6 0 8"/>
+</g>
+</svg>

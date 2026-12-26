@@ -162,53 +162,40 @@ abstract final class HeroVisualCatalog {
     );
   }
 
-  /// Tight source crop rectangles on the 360x460 canvas for crisp item icons.
+  /// Padded bounds for the illustrated gear, including glints and plumes.
   static Rect thumbRect(String itemId) {
     final stem = _itemStems[itemId] ?? '';
-    if (stem.startsWith('hat_')) {
-      return switch (stem) {
-        'hat_wizard_hat' => const Rect.fromLTWH(60, 2, 240, 130),
-        'hat_gold_tiara' => const Rect.fromLTWH(118, 60, 124, 54),
-        'hat_royal_crown' => const Rect.fromLTWH(102, 44, 156, 94),
-        'hat_horned_helm' => const Rect.fromLTWH(80, 8, 200, 184),
-        _ => const Rect.fromLTWH(98, 28, 164, 164),
-      };
-    }
-    if (stem.startsWith('offhand_')) {
-      return switch (stem) {
-        'offhand_lantern' => const Rect.fromLTWH(50, 262, 74, 98),
-        'offhand_mana_orb' => const Rect.fromLTWH(30, 184, 108, 104),
-        'offhand_wooden_buckler' => const Rect.fromLTWH(28, 214, 108, 108),
-        'offhand_arcane_tome' => const Rect.fromLTWH(28, 184, 114, 140),
-        _ => const Rect.fromLTWH(24, 200, 116, 138),
-      };
-    }
     if (stem.startsWith('outfit_')) {
-      return const Rect.fromLTWH(76, 196, 208, 206);
-    }
-    if (itemId == 'armory_celestial_wings') {
-      return const Rect.fromLTWH(12, 88, 336, 214);
-    }
-    if (itemId == 'aura_arcane_halo') {
-      return const Rect.fromLTWH(30, 74, 300, 300);
-    }
-    if (itemId == 'aura_emerald_mantle') {
-      return const Rect.fromLTWH(92, 132, 166, 224);
-    }
-    if (itemId == 'armory_royal_cloak') {
-      return const Rect.fromLTWH(66, 202, 210, 180);
+      return const Rect.fromLTWH(54, 136, 244, 284);
     }
     return switch (stem) {
-      'weapon_elven_bow' => const Rect.fromLTWH(212, 118, 124, 284),
-      'weapon_twin_daggers' => const Rect.fromLTWH(224, 186, 120, 134),
-      'weapon_crimson_greatsword' => const Rect.fromLTWH(198, 28, 178, 322),
-      'weapon_sunfire' => const Rect.fromLTWH(192, 40, 172, 308),
-      'weapon_halberd' => const Rect.fromLTWH(204, 32, 138, 342),
+      'hat_wizard_hat' => const Rect.fromLTWH(44, 0, 264, 120),
+      'hat_gold_tiara' => const Rect.fromLTWH(82, 24, 196, 94),
+      'hat_royal_crown' => const Rect.fromLTWH(86, 10, 188, 106),
+      'hat_horned_helm' => const Rect.fromLTWH(36, 0, 288, 204),
+      'hat_steel_helm' => const Rect.fromLTWH(68, 4, 224, 192),
+      'hat_ranger_hood' ||
+      'hat_shadow_cowl' => const Rect.fromLTWH(56, 0, 248, 210),
+      'offhand_lantern' => const Rect.fromLTWH(38, 260, 94, 120),
+      'offhand_mana_orb' => const Rect.fromLTWH(22, 178, 126, 106),
+      'offhand_wooden_buckler' => const Rect.fromLTWH(16, 200, 134, 136),
+      'offhand_arcane_tome' => const Rect.fromLTWH(8, 162, 160, 162),
+      'offhand_citadel_shield' ||
+      'offhand_aegis_shield' => const Rect.fromLTWH(18, 182, 142, 176),
+      'wings_celestial' => const Rect.fromLTWH(2, 54, 356, 266),
+      'aura_halo' => const Rect.fromLTWH(4, 48, 352, 352),
+      'back_emerald' => const Rect.fromLTWH(6, 46, 324, 348),
+      'cloak_crimson' => const Rect.fromLTWH(6, 172, 324, 222),
+      'weapon_elven_bow' => const Rect.fromLTWH(226, 104, 120, 314),
+      'weapon_twin_daggers' => const Rect.fromLTWH(214, 136, 142, 196),
+      'weapon_crimson_greatsword' ||
+      'weapon_sunfire' => const Rect.fromLTWH(218, 24, 138, 320),
+      'weapon_halberd' => const Rect.fromLTWH(230, 10, 122, 372),
       'weapon_blue_staff' ||
-      'weapon_gold_staff' => const Rect.fromLTWH(198, 34, 138, 340),
+      'weapon_gold_staff' => const Rect.fromLTWH(214, 32, 144, 366),
       'weapon_frost_axe' ||
-      'weapon_war_hammer' => const Rect.fromLTWH(192, 134, 160, 238),
-      _ => const Rect.fromLTWH(200, 48, 158, 286),
+      'weapon_war_hammer' => const Rect.fromLTWH(206, 86, 154, 286),
+      _ => const Rect.fromLTWH(0, 0, 360, 460),
     };
   }
 }

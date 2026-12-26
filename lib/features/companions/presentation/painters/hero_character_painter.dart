@@ -1,4 +1,6 @@
+import 'dart:collection';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
@@ -12,6 +14,28 @@ class HeroPartCache {
   HeroPartCache._();
 
   static final Map<String, ParsedSvg> _ready = {};
+
+  // Only live rigs record pictures. Shop thumbnails stay on the normal
+  // color-filterable path renderer. Keep enough layers for several actors.
+  static const _pictureLimit = 24;
+  static final _pictures = LinkedHashMap<ParsedSvg, ui.Picture>();
+
+  static ui.Picture _pictureFor(ParsedSvg svg) {
+    final hit = _pictures.remove(svg);
+    if (hit != null) {
+      _pictures[svg] = hit;
+      return hit;
+    }
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    SvgPictureCache.paintInto(canvas, svg, svg.viewBox);
+    final picture = recorder.endRecording();
+    if (_pictures.length >= _pictureLimit) {
+      _pictures.remove(_pictures.keys.first)?.dispose();
+    }
+    _pictures[svg] = picture;
+    return picture;
+  }
 
   static Map<String, ParsedSvg> peek(Iterable<String> paths) {
     final result = <String, ParsedSvg>{};
@@ -238,7 +262,6 @@ class HeroCharacterPainter extends CustomPainter {
             oy,
             pivot: const Offset(180, 224),
             angle: t * 0.45,
-            opacity: 0.92,
           );
         } else if (layer.isWings) {
           _paintPart(
@@ -355,7 +378,6 @@ class HeroCharacterPainter extends CustomPainter {
       void paintOnHead(
         String path, {
         Offset localShift = Offset.zero,
-        double opacity = 1,
       }) {
         _paintPart(
           canvas,
@@ -368,7 +390,6 @@ class HeroCharacterPainter extends CustomPainter {
           angle: headAngle,
           localShift: localShift,
           dy: headDy,
-          opacity: opacity,
         );
       }
 
@@ -465,7 +486,6 @@ class HeroCharacterPainter extends CustomPainter {
     double scaleY = 1,
     double dy = 0,
     Offset localShift = Offset.zero,
-    double opacity = 1,
   }) {
     final svg = parts[path];
     if (svg == null) return;
@@ -474,13 +494,6 @@ class HeroCharacterPainter extends CustomPainter {
     final py = oy + pivot.dy * s;
 
     canvas.save();
-    if (opacity < 0.999) {
-      canvas.saveLayer(
-        fitRect,
-        Paint()
-          ..color = Colors.white.withValues(alpha: opacity.clamp(0.0, 1.0)),
-      );
-    }
     canvas.translate(px, py + dy * s);
     if (angle != 0) canvas.rotate(angle);
     if (localShift != Offset.zero) {
@@ -489,7 +502,11 @@ class HeroCharacterPainter extends CustomPainter {
     canvas.scale(scaleX, scaleY);
     canvas.translate(-px, -py);
 
-    SvgPictureCache.paintInto(canvas, svg, fitRect, fit: BoxFit.contain);
+    // Each rig part has the same 360x460 viewBox. Replay the vector
+    // commands at the current scale without allocating paints per path.
+    canvas.translate(fitRect.left, fitRect.top);
+    canvas.scale(s);
+    canvas.drawPicture(HeroPartCache._pictureFor(svg));
     canvas.restore();
   }
 

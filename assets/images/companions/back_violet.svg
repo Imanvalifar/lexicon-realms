@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460"><defs><linearGradient id="purple" x1="8%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#B588F2"/><stop offset="50%" stop-color="#7142B8"/><stop offset="100%" stop-color="#3C256F"/></linearGradient></defs><path d="M127 166Q94 163 79 198C63 239 62 303 39 369L67 359L61 391L99 378L121 397L147 361L213 361L241 394L265 372L298 382C272 318 281 241 250 194Q234 166 211 166Z" fill="url(#purple)" stroke="#251B2C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 184C91 236 96 315 66 363M225 181C254 237 244 320 274 369M143 184L127 350M211 181L230 353" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.2"/><path d="M48 367L68 357L64 379M246 374L265 361L287 376" fill="none" stroke="#160F25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#be87ff"/>
+<stop offset="0.5" stop-color="#6636c0"/>
+<stop offset="1" stop-color="#321a64"/>
+</linearGradient>
+<linearGradient id="g1" x2="0" y2="1">
+<stop offset="0" stop-color="#fff18a"/>
+<stop offset="0.5" stop-color="#f9aa32"/>
+<stop offset="1" stop-color="#a94323"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="5" d="M128 181Q62 211 73 256L40 246Q72 302 15 350Q48 338 66 372L104 346Q148 395 194 379Q234 343 269 367Q283 334 321 327C259 312 316 200 219 181Z"/>
+<path fill="#352069" d="M120 210L75 255 109 235Q49 284 65 365L113 323Q200 410 276 345L234 256 178 215Z"/>
+<path fill="#dfa4ff" d="M52 256L81 272 109 239 79 292 69 283 58 309ZM29 341L65 303 55 346ZM277 289L300 326 282 321Z"/>
+<path fill="none" stroke="#ffbc58" stroke-width="4" d="M23 347Q48 337 65 364L101 340M245 354L268 362Q279 333 313 327"/>
+<g transform="translate(60 337) scale(0.62)">
+<path fill="url(#g1)" stroke="#a74922" stroke-width="2" d="M0-24L6-6 21 0 6 6 0 24-6 6-21 0-6-6Z"/>
+<path fill="#fff8dc" d="M0-23V0L-6-6ZM-20 0H0L-6 6ZM0 0L6-6 20 0ZM0 0L6 6 0 23"/>
+<path fill="#a74922" d="M0 0L-6 6 0 23M0 0L6 6 20 0"/>
+</g>
+</svg>

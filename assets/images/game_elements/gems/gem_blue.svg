@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.82 59.45"><defs><linearGradient id="gemBlue" x1="8%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#D7FAFF"/><stop offset="33.33%" stop-color="#42D8FA"/><stop offset="66.67%" stop-color="#2580DE"/><stop offset="100%" stop-color="#273C9B"/></linearGradient><linearGradient id="white" x1="8%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#F4F0E8"/><stop offset="100%" stop-color="#C9C5C4"/></linearGradient></defs><g transform="translate(1.12 2.93) scale(0.54)"><polygon points="50,3 80,16 96,45 75,84 50,97 24,84 4,45 20,16" fill="url(#gemBlue)" stroke="#251B2C" stroke-width="3" stroke-linejoin="round"/><polygon points="50,3 50,34 20,16" fill="url(#white)" opacity="0.42"/><polygon points="20,16 50,34 4,45" fill="url(#gemBlue)" opacity="0.75"/><polygon points="50,3 80,16 50,34" fill="url(#white)" opacity="0.65"/><polygon points="80,16 96,45 50,34" fill="url(#gemBlue)" opacity="0.78"/><polygon points="4,45 50,34 24,84" fill="#FFFFFF" opacity="0.16"/><polygon points="50,34 96,45 75,84 50,97" fill="#111633" opacity="0.24"/><polygon points="50,34 75,84 24,84" fill="#FFFFFF" opacity="0.14"/><path d="M21 19L49 7L69 15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/><circle cx="30" cy="25" r="4" fill="#FFFFFF" opacity="0.8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.82 59.45" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#9cffff"/>
+<stop offset="0.5" stop-color="#08cfdc"/>
+<stop offset="1" stop-color="#1265a4"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="3" d="M4 15L19 3H38L52 17 48 36 28 57 7 37Z"/>
+<path fill="#164abc" d="M5 16L15 21 21 36 27 54 8 36ZM40 21L50 17 47 36 29 54 36 33Z"/>
+<path fill="#98faff" d="M6 15L19 5 35 5 26 11 15 21ZM20 36L29 52 35 33 28 40ZM30 11L43 11 48 17 38 20Z"/>
+<path fill="#fff" d="M10 15L19 7H28L20 10 15 17ZM17 22L26 13 22 21 25 31Z"/>
+<g transform="translate(41 32) scale(0.5)">
+<path fill="#fff8dc" d="M0-12Q1-2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12"/>
+</g>
+</svg>
