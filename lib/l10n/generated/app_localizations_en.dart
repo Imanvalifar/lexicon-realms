@@ -2153,4 +2153,74 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modeTreasureQuestInstruction =>
       'Trace a trail to the right chest. Pick up jewels on the way.';
+
+  @override
+  String get storeTitle => 'Realm Store';
+
+  @override
+  String get storeSubtitle => 'Support the adventure and unlock extras';
+
+  @override
+  String get storePremiumActive => 'Premium Active';
+
+  @override
+  String get storePremiumBadge => 'PREMIUM';
+
+  @override
+  String get storeBuy => 'Buy';
+
+  @override
+  String get storeOwned => 'Owned';
+
+  @override
+  String get storeRestore => 'Restore Purchases';
+
+  @override
+  String get storeRedeemCode => 'Gift Code';
+
+  @override
+  String get storeRedeemHint => 'Have a gift code? Activate it here';
+
+  @override
+  String get storeRedeemSubmit => 'Activate';
+
+  @override
+  String get storeCodeLabel => 'Enter gift code';
+
+  @override
+  String get storeUnavailable =>
+      'CafeBazaar billing is unavailable on this device';
+
+  @override
+  String get storeFailure => 'Could not load the store';
+
+  @override
+  String get storePurchaseSuccess => 'Purchase complete. Enjoy your reward!';
+
+  @override
+  String get storeRestoreComplete => 'Purchases restored';
+
+  @override
+  String get storeRedeemSuccess => 'Gift code activated';
+
+  @override
+  String get storeRedeemInvalid => 'Invalid gift code';
+
+  @override
+  String get storeRedeemExpired => 'This gift code has expired';
+
+  @override
+  String get storeRedeemUsed => 'This gift code was already used';
+
+  @override
+  String get storePriceUnavailable => 'Price unavailable';
+
+  @override
+  String get storeOpen => 'Store & Premium';
+
+  @override
+  String get storeOpenSub => 'Unlock extras or use a gift code';
+
+  @override
+  String get storeBazaarNote => 'Payments are processed securely by CafeBazaar';
 }

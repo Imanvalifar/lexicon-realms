@@ -4084,6 +4084,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trace a trail to the right chest. Pick up jewels on the way.'**
   String get modeTreasureQuestInstruction;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Realm Store'**
+  String get storeTitle;
+
+  /// No description provided for @storeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the adventure and unlock extras'**
+  String get storeSubtitle;
+
+  /// No description provided for @storePremiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Active'**
+  String get storePremiumActive;
+
+  /// No description provided for @storePremiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PREMIUM'**
+  String get storePremiumBadge;
+
+  /// No description provided for @storeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get storeBuy;
+
+  /// No description provided for @storeOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get storeOwned;
+
+  /// No description provided for @storeRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get storeRestore;
+
+  /// No description provided for @storeRedeemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift Code'**
+  String get storeRedeemCode;
+
+  /// No description provided for @storeRedeemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a gift code? Activate it here'**
+  String get storeRedeemHint;
+
+  /// No description provided for @storeRedeemSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get storeRedeemSubmit;
+
+  /// No description provided for @storeCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter gift code'**
+  String get storeCodeLabel;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'CafeBazaar billing is unavailable on this device'**
+  String get storeUnavailable;
+
+  /// No description provided for @storeFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the store'**
+  String get storeFailure;
+
+  /// No description provided for @storePurchaseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase complete. Enjoy your reward!'**
+  String get storePurchaseSuccess;
+
+  /// No description provided for @storeRestoreComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored'**
+  String get storeRestoreComplete;
+
+  /// No description provided for @storeRedeemSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift code activated'**
+  String get storeRedeemSuccess;
+
+  /// No description provided for @storeRedeemInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid gift code'**
+  String get storeRedeemInvalid;
+
+  /// No description provided for @storeRedeemExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This gift code has expired'**
+  String get storeRedeemExpired;
+
+  /// No description provided for @storeRedeemUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This gift code was already used'**
+  String get storeRedeemUsed;
+
+  /// No description provided for @storePriceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Price unavailable'**
+  String get storePriceUnavailable;
+
+  /// No description provided for @storeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Store & Premium'**
+  String get storeOpen;
+
+  /// No description provided for @storeOpenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock extras or use a gift code'**
+  String get storeOpenSub;
+
+  /// No description provided for @storeBazaarNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are processed securely by CafeBazaar'**
+  String get storeBazaarNote;
 }
 
 class _AppLocalizationsDelegate

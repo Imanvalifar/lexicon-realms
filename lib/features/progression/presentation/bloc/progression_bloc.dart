@@ -48,6 +48,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
         await _onCompanionSlotOverridden(event, emit);
       case DailyWordStudied():
         await _onDailyWordStudied(event, emit);
+      case ProgressionCurrencyGranted():
+        await _onCurrencyGranted(event, emit);
     }
   }
 
@@ -259,6 +261,19 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       coins: gain.coins + 15,
       encounteredWordIds: {...p.encounteredWordIds, event.wordId},
       claimedDailyWordDate: event.dateKey,
+    );
+    await _saveChange(updated, emit);
+  }
+
+  Future<void> _onCurrencyGranted(
+    ProgressionCurrencyGranted event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    if (event.coins <= 0 && event.gems <= 0) return;
+    final p = state.profile;
+    final updated = p.copyWith(
+      coins: p.coins + event.coins,
+      gems: p.gems + event.gems,
     );
     await _saveChange(updated, emit);
   }

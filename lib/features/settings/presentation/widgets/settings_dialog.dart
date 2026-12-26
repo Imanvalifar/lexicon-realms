@@ -3,6 +3,7 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -164,6 +165,36 @@ class _SettingsDialogState extends State<SettingsDialog> {
               _LanguagePicker(
                 value: settings.localeCode,
                 onChanged: settingsCubit.setLocale,
+              ),
+              const SizedBox(height: 12),
+              ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                tileColor: palette.bgElevated.withValues(alpha: 0.7),
+                leading: Icon(Icons.shopping_bag_outlined, color: palette.gold),
+                title: Text(
+                  context.l10n.storeOpen,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    color: palette.textPrimary,
+                  ),
+                ),
+                subtitle: Text(
+                  context.l10n.storeOpenSub,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 12,
+                    color: palette.textSecondary,
+                  ),
+                ),
+                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                onTap: () {
+                  final navigator = Navigator.of(context);
+                  navigator.pop();
+                  showStorePage(navigator.context);
+                },
               ),
               const SizedBox(height: 12),
               _SettingSwitch(

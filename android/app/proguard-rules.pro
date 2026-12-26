@@ -1,0 +1,3 @@
+-keep class com.android.vending.billing.** { *; }
+-keep class ir.cafebazaar.poolakey.** { *; }
+-keep class ir.cafebazaar.pardakht.** { *; }

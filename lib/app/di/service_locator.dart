@@ -4,6 +4,16 @@ import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
+import 'package:lexicon_realms/features/billing/data/config/billing_config.dart';
+import 'package:lexicon_realms/features/billing/data/datasources/billing_platform_datasource.dart';
+import 'package:lexicon_realms/features/billing/data/repositories/billing_repository_impl.dart';
+import 'package:lexicon_realms/features/billing/data/services/entitlement_store.dart';
+import 'package:lexicon_realms/features/billing/data/services/hmac_redeem_code_codec.dart';
+import 'package:lexicon_realms/features/billing/data/services/platform_purchase_verifier.dart';
+import 'package:lexicon_realms/features/billing/domain/repositories/billing_repository.dart';
+import 'package:lexicon_realms/features/billing/domain/services/purchase_verifier.dart';
+import 'package:lexicon_realms/features/billing/domain/services/redeem_code_codec.dart';
+import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/books/data/datasources/book_local_data_source.dart';
 import 'package:lexicon_realms/features/books/data/datasources/gutenberg_api.dart';
 import 'package:lexicon_realms/features/books/data/datasources/librivox_api.dart';
@@ -212,7 +222,34 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
     () => StoryReaderCubit(repository: sl(), knowledge: sl(), speech: sl()),
   );
 
-  // 9. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
+  // 9. Billing (provider-agnostic contract; CafeBazaar + redeem codes)
+  sl.registerLazySingleton<BillingPlatformDataSource>(
+    () => CafeBazaarMethodChannelDataSource(),
+  );
+  sl.registerLazySingleton<PurchaseVerifier>(
+    () => PlatformPurchaseVerifier(
+      platform: sl(),
+      expectedPackageName: BillingConfig.packageName,
+    ),
+  );
+  sl.registerLazySingleton<RedeemCodeCodec>(
+    () => HmacRedeemCodeCodec(BillingConfig.redeemCodeKey),
+  );
+  sl.registerLazySingleton<EntitlementStore>(
+    () => EntitlementStore(sl()),
+  );
+  sl.registerLazySingleton<BillingRepository>(
+    () => BillingRepositoryImpl(
+      platform: sl(),
+      verifier: sl(),
+      redeemCodec: sl(),
+      store: sl(),
+      isSupportedPlatform: !kIsWeb,
+    ),
+  );
+  sl.registerLazySingleton<BillingCubit>(() => BillingCubit(repository: sl()));
+
+  // 10. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
   sl.registerLazySingleton<BookLocalDataSource>(
     () => BookLocalDataSource(sl<AppDatabase>()),
   );

@@ -7,6 +7,7 @@ import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
@@ -312,6 +313,15 @@ class _JourneyTabState extends State<JourneyTab> {
                               ),
                             ),
                           ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: context.l10n.storeOpen,
+                        onPressed: () => showStorePage(context),
+                        icon: Icon(
+                          Icons.shopping_bag_outlined,
+                          color: palette.gold,
+                          size: 25,
                         ),
                       ),
                       IconButton(

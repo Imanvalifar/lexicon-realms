@@ -15,8 +15,9 @@ A production-grade, offline-first English-learning RPG built with **Flutter**, *
 7. [Getting Started](#getting-started)
 8. [Building & Running](#building--running)
 9. [Content Generation](#content-generation)
-10. [Testing & Quality](#testing--quality)
-11. [Troubleshooting](#troubleshooting)
+10. [In-App Billing](#in-app-billing)
+11. [Testing & Quality](#testing--quality)
+12. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -222,6 +223,47 @@ dart run tool/verify_openjam_live.dart  # live-check /v1/meta, /v1/bulk/manifest
 ```
 
 ---
+
+## In-App Billing
+
+Provider-agnostic billing built on Clean Architecture. The app depends only on domain contracts, so switching payment providers later requires replacing an adapter rather than rewriting UI or gameplay.
+
+| Layer | Component | Responsibility |
+| --- | --- | --- |
+| Domain | `BillingRepository`, `PurchaseVerifier`, `RedeemCodeCodec`, `BillingCatalog` | Provider-neutral contracts, SKU catalog, entitlements |
+| Data | `CafeBazaarMethodChannelDataSource`, `PlatformPurchaseVerifier`, `HmacRedeemCodeCodec`, `EntitlementStore` | Platform bridge, `SHA1withRSA` verification, HMAC gift codes, idempotent persistence |
+| Native | `CafeBazaarBillingPlugin` (Kotlin) | Thin `MethodChannel` wrapper over official `Poolakey 2.3.0` (CafeBazaar IAB v3) |
+| Presentation | `BillingCubit`, `StorePage`, `RedeemCodeDialog` | Store UI, restore, gift-code activation |
+
+### CafeBazaar panel setup
+
+- App package: `com.lexiconrealms.lexicon_realms` (must match the uploaded signed AAB certificate).
+- Create and publish these products under **Products/Services** (prices in IR Rials):
+  - `premium_lifetime` — non-consumable, grants `premium_lifetime` entitlement.
+  - `gem_pack_50` — consumable, grants 50 gems.
+  - `coin_pack_500` — consumable, grants 500 coins.
+- The RSA public key from the CafeBazaar **In-App Billing** tab (`RSA Key For Inside Payment.txt`) is embedded XOR-obfuscated in `BillingConfig` and passed to Poolakey's `SecurityCheck.Enable`. CafeBazaar signs purchase JSON with `SHA1withRSA`.
+- `MainActivity` extends `FlutterFragmentActivity` (AppCompat themes in `res/values*/styles.xml`) because Poolakey 2.x launches Bazaar checkout through the Android Activity Result API.
+- ProGuard keeps `com.android.vending.billing.**` and `ir.cafebazaar.poolakey.**` in release builds.
+
+### Gift / redeem codes
+
+Offline HMAC-SHA256 signed codes use the 32-byte key from `Redeme Code Key.txt` (also XOR-obfuscated in `BillingConfig`). Format: `LR1.<base64url(payload)>.<base64url(hmac)>`.
+
+```bash
+python tool/generate_redeem_code.py --id ORDER-001 --entitlement premium_lifetime
+python tool/generate_redeem_code.py --count 5 --expires-days 30
+```
+
+Codes are single-use per device (tracked by code ID in `EntitlementStore`) and support optional expiry.
+
+### Security and migration notes
+
+- `EntitlementStore` records an installation ID, processed purchase tokens, used code IDs, and pending consumables. Consumables are persisted before consumption so a crash between Bazaar consumption and local reward granting is recovered on the next launch without double-granting. Writes roll back in memory if persistence fails, and malformed fields are ignored individually.
+- Recovery distinguishes "already consumed" from "still owned" by re-querying Bazaar ownership when a consume call fails, so a crash in the consume/commit window never strands a reward.
+- If Bazaar disconnects during a purchase or restore, `BillingCubit` reconnects once and keeps the error notice visible; the store page disables Buy/Restore until billing is ready while gift-code activation stays available offline.
+- On-device RSA checks are the practical limit of an offline-first app. CafeBazaar's security guidance recommends moving verification to a server using `https://pardakht.cafebazaar.ir/devapi/v2/api/validate/<package>/inapp/<product_id>/purchases/<purchase_token>/` (OAuth 2.0). To migrate, replace `PurchaseVerifier` with an HTTP implementation; no domain or UI code changes are required.
+- To add Myket or Google Play, implement `BillingPlatformDataSource` and `PurchaseVerifier` for that store and switch the DI registrations in `service_locator.dart`.
 
 ## Testing & Quality
 

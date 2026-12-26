@@ -102,3 +102,13 @@ final class DailyWordStudied extends ProgressionEvent {
   @override
   List<Object?> get props => [wordId, dateKey];
 }
+
+final class ProgressionCurrencyGranted extends ProgressionEvent {
+  const ProgressionCurrencyGranted({required this.coins, required this.gems});
+
+  final int coins;
+  final int gems;
+
+  @override
+  List<Object?> get props => [coins, gems];
+}

@@ -2147,4 +2147,75 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get modeTreasureQuestInstruction =>
       'مسیر صندوق درست را بکش و در راه گوهر جمع کن.';
+
+  @override
+  String get storeTitle => 'فروشگاه قلمرو';
+
+  @override
+  String get storeSubtitle => 'از ماجراجویی حمایت کنید و امکانات ویژه بگیرید';
+
+  @override
+  String get storePremiumActive => 'پریمیوم فعال';
+
+  @override
+  String get storePremiumBadge => 'پریمیوم';
+
+  @override
+  String get storeBuy => 'خرید';
+
+  @override
+  String get storeOwned => 'خریداری‌شده';
+
+  @override
+  String get storeRestore => 'بازیابی خریدها';
+
+  @override
+  String get storeRedeemCode => 'کد هدیه';
+
+  @override
+  String get storeRedeemHint => 'کد هدیه دارید؟ اینجا فعال کنید';
+
+  @override
+  String get storeRedeemSubmit => 'فعال‌سازی';
+
+  @override
+  String get storeCodeLabel => 'کد هدیه را وارد کنید';
+
+  @override
+  String get storeUnavailable =>
+      'پرداخت کافه‌بازار در این دستگاه در دسترس نیست';
+
+  @override
+  String get storeFailure => 'بارگذاری فروشگاه ممکن نشد';
+
+  @override
+  String get storePurchaseSuccess => 'خرید انجام شد، از پاداشت لذت ببر!';
+
+  @override
+  String get storeRestoreComplete => 'خریدها بازیابی شد';
+
+  @override
+  String get storeRedeemSuccess => 'کد هدیه فعال شد';
+
+  @override
+  String get storeRedeemInvalid => 'کد هدیه نامعتبر است';
+
+  @override
+  String get storeRedeemExpired => 'زمان این کد هدیه گذشته است';
+
+  @override
+  String get storeRedeemUsed => 'این کد هدیه قبلاً استفاده شده است';
+
+  @override
+  String get storePriceUnavailable => 'قیمت در دسترس نیست';
+
+  @override
+  String get storeOpen => 'فروشگاه و پریمیوم';
+
+  @override
+  String get storeOpenSub => 'امکانات ویژه یا کد هدیه';
+
+  @override
+  String get storeBazaarNote =>
+      'پرداخت‌ها توسط کافه‌بازار به‌صورت امن انجام می‌شود';
 }

@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/router/app_router.dart';
 import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
+import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
+import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
@@ -27,6 +31,8 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   late final ProgressionBloc _progressionBloc;
   late final CurriculumCubit _curriculumCubit;
   late final SrsCubit _srsCubit;
+  late final BillingCubit _billingCubit;
+  StreamSubscription<BillingReward>? _rewardSubscription;
 
   @override
   void initState() {
@@ -35,6 +41,24 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _progressionBloc = sl<ProgressionBloc>()..add(const ProgressionStarted());
     _curriculumCubit = sl<CurriculumCubit>()..load();
     _srsCubit = sl<SrsCubit>()..load();
+    _billingCubit = sl<BillingCubit>();
+    _rewardSubscription = _billingCubit.rewards.listen((reward) {
+      if (reward.coins > 0 || reward.gems > 0) {
+        _progressionBloc.add(
+          ProgressionCurrencyGranted(
+            coins: reward.coins,
+            gems: reward.gems,
+          ),
+        );
+      }
+    });
+    unawaited(_billingCubit.initialize());
+  }
+
+  @override
+  void dispose() {
+    _rewardSubscription?.cancel();
+    super.dispose();
   }
 
   @override
@@ -45,6 +69,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
         BlocProvider<ProgressionBloc>.value(value: _progressionBloc),
         BlocProvider<CurriculumCubit>.value(value: _curriculumCubit),
         BlocProvider<SrsCubit>.value(value: _srsCubit),
+        BlocProvider<BillingCubit>.value(value: _billingCubit),
       ],
       child: BlocBuilder<SettingsCubit, AppSettings>(
         builder: (context, settings) {

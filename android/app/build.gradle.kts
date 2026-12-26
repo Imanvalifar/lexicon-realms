@@ -54,8 +54,14 @@ android {
         release {
             // CI builds unsigned bundles. Only the owner's upload key can sign.
             signingConfig = signingConfigs.findByName("release")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+}
+
+dependencies {
+    implementation("com.github.cafebazaar.Poolakey:poolakey:2.3.0")
+    implementation("androidx.appcompat:appcompat:1.7.1")
 }
 
 kotlin {

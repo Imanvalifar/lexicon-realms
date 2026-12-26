@@ -26,3 +26,32 @@ final class AudioFailure extends Failure {
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure(super.message);
 }
+
+sealed class BillingFailure extends Failure {
+  const BillingFailure(super.message, {this.code});
+
+  final String? code;
+
+  @override
+  List<Object?> get props => [message, code];
+}
+
+final class BillingUnavailableFailure extends BillingFailure {
+  const BillingUnavailableFailure(super.message, {super.code});
+}
+
+final class BillingCanceledFailure extends BillingFailure {
+  const BillingCanceledFailure(super.message, {super.code});
+}
+
+final class BillingVerificationFailure extends BillingFailure {
+  const BillingVerificationFailure(super.message, {super.code});
+}
+
+final class BillingRedeemFailure extends BillingFailure {
+  const BillingRedeemFailure(super.message, {super.code});
+}
+
+final class BillingPlatformFailure extends BillingFailure {
+  const BillingPlatformFailure(super.message, {super.code});
+}
