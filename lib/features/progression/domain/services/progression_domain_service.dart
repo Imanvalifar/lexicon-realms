@@ -87,6 +87,22 @@ class ProgressionUpdateResult extends Equatable {
 class ProgressionDomainService {
   const ProgressionDomainService();
 
+  /// All XP sources carry surplus XP forward and award the same level bonus.
+  PlayerProfile awardXp(PlayerProfile current, int amount) {
+    var xp = current.xp + amount;
+    var level = current.level;
+    while (xp >= AppConstants.xpRequiredForLevel(level)) {
+      xp -= AppConstants.xpRequiredForLevel(level);
+      level++;
+    }
+    return current.copyWith(
+      level: level,
+      xp: xp,
+      totalXp: current.totalXp + amount,
+      coins: current.coins + (level - current.level) * 25,
+    );
+  }
+
   List<DailyQuest> dailyQuestsFor(PlayerProfile profile, {DateTime? now}) {
     final todayKey = (now ?? DateTime.now()).dayKey;
     final sameDay = profile.questDate == todayKey;
@@ -172,26 +188,18 @@ class ProgressionDomainService {
 
     // XP & level-ups (partial XP even on a loss so effort is always rewarded)
     final xpGain = input.isVictory ? input.baseXp : (input.baseXp * 0.3).round();
-    var xp = current.xp + xpGain;
-    final totalXp = current.totalXp + xpGain;
-    var level = current.level;
-    var levelsGained = 0;
-    var levelBonusCoins = 0;
-    while (xp >= AppConstants.xpRequiredForLevel(level)) {
-      xp -= AppConstants.xpRequiredForLevel(level);
-      level += 1;
-      levelsGained += 1;
-      levelBonusCoins += 25;
-    }
+    final gain = awardXp(current, xpGain);
+    final levelsGained = gain.level - current.level;
+    final levelBonusCoins = gain.coins - current.coins;
 
     final coinsBeforeBonuses = input.isVictory
         ? input.baseCoins + input.stars * 15 + levelBonusCoins
         : (input.baseCoins * 0.25).round() + levelBonusCoins;
 
     var next = current.copyWith(
-      level: level,
-      xp: xp,
-      totalXp: totalXp,
+      level: gain.level,
+      xp: gain.xp,
+      totalXp: gain.totalXp,
       streakDays: streakDays,
       lastActiveDate: todayKey,
       longestStreak: current.longestStreak > streakDays ? current.longestStreak : streakDays,

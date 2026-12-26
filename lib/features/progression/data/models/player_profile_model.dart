@@ -123,7 +123,7 @@ class PlayerProfileModel extends PlayerProfile {
         ? 1
         : storedLevels.reduce((a, b) => a > b ? a : b);
     final companionLevels = <String, int>{
-      CompanionCatalog.progressionKey: sharedLevel,
+      CompanionCatalog.progressionKey: sharedLevel.clamp(1, 10).toInt(),
     };
 
     final equippedRaw =
@@ -150,7 +150,7 @@ class PlayerProfileModel extends PlayerProfile {
 
     return PlayerProfileModel(
       name: json['name'] as String? ?? 'Explorer',
-      level: json['level'] as int? ?? 1,
+      level: ((json['level'] as int?) ?? 1).clamp(1, 1000000).toInt(),
       xp: json['xp'] as int? ?? 0,
       totalXp: json['totalXp'] as int? ?? 0,
       coins: json['coins'] as int? ?? 150,
@@ -176,14 +176,12 @@ class PlayerProfileModel extends PlayerProfile {
       dailyCorrect: json['dailyCorrect'] as int? ?? 0,
       dailyStages: json['dailyStages'] as int? ?? 0,
       dailyReviews: json['dailyReviews'] as int? ?? 0,
-      activeAdultCompanionId: CompanionCatalog.resolveId(
-        json['activeAdultCompanionId'] as String? ??
-            CompanionCatalog.defaultAdultId,
-      ),
-      activeChildCompanionId: CompanionCatalog.resolveId(
-        json['activeChildCompanionId'] as String? ??
-            CompanionCatalog.defaultChildId,
-      ),
+      activeAdultCompanionId: unlockedCompanions.contains(activeStored)
+          ? activeStored
+          : CompanionCatalog.defaultAdultId,
+      activeChildCompanionId: unlockedCompanions.contains(activeStored)
+          ? activeStored
+          : CompanionCatalog.defaultChildId,
       unlockedCompanionIds: unlockedCompanions,
       companionLevels: companionLevels,
       ownedShopItemIds: (json['ownedShopItemIds'] as List<dynamic>? ?? [])

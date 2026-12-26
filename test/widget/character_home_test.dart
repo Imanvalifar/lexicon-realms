@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets(
-    'Gender changes only from Settings without altering Home, XP or gear',
+    'Hero changes from Settings without altering Home, XP or gear',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
@@ -135,13 +135,13 @@ void main() {
       // Gender is chosen in Settings below the name — never on Home.
       await tester.tap(find.byTooltip('Settings'));
       await pumpFrames(10);
-      expect(find.text('Character Gender'), findsOneWidget);
+      expect(find.text('Active Hero'), findsOneWidget);
       final nameFieldCenter = tester.getCenter(find.byType(TextField));
-      final genderCenter = tester.getCenter(find.text('Character Gender'));
+      final genderCenter = tester.getCenter(find.text('Active Hero'));
       expect(genderCenter.dy, greaterThan(nameFieldCenter.dy));
 
       final coinsBefore = bloc.state.profile.coins;
-      await tester.tap(find.text('Female'));
+      await tester.tap(find.text('Lady Lyra'));
       await tester.runAsync(
         () async => Future<void>.delayed(const Duration(milliseconds: 200)),
       );
@@ -154,7 +154,7 @@ void main() {
         () async => Future<void>.delayed(const Duration(milliseconds: 350)),
       );
       await pumpFrames(12);
-      expect(find.text('Character Gender'), findsNothing);
+      expect(find.text('Active Hero'), findsNothing);
       // Switching gender keeps the player's name on the character.
       expect(find.text('Aria'), findsOneWidget);
       expect(find.text('Lady Lyra'), findsNothing);
@@ -232,13 +232,13 @@ void main() {
       }
       expect(tester.takeException(), isNull);
 
-      // Gender switches in Settings preserve XP, bonuses, equipment and background.
+      // Hero switches in Settings preserve XP, bonuses, equipment and background.
       await tester.tap(find.byTooltip('Close'));
       await pumpFrames(12);
       await tester.tap(find.byTooltip('Settings'));
       await pumpFrames(10);
 
-      await tester.tap(find.text('Male'));
+      await tester.tap(find.text('Sir Aldric'));
       await tester.runAsync(
         () async => Future<void>.delayed(const Duration(milliseconds: 180)),
       );
@@ -266,7 +266,7 @@ void main() {
         gearedLayer.bodyPath,
       );
 
-      await tester.tap(find.text('Female'));
+      await tester.tap(find.text('Lady Lyra'));
       await tester.runAsync(
         () async => Future<void>.delayed(const Duration(milliseconds: 180)),
       );

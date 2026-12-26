@@ -19,7 +19,7 @@ enum ArmoryTab { heroes, weapons, outfits, headgear, offhand, cloaks }
 
 Future<void> showCompanionArmorySheet(
   BuildContext context, {
-  ArmoryTab initialTab = ArmoryTab.weapons,
+  ArmoryTab initialTab = ArmoryTab.heroes,
 }) {
   final progression = context.read<ProgressionBloc>();
   return showModalBottomSheet<void>(
@@ -222,7 +222,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              profile.name,
+                              _tab == ArmoryTab.heroes ? previewSpec.name : profile.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -367,7 +367,9 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
 
                 if (_tab == ArmoryTab.heroes) ...[
                   Text(
-                    'Both looks are free to switch anytime. Gear and outfits are bought with coins.',
+                    previewSpec.lore,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Nunito',
                       fontSize: 12,
@@ -384,7 +386,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                     gridDelegate:
                         const SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: 220,
-                          childAspectRatio: 0.74,
+                          mainAxisExtent: 232,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
@@ -1035,7 +1037,7 @@ class _HeroCard extends StatelessWidget {
                 ),
               ),
               Text(
-                CompanionCatalog.genderLabelFor(spec.id),
+                spec.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,

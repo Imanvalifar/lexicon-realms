@@ -55,6 +55,38 @@ class EnemyScaling {
   static const String _enemiesRoot = 'assets/images/enemies';
   static const String _companionsRoot = 'assets/images/companions';
 
+  /// A boss may have a signature costume without changing the level curve.
+  static EnemyScaling forEncounter(int level, String? stageId) {
+    final stats = forLevel(level);
+    final look = switch (stageId) {
+      'frostbound_fjord_10' => ('frost', 'Veyra', 0xFF36AFE1, 0xFFD8FCFF),
+      'hourglass_sands_10' => ('dunes', 'Samir of the Glass', 0xFF0EB7AC, 0xFFFFBE49),
+      'wyrmfire_forge_10' => ('forge', 'Korr the Red', 0xFFEB473B, 0xFFFFBF4C),
+      'celestial_archive_10' => ('archive', 'Eidolon', 0xFF9764F7, 0xFFFFDC88),
+      _ => null,
+    };
+    if (look == null) return stats;
+    final (set, name, primary, secondary) = look;
+    return EnemyScaling(
+      playerLevel: stats.playerLevel,
+      tier: stats.tier,
+      power: stats.power,
+      speedFactor: stats.speedFactor,
+      turnTimeFactor: stats.turnTimeFactor,
+      sizeScale: stats.sizeScale,
+      name: name,
+      suitLabel: name,
+      primaryColor: Color(primary),
+      secondaryColor: Color(secondary),
+      headPath: '$_enemiesRoot/mask_$set.svg',
+      bodyPath: '$_companionsRoot/outfit_$set.svg',
+      weaponPath: '$_companionsRoot/weapon_$set.svg',
+      backPath: '$_companionsRoot/back_$set.svg',
+      offhandPath: '$_companionsRoot/offhand_$set.svg',
+      hatPath: '$_companionsRoot/hat_$set.svg',
+    );
+  }
+
   static EnemyScaling forLevel(int rawLevel) {
     final level = rawLevel < 1 ? 1 : rawLevel;
     final power = 10 + level * 8;

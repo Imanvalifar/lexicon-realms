@@ -7,12 +7,11 @@ abstract final class CompanionCatalog {
   static const String defaultAdultId = 'knight_aldric';
   static const String defaultChildId = 'knight_lyra';
 
-  /// Gender only changes the avatar's look. Level, XP, coins and equipped gear
-  /// live in one shared progression bucket regardless of selected gender.
+  /// Recruits share player progression and the same purchased equipment.
   static const String progressionKey = 'knight_aldric';
 
-  /// Exactly two heroes: one male (Sir Aldric) and one female (Lady Lyra).
-  /// Both are free to switch at any time; only gear items are purchased.
+  /// Two free starters and six permanent coin unlocks. A recruit's
+  /// default appearance never confers a purchased item's stat bonuses.
   static const List<CompanionSpec> allCompanions = [
     CompanionSpec(
       id: 'knight_aldric',
@@ -35,6 +34,78 @@ abstract final class CompanionCatalog {
       primaryColor: Color(0xFFF59E0B),
       secondaryColor: Color(0xFFFEF3C7),
       unlockCostCoins: 0,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'ranger_sylva',
+      worldMode: WorldMode.adult,
+      name: 'Sylva',
+      title: 'Keeper of the Wilds',
+      lore: 'Sylva reads hoofprints and can hear a new word in the rustle of a leaf.',
+      primaryColor: Color(0xFF13AE89),
+      secondaryColor: Color(0xFFC2F488),
+      unlockCostCoins: 240,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'mage_orin',
+      worldMode: WorldMode.adult,
+      name: 'Orin',
+      title: 'Moonlit Archivist',
+      lore: 'Orin keeps a silver key for every book he has yet to read.',
+      primaryColor: Color(0xFF9160EA),
+      secondaryColor: Color(0xFFF9DB91),
+      unlockCostCoins: 360,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'rogue_kael',
+      worldMode: WorldMode.adult,
+      name: 'Kael',
+      title: 'Rooftop Courier',
+      lore: 'No wall can keep Kael from delivering a letter on time.',
+      primaryColor: Color(0xFF7789B7),
+      secondaryColor: Color(0xFFFF726C),
+      unlockCostCoins: 480,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'warden_eira',
+      worldMode: WorldMode.adult,
+      name: 'Eira',
+      title: 'Warden of the Fjord',
+      lore: 'Eira learned to navigate by listening for the echoes beneath the ice.',
+      primaryColor: Color(0xFF279CD7),
+      secondaryColor: Color(0xFFB8F6FF),
+      unlockCostCoins: 600,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'weaver_nima',
+      worldMode: WorldMode.adult,
+      name: 'Nima',
+      title: 'Keeper of Hours',
+      lore: 'Nima mends broken clocks and saves the spare minutes in a jar.',
+      primaryColor: Color(0xFF0BADAB),
+      secondaryColor: Color(0xFFFFB832),
+      unlockCostCoins: 720,
+      baseXpBonusPercent: 5,
+      baseCoinBonusPercent: 5,
+    ),
+    CompanionSpec(
+      id: 'smith_azra',
+      worldMode: WorldMode.adult,
+      name: 'Azra',
+      title: 'Keeper of the Flame',
+      lore: 'Azra forged her first hammer from a fallen star.',
+      primaryColor: Color(0xFFE84635),
+      secondaryColor: Color(0xFFFFC853),
+      unlockCostCoins: 840,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -436,6 +507,250 @@ abstract final class CompanionCatalog {
       accentColor: Color(0xFFA855F7),
     ),
 
+    // Frost collection
+    CompanionShopItem(
+      id: 'weapon_frost',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Rimeglass Blade',
+      description: 'Cut from the first ice of winter.',
+      costCoins: 435,
+      xpBonusPercent: 18,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFF36AFE1),
+      accentColor: Color(0xFFD8FCFF),
+    ),
+    CompanionShopItem(
+      id: 'outfit_frost',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Aurora Mail',
+      description: 'Silver plates sewn over deep blue wool.',
+      costCoins: 465,
+      xpBonusPercent: 16,
+      coinBonusPercent: 9,
+      primaryColor: Color(0xFF36AFE1),
+      accentColor: Color(0xFFD8FCFF),
+    ),
+    CompanionShopItem(
+      id: 'hat_frost',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Glacier Crown',
+      description: 'Five facets scatter the northern lights.',
+      costCoins: 380,
+      xpBonusPercent: 13,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFF36AFE1),
+      accentColor: Color(0xFFD8FCFF),
+    ),
+    CompanionShopItem(
+      id: 'offhand_frost',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Polar Aegis',
+      description: 'A shield polished to reflect an avalanche.',
+      costCoins: 400,
+      xpBonusPercent: 15,
+      coinBonusPercent: 9,
+      primaryColor: Color(0xFF36AFE1),
+      accentColor: Color(0xFFD8FCFF),
+    ),
+    CompanionShopItem(
+      id: 'back_frost',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Prism Wings',
+      description: 'Splinters of the glacier suspended in flight.',
+      costCoins: 490,
+      xpBonusPercent: 17,
+      coinBonusPercent: 10,
+      primaryColor: Color(0xFF36AFE1),
+      accentColor: Color(0xFFD8FCFF),
+    ),
+    // Dunes collection
+    CompanionShopItem(
+      id: 'weapon_dunes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Sandsickle',
+      description: 'A crescent that catches falling seconds.',
+      costCoins: 510,
+      xpBonusPercent: 12,
+      coinBonusPercent: 15,
+      primaryColor: Color(0xFF0EB7AC),
+      accentColor: Color(0xFFFFBE49),
+    ),
+    CompanionShopItem(
+      id: 'outfit_dunes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Caravan Silks',
+      description: 'Layered linen with a hammered brass clasp.',
+      costCoins: 540,
+      xpBonusPercent: 10,
+      coinBonusPercent: 16,
+      primaryColor: Color(0xFF0EB7AC),
+      accentColor: Color(0xFFFFBE49),
+    ),
+    CompanionShopItem(
+      id: 'hat_dunes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Sunset Turban',
+      description: 'A kingfisher plume marks the hour.',
+      costCoins: 455,
+      xpBonusPercent: 7,
+      coinBonusPercent: 14,
+      primaryColor: Color(0xFF0EB7AC),
+      accentColor: Color(0xFFFFBE49),
+    ),
+    CompanionShopItem(
+      id: 'offhand_dunes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Chronometer',
+      description: 'A brass timekeeper with emerald sand.',
+      costCoins: 475,
+      xpBonusPercent: 9,
+      coinBonusPercent: 16,
+      primaryColor: Color(0xFF0EB7AC),
+      accentColor: Color(0xFFFFBE49),
+    ),
+    CompanionShopItem(
+      id: 'back_dunes',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Trade Winds',
+      description: 'Twin silk streamers tipped with gold.',
+      costCoins: 565,
+      xpBonusPercent: 11,
+      coinBonusPercent: 17,
+      primaryColor: Color(0xFF0EB7AC),
+      accentColor: Color(0xFFFFBE49),
+    ),
+    // Forge collection
+    CompanionShopItem(
+      id: 'weapon_forge',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Caldera Maul',
+      description: 'Each strike rings through the mountain.',
+      costCoins: 585,
+      xpBonusPercent: 22,
+      coinBonusPercent: 7,
+      primaryColor: Color(0xFFEB473B),
+      accentColor: Color(0xFFFFBF4C),
+    ),
+    CompanionShopItem(
+      id: 'outfit_forge',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Cinder Plate',
+      description: 'Obsidian scales tempered in lava.',
+      costCoins: 615,
+      xpBonusPercent: 20,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFFEB473B),
+      accentColor: Color(0xFFFFBF4C),
+    ),
+    CompanionShopItem(
+      id: 'hat_forge',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Basalt Horns',
+      description: 'Two horns bound in molten gold.',
+      costCoins: 530,
+      xpBonusPercent: 17,
+      coinBonusPercent: 6,
+      primaryColor: Color(0xFFEB473B),
+      accentColor: Color(0xFFFFBF4C),
+    ),
+    CompanionShopItem(
+      id: 'offhand_forge',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Furnace Guard',
+      description: 'A vented shield that breathes fire.',
+      costCoins: 550,
+      xpBonusPercent: 19,
+      coinBonusPercent: 8,
+      primaryColor: Color(0xFFEB473B),
+      accentColor: Color(0xFFFFBF4C),
+    ),
+    CompanionShopItem(
+      id: 'back_forge',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Drake Wings',
+      description: 'Forged ribs stretch over a membrane of flame.',
+      costCoins: 640,
+      xpBonusPercent: 21,
+      coinBonusPercent: 9,
+      primaryColor: Color(0xFFEB473B),
+      accentColor: Color(0xFFFFBF4C),
+    ),
+    // Archive collection
+    CompanionShopItem(
+      id: 'weapon_archive',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.weaponOrToy,
+      name: 'Quill of Orbits',
+      description: 'A nib sharp enough to write on the stars.',
+      costCoins: 660,
+      xpBonusPercent: 16,
+      coinBonusPercent: 14,
+      primaryColor: Color(0xFF9764F7),
+      accentColor: Color(0xFFFFDC88),
+    ),
+    CompanionShopItem(
+      id: 'outfit_archive',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.outfit,
+      name: 'Starlit Robes',
+      description: 'Seven constellations stitched into silk.',
+      costCoins: 690,
+      xpBonusPercent: 14,
+      coinBonusPercent: 15,
+      primaryColor: Color(0xFF9764F7),
+      accentColor: Color(0xFFFFDC88),
+    ),
+    CompanionShopItem(
+      id: 'hat_archive',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.headgear,
+      name: 'Astral Diadem',
+      description: 'A circlet pointing to the pole star.',
+      costCoins: 605,
+      xpBonusPercent: 11,
+      coinBonusPercent: 13,
+      primaryColor: Color(0xFF9764F7),
+      accentColor: Color(0xFFFFDC88),
+    ),
+    CompanionShopItem(
+      id: 'offhand_archive',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.shieldOrBadge,
+      name: 'Living Atlas',
+      description: 'Each new lesson draws another road.',
+      costCoins: 625,
+      xpBonusPercent: 13,
+      coinBonusPercent: 15,
+      primaryColor: Color(0xFF9764F7),
+      accentColor: Color(0xFFFFDC88),
+    ),
+    CompanionShopItem(
+      id: 'back_archive',
+      worldMode: WorldMode.adult,
+      slot: CompanionItemSlot.cloakOrAura,
+      name: 'Orrery Halo',
+      description: 'A clockwork ring that tracks invisible moons.',
+      costCoins: 715,
+      xpBonusPercent: 15,
+      coinBonusPercent: 16,
+      primaryColor: Color(0xFF9764F7),
+      accentColor: Color(0xFFFFDC88),
+    ),
     // ─── Children Treasure Chest Items ──────────────────────────────
     CompanionShopItem(
       id: 'toy_star_wand',
@@ -511,20 +826,13 @@ abstract final class CompanionCatalog {
     ),
   ];
 
-  /// Maps retired hero/animal IDs from older saves onto the two canonical heroes.
-  /// The hero's displayed name is always the player's own name; the two specs
-  /// only differ by gender look, so UI labels them by gender.
-  static String genderLabelFor(String id) =>
-      resolveId(id) == defaultChildId ? 'Female' : 'Male';
-
+  /// Preserve the original migration for saves predating the shared roster.
   static String resolveId(String? id) {
-    switch (id) {
-      case 'knight_lyra':
-      case 'hero_ranger_sylva':
-        return 'knight_lyra';
-      default:
-        return 'knight_aldric';
+    if (id == 'hero_ranger_sylva') return defaultChildId;
+    for (final hero in allCompanions) {
+      if (hero.id == id) return hero.id;
     }
+    return defaultAdultId;
   }
 
   static List<CompanionSpec> companionsFor(WorldMode _) => allCompanions;

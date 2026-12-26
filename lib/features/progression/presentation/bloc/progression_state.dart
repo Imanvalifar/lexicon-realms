@@ -10,6 +10,7 @@ class ProgressionState extends Equatable {
     required this.profile,
     required this.status,
     this.lastUpdateResult,
+    this.saveFailures = 0,
   });
 
   factory ProgressionState.initial() => ProgressionState(
@@ -19,6 +20,7 @@ class ProgressionState extends Equatable {
 
   final PlayerProfile profile;
   final ProgressionStatus status;
+  final int saveFailures;
   final ProgressionUpdateResult? lastUpdateResult;
 
   ProgressionState copyWith({
@@ -26,14 +28,16 @@ class ProgressionState extends Equatable {
     ProgressionStatus? status,
     ProgressionUpdateResult? lastUpdateResult,
     bool clearLastUpdate = false,
+    int? saveFailures,
   }) {
     return ProgressionState(
       profile: profile ?? this.profile,
+      saveFailures: saveFailures ?? this.saveFailures,
       status: status ?? this.status,
       lastUpdateResult: clearLastUpdate ? null : (lastUpdateResult ?? this.lastUpdateResult),
     );
   }
 
   @override
-  List<Object?> get props => [profile, status, lastUpdateResult];
+  List<Object?> get props => [profile, status, lastUpdateResult, saveFailures];
 }

@@ -1,0 +1,78 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
+import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
+
+import '../helpers/test_fixtures.dart';
+
+void main() {
+  final bundle = loadBundleFromDisk();
+
+  test('Every stage has a usable question pool and matching landscape', () {
+    final factory = ChallengeFactory();
+    final ids = <String>{};
+    final scenes = <String>{};
+    for (final map in bundle.maps) {
+      final stages = bundle.stages.where((stage) => stage.mapId == map.id);
+      expect(stages, hasLength(10));
+      expect(stages.last.mode, GameMode.bossBattle);
+      expect(TreasureMapTheme.byKey, contains(map.theme));
+      final scene = RealmArt.path(map.id);
+      expect(File(scene).existsSync(), isTrue, reason: scene);
+      scenes.add(scene);
+      for (final stage in stages) {
+        expect(ids.add(stage.id), isTrue);
+        expect(RealmArt.path(stage.id), scene);
+        final questions = factory.create(
+          config: SessionConfig.fromStage(stage),
+          bundle: bundle,
+        );
+        expect(questions.length, greaterThanOrEqualTo(stage.goalCount),
+            reason: stage.id);
+      }
+    }
+    expect(scenes, hasLength(8));
+    final size = scenes.fold<int>(0, (n, path) => n + File(path).lengthSync());
+    expect(size, lessThan(600 * 1024));
+  });
+
+  test('All four expedition bosses keep player scaling and load their gear', () {
+    final heads = <String>{};
+    for (final map in bundle.maps.where((map) => map.order > 18)) {
+      final stages = bundle.stages.where((stage) => stage.mapId == map.id);
+      expect(stages.map((s) => s.mode).toSet(), GameMode.values.toSet());
+      final boss = EnemyScaling.forEncounter(8, stages.last.id);
+      expect(boss.name, stages.last.bossName);
+      expect(boss.power, EnemyScaling.forLevel(8).power);
+      expect(heads.add(boss.headPath), isTrue);
+      for (final path in boss.assetPaths) {
+        expect(File(path).existsSync(), isTrue, reason: path);
+      }
+    }
+    expect(heads, hasLength(4));
+  });
+
+  test('Every recruit can wear each shop item in its designated slot', () {
+    final items = CompanionCatalog.itemsFor(WorldMode.adult);
+    expect(items.map((item) => item.id).toSet(), hasLength(52));
+    for (final hero in CompanionCatalog.allCompanions) {
+      for (final item in items) {
+        final layers = HeroVisualCatalog.resolveLayers(
+          hero.id, {item.slot.storageKey: item.id},
+        );
+        expect(layers.allPaths, contains(HeroVisualCatalog.itemAssetPath(item.id)));
+        for (final path in layers.allPaths) {
+          expect(File(path).existsSync(), isTrue, reason: path);
+        }
+      }
+    }
+  });
+}

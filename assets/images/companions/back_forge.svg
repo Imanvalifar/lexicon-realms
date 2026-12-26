@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#8b7292"/>
+<stop offset="0.5" stop-color="#36243e"/>
+<stop offset="1" stop-color="#1b1228"/>
+</linearGradient>
+<linearGradient id="g1" x2="0" y2="1">
+<stop offset="0" stop-color="#fffccc"/>
+<stop offset="0.3333333333333333" stop-color="#ff9037"/>
+<stop offset="0.6666666666666666" stop-color="#f52e25"/>
+<stop offset="1" stop-color="#790c41"/>
+</linearGradient>
+<linearGradient id="g2" x2="0" y2="1">
+<stop offset="0" stop-color="#fff18a"/>
+<stop offset="0.5" stop-color="#f9aa32"/>
+<stop offset="1" stop-color="#a94323"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="5" d="M173 211Q52 163 20 85L33 152 9 141 35 193 23 190 44 239 16 260Q59 244 53 349Q104 281 146 359Z"/>
+<path fill="url(#g1)" stroke="#160f28" stroke-width="3" d="M144 231L50 178 83 238 59 262 73 306 95 273 120 275Z"/>
+<path fill="#ffce53" d="M70 202L96 236 83 260 107 241 127 249Z"/>
+<path fill="none" stroke="#ed6050" stroke-width="4" d="M28 115L49 160 122 210"/>
+<path fill="url(#g2)" stroke="#160f28" stroke-width="3" d="M63 200L65 170 77 180 82 209Z"/>
+<g transform="translate(31 83) scale(0.9)">
+<path fill="#ffbe48" d="M0-12Q1-2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path fill="url(#g0)" stroke="#160f28" stroke-width="5" d="M173 211Q52 163 20 85L33 152 9 141 35 193 23 190 44 239 16 260Q59 244 53 349Q104 281 146 359Z"/>
+<path fill="url(#g1)" stroke="#160f28" stroke-width="3" d="M144 231L50 178 83 238 59 262 73 306 95 273 120 275Z"/>
+<path fill="#ffce53" d="M70 202L96 236 83 260 107 241 127 249Z"/>
+<path fill="none" stroke="#ed6050" stroke-width="4" d="M28 115L49 160 122 210"/>
+<path fill="url(#g2)" stroke="#160f28" stroke-width="3" d="M63 200L65 170 77 180 82 209Z"/>
+<g transform="translate(31 83) scale(0.9)">
+<path fill="#ffbe48" d="M0-12Q1-2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12"/>
+</g>
+</g>
+</svg>

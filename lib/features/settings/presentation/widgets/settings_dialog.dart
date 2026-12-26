@@ -120,7 +120,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
                     progression.add(PlayerNameChanged(value)),
               ),
               const SizedBox(height: 12),
-              const _HeroGenderPicker(),
+              const _HeroPicker(),
               const SizedBox(height: 12),
               _WorldModePicker(
                 value: settings.worldMode,
@@ -216,8 +216,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
 /// Character gender selector placed directly below the player name.
 /// Switching gender switches the active hero's look across Home, Armory and
 /// every game while keeping the player's own name and progress.
-class _HeroGenderPicker extends StatelessWidget {
-  const _HeroGenderPicker();
+class _HeroPicker extends StatelessWidget {
+  const _HeroPicker();
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +226,9 @@ class _HeroGenderPicker extends StatelessWidget {
       (ProgressionBloc b) => b.state.profile.activeAdultCompanionId,
     );
     final selected = CompanionCatalog.resolveId(activeId);
+    final owned = context.select(
+      (ProgressionBloc b) => b.state.profile.unlockedCompanionIds,
+    );
     final progression = context.read<ProgressionBloc>();
 
     return Material(
@@ -242,7 +245,7 @@ class _HeroGenderPicker extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Character Gender',
+                    'Active Hero',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -256,42 +259,26 @@ class _HeroGenderPicker extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _GenderOption(
-                    label: CompanionCatalog.genderLabelFor(
-                      CompanionCatalog.defaultAdultId,
-                    ),
-                    subtitle: CompanionCatalog.byId(
-                      CompanionCatalog.defaultAdultId,
-                    ).title,
-                    companionId: CompanionCatalog.defaultAdultId,
-                    selected: selected == CompanionCatalog.defaultAdultId,
-                    accent: palette.accent,
-                    onTap: () => progression.add(
-                      const CompanionSelected(CompanionCatalog.defaultAdultId),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _GenderOption(
-                    label: CompanionCatalog.genderLabelFor(
-                      CompanionCatalog.defaultChildId,
-                    ),
-                    subtitle: CompanionCatalog.byId(
-                      CompanionCatalog.defaultChildId,
-                    ).title,
-                    companionId: CompanionCatalog.defaultChildId,
-                    selected: selected == CompanionCatalog.defaultChildId,
-                    accent: palette.gold,
-                    onTap: () => progression.add(
-                      const CompanionSelected(CompanionCatalog.defaultChildId),
-                    ),
-                  ),
-                ),
-              ],
+            LayoutBuilder(
+              builder: (context, constraints) => Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final hero in CompanionCatalog.allCompanions)
+                    if (owned.contains(hero.id))
+                      SizedBox(
+                        width: (constraints.maxWidth - 10) / 2,
+                        child: _HeroOption(
+                          label: hero.name,
+                          subtitle: hero.title,
+                          companionId: hero.id,
+                          selected: selected == hero.id,
+                          accent: hero.primaryColor,
+                          onTap: () => progression.add(CompanionSelected(hero.id)),
+                        ),
+                      ),
+                ],
+              ),
             ),
           ],
         ),
@@ -300,8 +287,8 @@ class _HeroGenderPicker extends StatelessWidget {
   }
 }
 
-class _GenderOption extends StatelessWidget {
-  const _GenderOption({
+class _HeroOption extends StatelessWidget {
+  const _HeroOption({
     required this.label,
     required this.subtitle,
     required this.companionId,

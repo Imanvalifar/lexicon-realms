@@ -106,7 +106,10 @@ class BossBattleGame extends FlameGame {
     _boltLayer = _BoltLayer(this)..priority = 95;
     hero = HeroMage(profile: playerProfile, worldMode: worldMode)
       ..position = Vector2(heroX, actorY);
-    boss = BabelBoss(playerLevel: playerProfile.level)
+    boss = BabelBoss(
+      playerLevel: playerProfile.level,
+      stageId: sessionBloc.state.config.stageId,
+    )
       ..position = Vector2(bossX, actorY);
     await world.addAll([particles, _boltLayer, hero, boss]);
   }

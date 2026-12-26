@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 
+import '../../domain/entities/player_profile.dart';
 import '../../domain/repositories/progression_repository.dart';
 import '../../domain/services/progression_domain_service.dart';
 import 'progression_event.dart';
@@ -14,20 +15,56 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   }) : _repository = repository,
        _domainService = domainService,
        super(ProgressionState.initial()) {
-    on<ProgressionStarted>(_onStarted);
-    on<ProgressionSessionCompleted>(_onSessionCompleted);
-    on<ProgressionOutcomeConsumed>(_onOutcomeConsumed);
-    on<PlayerNameChanged>(_onPlayerNameChanged);
-    on<CompanionSelected>(_onCompanionSelected);
-    on<CompanionUnlocked>(_onCompanionUnlocked);
-    on<CompanionUpgraded>(_onCompanionUpgraded);
-    on<ShopItemPurchasedOrEquipped>(_onShopItemPurchasedOrEquipped);
-    on<CompanionSlotOverridden>(_onCompanionSlotOverridden);
-    on<DailyWordStudied>(_onDailyWordStudied);
+    // Purchases, rewards and changes of hero all mutate the same save file.
+    // A single queue serializes *different* event types as well as rapid taps.
+    on<ProgressionEvent>(
+      _handleEvent,
+      transformer: (events, mapper) => events.asyncExpand(mapper),
+    );
+  }
+
+  Future<void> _handleEvent(
+    ProgressionEvent event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    switch (event) {
+      case ProgressionStarted():
+        await _onStarted(event, emit);
+      case ProgressionSessionCompleted():
+        await _onSessionCompleted(event, emit);
+      case ProgressionOutcomeConsumed():
+        _onOutcomeConsumed(event, emit);
+      case PlayerNameChanged():
+        await _onPlayerNameChanged(event, emit);
+      case CompanionSelected():
+        await _onCompanionSelected(event, emit);
+      case CompanionUnlocked():
+        await _onCompanionUnlocked(event, emit);
+      case CompanionUpgraded():
+        await _onCompanionUpgraded(event, emit);
+      case ShopItemPurchasedOrEquipped():
+        await _onShopItemPurchasedOrEquipped(event, emit);
+      case CompanionSlotOverridden():
+        await _onCompanionSlotOverridden(event, emit);
+      case DailyWordStudied():
+        await _onDailyWordStudied(event, emit);
+    }
   }
 
   final ProgressionRepository _repository;
   final ProgressionDomainService _domainService;
+
+  Future<void> _saveChange(
+    PlayerProfile updated,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final result = await _repository.saveProfile(updated);
+    emit(state.copyWith(
+      profile: result.isSuccess ? updated : state.profile,
+      status: ProgressionStatus.ready,
+      saveFailures: state.saveFailures + (result.isSuccess ? 0 : 1),
+    ));
+  }
 
   Future<void> _onStarted(
     ProgressionStarted event,
@@ -56,12 +93,13 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       state.profile,
       event.input,
     );
-    await _repository.saveProfile(update.profile);
+    final saved = await _repository.saveProfile(update.profile);
     emit(
       ProgressionState(
         profile: update.profile,
         status: ProgressionStatus.ready,
         lastUpdateResult: update,
+        saveFailures: state.saveFailures + (saved.isSuccess ? 0 : 1),
       ),
     );
   }
@@ -82,8 +120,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final updated = state.profile.copyWith(
       name: clean.length > 20 ? clean.substring(0, 20) : clean,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onCompanionSelected(
@@ -92,15 +129,12 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ) async {
     final p = state.profile;
     final spec = CompanionCatalog.byId(event.companionId);
-    final unlocked = {...p.unlockedCompanionIds, spec.id};
-    if (!unlocked.contains(spec.id)) return;
+    if (!p.unlockedCompanionIds.contains(spec.id)) return;
     final updated = p.copyWith(
       activeAdultCompanionId: spec.id,
       activeChildCompanionId: spec.id,
-      unlockedCompanionIds: unlocked,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onCompanionUnlocked(
@@ -117,8 +151,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       activeAdultCompanionId: spec.id,
       activeChildCompanionId: spec.id,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onCompanionUpgraded(
@@ -137,8 +170,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       coins: p.coins - cost,
       companionLevels: updatedLevels,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onShopItemPurchasedOrEquipped(
@@ -147,7 +179,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ) async {
     final p = state.profile;
     final item = CompanionCatalog.itemById(event.itemId);
-    if (item == null) return;
+    if (item == null || !p.unlockedCompanionIds.contains(
+      CompanionCatalog.resolveId(event.companionId),
+    )) return;
 
     var coins = p.coins;
     final owned = {...p.ownedShopItemIds};
@@ -174,8 +208,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       ownedShopItemIds: owned,
       equippedItemsByCompanion: updatedMap,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onCompanionSlotOverridden(
@@ -183,6 +216,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     Emitter<ProgressionState> emit,
   ) async {
     final p = state.profile;
+    if (!CompanionItemSlot.values.any((slot) => slot.storageKey == event.slotKey)) {
+      return;
+    }
     if (event.itemId != null && event.itemId != 'none') {
       final item = CompanionCatalog.itemById(event.itemId!);
       if (item == null ||
@@ -204,8 +240,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       p.equippedItemsByCompanion,
     )..[bucket] = currentForComp;
     final updated = p.copyWith(equippedItemsByCompanion: updatedMap);
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 
   Future<void> _onDailyWordStudied(
@@ -214,14 +249,12 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ) async {
     final p = state.profile;
     if (p.claimedDailyWordDate == event.dateKey) return;
-    final updated = p.copyWith(
-      coins: p.coins + 15,
-      xp: p.xp + 20,
-      totalXp: p.totalXp + 20,
+    final gain = _domainService.awardXp(p, 20);
+    final updated = gain.copyWith(
+      coins: gain.coins + 15,
       encounteredWordIds: {...p.encounteredWordIds, event.wordId},
       claimedDailyWordDate: event.dateKey,
     );
-    await _repository.saveProfile(updated);
-    emit(state.copyWith(profile: updated, status: ProgressionStatus.ready));
+    await _saveChange(updated, emit);
   }
 }

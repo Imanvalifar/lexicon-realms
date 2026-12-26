@@ -181,8 +181,8 @@ class _JourneyTabState extends State<JourneyTab> {
         Positioned.fill(
           child: HeroSanctuaryScene(
             mapId: recommended?.mapId,
-            accentColor: spec.primaryColor,
-            secondaryColor: spec.secondaryColor,
+            accentColor: palette.primary,
+            secondaryColor: palette.accent,
             isDark: palette.isDark,
             worldMode: palette.mode,
           ),

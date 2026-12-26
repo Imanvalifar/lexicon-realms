@@ -56,7 +56,7 @@ void main() {
   });
 
   testWidgets('Heroes and every gear icon render cleanly', (tester) async {
-    tester.view.physicalSize = const Size(1500, 1300);
+    tester.view.physicalSize = const Size(1500, 1650);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -81,7 +81,7 @@ void main() {
                       CompanionFigure(
                         companionId: id,
                         level: 1,
-                        size: 220,
+                        size: 172,
                         animate: false,
                       ),
                   ],

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="g0" x2="0" y2="1">
+<stop offset="0" stop-color="#8b7292"/>
+<stop offset="0.5" stop-color="#36243e"/>
+<stop offset="1" stop-color="#1b1228"/>
+</linearGradient>
+<linearGradient id="g1" x2="0" y2="1">
+<stop offset="0" stop-color="#ff6651"/>
+<stop offset="0.5" stop-color="#e81e44"/>
+<stop offset="1" stop-color="#780e42"/>
+</linearGradient>
+<linearGradient id="g2" x2="0" y2="1">
+<stop offset="0" stop-color="#fff18a"/>
+<stop offset="0.5" stop-color="#f9aa32"/>
+<stop offset="1" stop-color="#a94323"/>
+</linearGradient>
+</defs>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="5" d="M113 83L181 45 248 83 239 145 217 167 181 193 141 167 121 146Z"/>
+<path fill="url(#g0)" stroke="#160f28" stroke-width="3" d="M112 78L170 94 179 128 128 108 153 151 177 148 165 182 112 151 95 103 116 113Z"/>
+<path fill="#ffb473" d="M103 115L124 144 147 159 131 157 112 146ZM121 90L161 100 171 117 157 106Z"/>
+<path fill="url(#g1)" d="M130 114L174 132Q159 150 130 114"/>
+<path fill="#fff8dc" d="M142 122L166 132Q157 137 142 122"/>
+<path fill="none" stroke="#ffb473" stroke-width="2" d="M148 152L161 165M156 150L166 157"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path fill="url(#g0)" stroke="#160f28" stroke-width="3" d="M112 78L170 94 179 128 128 108 153 151 177 148 165 182 112 151 95 103 116 113Z"/>
+<path fill="#ffb473" d="M103 115L124 144 147 159 131 157 112 146ZM121 90L161 100 171 117 157 106Z"/>
+<path fill="url(#g1)" d="M130 114L174 132Q159 150 130 114"/>
+<path fill="#fff8dc" d="M142 122L166 132Q157 137 142 122"/>
+<path fill="none" stroke="#ffb473" stroke-width="2" d="M148 152L161 165M156 150L166 157"/>
+</g>
+<path fill="url(#g2)" stroke="#160f28" stroke-width="3" d="M180 95L190 121 180 150 170 121Z"/>
+<g transform="translate(180 154) scale(1.08)">
+<path fill="url(#g1)" stroke="#160f28" stroke-width="2" d="M0-14L10-2 7 7 0 14-8 6-10-2Z"/>
+<path fill="#fff" d="M-9-2L0-13-3-3 0 1ZM1-10L8-2 4-3"/>
+<path fill="#160f28" d="M-7 5L0 12 7 6 0 8"/>
+</g>
+</svg>

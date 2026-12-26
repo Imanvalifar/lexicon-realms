@@ -19,7 +19,10 @@ final class SharedPreferencesStorageService implements StorageService {
 
   @override
   Future<void> writeString(String key, String value) async {
-    await _prefs.setString(key, value);
+    if (!await _prefs.setString(key, value)) {
+      await _prefs.reload();
+      throw StateError('Could not persist $key');
+    }
   }
 
   @override

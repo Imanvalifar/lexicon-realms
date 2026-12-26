@@ -6,16 +6,17 @@ import 'package:lexicon_realms/features/progression/data/models/player_profile_m
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
 
 void main() {
-  group('Two-hero roster and gear-only purchases', () {
-    test('Exactly one male and one female hero exist and are free', () {
-      expect(CompanionCatalog.allCompanions, hasLength(2));
-      expect(CompanionCatalog.companionsFor(WorldMode.children), hasLength(2));
-      final ids = CompanionCatalog.allCompanions.map((c) => c.id).toSet();
-      expect(ids, {'knight_aldric', 'knight_lyra'});
-      expect(
-        CompanionCatalog.allCompanions.every((c) => c.unlockCostCoins == 0),
-        isTrue,
-      );
+  group('Expedition roster', () {
+    test('Both starters are free and recruits keep distinct save IDs', () {
+      final heroes = CompanionCatalog.allCompanions;
+      expect(heroes, hasLength(8));
+      expect(CompanionCatalog.companionsFor(WorldMode.children), heroes);
+      expect(heroes.map((c) => c.id).toSet(), hasLength(8));
+      expect(heroes.where((c) => c.unlockCostCoins == 0).map((c) => c.id),
+          ['knight_aldric', 'knight_lyra']);
+      for (final hero in heroes) {
+        expect(CompanionCatalog.byId(hero.id), hero);
+      }
       expect(CompanionCatalog.byId('animal_bear').id, 'knight_aldric');
       expect(CompanionCatalog.byId('hero_ranger_sylva').id, 'knight_lyra');
       expect(CompanionCatalog.byId('knight_lyra').name, 'Lady Lyra');

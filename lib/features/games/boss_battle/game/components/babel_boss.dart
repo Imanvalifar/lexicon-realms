@@ -9,9 +9,11 @@ import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 /// The enemy opponent in Boss Battle. Its suit/armor, stature and aura evolve
 /// with [playerLevel] — weak ragged scout at level 1, warlord suit at high level.
 class BabelBoss extends PositionComponent {
-  BabelBoss({this.hpRatio = 1.0, int playerLevel = 1})
-    : enemy = EnemyScaling.forLevel(playerLevel),
-      _rig = LayeredCharacterRig.enemy(EnemyScaling.forLevel(playerLevel)),
+  BabelBoss({double hpRatio = 1.0, int playerLevel = 1, String? stageId})
+    : this._(EnemyScaling.forEncounter(playerLevel, stageId), hpRatio);
+
+  BabelBoss._(this.enemy, this.hpRatio)
+    : _rig = LayeredCharacterRig.enemy(enemy),
       super(size: Vector2(230, 260), anchor: Anchor.bottomCenter, priority: 45);
 
   final EnemyScaling enemy;

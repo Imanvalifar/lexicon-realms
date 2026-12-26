@@ -51,24 +51,61 @@ abstract final class HeroVisualCatalog {
   static String _asset(String stem) => '$kHeroAssetRoot/$stem.svg';
 
   static const Map<String, String> _headKeyById = {
+    'ranger_sylva': 'sylva',
+    'mage_orin': 'orin',
+    'rogue_kael': 'kael',
+    'warden_eira': 'eira',
+    'weaver_nima': 'nima',
+    'smith_azra': 'azra',
     'knight_aldric': 'aldric',
     'knight_lyra': 'lyra',
   };
 
-  /// Starter outfits are deliberately old torn clothes; all real armor sets
-  /// are purchasable shop items.
+  /// Used when a shared equipment slot is empty.
   static const Map<String, String> _defaultBody = {
+    'ranger_sylva': 'outfit_ranger',
+    'mage_orin': 'outfit_mage',
+    'rogue_kael': 'outfit_rogue',
+    'warden_eira': 'outfit_frost',
+    'weaver_nima': 'outfit_dunes',
+    'smith_azra': 'outfit_forge',
     'knight_aldric': 'outfit_rags_knight',
     'knight_lyra': 'outfit_rags_paladin',
   };
 
   static const Map<String, String> _defaultWeapon = {
+    'ranger_sylva': 'weapon_elven_bow',
+    'mage_orin': 'weapon_blue_staff',
+    'rogue_kael': 'weapon_twin_daggers',
+    'warden_eira': 'weapon_frost',
+    'weaver_nima': 'weapon_dunes',
+    'smith_azra': 'weapon_forge',
     'knight_aldric': 'weapon_rusty_sword',
     'knight_lyra': 'weapon_worn_staff',
   };
 
   /// Shop item ID -> part stem under `assets/images/companions/`.
   static const Map<String, String> _itemStems = {
+    'weapon_frost': 'weapon_frost',
+    'outfit_frost': 'outfit_frost',
+    'hat_frost': 'hat_frost',
+    'offhand_frost': 'offhand_frost',
+    'back_frost': 'back_frost',
+    'weapon_dunes': 'weapon_dunes',
+    'outfit_dunes': 'outfit_dunes',
+    'hat_dunes': 'hat_dunes',
+    'offhand_dunes': 'offhand_dunes',
+    'back_dunes': 'back_dunes',
+    'weapon_forge': 'weapon_forge',
+    'outfit_forge': 'outfit_forge',
+    'hat_forge': 'hat_forge',
+    'offhand_forge': 'offhand_forge',
+    'back_forge': 'back_forge',
+    'weapon_archive': 'weapon_archive',
+    'outfit_archive': 'outfit_archive',
+    'hat_archive': 'hat_archive',
+    'offhand_archive': 'offhand_archive',
+    'back_archive': 'back_archive',
     // Weapons
     'armory_sunfire_blade': 'weapon_sunfire',
     'armory_astral_lance': 'weapon_halberd',
@@ -169,6 +206,22 @@ abstract final class HeroVisualCatalog {
       return const Rect.fromLTWH(54, 136, 244, 284);
     }
     return switch (stem) {
+      'weapon_frost' => const Rect.fromLTWH(216, 39, 119, 304),
+      'hat_frost' => const Rect.fromLTWH(56, 28, 248, 92),
+      'offhand_frost' => const Rect.fromLTWH(29, 212, 128, 147),
+      'back_frost' => const Rect.fromLTWH(7, 94, 346, 241),
+      'weapon_dunes' => const Rect.fromLTWH(225, 54, 123, 338),
+      'hat_dunes' => const Rect.fromLTWH(82, 6, 205, 113),
+      'offhand_dunes' => const Rect.fromLTWH(45, 215, 96, 148),
+      'back_dunes' => const Rect.fromLTWH(25, 165, 310, 252),
+      'weapon_forge' => const Rect.fromLTWH(199, 73, 158, 270),
+      'hat_forge' => const Rect.fromLTWH(61, 8, 238, 111),
+      'offhand_forge' => const Rect.fromLTWH(39, 215, 108, 137),
+      'back_forge' => const Rect.fromLTWH(0, 66, 360, 302),
+      'weapon_archive' => const Rect.fromLTWH(228, 27, 111, 365),
+      'hat_archive' => const Rect.fromLTWH(66, 0, 228, 119),
+      'offhand_archive' => const Rect.fromLTWH(29, 202, 125, 148),
+      'back_archive' => const Rect.fromLTWH(0, 9, 360, 373),
       'hat_wizard_hat' => const Rect.fromLTWH(44, 0, 264, 120),
       'hat_gold_tiara' => const Rect.fromLTWH(82, 24, 196, 94),
       'hat_royal_crown' => const Rect.fromLTWH(86, 10, 188, 106),

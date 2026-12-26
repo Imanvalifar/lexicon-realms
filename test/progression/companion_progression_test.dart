@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
@@ -10,6 +12,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 
 class _MemoryProgressionRepo implements ProgressionRepository {
+  bool failWrites = false;
   PlayerProfile stored = PlayerProfile.initial().copyWith(coins: 1000);
 
   @override
@@ -17,12 +20,89 @@ class _MemoryProgressionRepo implements ProgressionRepository {
 
   @override
   Future<Result<void>> saveProfile(PlayerProfile profile) async {
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    if (failWrites) return ErrorResult(StorageFailure('Full'));
     stored = profile;
     return const Success(null);
   }
 }
 
 void main() {
+  ProgressionBloc makeBloc(_MemoryProgressionRepo repo) => ProgressionBloc(
+    repository: repo,
+    domainService: const ProgressionDomainService(),
+  );
+
+  test('Selecting a locked hero cannot bypass payment', () async {
+    final repo = _MemoryProgressionRepo();
+    final bloc = makeBloc(repo)..add(const ProgressionStarted());
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Scout');
+    bloc
+      ..add(const CompanionSelected('warden_eira'))
+      ..add(const PlayerNameChanged('Scout'));
+    final profile = (await done).profile;
+    expect(profile.activeAdultCompanionId, 'knight_aldric');
+    expect(profile.unlockedCompanionIds, isNot(contains('warden_eira')));
+    expect(profile.coins, 1000);
+    await bloc.close();
+  });
+
+  test('Concurrent taps preserve gear, charge once and survive reload', () async {
+    final repo = _MemoryProgressionRepo();
+    final bloc = makeBloc(repo);
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Moon');
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(const CompanionUnlocked('ranger_sylva'))
+      ..add(const CompanionUnlocked('ranger_sylva'))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'ranger_sylva',
+        itemId: 'hat_frost',
+      ))
+      ..add(const CompanionUnlocked('smith_azra'))
+      ..add(const PlayerNameChanged('Moon'));
+    await done;
+    final json = PlayerProfileModel.fromEntity(repo.stored).toJson();
+    final restored = PlayerProfileModel.fromJson(json);
+    expect(restored.activeAdultCompanionId, 'ranger_sylva');
+    expect(restored.coins, 1000 - 240 - 380);
+    expect(restored.equippedItemsFor('ranger_sylva')['headgear'], 'hat_frost');
+    expect(restored.unlockedCompanionIds, isNot(contains('smith_azra')));
+    await bloc.close();
+  });
+
+  test('Failed purchases leave the previous balance and roster intact', () async {
+    final repo = _MemoryProgressionRepo()..failWrites = true;
+    final bloc = makeBloc(repo);
+    final failed = bloc.stream.firstWhere((s) => s.saveFailures == 1);
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(const CompanionUnlocked('warden_eira'));
+    final state = await failed;
+    expect(state.profile.coins, 1000);
+    expect(state.profile.unlockedCompanionIds, isNot(contains('warden_eira')));
+    await bloc.close();
+  });
+
+  test('Daily word carries surplus XP forward only once per day', () async {
+    final repo = _MemoryProgressionRepo();
+    repo.stored = repo.stored.copyWith(xp: 95, totalXp: 95);
+    final bloc = makeBloc(repo);
+    const claim = DailyWordStudied(wordId: 'ice', dateKey: '2026-01-03');
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Ice');
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(claim)
+      ..add(claim)
+      ..add(const PlayerNameChanged('Ice'));
+    final profile = (await done).profile;
+    expect(profile.level, 2);
+    expect(profile.xp, 15);
+    expect(profile.totalXp, 115);
+    expect(profile.coins, 1040);
+    await bloc.close();
+  });
+
   test('Companion upgrade, unlock, and armory item purchase/equip update profile and bonuses', () async {
     final repo = _MemoryProgressionRepo();
     final bloc = ProgressionBloc(
