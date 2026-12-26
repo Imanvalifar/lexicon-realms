@@ -36,7 +36,9 @@ class SessionTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final world = context.worldPalette.mode;
-    final narrow = MediaQuery.sizeOf(context).width < 460;
+    final width = MediaQuery.sizeOf(context).width;
+    final narrow = width < 600;
+    final tiny = width < 380;
     final heroId = playerProfile?.activeCompanionIdFor(world) ??
         (world.isChildren ? CompanionCatalog.defaultChildId : CompanionCatalog.defaultAdultId);
     return SizedBox(
@@ -96,7 +98,7 @@ class SessionTopBar extends StatelessWidget {
           Expanded(
             child: Container(
               height: compact ? 40 : 48,
-              padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 16),
+              padding: EdgeInsets.symmetric(horizontal: narrow ? 5 : compact ? 10 : 16),
               decoration: BoxDecoration(
                 color: AppColors.cardGlass,
                 borderRadius: BorderRadius.circular(24),
@@ -109,8 +111,8 @@ class SessionTopBar extends StatelessWidget {
                     size: compact ? 34 : 40,
                     equippedItems: playerProfile?.equippedItemsFor(heroId) ?? const {},
                   ),
-                  SizedBox(width: compact ? 5 : 8),
-                  Flexible(
+                  if (!tiny) SizedBox(width: compact ? 5 : 8),
+                  if (!tiny) Flexible(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,7 +146,7 @@ class SessionTopBar extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (!compact) ...[
+                  if (!compact && width >= 980) ...[
                     const SizedBox(width: 16),
                     SizedBox(
                       width: 170,
@@ -156,7 +158,20 @@ class SessionTopBar extends StatelessWidget {
                     ),
                   ],
                   SizedBox(width: compact ? 6 : 10),
-                  Text(
+                  if (tiny)
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${state.correctCount}/${state.config.goalCount}',
+                          style: const TextStyle(
+                            fontFamily: 'Fredoka', fontSize: 15,
+                            fontWeight: FontWeight.w700, color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    )
+                  else Text(
                     '${state.correctCount}/${state.config.goalCount}',
                     style: TextStyle(
                       fontFamily: 'Fredoka',
@@ -202,7 +217,7 @@ class SessionTopBar extends StatelessWidget {
             ),
           Container(
             height: compact ? 40 : 46,
-            padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 16),
+            padding: EdgeInsets.symmetric(horizontal: narrow ? 7 : compact ? 10 : 16),
             decoration: BoxDecoration(
               color: AppColors.cardGlass,
               borderRadius: BorderRadius.circular(23),
@@ -215,13 +230,18 @@ class SessionTopBar extends StatelessWidget {
                   color: AppColors.gold,
                   size: compact ? 18 : 24,
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  '${state.score}',
-                  style: TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontWeight: FontWeight.w700,
-                    fontSize: compact ? 15 : 20,
+                const SizedBox(width: 5),
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: narrow ? 52 : 94),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${state.score}',
+                      style: TextStyle(
+                        fontFamily: 'Fredoka', fontWeight: FontWeight.w700,
+                        fontSize: compact ? 15 : 20, color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -367,14 +387,14 @@ class PromptCard extends StatelessWidget {
                   child: SingleChildScrollView(
                     child: Text(
                       mainText,
-                    textDirection: directionForText(mainText),
-                    style: TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontWeight: FontWeight.w600,
-                      fontSize: mainFontSize,
-                      height: 1.12,
-                      color: Colors.white,
-                    ),
+                      textDirection: directionForText(mainText),
+                      style: TextStyle(
+                        fontFamily: 'Fredoka',
+                        fontWeight: FontWeight.w600,
+                        fontSize: mainFontSize,
+                        height: 1.12,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),

@@ -12,10 +12,12 @@ class TileTrace extends StatefulWidget {
     super.key,
     required this.layout,
     required this.hit,
+    required this.currentRound,
     required this.child,
   });
 
   final GameLayout layout;
+  final int? Function() currentRound;
   final void Function(Offset, Offset) hit;
   final Widget child;
 
@@ -26,6 +28,7 @@ class TileTrace extends StatefulWidget {
 class _TileTraceState extends State<TileTrace> {
   int? _pointer;
   int? _device;
+  int? _round;
   Offset? _last;
 
   @override
@@ -38,6 +41,8 @@ class _TileTraceState extends State<TileTrace> {
   Widget build(BuildContext context) => Listener(
     onPointerDown: (event) {
       if (_pointer != null) return;
+      _round = widget.currentRound();
+      if (_round == null) return;
       _pointer = event.pointer;
       _device = event.device;
       _last = event.localPosition;
@@ -46,6 +51,10 @@ class _TileTraceState extends State<TileTrace> {
     onPointerUp: _end,
     onPointerMove: (event) {
       if (event.pointer != _pointer || event.device != _device) return;
+      if (widget.currentRound() != _round) {
+        _pointer = null;
+        return;
+      }
       final layout = widget.layout;
       final scale = layout.height / math.max(1.0, layout.viewport.height);
       final previous = _last! * scale;

@@ -211,13 +211,22 @@ void main() {
     bloc.add(const ResumeRequested());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
-    game.onOptionPressed(0);
+    // The star starts gold and can be banked once, even after a pause.
+    game.memory.rhythm = 0;
+    game.focusStar();
+    expect(game.focusBonus, 50);
+    final first = bloc.state.currentChallenge!;
+    game.onOptionPressed(first.options.indexOf(first.correctAnswer));
     for (var i = 0; i < 25; i++) {
       await tester.pump(const Duration(milliseconds: 60));
     }
-    expect(bloc.state.correctCount + bloc.state.wrongCount, 1);
+    expect(bloc.state.correctCount, 1);
+    expect(bloc.state.score, 150);
 
     game.useHint();
+    game.memory.rhythm = 0;
+    game.focusStar();
+    expect(game.focusBonus, 0);
     for (var idx = 0; idx < 4; idx++) {
       game.onOptionPressed(idx);
     }

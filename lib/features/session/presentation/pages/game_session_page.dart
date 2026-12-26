@@ -497,6 +497,11 @@ class _GameSessionPageState extends State<GameSessionPage>
                               ? TileTrace(
                                   key: ValueKey(_game),
                                   layout: _layout!,
+                                  currentRound: () {
+                                    final state = _sessionBloc.state;
+                                    return state.phase == SessionPhase.playing
+                                        ? state.currentIndex : null;
+                                  },
                                   hit: (a, b) {
                                     _spellForge?.trace(a, b);
                                     _runeBridge?.trace(a, b);
@@ -552,7 +557,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                     child: SessionTopBar(
                                       state: state,
                                       mode: mode,
-                                      compact: compact,
+                                      compact: compact || viewport.width < 820,
                                       title: title,
                                       onPause: _openPauseDialog,
                                       playerProfile: playerProfile,
