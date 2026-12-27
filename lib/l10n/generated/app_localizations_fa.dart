@@ -2147,8 +2147,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get modePrismPutt => 'گلف منشوری';
 
   @override
-  String get modePrismPuttTagline =>
-      'توپ را به خانهٔ واژهٔ درست برسان';
+  String get modePrismPuttTagline => 'توپ را به خانهٔ واژهٔ درست برسان';
 
   @override
   String get modePrismPuttInstruction =>

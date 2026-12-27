@@ -4049,22 +4049,34 @@ abstract class AppLocalizations {
   /// **'The Unwritten Sky'**
   String get stageCelestialArchive10;
 
-
-
-
-  /// Drag to aim
+  /// No description provided for @prismAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to aim'**
   String get prismAim;
 
-  /// Roll
+  /// No description provided for @prismRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
   String get prismRoll;
 
-  /// Try again
+  /// No description provided for @prismRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
   String get prismRetry;
 
-  /// Tap a word to line up a shot
+  /// No description provided for @prismAssist.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a word to line up a shot'**
   String get prismAssist;
 
-  /// Assisted
+  /// No description provided for @prismGuided.
+  ///
+  /// In en, this message translates to:
+  /// **'Assisted'**
   String get prismGuided;
 
   /// No description provided for @modePrismPutt.
