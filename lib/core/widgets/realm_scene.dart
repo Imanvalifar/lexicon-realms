@@ -1,4 +1,5 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
@@ -33,9 +34,9 @@ abstract final class RealmArt {
         'archive' || 'academy' || 'forge' || 'storybook' => 'storybook',
         _ => 'meadow',
       };
-      return '$_kidRealms/$soft.webp';
+      return '$_kidRealms/$soft.avif';
     }
-    return '$_adultRealms/$scene.webp';
+    return '$_adultRealms/$scene.avif';
   }
 }
 
@@ -61,14 +62,16 @@ class RealmScene extends StatelessWidget {
     fit: StackFit.expand,
     children: [
       RepaintBoundary(
-        child: Image.asset(
-          RealmArt.path(
-            location,
-            fallback: fallback,
-            children: context.worldPalette.mode.isChildren,
+        child: Image(
+          image: AvifAsset(
+            RealmArt.path(
+              location,
+              fallback: fallback,
+              children: context.worldPalette.mode.isChildren,
+            ),
+            thumbnailWidth: thumbnail ? 176 : null,
           ),
           fit: BoxFit.cover,
-          cacheWidth: thumbnail ? 176 : null,
           filterQuality: FilterQuality.low,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF202842)),

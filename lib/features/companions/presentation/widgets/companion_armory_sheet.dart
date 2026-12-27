@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
@@ -199,7 +200,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                   padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage(RealmArt.path(
+                      image: AvifAsset(RealmArt.path(
                         null,
                         children: palette.mode.isChildren,
                         fallback: palette.mode.isChildren ? 'meadow' : 'academy',

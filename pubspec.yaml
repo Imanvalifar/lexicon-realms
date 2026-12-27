@@ -12,6 +12,10 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  avif_native:
+    git:
+      url: https://github.com/Zhangw1998/avif_native.git
+      ref: bb97b27fd9d74c41b45175d57d2b3752787d7698
   intl: ^0.20.2
   crypto: ^3.0.6
   cupertino_icons: ^2.0.0
@@ -35,6 +39,12 @@ dependencies:
   sqlite3: ^3.9.4
   web: ^1.1.1
   flutter_secure_storage: ^11.2.0
+
+# Still backgrounds only. Keep the encoder out of platform binaries.
+hooks:
+  user_defines:
+    avif_native:
+      features: decode
 
 dev_dependencies:
   flutter_test:
