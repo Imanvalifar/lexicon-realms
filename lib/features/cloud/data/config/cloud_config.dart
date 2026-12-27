@@ -12,5 +12,7 @@ abstract final class CloudConfig {
 
   static const Duration resumingRetryDelay = Duration(seconds: 5);
 
+  static const Duration resendCooldown = Duration(seconds: 60);
+
   static const String sessionStorageKey = 'lexicon_cloud_session_v1';
 }

@@ -2337,13 +2337,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorInvalidCredentials => 'Email or password is incorrect';
 
   @override
-  String get authErrorEmailNotConfirmed => 'Please confirm your email first';
+  String get authErrorEmailNotConfirmed => 'Your email isn\'t confirmed yet';
 
   @override
   String get authErrorEmailInUse => 'An account with this email already exists';
 
   @override
   String get authErrorWeakPassword => 'Password is too weak';
+
+  @override
+  String get authErrorCodeInvalid =>
+      'That code is invalid or has expired. Request a new one and try again.';
+
+  @override
+  String get authErrorEmailLimit =>
+      'The monthly email limit was reached. Please try again later.';
 
   @override
   String get authErrorNetwork =>
@@ -2355,6 +2363,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get authVerifyTitle => 'Confirm your email';
+
+  @override
+  String authVerifyHint(String email) {
+    return 'We sent a 6-digit code to $email. Enter it below to confirm your account.';
+  }
+
+  @override
+  String get authCodeLabel => '6-digit code';
+
+  @override
+  String get authSubmitVerify => 'Verify email';
+
+  @override
+  String get authResendEmail => 'Resend confirmation email';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get authEnterCode => 'Enter confirmation code';
+
+  @override
+  String get authBackToSignIn => 'Back to sign in';
 
   @override
   String get cloudSignedInNotice =>
@@ -2371,7 +2407,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudSignUpConfirmNotice =>
-      'Check your email to confirm your account, then sign in.';
+      'Check your email and enter the 6-digit code to activate your account.';
+
+  @override
+  String get cloudConfirmationResentNotice =>
+      'Confirmation email sent. Check your inbox for the new code.';
 
   @override
   String get cloudPasswordResetNotice =>

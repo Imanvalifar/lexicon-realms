@@ -97,6 +97,34 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
   }
 
   @override
+  Future<Result<CloudSession>> verifyEmail({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      final session = await _api.verifyEmailCode(email: email, token: code);
+      await _persist(session);
+      return Success(session);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudAuthFailure('Email verification failed: $e'));
+    }
+  }
+
+  @override
+  Future<Result<void>> resendConfirmation(String email) async {
+    try {
+      await _api.resendConfirmation(email);
+      return const Success(null);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudNetworkFailure('Resend failed: $e'));
+    }
+  }
+
+  @override
   Future<Result<void>> signOut() async {
     final session = _session;
     _session = null;

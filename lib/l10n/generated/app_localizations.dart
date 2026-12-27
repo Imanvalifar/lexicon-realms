@@ -4436,7 +4436,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorEmailNotConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'Please confirm your email first'**
+  /// **'Your email isn\'t confirmed yet'**
   String get authErrorEmailNotConfirmed;
 
   /// No description provided for @authErrorEmailInUse.
@@ -4450,6 +4450,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password is too weak'**
   String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is invalid or has expired. Request a new one and try again.'**
+  String get authErrorCodeInvalid;
+
+  /// No description provided for @authErrorEmailLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The monthly email limit was reached. Please try again later.'**
+  String get authErrorEmailLimit;
 
   /// No description provided for @authErrorNetwork.
   ///
@@ -4468,6 +4480,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get authErrorGeneric;
+
+  /// No description provided for @authVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email'**
+  String get authVerifyTitle;
+
+  /// No description provided for @authVerifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}. Enter it below to confirm your account.'**
+  String authVerifyHint(String email);
+
+  /// No description provided for @authCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get authCodeLabel;
+
+  /// No description provided for @authSubmitVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify email'**
+  String get authSubmitVerify;
+
+  /// No description provided for @authResendEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend confirmation email'**
+  String get authResendEmail;
+
+  /// No description provided for @authResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String authResendIn(int seconds);
+
+  /// No description provided for @authEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter confirmation code'**
+  String get authEnterCode;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authBackToSignIn;
 
   /// No description provided for @cloudSignedInNotice.
   ///
@@ -4496,8 +4556,14 @@ abstract class AppLocalizations {
   /// No description provided for @cloudSignUpConfirmNotice.
   ///
   /// In en, this message translates to:
-  /// **'Check your email to confirm your account, then sign in.'**
+  /// **'Check your email and enter the 6-digit code to activate your account.'**
   String get cloudSignUpConfirmNotice;
+
+  /// No description provided for @cloudConfirmationResentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation email sent. Check your inbox for the new code.'**
+  String get cloudConfirmationResentNotice;
 
   /// No description provided for @cloudPasswordResetNotice.
   ///

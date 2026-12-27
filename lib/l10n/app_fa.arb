@@ -1046,17 +1046,38 @@
   "authErrorPasswordRequired": "رمز عبور را وارد کنید",
   "authErrorPasswordShort": "رمز عبور باید حداقل ۶ کاراکتر باشد",
   "authErrorInvalidCredentials": "ایمیل یا رمز عبور نادرست است",
-  "authErrorEmailNotConfirmed": "ابتدا ایمیل خود را تأیید کنید",
+  "authErrorEmailNotConfirmed": "ایمیل شما هنوز تأیید نشده است",
   "authErrorEmailInUse": "حسابی با این ایمیل از قبل وجود دارد",
   "authErrorWeakPassword": "رمز عبور خیلی ساده است",
+  "authErrorCodeInvalid": "کد نامعتبر یا منقضی شده است. کد جدید بگیرید و دوباره تلاش کنید.",
+  "authErrorEmailLimit": "سقف ارسال ایمیل ماهانه پر شده است. بعداً دوباره تلاش کنید.",
   "authErrorNetwork": "اتصال اینترنت برقرار نیست. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
   "authErrorRateLimit": "تلاش‌های زیاد. کمی صبر کنید و دوباره امتحان کنید.",
   "authErrorGeneric": "مشکلی پیش آمد. دوباره تلاش کنید.",
+  "authVerifyTitle": "تأیید ایمیل",
+  "authVerifyHint": "کد ۶ رقمی به {email} ارسال شد. آن را برای تأیید حساب وارد کنید.",
+  "@authVerifyHint": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "authCodeLabel": "کد ۶ رقمی",
+  "authSubmitVerify": "تأیید ایمیل",
+  "authResendEmail": "ارسال دوباره ایمیل تأیید",
+  "authResendIn": "ارسال دوباره تا {seconds} ثانیه",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "authEnterCode": "وارد کردن کد تأیید",
+  "authBackToSignIn": "بازگشت به ورود",
   "cloudSignedInNotice": "وارد شدید. پیشرفت شما پشتیبان‌گیری می‌شود.",
   "cloudSignedOutNotice": "از حساب خارج شدید. پیشرفت محلی شما امن است.",
   "cloudSyncSuccessNotice": "پیشرفت همگام‌سازی شد",
   "cloudSyncMergedNotice": "پیشرفت دستگاه و فضای ابری ادغام شد",
-  "cloudSignUpConfirmNotice": "برای تأیید حساب، ایمیل خود را بررسی کنید و سپس وارد شوید.",
+  "cloudSignUpConfirmNotice": "ایمیل تأیید برای شما ارسال شد. کد ۶ رقمی را برای فعالسازی حساب وارد کنید.",
+  "cloudConfirmationResentNotice": "ایمیل تأیید ارسال شد. کد جدید را در صندوق ورودی ببینید.",
   "cloudPasswordResetNotice": "اگر این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد.",
   "cloudPasswordChangedNotice": "رمز عبور به‌روزرسانی شد"
 }

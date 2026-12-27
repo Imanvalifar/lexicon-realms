@@ -21,6 +21,13 @@ abstract interface class CloudAuthRepository {
     required String password,
   });
 
+  Future<Result<CloudSession>> verifyEmail({
+    required String email,
+    required String code,
+  });
+
+  Future<Result<void>> resendConfirmation(String email);
+
   Future<Result<void>> signOut();
 
   Future<Result<void>> requestPasswordReset(String email);

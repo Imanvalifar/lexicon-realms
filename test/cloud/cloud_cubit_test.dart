@@ -246,4 +246,70 @@ void main() {
     expect(c.state.notice, CloudNotice.passwordChanged);
     await c.close();
   });
+
+  test('signUp needing confirmation keeps the pending email for verification',
+      () async {
+    auth.signUpResult = const Success(AuthOutcome(needsEmailConfirmation: true));
+    final c = cubit();
+
+    final ok = await c.signUp(email: ' hero@test.com ', password: 'secret1');
+    expect(ok, isFalse);
+    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    expect(c.state.notice, CloudNotice.signUpNeedsConfirmation);
+    await c.close();
+  });
+
+  test('unconfirmed signIn enables resend and code verification', () async {
+    auth.signInResult = const ErrorResult(
+      CloudAuthFailure('Email not confirmed', code: 'email_not_confirmed'),
+    );
+    final c = cubit();
+
+    final signedIn = await c.signIn(email: 'hero@test.com', password: 'secret1');
+    expect(signedIn, isFalse);
+    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    expect(c.state.errorCode, 'email_not_confirmed');
+
+    final resent = await c.resendConfirmation('hero@test.com');
+    expect(resent, isTrue);
+    expect(c.state.notice, CloudNotice.confirmationResent);
+    expect(auth.calls, contains('resend:hero@test.com'));
+
+    auth.verifyResult = const ErrorResult(
+      CloudAuthFailure('Token has expired or is invalid', code: 'otp_expired'),
+    );
+    expect(
+      await c.verifyEmail(email: 'hero@test.com', code: '000000'),
+      isFalse,
+    );
+    expect(c.state.errorCode, 'otp_expired');
+    expect(c.state.isAuthenticated, isFalse);
+
+    auth.verifyResult = Success(makeSession());
+    sync.nextResult = Success(report());
+    expect(
+      await c.verifyEmail(email: 'hero@test.com', code: '123456'),
+      isTrue,
+    );
+    expect(c.state.isAuthenticated, isTrue);
+    expect(c.state.pendingVerificationEmail, isNull);
+    expect(sync.syncCalls, 1);
+    await c.close();
+  });
+
+  test('resend rate limit is preserved for the UI cooldown', () async {
+    auth.resendResult = const ErrorResult(
+      CloudRateLimitFailure(
+        'For security purposes, you can only request this after 57 seconds.',
+        code: 'over_email_send_rate_limit',
+      ),
+    );
+    final c = cubit();
+
+    expect(await c.resendConfirmation('hero@test.com'), isFalse);
+    expect(c.state.errorCode, 'over_email_send_rate_limit');
+    expect(c.state.errorDetail, contains('57 seconds'));
+    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    await c.close();
+  });
 }

@@ -2333,13 +2333,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authErrorInvalidCredentials => 'ایمیل یا رمز عبور نادرست است';
 
   @override
-  String get authErrorEmailNotConfirmed => 'ابتدا ایمیل خود را تأیید کنید';
+  String get authErrorEmailNotConfirmed => 'ایمیل شما هنوز تأیید نشده است';
 
   @override
   String get authErrorEmailInUse => 'حسابی با این ایمیل از قبل وجود دارد';
 
   @override
   String get authErrorWeakPassword => 'رمز عبور خیلی ساده است';
+
+  @override
+  String get authErrorCodeInvalid =>
+      'کد نامعتبر یا منقضی شده است. کد جدید بگیرید و دوباره تلاش کنید.';
+
+  @override
+  String get authErrorEmailLimit =>
+      'سقف ارسال ایمیل ماهانه پر شده است. بعداً دوباره تلاش کنید.';
 
   @override
   String get authErrorNetwork =>
@@ -2351,6 +2359,34 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get authErrorGeneric => 'مشکلی پیش آمد. دوباره تلاش کنید.';
+
+  @override
+  String get authVerifyTitle => 'تأیید ایمیل';
+
+  @override
+  String authVerifyHint(String email) {
+    return 'کد ۶ رقمی به $email ارسال شد. آن را برای تأیید حساب وارد کنید.';
+  }
+
+  @override
+  String get authCodeLabel => 'کد ۶ رقمی';
+
+  @override
+  String get authSubmitVerify => 'تأیید ایمیل';
+
+  @override
+  String get authResendEmail => 'ارسال دوباره ایمیل تأیید';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'ارسال دوباره تا $seconds ثانیه';
+  }
+
+  @override
+  String get authEnterCode => 'وارد کردن کد تأیید';
+
+  @override
+  String get authBackToSignIn => 'بازگشت به ورود';
 
   @override
   String get cloudSignedInNotice =>
@@ -2368,7 +2404,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cloudSignUpConfirmNotice =>
-      'برای تأیید حساب، ایمیل خود را بررسی کنید و سپس وارد شوید.';
+      'ایمیل تأیید برای شما ارسال شد. کد ۶ رقمی را برای فعالسازی حساب وارد کنید.';
+
+  @override
+  String get cloudConfirmationResentNotice =>
+      'ایمیل تأیید ارسال شد. کد جدید را در صندوق ورودی ببینید.';
 
   @override
   String get cloudPasswordResetNotice =>

@@ -40,6 +40,7 @@ final class ArianetApiClient {
     final response = await _send(
       'POST',
       '/auth/v1/signup',
+      auth: true,
       body: {'email': email, 'password': password},
     );
     if (_isOk(response)) {
@@ -49,7 +50,7 @@ final class ArianetApiClient {
       }
       return const AuthOutcome(needsEmailConfirmation: true);
     }
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<CloudSession> signIn({
@@ -60,10 +61,36 @@ final class ArianetApiClient {
       'POST',
       '/auth/v1/token',
       query: {'grant_type': 'password'},
+      auth: true,
       body: {'email': email, 'password': password},
     );
     if (_isOk(response)) return _sessionFromJson(_json(response));
-    _throwFor(response);
+    _throwFor(response, auth: true);
+  }
+
+  Future<CloudSession> verifyEmailCode({
+    required String email,
+    required String token,
+  }) async {
+    final response = await _send(
+      'POST',
+      '/auth/v1/verify',
+      auth: true,
+      body: {'type': 'email', 'email': email, 'token': token},
+    );
+    if (_isOk(response)) return _sessionFromJson(_json(response));
+    _throwFor(response, auth: true);
+  }
+
+  Future<void> resendConfirmation(String email) async {
+    final response = await _send(
+      'POST',
+      '/auth/v1/resend',
+      auth: true,
+      body: {'type': 'signup', 'email': email},
+    );
+    if (_isOk(response)) return;
+    _throwFor(response, auth: true);
   }
 
   Future<CloudSession> refresh(String refreshToken) async {
@@ -71,10 +98,11 @@ final class ArianetApiClient {
       'POST',
       '/auth/v1/token',
       query: {'grant_type': 'refresh_token'},
+      auth: true,
       body: {'refresh_token': refreshToken},
     );
     if (_isOk(response)) return _sessionFromJson(_json(response));
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<void> logout(String accessToken) async {
@@ -82,20 +110,22 @@ final class ArianetApiClient {
       'POST',
       '/auth/v1/logout',
       query: {'scope': 'local'},
+      auth: true,
       accessToken: accessToken,
     );
     if (_isOk(response) || response.statusCode == 401) return;
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<void> recover(String email) async {
     final response = await _send(
       'POST',
       '/auth/v1/recover',
+      auth: true,
       body: {'email': email},
     );
     if (_isOk(response)) return;
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<void> changePassword({
@@ -105,17 +135,23 @@ final class ArianetApiClient {
     final response = await _send(
       'PUT',
       '/auth/v1/user',
+      auth: true,
       accessToken: accessToken,
       body: {'password': password},
     );
     if (_isOk(response)) return;
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<CloudUser> getUser(String accessToken) async {
-    final response = await _send('GET', '/auth/v1/user', accessToken: accessToken);
+    final response = await _send(
+      'GET',
+      '/auth/v1/user',
+      auth: true,
+      accessToken: accessToken,
+    );
     if (_isOk(response)) return _userFromJson(_json(response));
-    _throwFor(response);
+    _throwFor(response, auth: true);
   }
 
   Future<List<CloudDocument>> fetchDocuments({
@@ -243,6 +279,7 @@ final class ArianetApiClient {
     Map<String, dynamic>? body,
     String? accessToken,
     Map<String, String>? headers,
+    bool auth = false,
   }) async {
     final uri = Uri.parse('$_baseUrl$path').replace(queryParameters: query);
     final requestHeaders = <String, String>{
@@ -316,7 +353,7 @@ final class ArianetApiClient {
     return code is String ? code : null;
   }
 
-  Never _throwFor(http.Response response) {
+  Never _throwFor(http.Response response, {bool auth = false}) {
     final json = _json(response);
     final code = _errorCode(response);
     final rawMessage = json['msg'] ?? json['message'] ?? json['error_description'];
@@ -328,11 +365,11 @@ final class ArianetApiClient {
         CloudAuthFailure(message ?? 'Session expired', code: 'unauthorized'),
       );
     }
-    if (status == 400 || status == 422) {
+    if (status == 400 || status == 422 || (auth && status == 403)) {
       throw CloudApiException(
         CloudAuthFailure(
           message ?? 'Authentication failed',
-          code: code ?? 'validation_failed',
+          code: code ?? (status == 403 ? 'forbidden' : 'validation_failed'),
         ),
       );
     }

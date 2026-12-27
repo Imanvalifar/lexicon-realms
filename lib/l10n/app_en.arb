@@ -1121,17 +1121,38 @@
   "authErrorPasswordRequired": "Enter your password",
   "authErrorPasswordShort": "Password must be at least 6 characters",
   "authErrorInvalidCredentials": "Email or password is incorrect",
-  "authErrorEmailNotConfirmed": "Please confirm your email first",
+  "authErrorEmailNotConfirmed": "Your email isn't confirmed yet",
   "authErrorEmailInUse": "An account with this email already exists",
   "authErrorWeakPassword": "Password is too weak",
+  "authErrorCodeInvalid": "That code is invalid or has expired. Request a new one and try again.",
+  "authErrorEmailLimit": "The monthly email limit was reached. Please try again later.",
   "authErrorNetwork": "No internet connection. Check your connection and try again.",
   "authErrorRateLimit": "Too many attempts. Please wait a moment and try again.",
   "authErrorGeneric": "Something went wrong. Please try again.",
+  "authVerifyTitle": "Confirm your email",
+  "authVerifyHint": "We sent a 6-digit code to {email}. Enter it below to confirm your account.",
+  "@authVerifyHint": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "authCodeLabel": "6-digit code",
+  "authSubmitVerify": "Verify email",
+  "authResendEmail": "Resend confirmation email",
+  "authResendIn": "Resend in {seconds}s",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "authEnterCode": "Enter confirmation code",
+  "authBackToSignIn": "Back to sign in",
   "cloudSignedInNotice": "Signed in. Your progress will be backed up.",
   "cloudSignedOutNotice": "Signed out. Your local progress is safe.",
   "cloudSyncSuccessNotice": "Progress synced",
   "cloudSyncMergedNotice": "Device and cloud progress were merged",
-  "cloudSignUpConfirmNotice": "Check your email to confirm your account, then sign in.",
+  "cloudSignUpConfirmNotice": "Check your email and enter the 6-digit code to activate your account.",
+  "cloudConfirmationResentNotice": "Confirmation email sent. Check your inbox for the new code.",
   "cloudPasswordResetNotice": "If that email exists, a recovery link was sent.",
   "cloudPasswordChangedNotice": "Password updated"
 }

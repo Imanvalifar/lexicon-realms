@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_auth_repository_impl.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 
@@ -130,5 +131,30 @@ void main() {
   test('changePassword fails cleanly when signed out', () async {
     final result = await repo.changePassword('newpass1');
     expect(result.isSuccess, isFalse);
+  });
+
+  test('verifyEmail persists the session after confirming the account',
+      () async {
+    server.autoConfirmSignup = false;
+    await repo.signUp(email: 'a@b.com', password: 'secret1');
+    expect(repo.isAuthenticated, isFalse);
+    final failed = await repo.verifyEmail(email: 'a@b.com', code: '000000');
+    expect(failed.isSuccess, isFalse);
+    expect(failed.failureOrNull, isA<CloudAuthFailure>());
+    expect((failed.failureOrNull as CloudAuthFailure).code, 'otp_expired');
+
+    final verified = await repo.verifyEmail(email: 'a@b.com', code: '123456');
+    expect(verified.isSuccess, isTrue);
+    expect(repo.isAuthenticated, isTrue);
+    expect(tokenStore.session?.user.email, 'a@b.com');
+  });
+
+  test('resendConfirmation returns typed rate-limit failures', () async {
+    server.resendRateLimitSeconds = 45;
+    final limited = await repo.resendConfirmation('a@b.com');
+    expect(limited.isSuccess, isFalse);
+    expect(limited.failureOrNull, isA<CloudRateLimitFailure>());
+    server.resendRateLimitSeconds = 0;
+    expect((await repo.resendConfirmation('a@b.com')).isSuccess, isTrue);
   });
 }

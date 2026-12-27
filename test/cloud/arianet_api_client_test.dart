@@ -89,6 +89,48 @@ void main() {
       await api.recover('nobody@b.com');
       expect(server.requests, contains('POST /auth/v1/recover'));
     });
+
+    test('unconfirmed sign-in maps to email_not_confirmed', () async {
+      server.autoConfirmSignup = false;
+      await api.signUp(email: 'a@b.com', password: 'secret1');
+      await expectLater(
+        api.signIn(email: 'a@b.com', password: 'secret1'),
+        throwsCloudFailure<CloudAuthFailure>(code: 'email_not_confirmed'),
+      );
+    });
+
+    test('resendConfirmation sends a signup confirmation email', () async {
+      server.autoConfirmSignup = false;
+      await api.signUp(email: 'a@b.com', password: 'secret1');
+      await api.resendConfirmation('a@b.com');
+      expect(server.requests, contains('POST /auth/v1/resend'));
+      expect(server.emailCodes['a@b.com'], '123456');
+    });
+
+    test('resend rate limit maps to over_email_send_rate_limit', () async {
+      server.resendRateLimitSeconds = 57;
+      await expectLater(
+        api.resendConfirmation('a@b.com'),
+        throwsCloudFailure<CloudRateLimitFailure>(
+          code: 'over_email_send_rate_limit',
+        ),
+      );
+    });
+
+    test('verifyEmailCode confirms and returns a session, rejects bad codes',
+        () async {
+      server.autoConfirmSignup = false;
+      await api.signUp(email: 'a@b.com', password: 'secret1');
+      await expectLater(
+        api.verifyEmailCode(email: 'a@b.com', token: '000000'),
+        throwsCloudFailure<CloudAuthFailure>(code: 'otp_expired'),
+      );
+      final session = await api.verifyEmailCode(email: 'a@b.com', token: '123456');
+      expect(session.user.email, 'a@b.com');
+      expect(server.confirmedEmails, contains('a@b.com'));
+      final signedIn = await api.signIn(email: 'a@b.com', password: 'secret1');
+      expect(signedIn.user.email, 'a@b.com');
+    });
   });
 
   group('transport', () {

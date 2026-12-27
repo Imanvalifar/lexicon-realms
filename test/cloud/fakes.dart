@@ -129,6 +129,8 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   bool restoreCalls = false;
   Result<AuthOutcome>? signUpResult;
   Result<CloudSession>? signInResult;
+  Result<CloudSession>? verifyResult;
+  Result<void>? resendResult;
   Result<void>? resetResult;
   Result<void>? changePasswordResult;
   Result<CloudSession>? refreshResult;
@@ -189,6 +191,28 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
       session = data;
     }
     return result;
+  }
+
+  @override
+  Future<Result<CloudSession>> verifyEmail({
+    required String email,
+    required String code,
+  }) async {
+    calls.add('verify:$email:$code');
+    final result = verifyResult;
+    if (result == null) {
+      return const ErrorResult(CloudAuthFailure('No verification configured'));
+    }
+    if (result case Success(:final data)) {
+      session = data;
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<void>> resendConfirmation(String email) async {
+    calls.add('resend:$email');
+    return resendResult ?? const Success(null);
   }
 
   @override
@@ -259,6 +283,10 @@ class FakeArianetServer {
   final Map<String, Map<String, Map<String, dynamic>>> documents = {};
   final List<String> requests = [];
   bool autoConfirmSignup = true;
+  final Set<String> confirmedEmails = {};
+  final Map<String, String> emailCodes = {};
+  String nextEmailCode = '123456';
+  int resendRateLimitSeconds = 0;
   bool offline = false;
   int transientResumingResponses = 0;
   int conflictOnNextPatch = 0;
@@ -329,6 +357,12 @@ class FakeArianetServer {
     if (path == '/auth/v1/recover' && request.method == 'POST') {
       return _json(200, {});
     }
+    if (path == '/auth/v1/verify' && request.method == 'POST') {
+      return _verifyEmail(request);
+    }
+    if (path == '/auth/v1/resend' && request.method == 'POST') {
+      return _resendConfirmation(request);
+    }
     if (path == '/auth/v1/user' && request.method == 'PUT') {
       return _changePassword(request);
     }
@@ -372,9 +406,60 @@ class FakeArianetServer {
     emailToId[email] = id;
     idToEmail[id] = email;
     if (!autoConfirmSignup) {
+      emailCodes[email] = nextEmailCode;
       return _json(200, {'id': id, 'email': email, 'role': 'authenticated'});
     }
+    confirmedEmails.add(email);
     return _json(200, _sessionJson(id, email));
+  }
+
+  http.Response _verifyEmail(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    if (body['type'] != 'email' || body['email'] is! String) {
+      return _json(400, {
+        'error_code': 'validation_failed',
+        'msg': 'Invalid verification request',
+      });
+    }
+    final email = body['email'] as String;
+    final expected = emailCodes[email];
+    if (expected == null || body['token'] != expected) {
+      return _json(403, {
+        'error_code': 'otp_expired',
+        'msg': 'Token has expired or is invalid',
+      });
+    }
+    emailCodes.remove(email);
+    confirmedEmails.add(email);
+    return _json(200, _sessionJson(emailToId[email]!, email));
+  }
+
+  http.Response _resendConfirmation(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    if (body['type'] != 'signup' || body['email'] is! String) {
+      return _json(400, {
+        'error_code': 'validation_failed',
+        'msg': 'Invalid resend request',
+      });
+    }
+    if (resendRateLimitSeconds > 0) {
+      return _json(429, {
+        'error_code': 'over_email_send_rate_limit',
+        'msg':
+            'For security purposes, you can only request this after $resendRateLimitSeconds seconds.',
+      });
+    }
+    final email = body['email'] as String;
+    if (emailToId.containsKey(email)) emailCodes[email] = nextEmailCode;
+    final now = DateTime.now().toUtc();
+    return _json(200, {
+      'message_id': '',
+      'channel': 'email',
+      'email': email,
+      'sent_at': now.toIso8601String(),
+      'expires_at': now.add(const Duration(minutes: 5)).toIso8601String(),
+      'expires_in': 300,
+    });
   }
 
   http.Response _passwordGrant(http.Request request) {
@@ -385,6 +470,12 @@ class FakeArianetServer {
       return _json(400, {
         'error_code': 'invalid_credentials',
         'msg': 'Invalid login credentials',
+      });
+    }
+    if (!confirmedEmails.contains(email)) {
+      return _json(400, {
+        'error_code': 'email_not_confirmed',
+        'msg': 'Email not confirmed',
       });
     }
     return _json(200, _sessionJson(emailToId[email]!, email));

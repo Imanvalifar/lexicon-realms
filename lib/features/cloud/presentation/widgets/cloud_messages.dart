@@ -9,6 +9,8 @@ String cloudErrorText(BuildContext context, CloudState state) {
     'email_not_confirmed' => l10n.authErrorEmailNotConfirmed,
     'user_already_exists' => l10n.authErrorEmailInUse,
     'weak_password' => l10n.authErrorWeakPassword,
+    'otp_expired' => l10n.authErrorCodeInvalid,
+    'email_limit_reached' => l10n.authErrorEmailLimit,
     'offline' || 'timeout' => l10n.authErrorNetwork,
     'rate_limit_exceeded' ||
     'over_email_send_rate_limit' ||
@@ -25,6 +27,7 @@ String cloudNoticeText(BuildContext context, CloudState state) {
     CloudNotice.signedIn || CloudNotice.signedUp => l10n.cloudSignedInNotice,
     CloudNotice.signedOut => l10n.cloudSignedOutNotice,
     CloudNotice.signUpNeedsConfirmation => l10n.cloudSignUpConfirmNotice,
+    CloudNotice.confirmationResent => l10n.cloudConfirmationResentNotice,
     CloudNotice.syncSuccess => l10n.cloudSyncSuccessNotice,
     CloudNotice.syncMerged => l10n.cloudSyncMergedNotice,
     CloudNotice.passwordResetSent => l10n.cloudPasswordResetNotice,

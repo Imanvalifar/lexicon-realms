@@ -53,9 +53,16 @@ class CloudCubit extends Cubit<CloudState> {
   Future<bool> signIn({required String email, required String password}) async {
     if (state.isBusy) return false;
     emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
-    final result = await _auth.signIn(email: email.trim(), password: password);
+    final normalizedEmail = email.trim();
+    final result = await _auth.signIn(email: normalizedEmail, password: password);
     if (result case ErrorResult(:final failure)) {
-      _emitError(failure, isSubmittingAuth: false);
+      final code = failure is CloudFailure ? failure.code : null;
+      _emitError(
+        failure,
+        isSubmittingAuth: false,
+        pendingVerificationEmail:
+            code == 'email_not_confirmed' ? normalizedEmail : null,
+      );
       return false;
     }
     final session = result.dataOrNull;
@@ -71,6 +78,7 @@ class CloudCubit extends Cubit<CloudState> {
       authStatus: CloudAuthStatus.authenticated,
       user: session.user,
       syncStatus: CloudSyncStatus.idle,
+      clearPendingVerification: true,
       notice: CloudNotice.signedIn,
     ));
     await _runSync(silent: false);
@@ -80,7 +88,8 @@ class CloudCubit extends Cubit<CloudState> {
   Future<bool> signUp({required String email, required String password}) async {
     if (state.isBusy) return false;
     emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
-    final result = await _auth.signUp(email: email.trim(), password: password);
+    final normalizedEmail = email.trim();
+    final result = await _auth.signUp(email: normalizedEmail, password: password);
     if (result case ErrorResult(:final failure)) {
       _emitError(failure, isSubmittingAuth: false);
       return false;
@@ -91,6 +100,7 @@ class CloudCubit extends Cubit<CloudState> {
       emit(state.copyWith(
         isSubmittingAuth: false,
         notice: CloudNotice.signUpNeedsConfirmation,
+        pendingVerificationEmail: normalizedEmail,
       ));
       return false;
     }
@@ -99,10 +109,70 @@ class CloudCubit extends Cubit<CloudState> {
       authStatus: CloudAuthStatus.authenticated,
       user: session.user,
       syncStatus: CloudSyncStatus.idle,
+      clearPendingVerification: true,
       notice: CloudNotice.signedUp,
     ));
     await _runSync(silent: false);
     return true;
+  }
+
+  Future<bool> verifyEmail({required String email, required String code}) async {
+    if (state.isBusy) return false;
+    emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
+    final result = await _auth.verifyEmail(
+      email: email.trim(),
+      code: code.trim(),
+    );
+    if (result case ErrorResult(:final failure)) {
+      _emitError(failure, isSubmittingAuth: false);
+      return false;
+    }
+    final session = result.dataOrNull;
+    if (session == null) {
+      _emitError(
+        const CloudAuthFailure('Verification failed', code: 'invalid_response'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
+    emit(state.copyWith(
+      isSubmittingAuth: false,
+      authStatus: CloudAuthStatus.authenticated,
+      user: session.user,
+      syncStatus: CloudSyncStatus.idle,
+      clearPendingVerification: true,
+      notice: CloudNotice.signedIn,
+    ));
+    await _runSync(silent: false);
+    return true;
+  }
+
+  Future<bool> resendConfirmation(String email) async {
+    if (state.isBusy) return false;
+    final normalizedEmail = email.trim();
+    emit(state.copyWith(
+      isSubmittingAuth: true,
+      clearNotice: true,
+      pendingVerificationEmail: normalizedEmail,
+    ));
+    final result = await _auth.resendConfirmation(normalizedEmail);
+    if (result case ErrorResult(:final failure)) {
+      _emitError(failure, isSubmittingAuth: false);
+      return false;
+    }
+    emit(state.copyWith(
+      isSubmittingAuth: false,
+      notice: CloudNotice.confirmationResent,
+    ));
+    return true;
+  }
+
+  void clearPendingVerification() {
+    if (isClosed) return;
+    emit(state.copyWith(
+      clearNotice: true,
+      clearPendingVerification: true,
+    ));
   }
 
   Future<void> signOut() async {
@@ -113,6 +183,7 @@ class CloudCubit extends Cubit<CloudState> {
       authStatus: CloudAuthStatus.guest,
       clearUser: true,
       clearLastSynced: true,
+      clearPendingVerification: true,
       syncStatus: CloudSyncStatus.idle,
       notice: CloudNotice.signedOut,
     ));
@@ -184,6 +255,7 @@ class CloudCubit extends Cubit<CloudState> {
     bool? isSubmittingAuth,
     CloudSyncStatus? syncStatus,
     bool notice = true,
+    String? pendingVerificationEmail,
   }) {
     final errorCode = failure is CloudFailure ? failure.code : null;
     if (state.isAuthenticated && _auth.currentSession == null) {
@@ -207,6 +279,7 @@ class CloudCubit extends Cubit<CloudState> {
       notice: notice ? CloudNotice.error : null,
       errorDetail: failure.message,
       errorCode: errorCode,
+      pendingVerificationEmail: pendingVerificationEmail,
     ));
   }
 
