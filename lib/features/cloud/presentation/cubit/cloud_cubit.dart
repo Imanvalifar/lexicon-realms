@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
+import 'package:lexicon_realms/features/cloud/domain/services/login_notifier.dart';
 
 import 'cloud_state.dart';
 
@@ -12,13 +14,16 @@ class CloudCubit extends Cubit<CloudState> {
   CloudCubit({
     required CloudAuthRepository auth,
     required CloudSyncRepository sync,
+    LoginNotifier? loginNotifier,
     this.autoSyncDelay = const Duration(seconds: 12),
   })  : _auth = auth,
         _sync = sync,
+        _loginNotifier = loginNotifier,
         super(const CloudState());
 
   final CloudAuthRepository _auth;
   final CloudSyncRepository _sync;
+  final LoginNotifier? _loginNotifier;
   final Duration autoSyncDelay;
   final StreamController<void> _localChanged =
       StreamController<void>.broadcast();
@@ -81,6 +86,7 @@ class CloudCubit extends Cubit<CloudState> {
       clearPendingVerification: true,
       notice: CloudNotice.signedIn,
     ));
+    unawaited(_notifyLogin(session));
     await _runSync(silent: false);
     return true;
   }
@@ -112,6 +118,7 @@ class CloudCubit extends Cubit<CloudState> {
       clearPendingVerification: true,
       notice: CloudNotice.signedUp,
     ));
+    unawaited(_notifyLogin(session));
     await _runSync(silent: false);
     return true;
   }
@@ -143,6 +150,7 @@ class CloudCubit extends Cubit<CloudState> {
       clearPendingVerification: true,
       notice: CloudNotice.signedIn,
     ));
+    unawaited(_notifyLogin(session));
     await _runSync(silent: false);
     return true;
   }
@@ -165,6 +173,52 @@ class CloudCubit extends Cubit<CloudState> {
       notice: CloudNotice.confirmationResent,
     ));
     return true;
+  }
+
+  Future<bool> updatePhone(String phone) async {
+    if (state.isBusy || !state.isAuthenticated) return false;
+    emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
+    final result = await _auth.updatePhone(_normalizePhone(phone));
+    if (result case ErrorResult(:final failure)) {
+      _emitError(failure, isSubmittingAuth: false);
+      return false;
+    }
+    emit(state.copyWith(
+      isSubmittingAuth: false,
+      user: result.dataOrNull ?? state.user,
+      notice: CloudNotice.phoneCodeSent,
+    ));
+    return true;
+  }
+
+  Future<bool> verifyPhoneChange({
+    required String phone,
+    required String code,
+  }) async {
+    if (state.isBusy || !state.isAuthenticated) return false;
+    emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
+    final result = await _auth.verifyPhoneChange(
+      phone: _normalizePhone(phone),
+      code: code.trim(),
+    );
+    if (result case ErrorResult(:final failure)) {
+      _emitError(failure, isSubmittingAuth: false);
+      return false;
+    }
+    emit(state.copyWith(
+      isSubmittingAuth: false,
+      user: result.dataOrNull ?? state.user,
+      notice: CloudNotice.phoneVerified,
+    ));
+    return true;
+  }
+
+  String _normalizePhone(String raw) {
+    var digits = raw.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('00')) digits = digits.substring(2);
+    if (digits.startsWith('98')) return '+$digits';
+    if (digits.startsWith('0')) digits = digits.substring(1);
+    return '+98$digits';
   }
 
   void clearPendingVerification() {
@@ -281,6 +335,14 @@ class CloudCubit extends Cubit<CloudState> {
       errorCode: errorCode,
       pendingVerificationEmail: pendingVerificationEmail,
     ));
+  }
+
+  Future<void> _notifyLogin(CloudSession session) async {
+    try {
+      await _loginNotifier?.notifyLogin(session);
+    } catch (_) {
+      return;
+    }
   }
 
   Future<void> _runSync({required bool silent}) async {

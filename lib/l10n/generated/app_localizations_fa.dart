@@ -2416,4 +2416,42 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cloudPasswordChangedNotice => 'رمز عبور به‌روزرسانی شد';
+
+  @override
+  String get cloudAddPhone => 'افزودن شماره برای پیامک';
+
+  @override
+  String get cloudPhoneAlertsOn => 'پیامک ورود فعال است';
+
+  @override
+  String get authPhoneTitle => 'افزودن شماره موبایل';
+
+  @override
+  String get authPhoneHint =>
+      'شماره موبایل ایران خود را وارد کنید تا پیامک ورود همراه ایمیل برایتان ارسال شود.';
+
+  @override
+  String get authPhoneLabel => 'شماره موبایل';
+
+  @override
+  String get authPhoneSubmit => 'ارسال کد پیامکی';
+
+  @override
+  String authPhoneCodeHint(String phone) {
+    return 'کد ۶ رقمی ارسال‌شده به $phone را وارد کنید.';
+  }
+
+  @override
+  String get authPhoneVerify => 'تأیید شماره';
+
+  @override
+  String get authErrorInvalidPhone =>
+      'شماره موبایل ایران معتبر وارد کنید (۰۹xxxxxxxxx).';
+
+  @override
+  String get cloudPhoneCodeSentNotice =>
+      'کد پیامکی ارسال شد. برای فعال‌سازی پیامک، آن را وارد کنید.';
+
+  @override
+  String get cloudPhoneVerifiedNotice => 'شماره تأیید شد. پیامک ورود فعال است.';
 }

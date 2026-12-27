@@ -47,12 +47,8 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# WorkBuddy project data
-.workbuddy-ai/
-
 # Openjam build cache
 /tool/.openjam_cache/
 /tool/.story_cache/
-.workbuddy/
 web_release/
 android/build/

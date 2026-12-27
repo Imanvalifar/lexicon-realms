@@ -295,12 +295,16 @@ The game stays fully offline-first and **guest mode is the default**. SQLite and
 
 ### Setup
 
-1. Run `docs/arianet/schema.sql` in the Arianet project's **SQL Editor**.
-2. Configure Auth email delivery using **`docs/arianet/email-setup.md`**: set the app name to `Lexicon Realms`, configure custom SMTP for sender name and inbox deliverability (the shared Arianet mailer lands in spam), set **Site URL** to a real page (the project root returns 404 for email links), and put `{{ .Token }}` in the sign-up confirmation template so the app's 6-digit code entry works. Keep sign-ups open.
+1. `docs/arianet/schema.sql` and `docs/arianet/notifications.sql` are **already applied** to the live project (`iwxyk92qjitkgz65rv3u`) via the management API; they can also be run in the SQL Editor on a fresh project.
+2. Configure Auth email delivery using **`docs/arianet/email-setup.md`**: app name is `✨ قلمرو واژگان ✨`, configure custom SMTP for sender name and inbox deliverability (the shared Arianet mailer lands in spam), set **Site URL** to a real page (the project root returns 404 for email links), and put `{{ .Token }}` in the sign-up confirmation template so the app's 6-digit code entry works. Keep sign-ups open.
 3. Endpoint and Anon Key live in `lib/features/cloud/data/config/cloud_config.dart`. Only the **Anon Key** ships in the app — never the Service/Secret Key.
 4. Verify the project: `dart run tool/verify_arianet.dart --signup` (requires the schema and email confirmation off; for the default confirmation-on setup, test through the app's code entry and resend flow).
 
 Email confirmation is handled in-app: sign-up and `email_not_confirmed` sign-in show a **Resend confirmation email** button and a 6-digit code screen (`POST /auth/v1/verify` with `type: email`). A 60-second resend countdown is derived from Arianet's rate-limit response.
+
+### Login notifications (email + SMS)
+
+After each successful sign-in, `CloudCubit` fires `LoginNotifier` → `POST /functions/v1/notify-login` in the background (never blocks auth or gameplay). The deployed Edge Function (`docs/arianet/functions/notify-login/index.ts`) dispatches **email and SMS together** through config-driven providers in `notification_providers` (SQL), logging each result in `notification_deliveries`. Built-in `platform_otp` fallback providers are enabled with zero credentials (Arianet Auth OTP → branded SMS + email); dedicated transactional providers at priority 100 take precedence when configured. Switching or adding a provider is a DB row + function secret change — no Flutter or function redeploy. Signed-in email accounts can add a confirmed phone number via **Settings → Cloud Sync → Add phone for SMS alerts** so SMS alerts can be delivered. See **`docs/arianet/notifications.md`**.
 
 ### Free plan limits (Arianet, verified)
 

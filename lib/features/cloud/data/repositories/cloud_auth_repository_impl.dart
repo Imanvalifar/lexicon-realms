@@ -125,6 +125,53 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
   }
 
   @override
+  Future<Result<CloudUser>> updatePhone(String phone) async {
+    final session = _session;
+    if (session == null) {
+      return const ErrorResult(
+        CloudAuthFailure('Not signed in', code: 'not_authenticated'),
+      );
+    }
+    try {
+      await _api.updatePhone(accessToken: session.accessToken, phone: phone);
+      final user = await _api.getUser(session.accessToken);
+      await _replaceUser(user);
+      return Success(user);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudNetworkFailure('Phone update failed: $e'));
+    }
+  }
+
+  @override
+  Future<Result<CloudUser>> verifyPhoneChange({
+    required String phone,
+    required String code,
+  }) async {
+    try {
+      final session = await _api.verifyPhoneChange(phone: phone, token: code);
+      await _persist(session);
+      return Success(session.user);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudAuthFailure('Phone verification failed: $e'));
+    }
+  }
+
+  Future<void> _replaceUser(CloudUser user) async {
+    final current = _session;
+    if (current == null) return;
+    await _persist(CloudSession(
+      accessToken: current.accessToken,
+      refreshToken: current.refreshToken,
+      expiresAt: current.expiresAt,
+      user: user,
+    ));
+  }
+
+  @override
   Future<Result<void>> signOut() async {
     final session = _session;
     _session = null;

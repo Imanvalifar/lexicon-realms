@@ -8,10 +8,10 @@ Project: `https://iwxyk92qjitkgz65rv3u.baas.arianet.app`
 
 **Auth → Policyها (Policies) → تنظیمات حساب (Account settings)**
 
-- **نام برنامه (App name):** `Lexicon Realms`
+- **نام برنامه (App name):** `✨ قلمرو واژگان ✨` — **already applied** to project `iwxyk92qjitkgz65rv3u` via `PUT /baas/v1/projects/221609743123/auth/settings`. SMS OTP text is `کد تأیید ✨ قلمرو واژگان ✨: …`.
 - **زبان پیام‌ها (Language of messages):** English (or Persian with English below it)
 
-This is the app name Arianet uses when composing Auth messages by default.
+This is the app name Arianet uses when composing Auth messages by default. SMS OTP text on `sms_source: platform` is fixed (`کد تأیید {نام برنامه}: …`) and cannot be templated; setting `app_name` is what replaces "Arianet" with `Lexicon Realms`. Fully custom SMS wording requires `sms_source: account` plus an approved SMS-product template containing `{code}` (SMS product activation is still pending).
 
 **Auth → ایمیل (Email) → SMTP اختصاصی (Your own SMTP)**
 

@@ -82,6 +82,35 @@ final class ArianetApiClient {
     _throwFor(response, auth: true);
   }
 
+  Future<void> updatePhone({
+    required String accessToken,
+    required String phone,
+  }) async {
+    final response = await _send(
+      'PUT',
+      '/auth/v1/user',
+      auth: true,
+      accessToken: accessToken,
+      body: {'phone': phone},
+    );
+    if (_isOk(response)) return;
+    _throwFor(response, auth: true);
+  }
+
+  Future<CloudSession> verifyPhoneChange({
+    required String phone,
+    required String token,
+  }) async {
+    final response = await _send(
+      'POST',
+      '/auth/v1/verify',
+      auth: true,
+      body: {'type': 'phone_change', 'phone': phone, 'token': token},
+    );
+    if (_isOk(response)) return _sessionFromJson(_json(response));
+    _throwFor(response, auth: true);
+  }
+
   Future<void> resendConfirmation(String email) async {
     final response = await _send(
       'POST',
@@ -138,6 +167,19 @@ final class ArianetApiClient {
       auth: true,
       accessToken: accessToken,
       body: {'password': password},
+    );
+    if (_isOk(response)) return;
+    _throwFor(response, auth: true);
+  }
+
+  Future<void> notifyLogin(String accessToken) async {
+    final response = await _send(
+      'POST',
+      '/functions/v1/notify-login',
+      auth: true,
+      accessToken: accessToken,
+      body: const <String, dynamic>{},
+      timeout: CloudConfig.notificationTimeout,
     );
     if (_isOk(response)) return;
     _throwFor(response, auth: true);
@@ -280,6 +322,7 @@ final class ArianetApiClient {
     String? accessToken,
     Map<String, String>? headers,
     bool auth = false,
+    Duration? timeout,
   }) async {
     final uri = Uri.parse('$_baseUrl$path').replace(queryParameters: query);
     final requestHeaders = <String, String>{
@@ -303,7 +346,7 @@ final class ArianetApiClient {
           'DELETE' => _http.delete(uri, headers: requestHeaders),
           _ => throw ArgumentError.value(method, 'method'),
         };
-        response = await future.timeout(requestTimeout);
+        response = await future.timeout(timeout ?? requestTimeout);
       } on TimeoutException {
         throw const CloudApiException(
           CloudNetworkFailure('The cloud took too long to respond', code: 'timeout'),
@@ -450,7 +493,11 @@ final class ArianetApiClient {
         CloudAuthFailure('Unexpected account response', code: 'invalid_response'),
       );
     }
-    return CloudUser(id: id, email: email);
+    return CloudUser(
+      id: id,
+      email: email,
+      phone: json['phone'] is String ? json['phone'] as String : '',
+    );
   }
 
   CloudDocument? _documentFromJson(Map<String, dynamic> json) {

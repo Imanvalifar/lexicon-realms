@@ -1079,5 +1079,21 @@
   "cloudSignUpConfirmNotice": "ایمیل تأیید برای شما ارسال شد. کد ۶ رقمی را برای فعالسازی حساب وارد کنید.",
   "cloudConfirmationResentNotice": "ایمیل تأیید ارسال شد. کد جدید را در صندوق ورودی ببینید.",
   "cloudPasswordResetNotice": "اگر این ایمیل وجود داشته باشد، لینک بازیابی ارسال شد.",
-  "cloudPasswordChangedNotice": "رمز عبور به‌روزرسانی شد"
+  "cloudPasswordChangedNotice": "رمز عبور به‌روزرسانی شد",
+  "cloudAddPhone": "افزودن شماره برای پیامک",
+  "cloudPhoneAlertsOn": "پیامک ورود فعال است",
+  "authPhoneTitle": "افزودن شماره موبایل",
+  "authPhoneHint": "شماره موبایل ایران خود را وارد کنید تا پیامک ورود همراه ایمیل برایتان ارسال شود.",
+  "authPhoneLabel": "شماره موبایل",
+  "authPhoneSubmit": "ارسال کد پیامکی",
+  "authPhoneCodeHint": "کد ۶ رقمی ارسال‌شده به {phone} را وارد کنید.",
+  "@authPhoneCodeHint": {
+    "placeholders": {
+      "phone": {"type": "String"}
+    }
+  },
+  "authPhoneVerify": "تأیید شماره",
+  "authErrorInvalidPhone": "شماره موبایل ایران معتبر وارد کنید (۰۹xxxxxxxxx).",
+  "cloudPhoneCodeSentNotice": "کد پیامکی ارسال شد. برای فعال‌سازی پیامک، آن را وارد کنید.",
+  "cloudPhoneVerifiedNotice": "شماره تأیید شد. پیامک ورود فعال است."
 }

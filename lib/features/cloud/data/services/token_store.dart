@@ -41,6 +41,7 @@ final class SecureTokenStore implements TokenStore {
         user: CloudUser(
           id: '${user['id']}',
           email: '${user['email']}',
+          phone: '${user['phone'] ?? ''}',
         ),
       );
     } catch (_) {
@@ -56,7 +57,11 @@ final class SecureTokenStore implements TokenStore {
         'accessToken': session.accessToken,
         'refreshToken': session.refreshToken,
         'expiresAt': session.expiresAt.millisecondsSinceEpoch,
-        'user': {'id': session.user.id, 'email': session.user.email},
+        'user': {
+          'id': session.user.id,
+          'email': session.user.email,
+          'phone': session.user.phone,
+        },
       }),
     );
   }

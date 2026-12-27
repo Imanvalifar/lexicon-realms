@@ -10,6 +10,8 @@ abstract final class CloudConfig {
 
   static const Duration requestTimeout = Duration(seconds: 15);
 
+  static const Duration notificationTimeout = Duration(seconds: 8);
+
   static const Duration resumingRetryDelay = Duration(seconds: 5);
 
   static const Duration resendCooldown = Duration(seconds: 60);

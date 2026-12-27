@@ -12,6 +12,7 @@ import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart'
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
+import 'package:lexicon_realms/features/cloud/domain/services/login_notifier.dart';
 
 class MemoryStorage implements StorageService {
   final Map<String, String> values = {};
@@ -216,6 +217,46 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   }
 
   @override
+  Future<Result<CloudUser>> updatePhone(String phone) async {
+    calls.add('updatePhone:$phone');
+    final active = session;
+    if (active == null) {
+      return const ErrorResult(CloudAuthFailure('Not signed in'));
+    }
+    final user = CloudUser(id: active.user.id, email: active.user.email, phone: phone);
+    session = CloudSession(
+      accessToken: active.accessToken,
+      refreshToken: active.refreshToken,
+      expiresAt: active.expiresAt,
+      user: user,
+    );
+    return Success(user);
+  }
+
+  @override
+  Future<Result<CloudUser>> verifyPhoneChange({
+    required String phone,
+    required String code,
+  }) async {
+    calls.add('verifyPhone:$phone:$code');
+    final active = session;
+    if (active == null) {
+      return const ErrorResult(CloudAuthFailure('Not signed in'));
+    }
+    if (code != '123456') {
+      return const ErrorResult(CloudAuthFailure('Invalid code', code: 'otp_expired'));
+    }
+    final user = CloudUser(id: active.user.id, email: active.user.email, phone: phone);
+    session = CloudSession(
+      accessToken: active.accessToken,
+      refreshToken: active.refreshToken,
+      expiresAt: active.expiresAt,
+      user: user,
+    );
+    return Success(user);
+  }
+
+  @override
   Future<Result<void>> signOut() async {
     calls.add('signOut');
     signOutCalls++;
@@ -233,6 +274,17 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   Future<Result<void>> changePassword(String newPassword) async {
     calls.add('changePassword');
     return changePasswordResult ?? const Success(null);
+  }
+}
+
+class FakeLoginNotifier implements LoginNotifier {
+  final List<String> calls = [];
+  bool shouldFail = false;
+
+  @override
+  Future<void> notifyLogin(CloudSession session) async {
+    calls.add(session.user.email);
+    if (shouldFail) throw StateError('offline');
   }
 }
 
@@ -277,6 +329,8 @@ class FakeArianetServer {
   final Map<String, String> passwords = {};
   final Map<String, String> emailToId = {};
   final Map<String, String> idToEmail = {};
+  final Map<String, String> phones = {};
+  final Map<String, String> newPhones = {};
   final Map<String, String> accessTokens = {};
   final Map<String, String> refreshTokens = {};
   final Set<String> expiredTokens = {};
@@ -366,6 +420,29 @@ class FakeArianetServer {
     if (path == '/auth/v1/user' && request.method == 'PUT') {
       return _changePassword(request);
     }
+    if (path == '/auth/v1/user' && request.method == 'GET') {
+      final userId = _authenticatedUser(request);
+      if (userId == null) return _json(401, {'code': 'invalid_token'});
+      final email = idToEmail[userId]!;
+      return _json(200, {
+        'id': userId,
+        'email': email,
+        'phone': phones[email] ?? '',
+      });
+    }
+    if (path == '/functions/v1/notify-login' && request.method == 'POST') {
+      final userId = _authenticatedUser(request);
+      if (userId == null) {
+        return _json(401, {'error_code': 'unauthorized', 'msg': 'sign in first'});
+      }
+      return _json(200, {
+        'event': 'login',
+        'results': [
+          {'channel': 'email', 'status': 'skipped'},
+          {'channel': 'sms', 'status': 'skipped'},
+        ],
+      });
+    }
 
     final userId = _authenticatedUser(request);
     if (userId == null) {
@@ -415,6 +492,25 @@ class FakeArianetServer {
 
   http.Response _verifyEmail(http.Request request) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
+    if (body['type'] == 'phone_change' && body['phone'] is String) {
+      final phone = body['phone'] as String;
+      String? email;
+      for (final entry in newPhones.entries) {
+        if (entry.value == phone) {
+          email = entry.key;
+          break;
+        }
+      }
+      final pending = email == null ? null : newPhones.remove(email);
+      if (pending == null || body['token'] != nextEmailCode) {
+        return _json(403, {
+          'error_code': 'otp_expired',
+          'msg': 'Token has expired or is invalid',
+        });
+      }
+      phones[email!] = pending;
+      return _json(200, _sessionJson(emailToId[email]!, email));
+    }
     if (body['type'] != 'email' || body['email'] is! String) {
       return _json(400, {
         'error_code': 'validation_failed',
@@ -501,8 +597,17 @@ class FakeArianetServer {
     }
     final body = jsonDecode(request.body) as Map<String, dynamic>;
     final email = idToEmail[userId]!;
+    if (body['phone'] is String) {
+      newPhones[email] = body['phone'] as String;
+      return _json(200, {
+        'id': userId,
+        'email': email,
+        'phone': phones[email] ?? '',
+        'new_phone': newPhones[email],
+      });
+    }
     passwords[email] = body['password'] as String;
-    return _json(200, {'id': userId, 'email': email});
+    return _json(200, {'id': userId, 'email': email, 'phone': phones[email] ?? ''});
   }
 
   Map<String, dynamic> _sessionJson(String userId, String email) {
@@ -518,7 +623,12 @@ class FakeArianetServer {
       'expires_in': 3600,
       'expires_at': expiresAt.millisecondsSinceEpoch ~/ 1000,
       'refresh_token': refresh,
-      'user': {'id': userId, 'email': email, 'role': 'authenticated'},
+      'user': {
+        'id': userId,
+        'email': email,
+        'role': 'authenticated',
+        'phone': phones[email] ?? '',
+      },
     };
   }
 

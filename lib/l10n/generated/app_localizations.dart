@@ -4576,6 +4576,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password updated'**
   String get cloudPasswordChangedNotice;
+
+  /// No description provided for @cloudAddPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phone for SMS alerts'**
+  String get cloudAddPhone;
+
+  /// No description provided for @cloudPhoneAlertsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS alerts on'**
+  String get cloudPhoneAlertsOn;
+
+  /// No description provided for @authPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phone number'**
+  String get authPhoneTitle;
+
+  /// No description provided for @authPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Iranian mobile number to receive login SMS along with email.'**
+  String get authPhoneHint;
+
+  /// No description provided for @authPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get authPhoneLabel;
+
+  /// No description provided for @authPhoneSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send SMS code'**
+  String get authPhoneSubmit;
+
+  /// No description provided for @authPhoneCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {phone}.'**
+  String authPhoneCodeHint(String phone);
+
+  /// No description provided for @authPhoneVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm number'**
+  String get authPhoneVerify;
+
+  /// No description provided for @authErrorInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Iranian mobile number (09xxxxxxxxx).'**
+  String get authErrorInvalidPhone;
+
+  /// No description provided for @cloudPhoneCodeSentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS code sent. Enter it to activate SMS alerts.'**
+  String get cloudPhoneCodeSentNotice;
+
+  /// No description provided for @cloudPhoneVerifiedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone confirmed. SMS alerts are enabled.'**
+  String get cloudPhoneVerifiedNotice;
 }
 
 class _AppLocalizationsDelegate

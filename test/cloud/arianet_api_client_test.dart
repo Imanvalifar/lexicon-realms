@@ -131,6 +131,34 @@ void main() {
       final signedIn = await api.signIn(email: 'a@b.com', password: 'secret1');
       expect(signedIn.user.email, 'a@b.com');
     });
+
+    test('notifyLogin calls the login notification function for signed-in users',
+        () async {
+      await api.signUp(email: 'a@b.com', password: 'secret1');
+      final session = await api.signIn(email: 'a@b.com', password: 'secret1');
+      await api.notifyLogin(session.accessToken);
+      expect(server.requests, contains('POST /functions/v1/notify-login'));
+      await expectLater(
+        api.notifyLogin('guest-token'),
+        throwsCloudFailure<CloudAuthFailure>(code: 'unauthorized'),
+      );
+    });
+
+    test('updatePhone and verifyPhoneChange confirm a phone number', () async {
+      await api.signUp(email: 'a@b.com', password: 'secret1');
+      final session = await api.signIn(email: 'a@b.com', password: 'secret1');
+      await api.updatePhone(
+        accessToken: session.accessToken,
+        phone: '+989121234567',
+      );
+      expect(server.newPhones['a@b.com'], '+989121234567');
+      final verified = await api.verifyPhoneChange(
+        phone: '+989121234567',
+        token: '123456',
+      );
+      expect(verified.user.phone, '+989121234567');
+      expect((await api.getUser(session.accessToken)).phone, '+989121234567');
+    });
   });
 
   group('transport', () {

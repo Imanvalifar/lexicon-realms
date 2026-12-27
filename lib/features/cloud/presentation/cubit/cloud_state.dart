@@ -13,6 +13,8 @@ enum CloudNotice {
   signedOut,
   signUpNeedsConfirmation,
   confirmationResent,
+  phoneCodeSent,
+  phoneVerified,
   syncSuccess,
   syncMerged,
   passwordResetSent,

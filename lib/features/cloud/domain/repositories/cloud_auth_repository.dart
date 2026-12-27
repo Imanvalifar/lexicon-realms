@@ -28,6 +28,13 @@ abstract interface class CloudAuthRepository {
 
   Future<Result<void>> resendConfirmation(String email);
 
+  Future<Result<CloudUser>> updatePhone(String phone);
+
+  Future<Result<CloudUser>> verifyPhoneChange({
+    required String phone,
+    required String code,
+  });
+
   Future<Result<void>> signOut();
 
   Future<Result<void>> requestPasswordReset(String email);

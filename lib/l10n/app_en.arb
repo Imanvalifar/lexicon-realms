@@ -1154,5 +1154,21 @@
   "cloudSignUpConfirmNotice": "Check your email and enter the 6-digit code to activate your account.",
   "cloudConfirmationResentNotice": "Confirmation email sent. Check your inbox for the new code.",
   "cloudPasswordResetNotice": "If that email exists, a recovery link was sent.",
-  "cloudPasswordChangedNotice": "Password updated"
+  "cloudPasswordChangedNotice": "Password updated",
+  "cloudAddPhone": "Add phone for SMS alerts",
+  "cloudPhoneAlertsOn": "SMS alerts on",
+  "authPhoneTitle": "Add phone number",
+  "authPhoneHint": "Enter your Iranian mobile number to receive login SMS along with email.",
+  "authPhoneLabel": "Mobile number",
+  "authPhoneSubmit": "Send SMS code",
+  "authPhoneCodeHint": "Enter the 6-digit code sent to {phone}.",
+  "@authPhoneCodeHint": {
+    "placeholders": {
+      "phone": {"type": "String"}
+    }
+  },
+  "authPhoneVerify": "Confirm number",
+  "authErrorInvalidPhone": "Enter a valid Iranian mobile number (09xxxxxxxxx).",
+  "cloudPhoneCodeSentNotice": "SMS code sent. Enter it to activate SMS alerts.",
+  "cloudPhoneVerifiedNotice": "Phone confirmed. SMS alerts are enabled."
 }

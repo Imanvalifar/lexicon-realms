@@ -22,13 +22,14 @@ enum CloudDoc {
 enum FirstSyncPolicy { merge, preferLocal, preferRemote }
 
 class CloudUser extends Equatable {
-  const CloudUser({required this.id, required this.email});
+  const CloudUser({required this.id, required this.email, this.phone = ''});
 
   final String id;
   final String email;
+  final String phone;
 
   @override
-  List<Object?> get props => [id, email];
+  List<Object?> get props => [id, email, phone];
 }
 
 class CloudSession extends Equatable {

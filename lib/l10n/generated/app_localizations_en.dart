@@ -2419,4 +2419,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudPasswordChangedNotice => 'Password updated';
+
+  @override
+  String get cloudAddPhone => 'Add phone for SMS alerts';
+
+  @override
+  String get cloudPhoneAlertsOn => 'SMS alerts on';
+
+  @override
+  String get authPhoneTitle => 'Add phone number';
+
+  @override
+  String get authPhoneHint =>
+      'Enter your Iranian mobile number to receive login SMS along with email.';
+
+  @override
+  String get authPhoneLabel => 'Mobile number';
+
+  @override
+  String get authPhoneSubmit => 'Send SMS code';
+
+  @override
+  String authPhoneCodeHint(String phone) {
+    return 'Enter the 6-digit code sent to $phone.';
+  }
+
+  @override
+  String get authPhoneVerify => 'Confirm number';
+
+  @override
+  String get authErrorInvalidPhone =>
+      'Enter a valid Iranian mobile number (09xxxxxxxxx).';
+
+  @override
+  String get cloudPhoneCodeSentNotice =>
+      'SMS code sent. Enter it to activate SMS alerts.';
+
+  @override
+  String get cloudPhoneVerifiedNotice =>
+      'Phone confirmed. SMS alerts are enabled.';
 }

@@ -32,14 +32,21 @@ SyncReport report({
 void main() {
   late FakeCloudAuthRepository auth;
   late FakeCloudSyncRepository sync;
+  late FakeLoginNotifier notifier;
 
   CloudCubit cubit({Duration autoSyncDelay = const Duration(seconds: 12)}) {
-    return CloudCubit(auth: auth, sync: sync, autoSyncDelay: autoSyncDelay);
+    return CloudCubit(
+      auth: auth,
+      sync: sync,
+      loginNotifier: notifier,
+      autoSyncDelay: autoSyncDelay,
+    );
   }
 
   setUp(() {
     auth = FakeCloudAuthRepository();
     sync = FakeCloudSyncRepository();
+    notifier = FakeLoginNotifier();
   });
 
   test('starts in guest mode when there is no stored session', () async {
@@ -310,6 +317,66 @@ void main() {
     expect(c.state.errorCode, 'over_email_send_rate_limit');
     expect(c.state.errorDetail, contains('57 seconds'));
     expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    await c.close();
+  });
+
+  test('login notification runs on sign-in and verification, never on restore',
+      () async {
+    auth.signInResult = Success(makeSession());
+    auth.verifyResult = Success(makeSession());
+    sync.nextResult = Success(report());
+    final c = cubit();
+
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(notifier.calls, isEmpty);
+
+    await c.signIn(email: 'hero@test.com', password: 'secret1');
+    await Future<void>.delayed(Duration.zero);
+    expect(notifier.calls, ['hero@test.com']);
+
+    await c.verifyEmail(email: 'hero@test.com', code: '123456');
+    await Future<void>.delayed(Duration.zero);
+    expect(notifier.calls, ['hero@test.com', 'hero@test.com']);
+    await c.close();
+  });
+
+  test('a failing login notification never breaks authentication', () async {
+    auth.signInResult = Success(makeSession());
+    sync.nextResult = Success(report());
+    notifier.shouldFail = true;
+    final c = cubit();
+
+    expect(await c.signIn(email: 'hero@test.com', password: 'secret1'), isTrue);
+    await Future<void>.delayed(Duration.zero);
+    expect(c.state.isAuthenticated, isTrue);
+    expect(c.state.notice, CloudNotice.syncSuccess);
+    await c.close();
+  });
+
+  test('phone update and SMS code verification normalize the number', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(await c.updatePhone('0912 123 4567'), isTrue);
+    expect(c.state.notice, CloudNotice.phoneCodeSent);
+    expect(auth.calls, contains('updatePhone:+989121234567'));
+
+    expect(
+      await c.verifyPhoneChange(phone: '09121234567', code: '000000'),
+      isFalse,
+    );
+    expect(c.state.errorCode, 'otp_expired');
+
+    expect(
+      await c.verifyPhoneChange(phone: '09121234567', code: '123456'),
+      isTrue,
+    );
+    expect(c.state.notice, CloudNotice.phoneVerified);
+    expect(c.state.user?.phone, '+989121234567');
     await c.close();
   });
 }

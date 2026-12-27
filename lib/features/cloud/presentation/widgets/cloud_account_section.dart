@@ -6,6 +6,7 @@ import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dar
 import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_dialog.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/change_password_dialog.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_messages.dart';
+import 'package:lexicon_realms/features/cloud/presentation/widgets/phone_verification_dialog.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -271,6 +272,39 @@ class _SignedInBody extends StatelessWidget {
               ),
             ),
           ],
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: (user?.phone ?? '').isEmpty
+              ? TextButton.icon(
+                  onPressed: state.isBusy
+                      ? null
+                      : () => showPhoneVerificationDialog(context),
+                  icon: Icon(Icons.sms_outlined, size: 16, color: palette.accent),
+                  label: Text(
+                    l10n.cloudAddPhone,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                      color: palette.accent,
+                    ),
+                  ),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                )
+              : Text(
+                  l10n.cloudPhoneAlertsOn,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                    color: palette.success,
+                  ),
+                ),
         ),
         Align(
           alignment: AlignmentDirectional.centerEnd,

@@ -23,12 +23,14 @@ import 'package:lexicon_realms/features/books/presentation/cubit/book_reader_cub
 import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_client.dart';
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_auth_repository_impl.dart';
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_sync_repository_impl.dart';
+import 'package:lexicon_realms/features/cloud/data/services/arianet_login_notifier.dart';
 import 'package:lexicon_realms/features/cloud/data/services/local_sync_source_impl.dart';
 import 'package:lexicon_realms/features/cloud/data/services/sync_state_store.dart';
 import 'package:lexicon_realms/features/cloud/data/services/token_store.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
+import 'package:lexicon_realms/features/cloud/domain/services/login_notifier.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/curriculum/data/repositories/curriculum_repository_impl.dart';
@@ -277,8 +279,11 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
       auth: sl(),
     ),
   );
+  sl.registerLazySingleton<LoginNotifier>(
+    () => ArianetLoginNotifier(api: sl()),
+  );
   sl.registerLazySingleton<CloudCubit>(
-    () => CloudCubit(auth: sl(), sync: sl()),
+    () => CloudCubit(auth: sl(), sync: sl(), loginNotifier: sl()),
   );
 
   // 11. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
