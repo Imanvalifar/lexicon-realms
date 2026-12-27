@@ -14,11 +14,11 @@ import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
+import 'package:lexicon_realms/features/games/prism_putt/presentation/prism_putt_board.dart';
 import 'package:lexicon_realms/features/games/rune_bridge/game/rune_bridge_game.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/games/shared/tile_trace.dart';
-import 'package:lexicon_realms/features/games/sky_hop/presentation/widgets/sky_hop_board.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -52,6 +52,7 @@ class _GameSessionPageState extends State<GameSessionPage>
   late GameSessionBloc _sessionBloc;
   FlameGame? _game;
   final _orchard = GlobalKey<OrchardBoardState>();
+  final _prism = GlobalKey<PrismPuttBoardState>();
   SpellForgeGame? _spellForge;
   RuneBridgeGame? _runeBridge;
   BossBattleGame? _bossBattle;
@@ -146,7 +147,7 @@ class _GameSessionPageState extends State<GameSessionPage>
         _bossBattle = g;
         _game = g;
       case GameMode.orchardRush:
-      case GameMode.skyHop:
+      case GameMode.prismPutt:
       case GameMode.treasureQuest:
         _game = null;
     }
@@ -347,6 +348,10 @@ class _GameSessionPageState extends State<GameSessionPage>
 
     if (phase != SessionPhase.playing) return KeyEventResult.ignored;
 
+    if (event is KeyDownEvent && (_prism.currentState?.handleKey(event) ?? false)) {
+      return KeyEventResult.handled;
+    }
+
     if (event is KeyDownEvent && _orchard.currentState != null) {
       final number = int.tryParse(event.character ?? '');
       if (number != null && number >= 1 && number <= 4) {
@@ -471,8 +476,9 @@ class _GameSessionPageState extends State<GameSessionPage>
                             hintTrigger: _hintTrigger,
                             playerProfile: playerProfile,
                           )
-                        : mode == GameMode.skyHop
-                        ? SkyHopBoard(
+                        : mode == GameMode.prismPutt
+                        ? PrismPuttBoard(
+                            key: _prism,
                             sessionBloc: _sessionBloc,
                             audioService: sl<AudioService>(),
                             speechService: _speechService,

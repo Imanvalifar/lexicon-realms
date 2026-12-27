@@ -25,11 +25,13 @@ class TreasureMapLayout {
     required int count,
   }) {
     if (count <= 0) return const [];
-    const bends = [0.30, 0.66, 0.37, 0.72, 0.28, 0.61, 0.34, 0.69, 0.29, 0.62];
+    const bends = [0.36, 0.66, 0.38, 0.62, 0.34, 0.58, 0.37, 0.65, 0.35, 0.56];
+    // Keep the walk in the central clearing, even on a desktop window.
+    final span = mapSize.width.clamp(0.0, 620.0);
     final list = <Offset>[];
     for (var i = 0; i < count; i++) {
       final baseX = bends[i % bends.length];
-      final x = (mirrored ? 1 - baseX : baseX) * mapSize.width;
+      final x = mapSize.width / 2 + (mirrored ? 0.5 - baseX : baseX - 0.5) * span;
       final y = mapSize.height - 260 - i * (mapSize.height - 520) / (count > 1 ? count - 1 : 1);
       list.add(Offset(x, y));
     }
@@ -44,7 +46,7 @@ class TreasureMapLayout {
     required int count,
   }) {
     final entry = Offset(
-      size.width * (mirrored ? 0.62 : 0.38),
+      size.width / 2 + (mirrored ? -0.07 : 0.07) * size.width.clamp(0.0, 620.0),
       size.height + 20,
     );
     final pts = [
@@ -70,69 +72,6 @@ class TreasureMapLayout {
     }
     return path;
   }
-
-  /// Organic continent outline covering nearly the whole screen with sea
-  /// bays along the edges — full bleed, never a rectangular card.
-  static Path landPath(Size size) {
-    const normPts = [
-      Offset(-0.06, 0.02),
-      Offset(0.14, -0.035),
-      Offset(0.30, 0.025),
-      Offset(0.48, -0.03),
-      Offset(0.66, 0.03),
-      Offset(0.83, -0.03),
-      Offset(0.97, 0.035),
-      Offset(1.06, 0.13),
-      Offset(0.985, 0.26),
-      Offset(1.045, 0.40),
-      Offset(0.975, 0.53),
-      Offset(1.04, 0.67),
-      Offset(0.97, 0.81),
-      Offset(1.045, 0.94),
-      Offset(0.95, 1.06),
-      Offset(0.79, 1.01),
-      Offset(0.65, 1.045),
-      Offset(0.50, 0.985),
-      Offset(0.34, 1.045),
-      Offset(0.19, 0.995),
-      Offset(0.05, 1.05),
-      Offset(-0.06, 0.95),
-      Offset(-0.02, 0.83),
-      Offset(0.035, 0.71),
-      Offset(-0.035, 0.57),
-      Offset(0.025, 0.44),
-      Offset(-0.03, 0.31),
-      Offset(0.035, 0.19),
-    ];
-    final pts = [
-      for (final p in normPts) Offset(p.dx * size.width, p.dy * size.height),
-    ];
-    return closedCatmullRom(pts);
-  }
-
-  static Path closedCatmullRom(List<Offset> pts) {
-    final path = Path()..moveTo(pts[0].dx, pts[0].dy);
-    final n = pts.length;
-    for (var i = 0; i < n; i++) {
-      final p0 = pts[(i - 1 + n) % n];
-      final p1 = pts[i];
-      final p2 = pts[(i + 1) % n];
-      final p3 = pts[(i + 2) % n];
-      final c1 = Offset(
-        p1.dx + (p2.dx - p0.dx) / 6,
-        p1.dy + (p2.dy - p0.dy) / 6,
-      );
-      final c2 = Offset(
-        p2.dx - (p3.dx - p1.dx) / 6,
-        p2.dy - (p3.dy - p1.dy) / 6,
-      );
-      path.cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, p2.dx, p2.dy);
-    }
-    return path..close();
-  }
-
-  static Offset toPixels(Offset norm, Size size) =>
-      Offset(norm.dx * size.width, norm.dy * size.height);
 }
 
 /// Shared road arc-length lookup so platforms, progress trail and the running
@@ -145,7 +84,6 @@ class TreasureMapGeometry {
     this.stageOffsets,
     this.metric,
     this.roadLength,
-    this.roadSamples,
   );
 
   final Size size;
@@ -154,7 +92,6 @@ class TreasureMapGeometry {
   final List<double> stageOffsets;
   final PathMetric metric;
   final double roadLength;
-  final List<Offset> roadSamples;
 
   static TreasureMapGeometry build({
     required Size size,
@@ -174,25 +111,22 @@ class TreasureMapGeometry {
       mirrored: mirrored,
       count: count,
     );
+    // The spline climbs strictly upwards. Locate each crossing in log time
+    // instead of walking the entire road in two-pixel steps for every stage.
     final stageOffsets = <double>[];
-    for (final g in grounds) {
-      var bestD = 0.0;
-      var bestDist = double.infinity;
-      for (var d = 0.0; d <= length; d += 2) {
-        final pos = metric.getTangentForOffset(d)?.position;
-        if (pos == null) continue;
-        final dist = (pos - g).distanceSquared;
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestD = d;
+    for (final ground in grounds) {
+      var low = stageOffsets.isEmpty ? 0.0 : stageOffsets.last;
+      var high = length;
+      while (high - low > 0.05) {
+        final mid = (low + high) / 2;
+        final y = metric.getTangentForOffset(mid)!.position.dy;
+        if (y > ground.dy) {
+          low = mid;
+        } else {
+          high = mid;
         }
       }
-      stageOffsets.add(bestD);
-    }
-    final samples = <Offset>[];
-    for (var d = 0.0; d <= length; d += 7) {
-      final pos = metric.getTangentForOffset(d)?.position;
-      if (pos != null) samples.add(pos);
+      stageOffsets.add(high);
     }
     return TreasureMapGeometry._(
       size,
@@ -201,7 +135,6 @@ class TreasureMapGeometry {
       stageOffsets,
       metric,
       length,
-      samples,
     );
   }
 

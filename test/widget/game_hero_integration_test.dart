@@ -104,7 +104,7 @@ void main() {
           GameMode.orchardRush,
           GameMode.runeBridge,
           GameMode.spellForge,
-          GameMode.skyHop,
+          GameMode.prismPutt,
           GameMode.treasureQuest,
         ]) {
           final config = SessionConfig(
@@ -172,7 +172,7 @@ void main() {
           final session = tester.widget<SessionTopBar>(find.byType(SessionTopBar)).state;
           final challenge = session.currentChallenge!;
           final index = challenge.options.indexOf(challenge.correctAnswer);
-          if (mode == GameMode.treasureQuest || mode == GameMode.skyHop ||
+          if (mode == GameMode.treasureQuest || mode == GameMode.prismPutt ||
               (mode == GameMode.orchardRush && world.isChildren)) {
             if (mode == GameMode.orchardRush) {
               final field = tester.getRect(find.byKey(const ValueKey('orchard-field')));
@@ -184,13 +184,26 @@ void main() {
               await gesture.moveTo(end);
               await gesture.up();
             } else {
-              final key = mode == GameMode.skyHop ? 'sky-$index' : 'chest-$index';
-              await tester.tap(find.byKey(ValueKey(key)));
+              if (mode == GameMode.prismPutt) {
+                await tester.tap(find.byKey(ValueKey('prism-pocket-$index')));
+                await tester.pump();
+                expect(tester.widget<SessionTopBar>(find.byType(SessionTopBar))
+                    .state.correctCount, 0);
+                await tester.tap(find.byKey(const ValueKey('prism-roll')));
+                if (world.isAdult) {
+                  await pumpFrames(1);
+                  tester.view.physicalSize = const Size(844, 390);
+                  await pumpFrames(19);
+                }
+              } else {
+                await tester.tap(find.byKey(ValueKey('chest-$index')));
+              }
             }
             await pumpFrames(2);
             final after = tester.widget<SessionTopBar>(find.byType(SessionTopBar)).state;
             expect(after.correctCount, 1, reason: 'Touch delivery for $world $mode');
             if (mode == GameMode.orchardRush) expect(after.score, 140);
+            if (mode == GameMode.prismPutt) expect(after.score, 100);
             expect(tester.takeException(), isNull);
           }
           await tester.pumpWidget(const SizedBox.shrink());

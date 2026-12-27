@@ -32,7 +32,7 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForge,
     GameMode.runeBridge => modeRuneBridge,
     GameMode.bossBattle => modeBossBattle,
-    GameMode.skyHop => modeSkyHop,
+    GameMode.prismPutt => modePrismPutt,
     GameMode.treasureQuest => modeTreasureQuest,
   };
 
@@ -41,7 +41,7 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeTagline,
     GameMode.runeBridge => modeRuneBridgeTagline,
     GameMode.bossBattle => modeBossBattleTagline,
-    GameMode.skyHop => modeSkyHopTagline,
+    GameMode.prismPutt => modePrismPuttTagline,
     GameMode.treasureQuest => modeTreasureQuestTagline,
   };
 
@@ -50,7 +50,7 @@ extension LocalizedStrings on AppLocalizations {
     GameMode.spellForge => modeSpellForgeInstruction,
     GameMode.runeBridge => modeRuneBridgeInstruction,
     GameMode.bossBattle => modeBossBattleInstruction,
-    GameMode.skyHop => modeSkyHopInstruction,
+    GameMode.prismPutt => modePrismPuttInstruction,
     GameMode.treasureQuest => modeTreasureQuestInstruction,
   };
 

@@ -17,6 +17,7 @@ class CompanionFigure extends StatefulWidget {
     this.equippedItems = const {},
     this.size = 140,
     this.animate = true,
+    this.showPedestal = true,
     this.interactive = false,
     this.reactionTrigger = 0,
     this.onCharacterTap,
@@ -27,6 +28,7 @@ class CompanionFigure extends StatefulWidget {
   final Map<String, String> equippedItems;
   final double size;
   final bool animate;
+  final bool showPedestal;
   final bool interactive;
 
   /// Increment from a parent widget to play a reaction without a direct tap.
@@ -155,6 +157,7 @@ class _CompanionFigureState extends State<CompanionFigure>
                 parts: HeroPartCache.peek(layer.allPaths),
                 layer: layer,
                 timeSec: widget.animate ? tSec : 0,
+                showPedestal: widget.showPedestal,
                 level: widget.level,
                 reactionProgress: _reaction.isAnimating ? _reaction.value : 0,
                 reactionKind: _reactionKind,

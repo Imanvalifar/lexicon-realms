@@ -2129,14 +2129,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String get stageCelestialArchive10 => 'آسمان نانوشته';
 
   @override
-  String get modeSkyHop => 'پرش آسمانی';
+  String get prismAim => 'نشانه بگیر';
 
   @override
-  String get modeSkyHopTagline => 'همراه باد به‌موقع فرود بیا';
+  String get prismRoll => 'رها کن';
 
   @override
-  String get modeSkyHopInstruction =>
-      'بادکنک درست را بترکان. در نوار درخشان امتیاز بیشتری بگیر.';
+  String get prismRetry => 'دوباره تلاش کن';
+
+  @override
+  String get prismAssist => 'برای هدف‌گیری خودکار واژه را لمس کن';
+
+  @override
+  String get prismGuided => 'خودکار';
+
+  @override
+  String get modePrismPutt => 'گلف منشوری';
+
+  @override
+  String get modePrismPuttTagline =>
+      'توپ را به خانهٔ واژهٔ درست برسان';
+
+  @override
+  String get modePrismPuttInstruction =>
+      'به سوی واژهٔ درست بکش و رها کن. برخورد با دیواره ۳۰ و گرفتن ستاره ۲۰ امتیاز دارد.';
 
   @override
   String get modeTreasureQuest => 'در جست‌وجوی گنج';

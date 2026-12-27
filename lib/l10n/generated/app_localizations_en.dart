@@ -2135,14 +2135,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stageCelestialArchive10 => 'The Unwritten Sky';
 
   @override
-  String get modeSkyHop => 'Sky Hopper';
+  String get prismAim => 'Drag to aim';
 
   @override
-  String get modeSkyHopTagline => 'Ride the wind and time your landing';
+  String get prismRoll => 'Roll';
 
   @override
-  String get modeSkyHopInstruction =>
-      'Pop the matching balloon. Catch it in the glowing band for a bonus.';
+  String get prismRetry => 'Try again';
+
+  @override
+  String get prismAssist => 'Tap a word to line up a shot';
+
+  @override
+  String get prismGuided => 'Assisted';
+
+  @override
+  String get modePrismPutt => 'Prism Putt';
+
+  @override
+  String get modePrismPuttTagline =>
+      'Roll through starlight to the matching pocket';
+
+  @override
+  String get modePrismPuttInstruction =>
+      'Drag to aim and release to roll. Bounce off a rail for +30 and collect a star for +20.';
 
   @override
   String get modeTreasureQuest => 'Treasure Quest';

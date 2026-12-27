@@ -4049,23 +4049,41 @@ abstract class AppLocalizations {
   /// **'The Unwritten Sky'**
   String get stageCelestialArchive10;
 
-  /// No description provided for @modeSkyHop.
-  ///
-  /// In en, this message translates to:
-  /// **'Sky Hopper'**
-  String get modeSkyHop;
 
-  /// No description provided for @modeSkyHopTagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Ride the wind and time your landing'**
-  String get modeSkyHopTagline;
 
-  /// No description provided for @modeSkyHopInstruction.
+
+  /// Drag to aim
+  String get prismAim;
+
+  /// Roll
+  String get prismRoll;
+
+  /// Try again
+  String get prismRetry;
+
+  /// Tap a word to line up a shot
+  String get prismAssist;
+
+  /// Assisted
+  String get prismGuided;
+
+  /// No description provided for @modePrismPutt.
   ///
   /// In en, this message translates to:
-  /// **'Pop the matching balloon. Catch it in the glowing band for a bonus.'**
-  String get modeSkyHopInstruction;
+  /// **'Prism Putt'**
+  String get modePrismPutt;
+
+  /// No description provided for @modePrismPuttTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll through starlight to the matching pocket'**
+  String get modePrismPuttTagline;
+
+  /// No description provided for @modePrismPuttInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to aim and release to roll. Bounce off a rail for +30 and collect a star for +20.'**
+  String get modePrismPuttInstruction;
 
   /// No description provided for @modeTreasureQuest.
   ///

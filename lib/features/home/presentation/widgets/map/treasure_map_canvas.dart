@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
@@ -10,6 +10,7 @@ import 'package:lexicon_realms/features/games/shared/components/layered_characte
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'map_scenery.dart';
 import 'map_stage_state.dart';
 import 'map_theme.dart';
 import 'stage_marker.dart';
@@ -70,6 +71,7 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
     with SingleTickerProviderStateMixin {
   late final AnimationController _runController;
   HeroRun? _activeRun;
+  TreasureMapGeometry? _geometry;
 
   @override
   void initState() {
@@ -83,12 +85,19 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
   @override
   void didUpdateWidget(covariant TreasureMapCanvas oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.size != oldWidget.size ||
+        widget.mirrored != oldWidget.mirrored ||
+        widget.stages.length != oldWidget.stages.length) {
+      _geometry = null;
+    }
     final run = widget.heroRun;
     if (run != null &&
         run.id != _activeRun?.id &&
         run.toIndex != run.fromIndex) {
       _activeRun = run;
-      _runController.forward(from: 0);
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        _runController.forward(from: 0);
+      }
     }
   }
 
@@ -100,7 +109,11 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
 
   @override
   Widget build(BuildContext context) {
-    final geom = TreasureMapGeometry.build(
+    if (widget.stages.isEmpty) return SizedBox.fromSize(size: widget.size);
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    final hero = widget.heroIndex.clamp(0, widget.stages.length - 1);
+    final showHero = widget.states[hero].unlocked;
+    final geom = _geometry ??= TreasureMapGeometry.build(
       size: widget.size,
       mirrored: widget.mirrored,
       count: widget.stages.length,
@@ -116,39 +129,21 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
         children: [
           Positioned.fill(
             child: RepaintBoundary(
+              child: IllustratedTerrain(theme: widget.theme, size: widget.size),
+            ),
+          ),
+          Positioned.fill(
+            child: RepaintBoundary(
               child: CustomPaint(
                 painter: TreasureMapPainter(
-                  theme: widget.theme,
-                  mirrored: widget.mirrored,
-                  mapSeed: widget.map.id.hashCode & 0xffff,
-                  stageStates: widget.states,
+                  geometry: geom,
+                  style: widget.theme.style,
+                  reached: widget.states.lastIndexWhere((s) => s.unlocked),
+                  children: context.worldPalette.mode.isChildren,
                 ),
               ),
             ),
           ),
-
-          if (grounds.isNotEmpty)
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: math.max(0.0, grounds.last.dy - 60),
-              child: IgnorePointer(
-                child: ShaderMask(
-                  blendMode: BlendMode.dstIn,
-                  shaderCallback: (rect) => const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.white, Colors.white, Colors.transparent],
-                    stops: [0, 0.48, 1],
-                  ).createShader(rect),
-                  child: RealmScene(
-                    location: widget.map.id,
-                    shade: Colors.transparent,
-                  ),
-                ),
-              ),
-            ),
 
           // Treasure chest beside the boss platform (closed until mastered).
           if (bossIdx >= 0 && bossIdx < grounds.length)
@@ -173,6 +168,7 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
               child: StageMarker(
                 key: ValueKey('stage_marker_${widget.stages[i].id}'),
                 stage: widget.stages[i],
+                occupied: showHero && i == hero,
                 state: widget.states[i],
                 theme: widget.theme,
                 onTap: widget.states[i].unlocked
@@ -181,19 +177,19 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
               ),
             ),
 
-          // Single hero overlay: stands on active platform or runs on the road.
-          Positioned.fill(
-            child: IgnorePointer(
+          if (showHero)
+            Positioned.fill(
               child: AnimatedBuilder(
                 animation: _runController,
-                builder: (context, _) {
-                  final running =
-                      _runController.status == AnimationStatus.forward;
-                  double d =
-                      geom.stageOffsets[widget.heroIndex.clamp(
-                        0,
-                        geom.stageOffsets.length - 1,
-                      )];
+                child: ActiveHeroPreview(
+                  profile: widget.profile,
+                  size: 92,
+                  animate: animate,
+                  showPedestal: false,
+                ),
+                builder: (context, child) {
+                  final running = animate && _runController.isAnimating;
+                  double d = geom.stageOffsets[hero];
                   double hop = 0;
                   double tilt = 0;
                   bool faceLeft = false;
@@ -231,20 +227,22 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
                           _dustPuff(geom, d - k * 11, k),
                       Positioned(
                         key: const ValueKey('map_hero_overlay'),
-                        left: pos.dx - 40,
-                        top: pos.dy - 80 - hop,
-                        width: 80,
-                        height: 82,
-                        child: Transform(
-                          alignment: Alignment.bottomCenter,
-                          transform: Matrix4.rotationZ(tilt),
-                          child: Transform.flip(
-                            flipX: faceLeft,
-                            child: ActiveHeroPreview(
-                              profile: widget.profile,
-                              size: 80,
-                              animate: true,
-                            ),
+                        left: pos.dx - 46,
+                        top: pos.dy - 90 - hop,
+                        width: 92,
+                        height: 92,
+                        child: GestureDetector(
+                          excludeFromSemantics: true,
+                          behavior: HitTestBehavior.opaque,
+                          onTap: running
+                              ? null
+                              : () => widget.onStageTap(widget.stages[hero]),
+                          child: Transform(
+                            alignment: Alignment.bottomCenter,
+                            // The shared rig's feet sit 48 / 460 above its base.
+                            transform: Matrix4.translationValues(0, 7, 0)
+                              ..rotateZ(tilt),
+                            child: Transform.flip(flipX: faceLeft, child: child),
                           ),
                         ),
                       ),
@@ -253,16 +251,6 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
                 },
               ),
             ),
-          ),
-
-          Positioned.fill(
-            child: IgnorePointer(
-              child: _Fireflies(
-                seed: widget.map.id.hashCode,
-                accent: widget.theme.accent,
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -285,86 +273,4 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
       ),
     );
   }
-}
-
-class _Fireflies extends StatefulWidget {
-  const _Fireflies({required this.seed, required this.accent});
-
-  final int seed;
-  final Color accent;
-
-  @override
-  State<_Fireflies> createState() => _FirefliesState();
-}
-
-class _FirefliesState extends State<_Fireflies>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 9),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        return CustomPaint(
-          painter: _FirefliesPainter(
-            widget.seed,
-            _controller.value,
-            widget.accent,
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _FirefliesPainter extends CustomPainter {
-  const _FirefliesPainter(this.seed, this.t, this.accent);
-
-  final int seed;
-  final double t;
-  final Color accent;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    for (var i = 0; i < 10; i++) {
-      final phase = ((t + i * 0.137) % 1.0) * 6.28318;
-      final baseX = ((i * 73 + seed.abs() % 97) % 100) / 100.0 * size.width;
-      final baseY = ((i * 41 + seed.abs() % 53) % 100) / 100.0 * size.height;
-      final pos = Offset(
-        baseX + 14 * (i.isEven ? 1 : -1) * math.sin(phase),
-        baseY + 10 * math.cos(phase * 1.3),
-      );
-      final glow = 0.5 + 0.5 * math.sin(phase * 2);
-      canvas.drawCircle(
-        pos,
-        4.5,
-        Paint()..color = accent.withValues(alpha: 0.12 * glow),
-      );
-      canvas.drawCircle(
-        pos,
-        1.4,
-        Paint()..color = const Color(0xFFFFF3B0).withValues(alpha: 0.5 * glow),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _FirefliesPainter old) =>
-      old.t != t || old.accent != accent || old.seed != seed;
 }

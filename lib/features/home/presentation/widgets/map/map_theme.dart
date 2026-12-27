@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Signature illustration family used by [TreasureMapPainter] to dress an
-/// island for its vocabulary category.
+/// Campaign key for each island's scenery, trail and interface accents.
 enum MapArtStyle {
   jungle,
   feast,
@@ -29,9 +28,7 @@ enum MapArtStyle {
 
 /// Complete hand-tuned colour story for one category treasure map.
 ///
-/// All maps share the same vintage-chart language (aged paper, ink outlines,
-/// tinted sea wash) while every category shifts the paper, sea, land and
-/// accent hues so switching maps feels like unfolding a brand new chart.
+/// The atlas, navigation, preview sheets and progress markers share it.
 @immutable
 class TreasureMapTheme {
   const TreasureMapTheme({

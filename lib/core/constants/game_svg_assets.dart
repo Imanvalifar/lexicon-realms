@@ -53,17 +53,8 @@ class GameSvgAssets {
   static const String chestOpen = '$_props/chest_open.svg';
   static const String magicAnvil = '$_props/magic_anvil.svg';
 
-  // Hot-air balloons
-  static const String balloonCyan = '$_props/balloon_cyan.svg';
-  static const String balloonGold = '$_props/balloon_gold.svg';
-  static const String balloonViolet = '$_props/balloon_violet.svg';
-  static const String balloonEmerald = '$_props/balloon_emerald.svg';
-  static const List<String> balloons = [
-    balloonCyan,
-    balloonGold,
-    balloonViolet,
-    balloonEmerald,
-  ];
+  // The top row is the observatory set and the bottom row is the pond.
+  static const String prismAtlas = '$_props/prism_putt.webp';
 
   // Characters
   static const String heroMage = '$_characters/hero_mage.svg';

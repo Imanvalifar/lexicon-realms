@@ -83,6 +83,7 @@ flutter:
     - assets/images/kid/companions/toys/
     - assets/images/kid/realms/
     - assets/images/shared/icons/
+    - assets/images/shared/maps/
 
   fonts:
     - family: Fredoka
