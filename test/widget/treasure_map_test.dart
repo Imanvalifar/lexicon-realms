@@ -239,4 +239,29 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('locate hero restores the camera and rotation keeps it tappable',
+      (tester) async {
+    await _bootToMapTab(tester);
+    final hero = find.byKey(const ValueKey('map_hero_overlay'));
+    final scroll = tester.widget<SingleChildScrollView>(find.descendant(
+      of: find.byType(TreasureMapTab),
+      matching: find.byType(SingleChildScrollView),
+    ));
+    final before = tester.getCenter(hero);
+    scroll.controller!.jumpTo(0);
+    await tester.pump();
+    await tester.tap(find.text('Wildpaw Isle'));
+    await _pumpFrames(tester);
+    expect((tester.getCenter(hero) - before).distance, lessThan(1));
+
+    tester.view.physicalSize = const Size(740, 360);
+    await _pumpFrames(tester);
+    final rect = tester.getRect(hero);
+    expect(rect.top, greaterThan(68));
+    expect(rect.bottom, lessThan(285));
+    await tester.tap(hero);
+    await _pumpFrames(tester);
+    expect(find.text('Play Orchard Rush'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

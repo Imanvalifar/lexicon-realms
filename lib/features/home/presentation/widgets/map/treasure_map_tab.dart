@@ -86,7 +86,8 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
       0.0,
       double.infinity,
     );
-    final target = grounds[clampedIdx].dy - _viewportSize.height * 0.64;
+    final anchor = _viewportSize.height < 500 ? 0.55 : 0.62;
+    final target = grounds[clampedIdx].dy - _viewportSize.height * anchor;
     return target.clamp(0.0, maxOffset);
   }
 
@@ -101,13 +102,19 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     });
   }
 
-  void _animateToLesson() {
+  void _animateToLesson({bool following = true}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _scrollController.hasClients) {
+        if (MediaQuery.disableAnimationsOf(context)) {
+          _scrollController.jumpTo(_offsetForLesson(_heroIndex));
+          return;
+        }
         _scrollController.animateTo(
           _offsetForLesson(_heroIndex),
-          duration: const Duration(milliseconds: 2400),
-          curve: Curves.easeInOut,
+          duration: following
+              ? const Duration(milliseconds: 2300)
+              : const Duration(milliseconds: 450),
+          curve: Curves.easeInOutCubic,
         );
       }
     });
@@ -312,6 +319,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                   viewport,
                   viewStages.length,
                 );
+                if (_viewportSize != viewport) _pendingInitialScroll = true;
                 _viewportSize = viewport;
                 _mapSize = Size(viewport.width, mapHeight);
                 if (_pendingInitialScroll) {
@@ -345,15 +353,23 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
           ),
           SafeArea(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 _MapHud(
                   onAtlas: () => _openAtlas(maps, stages, profile, active),
                   totalStars: profile.totalStars,
-                  accent: theme.accent,
+                  title: MapCartouche(
+                    map: viewMap,
+                    theme: theme,
+                    totalMaps: ordered.length,
+                    completed: states.where((state) => state.completed).length,
+                    total: states.length,
+                    onLocate: () => _animateToLesson(following: false),
+                  ),
                 ),
                 if (viewingOther)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2, bottom: 2),
+                    padding: const EdgeInsets.only(top: 5),
                     child: _BackToCurrentChip(
                       onTap: () => setState(() {
                         _viewMapId = null;
@@ -361,14 +377,6 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                       }),
                     ),
                   ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: MapCartouche(
-                    map: viewMap,
-                    theme: theme,
-                    totalMaps: ordered.length,
-                  ),
-                ),
               ],
             ),
           ),
@@ -397,109 +405,120 @@ class _MapHud extends StatelessWidget {
   const _MapHud({
     required this.onAtlas,
     required this.totalStars,
-    required this.accent,
+    required this.title,
   });
 
   final VoidCallback onAtlas;
   final int totalStars;
-  final Color accent;
+  final Widget title;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
     final l10n = context.l10n;
+    const gold = Color(0xFFFFDB88);
+    final skin = BoxDecoration(
+      borderRadius: BorderRadius.circular(26),
+      color: context.worldPalette.mode.isChildren
+          ? const Color(0xFA134957)
+          : const Color(0xFA162640),
+      border: Border.all(color: gold, width: 1.3),
+      boxShadow: const [
+        BoxShadow(color: Colors.black45, blurRadius: 5, offset: Offset(0, 3)),
+      ],
+    );
+    final atlas = DecoratedBox(
+      decoration: skin,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onAtlas,
+          borderRadius: BorderRadius.circular(26),
+          child: SizedBox(
+            height: 44,
+            width: 96,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.explore_rounded, size: 22, color: gold),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.atlasShort,
+                      style: const TextStyle(
+                        fontFamily: 'Fredoka', fontSize: 16,
+                        fontWeight: FontWeight.w700, color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final actions = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: DecoratedBox(
+            decoration: skin,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    const Icon(Icons.star_rounded, size: 22, color: gold),
+                    const SizedBox(width: 3),
+                    Text(
+                      '$totalStars',
+                      style: const TextStyle(
+                        fontFamily: 'Fredoka', fontSize: 16,
+                        fontWeight: FontWeight.w700, color: gold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        DecoratedBox(
+          decoration: skin,
+          child: Material(
+            color: Colors.transparent,
+            child: IconButton(
+              tooltip: l10n.settings,
+              onPressed: () => showAppSettingsDialog(context),
+              icon: const Icon(Icons.settings_rounded, size: 22, color: Colors.white),
+            ),
+          ),
+        ),
+      ],
+    );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 6, 6, 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: onAtlas,
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: (palette.isDark ? Colors.black : Colors.white)
-                          .withValues(alpha: palette.isDark ? 0.34 : 0.62),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: accent.withValues(alpha: 0.5)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.explore_rounded, size: 18, color: accent),
-                        const SizedBox(width: 6),
-                        Text(
-                          l10n.atlasShort,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          softWrap: false,
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: palette.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-            decoration: BoxDecoration(
-              color: (palette.isDark ? Colors.black : Colors.white).withValues(
-                alpha: palette.isDark ? 0.34 : 0.62,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: palette.borderSubtle),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.star_rounded, size: 18, color: palette.gold),
-                const SizedBox(width: 4),
-                Text(
-                  '$totalStars',
-                  style: TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: palette.gold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 4),
-            child: Material(
-              color: (palette.isDark ? Colors.black : Colors.white).withValues(
-                alpha: palette.isDark ? 0.42 : 0.72,
-              ),
-              shape: const CircleBorder(),
-              child: IconButton(
-                tooltip: l10n.settings,
-                onPressed: () => showAppSettingsDialog(context),
-                icon: Icon(
-                  Icons.settings_rounded,
-                  color: palette.textPrimary,
-                  size: 22,
-                ),
-              ),
-            ),
-          ),
-        ],
+      padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final wide = constraints.maxWidth >= 500;
+          final controls = Row(
+            children: [
+              Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: atlas)),
+              if (wide) Flexible(flex: 2, child: Center(child: title)),
+              Expanded(child: Align(alignment: AlignmentDirectional.centerEnd, child: actions)),
+            ],
+          );
+          if (wide) return controls;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [controls, const SizedBox(height: 4), title],
+          );
+        },
       ),
     );
   }

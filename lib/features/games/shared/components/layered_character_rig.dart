@@ -165,11 +165,13 @@ class ActiveHeroPreview extends StatelessWidget {
     required this.profile,
     required this.size,
     this.animate = true,
+    this.showPedestal = true,
   });
 
   final PlayerProfile profile;
   final double size;
   final bool animate;
+  final bool showPedestal;
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +184,7 @@ class ActiveHeroPreview extends StatelessWidget {
       equippedItems: equipped,
       size: size,
       animate: animate,
+      showPedestal: showPedestal,
     );
   }
 }

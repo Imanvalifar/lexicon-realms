@@ -1,333 +1,120 @@
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'map_scenery.dart';
 import 'map_stage_state.dart';
 import 'map_theme.dart';
 
-/// Compact game-map lesson marker standing on a stone platform. Completed
-/// lessons earn an animated golden star seal; every lesson carries a small
-/// wooden signboard naming its exact mini-game. The player hero is drawn once
-/// by the map canvas so it can run along the road between platforms.
+/// The hero is a single separate overlay. Only its destination gets an
+/// empty plinth, including when revisiting a fully completed island.
 class StageMarker extends StatelessWidget {
   const StageMarker({
     super.key,
     required this.stage,
     required this.state,
     required this.theme,
+    this.occupied = false,
     this.onTap,
   });
 
   final Stage stage;
   final MapStageState state;
   final TreasureMapTheme theme;
+  final bool occupied;
   final VoidCallback? onTap;
 
-  static const double width = 144;
-
-  /// Distance from the marker's top edge to the platform ground point.
+  static const double width = 148;
   static const double groundOffset = 44;
 
   @override
   Widget build(BuildContext context) {
+    final children = context.worldPalette.mode.isChildren;
     final l10n = context.l10n;
-    final gameName = l10n.modeLabel(stage.mode);
-    final locked = !state.unlocked;
-
+    final title = l10n.stageTitle(stage.id, fallback: stage.title);
+    final game = l10n.modeLabel(stage.mode);
+    final status = !state.unlocked
+        ? l10n.mapStatusLocked
+        : state.completed ? l10n.realmStars(state.stars, 3) : '';
+    final focus = state.isNext;
+    final base = occupied || (state.unlocked && !state.completed);
+    final sprite = MapAssets.marker(
+      children: children, occupied: base, completed: state.completed,
+    );
     return Semantics(
-      button: !locked,
-      label: '${l10n.stageTitle(stage.id, fallback: stage.title)} · $gameName',
+      button: true,
+      enabled: state.unlocked,
+      onTap: onTap,
+      excludeSemantics: true,
+      label: '${state.index} · $title · $game $status',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: SizedBox(
-          width: StageMarker.width,
-          height: 100,
+          width: width,
+          height: state.completed ? 116 : 98,
           child: Stack(
             clipBehavior: Clip.none,
+            alignment: Alignment.topCenter,
             children: [
-              if (!state.isNext)
-                Positioned(
-                  top: 2,
-                  left: 0,
-                  right: 0,
-                  child: Center(child: _buildSeal(context)),
-                )
-              else
-                Positioned(
-                  top: -14,
-                  left: 12,
-                  child: _LevelChip(
-                    index: state.index,
-                    accent: theme.accent,
-                    dark: theme.accentDark,
+              if (focus)
+                const Positioned(
+                  top: -50,
+                  width: 140,
+                  height: 140,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        colors: [Color(0xFFFFFCE1), Color(0xBCFFE376), Color(0x00FFBD35)],
+                        stops: [0, 0.46, 1],
+                      ),
+                    ),
                   ),
                 ),
               Positioned(
-                top: 58,
-                left: 10,
-                right: 10,
-                child: _WoodPlaque(
-                  modeIcon: stage.mode.icon,
-                  modeColor: stage.mode.accentColor,
-                  gameName: gameName,
-                  locked: locked,
-                  highlight: state.isNext,
-                ),
-              ),
-              Positioned(
-                top: 83,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var s = 1; s <= 3; s++)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 1),
-                          child: Icon(
-                            s <= state.stars
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            size: 11.5,
-                            color: s <= state.stars
-                                ? const Color(0xFFFFC93C)
-                                : Colors.white.withValues(
-                                    alpha: locked ? 0.38 : 0.62,
-                                  ),
-                            shadows: const [
-                              Shadow(color: Colors.black54, blurRadius: 3),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSeal(BuildContext context) {
-    final locked = !state.unlocked;
-    if (state.completed) {
-      return _CompletedSeal(accent: theme.accent, isBoss: stage.isBossStage);
-    }
-    if (locked) {
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF78746B), Color(0xFF4C4943)],
-          ),
-          border: Border.all(color: const Color(0xFF35322D), width: 2),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black38,
-              blurRadius: 4,
-              offset: Offset(0, 2),
-            ),
-          ],
-        ),
-        child: const Icon(Icons.lock_rounded, size: 17, color: Colors.white70),
-      );
-    }
-    if (stage.isBossStage) {
-      return Container(
-        width: 44,
-        height: 44,
-        padding: const EdgeInsets.all(9),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFB83A3A), Color(0xFF7A1D1D)],
-          ),
-          border: Border.all(color: const Color(0xFFFFE3C2), width: 2),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black38,
-              blurRadius: 5,
-              offset: Offset(0, 2),
-            ),
-          ],
-        ),
-        child: SvgAsset(context.worldPalette.mode.isChildren
-            ? GameSvgAssets.star
-            : GameSvgAssets.skull),
-      );
-    }
-    return Container(
-      width: 40,
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFF8E7), Color(0xFFEED6A8)],
-        ),
-        border: Border.all(color: theme.ink, width: 2),
-        boxShadow: const [
-          BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2)),
-        ],
-      ),
-      child: Text(
-        '${state.index}',
-        style: TextStyle(
-          fontFamily: 'Fredoka',
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          height: 1,
-          color: theme.ink,
-        ),
-      ),
-    );
-  }
-}
-
-/// Animated golden star seal for completed lessons: glowing breathing aura,
-/// gentle star bob/tilt and two twinkling sparkles — never a plain number.
-class _CompletedSeal extends StatefulWidget {
-  const _CompletedSeal({required this.accent, required this.isBoss});
-
-  final Color accent;
-  final bool isBoss;
-
-  @override
-  State<_CompletedSeal> createState() => _CompletedSealState();
-}
-
-class _CompletedSealState extends State<_CompletedSeal>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _anim;
-
-  @override
-  void initState() {
-    super.initState();
-    _anim = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2200),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _anim.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _anim,
-      builder: (context, child) {
-        final v = Curves.easeInOut.transform(_anim.value);
-        final scale = 0.95 + v * 0.09;
-        return SizedBox(
-          width: 52,
-          height: 52,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Transform.scale(
-                scale: 0.92 + v * 0.22,
-                child: Container(
-                  width: 48,
-                  height: 48,
+                top: 41,
+                width: base ? 88 : 66,
+                height: 22,
+                child: const DecoratedBox(
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFFFFD166)
-                        .withValues(alpha: 0.18 + 0.18 * (1 - v)),
-                  ),
-                ),
-              ),
-              Transform.rotate(
-                angle: (v - 0.5) * 0.12,
-                child: Transform.scale(scale: scale, child: child),
-              ),
-              Positioned(
-                top: 0,
-                right: 1,
-                child: Opacity(
-                  opacity: 0.45 + 0.55 * v,
-                  child: const Icon(
-                    Icons.star_rounded,
-                    size: 10,
-                    color: Color(0xFFFFF3B0),
+                    borderRadius: BorderRadius.all(Radius.elliptical(44, 11)),
+                    color: Color(0x663B1A13),
+                    boxShadow: [BoxShadow(color: Colors.black38, blurRadius: 5)],
                   ),
                 ),
               ),
               Positioned(
-                bottom: 2,
-                left: 0,
-                child: Opacity(
-                  opacity: 0.45 + 0.55 * (1 - v),
-                  child: const Icon(
-                    Icons.star_rounded,
-                    size: 8,
-                    color: Color(0xFFFFD166),
-                  ),
+                top: base ? 27 : -6,
+                width: base ? 82 : 63,
+                height: base ? 42 : 64,
+                child: Image.asset(sprite, fit: BoxFit.fill),
+              ),
+              Positioned(
+                top: base ? 7 : 12,
+                left: 10,
+                child: _NumberBadge(
+                  index: state.index,
+                  background: focus ? theme.accentDark : const Color(0xFF223653),
                 ),
               ),
-            ],
-          ),
-        );
-      },
-      child: Transform.rotate(
-        angle: 0,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFFFFE08A), Color(0xFFE59B1E), Color(0xFFB86B0B)],
-            ),
-            border: Border.all(color: const Color(0xFFFFF5D6), width: 1.8),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black38,
-                blurRadius: 5,
-                offset: Offset(0, 2),
+              Positioned(
+                top: 64,
+                left: 2,
+                right: 2,
+                height: 30,
+                child: _GameLabel(
+                  stage: stage,
+                  name: game,
+                  focus: focus,
+                  children: children,
+                  locked: !state.unlocked,
+                ),
               ),
+              if (state.completed)
+                Positioned(top: 92, child: _Stars(count: state.stars)),
             ],
-          ),
-          padding: const EdgeInsets.all(3.5),
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  widget.isBoss
-                      ? const Color(0xFF2D8A68)
-                      : const Color(0xFF2BA67A),
-                  widget.isBoss
-                      ? const Color(0xFF195744)
-                      : const Color(0xFF167052),
-                ],
-              ),
-            ),
-            padding: const EdgeInsets.all(4),
-            child: const SvgAsset(GameSvgAssets.star, fit: BoxFit.contain),
           ),
         ),
       ),
@@ -335,113 +122,137 @@ class _CompletedSealState extends State<_CompletedSeal>
   }
 }
 
-class _LevelChip extends StatelessWidget {
-  const _LevelChip({
-    required this.index,
-    required this.accent,
-    required this.dark,
-  });
-
+class _NumberBadge extends StatelessWidget {
+  const _NumberBadge({required this.index, required this.background});
   final int index;
-  final Color accent;
-  final Color dark;
+  final Color background;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 25,
-      height: 25,
+      width: 26,
+      height: 26,
+      padding: const EdgeInsets.all(3),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [accent, dark],
+          colors: [Color.lerp(background, Colors.white, 0.18)!, background],
         ),
-        border: Border.all(color: Colors.white, width: 1.6),
-        boxShadow: const [BoxShadow(color: Colors.black38, blurRadius: 4)],
+        border: Border.all(color: const Color(0xFFFFDF91), width: 1.8),
+        boxShadow: const [
+          BoxShadow(color: Color(0xFF613715), spreadRadius: 1),
+          BoxShadow(color: Colors.black45, blurRadius: 4, offset: Offset(0, 2)),
+        ],
       ),
-      child: Text(
-        '$index',
-        style: const TextStyle(
-          fontFamily: 'Fredoka',
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
-          height: 1,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '$index',
+          style: const TextStyle(
+            fontFamily: 'Fredoka', fontWeight: FontWeight.w700,
+            fontSize: 14, color: Colors.white, height: 1,
+          ),
         ),
       ),
     );
   }
 }
 
-class _WoodPlaque extends StatelessWidget {
-  const _WoodPlaque({
-    required this.modeIcon,
-    required this.modeColor,
-    required this.gameName,
+class _GameLabel extends StatelessWidget {
+  const _GameLabel({
+    required this.stage,
+    required this.name,
+    required this.focus,
+    required this.children,
     required this.locked,
-    required this.highlight,
   });
 
-  final IconData modeIcon;
-  final Color modeColor;
-  final String gameName;
+  final Stage stage;
+  final String name;
+  final bool focus;
+  final bool children;
   final bool locked;
-  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
-    final woodTop = locked ? const Color(0xFF5A5148) : const Color(0xFF865529);
-    final woodBottom = locked
-        ? const Color(0xFF3E3832)
-        : const Color(0xFF5A3417);
-    final border = highlight
-        ? const Color(0xFFFFD166)
-        : const Color(0xFF3B2310);
-
-    return Container(
-      height: 23,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+    final radius = BorderRadius.circular(children ? 16 : 9);
+    final face = focus
+        ? const [Color(0xFFFFF0A8), Color(0xFFFFBB42)]
+        : children
+        ? const [Color(0xFF267172), Color(0xFF123D4F)]
+        : const [Color(0xFF334669), Color(0xFF14213B)];
+    final ink = focus ? const Color(0xFF482415) : const Color(0xFFFFF7DE);
+    return DecoratedBox(
       decoration: BoxDecoration(
+        borderRadius: radius,
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [woodTop, woodBottom],
+          colors: face,
         ),
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: border, width: highlight ? 1.8 : 1.3),
+        border: Border.all(
+          color: locked ? const Color(0xFFD8B67F) : const Color(0xFFFFE498),
+          width: focus ? 2 : 1.4,
+        ),
         boxShadow: const [
-          BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2)),
+          BoxShadow(color: Color(0xE555321D), spreadRadius: 1, offset: Offset(0, 1)),
+          BoxShadow(color: Colors.black45, blurRadius: 5, offset: Offset(0, 3)),
         ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                focus ? Icons.play_arrow_rounded : stage.mode.icon,
+                color: focus ? ink : Color.lerp(stage.mode.accentColor, Colors.white, 0.5),
+                size: focus ? 19 : 15,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                name,
+                maxLines: 1,
+                style: TextStyle(
+                  color: ink, fontFamily: 'Fredoka', fontWeight: FontWeight.w700,
+                  fontSize: focus ? 15 : 14, height: 1.2,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Stars extends StatelessWidget {
+  const _Stars({required this.count});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: const Color(0xFF19243D),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFFFD889)),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            modeIcon,
-            size: 12,
-            color: locked
-                ? Colors.white60
-                : Color.lerp(modeColor, Colors.white, 0.4),
-          ),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              gameName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              softWrap: false,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 10.5,
-                fontWeight: FontWeight.w900,
-                height: 1.1,
-                color: locked ? Colors.white70 : const Color(0xFFFFF4D9),
-              ),
+          for (var i = 0; i < 3; i++)
+            Icon(
+              i < count ? Icons.star_rounded : Icons.star_outline_rounded,
+              size: 17,
+              color: i < count ? const Color(0xFFFFCB46) : Colors.white54,
             ),
-          ),
         ],
       ),
     );

@@ -49,15 +49,15 @@ class ThemedBottomNavBar extends StatelessWidget {
             ? Color.lerp(
                 mapTheme?.seaDeep ?? palette.bgSurface,
                 const Color(0xFF0B1424),
-                0.45,
-              )!.withValues(alpha: 0.24)
+                0.78,
+              )!.withValues(alpha: 0.9)
             : Color.lerp(
                 palette.bgSurface,
                 accent,
                 0.10,
               )!.withValues(alpha: 0.72);
         final selectedColor = onMap
-            ? Color.lerp(accent, Colors.white, 0.35)!
+            ? const Color(0xFFFFDF90)
             : accent;
         final unselectedColor = onMap
             ? Colors.white.withValues(alpha: 0.86)
@@ -82,14 +82,17 @@ class ThemedBottomNavBar extends StatelessWidget {
 
         return ClipRect(
           child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            filter: ui.ImageFilter.blur(
+              sigmaX: onMap ? 4 : 18,
+              sigmaY: onMap ? 4 : 18,
+            ),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: bgColor,
                 border: Border(
                   top: BorderSide(
                     color: onMap
-                        ? accent.withValues(alpha: 0.38)
+                        ? const Color(0xC6FFDB88)
                         : palette.borderSubtle,
                     width: 0.9,
                   ),
@@ -101,7 +104,9 @@ class ThemedBottomNavBar extends StatelessWidget {
                 height: 66,
                 elevation: 0,
                 backgroundColor: Colors.transparent,
-                indicatorColor: accent.withValues(alpha: onMap ? 0.36 : 0.22),
+                indicatorColor: onMap
+                    ? const Color(0xFF385569)
+                    : accent.withValues(alpha: 0.22),
                 surfaceTintColor: Colors.transparent,
                 labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
                 labelTextStyle: WidgetStateProperty.resolveWith(

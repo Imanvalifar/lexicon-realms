@@ -52,6 +52,14 @@ else:      repetitions += 1
 
 ## Game Modes & Content
 
+### Illustrated campaign map
+
+Each of the 22 islands combines three of the 24 landscape panels in `assets/images/shared/maps/`. The order in `MapArtStyle.landmarks` runs from the boss down to the starting shore. The game draws one route for both the markers and the equipped hero. Tap the island name to return to the hero, or tap the hero to open the stage preview.
+
+The 480 × 960 WebP panels have an overlapping lower edge. Keep the middle clear for the trail and preserve the lower 150 pixels of transparency when replacing a panel. The six platform sprites cover locked, cleared and occupied stages in both worlds. Run `flutter test test/widget/map_scenery_test.dart test/widget/treasure_map_test.dart` after changing the route, art or camera.
+
+### Arcade games
+
 The campaign mixes three Flutter playfields with three Flame worlds.
 
 | Game | How to play |
