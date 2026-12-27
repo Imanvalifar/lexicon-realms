@@ -16,8 +16,8 @@ extension GameModeVisuals on GameMode {
         return GameSvgAssets.gemBlue;
       case GameMode.bossBattle:
         return GameSvgAssets.gemOrange;
-      case GameMode.skyHop:
-        return GameSvgAssets.cloud1;
+      case GameMode.prismPutt:
+        return GameSvgAssets.gemGreen;
       case GameMode.treasureQuest:
         return GameSvgAssets.crateMystery;
     }
@@ -33,8 +33,8 @@ extension GameModeVisuals on GameMode {
         return Icons.view_week_rounded;
       case GameMode.bossBattle:
         return Icons.bolt_rounded;
-      case GameMode.skyHop:
-        return Icons.air_rounded;
+      case GameMode.prismPutt:
+        return Icons.golf_course_rounded;
       case GameMode.treasureQuest:
         return Icons.inventory_2_rounded;
     }
@@ -50,8 +50,8 @@ extension GameModeVisuals on GameMode {
         return AppColors.accent;
       case GameMode.bossBattle:
         return AppColors.danger;
-      case GameMode.skyHop:
-        return const Color(0xFFEC4899);
+      case GameMode.prismPutt:
+        return const Color(0xFF48DCCE);
       case GameMode.treasureQuest:
         return const Color(0xFFF97316);
     }

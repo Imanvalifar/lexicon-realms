@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
@@ -61,7 +62,22 @@ class QuickPracticeRow extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SvgAsset(mode.svgAsset, width: 34, height: 34),
+                          if (mode == GameMode.prismPutt)
+                            SizedBox.square(
+                              dimension: 34,
+                              child: ClipRect(
+                                child: OverflowBox(
+                                  alignment: palette.mode.isChildren
+                                      ? Alignment.bottomCenter : Alignment.topCenter,
+                                  minWidth: 102, maxWidth: 102,
+                                  minHeight: 68, maxHeight: 68,
+                                  child: Image.asset(GameSvgAssets.prismAtlas,
+                                      excludeFromSemantics: true),
+                                ),
+                              ),
+                            )
+                          else
+                            SvgAsset(mode.svgAsset, width: 34, height: 34),
                           const SizedBox(height: 6),
                           Text(
                             context.l10n.modeLabel(mode),

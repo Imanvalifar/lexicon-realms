@@ -57,7 +57,7 @@ The campaign mixes three Flutter playfields with three Flame worlds.
 | Game | How to play |
 | --- | --- |
 | **Orchard Rush** | Pick the matching fruit by swiping or tapping. Collect a star first for 40 bonus points. Kids get a second try. |
-| **Sky Hop** | Pop the matching balloon in the gold band for 30 extra points. Kids get slower flights and a wider window. |
+| **Prism Putt** | Aim a marble at the word pocket. Bank shots earn 30 extra points and a star earns 20. Kids get a full preview, wider pockets and a second try. |
 | **Treasure Quest** | Lead your character through gems to the matching chest. Backtrack to undo, or tap a chest directly. Adults navigate rocks. |
 | **Spell Forge** | Tap, trace or type a word. Finish without hints or undo for 35 extra points. |
 | **Rune Bridge** | Tap or trace words to build a sentence. A clean crossing earns 35 extra points. Kids get a cue after a slip. |
@@ -196,6 +196,8 @@ flutter build appbundle --release
 # Windows desktop
 flutter build windows
 ```
+
+**Prism Putt controls** — Drag toward a pocket and release. Return to the ball to cancel. A missed shot resets without costing a heart. Tap a label or use keys 1–4 to line up an assisted shot, then use Roll or Enter. Arrow keys fine-tune manual aim. Assisted shots and hints earn base points only.
 
 **Phone controls** support portrait and landscape. In Orchard Rush, use the slow-motion button to give the fruit a longer flight. Reduced motion keeps the targets still. On a keyboard, keys 1–4 select fruit in reading order from the left.
 

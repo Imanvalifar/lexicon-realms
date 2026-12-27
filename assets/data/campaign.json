@@ -244,7 +244,7 @@
       "mapId": "wildpaw_isle",
       "index": 3,
       "title": "Mossy Burrow",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -282,7 +282,7 @@
       "mapId": "wildpaw_isle",
       "index": 5,
       "title": "Honey Hollow",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -473,7 +473,7 @@
       "mapId": "feast_harbor",
       "index": 5,
       "title": "Spice Mill",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -552,7 +552,7 @@
       "mapId": "feast_harbor",
       "index": 9,
       "title": "Citrus Grove",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2"
@@ -649,7 +649,7 @@
       "mapId": "emerald_wilds",
       "index": 4,
       "title": "Willow Brook",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2"
@@ -748,7 +748,7 @@
       "mapId": "emerald_wilds",
       "index": 9,
       "title": "Stargazer Hill",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2"
@@ -788,7 +788,7 @@
       "mapId": "prism_reef",
       "index": 1,
       "title": "Painted Shoals",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -845,7 +845,7 @@
       "mapId": "prism_reef",
       "index": 4,
       "title": "Amber Cove",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2"
       ],
@@ -921,7 +921,7 @@
       "mapId": "prism_reef",
       "index": 8,
       "title": "Sunset Dunes",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2",
@@ -1058,7 +1058,7 @@
       "mapId": "hearthstone_village",
       "index": 5,
       "title": "Wellside Lane",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1096,7 +1096,7 @@
       "mapId": "hearthstone_village",
       "index": 7,
       "title": "Lantern Bridge",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1210,7 +1210,7 @@
       "mapId": "tailors_cove",
       "index": 3,
       "title": "Satin Shop",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1248,7 +1248,7 @@
       "mapId": "tailors_cove",
       "index": 5,
       "title": "Loom House",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1400,7 +1400,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 3,
       "title": "Garden Gate",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1476,7 +1476,7 @@
       "mapId": "cobble_cottage_isle",
       "index": 7,
       "title": "Bookshelf Lane",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1571,7 +1571,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 2,
       "title": "Compass Crossing",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1"
       ],
@@ -1648,7 +1648,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 6,
       "title": "Trade Winds Point",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2"
@@ -1708,7 +1708,7 @@
       "mapId": "wayfarers_archipelago",
       "index": 9,
       "title": "Horizon Cape",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2"
@@ -1890,7 +1890,7 @@
       "mapId": "clockwork_quay",
       "index": 8,
       "title": "Tram Turn",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A1",
         "A2",
@@ -1954,7 +1954,7 @@
       "mapId": "apothecary_atoll",
       "index": 1,
       "title": "Calmwater Cove",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2"
       ],
@@ -2011,7 +2011,7 @@
       "mapId": "apothecary_atoll",
       "index": 4,
       "title": "Willow Shade",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2"
       ],
@@ -2068,7 +2068,7 @@
       "mapId": "apothecary_atoll",
       "index": 7,
       "title": "Lavender Field",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2"
       ],
@@ -2220,7 +2220,7 @@
       "mapId": "artisans_dockyard",
       "index": 5,
       "title": "Shipwright Pier",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2"
       ],
@@ -2334,7 +2334,7 @@
       "mapId": "scholars_spire",
       "index": 1,
       "title": "Library Landing",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2",
         "B1"
@@ -2374,7 +2374,7 @@
       "mapId": "scholars_spire",
       "index": 3,
       "title": "Quill Square",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2",
         "B1"
@@ -2498,7 +2498,7 @@
       "mapId": "scholars_spire",
       "index": 9,
       "title": "Sundial Lawn",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "A2",
         "B1",
@@ -2600,7 +2600,7 @@
       "mapId": "merchant_guild_isle",
       "index": 4,
       "title": "Silk Road Quay",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2700,7 +2700,7 @@
       "mapId": "merchant_guild_isle",
       "index": 9,
       "title": "Crown Auction",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2759,7 +2759,7 @@
       "mapId": "parley_point",
       "index": 2,
       "title": "Echoing Cliffs",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1"
       ],
@@ -2836,7 +2836,7 @@
       "mapId": "parley_point",
       "index": 6,
       "title": "Mirror Beacon",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2876,7 +2876,7 @@
       "mapId": "parley_point",
       "index": 8,
       "title": "Horn Cliff",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -2955,7 +2955,7 @@
       "mapId": "summit_of_trials",
       "index": 2,
       "title": "The Climbing Rungs",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1"
       ],
@@ -3132,7 +3132,7 @@
       "mapId": "crown_of_honor",
       "index": 1,
       "title": "Oathkeeper Gate",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1"
       ],
@@ -3189,7 +3189,7 @@
       "mapId": "crown_of_honor",
       "index": 4,
       "title": "Squire's Yard",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3247,7 +3247,7 @@
       "mapId": "crown_of_honor",
       "index": 7,
       "title": "Falcon Mews",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3326,7 +3326,7 @@
       "mapId": "isle_of_riddles",
       "index": 1,
       "title": "Question Mark Bay",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1"
       ],
@@ -3364,7 +3364,7 @@
       "mapId": "isle_of_riddles",
       "index": 3,
       "title": "Puzzle Gate",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1"
       ],
@@ -3482,7 +3482,7 @@
       "mapId": "isle_of_riddles",
       "index": 9,
       "title": "Logic Spire",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3579,7 +3579,7 @@
       "mapId": "astral_observatory",
       "index": 4,
       "title": "Lunar Steps",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B2"
       ],
@@ -3674,7 +3674,7 @@
       "mapId": "astral_observatory",
       "index": 9,
       "title": "Galaxy Gate",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B2"
       ],
@@ -3712,7 +3712,7 @@
       "mapId": "frostbound_fjord",
       "index": 1,
       "title": "Bluewater Landing",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3844,7 +3844,7 @@
       "mapId": "frostbound_fjord",
       "index": 7,
       "title": "Glacier Steps",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -3888,7 +3888,7 @@
       "mapId": "frostbound_fjord",
       "index": 9,
       "title": "Winter Gate",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4020,7 +4020,7 @@
       "mapId": "hourglass_sands",
       "index": 5,
       "title": "Sunken Forum",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4196,7 +4196,7 @@
       "mapId": "wyrmfire_forge",
       "index": 3,
       "title": "Copperworks",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4284,7 +4284,7 @@
       "mapId": "wyrmfire_forge",
       "index": 7,
       "title": "The Bellows",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4328,7 +4328,7 @@
       "mapId": "wyrmfire_forge",
       "index": 9,
       "title": "Anvil Spire",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"
@@ -4460,7 +4460,7 @@
       "mapId": "celestial_archive",
       "index": 5,
       "title": "Feather Bridge",
-      "mode": "skyHop",
+      "mode": "prismPutt",
       "cefrLevels": [
         "B1",
         "B2"

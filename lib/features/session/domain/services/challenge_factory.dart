@@ -21,7 +21,7 @@ class ChallengeFactory {
               GameMode.spellForge: SpellForgeStrategy(),
               GameMode.runeBridge: RuneBridgeStrategy(),
               GameMode.bossBattle: BossBattleStrategy(),
-              GameMode.skyHop: WordChoiceStrategy(),
+              GameMode.prismPutt: WordChoiceStrategy(),
               GameMode.treasureQuest: WordChoiceStrategy(),
             };
 

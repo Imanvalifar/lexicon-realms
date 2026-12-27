@@ -20,6 +20,8 @@ void main() {
       expect(en.rankTitle(25), 'Grand Linguist');
       expect(fa.rankTitle(25), 'استاد بزرگ زبان');
 
+      expect(en.modeLabel(GameMode.prismPutt), 'Prism Putt');
+      expect(fa.modeLabel(GameMode.prismPutt), 'گلف منشوری');
       expect(en.modeLabel(GameMode.orchardRush), 'Orchard Rush');
       expect(fa.modeLabel(GameMode.orchardRush), 'باغ واژه‌ها');
       expect(en.modeInstruction(GameMode.runeBridge), contains('trace words'));
