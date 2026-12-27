@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';

@@ -307,6 +307,9 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     return ColoredBox(
       color: theme.seaDeep,
       child: Stack(
+        // The scroll surface must fill the shell even when only the compact
+        // header participates in the Stack's non-positioned layout.
+        fit: StackFit.expand,
         children: [
           Positioned.fill(
             child: LayoutBuilder(

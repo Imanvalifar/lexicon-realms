@@ -248,6 +248,8 @@ void main() {
       matching: find.byType(SingleChildScrollView),
     ));
     final before = tester.getCenter(hero);
+    expect(before.dy, inInclusiveRange(400, 600));
+    expect(tester.getSize(find.byType(TreasureMapTab)), const Size(430, 900));
     scroll.controller!.jumpTo(0);
     await tester.pump();
     await tester.tap(find.text('Wildpaw Isle'));
