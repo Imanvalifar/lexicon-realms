@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'map_theme.dart';
@@ -35,7 +36,7 @@ extension MapScenery on MapArtStyle {
 
 abstract final class MapAssets {
   static const folder = 'assets/images/shared/maps';
-  static String terrain(String name) => '$folder/$name.webp';
+  static String terrain(String name) => '$folder/$name.avif';
 
   static String marker({
     required bool children,
@@ -60,10 +61,11 @@ class IllustratedTerrain extends StatelessWidget {
   Widget build(BuildContext context) {
     final panels = theme.style.landmarks;
     final step = size.height / panels.length;
-    final height = step * 960 / 810;
+    final height = step * 1024 / 864;
     // Keep landmarks at the sides in proportion. On wide screens only
-    // expand the quiet ground at the center of the original 480×960 art.
-    final width = math.max(480.0, size.width * 960 / height);
+    // expand the quiet ground at the center of the original 492×1024 art.
+    final naturalWidth = size.width * 1024 / height;
+    final width = math.max(492.0, naturalWidth);
     return ColoredBox(
       color: theme.land,
       child: Stack(
@@ -75,17 +77,17 @@ class IllustratedTerrain extends StatelessWidget {
               right: 0,
               height: height,
               child: FittedBox(
-                fit: BoxFit.fill,
+                fit: BoxFit.cover,
+                clipBehavior: Clip.hardEdge,
                 child: SizedBox(
                   width: width,
-                  height: 960,
-                  child: Image.asset(
-                    MapAssets.terrain(panels[i]),
-                    scale: 1,
+                  height: 1024,
+                  child: Image(
+                    image: AvifAsset(MapAssets.terrain(panels[i])),
                     excludeFromSemantics: true,
                     fit: BoxFit.fill,
-                    centerSlice: width > 480
-                        ? const Rect.fromLTRB(184, 200, 296, 760)
+                    centerSlice: width > 492
+                        ? const Rect.fromLTRB(190, 200, 302, 824)
                         : null,
                     filterQuality: FilterQuality.low,
                   ),

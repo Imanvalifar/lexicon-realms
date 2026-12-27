@@ -97,6 +97,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.4.1"
+  avif_native:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: bb97b27fd9d74c41b45175d57d2b3752787d7698
+      resolved-ref: bb97b27fd9d74c41b45175d57d2b3752787d7698
+      url: "https://github.com/Zhangw1998/avif_native.git"
+    source: git
+    version: "0.2.0"
   bloc:
     dependency: transitive
     description:

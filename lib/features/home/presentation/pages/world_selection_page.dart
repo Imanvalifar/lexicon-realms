@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
@@ -230,7 +231,7 @@ class _WorldCard extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: gradient,
             image: DecorationImage(
-              image: AssetImage(RealmArt.path(
+              image: AvifAsset(RealmArt.path(
                 mode.isChildren ? 'wildpaw_isle' : 'scholars_spire',
                 children: mode.isChildren,
               )),

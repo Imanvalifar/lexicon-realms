@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/stage_marker.dart';
@@ -18,6 +19,10 @@ void main() {
     }
     expect(routes, hasLength(22));
     expect(paths, hasLength(24));
+    for (final path in paths) {
+      expect(path, endsWith('.avif'));
+      expect(String.fromCharCodes(File(path).readAsBytesSync(), 4, 12), 'ftypavif');
+    }
     for (final children in [false, true]) {
       for (final occupied in [false, true]) {
         for (final completed in [false, true]) {
@@ -78,7 +83,7 @@ void main() {
     final context = tester.element(find.byType(SizedBox));
     await tester.runAsync(() async {
       for (final name in theme.style.landmarks) {
-        await precacheImage(ExactAssetImage(MapAssets.terrain(name)), context);
+        await precacheImage(AvifAsset(MapAssets.terrain(name)), context);
       }
     });
     await tester.pumpWidget(

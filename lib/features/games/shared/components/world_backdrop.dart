@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
-import 'package:flutter/services.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,19 +40,13 @@ class WorldBackdrop extends Component {
 
   Future<void> _loadScene() async {
     try {
-      final data = await rootBundle.load(RealmArt.path(stageId, children: worldMode.isChildren));
-      final codec = await ui.instantiateImageCodec(
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-      );
-      try {
-        final image = (await codec.getNextFrame()).image;
-        if (_removed) {
-          image.dispose();
-        } else {
-          _scene = image;
-        }
-      } finally {
-        codec.dispose();
+      final image = await AvifAsset(
+        RealmArt.path(stageId, children: worldMode.isChildren),
+      ).decodeImage();
+      if (_removed) {
+        image.dispose();
+      } else {
+        _scene = image;
       }
     } catch (error) {
       debugPrint('Using procedural background for $stageId: $error');
