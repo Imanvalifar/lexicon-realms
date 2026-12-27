@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
@@ -4373,6 +4379,12 @@ abstract class AppLocalizations {
   /// **'Reset password'**
   String get authResetTitle;
 
+  /// No description provided for @authIdentifierLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get authIdentifierLabel;
+
   /// No description provided for @authEmailLabel.
   ///
   /// In en, this message translates to:
@@ -4384,6 +4396,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password'**
   String get authPasswordLabel;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters.'**
+  String get authPasswordHint;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authUseCodeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a one-time code instead'**
+  String get authUseCodeInstead;
+
+  /// No description provided for @authUsePasswordInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use password instead'**
+  String get authUsePasswordInstead;
+
+  /// No description provided for @authPasswordMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordMethod;
+
+  /// No description provided for @authOtpMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time code'**
+  String get authOtpMethod;
+
+  /// No description provided for @authOtpSignInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a 6-digit code to your email or phone so you can sign in without a password.'**
+  String get authOtpSignInHint;
+
+  /// No description provided for @authOtpSignUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a 6-digit code to your email or phone to create your account.'**
+  String get authOtpSignUpHint;
+
+  /// No description provided for @authSubmitSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get authSubmitSendCode;
 
   /// No description provided for @authNewPasswordLabel.
   ///
@@ -4436,7 +4508,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorEmailRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email address'**
+  /// **'Enter your email or phone number'**
   String get authErrorEmailRequired;
 
   /// No description provided for @authErrorEmailInvalid.
@@ -4444,6 +4516,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid email address'**
   String get authErrorEmailInvalid;
+
+  /// No description provided for @authErrorInvalidIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email or Iranian phone number (09xxxxxxxxx)'**
+  String get authErrorInvalidIdentifier;
+
+  /// No description provided for @authErrorAccountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found for this email or phone. Create an account first.'**
+  String get authErrorAccountNotFound;
+
+  /// No description provided for @authErrorOtpNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send the SMS. Please wait a moment and try again.'**
+  String get authErrorOtpNotSent;
+
+  /// No description provided for @authCreateAccountSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account & send code'**
+  String get authCreateAccountSendCode;
 
   /// No description provided for @authErrorPasswordRequired.
   ///
@@ -4460,7 +4556,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Email or password is incorrect'**
+  /// **'Email/phone or password is incorrect'**
   String get authErrorInvalidCredentials;
 
   /// No description provided for @authErrorEmailNotConfirmed.
@@ -4469,10 +4565,16 @@ abstract class AppLocalizations {
   /// **'Your email isn\'t confirmed yet'**
   String get authErrorEmailNotConfirmed;
 
+  /// No description provided for @authErrorPhoneNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number isn\'t confirmed yet'**
+  String get authErrorPhoneNotConfirmed;
+
   /// No description provided for @authErrorEmailInUse.
   ///
   /// In en, this message translates to:
-  /// **'An account with this email already exists'**
+  /// **'An account with this email or phone already exists'**
   String get authErrorEmailInUse;
 
   /// No description provided for @authErrorWeakPassword.
@@ -4514,14 +4616,14 @@ abstract class AppLocalizations {
   /// No description provided for @authVerifyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Confirm your email'**
+  /// **'Confirm your code'**
   String get authVerifyTitle;
 
   /// No description provided for @authVerifyHint.
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {email}. Enter it below to confirm your account.'**
-  String authVerifyHint(String email);
+  /// **'We sent a 6-digit code to {identifier}. Enter it below to continue.'**
+  String authVerifyHint(String identifier);
 
   /// No description provided for @authCodeLabel.
   ///
@@ -4532,13 +4634,13 @@ abstract class AppLocalizations {
   /// No description provided for @authSubmitVerify.
   ///
   /// In en, this message translates to:
-  /// **'Verify email'**
+  /// **'Verify code'**
   String get authSubmitVerify;
 
   /// No description provided for @authResendEmail.
   ///
   /// In en, this message translates to:
-  /// **'Resend confirmation email'**
+  /// **'Resend code'**
   String get authResendEmail;
 
   /// No description provided for @authResendIn.
@@ -4586,14 +4688,20 @@ abstract class AppLocalizations {
   /// No description provided for @cloudSignUpConfirmNotice.
   ///
   /// In en, this message translates to:
-  /// **'Check your email and enter the 6-digit code to activate your account.'**
+  /// **'We sent a confirmation code to your email or phone. Enter it below to activate your account.'**
   String get cloudSignUpConfirmNotice;
 
   /// No description provided for @cloudConfirmationResentNotice.
   ///
   /// In en, this message translates to:
-  /// **'Confirmation email sent. Check your inbox for the new code.'**
+  /// **'Confirmation code sent. Check your inbox or messages.'**
   String get cloudConfirmationResentNotice;
+
+  /// No description provided for @cloudOtpSentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent. Enter it below to continue.'**
+  String get cloudOtpSentNotice;
 
   /// No description provided for @cloudPasswordResetNotice.
   ///

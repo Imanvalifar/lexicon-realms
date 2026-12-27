@@ -8,6 +8,7 @@ import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
 import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_client.dart';
 import 'package:lexicon_realms/features/cloud/data/services/token_store.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
@@ -131,6 +132,7 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   Result<AuthOutcome>? signUpResult;
   Result<CloudSession>? signInResult;
   Result<CloudSession>? verifyResult;
+  Result<void>? sendOtpResult;
   Result<void>? resendResult;
   Result<void>? resetResult;
   Result<void>? changePasswordResult;
@@ -164,10 +166,10 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
 
   @override
   Future<Result<AuthOutcome>> signUp({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
-    calls.add('signUp:$email');
+    calls.add('signUp:${identifier.value}');
     final result = signUpResult;
     if (result == null) {
       return const ErrorResult(CloudAuthFailure('No signup configured'));
@@ -180,10 +182,10 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
 
   @override
   Future<Result<CloudSession>> signIn({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
-    calls.add('signIn:$email');
+    calls.add('signIn:${identifier.value}');
     final result = signInResult;
     if (result == null) {
       return const ErrorResult(CloudAuthFailure('No signin configured'));
@@ -195,11 +197,20 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   }
 
   @override
-  Future<Result<CloudSession>> verifyEmail({
-    required String email,
+  Future<Result<void>> sendOtp({
+    required AuthIdentifier identifier,
+    required bool createUser,
+  }) async {
+    calls.add('sendOtp:${identifier.value}:$createUser');
+    return sendOtpResult ?? const Success(null);
+  }
+
+  @override
+  Future<Result<CloudSession>> verifyOtp({
+    required AuthIdentifier identifier,
     required String code,
   }) async {
-    calls.add('verify:$email:$code');
+    calls.add('verify:${identifier.value}:$code');
     final result = verifyResult;
     if (result == null) {
       return const ErrorResult(CloudAuthFailure('No verification configured'));
@@ -211,8 +222,8 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   }
 
   @override
-  Future<Result<void>> resendConfirmation(String email) async {
-    calls.add('resend:$email');
+  Future<Result<void>> resendConfirmation(AuthIdentifier identifier) async {
+    calls.add('resend:${identifier.value}');
     return resendResult ?? const Success(null);
   }
 
@@ -329,6 +340,8 @@ class FakeArianetServer {
   final Map<String, String> passwords = {};
   final Map<String, String> emailToId = {};
   final Map<String, String> idToEmail = {};
+  final Map<String, String> phoneToId = {};
+  final Map<String, String> idToPhone = {};
   final Map<String, String> phones = {};
   final Map<String, String> newPhones = {};
   final Map<String, String> accessTokens = {};
@@ -338,7 +351,9 @@ class FakeArianetServer {
   final List<String> requests = [];
   bool autoConfirmSignup = true;
   final Set<String> confirmedEmails = {};
+  final Set<String> confirmedPhones = {};
   final Map<String, String> emailCodes = {};
+  final Map<String, String> phoneCodes = {};
   String nextEmailCode = '123456';
   int resendRateLimitSeconds = 0;
   bool offline = false;
@@ -411,6 +426,9 @@ class FakeArianetServer {
     if (path == '/auth/v1/recover' && request.method == 'POST') {
       return _json(200, {});
     }
+    if (path == '/auth/v1/otp' && request.method == 'POST') {
+      return _sendOtp(request);
+    }
     if (path == '/auth/v1/verify' && request.method == 'POST') {
       return _verifyEmail(request);
     }
@@ -467,9 +485,12 @@ class FakeArianetServer {
 
   http.Response _signUp(http.Request request) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
-    final email = body['email'] as String;
+    final isPhone = body['phone'] is String;
+    final identifier =
+        isPhone ? body['phone'] as String : body['email'] as String;
     final password = body['password'] as String;
-    if (passwords.containsKey(email)) {
+    final registry = isPhone ? phoneToId : emailToId;
+    if (registry.containsKey(identifier)) {
       return _json(422, {
         'error_code': 'user_already_exists',
         'msg': 'User already registered',
@@ -479,20 +500,79 @@ class FakeArianetServer {
       return _json(422, {'error_code': 'weak_password', 'msg': 'Weak password'});
     }
     final id = _newId('user');
-    passwords[email] = password;
-    emailToId[email] = id;
-    idToEmail[id] = email;
-    if (!autoConfirmSignup) {
-      emailCodes[email] = nextEmailCode;
-      return _json(200, {'id': id, 'email': email, 'role': 'authenticated'});
+    passwords[identifier] = password;
+    registry[identifier] = id;
+    if (isPhone) {
+      idToPhone[id] = identifier;
+      idToEmail[id] = '';
+    } else {
+      idToEmail[id] = identifier;
     }
-    confirmedEmails.add(email);
-    return _json(200, _sessionJson(id, email));
+    if (!autoConfirmSignup) {
+      if (isPhone) {
+        phoneCodes[identifier] = nextEmailCode;
+      } else {
+        emailCodes[identifier] = nextEmailCode;
+      }
+      return _json(200, {
+        'id': id,
+        if (isPhone) 'phone': identifier else 'email': identifier,
+        'role': 'authenticated',
+      });
+    }
+    if (isPhone) {
+      confirmedPhones.add(identifier);
+    } else {
+      confirmedEmails.add(identifier);
+    }
+    return _json(200, _sessionJson(id, isPhone ? '' : identifier, isPhone ? identifier : ''));
+  }
+
+  http.Response _sendOtp(http.Request request) {
+    final body = jsonDecode(request.body) as Map<String, dynamic>;
+    final isPhone = body['phone'] is String;
+    final identifier =
+        isPhone ? body['phone'] as String : body['email'] as String;
+    final createUser = body['create_user'] != false;
+    final registry = isPhone ? phoneToId : emailToId;
+    if (!registry.containsKey(identifier)) {
+      if (!createUser) {
+        return _json(200, {
+          'message_id': '',
+          'channel': isPhone ? 'sms' : 'email',
+          if (isPhone) 'phone': identifier else 'email': identifier,
+        });
+      }
+      final id = _newId('user');
+      registry[identifier] = id;
+      passwords[identifier] = '';
+      if (isPhone) {
+        idToPhone[id] = identifier;
+        idToEmail[id] = '';
+      } else {
+        idToEmail[id] = identifier;
+      }
+    }
+    if (isPhone) {
+      phoneCodes[identifier] = nextEmailCode;
+    } else {
+      emailCodes[identifier] = nextEmailCode;
+    }
+    final now = DateTime.now().toUtc();
+    return _json(200, {
+      'message_id': isPhone ? 'msg-$identifier' : '',
+      'channel': isPhone ? 'sms' : 'email',
+      if (isPhone) 'phone': identifier else 'email': identifier,
+      'sent_at': now.toIso8601String(),
+      'expires_at': now.add(const Duration(minutes: 5)).toIso8601String(),
+      'expires_in': 300,
+    });
   }
 
   http.Response _verifyEmail(http.Request request) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
-    if (body['type'] == 'phone_change' && body['phone'] is String) {
+    final type = body['type'];
+    if (type == 'phone_change' && body['phone'] is String) {
       final phone = body['phone'] as String;
       String? email;
       for (final entry in newPhones.entries) {
@@ -511,7 +591,20 @@ class FakeArianetServer {
       phones[email!] = pending;
       return _json(200, _sessionJson(emailToId[email]!, email));
     }
-    if (body['type'] != 'email' || body['email'] is! String) {
+    if (type == 'sms' && body['phone'] is String) {
+      final phone = body['phone'] as String;
+      final expected = phoneCodes[phone];
+      if (expected == null || body['token'] != expected) {
+        return _json(403, {
+          'error_code': 'otp_expired',
+          'msg': 'Token has expired or is invalid',
+        });
+      }
+      phoneCodes.remove(phone);
+      confirmedPhones.add(phone);
+      return _json(200, _sessionJson(phoneToId[phone]!, '', phone));
+    }
+    if (type != 'email' || body['email'] is! String) {
       return _json(400, {
         'error_code': 'validation_failed',
         'msg': 'Invalid verification request',
@@ -532,7 +625,10 @@ class FakeArianetServer {
 
   http.Response _resendConfirmation(http.Request request) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
-    if (body['type'] != 'signup' || body['email'] is! String) {
+    final type = body['type'];
+    final isPhone = type == 'sms' && body['phone'] is String;
+    final isEmail = type == 'signup' && body['email'] is String;
+    if (!isPhone && !isEmail) {
       return _json(400, {
         'error_code': 'validation_failed',
         'msg': 'Invalid resend request',
@@ -545,13 +641,19 @@ class FakeArianetServer {
             'For security purposes, you can only request this after $resendRateLimitSeconds seconds.',
       });
     }
-    final email = body['email'] as String;
-    if (emailToId.containsKey(email)) emailCodes[email] = nextEmailCode;
+    final identifier = isPhone
+        ? body['phone'] as String
+        : body['email'] as String;
+    if (isPhone && phoneToId.containsKey(identifier)) {
+      phoneCodes[identifier] = nextEmailCode;
+    } else if (isEmail && emailToId.containsKey(identifier)) {
+      emailCodes[identifier] = nextEmailCode;
+    }
     final now = DateTime.now().toUtc();
     return _json(200, {
-      'message_id': '',
-      'channel': 'email',
-      'email': email,
+      'message_id': isPhone ? 'msg-$identifier' : '',
+      'channel': isPhone ? 'sms' : 'email',
+      if (isPhone) 'phone': identifier else 'email': identifier,
       'sent_at': now.toIso8601String(),
       'expires_at': now.add(const Duration(minutes: 5)).toIso8601String(),
       'expires_in': 300,
@@ -560,21 +662,27 @@ class FakeArianetServer {
 
   http.Response _passwordGrant(http.Request request) {
     final body = jsonDecode(request.body) as Map<String, dynamic>;
-    final email = body['email'] as String;
+    final isPhone = body['phone'] is String;
+    final identifier =
+        isPhone ? body['phone'] as String : body['email'] as String;
     final password = body['password'] as String;
-    if (passwords[email] != password) {
+    if (passwords[identifier] != password) {
       return _json(400, {
         'error_code': 'invalid_credentials',
         'msg': 'Invalid login credentials',
       });
     }
-    if (!confirmedEmails.contains(email)) {
+    final confirmed = isPhone
+        ? confirmedPhones.contains(identifier)
+        : confirmedEmails.contains(identifier);
+    if (!confirmed) {
       return _json(400, {
-        'error_code': 'email_not_confirmed',
-        'msg': 'Email not confirmed',
+        'error_code': isPhone ? 'phone_not_confirmed' : 'email_not_confirmed',
+        'msg': isPhone ? 'Phone not confirmed' : 'Email not confirmed',
       });
     }
-    return _json(200, _sessionJson(emailToId[email]!, email));
+    final id = isPhone ? phoneToId[identifier]! : emailToId[identifier]!;
+    return _json(200, _sessionJson(id, isPhone ? '' : identifier, isPhone ? identifier : ''));
   }
 
   http.Response _refresh(http.Request request) {
@@ -587,7 +695,11 @@ class FakeArianetServer {
         'msg': 'Invalid refresh token',
       });
     }
-    return _json(200, _sessionJson(userId, idToEmail[userId]!));
+    return _json(200, _sessionJson(
+      userId,
+      idToEmail[userId] ?? '',
+      idToPhone[userId] ?? '',
+    ));
   }
 
   http.Response _changePassword(http.Request request) {
@@ -610,7 +722,11 @@ class FakeArianetServer {
     return _json(200, {'id': userId, 'email': email, 'phone': phones[email] ?? ''});
   }
 
-  Map<String, dynamic> _sessionJson(String userId, String email) {
+  Map<String, dynamic> _sessionJson(
+    String userId,
+    String email, [
+    String phone = '',
+  ]) {
     _sequence++;
     final access = 'access-$userId-$_sequence';
     final refresh = 'refresh-$userId-$_sequence';
@@ -627,7 +743,7 @@ class FakeArianetServer {
         'id': userId,
         'email': email,
         'role': 'authenticated',
-        'phone': phones[email] ?? '',
+        'phone': phones[email] ?? phone,
       },
     };
   }

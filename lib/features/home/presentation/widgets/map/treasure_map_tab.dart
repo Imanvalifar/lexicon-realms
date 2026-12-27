@@ -6,10 +6,11 @@ import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
-import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -497,11 +498,13 @@ class _MapHud extends StatelessWidget {
             color: Colors.transparent,
             child: IconButton(
               tooltip: l10n.settings,
-              onPressed: () => showAppSettingsDialog(context),
+              onPressed: () => openAppSettingsDrawer(context),
               icon: const Icon(Icons.settings_rounded, size: 22, color: Colors.white),
             ),
           ),
         ),
+        const SizedBox(width: 6),
+        const ProfileAvatarButton(size: 36),
       ],
     );
     return Padding(

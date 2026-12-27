@@ -2,6 +2,7 @@ import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_client.dart';
 import 'package:lexicon_realms/features/cloud/data/services/token_store.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 
@@ -65,11 +66,14 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
 
   @override
   Future<Result<AuthOutcome>> signUp({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
     try {
-      final outcome = await _api.signUp(email: email, password: password);
+      final outcome = await _api.signUp(
+        identifier: identifier,
+        password: password,
+      );
       final session = outcome.session;
       if (session != null) await _persist(session);
       return Success(outcome);
@@ -82,11 +86,14 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
 
   @override
   Future<Result<CloudSession>> signIn({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
     try {
-      final session = await _api.signIn(email: email, password: password);
+      final session = await _api.signIn(
+        identifier: identifier,
+        password: password,
+      );
       await _persist(session);
       return Success(session);
     } on CloudApiException catch (e) {
@@ -97,25 +104,40 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
   }
 
   @override
-  Future<Result<CloudSession>> verifyEmail({
-    required String email,
+  Future<Result<void>> sendOtp({
+    required AuthIdentifier identifier,
+    required bool createUser,
+  }) async {
+    try {
+      await _api.sendOtp(identifier: identifier, createUser: createUser);
+      return const Success(null);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudNetworkFailure('Code request failed: $e'));
+    }
+  }
+
+  @override
+  Future<Result<CloudSession>> verifyOtp({
+    required AuthIdentifier identifier,
     required String code,
   }) async {
     try {
-      final session = await _api.verifyEmailCode(email: email, token: code);
+      final session = await _api.verifyOtp(identifier: identifier, code: code);
       await _persist(session);
       return Success(session);
     } on CloudApiException catch (e) {
       return ErrorResult(e.failure);
     } catch (e) {
-      return ErrorResult(CloudAuthFailure('Email verification failed: $e'));
+      return ErrorResult(CloudAuthFailure('Verification failed: $e'));
     }
   }
 
   @override
-  Future<Result<void>> resendConfirmation(String email) async {
+  Future<Result<void>> resendConfirmation(AuthIdentifier identifier) async {
     try {
-      await _api.resendConfirmation(email);
+      await _api.resendConfirmation(identifier);
       return const Success(null);
     } on CloudApiException catch (e) {
       return ErrorResult(e.failure);

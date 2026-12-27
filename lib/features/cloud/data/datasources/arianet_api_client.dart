@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/features/cloud/data/config/cloud_config.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 
 final class CloudApiException implements Exception {
@@ -34,27 +35,27 @@ final class ArianetApiClient {
   final Duration resumingRetryDelay;
 
   Future<AuthOutcome> signUp({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
     final response = await _send(
       'POST',
       '/auth/v1/signup',
       auth: true,
-      body: {'email': email, 'password': password},
+      body: {...identifier.payload, 'password': password},
     );
     if (_isOk(response)) {
       final json = _json(response);
       if (json['access_token'] is String) {
         return AuthOutcome(session: _sessionFromJson(json));
       }
-      return const AuthOutcome(needsEmailConfirmation: true);
+      return const AuthOutcome(needsConfirmation: true);
     }
     _throwFor(response, auth: true);
   }
 
   Future<CloudSession> signIn({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   }) async {
     final response = await _send(
@@ -62,21 +63,52 @@ final class ArianetApiClient {
       '/auth/v1/token',
       query: {'grant_type': 'password'},
       auth: true,
-      body: {'email': email, 'password': password},
+      body: {...identifier.payload, 'password': password},
     );
     if (_isOk(response)) return _sessionFromJson(_json(response));
     _throwFor(response, auth: true);
   }
 
-  Future<CloudSession> verifyEmailCode({
-    required String email,
-    required String token,
+  Future<void> sendOtp({
+    required AuthIdentifier identifier,
+    required bool createUser,
+  }) async {
+    final response = await _send(
+      'POST',
+      '/auth/v1/otp',
+      auth: true,
+      body: {...identifier.payload, 'create_user': createUser},
+    );
+    if (_isOk(response)) {
+      final messageId = _json(response)['message_id'];
+      if (identifier.isPhone && messageId is String && messageId.isEmpty) {
+        throw CloudApiException(
+          CloudAuthFailure(
+            createUser
+                ? 'SMS could not be sent. Please try again shortly.'
+                : 'No account found for this phone number',
+            code: createUser ? 'otp_not_sent' : 'account_not_found',
+          ),
+        );
+      }
+      return;
+    }
+    _throwFor(response, auth: true);
+  }
+
+  Future<CloudSession> verifyOtp({
+    required AuthIdentifier identifier,
+    required String code,
   }) async {
     final response = await _send(
       'POST',
       '/auth/v1/verify',
       auth: true,
-      body: {'type': 'email', 'email': email, 'token': token},
+      body: {
+        'type': identifier.verificationType,
+        ...identifier.payload,
+        'token': code,
+      },
     );
     if (_isOk(response)) return _sessionFromJson(_json(response));
     _throwFor(response, auth: true);
@@ -111,14 +143,25 @@ final class ArianetApiClient {
     _throwFor(response, auth: true);
   }
 
-  Future<void> resendConfirmation(String email) async {
+  Future<void> resendConfirmation(AuthIdentifier identifier) async {
     final response = await _send(
       'POST',
       '/auth/v1/resend',
       auth: true,
-      body: {'type': 'signup', 'email': email},
+      body: {'type': identifier.resendType, ...identifier.payload},
     );
-    if (_isOk(response)) return;
+    if (_isOk(response)) {
+      final messageId = _json(response)['message_id'];
+      if (identifier.isPhone && messageId is String && messageId.isEmpty) {
+        throw const CloudApiException(
+          CloudAuthFailure(
+            'No account found for this phone number',
+            code: 'account_not_found',
+          ),
+        );
+      }
+      return;
+    }
     _throwFor(response, auth: true);
   }
 

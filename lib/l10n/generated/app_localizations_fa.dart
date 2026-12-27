@@ -31,6 +31,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settings => 'تنظیمات';
 
   @override
+  String get profile => 'پروفایل';
+
+  @override
   String get retry => 'تلاش دوباره';
 
   @override
@@ -2302,10 +2305,45 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authResetTitle => 'بازیابی رمز عبور';
 
   @override
+  String get authIdentifierLabel => 'ایمیل یا شماره موبایل';
+
+  @override
   String get authEmailLabel => 'ایمیل';
 
   @override
   String get authPasswordLabel => 'رمز عبور';
+
+  @override
+  String get authPasswordHint => 'حداقل ۶ کاراکتر استفاده کنید.';
+
+  @override
+  String get authShowPassword => 'نمایش رمز عبور';
+
+  @override
+  String get authHidePassword => 'پنهان کردن رمز عبور';
+
+  @override
+  String get authUseCodeInstead => 'استفاده از کد یک‌بارمصرف';
+
+  @override
+  String get authUsePasswordInstead => 'استفاده از رمز عبور';
+
+  @override
+  String get authPasswordMethod => 'رمز عبور';
+
+  @override
+  String get authOtpMethod => 'کد یک‌بارمصرف';
+
+  @override
+  String get authOtpSignInHint =>
+      'کد ۶ رقمی به ایمیل یا موبایل شما ارسال می‌شود تا بدون رمز وارد شوید.';
+
+  @override
+  String get authOtpSignUpHint =>
+      'کد ۶ رقمی به ایمیل یا موبایل شما ارسال می‌شود تا حساب خود را بسازید.';
+
+  @override
+  String get authSubmitSendCode => 'ارسال کد';
 
   @override
   String get authNewPasswordLabel => 'رمز عبور جدید';
@@ -2333,10 +2371,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authSubmitReset => 'ارسال لینک بازیابی';
 
   @override
-  String get authErrorEmailRequired => 'ایمیل خود را وارد کنید';
+  String get authErrorEmailRequired => 'ایمیل یا شماره موبایل خود را وارد کنید';
 
   @override
   String get authErrorEmailInvalid => 'ایمیل معتبر وارد کنید';
+
+  @override
+  String get authErrorInvalidIdentifier =>
+      'ایمیل یا شماره موبایل ایران معتبر وارد کنید (۰۹xxxxxxxxx)';
+
+  @override
+  String get authErrorAccountNotFound =>
+      'حسابی با این ایمیل یا شماره یافت نشد. ابتدا حساب بسازید.';
+
+  @override
+  String get authErrorOtpNotSent =>
+      'ارسال پیامک ممکن نشد. کمی صبر کنید و دوباره تلاش کنید.';
+
+  @override
+  String get authCreateAccountSendCode => 'ساخت حساب و ارسال کد';
 
   @override
   String get authErrorPasswordRequired => 'رمز عبور را وارد کنید';
@@ -2345,13 +2398,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authErrorPasswordShort => 'رمز عبور باید حداقل ۶ کاراکتر باشد';
 
   @override
-  String get authErrorInvalidCredentials => 'ایمیل یا رمز عبور نادرست است';
+  String get authErrorInvalidCredentials =>
+      'ایمیل/موبایل یا رمز عبور نادرست است';
 
   @override
   String get authErrorEmailNotConfirmed => 'ایمیل شما هنوز تأیید نشده است';
 
   @override
-  String get authErrorEmailInUse => 'حسابی با این ایمیل از قبل وجود دارد';
+  String get authErrorPhoneNotConfirmed =>
+      'شماره موبایل شما هنوز تأیید نشده است';
+
+  @override
+  String get authErrorEmailInUse =>
+      'حسابی با این ایمیل یا موبایل از قبل وجود دارد';
 
   @override
   String get authErrorWeakPassword => 'رمز عبور خیلی ساده است';
@@ -2376,21 +2435,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authErrorGeneric => 'مشکلی پیش آمد. دوباره تلاش کنید.';
 
   @override
-  String get authVerifyTitle => 'تأیید ایمیل';
+  String get authVerifyTitle => 'تأیید کد';
 
   @override
-  String authVerifyHint(String email) {
-    return 'کد ۶ رقمی به $email ارسال شد. آن را برای تأیید حساب وارد کنید.';
+  String authVerifyHint(String identifier) {
+    return 'کد ۶ رقمی به $identifier ارسال شد. آن را برای ادامه وارد کنید.';
   }
 
   @override
   String get authCodeLabel => 'کد ۶ رقمی';
 
   @override
-  String get authSubmitVerify => 'تأیید ایمیل';
+  String get authSubmitVerify => 'تأیید کد';
 
   @override
-  String get authResendEmail => 'ارسال دوباره ایمیل تأیید';
+  String get authResendEmail => 'ارسال دوباره کد';
 
   @override
   String authResendIn(int seconds) {
@@ -2419,11 +2478,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cloudSignUpConfirmNotice =>
-      'ایمیل تأیید برای شما ارسال شد. کد ۶ رقمی را برای فعالسازی حساب وارد کنید.';
+      'کد تأیید به ایمیل یا موبایل شما ارسال شد. آن را برای فعالسازی حساب وارد کنید.';
 
   @override
   String get cloudConfirmationResentNotice =>
-      'ایمیل تأیید ارسال شد. کد جدید را در صندوق ورودی ببینید.';
+      'کد تأیید ارسال شد. صندوق ورودی یا پیامک خود را بررسی کنید.';
+
+  @override
+  String get cloudOtpSentNotice => 'کد ارسال شد. آن را برای ادامه وارد کنید.';
 
   @override
   String get cloudPasswordResetNotice =>

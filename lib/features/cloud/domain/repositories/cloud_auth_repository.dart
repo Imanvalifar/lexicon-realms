@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/core/result/result.dart';
 
+import '../entities/auth_identifier.dart';
 import '../entities/cloud_models.dart';
 
 abstract interface class CloudAuthRepository {
@@ -12,21 +13,26 @@ abstract interface class CloudAuthRepository {
   Future<Result<CloudSession>> refreshSession();
 
   Future<Result<AuthOutcome>> signUp({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   });
 
   Future<Result<CloudSession>> signIn({
-    required String email,
+    required AuthIdentifier identifier,
     required String password,
   });
 
-  Future<Result<CloudSession>> verifyEmail({
-    required String email,
+  Future<Result<void>> sendOtp({
+    required AuthIdentifier identifier,
+    required bool createUser,
+  });
+
+  Future<Result<CloudSession>> verifyOtp({
+    required AuthIdentifier identifier,
     required String code,
   });
 
-  Future<Result<void>> resendConfirmation(String email);
+  Future<Result<void>> resendConfirmation(AuthIdentifier identifier);
 
   Future<Result<CloudUser>> updatePhone(String phone);
 

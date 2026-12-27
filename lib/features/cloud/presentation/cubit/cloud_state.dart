@@ -13,6 +13,7 @@ enum CloudNotice {
   signedOut,
   signUpNeedsConfirmation,
   confirmationResent,
+  otpSent,
   phoneCodeSent,
   phoneVerified,
   syncSuccess,
@@ -32,7 +33,7 @@ class CloudState extends Equatable {
     this.notice = CloudNotice.none,
     this.errorDetail,
     this.errorCode,
-    this.pendingVerificationEmail,
+    this.pendingVerificationIdentifier,
   });
 
   final CloudAuthStatus authStatus;
@@ -43,7 +44,7 @@ class CloudState extends Equatable {
   final CloudNotice notice;
   final String? errorDetail;
   final String? errorCode;
-  final String? pendingVerificationEmail;
+  final String? pendingVerificationIdentifier;
 
   bool get isAuthenticated => authStatus == CloudAuthStatus.authenticated;
 
@@ -63,10 +64,10 @@ class CloudState extends Equatable {
     CloudNotice? notice,
     String? errorDetail,
     String? errorCode,
-    String? pendingVerificationEmail,
+    String? pendingVerificationIdentifier,
     bool clearNotice = false,
     bool clearError = false,
-    bool clearPendingVerification = false,
+    bool clearPendingVerificationIdentifier = false,
   }) {
     return CloudState(
       authStatus: authStatus ?? this.authStatus,
@@ -80,9 +81,9 @@ class CloudState extends Equatable {
           ? null
           : errorDetail ?? this.errorDetail,
       errorCode: clearNotice || clearError ? null : errorCode ?? this.errorCode,
-      pendingVerificationEmail: clearPendingVerification
+      pendingVerificationIdentifier: clearPendingVerificationIdentifier
           ? null
-          : pendingVerificationEmail ?? this.pendingVerificationEmail,
+          : pendingVerificationIdentifier ?? this.pendingVerificationIdentifier,
     );
   }
 
@@ -96,6 +97,6 @@ class CloudState extends Equatable {
         notice,
         errorDetail,
         errorCode,
-        pendingVerificationEmail,
+        pendingVerificationIdentifier,
       ];
 }

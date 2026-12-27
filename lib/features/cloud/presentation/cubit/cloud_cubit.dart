@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
@@ -55,18 +56,30 @@ class CloudCubit extends Cubit<CloudState> {
     );
   }
 
-  Future<bool> signIn({required String email, required String password}) async {
+  Future<bool> signIn({
+    required String identifier,
+    required String password,
+  }) async {
+    final parsed = AuthIdentifier.tryParse(identifier);
+    if (parsed == null) {
+      _emitError(
+        const CloudAuthFailure('Invalid identifier', code: 'invalid_identifier'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
     if (state.isBusy) return false;
     emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
-    final normalizedEmail = email.trim();
-    final result = await _auth.signIn(email: normalizedEmail, password: password);
+    final result = await _auth.signIn(identifier: parsed, password: password);
     if (result case ErrorResult(:final failure)) {
       final code = failure is CloudFailure ? failure.code : null;
+      final needsVerification = code == 'email_not_confirmed' ||
+          code == 'phone_not_confirmed';
       _emitError(
         failure,
         isSubmittingAuth: false,
-        pendingVerificationEmail:
-            code == 'email_not_confirmed' ? normalizedEmail : null,
+        pendingVerificationIdentifier:
+            needsVerification ? parsed.value : null,
       );
       return false;
     }
@@ -78,56 +91,91 @@ class CloudCubit extends Cubit<CloudState> {
       );
       return false;
     }
-    emit(state.copyWith(
-      isSubmittingAuth: false,
-      authStatus: CloudAuthStatus.authenticated,
-      user: session.user,
-      syncStatus: CloudSyncStatus.idle,
-      clearPendingVerification: true,
-      notice: CloudNotice.signedIn,
-    ));
-    unawaited(_notifyLogin(session));
-    await _runSync(silent: false);
+    await _authenticate(session, CloudNotice.signedIn);
     return true;
   }
 
-  Future<bool> signUp({required String email, required String password}) async {
+  Future<bool> signUp({
+    required String identifier,
+    required String password,
+  }) async {
+    final parsed = AuthIdentifier.tryParse(identifier);
+    if (parsed == null) {
+      _emitError(
+        const CloudAuthFailure('Invalid identifier', code: 'invalid_identifier'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
     if (state.isBusy) return false;
     emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
-    final normalizedEmail = email.trim();
-    final result = await _auth.signUp(email: normalizedEmail, password: password);
+    final result = await _auth.signUp(identifier: parsed, password: password);
     if (result case ErrorResult(:final failure)) {
       _emitError(failure, isSubmittingAuth: false);
       return false;
     }
-    final outcome = result.dataOrNull;
-    final session = outcome?.session;
+    final session = result.dataOrNull?.session;
     if (session == null) {
       emit(state.copyWith(
         isSubmittingAuth: false,
         notice: CloudNotice.signUpNeedsConfirmation,
-        pendingVerificationEmail: normalizedEmail,
+        pendingVerificationIdentifier: parsed.value,
       ));
+      return false;
+    }
+    await _authenticate(session, CloudNotice.signedUp);
+    return true;
+  }
+
+  Future<bool> sendOtp({
+    required String identifier,
+    required bool createUser,
+  }) async {
+    final parsed = AuthIdentifier.tryParse(identifier);
+    if (parsed == null) {
+      _emitError(
+        const CloudAuthFailure('Invalid identifier', code: 'invalid_identifier'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
+    if (state.isBusy) return false;
+    emit(state.copyWith(
+      isSubmittingAuth: true,
+      clearNotice: true,
+      pendingVerificationIdentifier: parsed.value,
+    ));
+    final result = await _auth.sendOtp(
+      identifier: parsed,
+      createUser: createUser,
+    );
+    if (result case ErrorResult(:final failure)) {
+      _emitError(failure, isSubmittingAuth: false);
       return false;
     }
     emit(state.copyWith(
       isSubmittingAuth: false,
-      authStatus: CloudAuthStatus.authenticated,
-      user: session.user,
-      syncStatus: CloudSyncStatus.idle,
-      clearPendingVerification: true,
-      notice: CloudNotice.signedUp,
+      notice: CloudNotice.otpSent,
     ));
-    unawaited(_notifyLogin(session));
-    await _runSync(silent: false);
     return true;
   }
 
-  Future<bool> verifyEmail({required String email, required String code}) async {
+  Future<bool> verifyOtp({
+    required String identifier,
+    required String code,
+  }) async {
+    final parsed = AuthIdentifier.tryParse(identifier);
+    if (parsed == null) {
+      _emitError(
+        const CloudAuthFailure('Invalid identifier', code: 'invalid_identifier'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
     if (state.isBusy) return false;
     emit(state.copyWith(isSubmittingAuth: true, clearNotice: true));
-    final result = await _auth.verifyEmail(
-      email: email.trim(),
+    final result = await _auth.verifyOtp(
+      identifier: parsed,
       code: code.trim(),
     );
     if (result case ErrorResult(:final failure)) {
@@ -142,28 +190,26 @@ class CloudCubit extends Cubit<CloudState> {
       );
       return false;
     }
-    emit(state.copyWith(
-      isSubmittingAuth: false,
-      authStatus: CloudAuthStatus.authenticated,
-      user: session.user,
-      syncStatus: CloudSyncStatus.idle,
-      clearPendingVerification: true,
-      notice: CloudNotice.signedIn,
-    ));
-    unawaited(_notifyLogin(session));
-    await _runSync(silent: false);
+    await _authenticate(session, CloudNotice.signedIn);
     return true;
   }
 
-  Future<bool> resendConfirmation(String email) async {
+  Future<bool> resendConfirmation(String identifier) async {
+    final parsed = AuthIdentifier.tryParse(identifier);
+    if (parsed == null) {
+      _emitError(
+        const CloudAuthFailure('Invalid identifier', code: 'invalid_identifier'),
+        isSubmittingAuth: false,
+      );
+      return false;
+    }
     if (state.isBusy) return false;
-    final normalizedEmail = email.trim();
     emit(state.copyWith(
       isSubmittingAuth: true,
       clearNotice: true,
-      pendingVerificationEmail: normalizedEmail,
+      pendingVerificationIdentifier: parsed.value,
     ));
-    final result = await _auth.resendConfirmation(normalizedEmail);
+    final result = await _auth.resendConfirmation(parsed);
     if (result case ErrorResult(:final failure)) {
       _emitError(failure, isSubmittingAuth: false);
       return false;
@@ -173,6 +219,19 @@ class CloudCubit extends Cubit<CloudState> {
       notice: CloudNotice.confirmationResent,
     ));
     return true;
+  }
+
+  Future<void> _authenticate(CloudSession session, CloudNotice notice) async {
+    emit(state.copyWith(
+      isSubmittingAuth: false,
+      authStatus: CloudAuthStatus.authenticated,
+      user: session.user,
+      syncStatus: CloudSyncStatus.idle,
+      clearPendingVerificationIdentifier: true,
+      notice: notice,
+    ));
+    unawaited(_notifyLogin(session));
+    await _runSync(silent: false);
   }
 
   Future<bool> updatePhone(String phone) async {
@@ -221,11 +280,11 @@ class CloudCubit extends Cubit<CloudState> {
     return '+98$digits';
   }
 
-  void clearPendingVerification() {
+  void clearPendingVerificationIdentifier() {
     if (isClosed) return;
     emit(state.copyWith(
       clearNotice: true,
-      clearPendingVerification: true,
+      clearPendingVerificationIdentifier: true,
     ));
   }
 
@@ -237,7 +296,7 @@ class CloudCubit extends Cubit<CloudState> {
       authStatus: CloudAuthStatus.guest,
       clearUser: true,
       clearLastSynced: true,
-      clearPendingVerification: true,
+      clearPendingVerificationIdentifier: true,
       syncStatus: CloudSyncStatus.idle,
       notice: CloudNotice.signedOut,
     ));
@@ -309,7 +368,7 @@ class CloudCubit extends Cubit<CloudState> {
     bool? isSubmittingAuth,
     CloudSyncStatus? syncStatus,
     bool notice = true,
-    String? pendingVerificationEmail,
+    String? pendingVerificationIdentifier,
   }) {
     final errorCode = failure is CloudFailure ? failure.code : null;
     if (state.isAuthenticated && _auth.currentSession == null) {
@@ -333,7 +392,7 @@ class CloudCubit extends Cubit<CloudState> {
       notice: notice ? CloudNotice.error : null,
       errorDetail: failure.message,
       errorCode: errorCode,
-      pendingVerificationEmail: pendingVerificationEmail,
+      pendingVerificationIdentifier: pendingVerificationIdentifier,
     ));
   }
 

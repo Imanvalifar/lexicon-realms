@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_auth_repository_impl.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 
 import 'fakes.dart';
+
+AuthIdentifier id(String raw) => AuthIdentifier.tryParse(raw)!;
 
 void main() {
   late FakeArianetServer server;
@@ -17,8 +20,8 @@ void main() {
   });
 
   test('signIn persists the session in the token store', () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    final result = await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    final result = await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     expect(result.isSuccess, isTrue);
     expect(repo.isAuthenticated, isTrue);
     expect(tokenStore.session, isNotNull);
@@ -27,16 +30,16 @@ void main() {
 
   test('signUp without a session stores nothing', () async {
     server.autoConfirmSignup = false;
-    final result = await repo.signUp(email: 'a@b.com', password: 'secret1');
-    expect(result.dataOrNull?.needsEmailConfirmation, isTrue);
+    final result = await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    expect(result.dataOrNull?.needsConfirmation, isTrue);
     expect(repo.isAuthenticated, isFalse);
     expect(tokenStore.session, isNull);
   });
 
   test('restoreSession returns a valid stored session without network',
       () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     server.requests.clear();
 
     final fresh = CloudAuthRepositoryImpl(
@@ -51,8 +54,8 @@ void main() {
 
   test('restoreSession refreshes an expired token and stores the new refresh token',
       () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     final old = tokenStore.session!;
     tokenStore.session = CloudSession(
       accessToken: old.accessToken,
@@ -73,8 +76,8 @@ void main() {
 
   test('restoreSession clears tokens when the refresh token is rejected',
       () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     final old = tokenStore.session!;
     server.refreshTokens.clear();
     tokenStore.session = CloudSession(
@@ -96,8 +99,8 @@ void main() {
   });
 
   test('restoreSession keeps tokens when offline during refresh', () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     final old = tokenStore.session!;
     tokenStore.session = CloudSession(
       accessToken: old.accessToken,
@@ -118,8 +121,8 @@ void main() {
   });
 
   test('signOut clears the session even when the server is offline', () async {
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
-    await repo.signIn(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
     server.offline = true;
 
     final result = await repo.signOut();
@@ -133,17 +136,17 @@ void main() {
     expect(result.isSuccess, isFalse);
   });
 
-  test('verifyEmail persists the session after confirming the account',
+  test('verifyOtp persists the session after confirming the account',
       () async {
     server.autoConfirmSignup = false;
-    await repo.signUp(email: 'a@b.com', password: 'secret1');
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
     expect(repo.isAuthenticated, isFalse);
-    final failed = await repo.verifyEmail(email: 'a@b.com', code: '000000');
+    final failed = await repo.verifyOtp(identifier: id('a@b.com'), code: '000000');
     expect(failed.isSuccess, isFalse);
     expect(failed.failureOrNull, isA<CloudAuthFailure>());
     expect((failed.failureOrNull as CloudAuthFailure).code, 'otp_expired');
 
-    final verified = await repo.verifyEmail(email: 'a@b.com', code: '123456');
+    final verified = await repo.verifyOtp(identifier: id('a@b.com'), code: '123456');
     expect(verified.isSuccess, isTrue);
     expect(repo.isAuthenticated, isTrue);
     expect(tokenStore.session?.user.email, 'a@b.com');
@@ -151,10 +154,30 @@ void main() {
 
   test('resendConfirmation returns typed rate-limit failures', () async {
     server.resendRateLimitSeconds = 45;
-    final limited = await repo.resendConfirmation('a@b.com');
+    final limited = await repo.resendConfirmation(id('a@b.com'));
     expect(limited.isSuccess, isFalse);
     expect(limited.failureOrNull, isA<CloudRateLimitFailure>());
     server.resendRateLimitSeconds = 0;
-    expect((await repo.resendConfirmation('a@b.com')).isSuccess, isTrue);
+    expect((await repo.resendConfirmation(id('a@b.com'))).isSuccess, isTrue);
+  });
+
+  test('sendOtp and verifyOtp work for phone sign-in', () async {
+    await repo.signUp(identifier: id('09121234567'), password: 'secret1');
+    expect(
+      (await repo.sendOtp(
+        identifier: id('09121234567'),
+        createUser: false,
+      )).isSuccess,
+      isTrue,
+    );
+    expect(
+      (await repo.verifyOtp(
+        identifier: id('09121234567'),
+        code: '123456',
+      )).isSuccess,
+      isTrue,
+    );
+    expect(repo.isAuthenticated, isTrue);
+    expect(tokenStore.session?.user.phone, '+989121234567');
   });
 }

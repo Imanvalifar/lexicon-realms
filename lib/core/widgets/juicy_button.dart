@@ -20,6 +20,7 @@ class JuicyButton extends StatefulWidget {
     this.fontSize = 19,
     this.radius = 20,
     this.enabled = true,
+    this.loading = false,
     this.soundEffect = SoundEffect.tap,
   });
 
@@ -37,6 +38,9 @@ class JuicyButton extends StatefulWidget {
   final double fontSize;
   final double radius;
   final bool enabled;
+
+  /// Shows a spinner inside the button and ignores taps while true.
+  final bool loading;
   final SoundEffect soundEffect;
 
   @override
@@ -47,14 +51,15 @@ class _JuicyButtonState extends State<JuicyButton> {
   bool _pressed = false;
 
   void _handleTap() {
-    if (!widget.enabled) return;
+    if (!widget.enabled || widget.loading) return;
     sl<AudioService>().playSfx(widget.soundEffect);
     widget.onPressed?.call();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isActive = widget.enabled && widget.onPressed != null;
+    final isActive =
+        widget.enabled && !widget.loading && widget.onPressed != null;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) {
@@ -69,7 +74,7 @@ class _JuicyButtonState extends State<JuicyButton> {
         offset: Offset(0, _pressed ? 0.12 : 0),
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 200),
-          opacity: widget.enabled ? 1.0 : 0.5,
+          opacity: widget.enabled || widget.loading ? 1.0 : 0.5,
           child: Container(
             width: widget.width,
             height: widget.height,
@@ -98,7 +103,17 @@ class _JuicyButtonState extends State<JuicyButton> {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (widget.icon != null) ...[
+                  if (widget.loading) ...[
+                    SizedBox(
+                      width: widget.fontSize + 2,
+                      height: widget.fontSize + 2,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.4,
+                        color: widget.textColor,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ] else if (widget.icon != null) ...[
                     Icon(widget.icon, color: widget.textColor, size: widget.fontSize + 4),
                     const SizedBox(width: 10),
                   ],

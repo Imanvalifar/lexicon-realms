@@ -4,6 +4,7 @@ import 'package:lexicon_realms/features/cloud/data/datasources/arianet_api_clien
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_auth_repository_impl.dart';
 import 'package:lexicon_realms/features/cloud/data/repositories/cloud_sync_repository_impl.dart';
 import 'package:lexicon_realms/features/cloud/data/services/sync_state_store.dart';
+import 'package:lexicon_realms/features/cloud/domain/entities/auth_identifier.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 
 import 'fakes.dart';
@@ -110,9 +111,9 @@ Future<TestEnv> buildEnv({
   final store = tokenStore ?? InMemoryTokenStore();
   final auth = CloudAuthRepositoryImpl(api: api, tokenStore: store);
   if (!srv.passwords.containsKey('user@test.com')) {
-    await auth.signUp(email: 'user@test.com', password: 'secret1');
+    await auth.signUp(identifier: AuthIdentifier.tryParse('user@test.com')!, password: 'secret1');
   }
-  final signIn = await auth.signIn(email: 'user@test.com', password: 'secret1');
+  final signIn = await auth.signIn(identifier: AuthIdentifier.tryParse('user@test.com')!, password: 'secret1');
   final session = signIn.dataOrNull!;
   final localSource = local ?? FakeLocalSyncSource();
   final stateStore = SyncStateStore(storage ?? MemoryStorage());

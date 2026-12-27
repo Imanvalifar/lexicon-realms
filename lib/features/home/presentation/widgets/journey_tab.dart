@@ -14,12 +14,13 @@ import 'package:lexicon_realms/features/companions/presentation/catalog/hero_vis
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
-import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -326,13 +327,15 @@ class _JourneyTabState extends State<JourneyTab> {
                       ),
                       IconButton(
                         tooltip: context.l10n.settings,
-                        onPressed: () => showAppSettingsDialog(context),
+                        onPressed: () => openAppSettingsDrawer(context),
                         icon: Icon(
                           Icons.settings_rounded,
                           color: palette.textSecondary,
                           size: 25,
                         ),
                       ),
+                      const SizedBox(width: 4),
+                      const ProfileAvatarButton(),
                     ],
                   ),
                 ),

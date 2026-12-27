@@ -132,7 +132,7 @@ lib/
     ├── srs/                   # domain (Sm2ReviewScheduler) / data / presentation (SrsCubit)
     ├── progression/           # domain (ProgressionDomainService, StageUnlockPolicy)
     │                          # / data / presentation (ProgressionBloc)
-    ├── settings/              # SettingsCubit + SettingsDialog
+    ├── settings/              # SettingsCubit + SettingsDrawer
     ├── session/               # domain (ChallengeFactory, strategies, difficulty, config)
     │                          # / presentation (GameSessionBloc, HUD, pages, launcher)
     ├── games/                 # Flutter and Flame games with shared layouts
@@ -284,7 +284,7 @@ The game stays fully offline-first and **guest mode is the default**. SQLite and
 | --- | --- | --- |
 | Domain | `CloudAuthRepository`, `CloudSyncRepository`, `LocalSyncSource`, `CloudDoc`/`CloudSession`/`SyncReport` | Provider-neutral contracts for auth and sync |
 | Data | `ArianetApiClient`, `CloudAuthRepositoryImpl`, `CloudSyncRepositoryImpl`, `SyncMerger`, `LocalSyncSourceImpl`, `SyncStateStore`, `SecureTokenStore` | REST/Auth calls (`/auth/v1`, `/rest/v1`), versioned sync, per-domain merge rules, secure session storage |
-| Presentation | `CloudCubit`, `CloudAccountSection` (Settings), `AuthDialog`, `ChangePasswordDialog` | Guest/signed-in status, sign in / sign up / reset, sync now, last sync time, sign out |
+| Presentation | `CloudCubit`, `CloudAccountSection` (profile sheet), `AuthPage`, `ChangePasswordDialog` | Guest/signed-in status, sign in / sign up / reset, sync now, last sync time, sign out |
 
 ### Cloud schema
 
@@ -310,7 +310,11 @@ The game stays fully offline-first and **guest mode is the default**. SQLite and
 3. Endpoint and Anon Key live in `lib/features/cloud/data/config/cloud_config.dart`. Only the **Anon Key** ships in the app — never the Service/Secret Key.
 4. Verify the project: `dart run tool/verify_arianet.dart --signup` (requires the schema and email confirmation off; for the default confirmation-on setup, test through the app's code entry and resend flow).
 
-Email confirmation is handled in-app: sign-up and `email_not_confirmed` sign-in show a **Resend confirmation email** button and a 6-digit code screen (`POST /auth/v1/verify` with `type: email`). A 60-second resend countdown is derived from Arianet's rate-limit response.
+### Sign-in & sign-up methods
+The single identifier field accepts an **email or an Iranian phone number** (`AuthIdentifier` normalizes `09xxxxxxxxx` → `+989xxxxxxxxx`). Both **Sign in** and **Sign up** offer **Password** and **One-time code (OTP)** modes:
+- **Password:** `POST /auth/v1/token?grant_type=password` or `/auth/v1/signup` with either `email` or `phone` plus password.
+- **OTP:** `POST /auth/v1/otp` (`create_user: true` for sign-up, `false` for sign-in) followed by `POST /auth/v1/verify` with `type: email` or `type: sms` and the 6-digit code.
+- Confirmation/resend (`POST /auth/v1/resend`, `type: signup` or `sms`) and a 60-second countdown are handled in-app; `email_not_confirmed` / `phone_not_confirmed` offer resend + code entry.
 
 ### Login notifications (email + SMS)
 

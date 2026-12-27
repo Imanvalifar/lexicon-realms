@@ -74,13 +74,13 @@ class CloudDocument extends Equatable {
 }
 
 class AuthOutcome extends Equatable {
-  const AuthOutcome({this.session, this.needsEmailConfirmation = false});
+  const AuthOutcome({this.session, this.needsConfirmation = false});
 
   final CloudSession? session;
-  final bool needsEmailConfirmation;
+  final bool needsConfirmation;
 
   @override
-  List<Object?> get props => [session, needsEmailConfirmation];
+  List<Object?> get props => [session, needsConfirmation];
 }
 
 class SyncReport extends Equatable {

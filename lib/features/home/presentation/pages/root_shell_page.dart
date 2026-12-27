@@ -11,9 +11,10 @@ import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/themed_bottom_nav_bar.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
+import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_state.dart';
-import 'package:lexicon_realms/features/settings/presentation/widgets/settings_dialog.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,6 +66,8 @@ class _RootShellPageState extends State<RootShellPage> {
       child: AmbientBackground(
         child: Scaffold(
           backgroundColor: Colors.transparent,
+          endDrawer: const SettingsDrawer(),
+          endDrawerEnableOpenDragGesture: false,
           appBar: (_index == 0 || _index == 1)
               ? null
               : AppBar(
@@ -158,21 +161,24 @@ class _RootShellPageState extends State<RootShellPage> {
                         ),
                       ),
                     ),
-                    IconButton(
-                      tooltip: context.l10n.settings,
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(
-                        minWidth: 44,
-                        minHeight: 44,
-                      ),
-                      onPressed: () => showAppSettingsDialog(context),
-                      icon: Icon(
-                        Icons.settings_rounded,
-                        color: palette.textSecondary,
-                        size: 24,
+                    Builder(
+                      builder: (buttonContext) => IconButton(
+                        tooltip: context.l10n.settings,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(
+                          minWidth: 44,
+                          minHeight: 44,
+                        ),
+                        onPressed: () => openAppSettingsDrawer(buttonContext),
+                        icon: Icon(
+                          Icons.settings_rounded,
+                          color: palette.textSecondary,
+                          size: 24,
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const ProfileAvatarButton(size: 36),
+                    const SizedBox(width: 8),
                   ],
                 ),
           extendBody: _index == 1,

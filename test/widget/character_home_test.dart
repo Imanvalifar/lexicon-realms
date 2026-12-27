@@ -132,8 +132,8 @@ void main() {
       expect(find.text('Aria'), findsOneWidget);
       expect(find.text('Explorer'), findsNothing);
 
-      // Gender is chosen in Settings below the name — never on Home.
-      await tester.tap(find.byTooltip('Settings'));
+      // Gender is chosen in Profile below the name — never on Home.
+      await tester.tap(find.byTooltip('Profile'));
       await pumpFrames(10);
       expect(find.text('Active Hero'), findsOneWidget);
       final nameFieldCenter = tester.getCenter(find.byType(TextField));
@@ -232,10 +232,10 @@ void main() {
       }
       expect(tester.takeException(), isNull);
 
-      // Hero switches in Settings preserve XP, bonuses, equipment and background.
+      // Hero switches in Profile preserve XP, bonuses, equipment and background.
       await tester.tap(find.byTooltip('Close'));
       await pumpFrames(12);
-      await tester.tap(find.byTooltip('Settings'));
+      await tester.tap(find.byTooltip('Profile'));
       await pumpFrames(10);
 
       await tester.tap(find.text('Sir Aldric'));

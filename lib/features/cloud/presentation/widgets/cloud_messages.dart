@@ -6,7 +6,11 @@ String cloudErrorText(BuildContext context, CloudState state) {
   final l10n = context.l10n;
   return switch (state.errorCode) {
     'invalid_credentials' => l10n.authErrorInvalidCredentials,
+    'invalid_identifier' => l10n.authErrorInvalidIdentifier,
+    'account_not_found' => l10n.authErrorAccountNotFound,
+    'otp_not_sent' || 'sms_send_failed' => l10n.authErrorOtpNotSent,
     'email_not_confirmed' => l10n.authErrorEmailNotConfirmed,
+    'phone_not_confirmed' => l10n.authErrorPhoneNotConfirmed,
     'user_already_exists' => l10n.authErrorEmailInUse,
     'weak_password' => l10n.authErrorWeakPassword,
     'otp_expired' => l10n.authErrorCodeInvalid,
@@ -29,6 +33,7 @@ String cloudNoticeText(BuildContext context, CloudState state) {
     CloudNotice.signedOut => l10n.cloudSignedOutNotice,
     CloudNotice.signUpNeedsConfirmation => l10n.cloudSignUpConfirmNotice,
     CloudNotice.confirmationResent => l10n.cloudConfirmationResentNotice,
+    CloudNotice.otpSent => l10n.cloudOtpSentNotice,
     CloudNotice.phoneCodeSent => l10n.cloudPhoneCodeSentNotice,
     CloudNotice.phoneVerified => l10n.cloudPhoneVerifiedNotice,
     CloudNotice.syncSuccess => l10n.cloudSyncSuccessNotice,

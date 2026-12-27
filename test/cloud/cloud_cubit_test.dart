@@ -78,7 +78,7 @@ void main() {
     sync.nextResult = Success(report());
     final c = cubit();
 
-    final ok = await c.signIn(email: ' hero@test.com ', password: 'secret1');
+    final ok = await c.signIn(identifier: ' hero@test.com ', password: 'secret1');
     expect(ok, isTrue);
     expect(auth.calls, contains('signIn:hero@test.com'));
     expect(c.state.isAuthenticated, isTrue);
@@ -94,7 +94,7 @@ void main() {
     );
     final c = cubit();
 
-    final ok = await c.signIn(email: 'hero@test.com', password: 'wrong');
+    final ok = await c.signIn(identifier: 'hero@test.com', password: 'wrong');
     expect(ok, isFalse);
     expect(c.state.isAuthenticated, isFalse);
     expect(c.state.notice, CloudNotice.error);
@@ -104,10 +104,10 @@ void main() {
 
   test('signUp that needs email confirmation stays guest with a notice',
       () async {
-    auth.signUpResult = const Success(AuthOutcome(needsEmailConfirmation: true));
+    auth.signUpResult = const Success(AuthOutcome(needsConfirmation: true));
     final c = cubit();
 
-    final ok = await c.signUp(email: 'hero@test.com', password: 'secret1');
+    final ok = await c.signUp(identifier: 'hero@test.com', password: 'secret1');
     expect(ok, isFalse);
     expect(c.state.isAuthenticated, isFalse);
     expect(c.state.notice, CloudNotice.signUpNeedsConfirmation);
@@ -256,12 +256,12 @@ void main() {
 
   test('signUp needing confirmation keeps the pending email for verification',
       () async {
-    auth.signUpResult = const Success(AuthOutcome(needsEmailConfirmation: true));
+    auth.signUpResult = const Success(AuthOutcome(needsConfirmation: true));
     final c = cubit();
 
-    final ok = await c.signUp(email: ' hero@test.com ', password: 'secret1');
+    final ok = await c.signUp(identifier: ' hero@test.com ', password: 'secret1');
     expect(ok, isFalse);
-    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    expect(c.state.pendingVerificationIdentifier, 'hero@test.com');
     expect(c.state.notice, CloudNotice.signUpNeedsConfirmation);
     await c.close();
   });
@@ -272,9 +272,9 @@ void main() {
     );
     final c = cubit();
 
-    final signedIn = await c.signIn(email: 'hero@test.com', password: 'secret1');
+    final signedIn = await c.signIn(identifier: 'hero@test.com', password: 'secret1');
     expect(signedIn, isFalse);
-    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    expect(c.state.pendingVerificationIdentifier, 'hero@test.com');
     expect(c.state.errorCode, 'email_not_confirmed');
 
     final resent = await c.resendConfirmation('hero@test.com');
@@ -286,7 +286,7 @@ void main() {
       CloudAuthFailure('Token has expired or is invalid', code: 'otp_expired'),
     );
     expect(
-      await c.verifyEmail(email: 'hero@test.com', code: '000000'),
+      await c.verifyOtp(identifier: 'hero@test.com', code: '000000'),
       isFalse,
     );
     expect(c.state.errorCode, 'otp_expired');
@@ -295,11 +295,11 @@ void main() {
     auth.verifyResult = Success(makeSession());
     sync.nextResult = Success(report());
     expect(
-      await c.verifyEmail(email: 'hero@test.com', code: '123456'),
+      await c.verifyOtp(identifier: 'hero@test.com', code: '123456'),
       isTrue,
     );
     expect(c.state.isAuthenticated, isTrue);
-    expect(c.state.pendingVerificationEmail, isNull);
+    expect(c.state.pendingVerificationIdentifier, isNull);
     expect(sync.syncCalls, 1);
     await c.close();
   });
@@ -316,7 +316,7 @@ void main() {
     expect(await c.resendConfirmation('hero@test.com'), isFalse);
     expect(c.state.errorCode, 'over_email_send_rate_limit');
     expect(c.state.errorDetail, contains('57 seconds'));
-    expect(c.state.pendingVerificationEmail, 'hero@test.com');
+    expect(c.state.pendingVerificationIdentifier, 'hero@test.com');
     await c.close();
   });
 
@@ -331,11 +331,11 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(notifier.calls, isEmpty);
 
-    await c.signIn(email: 'hero@test.com', password: 'secret1');
+    await c.signIn(identifier: 'hero@test.com', password: 'secret1');
     await Future<void>.delayed(Duration.zero);
     expect(notifier.calls, ['hero@test.com']);
 
-    await c.verifyEmail(email: 'hero@test.com', code: '123456');
+    await c.verifyOtp(identifier: 'hero@test.com', code: '123456');
     await Future<void>.delayed(Duration.zero);
     expect(notifier.calls, ['hero@test.com', 'hero@test.com']);
     await c.close();
@@ -347,7 +347,7 @@ void main() {
     notifier.shouldFail = true;
     final c = cubit();
 
-    expect(await c.signIn(email: 'hero@test.com', password: 'secret1'), isTrue);
+    expect(await c.signIn(identifier: 'hero@test.com', password: 'secret1'), isTrue);
     await Future<void>.delayed(Duration.zero);
     expect(c.state.isAuthenticated, isTrue);
     expect(c.state.notice, CloudNotice.syncSuccess);
@@ -377,6 +377,74 @@ void main() {
     );
     expect(c.state.notice, CloudNotice.phoneVerified);
     expect(c.state.user?.phone, '+989121234567');
+    await c.close();
+  });
+
+  test('OTP sign-in with a phone sends and verifies a code', () async {
+    auth.sendOtpResult = const Success(null);
+    auth.verifyResult = Success(makeSession());
+    sync.nextResult = Success(report());
+    final c = cubit();
+
+    expect(
+      await c.sendOtp(identifier: '0912 123 4567', createUser: false),
+      isTrue,
+    );
+    expect(auth.calls, contains('sendOtp:+989121234567:false'));
+    expect(c.state.notice, CloudNotice.otpSent);
+    expect(c.state.pendingVerificationIdentifier, '+989121234567');
+
+    expect(
+      await c.verifyOtp(identifier: '+989121234567', code: '123456'),
+      isTrue,
+    );
+    expect(auth.calls, contains('verify:+989121234567:123456'));
+    expect(c.state.isAuthenticated, isTrue);
+    await c.close();
+  });
+
+  test('invalid identifier returns a typed validation error', () async {
+    final c = cubit();
+    expect(await c.signIn(identifier: 'not-an-id', password: 'secret1'), isFalse);
+    expect(c.state.errorCode, 'invalid_identifier');
+    expect(await c.sendOtp(identifier: '12345', createUser: true), isFalse);
+    expect(c.state.errorCode, 'invalid_identifier');
+    await c.close();
+  });
+
+  test('phone_not_confirmed enables resend and code entry', () async {
+    auth.signInResult = const ErrorResult(
+      CloudAuthFailure('Phone not confirmed', code: 'phone_not_confirmed'),
+    );
+    final c = cubit();
+
+    expect(
+      await c.signIn(identifier: '09121234567', password: 'secret1'),
+      isFalse,
+    );
+    expect(c.state.pendingVerificationIdentifier, '+989121234567');
+    expect(c.state.errorCode, 'phone_not_confirmed');
+
+    auth.resendResult = const Success(null);
+    expect(await c.resendConfirmation('+989121234567'), isTrue);
+    expect(auth.calls, contains('resend:+989121234567'));
+    await c.close();
+  });
+
+  test('OTP sign-in account_not_found is surfaced for the sign-up fallback',
+      () async {
+    auth.sendOtpResult = const ErrorResult(
+      CloudAuthFailure('No account found for this phone number',
+          code: 'account_not_found'),
+    );
+    final c = cubit();
+
+    expect(
+      await c.sendOtp(identifier: '09129999999', createUser: false),
+      isFalse,
+    );
+    expect(c.state.errorCode, 'account_not_found');
+    expect(c.state.isAuthenticated, isFalse);
     await c.close();
   });
 }

@@ -8,10 +8,12 @@ Project: `https://iwxyk92qjitkgz65rv3u.baas.arianet.app`
 
 **Auth → Policyها (Policies) → تنظیمات حساب (Account settings)**
 
-- **نام برنامه (App name):** `✨ قلمرو واژگان ✨` — **already applied** to project `iwxyk92qjitkgz65rv3u` via `PUT /baas/v1/projects/221609743123/auth/settings`. SMS OTP text is `کد تأیید ✨ قلمرو واژگان ✨: …`.
-- **زبان پیام‌ها (Language of messages):** English (or Persian with English below it)
+- **نام برنامه (App name):** `Lexicon Realms` — **currently applied** to project `iwxyk92qjitkgz65rv3u` via `PUT /baas/v1/projects/221609743123/auth/settings`. Must stay **ASCII/Latin**: `Lexicon Realms` renders correctly in platform SMS (`کد تأیید Lexicon Realms: …`), while both `✨ قلمرو واژگان ✨` and `قلمرو واژگان` fell back to "Arianet" (Arianet's SMS sender cannot render non-ASCII `app_name`). To show Persian in SMS, use the account SMS product with approved custom template `lr_otp` (requires wallet top-up).
+- **زبان پیام‌ها (Language of messages):** fa
 
-This is the app name Arianet uses when composing Auth messages by default. SMS OTP text on `sms_source: platform` is fixed (`کد تأیید {نام برنامه}: …`) and cannot be templated; setting `app_name` is what replaces "Arianet" with `Lexicon Realms`. Fully custom SMS wording requires `sms_source: account` plus an approved SMS-product template containing `{code}` (SMS product activation is still pending).
+`app_name` **does** control platform SMS wording: `کد تأیید {نام برنامه}: <code>\nاین کد تا ۵ دقیقه معتبر است. آن را به کسی ندهید.` The first test SMS said "Arianet" only because it was sent immediately after the first `app_name` update before Arianet propagated the setting to the SMS sender (a few seconds). With `app_name = ✨ قلمرو واژگان ✨` and `sms_source: platform` (the live config), SMS arrives as `کد تأیید ✨ قلمرو واژگان ✨: …` and uses the Free plan's 10 SMS/month quota.
+
+An account-SMS template `lr_otp` (id `137`) was also created and approved, but the account wallet balance is 0 IRR, so `sms_source: account` returns `500 sms_send_failed`; the project is kept on `sms_source: platform` until a top-up is desired.
 
 **Auth → ایمیل (Email) → SMTP اختصاصی (Your own SMTP)**
 

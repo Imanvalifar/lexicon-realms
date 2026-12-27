@@ -2,13 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
-import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_account_section.dart';
-import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
-import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
-import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
-import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
@@ -16,301 +10,140 @@ import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabular
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> showAppSettingsDialog(BuildContext context) {
-  final settingsCubit = context.read<SettingsCubit>();
-  final progressionBloc = context.read<ProgressionBloc>();
-
-  return showDialog<void>(
-    context: context,
-    builder: (_) => MultiBlocProvider(
-      providers: [
-        BlocProvider<SettingsCubit>.value(value: settingsCubit),
-        BlocProvider<ProgressionBloc>.value(value: progressionBloc),
-      ],
-      child: const SettingsDialog(),
-    ),
-  );
+/// Opens the app settings as a side drawer on the scaffold that owns [context].
+void openAppSettingsDrawer(BuildContext context) {
+  final scaffold = Scaffold.maybeOf(context);
+  if (scaffold != null && scaffold.hasEndDrawer) {
+    scaffold.openEndDrawer();
+  }
 }
 
-class SettingsDialog extends StatefulWidget {
-  const SettingsDialog({super.key});
-
-  @override
-  State<SettingsDialog> createState() => _SettingsDialogState();
-}
-
-class _SettingsDialogState extends State<SettingsDialog> {
-  late final TextEditingController _nameController;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController(
-      text: context.read<ProgressionBloc>().state.profile.name,
-    );
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
+/// End drawer with every app preference. Player identity (name, hero, account)
+/// lives in the profile sheet, not here.
+class SettingsDrawer extends StatelessWidget {
+  const SettingsDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.worldPalette;
     final settings = context.watch<SettingsCubit>().state;
     final settingsCubit = context.read<SettingsCubit>();
-    final progression = context.read<ProgressionBloc>();
+    final screenWidth = MediaQuery.sizeOf(context).width;
 
-    final palette = context.worldPalette;
-
-    return AlertDialog(
+    return Drawer(
+      width: screenWidth < 460 ? screenWidth * 0.88 : 400,
       backgroundColor: palette.bgSurface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      title: Row(
-        children: [
-          Icon(Icons.tune_rounded, color: palette.accent),
-          const SizedBox(width: 10),
-          Text(
-            context.l10n.settings,
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const Spacer(),
-          IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.close_rounded, color: palette.textSecondary),
-          ),
-        ],
-      ),
-      content: SizedBox(
-        width: 440,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: _nameController,
-                maxLength: 20,
-                style: const TextStyle(
-                  fontFamily: 'Nunito',
-                  fontWeight: FontWeight.w700,
-                ),
-                decoration: InputDecoration(
-                  labelText: context.l10n.heroName,
-                  counterText: '',
-                  filled: true,
-                  fillColor: palette.bgElevated,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide.none,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      Icons.check_rounded,
-                      color: palette.success,
-                    ),
-                    onPressed: () {
-                      progression.add(PlayerNameChanged(_nameController.text));
-                      FocusScope.of(context).unfocus();
-                    },
-                  ),
-                ),
-                onSubmitted: (value) =>
-                    progression.add(PlayerNameChanged(value)),
-              ),
-              const SizedBox(height: 12),
-              const _HeroPicker(),
-              const SizedBox(height: 12),
-              _WorldModePicker(
-                value: settings.worldMode,
-                onChanged: settingsCubit.selectWorld,
-              ),
-              const SizedBox(height: 10),
-              _ThemeBrightnessPicker(
-                isDark: settings.darkMode,
-                onChanged: settingsCubit.setDarkMode,
-              ),
-              const SizedBox(height: 10),
-              ListTile(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                tileColor: palette.bgElevated.withValues(alpha: 0.7),
-                leading: Icon(Icons.school_rounded, color: palette.gold),
-                title: Text(
-                  'English Level: ${settings.userCefrLevel}',
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontWeight: FontWeight.w800,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                subtitle: Text(
-                  'Tap to retake placement exam',
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 12,
-                    color: palette.textSecondary,
-                  ),
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  settingsCubit.reopenPlacement();
-                },
-              ),
-              const SizedBox(height: 12),
-              _LanguagePicker(
-                value: settings.localeCode,
-                onChanged: settingsCubit.setLocale,
-              ),
-              const SizedBox(height: 12),
-              const CloudAccountSection(),
-              const SizedBox(height: 12),
-              ListTile(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                tileColor: palette.bgElevated.withValues(alpha: 0.7),
-                leading: Icon(Icons.shopping_bag_outlined, color: palette.gold),
-                title: Text(
-                  context.l10n.storeOpen,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontWeight: FontWeight.w800,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                subtitle: Text(
-                  context.l10n.storeOpenSub,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 12,
-                    color: palette.textSecondary,
-                  ),
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                onTap: () {
-                  final navigator = Navigator.of(context);
-                  navigator.pop();
-                  showStorePage(navigator.context);
-                },
-              ),
-              const SizedBox(height: 12),
-              _SettingSwitch(
-                icon: Icons.volume_up_rounded,
-                title: context.l10n.soundEffects,
-                subtitle: context.l10n.soundEffectsSub,
-                value: settings.sfxEnabled,
-                onChanged: (_) => settingsCubit.toggleSfx(),
-              ),
-              _SettingSwitch(
-                icon: Icons.music_note_rounded,
-                title: context.l10n.backgroundMusic,
-                subtitle: context.l10n.backgroundMusicSub,
-                value: settings.musicEnabled,
-                onChanged: (_) => settingsCubit.toggleMusic(),
-              ),
-              _SettingSwitch(
-                icon: Icons.record_voice_over_rounded,
-                title: context.l10n.pronunciationTts,
-                subtitle: context.l10n.pronunciationTtsSub,
-                value: settings.ttsEnabled,
-                onChanged: (_) => settingsCubit.toggleTts(),
-              ),
-              _SettingSwitch(
-                icon: Icons.translate_rounded,
-                title: context.l10n.persianHints,
-                subtitle: context.l10n.persianHintsSub,
-                value: settings.persianHintsEnabled,
-                onChanged: (_) => settingsCubit.togglePersianHints(),
-              ),
-              const SizedBox(height: 4),
-              const _VocabularyDataSection(),
-              const SizedBox(height: 16),
-              JuicyButton(
-                label: context.l10n.done,
-                width: double.infinity,
-                onPressed: () {
-                  progression.add(PlayerNameChanged(_nameController.text));
-                  Navigator.of(context).pop();
-                },
-              ),
-            ],
-          ),
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadiusDirectional.horizontal(
+          start: Radius.circular(26),
         ),
       ),
-    );
-  }
-}
-
-/// Character gender selector placed directly below the player name.
-/// Switching gender switches the active hero's look across Home, Armory and
-/// every game while keeping the player's own name and progress.
-class _HeroPicker extends StatelessWidget {
-  const _HeroPicker();
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final activeId = context.select(
-      (ProgressionBloc b) => b.state.profile.activeCompanionIdFor(palette.mode),
-    );
-    final selected = CompanionCatalog.resolveId(activeId);
-    final owned = context.select(
-      (ProgressionBloc b) => b.state.profile.unlockedCompanionIds,
-    );
-    final progression = context.read<ProgressionBloc>();
-
-    return Material(
-      color: palette.bgElevated.withValues(alpha: 0.7),
-      borderRadius: BorderRadius.circular(18),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Icon(Icons.person_rounded, color: palette.accent, size: 20),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    palette.mode.isChildren ? 'My Buddy' : 'Active Hero',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                      color: palette.textPrimary,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 12, 8, 10),
+              child: Row(
+                children: [
+                  Icon(Icons.tune_rounded, color: palette.accent),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      context.l10n.settings,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Fredoka',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
+                        color: palette.textPrimary,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  IconButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: palette.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 10),
-            LayoutBuilder(
-              builder: (context, constraints) => Wrap(
-                spacing: 10,
-                runSpacing: 10,
+            Divider(height: 1, color: palette.borderSubtle),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                 children: [
-                  for (final hero in CompanionCatalog.companionsFor(palette.mode))
-                    if (owned.contains(hero.id))
-                      SizedBox(
-                        width: (constraints.maxWidth - 10) / 2,
-                        child: _HeroOption(
-                          label: hero.name,
-                          subtitle: hero.title,
-                          companionId: hero.id,
-                          selected: selected == hero.id,
-                          accent: hero.primaryColor,
-                          onTap: () => progression.add(CompanionSelected(hero.id)),
-                        ),
-                      ),
+                  _WorldModePicker(
+                    value: settings.worldMode,
+                    onChanged: settingsCubit.selectWorld,
+                  ),
+                  const SizedBox(height: 10),
+                  _ThemeBrightnessPicker(
+                    isDark: settings.darkMode,
+                    onChanged: settingsCubit.setDarkMode,
+                  ),
+                  const SizedBox(height: 10),
+                  _SettingsTile(
+                    icon: Icons.school_rounded,
+                    iconColor: palette.gold,
+                    title: 'English Level: ${settings.userCefrLevel}',
+                    subtitle: 'Tap to retake placement exam',
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      settingsCubit.reopenPlacement();
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  _LanguagePicker(
+                    value: settings.localeCode,
+                    onChanged: settingsCubit.setLocale,
+                  ),
+                  const SizedBox(height: 10),
+                  _SettingsTile(
+                    icon: Icons.shopping_bag_outlined,
+                    iconColor: palette.gold,
+                    title: context.l10n.storeOpen,
+                    subtitle: context.l10n.storeOpenSub,
+                    onTap: () {
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      showStorePage(navigator.context);
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  _SettingSwitch(
+                    icon: Icons.volume_up_rounded,
+                    title: context.l10n.soundEffects,
+                    subtitle: context.l10n.soundEffectsSub,
+                    value: settings.sfxEnabled,
+                    onChanged: (_) => settingsCubit.toggleSfx(),
+                  ),
+                  _SettingSwitch(
+                    icon: Icons.music_note_rounded,
+                    title: context.l10n.backgroundMusic,
+                    subtitle: context.l10n.backgroundMusicSub,
+                    value: settings.musicEnabled,
+                    onChanged: (_) => settingsCubit.toggleMusic(),
+                  ),
+                  _SettingSwitch(
+                    icon: Icons.record_voice_over_rounded,
+                    title: context.l10n.pronunciationTts,
+                    subtitle: context.l10n.pronunciationTtsSub,
+                    value: settings.ttsEnabled,
+                    onChanged: (_) => settingsCubit.toggleTts(),
+                  ),
+                  _SettingSwitch(
+                    icon: Icons.translate_rounded,
+                    title: context.l10n.persianHints,
+                    subtitle: context.l10n.persianHintsSub,
+                    value: settings.persianHintsEnabled,
+                    onChanged: (_) => settingsCubit.togglePersianHints(),
+                  ),
+                  const SizedBox(height: 4),
+                  const _VocabularyDataSection(),
                 ],
               ),
             ),
@@ -321,105 +154,50 @@ class _HeroPicker extends StatelessWidget {
   }
 }
 
-class _HeroOption extends StatelessWidget {
-  const _HeroOption({
-    required this.label,
+class _SettingsTile extends StatelessWidget {
+  const _SettingsTile({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
     required this.subtitle,
-    required this.companionId,
-    required this.selected,
-    required this.accent,
     required this.onTap,
   });
 
-  final String label;
+  final IconData icon;
+  final Color iconColor;
+  final String title;
   final String subtitle;
-  final String companionId;
-  final bool selected;
-  final Color accent;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     return Material(
-      color: selected ? accent.withValues(alpha: 0.16) : Colors.transparent,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? accent : palette.borderSubtle,
-              width: selected ? 2 : 1,
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                alignment: Alignment.center,
-                children: [
-                  HeroBustAvatar(
-                    companionId: companionId,
-                    size: 46,
-                    borderColor: selected
-                        ? accent
-                        : accent.withValues(alpha: 0.45),
-                  ),
-                  if (selected)
-                    Positioned(
-                      right: -3,
-                      bottom: -3,
-                      child: Container(
-                        width: 18,
-                        height: 18,
-                        decoration: BoxDecoration(
-                          color: accent,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: palette.bgSurface,
-                            width: 2,
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.check_rounded,
-                          size: 12,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? accent : palette.textPrimary,
-                ),
-              ),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w800,
-                  color: palette.textSecondary,
-                ),
-              ),
-            ],
+      color: palette.bgElevated.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: Icon(icon, color: iconColor),
+        title: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontFamily: 'Nunito',
+            fontWeight: FontWeight.w800,
+            color: palette.textPrimary,
           ),
         ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            fontFamily: 'Nunito',
+            fontSize: 12,
+            color: palette.textSecondary,
+          ),
+        ),
+        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+        onTap: onTap,
       ),
     );
   }
@@ -510,7 +288,9 @@ class _ThemeBrightnessPicker extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                  isDark
+                      ? Icons.dark_mode_rounded
+                      : Icons.light_mode_rounded,
                   color: palette.accent,
                   size: 20,
                 ),
@@ -570,10 +350,11 @@ class _LanguagePicker extends StatelessWidget {
             l10n.language,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Nunito',
               fontWeight: FontWeight.w800,
               fontSize: 15,
+              color: palette.textPrimary,
             ),
           ),
         ),
@@ -587,8 +368,8 @@ class _LanguagePicker extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            // Stack the picker under the label on narrow phones so neither the
-            // label nor the segmented buttons get squeezed into overflow.
+            // Stack the picker under the label when the drawer is narrow so
+            // neither the label nor the segmented buttons overflow.
             final stacked = constraints.maxWidth < 360;
             final picker = SegmentedButton<String>(
               segments: [

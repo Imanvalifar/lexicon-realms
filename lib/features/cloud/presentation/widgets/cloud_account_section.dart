@@ -3,7 +3,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dart';
-import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_dialog.dart';
+import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/change_password_dialog.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_messages.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/phone_verification_dialog.dart';
@@ -58,7 +58,7 @@ class CloudAccountSection extends StatelessWidget {
             if (state.isAuthenticated)
               _SignedInBody(state: state, cubit: cubit)
             else
-              _GuestBody(cubit: cubit),
+              const _GuestBody(),
             if (showNotice) ...[
               const SizedBox(height: 10),
               Text(
@@ -81,9 +81,7 @@ class CloudAccountSection extends StatelessWidget {
 }
 
 class _GuestBody extends StatelessWidget {
-  const _GuestBody({required this.cubit});
-
-  final CloudCubit cubit;
+  const _GuestBody();
 
   @override
   Widget build(BuildContext context) {
@@ -96,49 +94,42 @@ class _GuestBody extends StatelessWidget {
           l10n.cloudGuestSubtitle,
           style: TextStyle(
             fontFamily: 'Nunito',
-            fontSize: 12,
+            fontSize: 12.5,
             fontWeight: FontWeight.w700,
+            height: 1.4,
             color: palette.textSecondary,
           ),
         ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () =>
-                    showAuthDialog(context, mode: AuthDialogMode.signIn),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  side: BorderSide(color: palette.borderSubtle),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: Text(
-                  l10n.cloudSignIn,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontWeight: FontWeight.w800,
-                    color: palette.textPrimary,
-                  ),
-                ),
+        const SizedBox(height: 14),
+        JuicyButton(
+          label: l10n.cloudSignIn,
+          height: 46,
+          fontSize: 15,
+          radius: 14,
+          onPressed: () => showAuthPage(context, mode: AuthMode.signIn),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 46,
+          child: OutlinedButton(
+            onPressed: () => showAuthPage(context, mode: AuthMode.signUp),
+            style: OutlinedButton.styleFrom(
+              padding: EdgeInsets.zero,
+              side: BorderSide(color: palette.borderSubtle),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: JuicyButton(
-                label: l10n.cloudCreateAccount,
-                height: 44,
-                fontSize: 13,
-                radius: 14,
-                color: palette.accent,
-                shadowColor: palette.accent.withValues(alpha: 0.6),
-                onPressed: () =>
-                    showAuthDialog(context, mode: AuthDialogMode.signUp),
+            child: Text(
+              l10n.cloudCreateAccount,
+              style: TextStyle(
+                fontFamily: 'Nunito',
+                fontWeight: FontWeight.w800,
+                fontSize: 14.5,
+                color: palette.textPrimary,
               ),
             ),
-          ],
+          ),
         ),
       ],
     );
@@ -273,30 +264,38 @@ class _SignedInBody extends StatelessWidget {
             ),
           ],
         ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: (user?.phone ?? '').isEmpty
-              ? TextButton.icon(
-                  onPressed: state.isBusy
-                      ? null
-                      : () => showPhoneVerificationDialog(context),
-                  icon: Icon(Icons.sms_outlined, size: 16, color: palette.accent),
-                  label: Text(
-                    l10n.cloudAddPhone,
-                    style: TextStyle(
-                      fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w800,
-                      fontSize: 12,
-                      color: palette.accent,
-                    ),
+        Wrap(
+          alignment: WrapAlignment.end,
+          spacing: 4,
+          children: [
+            if ((user?.phone ?? '').isEmpty)
+              TextButton.icon(
+                onPressed: state.isBusy
+                    ? null
+                    : () => showPhoneVerificationDialog(context),
+                icon: Icon(Icons.sms_outlined, size: 16, color: palette.accent),
+                label: Text(
+                  l10n.cloudAddPhone,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                    color: palette.accent,
                   ),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                )
-              : Text(
+                ),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
+                child: Text(
                   l10n.cloudPhoneAlertsOn,
                   style: TextStyle(
                     fontFamily: 'Nunito',
@@ -305,26 +304,25 @@ class _SignedInBody extends StatelessWidget {
                     color: palette.success,
                   ),
                 ),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: () => showChangePasswordDialog(context),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(
-              l10n.cloudChangePassword,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontWeight: FontWeight.w800,
-                fontSize: 12,
-                color: palette.accent,
+              ),
+            TextButton(
+              onPressed: () => showChangePasswordDialog(context),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(
+                l10n.cloudChangePassword,
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                  color: palette.accent,
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ],
     );

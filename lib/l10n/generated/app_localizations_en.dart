@@ -31,6 +31,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get profile => 'Profile';
+
+  @override
   String get retry => 'Retry';
 
   @override
@@ -2307,10 +2310,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetTitle => 'Reset password';
 
   @override
+  String get authIdentifierLabel => 'Email or phone number';
+
+  @override
   String get authEmailLabel => 'Email';
 
   @override
   String get authPasswordLabel => 'Password';
+
+  @override
+  String get authPasswordHint => 'Use at least 6 characters.';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authUseCodeInstead => 'Use a one-time code instead';
+
+  @override
+  String get authUsePasswordInstead => 'Use password instead';
+
+  @override
+  String get authPasswordMethod => 'Password';
+
+  @override
+  String get authOtpMethod => 'One-time code';
+
+  @override
+  String get authOtpSignInHint =>
+      'We\'ll send a 6-digit code to your email or phone so you can sign in without a password.';
+
+  @override
+  String get authOtpSignUpHint =>
+      'We\'ll send a 6-digit code to your email or phone to create your account.';
+
+  @override
+  String get authSubmitSendCode => 'Send code';
 
   @override
   String get authNewPasswordLabel => 'New password';
@@ -2338,10 +2376,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSubmitReset => 'Send recovery link';
 
   @override
-  String get authErrorEmailRequired => 'Enter your email address';
+  String get authErrorEmailRequired => 'Enter your email or phone number';
 
   @override
   String get authErrorEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get authErrorInvalidIdentifier =>
+      'Enter a valid email or Iranian phone number (09xxxxxxxxx)';
+
+  @override
+  String get authErrorAccountNotFound =>
+      'No account found for this email or phone. Create an account first.';
+
+  @override
+  String get authErrorOtpNotSent =>
+      'We couldn\'t send the SMS. Please wait a moment and try again.';
+
+  @override
+  String get authCreateAccountSendCode => 'Create account & send code';
 
   @override
   String get authErrorPasswordRequired => 'Enter your password';
@@ -2350,13 +2403,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorPasswordShort => 'Password must be at least 6 characters';
 
   @override
-  String get authErrorInvalidCredentials => 'Email or password is incorrect';
+  String get authErrorInvalidCredentials =>
+      'Email/phone or password is incorrect';
 
   @override
   String get authErrorEmailNotConfirmed => 'Your email isn\'t confirmed yet';
 
   @override
-  String get authErrorEmailInUse => 'An account with this email already exists';
+  String get authErrorPhoneNotConfirmed =>
+      'Your phone number isn\'t confirmed yet';
+
+  @override
+  String get authErrorEmailInUse =>
+      'An account with this email or phone already exists';
 
   @override
   String get authErrorWeakPassword => 'Password is too weak';
@@ -2381,21 +2440,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorGeneric => 'Something went wrong. Please try again.';
 
   @override
-  String get authVerifyTitle => 'Confirm your email';
+  String get authVerifyTitle => 'Confirm your code';
 
   @override
-  String authVerifyHint(String email) {
-    return 'We sent a 6-digit code to $email. Enter it below to confirm your account.';
+  String authVerifyHint(String identifier) {
+    return 'We sent a 6-digit code to $identifier. Enter it below to continue.';
   }
 
   @override
   String get authCodeLabel => '6-digit code';
 
   @override
-  String get authSubmitVerify => 'Verify email';
+  String get authSubmitVerify => 'Verify code';
 
   @override
-  String get authResendEmail => 'Resend confirmation email';
+  String get authResendEmail => 'Resend code';
 
   @override
   String authResendIn(int seconds) {
@@ -2423,11 +2482,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudSignUpConfirmNotice =>
-      'Check your email and enter the 6-digit code to activate your account.';
+      'We sent a confirmation code to your email or phone. Enter it below to activate your account.';
 
   @override
   String get cloudConfirmationResentNotice =>
-      'Confirmation email sent. Check your inbox for the new code.';
+      'Confirmation code sent. Check your inbox or messages.';
+
+  @override
+  String get cloudOtpSentNotice => 'Code sent. Enter it below to continue.';
 
   @override
   String get cloudPasswordResetNotice =>
