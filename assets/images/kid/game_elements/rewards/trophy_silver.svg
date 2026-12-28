@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#D8FEFF"/><stop offset="0.5" stop-color="#6ED7FF"/><stop offset="1" stop-color="#446CDD"/></linearGradient>
+<linearGradient id="berry" x2="0" y2="1"><stop offset="0" stop-color="#FEDAFF"/><stop offset="0.5" stop-color="#B194FF"/><stop offset="1" stop-color="#8045B1"/></linearGradient></defs>
+<path d="M31 49 L13 91 L31 85 L39 97 L50 70 L61 97 L70 85 L87 91 L69 49Z" fill="url(#berry)" stroke="#583653" stroke-width="4"/>
+<ellipse cx="77.0" cy="41.0" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="71.8" cy="56.9" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="58.4" cy="66.7" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="41.7" cy="66.7" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="28.2" cy="56.9" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="23.0" cy="41.0" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="28.1" cy="25.2" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="41.6" cy="15.3" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="58.3" cy="15.3" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="71.8" cy="25.1" rx="11" ry="11" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="50" cy="41" rx="29" ry="29" fill="url(#sky)" stroke="#583653" stroke-width="3"/>
+<ellipse cx="40" cy="44" rx="2.7" ry="4" fill="#583653"/>
+<ellipse cx="39.35" cy="42.4" rx="0.88" ry="0.88" fill="#FFFFFF"/>
+<ellipse cx="34.8" cy="49" rx="4" ry="2.5" fill="#FA8091"/>
+<ellipse cx="60" cy="44" rx="2.7" ry="4" fill="#583653"/>
+<ellipse cx="59.35" cy="42.4" rx="0.88" ry="0.88" fill="#FFFFFF"/>
+<ellipse cx="65.2" cy="49" rx="4" ry="2.5" fill="#FA8091"/>
+<path d="M46 47 q4 6 8 0" fill="none" stroke="#583653" stroke-width="2.2"/>
+<g transform="translate(50 23) scale(1)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
+</g>
+<g transform="translate(32 34) scale(0.6)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
+</g>
+</svg>

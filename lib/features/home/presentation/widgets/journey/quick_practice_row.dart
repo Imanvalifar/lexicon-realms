@@ -67,17 +67,16 @@ class QuickPracticeRow extends StatelessWidget {
                               dimension: 34,
                               child: ClipRect(
                                 child: OverflowBox(
-                                  alignment: palette.mode.isChildren
-                                      ? Alignment.bottomCenter : Alignment.topCenter,
+                                  alignment: Alignment.center,
                                   minWidth: 102, maxWidth: 102,
-                                  minHeight: 68, maxHeight: 68,
-                                  child: Image.asset(GameSvgAssets.prismAtlas,
+                                  minHeight: 34, maxHeight: 34,
+                                  child: Image.asset(GameArt.of(context).prismAtlas,
                                       excludeFromSemantics: true),
                                 ),
                               ),
                             )
                           else
-                            SvgAsset(mode.svgAsset, width: 34, height: 34),
+                            SvgAsset(mode.svgAsset(GameArt.of(context)), width: 34, height: 34),
                           const SizedBox(height: 6),
                           Text(
                             context.l10n.modeLabel(mode),

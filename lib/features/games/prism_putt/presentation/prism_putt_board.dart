@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
@@ -49,9 +50,10 @@ class PrismPuttBoard extends StatefulWidget {
 }
 
 class PrismPuttBoardState extends State<PrismPuttBoard>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, BoardSprites<PrismPuttBoard> {
   late final AnimationController _flight;
-  ui.Image? _atlas;
+  @override
+  String get sheetPath => GameArt.of(context).prismAtlas;
   PrismRound? _round;
   PrismViewport? _view;
   int _index = -1;
@@ -71,7 +73,6 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
       ..addListener(_contacts)
       ..addStatusListener(_onStatus);
     widget.hintTrigger.addListener(_hint);
-    unawaited(_loadAtlas());
   }
 
   @override
@@ -83,33 +84,10 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
     }
   }
 
-  Future<void> _loadAtlas() async {
-    try {
-      final bytes = await rootBundle.load(GameSvgAssets.prismAtlas);
-      final codec = await ui.instantiateImageCodec(
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-      );
-      try {
-        final image = (await codec.getNextFrame()).image;
-        if (mounted) {
-          setState(() => _atlas = image);
-        } else {
-          image.dispose();
-        }
-      } finally {
-        codec.dispose();
-      }
-    } catch (error) {
-      // The painter also has vector fallbacks for every game piece.
-      debugPrint('Prism Putt atlas unavailable: $error');
-    }
-  }
-
   @override
   void dispose() {
     widget.hintTrigger.removeListener(_hint);
     _flight.dispose();
-    _atlas?.dispose();
     super.dispose();
   }
 
@@ -303,7 +281,7 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
                 final line = r.line;
                 return Stack(fit: StackFit.expand, children: [
                   RepaintBoundary(
-                    child: CustomPaint(painter: _TablePainter(view, r.course, _atlas)),
+                    child: CustomPaint(painter: _TablePainter(view, r.course, spriteSheet)),
                   ),
                   Listener(
                     key: const ValueKey('prism-field'),
@@ -318,7 +296,7 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
                       child: CustomPaint(painter: _PlayPainter(
                         view: view, course: r.course, line: line, rolling: r.rolling,
                         complete: r.complete, hinted: r.hinted, motion: _flight,
-                        atlas: _atlas, accent: accent,
+                        atlas: spriteSheet, accent: accent,
                       )),
                     ),
                   ),

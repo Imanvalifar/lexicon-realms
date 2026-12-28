@@ -10,7 +10,7 @@ import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
-import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
@@ -299,7 +299,7 @@ class _JourneyTabState extends State<JourneyTab> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgAsset(
-                              HeroVisualCatalog.iconAsset('coin'),
+                              GameArt.of(context).icon('coin'),
                               width: 22,
                               height: 22,
                             ),
@@ -723,7 +723,7 @@ class _CustomizeHeroButtonState extends State<_CustomizeHeroButton> {
               ),
               child: Center(
                 child: SvgAsset(
-                  HeroVisualCatalog.iconAsset(context.worldPalette.mode.isChildren ? 'chest' : 'armor'),
+                  GameArt.of(context).icon(context.worldPalette.mode.isChildren ? 'chest' : 'armor'),
                   width: 34,
                   height: 34,
                 ),
@@ -785,7 +785,7 @@ class _HeroBonusRack extends StatelessWidget {
       children: [
         _HeroStatBadge(
           palette: palette,
-          iconAsset: HeroVisualCatalog.iconAsset('crown'),
+          iconAsset: GameArt.of(context).icon('crown'),
           value: 'Lv.$level',
           label: tierTitle.toUpperCase(),
           accent: const Color(0xFFA78BFA),
@@ -793,7 +793,7 @@ class _HeroBonusRack extends StatelessWidget {
         const SizedBox(height: 10),
         _HeroStatBadge(
           palette: palette,
-          iconAsset: HeroVisualCatalog.iconAsset('bolt'),
+          iconAsset: GameArt.of(context).icon('bolt'),
           value: '+$xpBonus%',
           label: 'XP',
           accent: const Color(0xFF38BDF8),
@@ -801,7 +801,7 @@ class _HeroBonusRack extends StatelessWidget {
         const SizedBox(height: 10),
         _HeroStatBadge(
           palette: palette,
-          iconAsset: HeroVisualCatalog.iconAsset('coin'),
+          iconAsset: GameArt.of(context).icon('coin'),
           value: '+$coinBonus%',
           label: 'COINS',
           accent: const Color(0xFFF59E0B),

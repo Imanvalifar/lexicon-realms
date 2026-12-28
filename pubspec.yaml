@@ -65,12 +65,16 @@ flutter:
     - assets/database/
     - assets/audio/sfx/
     - assets/audio/music/
-    - assets/images/shared/game_elements/gems/
-    - assets/images/shared/game_elements/sky/
-    - assets/images/shared/game_elements/terrain/
-    - assets/images/shared/game_elements/rewards/
-    - assets/images/shared/game_elements/props/
-    - assets/images/shared/game_elements/characters/
+    - assets/images/adult/game_elements/gems/
+    - assets/images/kid/game_elements/gems/
+
+    - assets/images/adult/game_elements/terrain/
+    - assets/images/kid/game_elements/terrain/
+    - assets/images/adult/game_elements/rewards/
+    - assets/images/kid/game_elements/rewards/
+    - assets/images/adult/game_elements/props/
+    - assets/images/kid/game_elements/props/
+
     - assets/images/adult/companions/auras/
     - assets/images/adult/companions/backs/
     - assets/images/adult/companions/eyes/
@@ -92,8 +96,10 @@ flutter:
     - assets/images/kid/companions/pockets/
     - assets/images/kid/companions/toys/
     - assets/images/kid/realms/
-    - assets/images/shared/icons/
-    - assets/images/shared/maps/
+    - assets/images/adult/icons/
+    - assets/images/kid/icons/
+    - assets/images/adult/maps/
+    - assets/images/kid/maps/
 
   fonts:
     - family: Fredoka

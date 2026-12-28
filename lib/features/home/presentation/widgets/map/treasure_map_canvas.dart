@@ -153,8 +153,8 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
               child: IgnorePointer(
                 child: SvgAsset(
                   widget.states[bossIdx].completed
-                      ? GameSvgAssets.chestOpen
-                      : GameSvgAssets.chestClosed,
+                      ? GameArt.of(context).chestOpen
+                      : GameArt.of(context).chestClosed,
                   width: 38,
                   height: 38,
                 ),

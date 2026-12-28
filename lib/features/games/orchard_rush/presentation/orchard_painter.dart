@@ -149,7 +149,7 @@ class _OrchardPainter extends CustomPainter {
     final cell = image.width / 4;
     canvas.drawImageRect(
       image,
-      Rect.fromLTWH(kind * cell, round.children ? cell : 0, cell, cell).deflate(1),
+      Rect.fromLTWH(kind * cell, 0, cell, cell).deflate(1),
       Rect.fromCircle(center: Offset.zero, radius: r),
       _sprite..color = Colors.white.withValues(alpha: opacity),
     );

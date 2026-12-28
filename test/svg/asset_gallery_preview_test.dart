@@ -28,11 +28,10 @@ void main() {
       'weapon_steel_sword', 'weapon_elven_bow', 'weapon_blue_staff', 'weapon_gold_staff', 'weapon_crimson_greatsword',
       'offhand_citadel_shield', 'offhand_aegis_shield', 'offhand_wooden_buckler', 'offhand_arcane_tome', 'offhand_lantern',
     ];
-    const gameAssets = [
-      GameSvgAssets.gemBlue, GameSvgAssets.gemGreen, GameSvgAssets.gemOrange, GameSvgAssets.gemRed,
-      GameSvgAssets.coin, GameSvgAssets.heart, GameSvgAssets.star, GameSvgAssets.coinBag,
-      GameSvgAssets.chestClosed, GameSvgAssets.chestOpen, GameSvgAssets.crateWood, GameSvgAssets.crateDanger,
-      GameSvgAssets.trophyGold, GameSvgAssets.magicAnvil, GameSvgAssets.tree1, GameSvgAssets.moonFull,
+    final gameAssets = [
+      for (final art in GameArt.values) ...[
+        ...art.gems, art.chestClosed, art.coin, art.trophyGold, art.magicAnvil,
+      ],
     ];
 
     await tester.runAsync(() async {

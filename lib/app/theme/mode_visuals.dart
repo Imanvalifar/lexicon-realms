@@ -6,20 +6,20 @@ import 'app_colors.dart';
 
 /// Presentation-only visual metadata for [GameMode].
 extension GameModeVisuals on GameMode {
-  String get svgAsset {
+  String svgAsset(GameArt art) {
     switch (this) {
       case GameMode.orchardRush:
-        return GameSvgAssets.gemRed;
+        return art.gemRed;
       case GameMode.spellForge:
-        return GameSvgAssets.gemOrange;
+        return art.gemOrange;
       case GameMode.runeBridge:
-        return GameSvgAssets.gemBlue;
+        return art.gemBlue;
       case GameMode.bossBattle:
-        return GameSvgAssets.gemOrange;
+        return art.gemOrange;
       case GameMode.prismPutt:
-        return GameSvgAssets.gemGreen;
+        return art.gemGreen;
       case GameMode.treasureQuest:
-        return GameSvgAssets.crateMystery;
+        return art.crateMystery;
     }
   }
 

@@ -40,8 +40,8 @@ class TrophiesTab extends StatelessWidget {
           gradient: palette.heroCardGradient,
           child: Row(
             children: [
-              const SvgAsset(
-                GameSvgAssets.trophyGold,
+              SvgAsset(
+                GameArt.of(context).trophyGold,
                 width: 56,
                 height: 64,
               ),
@@ -205,9 +205,9 @@ class _TrophyPedestalCard extends StatelessWidget {
                 opacity: isUnlocked ? 1.0 : 0.35,
                 child: SvgAsset(
                   switch (tierIndex % 3) {
-                    0 => GameSvgAssets.trophyGold,
-                    1 => GameSvgAssets.trophySilver,
-                    _ => GameSvgAssets.trophyBronze,
+                    0 => GameArt.of(context).trophyGold,
+                    1 => GameArt.of(context).trophySilver,
+                    _ => GameArt.of(context).trophyBronze,
                   },
                   width: 54,
                   height: 60,
@@ -244,7 +244,7 @@ class _TrophyPedestalCard extends StatelessWidget {
                             color: palette.gold,
                           ),
                         ),
-                        const SvgAsset(GameSvgAssets.coin, width: 16, height: 16),
+                        SvgAsset(GameArt.of(context).coin, width: 16, height: 16),
                       ],
                     ),
                   ],

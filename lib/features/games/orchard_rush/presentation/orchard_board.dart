@@ -5,7 +5,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart' show SemanticsProperties;
-import 'package:flutter/services.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
@@ -46,14 +47,15 @@ class OrchardBoard extends StatefulWidget {
 }
 
 class OrchardBoardState extends State<OrchardBoard>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, BoardSprites<OrchardBoard> {
   late final Ticker _ticker;
   final _paint = _PaintClock();
   final _labels = <TextPainter>[];
   final _trail = <(Offset, double)>[];
   double _age = 0;
   bool _slow = false;
-  ui.Image? _atlas;
+  @override
+  String get sheetPath => GameArt.of(context).orchardAtlas;
   Duration? _lastFrame;
   OrchardRound? _round;
   int _index = -1;
@@ -66,7 +68,6 @@ class OrchardBoardState extends State<OrchardBoard>
     super.initState();
     _ticker = createTicker(_frame)..start();
     widget.hintTrigger.addListener(_hint);
-    unawaited(_loadFruit());
   }
 
   @override
@@ -75,28 +76,6 @@ class OrchardBoardState extends State<OrchardBoard>
     if (widget.hintTrigger != oldWidget.hintTrigger) {
       oldWidget.hintTrigger.removeListener(_hint);
       widget.hintTrigger.addListener(_hint);
-    }
-  }
-
-  Future<void> _loadFruit() async {
-    try {
-      final bytes = await rootBundle.load('assets/images/shared/game_elements/props/orchard.webp');
-      final codec = await ui.instantiateImageCodec(
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-      );
-      try {
-        final image = (await codec.getNextFrame()).image;
-        if (!mounted) {
-          image.dispose();
-          return;
-        }
-        setState(() => _atlas = image);
-      } finally {
-        codec.dispose();
-      }
-    } catch (error) {
-      // The procedural fruit remains playable if a platform lacks WebP.
-      debugPrint('Orchard sprite unavailable: $error');
     }
   }
 
@@ -113,7 +92,6 @@ class OrchardBoardState extends State<OrchardBoard>
     _ticker.dispose();
     _paint.dispose();
     _releaseLabels();
-    _atlas?.dispose();
     super.dispose();
   }
 
@@ -282,7 +260,7 @@ class OrchardBoardState extends State<OrchardBoard>
                       child: CustomPaint(
                         painter: _OrchardPainter(
                           round: _round!,
-                          atlas: _atlas,
+                          atlas: spriteSheet,
                           labels: _labels,
                           trail: _trail,
                           pulse: _paint,

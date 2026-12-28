@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import '../catalog/hero_visual_catalog.dart';
 import 'companion_figure.dart';
 import 'hero_part_views.dart';
@@ -82,7 +83,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
   };
 
   String _tabIcon(ArmoryTab tab, WorldPalette palette) =>
-      palette.mode.isChildren ? HeroVisualCatalog.iconAsset(switch (tab) {
+      palette.mode.isChildren ? GameArt.of(context).icon(switch (tab) {
         ArmoryTab.heroes => 'heart',
         ArmoryTab.weapons => 'star',
         ArmoryTab.outfits => 'cape',
@@ -90,12 +91,12 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
         ArmoryTab.offhand => 'chest',
         ArmoryTab.cloaks => 'gem',
       }) : switch (tab) {
-    ArmoryTab.heroes => HeroVisualCatalog.iconAsset('helmet'),
-    ArmoryTab.weapons => HeroVisualCatalog.iconAsset('sword'),
-    ArmoryTab.outfits => HeroVisualCatalog.iconAsset('armor'),
-    ArmoryTab.headgear => HeroVisualCatalog.iconAsset('crown'),
-    ArmoryTab.offhand => HeroVisualCatalog.iconAsset('shield'),
-    ArmoryTab.cloaks => HeroVisualCatalog.iconAsset('cape'),
+    ArmoryTab.heroes => GameArt.of(context).icon('helmet'),
+    ArmoryTab.weapons => GameArt.of(context).icon('sword'),
+    ArmoryTab.outfits => GameArt.of(context).icon('armor'),
+    ArmoryTab.headgear => GameArt.of(context).icon('crown'),
+    ArmoryTab.offhand => GameArt.of(context).icon('shield'),
+    ArmoryTab.cloaks => GameArt.of(context).icon('cape'),
   };
 
   CompanionItemSlot? _slotForTab(ArmoryTab tab) => switch (tab) {
@@ -163,7 +164,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                 Row(
                   children: [
                     SvgAsset(
-                      HeroVisualCatalog.iconAsset('chest'),
+                      GameArt.of(context).icon('chest'),
                       width: 28,
                       height: 28,
                     ),
@@ -601,7 +602,7 @@ class _CoinBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgAsset(HeroVisualCatalog.iconAsset('coin'), width: 20, height: 20),
+          SvgAsset(GameArt.of(context).icon('coin'), width: 20, height: 20),
           const SizedBox(width: 5),
           Text(
             '$coins',

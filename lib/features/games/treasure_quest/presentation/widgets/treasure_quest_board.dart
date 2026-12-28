@@ -259,9 +259,9 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
         child: n == _trail.head
             ? const SizedBox.shrink()
             : _trail.rocks.contains(n)
-                ? SvgAsset(GameSvgAssets.rockPeak, height: size, width: size)
+                ? SvgAsset(GameArt.forMode(widget.worldMode).rockPeak, height: size, width: size)
                 : jewel && !used
-                    ? SvgAsset(GameSvgAssets.gems[n % 4], height: size, width: size)
+                    ? SvgAsset(GameArt.forMode(widget.worldMode).gems[n % 4], height: size, width: size)
                     : jewel && _hintIndex == null
                         ? FittedBox(child: Text(kids ? '+20' : '+15',
                             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)))

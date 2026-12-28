@@ -1,63 +1,35 @@
-/// Typed catalog of vector `.svg` game assets grouped by folder under
-/// `assets/images/shared/game_elements/`.
-class GameSvgAssets {
-  GameSvgAssets._();
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
-  static const String _root = 'assets/images/shared/game_elements';
-  static const String _gems = '$_root/gems';
-  static const String _sky = '$_root/sky';
-  static const String _terrain = '$_root/terrain';
-  static const String _rewards = '$_root/rewards';
-  static const String _props = '$_root/props';
-  static const String _characters = '$_root/characters';
+/// Resolve the world once, before selecting an icon, sprite sheet or scene.
+enum GameArt {
+  adult, kid;
 
-  // Elemental gems
-  static const String gemBlue = '$_gems/gem_blue.svg';
-  static const String gemRed = '$_gems/gem_red.svg';
-  static const String gemGreen = '$_gems/gem_green.svg';
-  static const String gemOrange = '$_gems/gem_orange.svg';
-  static const List<String> gems = [gemBlue, gemGreen, gemOrange, gemRed];
+  static GameArt forMode(WorldMode mode) => mode.isChildren ? kid : adult;
+  static GameArt of(BuildContext context) => forMode(context.worldPalette.mode);
 
-  // Sky & atmosphere
-  static const String cloud1 = '$_sky/cloud_1.svg';
-  static const String cloud2 = '$_sky/cloud_2.svg';
-  static const String cloud3 = '$_sky/cloud_3.svg';
-  static const String moonFull = '$_sky/moon_full.svg';
-  static const String moonCrescent = '$_sky/moon_crescent.svg';
+  String get root => 'assets/images/$name';
+  String get _elements => '$root/game_elements';
+  String get _props => '$_elements/props';
+  String icon(String id) => '$root/icons/icon_$id.svg';
+  String get coin => icon('coin');
 
-  // Nature & terrain
-  static const String tree1 = '$_terrain/tree_1.svg';
-  static const String tree2 = '$_terrain/tree_2.svg';
-  static const String tree3 = '$_terrain/tree_3.svg';
-  static const String rockLow = '$_terrain/rock_low.svg';
-  static const String rockPeak = '$_terrain/rock_peak.svg';
+  String get gemBlue => '$_elements/gems/gem_blue.svg';
+  String get gemRed => '$_elements/gems/gem_red.svg';
+  String get gemGreen => '$_elements/gems/gem_green.svg';
+  String get gemOrange => '$_elements/gems/gem_orange.svg';
+  List<String> get gems => [gemBlue, gemGreen, gemOrange, gemRed];
+  String get rockPeak => '$_elements/terrain/rock_peak.svg';
+  String get trophyGold => '$_elements/rewards/trophy_gold.svg';
+  String get trophySilver => '$_elements/rewards/trophy_silver.svg';
+  String get trophyBronze => '$_elements/rewards/trophy_bronze.svg';
 
-  // Trophies & rewards
-  static const String trophyGold = '$_rewards/trophy_gold.svg';
-  static const String trophySilver = '$_rewards/trophy_silver.svg';
-  static const String trophyBronze = '$_rewards/trophy_bronze.svg';
-  static const String coin = '$_rewards/coin.svg';
-  static const String star = '$_rewards/star.svg';
-  static const String heart = '$_rewards/heart.svg';
-  static const String coinBag = '$_rewards/coin_bag.svg';
-
-  // Interactive quest props
-  static const String crateMystery = '$_props/crate_mystery.svg';
-  static const String crateDanger = '$_props/crate_danger.svg';
-  static const String crateWood = '$_props/crate_wood.svg';
-  static const String signArrow = '$_props/sign_arrow.svg';
-  static const String signBoard = '$_props/sign_board.svg';
-  static const String skull = '$_props/skull.svg';
-  static const String sword = '$_props/sword.svg';
-  static const String chestClosed = '$_props/chest_closed.svg';
-  static const String chestOpen = '$_props/chest_open.svg';
-  static const String magicAnvil = '$_props/magic_anvil.svg';
-
-  // The top row is the observatory set and the bottom row is the pond.
-  static const String prismAtlas = '$_props/prism_putt.webp';
-
-  // Characters
-  static const String heroMage = '$_characters/hero_mage.svg';
-  static const String babelBoss = '$_characters/babel_boss.svg';
-  static const String heroRunner = '$_characters/hero_runner.svg';
+  String get crateMystery => '$_props/crate_mystery.svg';
+  String get crateDanger => this == kid ? chestClosed : '$_props/crate_danger.svg';
+  String get chestClosed => '$_props/chest_closed.svg';
+  String get chestOpen => '$_props/chest_open.svg';
+  String get magicAnvil => '$_props/magic_anvil.svg';
+  String get prismAtlas => '$_props/prism_putt.webp';
+  String get orchardAtlas => '$_props/orchard.webp';
 }

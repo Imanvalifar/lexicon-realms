@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#FFF995"/><stop offset="0.5" stop-color="#FFBA36"/><stop offset="1" stop-color="#EF6F32"/></linearGradient></defs>
+<ellipse cx="50" cy="51" rx="43" ry="43" fill="url(#sun)" stroke="#583653" stroke-width="4"/>
+<ellipse cx="50" cy="51" rx="34" ry="34" fill="#FFA43D" stroke="#583653" stroke-width="3"/>
+<ellipse cx="50" cy="53" rx="30" ry="30" fill="url(#sun)"/>
+<ellipse cx="34" cy="48" rx="5" ry="6" fill="#583653"/>
+<ellipse cx="44" cy="37" rx="5" ry="6" fill="#583653"/>
+<ellipse cx="58" cy="37" rx="5" ry="6" fill="#583653"/>
+<ellipse cx="67" cy="48" rx="5" ry="6" fill="#583653"/>
+<path d="M37 62 Q49 39 63 61 Q67 73 51 69 Q32 73 37 62Z" fill="#583653"/>
+<g transform="translate(24 26) scale(1)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
+</g>
+<g transform="translate(77 68) scale(0.65)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
+</g>
+</svg>

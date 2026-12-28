@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/ambient_background.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
-import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
@@ -143,7 +143,7 @@ class _RootShellPageState extends State<RootShellPage> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgAsset(
-                              HeroVisualCatalog.iconAsset('coin'),
+                              GameArt.of(context).icon('coin'),
                               width: 20,
                               height: 20,
                             ),

@@ -15,7 +15,7 @@ import '../spell_forge_game.dart';
 class AnvilBoard extends PositionComponent with TapCallbacks, HasGameReference<SpellForgeGame> {
   AnvilBoard() : super(priority: 15);
 
-  final FlameSvgRenderer _anvilSvg = FlameSvgRenderer(GameSvgAssets.magicAnvil);
+  late final _anvilSvg = FlameSvgRenderer(GameArt.forMode(game.worldMode).magicAnvil);
   double _time = 0;
   final TextPaint _letterPaint = TextPaint(
     style: const TextStyle(

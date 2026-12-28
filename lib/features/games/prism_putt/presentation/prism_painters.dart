@@ -34,7 +34,7 @@ abstract class _PrismPainter extends CustomPainter {
     }
     final cell = image.width / 3;
     canvas.drawImageRect(
-      image, Rect.fromLTWH(index * cell, kids ? cell : 0, cell, cell).deflate(1.5),
+      image, Rect.fromLTWH(index * cell, 0, cell, cell).deflate(1.5),
       Rect.fromCircle(center: center, radius: r), _imagePaint,
     );
   }

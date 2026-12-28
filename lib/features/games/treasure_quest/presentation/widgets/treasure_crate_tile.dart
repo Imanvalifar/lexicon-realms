@@ -26,11 +26,11 @@ class TreasureCrateTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final art = GameArt.forMode(worldMode);
     final crateAsset = switch (revealState) {
-      CrateRevealState.idle => GameSvgAssets.chestClosed,
-      CrateRevealState.correct => GameSvgAssets.chestOpen,
-      CrateRevealState.wrong => worldMode.isChildren
-          ? GameSvgAssets.chestClosed : GameSvgAssets.crateDanger,
+      CrateRevealState.idle => art.chestClosed,
+      CrateRevealState.correct => art.chestOpen,
+      CrateRevealState.wrong => art.crateDanger,
     };
 
     final borderColor = switch (revealState) {

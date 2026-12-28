@@ -28,7 +28,7 @@ class HeroRankCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               _MiniCurrencyChip(
-                svgAsset: GameSvgAssets.coin,
+                svgAsset: GameArt.of(context).coin,
                 value: '${profile.coins}',
                 color: palette.gold,
               ),

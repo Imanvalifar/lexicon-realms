@@ -145,6 +145,7 @@ class EnemyScaling {
         primaryColor: const Color(0xFFEF4444),
         secondaryColor: const Color(0xFFFCA5A5),
         headPath: HeroVisualCatalog.assetForStem('head_malakor'),
+        eyesPath: HeroVisualCatalog.assetForStem('eyes_malakor'),
         bodyPath: HeroVisualCatalog.assetForStem('outfit_darklord'),
         weaponPath: HeroVisualCatalog.assetForStem('weapon_crimson_greatsword'),
         backPath: HeroVisualCatalog.assetForStem('back_crimson'),

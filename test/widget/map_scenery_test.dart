@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
@@ -15,10 +16,12 @@ void main() {
     for (final style in MapArtStyle.values) {
       expect(style.landmarks.toSet(), hasLength(3));
       expect(routes.add(style.landmarks.join('/')), isTrue, reason: style.name);
-      paths.addAll(style.landmarks.map(MapAssets.terrain));
+      for (final art in GameArt.values) {
+        paths.addAll(style.landmarks.map((name) => MapAssets.terrain(name, art)));
+      }
     }
     expect(routes, hasLength(22));
-    expect(paths, hasLength(24));
+    expect(paths, hasLength(48));
     for (final path in paths) {
       expect(path, endsWith('.avif'));
       expect(String.fromCharCodes(File(path).readAsBytesSync(), 4, 12), 'ftypavif');
@@ -32,14 +35,14 @@ void main() {
         }
       }
     }
-    expect(paths, hasLength(30));
+    expect(paths, hasLength(60));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);
       expect(file.existsSync(), isTrue, reason: path);
       totalBytes += file.lengthSync();
     }
-    expect(totalBytes, lessThan(2500000));
+    expect(totalBytes, lessThan(3500000));
   });
 
   test('the camera, hero and marker agree at all ten stops', () {
@@ -83,7 +86,7 @@ void main() {
     final context = tester.element(find.byType(SizedBox));
     await tester.runAsync(() async {
       for (final name in theme.style.landmarks) {
-        await precacheImage(AvifAsset(MapAssets.terrain(name)), context);
+        await precacheImage(AvifAsset(MapAssets.terrain(name, GameArt.adult)), context);
       }
     });
     await tester.pumpWidget(

@@ -16,7 +16,6 @@ void main() {
     final dirs = [
       Directory('assets/images/adult'),
       Directory('assets/images/kid'),
-      Directory('assets/images/shared'),
     ];
     var count = 0;
     for (final dir in dirs) {
@@ -45,7 +44,7 @@ void main() {
       'assets/images/adult/companions/heads/head_aldric.svg',
     );
     final icon = await SvgPictureCache.load(
-      'assets/images/shared/icons/icon_sword.svg',
+      'assets/images/adult/icons/icon_sword.svg',
     );
     final enemy = await SvgPictureCache.load(
       'assets/images/adult/enemies/bodies/enemy_body_t1.svg',

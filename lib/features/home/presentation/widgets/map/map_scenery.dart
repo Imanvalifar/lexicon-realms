@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,8 +36,8 @@ extension MapScenery on MapArtStyle {
 }
 
 abstract final class MapAssets {
-  static const folder = 'assets/images/shared/maps';
-  static String terrain(String name) => '$folder/$name.avif';
+  static String terrain(String name, GameArt art) =>
+      '${art.root}/maps/$name.avif';
 
   static String marker({
     required bool children,
@@ -45,7 +46,8 @@ abstract final class MapAssets {
   }) {
     final collection = children ? 'garden' : 'royal';
     final state = occupied ? 'base' : completed ? 'cleared' : 'locked';
-    return '$folder/${collection}_$state.webp';
+    final art = children ? GameArt.kid : GameArt.adult;
+    return '${art.root}/maps/${collection}_$state.webp';
   }
 }
 
@@ -59,6 +61,7 @@ class IllustratedTerrain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final art = GameArt.of(context);
     final panels = theme.style.landmarks;
     final step = size.height / panels.length;
     final height = step * 1024 / 864;
@@ -83,7 +86,7 @@ class IllustratedTerrain extends StatelessWidget {
                   width: width,
                   height: 1024,
                   child: Image(
-                    image: AvifAsset(MapAssets.terrain(panels[i])),
+                    image: AvifAsset(MapAssets.terrain(panels[i], art)),
                     excludeFromSemantics: true,
                     fit: BoxFit.fill,
                     centerSlice: width > 492

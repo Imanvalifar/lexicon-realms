@@ -3,7 +3,6 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:material_ui/material_ui.dart';
 
 const String kImagesRoot = 'assets/images';
-const String kSharedIconRoot = '$kImagesRoot/shared/icons';
 
 /// Resolved SVG layer paths for a humanoid companion on the shared 360x460 rig.
 @immutable
@@ -54,8 +53,6 @@ class HeroLayerSpec {
 /// Maps domain companion & shop item IDs to layered SVG artwork and tight
 /// thumbnail crop rectangles on the shared 360x460 character canvas.
 abstract final class HeroVisualCatalog {
-  static String iconAsset(String name) => '$kSharedIconRoot/icon_$name.svg';
-
   /// Part stem prefix -> folder under [kImagesRoot]. The first folder is the
   /// world (`adult` or `kid`), the rest is the category path.
   static const Map<String, String> _stemFolders = {
