@@ -4,6 +4,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
+import 'package:lexicon_realms/core/environment/environment_renderer.dart';
+import 'package:lexicon_realms/core/environment/motion_mesh.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/environment/scenery_renderer.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
@@ -11,37 +14,24 @@ import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 
 Future<Uint8List> _frame(
-  ui.Image base, SceneryRenderer renderer, Size size, double? time,
-) async {
+  EnvironmentRenderer art,
+  Size size,
+  double time, {
+  SceneryRenderer? overlay,
+  bool still = false,
+}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final depth = canvas.getSaveCount();
-  final panel = renderer.profile.panel;
-  final wide = panel && size.aspectRatio > 492 / 1024;
-  paintImage(
-    canvas: canvas,
-    rect: Offset.zero & size,
-    image: base,
-    filterQuality: FilterQuality.low,
-    fit: wide ? BoxFit.fill : BoxFit.cover,
-    centerSlice: wide ? const Rect.fromLTRB(190, 200, 302, 824) : null,
-    scale: wide ? 1024 / size.height : 1,
-  );
-  if (panel) {
-    final scale = size.height / 1024;
-    final width = wide ? size.width / scale : 492.0;
-    canvas.save();
-    canvas.translate((size.width - width * scale) / 2, 0);
-    canvas.scale(scale);
-    if (time != null) renderer.paint(canvas, Size(width, 1024), time);
-    canvas.restore();
-  } else if (time != null) {
-    renderer.paint(canvas, size, time);
-  }
+  art.paint(canvas, size, time, 1, still: still);
+  overlay?.paint(canvas, size, time);
   expect(canvas.getSaveCount(), depth);
   final picture = recorder.endRecording();
   try {
-    final result = await picture.toImage(size.width.toInt(), size.height.toInt());
+    final result = await picture.toImage(
+      size.width.toInt(),
+      size.height.toInt(),
+    );
     try {
       final bytes = (await result.toByteData())!;
       return bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
@@ -67,38 +57,118 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final scenes = <String, Scenery>{
     for (final entry in realmProfiles.entries)
-      RealmArt.path(null,
+      RealmArt.path(
+        null,
         fallback: entry.key,
-        children: const {'meadow', 'beach', 'storybook', 'snow'}.contains(entry.key),
+        children: const {
+          'meadow',
+          'beach',
+          'storybook',
+          'snow',
+        }.contains(entry.key),
       ): entry.value,
     for (final art in GameArt.values)
-      for (final entry in (art == GameArt.kid ? kidPanels : adultPanels).entries)
+      for (final entry
+          in (art == GameArt.kid ? kidPanels : adultPanels).entries)
         MapAssets.terrain(entry.key, art): entry.value,
   };
-  for (final scene in scenes.entries) {
-    test('AVIF motion and coverage / ${scene.key}', () async {
-      final renderer = SceneryRenderer(scene.value);
-      final image = await AvifAsset(scene.key).decodeImage();
+  test('every campaign surface has a registered motion texture', () {
+    expect(
+      environments.values.map((art) => art.source).toSet(),
+      scenes.keys.toSet(),
+    );
+    expect(environments.length, 60);
+  });
+
+  for (final art in environments.values) {
+    test('AVIF motion and coverage / ${art.key}', () async {
+      final profile = scenes[art.source]!;
+      final renderer = SceneryRenderer(profile);
+      final image = await AvifAsset(art.source).decodeImage();
       addTearDown(image.dispose);
-      final panel = scene.value.panel;
-      expect(image.width / image.height,
-          closeTo(panel ? 492 / 1024 : scene.value.aspect!, .00001));
-      for (final size in panel
-          ? const [Size(194, 480), Size(510, 320)]
-          : const [Size(200, 432), Size(480, 224)]) {
-        final base = await _frame(image, renderer, size, null);
-        final first = await _frame(image, renderer, size, 1.75);
-        final later = await _frame(image, renderer, size, 4.25);
-        final changed = _differentPixels(first, later);
-        expect(changed, greaterThan(6), reason: 'frozen or cropped out at $size');
-        expect(_differentPixels(base, first), lessThan(size.width * size.height * .18),
-            reason: 'overlay obscures too much of $size');
-        if (panel) {
+      expect((image.width, image.height), (art.width, art.height));
+      expect(art.ground != null, profile.panel);
+      expect(
+        image.width / image.height,
+        closeTo(profile.panel ? 492 / 1024 : profile.aspect!, .00001),
+      );
+      final mask = await SceneryCache.texture(art.mask);
+      addTearDown(mask.dispose);
+      expect(mask.image.width, (art.width / 3).round());
+      expect(mask.image.height, (art.height / 3).round());
+      final tile = profile.panel
+          ? await AvifAsset(art.clearing).decodeImage()
+          : null;
+      if (tile != null) {
+        expect((tile.width, tile.height), (1024, 1024));
+        addTearDown(tile.dispose);
+      }
+      final surface = EnvironmentRenderer(art, image, clearing: tile);
+      addTearDown(surface.dispose);
+      if (art.rotor != null) {
+        final layer = await SceneryCache.texture(art.layer);
+        addTearDown(layer.dispose);
+        expect(layer.image.width, art.rotor!.radius * 4);
+        expect(layer.image.height, art.rotor!.radius * 2);
+        surface.rotorSheet = layer.image;
+      }
+      final program = await EnvironmentRenderer.program;
+      expect(program, isNotNull);
+      surface.bind(program!, mask.image);
+      for (final size
+          in profile.panel
+              ? const [Size(194, 480), Size(412, 320)]
+              : const [Size(200, 432), Size(480, 224)]) {
+        // No particles in either frame. The actual texture must animate.
+        final first = await _frame(surface, size, 1.75);
+        final later = await _frame(surface, size, 4.25);
+        expect(surface.animated, isTrue);
+        expect(
+          _differentPixels(first, later),
+          greaterThan(100),
+          reason: 'frozen $size',
+        );
+        final decor = await _frame(surface, size, 1.75, overlay: renderer);
+        final changed = _differentPixels(first, decor);
+        expect(
+          changed,
+          greaterThan(6),
+          reason: 'atmosphere cropped out at $size',
+        );
+        expect(changed, lessThan(size.width * size.height * .18));
+        if (profile.panel) {
           final edge = (size.height * .9).ceil() * size.width.toInt() * 4;
-          expect(_differentPixels(Uint8List.sublistView(base, edge),
-              Uint8List.sublistView(first, edge)), 0, reason: 'overlap must remain clear');
+          expect(
+            _differentPixels(
+              Uint8List.sublistView(later, edge),
+              Uint8List.sublistView(decor, edge),
+            ),
+            0,
+            reason: 'overlap must remain clear',
+          );
         }
       }
+      surface.dispose();
+      expect(surface.animated, isFalse);
+      final samples = await mask.image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      // Exercise the non-fragment-program backend directly.
+      final fallback = EnvironmentRenderer(art, image, clearing: tile);
+      addTearDown(fallback.dispose);
+      fallback.setMesh(MotionMesh(art, image, mask.image, samples!));
+      const size = Size(280, 232);
+      final a = await _frame(fallback, size, 1);
+      final b = await _frame(fallback, size, 3.4);
+      expect(fallback.usingMesh, isTrue);
+      expect(_differentPixels(a, b), greaterThan(8));
+      expect(a[4 * (280 * 116 + 140) + 3], 255);
+      final still = await _frame(surface, const Size(246, 200), 2);
+      expect(
+        still,
+        await _frame(surface, const Size(246, 200), 14, still: true),
+      );
+      expect(still[4 * (246 * 100 + 123) + 3], 255);
     });
   }
 }

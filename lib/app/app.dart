@@ -5,6 +5,7 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/router/app_router.dart';
 import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
+import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
@@ -102,6 +103,10 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
         builder: (context, settings) {
           return MaterialApp(
             title: AppConstants.appName,
+            builder: (_, child) => EnvironmentSettings(
+              quality: settings.environmentQuality,
+              child: child!,
+            ),
             debugShowCheckedModeBanner: false,
             theme: AppTheme.themeFor(
               settings.worldMode,

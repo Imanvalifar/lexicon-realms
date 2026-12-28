@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/environment/environment_quality.dart';
 import '../../../../core/services/audio_service.dart';
 import '../../../../core/services/speech_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -19,6 +20,7 @@ class AppSettings extends Equatable {
     required this.persianHintsEnabled,
     this.localeCode = 'en',
     this.worldMode = WorldMode.adult,
+    this.environmentQuality = EnvironmentQuality.automatic,
     this.darkMode = true,
     this.hasSelectedWorld = false,
     this.hasCompletedPlacement = false,
@@ -46,6 +48,7 @@ class AppSettings extends Equatable {
   /// BCP-47 language code for the interface, e.g. 'en' or 'fa'.
   final String localeCode;
   final WorldMode worldMode;
+  final EnvironmentQuality environmentQuality;
 
   /// Independent of [worldMode]: both worlds support dark and light themes.
   final bool darkMode;
@@ -62,6 +65,7 @@ class AppSettings extends Equatable {
     bool? persianHintsEnabled,
     String? localeCode,
     WorldMode? worldMode,
+    EnvironmentQuality? environmentQuality,
     bool? darkMode,
     bool? hasSelectedWorld,
     bool? hasCompletedPlacement,
@@ -74,6 +78,7 @@ class AppSettings extends Equatable {
       persianHintsEnabled: persianHintsEnabled ?? this.persianHintsEnabled,
       localeCode: localeCode ?? this.localeCode,
       worldMode: worldMode ?? this.worldMode,
+      environmentQuality: environmentQuality ?? this.environmentQuality,
       darkMode: darkMode ?? this.darkMode,
       hasSelectedWorld: hasSelectedWorld ?? this.hasSelectedWorld,
       hasCompletedPlacement:
@@ -89,6 +94,7 @@ class AppSettings extends Equatable {
     'persianHintsEnabled': persianHintsEnabled,
     'localeCode': localeCode,
     'worldMode': worldMode.name,
+    'environmentQuality': environmentQuality.name,
     'darkMode': darkMode,
     'hasSelectedWorld': hasSelectedWorld,
     'hasCompletedPlacement': hasCompletedPlacement,
@@ -104,6 +110,10 @@ class AppSettings extends Equatable {
       persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
       localeCode: json['localeCode'] as String? ?? 'en',
       worldMode: worldMode,
+      environmentQuality: EnvironmentQuality.values.firstWhere(
+        (quality) => quality.name == json['environmentQuality'],
+        orElse: () => EnvironmentQuality.automatic,
+      ),
       // Legacy saves had brightness tied to the world: dark adult, light
       // children. New saves persist the explicit choice.
       darkMode: json['darkMode'] as bool? ?? worldMode.isAdult,
@@ -121,6 +131,7 @@ class AppSettings extends Equatable {
     persianHintsEnabled,
     localeCode,
     worldMode,
+    environmentQuality,
     darkMode,
     hasSelectedWorld,
     hasCompletedPlacement,
@@ -215,6 +226,12 @@ class SettingsCubit extends Cubit<AppSettings> {
   Future<void> selectWorld(WorldMode mode) async {
     final next = state.copyWith(worldMode: mode, hasSelectedWorld: true);
     emit(next);
+    await _persist();
+  }
+
+  Future<void> setEnvironmentQuality(EnvironmentQuality quality) async {
+    if (state.environmentQuality == quality) return;
+    emit(state.copyWith(environmentQuality: quality));
     await _persist();
   }
 

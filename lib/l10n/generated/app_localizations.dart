@@ -137,6 +137,42 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @environmentQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment quality'**
+  String get environmentQuality;
+
+  /// No description provided for @qualityAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get qualityAutomatic;
+
+  /// No description provided for @qualityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get qualityLow;
+
+  /// No description provided for @qualityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get qualityMedium;
+
+  /// No description provided for @qualityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get qualityHigh;
+
+  /// No description provided for @qualityUltra.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra'**
+  String get qualityUltra;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:

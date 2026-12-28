@@ -59,7 +59,13 @@ flutter:
   generate: true
   uses-material-design: true
 
+  shaders:
+    - shaders/environment.frag
+
   assets:
+    - assets/environment/masks/
+    - assets/environment/layers/
+    - assets/environment/ground/
     - assets/data/grammar.json
     - assets/data/campaign.json
     - assets/database/

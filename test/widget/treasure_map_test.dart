@@ -239,6 +239,26 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('rotation preserves a manually explored section', (tester) async {
+    await _bootToMapTab(tester);
+    final controller = tester.widget<SingleChildScrollView>(find.descendant(
+      of: find.byType(TreasureMapTab),
+      matching: find.byType(SingleChildScrollView),
+    )).controller!;
+    double focus() {
+      final height = controller.position.viewportDimension;
+      return (controller.offset + height / 2 - 260) /
+          (controller.position.maxScrollExtent + height - 520);
+    }
+    controller.jumpTo(480);
+    await tester.pump();
+    final previous = focus();
+    tester.view.physicalSize = const Size(1024, 768);
+    await _pumpFrames(tester);
+    expect(focus(), closeTo(previous, .001));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('locate hero restores the camera and rotation keeps it tappable',
       (tester) async {
     await _bootToMapTab(tester);

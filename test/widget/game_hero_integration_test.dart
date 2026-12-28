@@ -176,7 +176,10 @@ void main() {
           );
           expect(landscape, findsOneWidget, reason: '$world $mode');
           final motion = find.descendant(
-            of: find.byType(LivingLayer), matching: find.byType(CustomPaint),
+            of: find.byType(LivingLayer),
+            matching: find.byWidgetPredicate(
+              (w) => w is CustomPaint && (w.painter == null || w.painter is LivingPainter),
+            ),
           );
           final paint = tester.widget<CustomPaint>(motion).painter as LivingPainter?;
           if (world.isChildren) {

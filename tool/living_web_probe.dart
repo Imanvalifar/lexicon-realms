@@ -13,6 +13,7 @@ import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
 import 'package:lexicon_realms/core/environment/living_layer.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
@@ -65,8 +66,30 @@ Future<Uint8List> capture() async {
   }
 }
 
-Future<void> verify(String name) async {
+// Fail if only the supplementary particles were visible. Wait through
+// asynchronous mask decoding and the post-scroll visibility check.
+Future<void> verify(String name, EnvironmentArt art) async {
+  final watch = Stopwatch()..start();
+  var ready = false;
+  void visit(Element e) {
+    final widget = e.widget;
+    if (widget is CustomPaint && widget.painter is LivingPainter) {
+      final painter = widget.painter! as LivingPainter;
+      if (painter.art?.art == art && painter.art!.hasShader) ready = true;
+    }
+    e.visitChildElements(visit);
+  }
+  while (!ready) {
+    await frames(1);
+    boundary.currentContext!.visitChildElements(visit);
+    if (watch.elapsed.inSeconds >= 6) throw StateError('No shader for $name');
+  }
   final a = await capture();
+  var visible = 0;
+  for (var i = 3; i < a.length; i += 4) {
+    if (a[i] > 220) visible++;
+  }
+  if (visible < a.length * .22) throw StateError('Transparent output in $name');
   await frames(6);
   final b = await capture();
   var changed = 0;
@@ -93,7 +116,20 @@ Future<void> sample(String label) async {
   final rate = (90000000 / previous).toStringAsFixed(1);
   final median = (deltas[44] / 1000).toStringAsFixed(2);
   final p95 = (deltas[85] / 1000).toStringAsFixed(2);
-  await report('$label, 90 delivered frames, $rate fps, median $median ms, p95 $p95 ms');
+  final late = deltas.where((us) => us > 25000).length;
+  var mode = 'atmosphere';
+  void visit(Element e) {
+    final widget = e.widget;
+    if (widget is CustomPaint && widget.painter is LivingPainter) {
+      final painter = widget.painter! as LivingPainter;
+      if (painter.art != null && painter.clock.seconds > 0) {
+        mode = painter.art!.usingMesh ? 'mesh' : 'shader';
+      }
+    }
+    e.visitChildElements(visit);
+  }
+  boundary.currentContext!.visitChildElements(visit);
+  await report('$label ($mode), 90 delivered frames, $rate fps, median $median ms, p95 $p95 ms, $late intervals >25ms');
 }
 
 Future<void> warm(String path) async {
@@ -108,14 +144,17 @@ Future<void> exercise() async {
   const landscape = Size(844, 390);
   final cache = PaintingBinding.instance.imageCache;
   await report('Chrome release, production scenery widgets, software WebGL');
+  final startup = Stopwatch()..start();
   for (final id in realmProfiles.keys) {
     final kids = const {'meadow', 'beach', 'storybook', 'snow'}.contains(id);
     final scene = RealmScene(fallback: id, children: kids);
     await warm(RealmArt.path(null, fallback: id, children: kids));
     await show(scene, portrait);
-    await verify('$id portrait');
+    if (id == realmProfiles.keys.first) await report('First landscape after mount, ${startup.elapsedMilliseconds} ms');
+    final art = environments['${kids ? 'kid' : 'adult'}/realms/$id']!;
+    await verify('$id portrait', art);
     await show(scene, landscape);
-    await verify('$id landscape');
+    await verify('$id landscape', art);
     if (id == 'grove' || id == 'snow') await sample('$id landscape');
   }
   await report('12 landscapes in both orientations passed pixel checks');
@@ -146,10 +185,30 @@ Future<void> exercise() async {
         if (!visited.add(panels[i])) continue;
         controller.jumpTo(i * tile.height / 3);
         await frames(3);
-        await verify('${art.name}/${panels[i]}');
+        await verify('${art.name}/${panels[i]}', MapAssets.panel(panels[i], art));
         if (visited.length == 1) await sample('${art.name} scrolling map at rest');
       }
     }
+    const wide = Size(844, 2068);
+    final jungle = TreasureMapThemes.resolve('jungle');
+    for (final id in jungle.style.landmarks) {
+      await warm(MapAssets.terrain(id, art));
+      await warm(MapAssets.panel(id, art).clearing);
+    }
+    await show(Theme(
+      data: theme,
+      child: SingleChildScrollView(
+        controller: controller,
+        child: SizedBox.fromSize(
+          size: wide,
+          child: IllustratedTerrain(theme: jungle, size: wide),
+        ),
+      ),
+    ), landscape);
+    controller.jumpTo(1380);
+    await frames(3);
+    await verify('${art.name}/wide brook', MapAssets.panel('brook', art));
+    await sample('${art.name} landscape map');
     await show(const SizedBox.shrink(), portrait);
     controller.dispose();
     if (visited.length != 24) throw StateError('Missing panels for $art');
@@ -157,6 +216,10 @@ Future<void> exercise() async {
   }
   for (final id in ['academy', 'grove']) {
     await warm(RealmArt.path(null, fallback: id));
+    // Include both resources in the baseline. The tour may have evicted
+    // either of these masks during the wide-panel samples.
+    final mask = await SceneryCache.texture(environments['adult/realms/$id']!.mask);
+    mask.dispose();
   }
   await frames(3);
   final before = cache.currentSizeBytes;

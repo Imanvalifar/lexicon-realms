@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
@@ -92,7 +93,15 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
       double.infinity,
     );
     final anchor = _viewportSize.height < 500 ? 0.55 : 0.62;
-    final target = grounds[clampedIdx].dy - _viewportSize.height * anchor;
+    final padding = MediaQuery.paddingOf(context);
+    final hud = padding.top + (_viewportSize.width - padding.horizontal < 500 ? 120 : 68);
+    // Keep space for the standing hero and the label below its feet.
+    final low = hud + 94;
+    final high = _viewportSize.height - padding.bottom - 74;
+    final ground = high >= low
+        ? (_viewportSize.height * anchor).clamp(low, high)
+        : (low + high) / 2;
+    final target = grounds[clampedIdx].dy - ground;
     return target.clamp(0.0, maxOffset);
   }
 
@@ -189,7 +198,11 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     final selection = ++_selection;
     final art = GameArt.of(context);
     final style = TreasureMapThemes.resolve(target.theme).style;
+    final wide = _mapSize.width > _mapSize.height * PanelSpace.width / (3 * PanelSpace.step);
     await Future.wait([
+      if (wide)
+        for (final path in style.landmarks.map((id) => MapAssets.panel(id, art).clearing).toSet())
+          precacheImage(AvifAsset(path), context),
       for (final id in style.landmarks)
         precacheImage(AvifAsset(MapAssets.terrain(id, art)), context),
     ]);
@@ -342,7 +355,25 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                   viewport,
                   viewStages.length,
                 );
-                if (_viewportSize != viewport) _pendingInitialScroll = true;
+                if (!_pendingInitialScroll && _viewportSize != viewport &&
+                    _scrollController.hasClients && _mapSize.height > 520) {
+                  // Preserve a manually explored section. When following the
+                  // hero, re-anchor it inside the resized safe area instead.
+                  final pixels = _scrollController.offset;
+                  final following = (pixels - _offsetForLesson(_heroIndex)).abs() < 24;
+                  final fraction = (pixels + _viewportSize.height / 2 - 260) /
+                      (_mapSize.height - 520);
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted || !_scrollController.hasClients ||
+                        _viewportSize != viewport) {
+                      return;
+                    }
+                    final target = following ? _offsetForLesson(_heroIndex) :
+                        260 + fraction * (mapHeight - 520) - viewport.height / 2;
+                    _scrollController.jumpTo(target.clamp(
+                        0.0, _scrollController.position.maxScrollExtent));
+                  });
+                }
                 _viewportSize = viewport;
                 _mapSize = Size(viewport.width, mapHeight);
                 if (_pendingInitialScroll) {

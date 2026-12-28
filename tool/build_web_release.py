@@ -2,8 +2,7 @@
 
 Steps:
 1. Runs `python tool/build_web_seed.py` to refresh the compact web seed.
-2. Runs `flutter build web --release` (CanvasKit served from Flutter's CDN so
-   the upload is ~10 MB instead of ~67 MB).
+2. Builds with local CanvasKit for offline installations.
 3. Copies `build/web` -> `web_release/` and removes the full native 20 MB seed
    asset copy that web never reads (web uses vocab_seed.js via a script tag).
 
@@ -27,7 +26,7 @@ def main() -> None:
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_audio.py')], cwd=ROOT, check=True)
     flutter = 'flutter.bat' if os.name == 'nt' else 'flutter'
     subprocess.run(
-        [flutter, 'build', 'web', '--release', '--web-resources-cdn'],
+        [flutter, 'build', 'web', '--release', '--no-web-resources-cdn'],
         cwd=ROOT,
         check=True,
     )
@@ -42,11 +41,17 @@ def main() -> None:
     if os.path.isfile(full_seed_copy):
         os.remove(full_seed_copy)
 
-    # CanvasKit is fetched from Flutter's CDN (useLocalCanvasKit is false with
-    # --web-resources-cdn), so the local 37 MB copy is never used.
-    local_canvaskit = os.path.join(RELEASE_DIR, 'canvaskit')
-    if os.path.isdir(local_canvaskit):
-        shutil.rmtree(local_canvaskit)
+    # web/flutter_bootstrap.js selects the universal CanvasKit runtime.
+    # Omit the alternate engines and debug symbols from this JS release.
+    runtime = os.path.join(RELEASE_DIR, 'canvaskit')
+    keep = {'canvaskit.js', 'canvaskit.wasm'}
+    if not keep.issubset(os.listdir(runtime)):
+        raise SystemExit('Missing offline CanvasKit runtime')
+    for entry in os.scandir(runtime):
+        if entry.is_dir():
+            shutil.rmtree(entry.path)
+        elif entry.name not in keep:
+            os.remove(entry.path)
 
     web_seed = os.path.join(RELEASE_DIR, 'vocab_seed.js')
     if not os.path.isfile(web_seed):

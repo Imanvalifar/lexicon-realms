@@ -1,10 +1,33 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/core/environment/living_layer.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/environment/scenery_renderer.dart';
 
 void main() {
+  test('quality changes adjust the repaint budget without retiming the world', () {
+    final clock = SceneClock();
+    var paints = 0;
+    clock.addListener(() => paints++);
+    clock.advance(Duration.zero);
+    var now = Duration.zero;
+    for (final preset in [EnvironmentQuality.low, EnvironmentQuality.medium,
+        EnvironmentQuality.high, EnvironmentQuality.ultra]) {
+      clock.quality = preset;
+      clock.refreshRate = 120;
+      final start = clock.seconds;
+      paints = 0;
+      for (var i = 0; i < 120; i++) {
+        now += const Duration(microseconds: 8333);
+        clock.advance(now);
+      }
+      expect(clock.seconds - start, closeTo(1, .001));
+      expect(paints, closeTo(preset.rate(1, 120), 1));
+    }
+    clock.dispose();
+  });
+
   test('frame pressure fades optional effects and recovers without phase resets', () {
     final clock = SceneClock();
     var now = Duration.zero;

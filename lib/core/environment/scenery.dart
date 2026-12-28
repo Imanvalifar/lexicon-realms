@@ -1,5 +1,5 @@
 /// Rectangles are percentages of the uncropped painting. Fields describe
-/// independent additions only. Nothing here samples or moves painted pixels.
+/// atmospheric details above the independently masked artwork.
 enum Effect {
   flurry, petal, leaf, butterfly, pollen, glint, ripple, cascade, bubble,
   smoke, sand, ember, lantern, magic, cloud,

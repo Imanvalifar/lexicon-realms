@@ -1,8 +1,8 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/core/environment/living_layer.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
+import 'package:lexicon_realms/core/environment/environment_image.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
-import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
@@ -79,31 +79,15 @@ class RealmScene extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image(
+        EnvironmentImage(
           key: ValueKey(art),
-          image: AvifAsset(
-            '${art.root}/realms/$id.avif',
-            thumbnailWidth: thumbnail ? 176 : null,
-          ),
-          gaplessPlayback: true,
-          opacity: AlwaysStoppedAnimation(opacity),
-          fit: BoxFit.cover,
-          filterQuality: FilterQuality.low,
-          excludeFromSemantics: true,
-          frameBuilder: (context, image, frame, sync) => Stack(
-            fit: StackFit.expand,
-            children: [
-              RepaintBoundary(child: image),
-              if (frame != null)
-                LivingLayer(
-                  profile: realmProfiles[id]!,
-                  enabled: enabled,
-                  preview: thumbnail,
-                  seed: id.codeUnits.fold<int>(0, (a, b) => a + b),
-                ),
-            ],
-          ),
-          errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF202842)),
+          art: environments['${art.name}/realms/$id']!,
+          profile: realmProfiles[id]!,
+          seed: id.codeUnits.fold<int>(0, (a, b) => a + b),
+          enabled: enabled,
+          preview: thumbnail,
+          opacity: opacity,
+          fallback: const Color(0xFF202842),
         ),
         ColoredBox(color: shade),
         ?child,

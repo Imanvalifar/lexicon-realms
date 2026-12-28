@@ -1,9 +1,7 @@
-import 'dart:math' as math;
-
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/core/environment/living_layer.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
+import 'package:lexicon_realms/core/environment/environment_image.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
-import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'map_theme.dart';
@@ -38,8 +36,9 @@ extension MapScenery on MapArtStyle {
 }
 
 abstract final class MapAssets {
-  static String terrain(String name, GameArt art) =>
-      '${art.root}/maps/$name.avif';
+  static EnvironmentArt panel(String name, GameArt art) =>
+      environments['${art.name}/maps/$name']!;
+  static String terrain(String name, GameArt art) => panel(name, art).source;
 
   static String marker({
     required bool children,
@@ -54,7 +53,7 @@ abstract final class MapAssets {
 }
 
 /// Bottom edges have baked-in, irregular transparency. Overlap the three
-/// images back to front without a runtime shader, blur or offscreen layer.
+/// images back to front, preserving the original 160 px transition.
 class IllustratedTerrain extends StatelessWidget {
   const IllustratedTerrain({super.key, required this.theme, required this.size});
 
@@ -67,11 +66,8 @@ class IllustratedTerrain extends StatelessWidget {
     final profiles = art == GameArt.kid ? kidPanels : adultPanels;
     final panels = theme.style.landmarks;
     final step = size.height / panels.length;
-    final height = step * 1024 / 864;
-    // Keep landmarks at the sides in proportion. On wide screens only
-    // expand the quiet ground at the center of the original 492×1024 art.
-    final naturalWidth = size.width * 1024 / height;
-    final width = math.max(492.0, naturalWidth);
+    final height = step * PanelSpace.height / PanelSpace.step;
+    final wide = PanelSpace.widthFor(Size(size.width, height)) > PanelSpace.width;
     return ColoredBox(
       color: theme.land,
       child: Stack(
@@ -82,31 +78,12 @@ class IllustratedTerrain extends StatelessWidget {
               left: 0,
               right: 0,
               height: height,
-              child: FittedBox(
-                fit: BoxFit.cover,
-                clipBehavior: Clip.hardEdge,
-                child: SizedBox(
-                  width: width,
-                  height: 1024,
-                  child: Image(
-                    image: AvifAsset(MapAssets.terrain(panels[i], art)),
-                    frameBuilder: (context, image, frame, sync) => Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        RepaintBoundary(child: image),
-                        if (frame != null)
-                          LivingLayer(profile: profiles[panels[i]]!, seed: i),
-                      ],
-                    ),
-                    errorBuilder: (_, _, _) => ColoredBox(color: theme.land),
-                    excludeFromSemantics: true,
-                    fit: BoxFit.fill,
-                    centerSlice: width > 492
-                        ? const Rect.fromLTRB(190, 200, 302, 824)
-                        : null,
-                    filterQuality: FilterQuality.low,
-                  ),
-                ),
+              child: EnvironmentImage(
+                art: MapAssets.panel(panels[i], art),
+                wide: wide,
+                profile: profiles[panels[i]]!,
+                seed: i,
+                fallback: theme.land,
               ),
             ),
         ],

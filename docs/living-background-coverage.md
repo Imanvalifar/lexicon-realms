@@ -1,6 +1,6 @@
 # Living background coverage
 
-All 60 AVIF illustrations have hand-placed motion profiles. The 22 islands have 10 stages each and can be played in either world. The same campaign stage resolves to the same landscape across all six game modes. The art inventory covers 148 adult and 91 children's game images, including 169 SVGs, six map markers and four game-piece sheets. The AVIFs account for 3,877,967 bytes. The animation layers add no raster files.
+All 60 original AVIF illustrations have registered motion masks and separate atmospheric profiles. The 22 islands have 10 stages each and can be played in either world. The same campaign stage resolves to the same landscape across all six game modes. The art inventory covers 148 adult and 91 children's game images, including 169 SVGs, six map markers and four game-piece sheets. The AVIFs account for 3,877,967 bytes. The 60 masks, 15 shared terrain extensions and two windmill sheets add 1,870,914 source bytes. The original paintings are unchanged.
 
 ## Where the player sees them
 
@@ -8,7 +8,7 @@ All 60 AVIF illustrations have hand-placed motion profiles. The 22 islands have 
 | --- | --- |
 | Journey | The hero sanctuary follows the recommended island. The figure, gradient and controls sit above the effects. |
 | World selection and companion armory | The academy and meadow use their own light and atmosphere, with a separate world choice for each card. |
-| Map, island notice and atlas | Each route has three independently visible panels. Small landscape previews use 176 px decodes and sparse motion. |
+| Map, island notice and atlas | Each route has three independently visible panels. Small landscape previews use 176 or 352 px decodes according to device pixel ratio, with sparse motion. |
 | Orchard Rush, Prism Putt, Treasure Quest | Each Flutter board uses the current stage landscape. Practice uses village, archive and harbor for adults, meadow, beach and meadow for kids. |
 | Spell Forge, Rune Bridge, Boss Battle | Transparent Flame playfields sit above the cached landscape. Practice uses forge, grove and academy for adults and storybook, meadow and storybook for kids. The bridge river and portal follow the simulation clock. |
 | Home shell, placement intro and exam, results, store, book and story libraries | Procedural starlight in the adult world and slow cloud wisps with pollen in the kids’ world. The shell's animation stops under the map. |
@@ -36,7 +36,7 @@ The source aspect ratio determines the center crop. All positions are relative t
 
 ## Map panels
 
-The table uses the landmark keys in [map_scenery.dart](../lib/features/home/presentation/widgets/map/map_scenery.dart). Each cell represents a separate source image and profile. The banks retain their authored width on wide views. A piecewise transform expands the middle channel, and the effects fade out before the lower overlap.
+The table uses the landmark keys in [map_scenery.dart](../lib/features/home/presentation/widgets/map/map_scenery.dart). Each cell represents a separate source image and profile. The banks retain their authored proportions. Wider views reveal more of a precomputed clearing. The effects fade before the lower overlap. These tables describe the supplementary details. See [the motion annotations](../tool/scenery.json) for the exact displacement, light and exclusion regions.
 
 | Landmark | Adult world | Kids’ world |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The table uses the landmark keys in [map_scenery.dart](../lib/features/home/pres
 | library | Magic, library windows and glints | Book lights, sparks and glowing windows |
 | lodge | Snow, two cabin lights and chimney plume | Snow, cabin lights and a soft plume |
 | market | Dust, leaves and pollen | Butterflies, drifting leaves and pollen near fruit |
-| mill | Leaves, butterflies, window light and wheel spray | Pollen, petals and butterflies in the garden |
+| mill | Turning sails, wheat, leaves, window light and wheel spray | Turning sails, flowers, pollen and butterflies |
 | oasis | Blown sand, water, spray and leaves | Sand, pool, waterfall and bubbles near elephants |
 | orrery | Stars, sphere light and golden core | Stars, orbital shimmer and observatory window |
 | portal | Arcane light, portal pulse, falls and glints | Stars, rainbow doorway light and petals |
@@ -65,39 +65,46 @@ The table uses the landmark keys in [map_scenery.dart](../lib/features/home/pres
 | shipyard | Harbor ripples and dock light | Ripples, reflections and bubbles by the quay |
 | sphinx | Two layers of dust and gold glints | Sand, headdress glints and a butterfly near the kitten |
 
-**Remaining artwork needs.** No scene is missing a profile. Separate cutouts and clean plates would be needed to articulate the painted animals, doors, awnings, foliage, flags, sails, water wheels or windmill blades. Those forms remain still. The renderer never warps or duplicates the illustration to simulate movement.
+## How the image moves
 
-## Implementation and extension
+[EnvironmentImage](../lib/core/environment/environment_image.dart) uses the existing AVIF provider and borrows the decoded image from Flutter. [LivingLayer](../lib/core/environment/living_layer.dart) requests the mask when the scene can animate. Its clock drives both image motion and the original atmospheric painter. The clock stops offscreen, behind another route, in an inactive tab and during application suspension. Either accessibility motion flag selects the still painting.
 
-1. Put new opaque or alpha-bearing AVIF artwork under the appropriate world. Keep the existing source aspect for any replacement unless the profile is updated too.
-2. In [scenery.dart](../lib/core/environment/scenery.dart), add a landscape with its actual width divided by height, or a panel to the correct world catalog. Each field supplies a motion type, count and source rectangle in percentages. Speed and scale are optional. A zero-size field locates a fixed light.
-3. Link a landscape through `RealmArt.resolve` or a panel through `MapArtStyle.landmarks`. Check the narrowest crop and the bottom overlap. The [renderer](../lib/core/environment/scenery_renderer.dart) contains no asset paths.
-4. Run the tests below and review the result with reduced motion both on and off.
+[EnvironmentRenderer](../lib/core/environment/environment_renderer.dart) shares one compiled [fragment program](../shaders/environment.frag) and keeps separate sampler bindings for each painting. Sampling uses local source pixels. The two velocity channels move water, falls and molten material. Wind bends vegetation and fabric with a spatial phase offset. Radiance pulses and moving shadows modulate existing light. The shader clamps source sampling and preserves premultiplied alpha. Procedural skies have no source painting and retain their existing renderer.
 
-[LivingLayer](../lib/core/environment/living_layer.dart) isolates repainting from the base image and game UI. Paths, shaders and motion parameters are reused. The image provider retains ten recently used full-size keys and skips live or pending images when evicting old landscapes. Thumbnails use the regular image cache. Island selection warms the next three panels before switching. The clock stops when its app, tab, route or scroll area is inactive. It discards elapsed time while paused, bounds a long frame to 50 ms, and fades optional effects down when frames repeatedly miss the display cadence. Reduced motion removes the environmental painter. No simulation input, gameplay timer or score depends on the environment clock.
+The two windmills have independent, registered sheets. Each pairs a small restored background with four copies of the original intact sail and its painted spindle. The two roof plates in `tool/plates` were generated from crops of the corresponding paintings. They are only build inputs. The rotor and plate are composited together beneath the adjacent panel. Reduced motion uses the untouched mill. Painted characters, doors, wheel structures and load-bearing architecture stay fixed.
 
-Small web characters reuse up to 24 cropped textures made from their SVG layers. Larger views retain vector rendering. Each transform, including blinking, still runs separately. The Chrome probe compares both starting characters against the source vector layers after the session measurements.
+### Layout and memory
+
+Map space uses 492 × 1024 source pixels per panel at a vertical pitch of 864. Left and right banks translate apart, with the original 56 px on each side of the join feathered into a centered crop of a 1024 × 1024 clearing. Both axes have the same scale. The full width is capped at 1404 source pixels by increasing scrollable height on wider screens. The existing road, hero and stage markers continue to share one spline. Narrow maps use a center crop. The camera follows the hero when centered, and preserves a manually inspected section across resizing. Landscape paintings use a uniform cover crop.
+
+Masks are roughly one third of the original dimensions per axis. The scenery cache uses a 20 MiB retention budget. It counts a panel as 2 MiB, a clearing as 4 MiB, and auxiliary textures by decoded size. Active and pending images can exceed this budget during transitions. Preview images use Flutter's ordinary cache. The normal renderer samples the painting and mask, with a clearing sampler only needed for extended areas. A scene owns its mask, optional rotor sheet, shaders and mesh buffers. It never disposes the parent Image's borrowed handle.
+
+### Quality and fallback
+
+Settings persist an optional `environmentQuality` field. Older saves and unknown presets use Automatic. The limits below apply to painting, independently of simulation timing.
+
+| Preset | Paint rate ceiling | Main path |
+| --- | ---: | --- |
+| Automatic | 60, 30 or 24 Hz | Sustained cadence pressure lowers particle density and selects a textured mesh. Recovery is slower and uses a separate threshold. |
+| Low | 24 Hz | Mesh, sparse atmosphere |
+| Medium | 30 Hz | Mesh, moderate atmosphere |
+| High | 60 Hz | Shader |
+| Ultra | Display rate up to 120 Hz | Shader, full atmosphere |
+
+[MotionMesh](../lib/core/environment/motion_mesh.dart) reads the mask once and samples it on a roughly 16 px grid. It updates UVs and vertex colors only for active nodes. The mesh retains the painting at native resolution. Fine reflections and lighting are simpler than in the fragment program. Thumbnails keep a small shader or use their static image. If a shader fails, full scenes try the mesh. If a mask or both backends fail, the original art and atmospheric details remain. Diagnostics are issued once per resource. A failed clearing decode falls back to a uniform crop. No gameplay logic depends on the environment.
+
+### Adding or replacing artwork
+
+1. Place an AVIF in its world and register the route in `MapArtStyle.landmarks` or `RealmArt.resolve`. Keep the panel overlap and trail clear. Add supplementary atmospheric fields to [scenery.dart](../lib/core/environment/scenery.dart).
+2. In [scenery.json](../tool/scenery.json) use a world, folder and name relative to `assets/images` without a suffix. Set biome and wind, plus a shared ground type for panels. A swatch is an unobstructed source rectangle in pixels. Use null to borrow the other swatches for the same world and material.
+3. Mask rectangles and polygons use percentages of the untrimmed painting. The generator gates leaves, flowers, grass, water, falls and lava by local color. Fabric and sway taper at the bottom. Flow entries start with horizontal and vertical velocity followed by the polygon. Lights use center and radius in percent of width. Protect zones veto motion. Optional rotors specify pivot, radius, blade contour, hub, plate placement and angular speed in source units.
+4. With Python 3.11+, NumPy, SciPy and Pillow 12+ with AVIF support, run `python3 tool/prepare_scenery.py`. Commit the generated Dart catalog, masks, ground and any required layer assets. PNG red encodes lateral flow around 128, green downward flow, blue emission, and inverse alpha the free vegetation weight. Alpha stays at least 128 to preserve color precision. The generator quilts native-scale swatches with overlapping minimum-error patches. Inspect both joins and the alpha boundary before shipping.
 
 ## Verification
 
-- `flutter test test/svg/world_inventory_test.dart` verifies world ownership, all reachable sprites and campaign coverage. It rejects missing art, unused images and identical files within or across worlds.
-- `flutter test test/widget/animated_art_test.dart` decodes every AVIF and compares the original and two animated frames at two aspect ratios. It checks visible pixel differences, overlay coverage, overlap protection and balanced canvas saves.
-- `flutter test test/widget/living_layer_test.dart` checks pause, resume, motion preferences, scrolling, quality recovery and retained clock state.
-- `flutter test test/widget/game_hero_integration_test.dart` exercises six real session boards in both worlds and rotates through phone sizes. Map tests cover stage alignment, camera and hero movement.
-- `python3 tool/profile_living_web.py` builds an independent release entry point, exercises production scenery widgets in local headless Chrome, verifies frame changes, measures 90 delivered frame intervals per sample and checks image-cache references after 30 more scene switches. A second pass loads the bundled vocabulary seed and mounts the world selector and all six game session pages. It waits for the HUD to enter play and for the environmental clock to advance. The shipping client uses its own entry point. The Flutter release workflow logs these results under `SCENERY`.
+- `python3 tool/prepare_scenery.py --check` compares the source inventory, generated definitions, decoded mask values and texture dimensions.
+- `flutter analyze --no-fatal-infos` and `flutter test --no-pub` exercise the campaign, both rendering backends, still fallback, disposal, motion settings, quality changes, six boards, resizing and hero interaction. [The artwork tests](../test/widget/animated_art_test.dart) compare frames with the atmospheric renderer switched off before checking the effects separately.
+- `python3 tool/build_web_release.py` stages a locally servable version with one universal CanvasKit runtime. The native seed, alternate web engines and symbols are excluded. The renderer and artwork require no external host. A browser still needs access to a served copy of the app.
+- `python3 tool/profile_living_web.py` exercises production widgets in local headless Chrome with software WebGL. It checks shader binding, coverage and pixel changes, then logs 90-frame samples, intervals over 25 ms and image-cache counts after 30 switches. The cache counter excludes allocator, JS heap and GPU memory. The environment samples exclude startup and capture work. Session samples include game logic, HUD and characters.
 
-### Measured cache and frame delivery
-
-The [December 28 Chrome run](https://github.com/Imanvalifar/lexicon-realms/actions/runs/52238847847) used 90 delivered frames per sample on a GitHub runner with SwiftShader. All 60 motion checks passed. After all backgrounds had been visited, decoded image-cache bytes held steady at 19,100,064 over 30 additional switches, down from 104,191,344 before the retention limit. Live and pending image counts were zero after unmounting. Clearing the cache released the remaining entries.
-
-| Sample before web shadow tuning | Mean FPS |
-| --- | ---: |
-| Grove / Snow | 59.2 / 59.4 |
-| Adult map / Kids’ map, stationary camera | 53.1 / 60.0 |
-| World selector | 21.5 |
-| Orchard Rush / Rune Bridge / Treasure Quest | 59.3 / 49.7 / 43.9 |
-| Spell Forge / Boss Battle / Prism Putt | 49.0 / 47.0 / 46.2 |
-
-The selector was the slowest sample. The next revision uses offset shadows on the web selector, game prompt and Prism Putt controls to avoid repeatedly compositing large blurred regions. See the [latest release run](https://github.com/Imanvalifar/lexicon-realms/actions/workflows/flutter.yml) for the corresponding measurements.
-
-Frame rates vary with hardware and browser load. The first software WebGL pass isolates scenery. Session samples include the game, characters and HUD, with audio off and no input during timing. Cache counters track retained Flutter images and do not measure total process or GPU memory. Physical 60 Hz and 120 Hz device profiling and iOS visual review remain release checks for a device lab.
+Physical GPU timing, battery use, Apple and Windows rendering and store package sizes require platform-specific checks. The Chrome software renderer measures delivered browser frames. It does not certify 60 Hz on a phone.

@@ -31,6 +31,24 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settings => 'تنظیمات';
 
   @override
+  String get environmentQuality => 'کیفیت محیط';
+
+  @override
+  String get qualityAutomatic => 'خودکار';
+
+  @override
+  String get qualityLow => 'پایین';
+
+  @override
+  String get qualityMedium => 'متوسط';
+
+  @override
+  String get qualityHigh => 'بالا';
+
+  @override
+  String get qualityUltra => 'فوق‌العاده';
+
+  @override
   String get profile => 'پروفایل';
 
   @override

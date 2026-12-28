@@ -31,6 +31,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get environmentQuality => 'Environment quality';
+
+  @override
+  String get qualityAutomatic => 'Automatic';
+
+  @override
+  String get qualityLow => 'Low';
+
+  @override
+  String get qualityMedium => 'Medium';
+
+  @override
+  String get qualityHigh => 'High';
+
+  @override
+  String get qualityUltra => 'Ultra';
+
+  @override
   String get profile => 'Profile';
 
   @override

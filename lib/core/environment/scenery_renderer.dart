@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'environment_art.dart';
 import 'scenery.dart';
 
 const _tau = 2 * math.pi;
@@ -67,23 +68,20 @@ class SceneryRenderer {
     ..quadraticBezierTo(-.5, -.23, 0, 0)
     ..quadraticBezierTo(.5, .23, 1, 0);
 
-  /// Matches the fixed 190 px banks and expanding 112 px channel of
-  /// IllustratedTerrain, including fields crossing two nine-patch regions.
-  static double panelX(double u, double width) {
-    final x = u * 492;
-    if (x <= 190) return x;
-    if (x >= 302) return width - (492 - x);
-    return 190 + (x - 190) * (width - 380) / 112;
-  }
+  static double panelX(double u, double width) => PanelSpace.bankX(u, width);
 
   void paint(Canvas canvas, Size size, double seconds, {double density = 1}) {
     if (size.isEmpty) return;
     final aspect = profile.aspect;
-    final w = aspect == null ? size.width : math.max(size.width, size.height * aspect);
+    // Anchor landmark emitters to their bank. Airborne particles use the
+    // whole view, including the newly revealed clearing.
+    final panel = profile.panel;
+    final span = panel ? PanelSpace.widthFor(size) : 0.0;
+    final w = panel ? span * size.height / PanelSpace.height : aspect == null ? size.width : math.max(size.width, size.height * aspect);
     final h = aspect == null ? size.height : w / aspect;
     final dx = (size.width - w) / 2;
     final dy = (size.height - h) / 2;
-    final unit = profile.panel ? 1.25 :
+    final unit = panel ? 1.25 * size.height / PanelSpace.height :
         (size.shortestSide / 415).clamp(preview ? .32 : .65, 1.65).toDouble();
     canvas.save();
     canvas.clipRect(Offset.zero & size);
@@ -150,7 +148,8 @@ class SceneryRenderer {
       }
       final x = (f.x + u * f.w) * .01;
       final y = (f.y + v * f.h) * .01;
-      final px = profile.panel ? panelX(x, w) : dx + x * w;
+      final anchored = panel && f.w < 50;
+      final px = dx + (anchored ? panelX(x, span) * w / span : x * w);
       final py = dy + y * h;
       if (profile.panel) {
         opacity *= ((.875 - y) * 22).clamp(0.0, 1.0);

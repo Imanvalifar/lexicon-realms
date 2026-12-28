@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/environment_art.dart';
+import 'package:lexicon_realms/core/environment/environment_image.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
@@ -48,7 +50,16 @@ void main() {
   test('the camera, hero and marker agree at all ten stops', () {
     for (final viewport in [
       const Size(320, 568),
+      const Size(390, 844),
       const Size(430, 932),
+      const Size(844, 390),
+      const Size(932, 430),
+      const Size(768, 1024),
+      const Size(1024, 768),
+      const Size(1920, 1080),
+      const Size(2560, 1440),
+      const Size(3440, 1440),
+      const Size(5120, 1440),
       const Size(740, 360),
       const Size(1024, 1366),
       const Size(1366, 768),
@@ -57,6 +68,15 @@ void main() {
         viewport.width,
         TreasureMapLayout.mapHeightFor(viewport, 10),
       );
+      final panel = Size(size.width, size.height / 3 * PanelSpace.height / PanelSpace.step);
+      final span = PanelSpace.widthFor(panel);
+      for (final dpr in [1.0, 1.5, 2.0, 3.0]) {
+        final scale = dpr * panel.height / PanelSpace.height;
+        expect(span * scale, greaterThanOrEqualTo(dpr * size.width - 1e-6));
+        expect(span - 2*PanelSpace.blendStart, lessThanOrEqualTo(PanelSpace.height));
+        expect(PanelSpace.bankX(.9, span) - PanelSpace.bankX(.8, span),
+            closeTo(PanelSpace.width * .1, 1e-5));
+      }
       for (final mirrored in [true, false]) {
         final geometry = TreasureMapGeometry.build(
           size: size, mirrored: mirrored, count: 10,
@@ -101,7 +121,14 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.byType(Image), findsNWidgets(3));
+    expect(find.byType(EnvironmentImage), findsNWidgets(3));
+    final sources = tester.widgetList<Image>(find.byType(Image));
+    expect(sources.where((w) => w.image is AvifAsset &&
+        (w.image as AvifAsset).path.contains('/maps/')), hasLength(3));
+    for (final image in sources) {
+      expect(image.centerSlice, isNull);
+      expect(image.fit, isNot(BoxFit.fill));
+    }
     await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -600));
     await tester.pump(const Duration(milliseconds: 350));
     expect(tester.takeException(), isNull);

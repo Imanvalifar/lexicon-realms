@@ -1,4 +1,7 @@
+import 'dart:math' as math;
 import 'dart:ui';
+
+import 'package:lexicon_realms/core/environment/environment_art.dart';
 
 /// Geometry for a full-bleed game world map in normalised (0..1) coordinates,
 /// plus a single smooth road curve shared by the painter, markers and the
@@ -14,7 +17,9 @@ class TreasureMapLayout {
   static double mapHeightFor(Size viewport, int count) {
     final needed = 250 + (count - 1) * lessonVerticalStep + 270;
     final minH = viewport.height * 2.6;
-    return needed > minH ? needed : minH;
+    // Keep an equal-scale clearing even when the display is ultrawide.
+    final fullWidth = viewport.width * (3 * PanelSpace.step / PanelSpace.maxWidth);
+    return math.max(needed, math.max(minH, fullWidth));
   }
 
   /// Lesson grounds in pixels, ordered lesson 1 (bottom shore) up to the

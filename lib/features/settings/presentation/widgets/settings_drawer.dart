@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
@@ -86,6 +87,11 @@ class SettingsDrawer extends StatelessWidget {
                     onChanged: settingsCubit.setDarkMode,
                   ),
                   const SizedBox(height: 10),
+                  _QualityPicker(
+                    value: settings.environmentQuality,
+                    onChanged: settingsCubit.setEnvironmentQuality,
+                  ),
+                  const SizedBox(height: 10),
                   _SettingsTile(
                     icon: Icons.school_rounded,
                     iconColor: palette.gold,
@@ -150,6 +156,45 @@ class SettingsDrawer extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _QualityPicker extends StatelessWidget {
+  const _QualityPicker({required this.value, required this.onChanged});
+  final EnvironmentQuality value;
+  final ValueChanged<EnvironmentQuality> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.worldPalette;
+    final labels = context.l10n;
+    String label(EnvironmentQuality quality) => switch (quality) {
+      EnvironmentQuality.automatic => labels.qualityAutomatic,
+      EnvironmentQuality.low => labels.qualityLow,
+      EnvironmentQuality.medium => labels.qualityMedium,
+      EnvironmentQuality.high => labels.qualityHigh,
+      EnvironmentQuality.ultra => labels.qualityUltra,
+    };
+    return DropdownButtonFormField<EnvironmentQuality>(
+      key: ValueKey(value),
+      initialValue: value,
+      dropdownColor: palette.bgElevated,
+      isExpanded: true,
+      style: TextStyle(color: palette.textPrimary, fontFamily: 'Nunito', fontSize: 15),
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: palette.bgElevated,
+        labelText: labels.environmentQuality,
+        labelStyle: TextStyle(color: palette.textSecondary),
+        prefixIcon: Icon(Icons.landscape_rounded, color: palette.accent),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      items: [
+        for (final item in EnvironmentQuality.values)
+          DropdownMenuItem(value: item, child: Text(label(item))),
+      ],
+      onChanged: (item) { if (item != null) onChanged(item); },
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -19,12 +20,6 @@ class AvifAsset extends ImageProvider<AvifAsset> {
   Future<AvifAsset> obtainKey(ImageConfiguration configuration) =>
       SynchronousFuture(this);
 
-  // The atlas can otherwise fill the global cache with nearly 100 MiB of
-  // decoded terrain. Keep enough full-size entries for three islands plus a
-  // landscape without imposing a cache limit on unrelated Flutter images.
-  static const _fullSizeLimit = 10;
-  static final _recent = <AvifAsset>{};
-
   @override
   void resolveStreamForKey(
     ImageConfiguration configuration,
@@ -33,19 +28,12 @@ class AvifAsset extends ImageProvider<AvifAsset> {
     ImageErrorListener handleError,
   ) {
     super.resolveStreamForKey(configuration, stream, key, handleError);
-    if (key.thumbnailWidth != null) return;
-    _recent
-      ..remove(key)
-      ..add(key);
-    if (_recent.length <= _fullSizeLimit) return;
-
-    final cache = PaintingBinding.instance.imageCache;
-    for (final old in _recent.toList(growable: false)) {
-      if (_recent.length <= _fullSizeLimit || old == key) break;
-      final status = cache.statusForKey(old);
-      if (status.live || status.pending) continue;
-      _recent.remove(old);
-      cache.evict(old, includeLive: false);
+    if (key.thumbnailWidth == null) {
+      // A clearing is 1024², a source at most 492×1024.
+      SceneryCache.touch(
+        key,
+        key.path.startsWith('assets/environment/') ? 4 << 20 : 2 << 20,
+      );
     }
   }
 
@@ -73,9 +61,56 @@ class AvifAsset extends ImageProvider<AvifAsset> {
 
   @override
   bool operator ==(Object other) =>
-      other is AvifAsset && path == other.path &&
+      other is AvifAsset &&
+      path == other.path &&
       thumbnailWidth == other.thumbnailWidth;
 
   @override
   int get hashCode => Object.hash(path, thumbnailWidth);
+}
+
+/// Limit this cache's contribution to the shared Flutter image cache.
+/// Never evict active or pending entries. A transition can temporarily
+/// exceed the budget while the previous island is still in view.
+abstract final class SceneryCache {
+  static const _budget = 20 << 20;
+  static final _recent = <Object, int>{};
+
+  static void touch(Object key, int bytes) {
+    _recent.remove(key);
+    _recent[key] = bytes;
+    var total = _recent.values.fold(0, (a, b) => a + b);
+    if (total <= _budget) return;
+    final cache = PaintingBinding.instance.imageCache;
+    for (final old in _recent.keys.toList(growable: false)) {
+      if (total <= _budget || old == key) break;
+      final status = cache.statusForKey(old);
+      if (status.live || status.pending) continue;
+      total -= _recent.remove(old)!;
+      cache.evict(old, includeLive: false);
+    }
+  }
+
+  /// The returned handle belongs to the caller. The stream and the cache
+  /// retain independent handles, including when a decode is shared.
+  static Future<ImageInfo> texture(String path) async {
+    final provider = ExactAssetImage(path);
+    const config = ImageConfiguration.empty;
+    final key = await provider.obtainKey(config);
+    final stream = provider.resolve(config);
+    final result = Completer<ImageInfo>();
+    final listener = ImageStreamListener(
+      (info, _) => result.complete(info),
+      onError: (Object error, StackTrace? stack) =>
+          result.completeError(error, stack),
+    );
+    stream.addListener(listener);
+    try {
+      final info = await result.future;
+      touch(key, info.sizeBytes);
+      return info;
+    } finally {
+      stream.removeListener(listener);
+    }
+  }
 }
