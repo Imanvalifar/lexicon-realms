@@ -2,6 +2,7 @@
 // is never imported into the game.
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
@@ -15,7 +16,11 @@ import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/environment/living_layer.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
+import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
@@ -173,7 +178,52 @@ Future<void> exercise() async {
   if (cache.currentSizeBytes != 0) throw StateError('Cache did not clear');
   await report('60 illustrations, cleared bytes ${cache.currentSizeBytes}');
   await profileSessions();
+  await verifyRigLayers();
   await report('PASS 60 illustrations, world selector and all six session boards');
+}
+
+// Compare the web acceleration path with the original vector output at 1x.
+Future<void> verifyRigLayers() async {
+  Future<Uint8List> pixels(ParsedSvg svg, bool cached) async {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    if (cached) {
+      HeroPartCache.drawLayer(canvas, svg, 1);
+    } else {
+      SvgPictureCache.paintInto(canvas, svg, svg.viewBox);
+    }
+    final picture = recorder.endRecording();
+    try {
+      final image = await picture.toImage(360, 460);
+      try {
+        final bytes = (await image.toByteData())!;
+        return bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+      } finally {
+        image.dispose();
+      }
+    } finally {
+      picture.dispose();
+    }
+  }
+
+  for (final id in [CompanionCatalog.defaultAdultId, CompanionCatalog.defaultChildId]) {
+    final rig = HeroVisualCatalog.resolveLayers(id, const {});
+    final layers = await HeroPartCache.preload(rig.allPaths);
+    for (final entry in layers.entries) {
+      final a = await pixels(entry.value, false);
+      final b = await pixels(entry.value, true);
+      var difference = 0;
+      var coverage = 0;
+      for (var i = 0; i < a.length; i++) {
+        difference += (a[i] - b[i]).abs();
+        coverage += a[i];
+      }
+      if (coverage == 0 || difference > .025 * coverage) {
+        throw StateError('Web rig changed ${entry.key} by $difference of $coverage');
+      }
+    }
+    await report('Matched ${layers.length} original vector layers for $id');
+  }
 }
 
 // Use production settings, seeded browser database, session state and HUD.

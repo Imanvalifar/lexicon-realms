@@ -110,13 +110,15 @@ class _MultiLayerCropPainter extends CustomPainter {
     for (final path in paths) {
       final svg = parts[path];
       if (svg == null) continue;
-      SvgPictureCache.paintInto(
-        canvas,
-        svg,
-        bounds,
-        fit: BoxFit.contain,
-        colorFilter: colorFilter,
-      );
+      if (colorFilter == null && paths.length > 1) {
+        canvas.save();
+        canvas.translate(tx, ty);
+        canvas.scale(effective);
+        HeroPartCache.drawLayer(canvas, svg, effective);
+        canvas.restore();
+      } else {
+        SvgPictureCache.paintInto(canvas, svg, bounds, colorFilter: colorFilter);
+      }
     }
     canvas.restore();
   }

@@ -46,6 +46,8 @@ class _CompanionFigureState extends State<CompanionFigure>
   late final AnimationController _idle;
   late final AnimationController _reaction;
   final Stopwatch _stopwatch = Stopwatch();
+  late final _motion = Listenable.merge([_idle, _reaction]);
+  bool _allowIdle = false;
   Timer? _gazeTimer;
   Offset _gaze = Offset.zero;
   int _tapCounter = 0;
@@ -62,23 +64,33 @@ class _CompanionFigureState extends State<CompanionFigure>
       vsync: this,
       duration: const Duration(milliseconds: 920),
     );
-    if (widget.animate) {
-      _idle.repeat();
-      _stopwatch.start();
-    }
     _syncParts();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final media = MediaQuery.maybeOf(context);
+    _allowIdle = TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.isCurrentOf(context) ?? true) &&
+        media?.disableAnimations != true && media?.accessibleNavigation != true;
+    _syncIdle();
+  }
+
+  void _syncIdle() {
+    if (widget.animate && _allowIdle) {
+      if (!_idle.isAnimating) _idle.repeat();
+      _stopwatch.start();
+    } else {
+      _idle.stop();
+      _stopwatch.stop();
+    }
   }
 
   @override
   void didUpdateWidget(covariant CompanionFigure oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.animate && !_idle.isAnimating) {
-      _idle.repeat();
-      _stopwatch.start();
-    } else if (!widget.animate && _idle.isAnimating) {
-      _idle.stop();
-      _stopwatch.stop();
-    }
+    if (widget.animate != oldWidget.animate) _syncIdle();
     if (widget.reactionTrigger != oldWidget.reactionTrigger) {
       _startReaction(_reactionKind);
     }
@@ -148,25 +160,21 @@ class _CompanionFigureState extends State<CompanionFigure>
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_idle, _reaction]),
-          builder: (context, _) {
-            final tSec = _stopwatch.elapsedMilliseconds / 1000.0;
-            return CustomPaint(
-              painter: HeroCharacterPainter(
-                parts: HeroPartCache.peek(layer.allPaths),
-                layer: layer,
-                timeSec: widget.animate ? tSec : 0,
-                showPedestal: widget.showPedestal,
-                level: widget.level,
-                reactionProgress: _reaction.isAnimating ? _reaction.value : 0,
-                reactionKind: _reactionKind,
-                gaze: _gaze,
-                primaryColor: spec.primaryColor,
-                secondaryColor: spec.secondaryColor,
-              ),
-            );
-          },
+        child: CustomPaint(
+          painter: HeroCharacterPainter(
+            parts: HeroPartCache.peek(layer.allPaths),
+            layer: layer,
+            timeSec: 0,
+            clock: widget.animate ? _stopwatch : null,
+            reaction: _reaction,
+            repaint: _motion,
+            showPedestal: widget.showPedestal,
+            level: widget.level,
+            reactionKind: _reactionKind,
+            gaze: _gaze,
+            primaryColor: spec.primaryColor,
+            secondaryColor: spec.secondaryColor,
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
@@ -48,10 +49,12 @@ class LayeredCharacterRig {
   final int level;
   final Color primaryColor;
   final Color secondaryColor;
+  late final _paths = layer.allPaths;
+  Map<String, ParsedSvg>? _parts;
 
   Future<void> preload() async {
     try {
-      await HeroPartCache.preload(layer.allPaths);
+      _parts = await HeroPartCache.preload(_paths);
     } catch (_) {
       // Unit tests without asset bundle should never crash on missing assets.
     }
@@ -73,9 +76,8 @@ class LayeredCharacterRig {
     bool showPedestal = false,
     Offset gaze = Offset.zero,
   }) {
-    final paths = layer.allPaths;
-    final loaded = HeroPartCache.peek(paths);
-    if (loaded.length < paths.length) {
+    final loaded = _parts ?? HeroPartCache.peek(_paths);
+    if (loaded.length < _paths.length) {
       // Soft silhouette while uncached layers finish parsing.
       canvas.drawOval(
         Rect.fromCenter(

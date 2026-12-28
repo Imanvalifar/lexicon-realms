@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +19,57 @@ class HeroPartCache {
   // color-filterable path renderer. Keep enough layers for several actors.
   static const _pictureLimit = 24;
   static final _pictures = <ParsedSvg, ui.Picture>{};
+
+  // CanvasKit replays every path in a Picture, even when only a layer's
+  // transform changes. Rasterize the painted bounds once for small web rigs.
+  // Keep the original SVG for zoomed views, filtered gear and native clients.
+  static final _textures = <ParsedSvg, (ui.Image, Offset)>{};
+  static final _pending = <ParsedSvg, Future<void>>{};
+  static final _sampling = Paint()..filterQuality = FilterQuality.low;
+
+  static Future<void> _prepareTexture(ParsedSvg svg) async {
+    if (_textures.containsKey(svg) || svg.paths.isEmpty) return;
+    await _pending.putIfAbsent(svg, () async {
+      Rect? bounds;
+      for (final part in svg.paths) {
+        final rect = part.path.getBounds().inflate(part.strokeWidth + 2);
+        bounds = bounds == null ? rect : bounds.expandToInclude(rect);
+      }
+      final box = bounds!;
+      final origin = Offset(box.left.floorToDouble(), box.top.floorToDouble());
+      final width = (box.right - origin.dx).ceil();
+      final height = (box.bottom - origin.dy).ceil();
+      if (width <= 0 || height <= 0 || width * height > 360 * 460) return;
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder)..translate(-origin.dx, -origin.dy);
+      SvgPictureCache.paintInto(canvas, svg, svg.viewBox);
+      final picture = recorder.endRecording();
+      try {
+        final image = await picture.toImage(width, height);
+        if (_textures.length >= _pictureLimit) {
+          _textures.remove(_textures.keys.first)?.$1.dispose();
+        }
+        _textures[svg] = (image, origin);
+      } catch (error) {
+        debugPrint('Keeping vector rig layer: $error');
+      } finally {
+        picture.dispose();
+      }
+    }).whenComplete(() {
+      _pending.remove(svg);
+    });
+  }
+
+  /// Called in the character's original coordinate space, after rig transforms.
+  static void drawLayer(Canvas canvas, ParsedSvg svg, double scale) {
+    final hit = kIsWeb && scale <= 1 ? _textures.remove(svg) : null;
+    if (hit != null) {
+      _textures[svg] = hit;
+      canvas.drawImage(hit.$1, hit.$2, _sampling);
+    } else {
+      canvas.drawPicture(_pictureFor(svg));
+    }
+  }
 
   static ui.Picture _pictureFor(ParsedSvg svg) {
     final hit = _pictures.remove(svg);
@@ -50,6 +102,7 @@ class HeroPartCache {
     await Future.wait(
       unique.map((p) async {
         final svg = await SvgPictureCache.load(p);
+        if (kIsWeb && unique.length > 1) await _prepareTexture(svg);
         _ready[p] = svg;
         return svg;
       }),
@@ -75,11 +128,16 @@ class HeroCharacterPainter extends CustomPainter {
     this.reactionKind = 0,
     this.gaze = Offset.zero,
     this.showPedestal = true,
+    this.clock,
+    this.reaction,
+    super.repaint,
   });
 
   final Map<String, ParsedSvg> parts;
   final HeroLayerSpec layer;
   final double timeSec;
+  final Stopwatch? clock;
+  final Animation<double>? reaction;
   final int level;
   final Color primaryColor;
   final Color secondaryColor;
@@ -109,12 +167,13 @@ class HeroCharacterPainter extends CustomPainter {
       _vbSize.height * s,
     );
 
-    final rp = reactionProgress.clamp(0.0, 1.0).toDouble();
+    final rp = (reaction?.value ?? reactionProgress).clamp(0.0, 1.0).toDouble();
     final active = rp > 0 && rp < 1;
     final pulse = active ? math.sin(math.pi * rp) : 0.0;
     final hop = reactionKind == 1 ? pulse * 34 * s : pulse * 10 * s;
 
-    final t = timeSec;
+    final elapsed = clock?.elapsedMicroseconds;
+    final t = elapsed == null ? timeSec : elapsed / 1e6;
     final tier = CompanionSpec.tierForLevel(level);
 
     // ── 1. Optional stone dais, contact shadow & arcane sigil ────────
@@ -521,11 +580,10 @@ class HeroCharacterPainter extends CustomPainter {
     canvas.scale(scaleX, scaleY);
     canvas.translate(-px, -py);
 
-    // Each rig part has the same 360x460 viewBox. Replay the vector
-    // commands at the current scale without allocating paints per path.
+    // Each independently transformed layer uses the same 360x460 viewBox.
     canvas.translate(fitRect.left, fitRect.top);
     canvas.scale(s);
-    canvas.drawPicture(HeroPartCache._pictureFor(svg));
+    HeroPartCache.drawLayer(canvas, svg, s);
     canvas.restore();
   }
 
@@ -611,6 +669,8 @@ class HeroCharacterPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant HeroCharacterPainter old) {
     return old.timeSec != timeSec ||
+        old.clock != clock ||
+        old.reaction != reaction ||
         old.parts.length != parts.length ||
         old.layer != layer ||
         old.level != level ||
