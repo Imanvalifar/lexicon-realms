@@ -1,0 +1,119 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+
+import '../helpers/test_fixtures.dart';
+
+void main() {
+  group('Onboarding settings', () {
+    test('persists language, world, step and completion across reloads', () async {
+      final storage = FakeStorageService();
+      final audio = FakeAudioService();
+      final speech = FakeSpeechService();
+      final cubit = SettingsCubit(
+        storage: storage,
+        audioService: audio,
+        speechService: speech,
+      );
+
+      expect(cubit.state.hasCompletedOnboarding, isFalse);
+      expect(cubit.state.onboardingStep, 0);
+      expect(cubit.state.nativeLanguageCode, isNull);
+      expect(cubit.state.learningLanguageCode, isNull);
+
+      await cubit.selectNativeLanguage('fa');
+      expect(cubit.state.nativeLanguageCode, 'fa');
+      expect(cubit.state.localeCode, 'fa');
+      await cubit.selectLearningLanguage('en');
+      expect(cubit.state.learningLanguageCode, 'en');
+
+      await cubit.chooseWorldForOnboarding(WorldMode.children);
+      expect(cubit.state.worldMode, WorldMode.children);
+      expect(cubit.state.darkMode, isFalse);
+      // Picking a world inside onboarding must not finish the flow early.
+      expect(cubit.state.hasSelectedWorld, isFalse);
+      expect(cubit.state.hasCompletedOnboarding, isFalse);
+
+      await cubit.setOnboardingStep(2);
+      expect(cubit.state.onboardingStep, 2);
+
+      final reloaded = SettingsCubit(
+        storage: storage,
+        audioService: audio,
+        speechService: speech,
+      );
+      expect(reloaded.state.nativeLanguageCode, 'fa');
+      expect(reloaded.state.learningLanguageCode, 'en');
+      expect(reloaded.state.localeCode, 'fa');
+      expect(reloaded.state.worldMode, WorldMode.children);
+      expect(reloaded.state.darkMode, isFalse);
+      expect(reloaded.state.onboardingStep, 2);
+      expect(reloaded.state.hasCompletedOnboarding, isFalse);
+
+      await reloaded.completeOnboarding();
+      expect(reloaded.state.hasCompletedOnboarding, isTrue);
+      expect(reloaded.state.hasSelectedWorld, isTrue);
+      expect(reloaded.state.hasCompletedPlacement, isTrue);
+      expect(reloaded.state.onboardingStep, 5);
+
+      await cubit.close();
+      await reloaded.close();
+    });
+
+    test('ignores languages whose full course is not available yet', () async {
+      final storage = FakeStorageService();
+      final cubit = SettingsCubit(
+        storage: storage,
+        audioService: FakeAudioService(),
+        speechService: FakeSpeechService(),
+      );
+
+      await cubit.selectNativeLanguage('ar');
+      await cubit.selectNativeLanguage('en');
+      await cubit.selectLearningLanguage('fr');
+      await cubit.selectLearningLanguage('ja');
+
+      expect(cubit.state.nativeLanguageCode, isNull);
+      expect(cubit.state.learningLanguageCode, isNull);
+      expect(cubit.state.localeCode, 'en');
+      await cubit.close();
+    });
+
+    test('legacy saves that already picked a world skip onboarding', () {
+      final legacy = AppSettings.fromJson({
+        'localeCode': 'fa',
+        'worldMode': 'adult',
+        'hasSelectedWorld': true,
+        'hasCompletedPlacement': true,
+      });
+      expect(legacy.hasCompletedOnboarding, isTrue);
+      // The saved native language is now honoured instead of forced to English.
+      expect(legacy.localeCode, 'fa');
+
+      final pickedWorldOnly = AppSettings.fromJson({
+        'hasSelectedWorld': true,
+        'hasCompletedPlacement': false,
+      });
+      expect(pickedWorldOnly.hasCompletedOnboarding, isTrue);
+      expect(pickedWorldOnly.hasCompletedPlacement, isFalse);
+
+      final fresh = AppSettings.fromJson({'localeCode': 'fa'});
+      expect(fresh.hasCompletedOnboarding, isFalse);
+      expect(fresh.onboardingStep, 0);
+      expect(fresh.localeCode, 'fa');
+    });
+
+    test('reopening placement keeps onboarding complete', () async {
+      final cubit = SettingsCubit(
+        storage: FakeStorageService(),
+        audioService: FakeAudioService(),
+        speechService: FakeSpeechService(),
+      );
+      await cubit.completeOnboarding();
+      await cubit.reopenPlacement();
+      expect(cubit.state.hasCompletedOnboarding, isTrue);
+      expect(cubit.state.hasCompletedPlacement, isFalse);
+      await cubit.close();
+    });
+  });
+}

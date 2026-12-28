@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
@@ -25,7 +27,24 @@ Future<void> _bootToMapTab(
   WidgetTester tester, {
   Size size = const Size(430, 900),
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    'app_settings_v1': jsonEncode({
+      'sfxEnabled': true,
+      'musicEnabled': true,
+      'ttsEnabled': true,
+      'persianHintsEnabled': true,
+      'localeCode': 'en',
+      'worldMode': 'adult',
+      'darkMode': true,
+      'hasSelectedWorld': true,
+      'hasCompletedPlacement': true,
+      'hasCompletedOnboarding': true,
+      'onboardingStep': 5,
+      'nativeLanguageCode': 'fa',
+      'learningLanguageCode': 'en',
+      'userCefrLevel': 'A1',
+    }),
+  });
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
@@ -38,11 +57,6 @@ Future<void> _bootToMapTab(
     await Future<void>.delayed(const Duration(milliseconds: 500));
     await tester.pump();
   });
-  await _pumpFrames(tester, 4);
-
-  await tester.tap(find.text('Enter Citadel'));
-  await _pumpFrames(tester, 8);
-  await tester.tap(find.text('I’m a Beginner (Start at A1)'));
   await _pumpFrames(tester, 10);
 
   await tester.tap(find.byIcon(Icons.map_outlined));
@@ -119,9 +133,7 @@ void main() {
       final context = tester.element(find.byType(TreasureMapTab));
       final bloc = context.read<ProgressionBloc>();
 
-      for (final id in [
-        for (var i = 1; i <= 10; i++) 'wildpaw_isle_$i',
-      ]) {
+      for (final id in [for (var i = 1; i <= 10; i++) 'wildpaw_isle_$i']) {
         bloc.add(ProgressionSessionCompleted(_victory(id)));
         await tester.runAsync(
           () async => Future<void>.delayed(const Duration(milliseconds: 60)),
@@ -245,15 +257,20 @@ void main() {
   );
   testWidgets('rotation preserves a manually explored section', (tester) async {
     await _bootToMapTab(tester);
-    final controller = tester.widget<SingleChildScrollView>(find.descendant(
-      of: find.byType(TreasureMapTab),
-      matching: find.byType(SingleChildScrollView),
-    )).controller!;
+    final controller = tester
+        .widget<SingleChildScrollView>(
+          find.descendant(
+            of: find.byType(TreasureMapTab),
+            matching: find.byType(SingleChildScrollView),
+          ),
+        )
+        .controller!;
     double focus() {
       final height = controller.position.viewportDimension;
       return (controller.offset + height / 2 - 260) /
           (controller.position.maxScrollExtent + height - 520);
     }
+
     controller.jumpTo(480);
     await tester.pump();
     final previous = focus();
@@ -263,36 +280,41 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('locate hero restores the camera and rotation keeps it tappable',
-      (tester) async {
-    await _bootToMapTab(tester);
-    final hero = find.byKey(const ValueKey('map_hero_overlay'));
-    final scroll = tester.widget<SingleChildScrollView>(find.descendant(
-      of: find.byType(TreasureMapTab),
-      matching: find.byType(SingleChildScrollView),
-    ));
-    final before = tester.getCenter(hero);
-    expect(before.dy, inInclusiveRange(400, 600));
-    expect(tester.getSize(find.byType(TreasureMapTab)), const Size(430, 900));
-    scroll.controller!.jumpTo(0);
-    await tester.pump();
-    await tester.tap(find.text('Wildpaw Isle'));
-    await _pumpFrames(tester);
-    expect((tester.getCenter(hero) - before).distance, lessThan(1));
+  testWidgets(
+    'locate hero restores the camera and rotation keeps it tappable',
+    (tester) async {
+      await _bootToMapTab(tester);
+      final hero = find.byKey(const ValueKey('map_hero_overlay'));
+      final scroll = tester.widget<SingleChildScrollView>(
+        find.descendant(
+          of: find.byType(TreasureMapTab),
+          matching: find.byType(SingleChildScrollView),
+        ),
+      );
+      final before = tester.getCenter(hero);
+      expect(before.dy, inInclusiveRange(400, 600));
+      expect(tester.getSize(find.byType(TreasureMapTab)), const Size(430, 900));
+      scroll.controller!.jumpTo(0);
+      await tester.pump();
+      await tester.tap(find.text('Wildpaw Isle'));
+      await _pumpFrames(tester);
+      expect((tester.getCenter(hero) - before).distance, lessThan(1));
 
-    tester.view.physicalSize = const Size(740, 360);
-    await _pumpFrames(tester);
-    final rect = tester.getRect(hero);
-    expect(rect.top, greaterThan(68));
-    expect(rect.bottom, lessThan(285));
-    await tester.tap(hero);
-    await _pumpFrames(tester);
-    expect(find.text('Play Orchard Rush'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      tester.view.physicalSize = const Size(740, 360);
+      await _pumpFrames(tester);
+      final rect = tester.getRect(hero);
+      expect(rect.top, greaterThan(68));
+      expect(rect.bottom, lessThan(285));
+      await tester.tap(hero);
+      await _pumpFrames(tester);
+      expect(find.text('Play Orchard Rush'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('stage targets stay below the header across resizes and RTL',
-      (tester) async {
+  testWidgets('stage targets stay below the header across resizes and RTL', (
+    tester,
+  ) async {
     await _bootToMapTab(tester);
     final hero = find.byKey(const ValueKey('map_hero_overlay'));
     final canvas = find.byType(TreasureMapCanvas);
@@ -306,12 +328,23 @@ void main() {
         });
         await _pumpFrames(tester);
       }
-      expect(Directionality.of(tester.element(canvas)),
-          rtl ? TextDirection.rtl : TextDirection.ltr);
+      expect(
+        Directionality.of(tester.element(canvas)),
+        rtl ? TextDirection.rtl : TextDirection.ltr,
+      );
       for (final (width, height, dpr) in const [
-        (320, 568, 2), (390, 844, 3), (430, 932, 2), (844, 390, 3),
-        (932, 430, 2), (768, 1024, 2), (1024, 768, 1.5), (1366, 768, 1),
-        (1920, 1080, 1), (2560, 1440, 1), (3440, 1440, 1), (5120, 1440, 1),
+        (320, 568, 2),
+        (390, 844, 3),
+        (430, 932, 2),
+        (844, 390, 3),
+        (932, 430, 2),
+        (768, 1024, 2),
+        (1024, 768, 1.5),
+        (1366, 768, 1),
+        (1920, 1080, 1),
+        (2560, 1440, 1),
+        (3440, 1440, 1),
+        (5120, 1440, 1),
       ]) {
         final size = Size(width.toDouble(), height.toDouble());
         tester.view.devicePixelRatio = dpr.toDouble();
@@ -319,16 +352,32 @@ void main() {
         await _pumpFrames(tester, 4);
         final title = tester.getRect(find.byType(MapCartouche));
         final world = tester.getRect(canvas);
-        final clip = tester.widget<ClipRect>(find.descendant(
-          of: canvas,
-          matching: find.byWidgetPredicate(
-              (w) => w is ClipRect && w.clipper != null),
-        ).first);
+        final clip = tester.widget<ClipRect>(
+          find
+              .descendant(
+                of: canvas,
+                matching: find.byWidgetPredicate(
+                  (w) => w is ClipRect && w.clipper != null,
+                ),
+              )
+              .first,
+        );
         final visible = clip.clipper!.getClip(world.size).shift(world.topLeft);
-        expect(visible.top, greaterThanOrEqualTo(title.bottom - .01), reason: '$size');
-        expect(tester.getRect(hero).top, greaterThanOrEqualTo(visible.top - .01),
-            reason: '$size');
-        expect(tester.getRect(first).bottom, lessThan(height - 60), reason: '$size');
+        expect(
+          visible.top,
+          greaterThanOrEqualTo(title.bottom - .01),
+          reason: '$size',
+        );
+        expect(
+          tester.getRect(hero).top,
+          greaterThanOrEqualTo(visible.top - .01),
+          reason: '$size',
+        );
+        expect(
+          tester.getRect(first).bottom,
+          lessThan(height - 60),
+          reason: '$size',
+        );
         expect(hero.hitTestable(), findsOneWidget, reason: '$size');
         expect(tester.takeException(), isNull);
       }

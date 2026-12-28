@@ -234,12 +234,33 @@ final class SyncMerger {
 
     final localSelected = flag(local, 'hasSelectedWorld', false);
     final remoteSelected = flag(remote, 'hasSelectedWorld', false);
+    final localPlaced = flag(local, 'hasCompletedPlacement', false);
+    final remotePlaced = flag(remote, 'hasCompletedPlacement', false);
     final preferences = localSelected ? local : remote;
     final localLevel = '${local['userCefrLevel'] ?? 'A1'}';
     final remoteLevel = '${remote['userCefrLevel'] ?? 'A1'}';
     final level = localLevel != 'A1'
         ? localLevel
         : (remoteLevel != 'A1' ? remoteLevel : localLevel);
+    final localOnboarded = flag(
+      local,
+      'hasCompletedOnboarding',
+      localSelected || localPlaced,
+    );
+    final remoteOnboarded = flag(
+      remote,
+      'hasCompletedOnboarding',
+      remoteSelected || remotePlaced,
+    );
+    final onboarded = localOnboarded || remoteOnboarded;
+    int step(Map<String, dynamic> map) =>
+        map['onboardingStep'] is num
+            ? (map['onboardingStep'] as num).toInt().clamp(0, 5)
+            : 0;
+    String? optionalText(Map<String, dynamic> map, String key) =>
+        map[key] is String ? map[key] as String : null;
+    final localStep = step(local);
+    final remoteStep = step(remote);
 
     return {
       'sfxEnabled': flag(preferences, 'sfxEnabled', true),
@@ -250,10 +271,14 @@ final class SyncMerger {
       'worldMode': '${preferences['worldMode'] ?? 'adult'}',
       'darkMode': flag(preferences, 'darkMode', true),
       'hasSelectedWorld': localSelected || remoteSelected,
-      'hasCompletedPlacement':
-          flag(local, 'hasCompletedPlacement', false) ||
-              flag(remote, 'hasCompletedPlacement', false),
+      'hasCompletedPlacement': localPlaced || remotePlaced,
       'userCefrLevel': level,
+      'hasCompletedOnboarding': onboarded,
+      'onboardingStep': onboarded
+          ? 5
+          : (localStep > remoteStep ? localStep : remoteStep),
+      'nativeLanguageCode': optionalText(preferences, 'nativeLanguageCode'),
+      'learningLanguageCode': optionalText(preferences, 'learningLanguageCode'),
     };
   }
 

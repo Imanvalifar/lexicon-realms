@@ -11,7 +11,7 @@ import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
-import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -53,10 +53,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _rewardSubscription = _billingCubit.rewards.listen((reward) {
       if (reward.coins > 0 || reward.gems > 0) {
         _progressionBloc.add(
-          ProgressionCurrencyGranted(
-            coins: reward.coins,
-            gems: reward.gems,
-          ),
+          ProgressionCurrencyGranted(coins: reward.coins, gems: reward.gems),
         );
       }
     });
@@ -116,15 +113,47 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
             locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: !settings.hasSelectedWorld
-                ? const WorldSelectionPage()
-                : !settings.hasCompletedPlacement
-                    ? const PlacementIntroPage()
-                    : const RootShellPage(),
+            home: _AppGate(settings: settings),
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
         },
       ),
+    );
+  }
+}
+
+/// Routes between the start flow, a requested placement retake and the main
+/// shell. The switcher gives the hand-off a soft fade/scale instead of a hard
+/// screen cut once onboarding completes.
+class _AppGate extends StatelessWidget {
+  const _AppGate({required this.settings});
+
+  final AppSettings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget child;
+    if (!settings.hasCompletedOnboarding) {
+      child = const OnboardingPage(key: ValueKey('onboarding'));
+    } else if (!settings.hasCompletedPlacement) {
+      child = const PlacementIntroPage(key: ValueKey('placement'));
+    } else {
+      child = const RootShellPage(key: ValueKey('shell'));
+    }
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 520),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, animation) {
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.985, end: 1).animate(animation),
+            child: child,
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

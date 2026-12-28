@@ -84,7 +84,7 @@ void main() {
     expect(profile.equippedItemsFor('knight_lyra')['weaponOrToy'], 'armory_sunfire_blade');
   });
 
-  test('Selecting a locked hero cannot bypass payment', () async {
+  test('Every hero is free to select and never charges coins', () async {
     final repo = _MemoryProgressionRepo();
     final bloc = makeBloc(repo)..add(const ProgressionStarted());
     final done = bloc.stream.firstWhere((s) => s.profile.name == 'Scout');
@@ -92,46 +92,62 @@ void main() {
       ..add(const CompanionSelected('warden_eira'))
       ..add(const PlayerNameChanged('Scout'));
     final profile = (await done).profile;
-    expect(profile.activeAdultCompanionId, 'knight_aldric');
-    expect(profile.unlockedCompanionIds, isNot(contains('warden_eira')));
+    expect(profile.activeAdultCompanionId, 'warden_eira');
+    expect(profile.unlockedCompanionIds, contains('warden_eira'));
+    expect(profile.unlockedCompanionIds, hasLength(16));
     expect(profile.coins, 1000);
     await bloc.close();
   });
 
-  test('Concurrent taps preserve gear, charge once and survive reload', () async {
+  test('Concurrent taps preserve gear, charge once for gear and survive reload', () async {
     final repo = _MemoryProgressionRepo();
     final bloc = makeBloc(repo);
     final done = bloc.stream.firstWhere((s) => s.profile.name == 'Moon');
     bloc
       ..add(const ProgressionStarted())
-      ..add(const CompanionUnlocked('ranger_sylva'))
-      ..add(const CompanionUnlocked('ranger_sylva'))
+      ..add(const CompanionSelected('ranger_sylva'))
       ..add(const ShopItemPurchasedOrEquipped(
         companionId: 'ranger_sylva',
         itemId: 'hat_frost',
       ))
-      ..add(const CompanionUnlocked('smith_azra'))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'ranger_sylva',
+        itemId: 'hat_frost',
+      ))
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'ranger_sylva',
+        itemId: 'hat_frost',
+      ))
+      ..add(const CompanionSelected('smith_azra'))
       ..add(const PlayerNameChanged('Moon'));
     await done;
     final json = PlayerProfileModel.fromEntity(repo.stored).toJson();
     final restored = PlayerProfileModel.fromJson(json);
-    expect(restored.activeAdultCompanionId, 'ranger_sylva');
-    expect(restored.coins, 1000 - 240 - 380);
-    expect(restored.equippedItemsFor('ranger_sylva')['headgear'], 'hat_frost');
-    expect(restored.unlockedCompanionIds, isNot(contains('smith_azra')));
+    // The last free hero selection wins; buying the same gear twice only
+    // charges once and keeps it equipped.
+    expect(restored.activeAdultCompanionId, 'smith_azra');
+    expect(restored.coins, 1000 - 380);
+    expect(restored.equippedItemsFor('smith_azra')['headgear'], 'hat_frost');
+    expect(restored.unlockedCompanionIds, containsAll(<String>[
+      'ranger_sylva',
+      'smith_azra',
+    ]));
     await bloc.close();
   });
 
-  test('Failed purchases leave the previous balance and roster intact', () async {
+  test('Failed gear purchases leave the previous balance and wardrobe intact', () async {
     final repo = _MemoryProgressionRepo()..failWrites = true;
     final bloc = makeBloc(repo);
     final failed = bloc.stream.firstWhere((s) => s.saveFailures == 1);
     bloc
       ..add(const ProgressionStarted())
-      ..add(const CompanionUnlocked('warden_eira'));
+      ..add(const ShopItemPurchasedOrEquipped(
+        companionId: 'knight_aldric',
+        itemId: 'armory_sunfire_blade',
+      ));
     final state = await failed;
     expect(state.profile.coins, 1000);
-    expect(state.profile.unlockedCompanionIds, isNot(contains('warden_eira')));
+    expect(state.profile.ownedShopItemIds, isNot(contains('armory_sunfire_blade')));
     await bloc.close();
   });
 

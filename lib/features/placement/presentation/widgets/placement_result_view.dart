@@ -6,6 +6,7 @@ import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlacementResultView extends StatefulWidget {
@@ -28,9 +29,12 @@ class _PlacementResultViewState extends State<PlacementResultView> {
   bool _markedPrevious = false;
 
   Future<void> _finish({required bool markPreviousKnown}) async {
-    final prevLevels = PlacementExamBuilder.previousLevelsFor(widget.placedLevel);
+    final prevLevels = PlacementExamBuilder.previousLevelsFor(
+      widget.placedLevel,
+    );
     if (markPreviousKnown && prevLevels.isNotEmpty) {
-      final words = context.read<CurriculumCubit>().state.bundle?.words ?? const [];
+      final words =
+          context.read<CurriculumCubit>().state.bundle?.words ?? const [];
       final prevIds = words
           .where((w) => prevLevels.contains(w.level))
           .map((w) => w.id)
@@ -41,16 +45,24 @@ class _PlacementResultViewState extends State<PlacementResultView> {
     if (!mounted) return;
     await context.read<SettingsCubit>().completePlacement(widget.placedLevel);
     if (mounted && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+      // `true` tells the onboarding flow that placement finished so it can
+      // move on to the optional account step.
+      Navigator.of(context).pop(true);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
-    final prevLevels = PlacementExamBuilder.previousLevelsFor(widget.placedLevel);
-    final words = context.watch<CurriculumCubit>().state.bundle?.words ?? const [];
-    final prevWordCount = words.where((w) => prevLevels.contains(w.level)).length;
+    final l10n = context.l10n;
+    final prevLevels = PlacementExamBuilder.previousLevelsFor(
+      widget.placedLevel,
+    );
+    final words =
+        context.watch<CurriculumCubit>().state.bundle?.words ?? const [];
+    final prevWordCount = words
+        .where((w) => prevLevels.contains(w.level))
+        .length;
 
     return Center(
       child: SingleChildScrollView(
@@ -82,7 +94,7 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Your Level: ${widget.placedLevel}',
+                  l10n.placementResultTitle(widget.placedLevel),
                   style: TextStyle(
                     fontFamily: 'Fredoka',
                     fontSize: 28,
@@ -92,7 +104,10 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'You answered ${widget.correctCount} of ${widget.totalCount} correctly!',
+                  l10n.placementResultScore(
+                    widget.correctCount,
+                    widget.totalCount,
+                  ),
                   style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 15,
@@ -111,7 +126,7 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                     child: Column(
                       children: [
                         Text(
-                          'Previous Levels (${prevLevels.join(', ')})',
+                          l10n.placementPreviousTitle(prevLevels.join(', ')),
                           style: TextStyle(
                             fontFamily: 'Fredoka',
                             fontSize: 17,
@@ -121,8 +136,11 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'There are $prevWordCount words in ${prevLevels.join(' & ')}. '
-                          'If you already know them, mark them as Learned so we focus on ${widget.placedLevel}+ words!',
+                          l10n.placementPreviousBody(
+                            prevWordCount,
+                            prevLevels.join(' & '),
+                            widget.placedLevel,
+                          ),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Nunito',
@@ -136,8 +154,8 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                   const SizedBox(height: 18),
                   JuicyButton(
                     label: _markedPrevious
-                        ? 'Marked as Learned ✓'
-                        : 'I Know ${prevLevels.join('/')} Words (Mark Learned)',
+                        ? l10n.placementMarkedKnown
+                        : l10n.placementMarkKnown(prevLevels.join('/')),
                     icon: Icons.done_all_rounded,
                     width: double.infinity,
                     height: 54,
@@ -149,7 +167,7 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                   TextButton(
                     onPressed: () => _finish(markPreviousKnown: false),
                     child: Text(
-                      'Keep ${prevLevels.join('/')} words for review',
+                      l10n.placementKeepPrevious(prevLevels.join('/')),
                       style: TextStyle(
                         fontFamily: 'Nunito',
                         fontWeight: FontWeight.w800,
@@ -159,7 +177,7 @@ class _PlacementResultViewState extends State<PlacementResultView> {
                   ),
                 ] else ...[
                   JuicyButton(
-                    label: 'Start Learning at A1',
+                    label: l10n.placementStartA1,
                     icon: Icons.play_arrow_rounded,
                     width: double.infinity,
                     height: 54,

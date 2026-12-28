@@ -25,6 +25,10 @@ class AppSettings extends Equatable {
     this.hasSelectedWorld = false,
     this.hasCompletedPlacement = false,
     this.userCefrLevel = 'A1',
+    this.hasCompletedOnboarding = false,
+    this.onboardingStep = 0,
+    this.nativeLanguageCode,
+    this.learningLanguageCode,
   });
 
   factory AppSettings.defaults() => const AppSettings(
@@ -38,6 +42,8 @@ class AppSettings extends Equatable {
     hasSelectedWorld: false,
     hasCompletedPlacement: false,
     userCefrLevel: 'A1',
+    hasCompletedOnboarding: false,
+    onboardingStep: 0,
   );
 
   final bool sfxEnabled;
@@ -56,6 +62,21 @@ class AppSettings extends Equatable {
   final bool hasCompletedPlacement;
   final String userCefrLevel;
 
+  /// True once the player has finished (or skipped the optional parts of)
+  /// the step-by-step start flow. Legacy saves that already picked a world
+  /// are treated as onboarded by [AppSettings.fromJson].
+  final bool hasCompletedOnboarding;
+
+  /// Zero-based step of the start flow: language, world, hero, placement,
+  /// account. Persisted so an interrupted first launch resumes in place.
+  final int onboardingStep;
+
+  /// Mother tongue picked on the first screen. Null until chosen.
+  final String? nativeLanguageCode;
+
+  /// Language the player wants to learn. Null until chosen.
+  final String? learningLanguageCode;
+
   Locale get locale => Locale(localeCode);
 
   AppSettings copyWith({
@@ -70,6 +91,10 @@ class AppSettings extends Equatable {
     bool? hasSelectedWorld,
     bool? hasCompletedPlacement,
     String? userCefrLevel,
+    bool? hasCompletedOnboarding,
+    int? onboardingStep,
+    String? nativeLanguageCode,
+    String? learningLanguageCode,
   }) {
     return AppSettings(
       sfxEnabled: sfxEnabled ?? this.sfxEnabled,
@@ -84,6 +109,11 @@ class AppSettings extends Equatable {
       hasCompletedPlacement:
           hasCompletedPlacement ?? this.hasCompletedPlacement,
       userCefrLevel: userCefrLevel ?? this.userCefrLevel,
+      hasCompletedOnboarding:
+          hasCompletedOnboarding ?? this.hasCompletedOnboarding,
+      onboardingStep: onboardingStep ?? this.onboardingStep,
+      nativeLanguageCode: nativeLanguageCode ?? this.nativeLanguageCode,
+      learningLanguageCode: learningLanguageCode ?? this.learningLanguageCode,
     );
   }
 
@@ -99,16 +129,24 @@ class AppSettings extends Equatable {
     'hasSelectedWorld': hasSelectedWorld,
     'hasCompletedPlacement': hasCompletedPlacement,
     'userCefrLevel': userCefrLevel,
+    'hasCompletedOnboarding': hasCompletedOnboarding,
+    'onboardingStep': onboardingStep,
+    'nativeLanguageCode': nativeLanguageCode,
+    'learningLanguageCode': learningLanguageCode,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
     final worldMode = WorldMode.fromStorage(json['worldMode'] as String?);
+    final hasSelectedWorld = json['hasSelectedWorld'] as bool? ?? false;
+    final hasCompletedPlacement =
+        json['hasCompletedPlacement'] as bool? ?? false;
+    final storedLocale = json['localeCode'] as String? ?? 'en';
     return AppSettings(
       sfxEnabled: json['sfxEnabled'] as bool? ?? true,
       musicEnabled: json['musicEnabled'] as bool? ?? true,
       ttsEnabled: json['ttsEnabled'] as bool? ?? true,
       persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
-      localeCode: json['localeCode'] as String? ?? 'en',
+      localeCode: storedLocale == 'fa' ? 'fa' : 'en',
       worldMode: worldMode,
       environmentQuality: EnvironmentQuality.values.firstWhere(
         (quality) => quality.name == json['environmentQuality'],
@@ -117,9 +155,20 @@ class AppSettings extends Equatable {
       // Legacy saves had brightness tied to the world: dark adult, light
       // children. New saves persist the explicit choice.
       darkMode: json['darkMode'] as bool? ?? worldMode.isAdult,
-      hasSelectedWorld: json['hasSelectedWorld'] as bool? ?? false,
-      hasCompletedPlacement: json['hasCompletedPlacement'] as bool? ?? false,
+      hasSelectedWorld: hasSelectedWorld,
+      hasCompletedPlacement: hasCompletedPlacement,
       userCefrLevel: json['userCefrLevel'] as String? ?? 'A1',
+      // Players who already picked a world in the old flow skip onboarding;
+      // if they never finished placement, the app gate still shows it next.
+      hasCompletedOnboarding:
+          json['hasCompletedOnboarding'] as bool? ??
+          (hasSelectedWorld || hasCompletedPlacement),
+      onboardingStep: ((json['onboardingStep'] as num?)?.toInt() ?? 0).clamp(
+        0,
+        5,
+      ),
+      nativeLanguageCode: json['nativeLanguageCode'] as String?,
+      learningLanguageCode: json['learningLanguageCode'] as String?,
     );
   }
 
@@ -136,6 +185,10 @@ class AppSettings extends Equatable {
     hasSelectedWorld,
     hasCompletedPlacement,
     userCefrLevel,
+    hasCompletedOnboarding,
+    onboardingStep,
+    nativeLanguageCode,
+    learningLanguageCode,
   ];
 }
 
@@ -167,10 +220,10 @@ class SettingsCubit extends Cubit<AppSettings> {
         settings = AppSettings.defaults();
       }
     }
-    // English-first UI on app launch (manual language switch still works in-session).
-    final englishSettings = settings.copyWith(localeCode: 'en');
-    emit(englishSettings);
-    _apply(englishSettings);
+    // Honour the saved native language so a Persian-speaking player returns
+    // to a Persian interface instead of being reset to English every launch.
+    emit(settings);
+    _apply(settings);
   }
 
   Future<void> _persist() async {
@@ -232,6 +285,52 @@ class SettingsCubit extends Cubit<AppSettings> {
   Future<void> setEnvironmentQuality(EnvironmentQuality quality) async {
     if (state.environmentQuality == quality) return;
     emit(state.copyWith(environmentQuality: quality));
+    await _persist();
+  }
+
+  /// Selects a world inside the start flow. Unlike [selectWorld] this does
+  /// not mark onboarding as finished; it also applies the signature brightness
+  /// of each world (obsidian night for adults, sunlit day for children).
+  Future<void> chooseWorldForOnboarding(WorldMode mode) async {
+    final next = state.copyWith(worldMode: mode, darkMode: mode.isAdult);
+    emit(next);
+    await _persist();
+  }
+
+  /// Picks the mother tongue on step 1. Persian is the only fully available
+  /// native language today, and it also becomes the interface language.
+  Future<void> selectNativeLanguage(String code) async {
+    if (code != 'fa') return;
+    final next = state.copyWith(nativeLanguageCode: code, localeCode: code);
+    emit(next);
+    await _persist();
+  }
+
+  /// Picks the language to learn on step 1. English is the only available
+  /// course today.
+  Future<void> selectLearningLanguage(String code) async {
+    if (code != 'en') return;
+    final next = state.copyWith(learningLanguageCode: code);
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> setOnboardingStep(int step) async {
+    final clamped = step.clamp(0, 4);
+    if (clamped == state.onboardingStep) return;
+    final next = state.copyWith(onboardingStep: clamped);
+    emit(next);
+    await _persist();
+  }
+
+  Future<void> completeOnboarding() async {
+    final next = state.copyWith(
+      hasCompletedOnboarding: true,
+      hasSelectedWorld: true,
+      hasCompletedPlacement: true,
+      onboardingStep: 5,
+    );
+    emit(next);
     await _persist();
   }
 

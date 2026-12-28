@@ -2549,4 +2549,304 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cloudPhoneVerifiedNotice => 'شماره تأیید شد. پیامک ورود فعال است.';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'گام $current از $total';
+  }
+
+  @override
+  String get onboardingStepLanguage => 'زبان';
+
+  @override
+  String get onboardingStepWorld => 'دنیا';
+
+  @override
+  String get onboardingStepHero => 'قهرمان';
+
+  @override
+  String get onboardingStepLevel => 'سطح';
+
+  @override
+  String get onboardingStepAccount => 'حساب';
+
+  @override
+  String get onboardingBack => 'بازگشت';
+
+  @override
+  String get onboardingContinue => 'ادامه';
+
+  @override
+  String get onboardingComingSoon => 'به‌زودی';
+
+  @override
+  String get onboardingFree => 'رایگان';
+
+  @override
+  String get onboardingReady => 'فعال';
+
+  @override
+  String get onboardingLanguageEyebrow => 'به سفر خوش آمدی';
+
+  @override
+  String get onboardingLanguageTitle => 'زبان‌هایت را انتخاب کن';
+
+  @override
+  String get onboardingLanguageSubtitle =>
+      'زبانی که با آن فکر می‌کنی و زبانی که می‌خواهی یاد بگیری را انتخاب کن. هر درس را بر اساس تو می‌چینیم.';
+
+  @override
+  String get onboardingNativeLabel => 'زبان مادری من';
+
+  @override
+  String get onboardingNativeHint => 'زبانی که بیشتر با آن راحت هستی';
+
+  @override
+  String get onboardingLearningLabel => 'می‌خواهم یاد بگیرم';
+
+  @override
+  String get onboardingLearningHint => 'زبانی که می‌خواهی به آن تسلط پیدا کنی';
+
+  @override
+  String get onboardingLanguageReady =>
+      'انتخاب عالی! مسیر «فارسی به انگلیسی» اولین مسیر کامل و آماده ماست.';
+
+  @override
+  String get onboardingLanguageMoreSoon =>
+      'زبان‌های بیشتری در راه‌اند. هر زبان فقط وقتی اضافه می‌شود که دوره کامل داشته باشد، نه یک ترجمه سطحی.';
+
+  @override
+  String get onboardingSelectBothHint => 'برای ادامه هر دو زبان را انتخاب کن';
+
+  @override
+  String get onboardingWorldEyebrow => 'دنیای خودت را بساز';
+
+  @override
+  String get onboardingWorldTitle => 'دنیای خودت را انتخاب کن';
+
+  @override
+  String get onboardingWorldSubtitle =>
+      'سفر انگلیسی یکی است، اما حال‌وهوای آن دو دنیای کاملاً متفاوت است. دنیایی را انتخاب کن که هر روز دلت بخواهد به آن برگردی.';
+
+  @override
+  String get onboardingWorldAdultTag => 'برای بزرگسالان و نوجوانان';
+
+  @override
+  String get onboardingWorldAdultTitle => 'دژ شوالیه‌ها';
+
+  @override
+  String get onboardingWorldAdultDescription =>
+      'قلمرویی شیک و حماسی از تالارهای سنگ‌سیاه، کتابخانه‌های جادویی و نبردهای واژگانی تاکتیکی. قهرمانت را بساز، از شوالیه‌ای ساده تا فرمانروای افسانه‌ای رشد کن و انگلیسی را با ماجراجویی‌های هدفمند و هیجان‌انگیز یاد بگیر.';
+
+  @override
+  String get onboardingWorldAdultFeature1 => 'پیشرفت نقش‌آفرینی تاکتیکی';
+
+  @override
+  String get onboardingWorldAdultFeature2 => 'زرادخانه کامل قهرمان';
+
+  @override
+  String get onboardingWorldAdultFeature3 => 'داستان‌های مصور حماسی';
+
+  @override
+  String get onboardingWorldChildTag => 'برای کودکان و کاوشگران کوچک';
+
+  @override
+  String get onboardingWorldChildTitle => 'پادشاهی حیوانات';
+
+  @override
+  String get onboardingWorldChildDescription =>
+      'چمنزاری روشن و داستانی پر از حیوانات مهربان، بازی‌های شاد و درس‌های ملایم. هر واژه تازه یک ماجراجویی است با یک دوست بامزه که همراه تو رشد می‌کند.';
+
+  @override
+  String get onboardingWorldChildFeature1 => 'بازی‌های آموزشی شاد';
+
+  @override
+  String get onboardingWorldChildFeature2 => 'همراهان بامزه';
+
+  @override
+  String get onboardingWorldChildFeature3 => 'قصه‌های مصور آرام';
+
+  @override
+  String get onboardingWorldSelected => 'انتخاب شد';
+
+  @override
+  String get onboardingWorldChoose => 'انتخاب این دنیا';
+
+  @override
+  String get onboardingWorldSwitchLater =>
+      'هر زمان بخواهی می‌توانی از تنظیمات دنیا را عوض کنی.';
+
+  @override
+  String get onboardingSelectWorldHint => 'برای ادامه یک دنیا را انتخاب کن';
+
+  @override
+  String get onboardingHeroEyebrow => 'افسانه تو از اینجا شروع می‌شود';
+
+  @override
+  String get onboardingHeroTitle => 'نام قهرمانت را انتخاب کن';
+
+  @override
+  String get onboardingHeroSubtitle =>
+      'یک نام و یک همراه برای سفر انتخاب کن. همه شخصیت‌ها رایگان‌اند — سکه‌ها را بعداً فقط برای لباس‌ها و تجهیزات خرج می‌کنی.';
+
+  @override
+  String get onboardingNameLabel => 'نام قهرمان';
+
+  @override
+  String get onboardingNameHint => 'نامی که دوست داری بنویس';
+
+  @override
+  String get onboardingNameIdea => 'یه ایده بده';
+
+  @override
+  String get onboardingNameError => 'حداقل ۲ حرف وارد کن';
+
+  @override
+  String get onboardingChooseCharacter => 'شخصیتت را انتخاب کن';
+
+  @override
+  String get onboardingCharacterFreeNote =>
+      'هر ۸ شخصیت رایگان‌اند. فقط لباس‌ها و تجهیزات در زرادخانه قابل خریدند.';
+
+  @override
+  String get onboardingSelectedCharacter => 'همراه تو';
+
+  @override
+  String onboardingContinueAs(String name) {
+    return 'ادامه با $name';
+  }
+
+  @override
+  String get onboardingNameRequiredHint => 'یک نام بنویس و یک شخصیت انتخاب کن';
+
+  @override
+  String get onboardingPlacementEyebrow => 'متناسب با سطح تو';
+
+  @override
+  String get onboardingPlacementTitle => 'سطح انگلیسی‌ات را بسنج';
+
+  @override
+  String get onboardingPlacementSubtitle =>
+      'در یک آزمون سریع ۱۰ سؤالی شرکت کن. سطحت را می‌سنجیم و مسیر واژگانت را از همان‌جا تنظیم می‌کنیم.';
+
+  @override
+  String get onboardingPlacementBullet1 => '۱۰ سؤال تطبیقی از A1 تا C1';
+
+  @override
+  String get onboardingPlacementBullet2 => 'حدود ۳ دقیقه زمان می‌برد';
+
+  @override
+  String get onboardingPlacementBullet3 => 'سطح شروع تو را شخصی‌سازی می‌کند';
+
+  @override
+  String get onboardingPlacementStart => 'شروع آزمون تعیین سطح';
+
+  @override
+  String get onboardingPlacementSkip => 'فعلاً رد کن — از A1 شروع کن';
+
+  @override
+  String get onboardingPlacementSkipNote =>
+      'رد کردن کاملاً اشکالی ندارد. هر زمان بخواهی می‌توانی از تنظیمات دوباره آزمون بدهی.';
+
+  @override
+  String get onboardingPlacementDoneTitle => 'سطح تو آماده است';
+
+  @override
+  String onboardingPlacementDoneSubtitle(String level) {
+    return 'سفر تو را از سطح $level شروع می‌کنیم و با پیشرفتت واژه‌های سخت‌تر را باز می‌کنیم.';
+  }
+
+  @override
+  String get onboardingPlacementCurrent => 'سطح فعلی';
+
+  @override
+  String get onboardingAccountEyebrow => 'تقریباً تمام شد';
+
+  @override
+  String get onboardingAccountTitle => 'افسانه‌ات را در ابر نگه دار';
+
+  @override
+  String get onboardingAccountSubtitle =>
+      'یک حساب رایگان بساز تا قهرمان، زنجیره و پیشرفتت روی همه دستگاه‌ها امن بماند. حساب نداری؟ اشکالی ندارد — اول می‌توانی به‌عنوان مهمان کاوش کنی.';
+
+  @override
+  String get onboardingAccountBenefit1Title => 'پشتیبان ابری';
+
+  @override
+  String get onboardingAccountBenefit1Body =>
+      'XP، ستاره‌ها و لباس‌هایت را از دست نمی‌دهی.';
+
+  @override
+  String get onboardingAccountBenefit2Title => 'بازی در هر دستگاه';
+
+  @override
+  String get onboardingAccountBenefit2Body =>
+      'روی موبایل، تبلت یا وب ادامه بده.';
+
+  @override
+  String get onboardingAccountBenefit3Title => 'حریم خصوصی از پایه';
+
+  @override
+  String get onboardingAccountBenefit3Body =>
+      'پیشرفت مهمان روی همین دستگاه می‌ماند.';
+
+  @override
+  String get onboardingAccountCreate => 'ساخت حساب رایگان';
+
+  @override
+  String get onboardingAccountSignIn => 'از قبل حساب دارم';
+
+  @override
+  String get onboardingAccountSkip => 'ادامه بدون حساب';
+
+  @override
+  String get onboardingAccountGuestNote =>
+      'هر زمان بخواهی می‌توانی بعداً از پروفایلت وارد شوی.';
+
+  @override
+  String get placementExamTitle => 'آزمون تعیین سطح';
+
+  @override
+  String placementQuestionOf(int current, int total) {
+    return 'سؤال $current از $total';
+  }
+
+  @override
+  String get placementQuestionPrompt => 'این واژه چه معنایی دارد؟';
+
+  @override
+  String placementResultTitle(String level) {
+    return 'سطح تو: $level';
+  }
+
+  @override
+  String placementResultScore(int correct, int total) {
+    return 'به $correct سؤال از $total سؤال درست پاسخ دادی.';
+  }
+
+  @override
+  String placementPreviousTitle(String levels) {
+    return 'سطح‌های قبلی ($levels)';
+  }
+
+  @override
+  String placementPreviousBody(int count, String levels, String level) {
+    return '$count واژه در سطح $levels وجود دارد. اگر آن‌ها را می‌دانی، به‌عنوان یادگرفته‌شده علامت بزن تا روی واژه‌های $level به بالا تمرکز کنیم.';
+  }
+
+  @override
+  String placementMarkKnown(String levels) {
+    return 'واژه‌های $levels را می‌دانم — علامت بزن';
+  }
+
+  @override
+  String get placementMarkedKnown => 'به‌عنوان یادگرفته‌شده علامت خورد ✓';
+
+  @override
+  String placementKeepPrevious(String levels) {
+    return 'واژه‌های $levels را برای مرور نگه دار';
+  }
+
+  @override
+  String get placementStartA1 => 'شروع یادگیری از A1';
 }

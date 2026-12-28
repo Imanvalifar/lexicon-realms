@@ -4816,6 +4816,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone confirmed. SMS alerts are enabled.'**
   String get cloudPhoneVerifiedNotice;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepOf(int current, int total);
+
+  /// No description provided for @onboardingStepLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get onboardingStepLanguage;
+
+  /// No description provided for @onboardingStepWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get onboardingStepWorld;
+
+  /// No description provided for @onboardingStepHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Hero'**
+  String get onboardingStepHero;
+
+  /// No description provided for @onboardingStepLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get onboardingStepLevel;
+
+  /// No description provided for @onboardingStepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get onboardingStepAccount;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get onboardingComingSoon;
+
+  /// No description provided for @onboardingFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get onboardingFree;
+
+  /// No description provided for @onboardingReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get onboardingReady;
+
+  /// No description provided for @onboardingLanguageEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, traveller'**
+  String get onboardingLanguageEyebrow;
+
+  /// No description provided for @onboardingLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your languages'**
+  String get onboardingLanguageTitle;
+
+  /// No description provided for @onboardingLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us the language you think in and the one you want to master. We’ll shape every lesson around you.'**
+  String get onboardingLanguageSubtitle;
+
+  /// No description provided for @onboardingNativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I speak'**
+  String get onboardingNativeLabel;
+
+  /// No description provided for @onboardingNativeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mother tongue'**
+  String get onboardingNativeHint;
+
+  /// No description provided for @onboardingLearningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to learn'**
+  String get onboardingLearningLabel;
+
+  /// No description provided for @onboardingLearningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your learning adventure'**
+  String get onboardingLearningHint;
+
+  /// No description provided for @onboardingLanguageReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Great choice! Persian to English is our first fully crafted path.'**
+  String get onboardingLanguageReady;
+
+  /// No description provided for @onboardingLanguageMoreSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'More languages are on the way. Each flag is added only when a full course is ready — never as a shallow translation.'**
+  String get onboardingLanguageMoreSoon;
+
+  /// No description provided for @onboardingSelectBothHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select both languages to continue'**
+  String get onboardingSelectBothHint;
+
+  /// No description provided for @onboardingWorldEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get onboardingWorldEyebrow;
+
+  /// No description provided for @onboardingWorldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your world'**
+  String get onboardingWorldTitle;
+
+  /// No description provided for @onboardingWorldSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The same English journey, two completely different atmospheres. Pick the one that makes you want to come back every day.'**
+  String get onboardingWorldSubtitle;
+
+  /// No description provided for @onboardingWorldAdultTag.
+  ///
+  /// In en, this message translates to:
+  /// **'For adults & teens'**
+  String get onboardingWorldAdultTag;
+
+  /// No description provided for @onboardingWorldAdultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight’s Citadel'**
+  String get onboardingWorldAdultTitle;
+
+  /// No description provided for @onboardingWorldAdultDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A sleek dark-fantasy realm of obsidian halls, arcane libraries and tactical word battles. Forge a hero, grow from a ragged squire to a mythic sovereign, and master English through focused, high-stakes adventures.'**
+  String get onboardingWorldAdultDescription;
+
+  /// No description provided for @onboardingWorldAdultFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tactical RPG progression'**
+  String get onboardingWorldAdultFeature1;
+
+  /// No description provided for @onboardingWorldAdultFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'Full hero armory'**
+  String get onboardingWorldAdultFeature2;
+
+  /// No description provided for @onboardingWorldAdultFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Epic illustrated stories'**
+  String get onboardingWorldAdultFeature3;
+
+  /// No description provided for @onboardingWorldChildTag.
+  ///
+  /// In en, this message translates to:
+  /// **'For kids & young explorers'**
+  String get onboardingWorldChildTag;
+
+  /// No description provided for @onboardingWorldChildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal Kingdom'**
+  String get onboardingWorldChildTitle;
+
+  /// No description provided for @onboardingWorldChildDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A bright storybook meadow full of friendly animals, playful mini-games and gentle lessons. Every new word is an adventure with a cuddly buddy who grows alongside you.'**
+  String get onboardingWorldChildDescription;
+
+  /// No description provided for @onboardingWorldChildFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful learning games'**
+  String get onboardingWorldChildFeature1;
+
+  /// No description provided for @onboardingWorldChildFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuddly companions'**
+  String get onboardingWorldChildFeature2;
+
+  /// No description provided for @onboardingWorldChildFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle illustrated tales'**
+  String get onboardingWorldChildFeature3;
+
+  /// No description provided for @onboardingWorldSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get onboardingWorldSelected;
+
+  /// No description provided for @onboardingWorldChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this world'**
+  String get onboardingWorldChoose;
+
+  /// No description provided for @onboardingWorldSwitchLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch worlds anytime in Settings.'**
+  String get onboardingWorldSwitchLater;
+
+  /// No description provided for @onboardingSelectWorldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a world to continue'**
+  String get onboardingSelectWorldHint;
+
+  /// No description provided for @onboardingHeroEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your legend starts here'**
+  String get onboardingHeroEyebrow;
+
+  /// No description provided for @onboardingHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your hero'**
+  String get onboardingHeroTitle;
+
+  /// No description provided for @onboardingHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a name and a companion for the journey. Every character is free — you’ll only spend coins on outfits and gear later.'**
+  String get onboardingHeroSubtitle;
+
+  /// No description provided for @onboardingNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hero name'**
+  String get onboardingNameLabel;
+
+  /// No description provided for @onboardingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a name you love'**
+  String get onboardingNameHint;
+
+  /// No description provided for @onboardingNameIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get onboardingNameIdea;
+
+  /// No description provided for @onboardingNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least 2 characters'**
+  String get onboardingNameError;
+
+  /// No description provided for @onboardingChooseCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your character'**
+  String get onboardingChooseCharacter;
+
+  /// No description provided for @onboardingCharacterFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All 8 characters are free. Only outfits and gear are purchasable in the Armory.'**
+  String get onboardingCharacterFreeNote;
+
+  /// No description provided for @onboardingSelectedCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion'**
+  String get onboardingSelectedCharacter;
+
+  /// No description provided for @onboardingContinueAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as {name}'**
+  String onboardingContinueAs(String name);
+
+  /// No description provided for @onboardingNameRequiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name and choose a character'**
+  String get onboardingNameRequiredHint;
+
+  /// No description provided for @onboardingPlacementEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailored to your level'**
+  String get onboardingPlacementEyebrow;
+
+  /// No description provided for @onboardingPlacementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover your English level'**
+  String get onboardingPlacementTitle;
+
+  /// No description provided for @onboardingPlacementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a quick 10-question placement exam. We’ll measure where you are and tune your word journey from there.'**
+  String get onboardingPlacementSubtitle;
+
+  /// No description provided for @onboardingPlacementBullet1.
+  ///
+  /// In en, this message translates to:
+  /// **'10 adaptive questions across A1–C1'**
+  String get onboardingPlacementBullet1;
+
+  /// No description provided for @onboardingPlacementBullet2.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about 3 minutes'**
+  String get onboardingPlacementBullet2;
+
+  /// No description provided for @onboardingPlacementBullet3.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalizes your starting level'**
+  String get onboardingPlacementBullet3;
+
+  /// No description provided for @onboardingPlacementStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start placement exam'**
+  String get onboardingPlacementStart;
+
+  /// No description provided for @onboardingPlacementSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now — start at A1'**
+  String get onboardingPlacementSkip;
+
+  /// No description provided for @onboardingPlacementSkipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping is totally fine. You can retake this exam anytime from Settings.'**
+  String get onboardingPlacementSkipNote;
+
+  /// No description provided for @onboardingPlacementDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level is ready'**
+  String get onboardingPlacementDoneTitle;
+
+  /// No description provided for @onboardingPlacementDoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll start your journey at {level} and unlock harder words as you grow.'**
+  String onboardingPlacementDoneSubtitle(String level);
+
+  /// No description provided for @onboardingPlacementCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current level'**
+  String get onboardingPlacementCurrent;
+
+  /// No description provided for @onboardingAccountEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get onboardingAccountEyebrow;
+
+  /// No description provided for @onboardingAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your legend in the cloud'**
+  String get onboardingAccountTitle;
+
+  /// No description provided for @onboardingAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account to keep your hero, streak and progress safe across devices. No account? No problem — you can explore as a guest first.'**
+  String get onboardingAccountSubtitle;
+
+  /// No description provided for @onboardingAccountBenefit1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud backup'**
+  String get onboardingAccountBenefit1Title;
+
+  /// No description provided for @onboardingAccountBenefit1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Never lose your XP, stars or wardrobe.'**
+  String get onboardingAccountBenefit1Body;
+
+  /// No description provided for @onboardingAccountBenefit2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Play anywhere'**
+  String get onboardingAccountBenefit2Title;
+
+  /// No description provided for @onboardingAccountBenefit2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue on phone, tablet or web.'**
+  String get onboardingAccountBenefit2Body;
+
+  /// No description provided for @onboardingAccountBenefit3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design'**
+  String get onboardingAccountBenefit3Title;
+
+  /// No description provided for @onboardingAccountBenefit3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest progress stays on this device.'**
+  String get onboardingAccountBenefit3Body;
+
+  /// No description provided for @onboardingAccountCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get onboardingAccountCreate;
+
+  /// No description provided for @onboardingAccountSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get onboardingAccountSignIn;
+
+  /// No description provided for @onboardingAccountSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without an account'**
+  String get onboardingAccountSkip;
+
+  /// No description provided for @onboardingAccountGuestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign in later from your profile at any time.'**
+  String get onboardingAccountGuestNote;
+
+  /// No description provided for @placementExamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Placement exam'**
+  String get placementExamTitle;
+
+  /// No description provided for @placementQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String placementQuestionOf(int current, int total);
+
+  /// No description provided for @placementQuestionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this word mean?'**
+  String get placementQuestionPrompt;
+
+  /// No description provided for @placementResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level: {level}'**
+  String placementResultTitle(String level);
+
+  /// No description provided for @placementResultScore.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered {correct} of {total} correctly.'**
+  String placementResultScore(int correct, int total);
+
+  /// No description provided for @placementPreviousTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier levels ({levels})'**
+  String placementPreviousTitle(String levels);
+
+  /// No description provided for @placementPreviousBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There are {count} words in {levels}. If you already know them, mark them as Learned so we focus on {level}+ words.'**
+  String placementPreviousBody(int count, String levels, String level);
+
+  /// No description provided for @placementMarkKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'I know {levels} words — mark as learned'**
+  String placementMarkKnown(String levels);
+
+  /// No description provided for @placementMarkedKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as learned ✓'**
+  String get placementMarkedKnown;
+
+  /// No description provided for @placementKeepPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {levels} words for review'**
+  String placementKeepPrevious(String levels);
+
+  /// No description provided for @placementStartA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Start learning at A1'**
+  String get placementStartA1;
 }
 
 class _AppLocalizationsDelegate

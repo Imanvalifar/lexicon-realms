@@ -32,7 +32,7 @@ void main() {
         'musicEnabled': false,
         'ttsEnabled': false,
         'persianHintsEnabled': false,
-        'localeCode': 'fa',
+        'localeCode': 'en',
         'worldMode': 'adult',
         'hasSelectedWorld': true,
         'hasCompletedPlacement': true,

@@ -7,13 +7,17 @@ import 'package:lexicon_realms/features/session/domain/services/difficulty_adjus
 
 void main() {
   group('Expedition roster', () {
-    test('Both starters are free and recruits keep distinct save IDs', () {
+    test('All eight heroes per world are free and keep distinct save IDs', () {
       final heroes = CompanionCatalog.companionsFor(WorldMode.adult);
       expect(heroes, hasLength(8));
       expect(CompanionCatalog.companionsFor(WorldMode.children), hasLength(8));
       expect(heroes.map((c) => c.id).toSet(), hasLength(8));
-      expect(heroes.where((c) => c.unlockCostCoins == 0).map((c) => c.id),
-          ['knight_aldric', 'knight_lyra']);
+      expect(heroes.every((c) => c.unlockCostCoins == 0), isTrue);
+      expect(
+        CompanionCatalog.companionsFor(WorldMode.children)
+            .every((c) => c.unlockCostCoins == 0),
+        isTrue,
+      );
       for (final hero in heroes) {
         expect(CompanionCatalog.byId(hero.id), hero);
       }

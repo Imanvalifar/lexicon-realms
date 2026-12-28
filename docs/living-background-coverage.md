@@ -7,10 +7,11 @@ All 60 original AVIF illustrations have registered motion masks and separate atm
 | Surface | Background behavior |
 | --- | --- |
 | Journey | The hero sanctuary follows the recommended island. The figure, gradient and controls sit above the effects. |
-| World selection and companion armory | The academy and meadow use their own light and atmosphere, with a separate world choice for each card. |
+| Legacy world selection and companion armory | The academy and meadow use their own light and atmosphere, with a separate world choice for each card. |
 | Map, island notice and atlas | Each route has three independently visible panels. Small landscape previews use 176 or 352 px decodes according to device pixel ratio, with sparse motion. |
 | Orchard Rush, Prism Putt, Treasure Quest | Each Flutter board uses the current stage landscape. Practice uses village, archive and harbor for adults, meadow, beach and meadow for kids. |
 | Spell Forge, Rune Bridge, Boss Battle | Transparent Flame playfields sit above the cached landscape. Practice uses forge, grove and academy for adults and storybook, meadow and storybook for kids. The bridge river and portal follow the simulation clock. |
+| Onboarding | The five-step start flow has a procedural aurora and no AVIF backdrop. Its accessibility controls remain intact. |
 | Home shell, placement intro and exam, results, store, book and story libraries | Procedural starlight in the adult world and slow cloud wisps with pollen in the kids’ world. The shell's animation stops under the map. |
 
 Launch icons, operating system splash imagery, hero layers, markers, HUD art and game pieces are outside the environmental pass. The trail is stationary to keep it aligned with touch targets.

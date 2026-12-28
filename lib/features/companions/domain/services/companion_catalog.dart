@@ -6,15 +6,32 @@ import '../entities/companion.dart';
 abstract final class CompanionCatalog {
   static const String defaultAdultId = 'knight_aldric';
   static const String defaultChildId = 'animal_bear';
+  /// Every character is free. Only outfits and gear are purchasable.
   static const Set<String> starters = {
-    defaultAdultId, 'knight_lyra', defaultChildId, 'animal_fox',
+    'knight_aldric',
+    'knight_lyra',
+    'ranger_sylva',
+    'mage_orin',
+    'rogue_kael',
+    'warden_eira',
+    'weaver_nima',
+    'smith_azra',
+    'animal_bear',
+    'animal_fox',
+    'animal_owl',
+    'animal_bunny',
+    'animal_panda',
+    'animal_lion',
+    'animal_elephant',
+    'animal_kitten',
   };
 
   /// Recruits share player progression and the same purchased equipment.
   static const String progressionKey = 'knight_aldric';
 
-  /// Each world has two free starters and six permanent unlocks. A recruit's
-  /// default appearance never confers a purchased item's stat bonuses.
+  /// Each world has eight free characters. A recruit's default appearance
+  /// never confers a purchased item's stat bonuses; only gear and outfits are
+  /// sold in the Armory.
   static const List<CompanionSpec> allCompanions = [
     CompanionSpec(
       id: 'knight_aldric',
@@ -48,7 +65,7 @@ abstract final class CompanionCatalog {
       lore: 'Sylva reads hoofprints and can hear a new word in the rustle of a leaf.',
       primaryColor: Color(0xFF13AE89),
       secondaryColor: Color(0xFFC2F488),
-      unlockCostCoins: 240,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -60,7 +77,7 @@ abstract final class CompanionCatalog {
       lore: 'Orin keeps a silver key for every book he has yet to read.',
       primaryColor: Color(0xFF9160EA),
       secondaryColor: Color(0xFFF9DB91),
-      unlockCostCoins: 360,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -72,7 +89,7 @@ abstract final class CompanionCatalog {
       lore: 'No wall can keep Kael from delivering a letter on time.',
       primaryColor: Color(0xFF7789B7),
       secondaryColor: Color(0xFFFF726C),
-      unlockCostCoins: 480,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -84,7 +101,7 @@ abstract final class CompanionCatalog {
       lore: 'Eira learned to navigate by listening for the echoes beneath the ice.',
       primaryColor: Color(0xFF279CD7),
       secondaryColor: Color(0xFFB8F6FF),
-      unlockCostCoins: 600,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -96,7 +113,7 @@ abstract final class CompanionCatalog {
       lore: 'Nima mends broken clocks and saves the spare minutes in a jar.',
       primaryColor: Color(0xFF0BADAB),
       secondaryColor: Color(0xFFFFB832),
-      unlockCostCoins: 720,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -108,7 +125,7 @@ abstract final class CompanionCatalog {
       lore: 'Azra forged her first hammer from a fallen star.',
       primaryColor: Color(0xFFE84635),
       secondaryColor: Color(0xFFFFC853),
-      unlockCostCoins: 840,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -144,7 +161,7 @@ abstract final class CompanionCatalog {
       lore: 'Lumi reads the moon a story every night before the stars come out.',
       primaryColor: Color(0xFF9863D0),
       secondaryColor: Color(0xFFF7CDED),
-      unlockCostCoins: 140,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -156,7 +173,7 @@ abstract final class CompanionCatalog {
       lore: 'Clover plants a daisy for every story you finish together.',
       primaryColor: Color(0xFFEC8795),
       secondaryColor: Color(0xFFFFE3C4),
-      unlockCostCoins: 200,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -168,7 +185,7 @@ abstract final class CompanionCatalog {
       lore: 'Boba makes round little buns with letters on top.',
       primaryColor: Color(0xFF458B83),
       secondaryColor: Color(0xFFBCF6D6),
-      unlockCostCoins: 280,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -180,7 +197,7 @@ abstract final class CompanionCatalog {
       lore: 'Sunny practices the tiniest roar so the butterflies can nap.',
       primaryColor: Color(0xFFDC8349),
       secondaryColor: Color(0xFFFFE171),
-      unlockCostCoins: 360,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -192,7 +209,7 @@ abstract final class CompanionCatalog {
       lore: 'Puddle paints rainbows with a splash of water and a little imagination.',
       primaryColor: Color(0xFF5489D1),
       secondaryColor: Color(0xFFBFE5FD),
-      unlockCostCoins: 440,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
@@ -204,7 +221,7 @@ abstract final class CompanionCatalog {
       lore: 'Peaches names every cloud and remembers each one on the way home.',
       primaryColor: Color(0xFFE68159),
       secondaryColor: Color(0xFFFFD59D),
-      unlockCostCoins: 520,
+      unlockCostCoins: 0,
       baseXpBonusPercent: 5,
       baseCoinBonusPercent: 5,
     ),
