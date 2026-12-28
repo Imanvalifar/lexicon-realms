@@ -1,7 +1,7 @@
 """Bake registered motion maps and extended terrain from the original art.
 
 Development only: Python 3.11+, Pillow >=12 (AVIF), numpy and scipy.
-All annotation coordinates are percentages of the untrimmed painting.
+Motion regions use percentages. Foreground contours and rotors use source pixels.
 """
 import argparse
 import json
@@ -217,6 +217,14 @@ def main():
                     sheet.save(layer, quality=95, method=6)
                 x, y, radius = spec['pivot']
                 extension += f", Rotor({x}, {y}, {radius}, {spec['rate']})"
+            if points := scene.get('foreground'):
+                assert panel and len(points) >= 3, key
+                assert all(0 <= x <= im.width and 0 <= y <= 160 for x, y in points), key
+                assert len({x < im.width/2 for x, _ in points}) == 1, key
+                if not scene.get('rotor'):
+                    extension += ", null"
+                offsets = ', '.join(f'Offset({x}, {y})' for x, y in points)
+                extension += f", [{offsets}]"
             definitions.append(f"  '{key}': EnvironmentArt('{key}', {im.width}, {im.height}, "
                                f"Biome.{scene['biome']}, {scene['wind']}{extension}),")
     definitions.append('};\n')
