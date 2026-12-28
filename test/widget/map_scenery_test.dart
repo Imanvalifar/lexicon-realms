@@ -35,7 +35,7 @@ void main() {
         }
       }
     }
-    expect(paths, hasLength(60));
+    expect(paths, hasLength(54));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);
@@ -103,7 +103,7 @@ void main() {
     await tester.pump();
     expect(find.byType(Image), findsNWidgets(3));
     await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -600));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(tester.takeException(), isNull);
   });
 }

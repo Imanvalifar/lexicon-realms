@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
-<defs><linearGradient id="berry" x2="0" y2="1"><stop offset="0" stop-color="#FEDAFF"/><stop offset="0.5" stop-color="#B194FF"/><stop offset="1" stop-color="#8045B1"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="berry" x2="0" y2="1"><stop offset="0" stop-color="#FEDAFF"/><stop offset="0.5" stop-color="#B194FF"/><stop offset="1" stop-color="#8045B1"/></linearGradient></defs><g transform="scale(1.28)">
 <path d="M24 15 L76 15 L94 40 Q96 45 90 50 L56 88 Q50 95 44 88 L10 50 Q4 45 6 40Z" fill="url(#berry)" stroke="#583653" stroke-width="4"/>
 <path d="M14 41 L36 37 L50 16 L64 37 L86 41 L66 44 L50 83 L34 44Z" fill="#FFFFFF" opacity="0.35"/>
 <path d="M32 36 L68 36 L61 42 L39 42Z" fill="#FFF9E5"/>
@@ -7,4 +7,4 @@
 </g>
 <g transform="translate(74 49) scale(0.55)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
 </g>
-</svg>
+</g></svg>

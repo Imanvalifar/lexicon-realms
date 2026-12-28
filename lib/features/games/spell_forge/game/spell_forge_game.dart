@@ -9,7 +9,6 @@ import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/games/shared/components/particle_system_component.dart';
-import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 import 'package:lexicon_realms/features/games/shared/round_memory.dart';
@@ -105,21 +104,16 @@ class SpellForgeGame extends FlameGame {
     Color(0xFFF59E0B),
   ];
 
+  // The host paints the cached landscape below this transparent playfield.
+  @override
+  Color backgroundColor() => Colors.transparent;
+
   @override
   Future<void> onLoad() async {
     await super.onLoad();
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(
-      WorldBackdrop(
-        stageId: sessionBloc.state.config.stageId,
-        style: BackdropStyle.crystal,
-        layout: layout,
-        worldMode: worldMode,
-        priority: -1000,
-      ),
-    );
     particles = ParticlePoolComponent();
     anvilBoard = AnvilBoard();
     forgeHero = LayeredHeroActor(

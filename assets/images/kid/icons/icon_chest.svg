@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round">
 <defs><linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#FFF995"/><stop offset="0.5" stop-color="#FFBA36"/><stop offset="1" stop-color="#EF6F32"/></linearGradient>
 <linearGradient id="rose" x2="0" y2="1"><stop offset="0" stop-color="#FFDECB"/><stop offset="0.5" stop-color="#FF8197"/><stop offset="1" stop-color="#D64A80"/></linearGradient>
-<linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#D8FEFF"/><stop offset="0.5" stop-color="#6ED7FF"/><stop offset="1" stop-color="#446CDD"/></linearGradient></defs>
+<linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#D8FEFF"/><stop offset="0.5" stop-color="#6ED7FF"/><stop offset="1" stop-color="#446CDD"/></linearGradient></defs><g transform="scale(1.28)">
 <rect x="10" y="19" width="80" height="40" rx="17" fill="url(#sky)" stroke="#583653" stroke-width="4"/>
 <rect x="15" y="35" width="70" height="29" rx="12" fill="url(#sun)" stroke="#583653" stroke-width="3"/>
 <rect x="10" y="45" width="80" height="43" rx="12" fill="url(#sky)" stroke="#583653" stroke-width="4"/>
@@ -18,4 +18,4 @@
 <ellipse cx="50" cy="48" rx="9" ry="9" fill="url(#rose)" stroke="#583653" stroke-width="3"/>
 <g transform="translate(50 47) scale(0.65)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
 </g>
-</svg>
+</g></svg>

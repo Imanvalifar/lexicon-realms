@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/living_layer.dart';
+import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,6 +64,7 @@ class IllustratedTerrain extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final art = GameArt.of(context);
+    final profiles = art == GameArt.kid ? kidPanels : adultPanels;
     final panels = theme.style.landmarks;
     final step = size.height / panels.length;
     final height = step * 1024 / 864;
@@ -87,6 +90,14 @@ class IllustratedTerrain extends StatelessWidget {
                   height: 1024,
                   child: Image(
                     image: AvifAsset(MapAssets.terrain(panels[i], art)),
+                    frameBuilder: (context, image, frame, sync) => Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        RepaintBoundary(child: image),
+                        if (frame != null)
+                          LivingLayer(profile: profiles[panels[i]]!, seed: i),
+                      ],
+                    ),
                     excludeFromSemantics: true,
                     fit: BoxFit.fill,
                     centerSlice: width > 492

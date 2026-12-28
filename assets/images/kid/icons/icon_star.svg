@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">
-<defs><linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#FFF995"/><stop offset="0.5" stop-color="#FFBA36"/><stop offset="1" stop-color="#EF6F32"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#FFF995"/><stop offset="0.5" stop-color="#FFBA36"/><stop offset="1" stop-color="#EF6F32"/></linearGradient></defs><g transform="scale(1.28)">
 <path d="M44 11 Q50 1 56 11 L68 32 L90 37 Q100 39 92 48 L76 65 L78 85 Q78 95 69 91 L50 81 L30 91 Q20 95 22 85 L24 64 L8 48 Q0 39 10 36 L32 32Z" fill="url(#sun)" stroke="#583653" stroke-width="4"/>
 <g transform="translate(48 24) scale(1)"><path d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9Z" fill="#FFF9E5"/>
 </g>
@@ -11,4 +11,4 @@
 <ellipse cx="59.35" cy="50.4" rx="0.88" ry="0.88" fill="#FFFFFF"/>
 <ellipse cx="65.2" cy="57" rx="4" ry="2.5" fill="#FA8091"/>
 <path d="M46 55 q4 6 8 0" fill="none" stroke="#583653" stroke-width="2.2"/>
-</svg>
+</g></svg>

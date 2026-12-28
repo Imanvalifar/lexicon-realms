@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/images/avif_asset.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
@@ -13,7 +13,6 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import '../catalog/hero_visual_catalog.dart';
 import 'companion_figure.dart';
 import 'hero_part_views.dart';
@@ -198,17 +197,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
 
                 // Live rigged character preview stage
                 Container(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
                   decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AvifAsset(RealmArt.path(
-                        null,
-                        children: palette.mode.isChildren,
-                        fallback: palette.mode.isChildren ? 'meadow' : 'academy',
-                      )),
-                      opacity: palette.isDark ? 0.21 : 0.14,
-                      fit: BoxFit.cover,
-                    ),
                     gradient: LinearGradient(
                       colors: [
                         previewSpec.primaryColor.withValues(
@@ -224,139 +213,145 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                       color: previewSpec.primaryColor.withValues(alpha: 0.45),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: MediaQuery.sizeOf(context).width < 380 ? 108 : 150,
-                        height: 168,
-                        child: Center(
-                          child: FittedBox(
-                            fit: BoxFit.contain,
-                            child: CompanionFigure(
-                              companionId: previewSpec.id,
-                              level: previewLevel,
-                              equippedItems: previewEquipped,
-                              size: 168,
-                              animate: true,
-                              interactive: true,
-                              reactionTrigger: _reactionTick,
-                              onCharacterTap: (_, _) => _sfx(SoundEffect.pop),
+                  child: RealmCard(
+                    children: palette.mode.isChildren,
+                    radius: 25,
+                    opacity: palette.isDark ? 0.21 : 0.14,
+                    padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width < 380 ? 108 : 150,
+                          height: 168,
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.contain,
+                              child: CompanionFigure(
+                                companionId: previewSpec.id,
+                                level: previewLevel,
+                                equippedItems: previewEquipped,
+                                size: 168,
+                                animate: true,
+                                interactive: true,
+                                reactionTrigger: _reactionTick,
+                                onCharacterTap: (_, _) => _sfx(SoundEffect.pop),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _tab == ArmoryTab.heroes ? previewSpec.name : profile.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Fredoka',
-                                fontSize: 21,
-                                fontWeight: FontWeight.w700,
-                                color: palette.textPrimary,
-                              ),
-                            ),
-                            Text(
-                              previewSpec.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Nunito',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: palette.textSecondary,
-                              ),
-                            ),
-                            const SizedBox(height: 7),
-                            Wrap(
-                              spacing: 6,
-                              runSpacing: 4,
-                              children: [
-                                _Tag(
-                                  text:
-                                      'Lv.$previewLevel · ${CompanionSpec.tierTitle(previewLevel, palette.mode)}',
-                                  color: previewSpec.primaryColor,
-                                  textColor: palette.isDark
-                                      ? Colors.white
-                                      : palette.textPrimary,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _tab == ArmoryTab.heroes ? previewSpec.name : profile.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w700,
+                                  color: palette.textPrimary,
                                 ),
-                                _Tag(
-                                  text:
-                                      '+${profile.totalXpBonusPercent(palette.mode)}% XP',
-                                  color: palette.accent,
-                                  textColor: palette.isDark
-                                      ? Colors.white
-                                      : palette.textPrimary,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            if (_tab == ArmoryTab.heroes)
-                              _HeroPreviewAction(
-                                spec: previewSpec,
-                                profile: profile,
-                                isPreviewUnlocked: isPreviewUnlocked,
-                                isActive: activeId == previewId,
-                                onPreviewReset: () =>
-                                    setState(() => _previewHeroId = null),
-                                onSelect: () {
-                                  _sfx(SoundEffect.tap);
-                                  context.read<ProgressionBloc>().add(
-                                    CompanionSelected(previewId),
-                                  );
-                                  setState(() {
-                                    _previewHeroId = null;
-                                    _reactionTick++;
-                                  });
-                                },
-                                onUnlock:
-                                    profile.coins >= previewSpec.unlockCostCoins
-                                    ? () {
-                                        _sfx(SoundEffect.coin);
-                                        context.read<ProgressionBloc>().add(
-                                          CompanionUnlocked(previewId),
-                                        );
-                                        setState(() {
-                                          _previewHeroId = null;
-                                          _reactionTick++;
-                                        });
-                                      }
-                                    : null,
-                              )
-                            else
-                              JuicyButton(
-                                label: isMax
-                                    ? 'Max Level'
-                                    : 'Upgrade · $upgradeCost',
-                                icon: isMax ? null : Icons.upgrade_rounded,
-                                height: 40,
-                                fontSize: 13,
-                                color: !isMax && profile.coins >= upgradeCost
-                                    ? palette.gold
-                                    : palette.textMuted,
-                                shadowColor: const Color(0xFFB45309),
-                                enabled:
-                                    !isMax &&
-                                    profile.coins >= upgradeCost &&
-                                    previewId == activeId,
-                                onPressed: () {
-                                  _sfx(SoundEffect.levelUp);
-                                  context.read<ProgressionBloc>().add(
-                                    CompanionUpgraded(activeId),
-                                  );
-                                  setState(() => _reactionTick++);
-                                },
                               ),
-                          ],
+                              Text(
+                                previewSpec.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: palette.textSecondary,
+                                ),
+                              ),
+                              const SizedBox(height: 7),
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 4,
+                                children: [
+                                  _Tag(
+                                    text:
+                                        'Lv.$previewLevel · ${CompanionSpec.tierTitle(previewLevel, palette.mode)}',
+                                    color: previewSpec.primaryColor,
+                                    textColor: palette.isDark
+                                        ? Colors.white
+                                        : palette.textPrimary,
+                                  ),
+                                  _Tag(
+                                    text:
+                                        '+${profile.totalXpBonusPercent(palette.mode)}% XP',
+                                    color: palette.accent,
+                                    textColor: palette.isDark
+                                        ? Colors.white
+                                        : palette.textPrimary,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              if (_tab == ArmoryTab.heroes)
+                                _HeroPreviewAction(
+                                  spec: previewSpec,
+                                  profile: profile,
+                                  isPreviewUnlocked: isPreviewUnlocked,
+                                  isActive: activeId == previewId,
+                                  onPreviewReset: () =>
+                                      setState(() => _previewHeroId = null),
+                                  onSelect: () {
+                                    _sfx(SoundEffect.tap);
+                                    context.read<ProgressionBloc>().add(
+                                      CompanionSelected(previewId),
+                                    );
+                                    setState(() {
+                                      _previewHeroId = null;
+                                      _reactionTick++;
+                                    });
+                                  },
+                                  onUnlock:
+                                      profile.coins >= previewSpec.unlockCostCoins
+                                      ? () {
+                                          _sfx(SoundEffect.coin);
+                                          context.read<ProgressionBloc>().add(
+                                            CompanionUnlocked(previewId),
+                                          );
+                                          setState(() {
+                                            _previewHeroId = null;
+                                            _reactionTick++;
+                                          });
+                                        }
+                                      : null,
+                                )
+                              else
+                                JuicyButton(
+                                  label: isMax
+                                      ? 'Max Level'
+                                      : 'Upgrade · $upgradeCost',
+                                  icon: isMax ? null : Icons.upgrade_rounded,
+                                  height: 40,
+                                  fontSize: 13,
+                                  color: !isMax && profile.coins >= upgradeCost
+                                      ? palette.gold
+                                      : palette.textMuted,
+                                  shadowColor: const Color(0xFFB45309),
+                                  enabled:
+                                      !isMax &&
+                                      profile.coins >= upgradeCost &&
+                                      previewId == activeId,
+                                  onPressed: () {
+                                    _sfx(SoundEffect.levelUp);
+                                    context.read<ProgressionBloc>().add(
+                                      CompanionUpgraded(activeId),
+                                    );
+                                    setState(() => _reactionTick++);
+                                  },
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),

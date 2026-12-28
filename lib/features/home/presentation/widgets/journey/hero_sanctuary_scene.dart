@@ -25,6 +25,7 @@ class HeroSanctuaryScene extends StatelessWidget {
     final base = isDark ? const Color(0xFF0B1028) : const Color(0xFFFFF3DB);
     return RealmScene(
       location: mapId,
+      children: worldMode.isChildren,
       fallback: worldMode.isChildren ? 'grove' : 'academy',
       shade: accentColor.withValues(alpha: 0.08),
       child: DecoratedBox(

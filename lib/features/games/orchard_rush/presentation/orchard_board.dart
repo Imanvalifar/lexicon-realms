@@ -5,14 +5,14 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart' show SemanticsProperties;
-import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
@@ -223,6 +223,7 @@ class OrchardBoardState extends State<OrchardBoard>
         }
         return RealmScene(
           location: state.config.stageId,
+          enabled: state.phase != SessionPhase.paused,
           fallback: mode.isChildren ? 'meadow' : 'village',
           shade: mode.isChildren ? const Color(0x44342351) : const Color(0x85120829),
           child: SafeArea(

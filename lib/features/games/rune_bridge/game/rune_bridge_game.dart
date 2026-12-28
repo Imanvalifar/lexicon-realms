@@ -8,7 +8,6 @@ import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
 import 'package:lexicon_realms/features/games/shared/components/particle_system_component.dart';
-import 'package:lexicon_realms/features/games/shared/components/world_backdrop.dart';
 import 'package:lexicon_realms/features/games/shared/game_layout.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 import 'package:lexicon_realms/features/games/shared/round_memory.dart';
@@ -101,21 +100,16 @@ class RuneBridgeGame extends FlameGame {
   double get bridgeStartX => layout.isPortrait ? 104.0 : size.x * 0.16;
   double get bridgeEndX => layout.isPortrait ? size.x - 104.0 : size.x * 0.84;
 
+  // The host paints the cached landscape below this transparent playfield.
+  @override
+  Color backgroundColor() => Colors.transparent;
+
   @override
   Future<void> onLoad() async {
     await super.onLoad();
     camera.viewfinder.anchor = Anchor.topLeft;
     camera.viewfinder.position = Vector2.zero();
 
-    await world.add(
-      WorldBackdrop(
-        stageId: sessionBloc.state.config.stageId,
-        style: BackdropStyle.sky,
-        layout: layout,
-        worldMode: worldMode,
-        priority: -1000,
-      ),
-    );
     scenery = BridgeScenery(game: this)..priority = -500;
     particles = ParticlePoolComponent();
     hero = HeroRunner(profile: playerProfile, worldMode: worldMode)

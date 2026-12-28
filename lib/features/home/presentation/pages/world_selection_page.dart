@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
-import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
@@ -227,17 +226,8 @@ class _WorldCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         onTap: onSelect,
         child: Ink(
-          padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             gradient: gradient,
-            image: DecorationImage(
-              image: AvifAsset(RealmArt.path(
-                mode.isChildren ? 'wildpaw_isle' : 'scholars_spire',
-                children: mode.isChildren,
-              )),
-              fit: BoxFit.cover,
-              opacity: mode.isChildren ? 0.24 : 0.56,
-            ),
             borderRadius: BorderRadius.circular(28),
             border: Border.all(
               color: accentColor.withValues(alpha: 0.65),
@@ -251,73 +241,79 @@ class _WorldCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 5,
+          child: RealmCard(
+            children: mode.isChildren,
+            radius: 26,
+            opacity: mode.isChildren ? 0.24 : 0.56,
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: accentColor,
+                    ),
+                  ),
                 ),
-                decoration: BoxDecoration(
-                  color: accentColor.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(14),
+                const SizedBox(height: 12),
+                CompanionFigure(companionId: companionId, level: 2, size: 138),
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Fredoka',
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: textColor,
+                  ),
                 ),
-                child: Text(
-                  subtitle,
+                const SizedBox(height: 8),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: subtitleColor,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  decoration: BoxDecoration(
                     color: accentColor,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Text(
+                    mode.isAdult ? 'Enter Citadel' : 'Enter Kingdom',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Fredoka',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              CompanionFigure(companionId: companionId, level: 2, size: 138),
-              const SizedBox(height: 12),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: subtitleColor,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(
-                  color: accentColor,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Text(
-                  mode.isAdult ? 'Enter Citadel' : 'Enter Kingdom',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

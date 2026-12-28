@@ -148,6 +148,8 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
         if (!_playing) _pointer = null;
         return RealmScene(
           location: state.config.stageId,
+          children: kids,
+          enabled: state.phase != SessionPhase.paused,
           fallback: kids ? 'meadow' : 'harbor',
           shade: kids ? const Color(0x4434465E) : const Color(0x801C1636),
           child: SafeArea(

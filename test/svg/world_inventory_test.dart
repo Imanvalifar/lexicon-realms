@@ -1,0 +1,70 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/scenery.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+
+import '../helpers/test_fixtures.dart';
+
+void main() {
+  test('only reachable artwork ships, with no cross-world copies', () {
+    final campaign = loadBundleFromDisk();
+    final adult = <String>{};
+    final paths = <String>{};
+    final scenes = <String>{};
+    for (final mode in WorldMode.values) {
+      final art = GameArt.forMode(mode);
+      final kids = mode.isChildren;
+      final panels = kids ? kidPanels : adultPanels;
+      final expected = <String>{
+        for (final hero in CompanionCatalog.companionsFor(mode))
+          ...HeroVisualCatalog.resolveLayers(hero.id, const {}).allPaths,
+        for (final item in CompanionCatalog.itemsFor(mode))
+          HeroVisualCatalog.itemAssetPath(item.id)!,
+        for (final level in [1, 3, 6, 10])
+          ...EnemyScaling.forEncounter(level, null, children: kids).assetPaths,
+        for (final stage in campaign.stages.where((e) => e.id.endsWith('_10')))
+          ...EnemyScaling.forEncounter(8, stage.id, children: kids).assetPaths,
+        for (final map in campaign.maps) RealmArt.path(map.id, children: kids),
+        for (final id in panels.keys) MapAssets.terrain(id, art),
+        for (final occupied in [false, true])
+          for (final completed in [false, true])
+            MapAssets.marker(children: kids, occupied: occupied, completed: completed),
+        for (final id in ['bolt', 'cape', 'chest', 'coin', 'crown',
+          if (kids) ...['heart', 'gem', 'star'] else ...['armor', 'helmet', 'shield', 'sword'],
+        ]) art.icon(id),
+        ...art.gems, art.rockPeak, art.chestClosed, art.chestOpen, art.magicAnvil,
+        art.prismAtlas, art.orchardAtlas, art.crateMystery, art.crateDanger,
+        art.trophyGold, art.trophySilver, art.trophyBronze,
+      };
+      for (final path in expected) {
+        expect(path, startsWith('${art.root}/'));
+        expect(File(path).existsSync(), isTrue, reason: path);
+        final data = String.fromCharCodes(File(path).readAsBytesSync());
+        if (kids) {
+          expect(adult.contains(data), isFalse, reason: path);
+        } else {
+          adult.add(data);
+        }
+      }
+      paths.addAll(expected);
+      expect(panels.keys.toSet(), MapArtStyle.values.expand((s) => s.landmarks).toSet());
+      for (final stage in campaign.stages) {
+        final id = RealmArt.resolve(stage.id, children: kids);
+        expect(realmProfiles, contains(id));
+        scenes.add(id);
+      }
+    }
+    expect(realmProfiles.keys.toSet(), scenes);
+    final bundled = Directory('assets/images').listSync(recursive: true)
+        .whereType<File>().map((f) => f.path.replaceAll('\\', '/')).toSet();
+    expect(bundled.difference(paths), isEmpty);
+  });
+}

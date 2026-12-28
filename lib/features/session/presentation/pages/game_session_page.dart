@@ -9,6 +9,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
@@ -463,6 +464,29 @@ class _GameSessionPageState extends State<GameSessionPage>
 
               return Stack(
                 children: [
+                  if (usesFlame)
+                    Positioned.fill(
+                      child: BlocSelector<GameSessionBloc, GameSessionState, bool>(
+                        bloc: _sessionBloc,
+                        selector: (state) => state.phase != SessionPhase.paused,
+                        builder: (context, enabled) {
+                          final kids = context.worldPalette.mode.isChildren;
+                          return RealmScene(
+                            enabled: enabled,
+                            children: kids,
+                            location: config.stageId,
+                            fallback: switch (mode) {
+                              GameMode.spellForge => 'forge',
+                              GameMode.bossBattle => 'academy',
+                              _ => 'grove',
+                            },
+                            shade: kids
+                                ? const Color(0x33100F29)
+                                : const Color(0x73100F29),
+                          );
+                        },
+                      ),
+                    ),
                   // The Flame world is full-bleed: it fills the whole window,
                   // including the status bar, navigation bar and cutout areas.
                   Positioned.fill(
@@ -514,7 +538,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                   },
                                   child: GameWidget<FlameGame>(game: _game!),
                                 )
-                              : const ColoredBox(color: AppColors.bgDeep)),
+                              : const SizedBox.shrink()),
                   ),
                   // HUD overlays stay inside the safe area.
                   SafeArea(

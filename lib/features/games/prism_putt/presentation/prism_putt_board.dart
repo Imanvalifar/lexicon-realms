@@ -7,11 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
-import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/games/shared/board_sprites.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -251,6 +251,7 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
         }
         return RealmScene(
           location: state.config.stageId,
+          enabled: state.phase != SessionPhase.paused,
           fallback: world.isChildren ? 'beach' : 'archive',
           shade: world.isChildren ? const Color(0x44356B82) : const Color(0x88110F26),
           child: SafeArea(

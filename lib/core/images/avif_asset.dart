@@ -32,8 +32,7 @@ class AvifAsset extends ImageProvider<AvifAsset> {
     }
   }
 
-  /// Flame owns and disposes its own image instead of disposing a shared
-  /// Flutter cache entry. Both paths use the same platform decoder.
+  /// Direct callers own the result. Live scenes go through the image cache.
   Future<ui.Image> decodeImage() async {
     final bytes = await rootBundle.load(path);
     return codec.decodeStill(
