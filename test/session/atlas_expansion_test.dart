@@ -63,7 +63,7 @@ void main() {
   test('Play Box items, scenes and challengers use only animal artwork', () {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);
     final items = CompanionCatalog.itemsFor(WorldMode.children);
-    expect(animals.where((pet) => pet.unlockCostCoins == 0), hasLength(2));
+    expect(animals.where((pet) => pet.unlockCostCoins == 0), hasLength(8));
     expect(items.map((item) => item.id).toSet(), hasLength(20));
     expect(items.map((item) => item.slot).toSet(), hasLength(5));
     final sets = <String>{};

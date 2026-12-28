@@ -434,7 +434,8 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
         final words = payload['words'];
         return words is Map && words.isNotEmpty;
       case CloudDoc.settings:
-        return payload['hasSelectedWorld'] == true ||
+        return payload['hasCompletedOnboarding'] == true ||
+            payload['hasSelectedWorld'] == true ||
             payload['hasCompletedPlacement'] == true;
     }
   }

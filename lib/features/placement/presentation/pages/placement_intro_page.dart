@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/widgets/ambient_background.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'placement_exam_page.dart';
@@ -16,6 +17,7 @@ class PlacementIntroPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
+    final l10n = context.l10n;
     return AmbientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
@@ -37,11 +39,15 @@ class PlacementIntroPage extends StatelessWidget {
                           gradient: palette.heroCardGradient,
                           borderRadius: BorderRadius.circular(24),
                         ),
-                        child: const Icon(Icons.quiz_rounded, color: Colors.white, size: 40),
+                        child: const Icon(
+                          Icons.quiz_rounded,
+                          color: Colors.white,
+                          size: 40,
+                        ),
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        'Find Your English Level',
+                        l10n.onboardingPlacementTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Fredoka',
@@ -52,7 +58,7 @@ class PlacementIntroPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Take a quick 10-question exam so we tailor words to your level — or start fresh from Beginner (A1).',
+                        l10n.onboardingPlacementSubtitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Nunito',
@@ -63,7 +69,7 @@ class PlacementIntroPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       JuicyButton(
-                        label: 'Take Quick Level Exam',
+                        label: l10n.onboardingPlacementStart,
                         icon: Icons.school_rounded,
                         width: double.infinity,
                         height: 56,
@@ -85,9 +91,11 @@ class PlacementIntroPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(18),
                             ),
                           ),
-                          onPressed: () => context.read<SettingsCubit>().completePlacement('A1'),
+                          onPressed: () => context
+                              .read<SettingsCubit>()
+                              .completePlacement('A1'),
                           child: Text(
-                            'I’m a Beginner (Start at A1)',
+                            l10n.onboardingPlacementSkip,
                             style: TextStyle(
                               fontFamily: 'Fredoka',
                               fontSize: 16,

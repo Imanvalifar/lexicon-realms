@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/widgets/ambient_background.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/placement_option_tile.dart';
@@ -26,7 +27,8 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
-      final words = context.read<CurriculumCubit>().state.bundle?.words ?? const [];
+      final words =
+          context.read<CurriculumCubit>().state.bundle?.words ?? const [];
       _questions = const PlacementExamBuilder().buildExam(words);
       _initialized = true;
     }
@@ -52,7 +54,7 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: Text(
-            'Level Placement Exam',
+            context.l10n.placementExamTitle,
             style: TextStyle(
               fontFamily: 'Fredoka',
               fontWeight: FontWeight.w700,
@@ -63,7 +65,10 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
         body: SafeArea(
           child: done
               ? PlacementResultView(
-                  placedLevel: const PlacementExamBuilder().evaluateLevel(_questions, _results),
+                  placedLevel: const PlacementExamBuilder().evaluateLevel(
+                    _questions,
+                    _results,
+                  ),
                   correctCount: _results.where((r) => r).length,
                   totalCount: _questions.length,
                 )
@@ -79,7 +84,10 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Question ${_index + 1} of ${_questions.length}',
+                                context.l10n.placementQuestionOf(
+                                  _index + 1,
+                                  _questions.length,
+                                ),
                                 style: TextStyle(
                                   fontFamily: 'Nunito',
                                   fontWeight: FontWeight.w800,
@@ -87,9 +95,14 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: palette.primary.withValues(alpha: 0.16),
+                                  color: palette.primary.withValues(
+                                    alpha: 0.16,
+                                  ),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(
@@ -111,7 +124,7 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
                           ),
                           const SizedBox(height: 28),
                           Text(
-                            'What does this word mean?',
+                            context.l10n.placementQuestionPrompt,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Nunito',
@@ -131,7 +144,11 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
                             ),
                           ),
                           const SizedBox(height: 28),
-                          for (var i = 0; i < _questions[_index].options.length; i++)
+                          for (
+                            var i = 0;
+                            i < _questions[_index].options.length;
+                            i++
+                          )
                             PlacementOptionTile(
                               label: _questions[_index].options[i],
                               index: i,

@@ -142,6 +142,19 @@ final class LocalSyncSourceImpl implements LocalSyncSource {
       'hasSelectedWorld': flag('hasSelectedWorld', false),
       'hasCompletedPlacement': flag('hasCompletedPlacement', false),
       'userCefrLevel': text('userCefrLevel', 'A1'),
+      'hasCompletedOnboarding': flag(
+        'hasCompletedOnboarding',
+        flag('hasSelectedWorld', false) || flag('hasCompletedPlacement', false),
+      ),
+      'onboardingStep': raw['onboardingStep'] is num
+          ? (raw['onboardingStep'] as num).toInt().clamp(0, 5)
+          : 0,
+      'nativeLanguageCode': raw['nativeLanguageCode'] is String
+          ? raw['nativeLanguageCode'] as String
+          : null,
+      'learningLanguageCode': raw['learningLanguageCode'] is String
+          ? raw['learningLanguageCode'] as String
+          : null,
     };
   }
 
