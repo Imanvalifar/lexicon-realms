@@ -16,16 +16,16 @@ void main() {
     addTearDown(tester.view.reset);
 
     const heroes = <String, List<String>>{
-      'ALDRIC': ['back_blue', 'weapon_steel_sword', 'outfit_knight', 'head_aldric', 'eyes_aldric'],
+      'ALDRIC': ['weapon_rusty_sword', 'outfit_knight', 'head_aldric', 'eyes_aldric'],
       'SYLVA': ['back_emerald', 'weapon_elven_bow', 'outfit_ranger', 'head_sylva', 'eyes_sylva'],
-      'ORIN': ['back_violet', 'weapon_blue_staff', 'outfit_mage', 'head_orin', 'eyes_orin', 'hat_wizard_hat'],
+      'ORIN': ['weapon_blue_staff', 'outfit_mage', 'head_orin', 'eyes_orin', 'hat_wizard_hat'],
       'KAEL': ['weapon_twin_daggers', 'outfit_rogue', 'head_kael', 'eyes_kael', 'hat_shadow_cowl'],
-      'LYRA': ['back_ivory', 'weapon_gold_staff', 'outfit_paladin', 'head_lyra', 'eyes_lyra', 'hat_gold_tiara'],
+      'LYRA': ['weapon_gold_staff', 'outfit_paladin', 'head_lyra', 'eyes_lyra', 'hat_gold_tiara'],
       'MALAKOR': ['back_crimson', 'weapon_crimson_greatsword', 'outfit_darklord', 'head_malakor', 'eyes_malakor', 'hat_horned_helm'],
     };
     const gear = [
       'hat_steel_helm', 'hat_ranger_hood', 'hat_wizard_hat', 'hat_shadow_cowl', 'hat_horned_helm',
-      'weapon_steel_sword', 'weapon_elven_bow', 'weapon_blue_staff', 'weapon_gold_staff', 'weapon_crimson_greatsword',
+      'weapon_rusty_sword', 'weapon_elven_bow', 'weapon_blue_staff', 'weapon_gold_staff', 'weapon_crimson_greatsword',
       'offhand_citadel_shield', 'offhand_aegis_shield', 'offhand_wooden_buckler', 'offhand_arcane_tome', 'offhand_lantern',
     ];
     final gameAssets = [

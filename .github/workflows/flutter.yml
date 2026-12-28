@@ -38,5 +38,7 @@ jobs:
         run: flutter test --no-pub --reporter expanded
       - name: Compile release web client
         run: python3 tool/build_web_release.py
+      - name: Verify animation and measure frame delivery in Chrome
+        run: python3 tool/profile_living_web.py
       - name: Compile unsigned Android App Bundle
         run: flutter build appbundle --no-pub --release

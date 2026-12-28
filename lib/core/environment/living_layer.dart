@@ -1,4 +1,3 @@
-import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
@@ -83,7 +82,7 @@ class _LivingLayerState extends State<LivingLayer>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    _allowed = TickerMode.of(context) && (ModalRoute.isCurrentOf(context) ?? true);
+    _allowed = TickerMode.valuesOf(context).enabled && (ModalRoute.isCurrentOf(context) ?? true);
     _clock.refreshRate = View.of(context).display.refreshRate.clamp(60.0, 120.0).toDouble();
     _scroll = Scrollable.maybeOf(context);
     final position = _scroll?.position;
@@ -128,7 +127,9 @@ class _LivingLayerState extends State<LivingLayer>
       final box = context.findRenderObject();
       final viewport = _scroll!.context.findRenderObject();
       if (box is! RenderBox || viewport is! RenderBox ||
-          !box.attached || !viewport.attached || !box.hasSize || !viewport.hasSize) return;
+          !box.attached || !viewport.attached || !box.hasSize || !viewport.hasSize) {
+        return;
+      }
       final rect = MatrixUtils.transformRect(box.getTransformTo(viewport), Offset.zero & box.size);
       _onScreen = rect.overlaps(Offset.zero & viewport.size);
       _sync();
@@ -159,7 +160,7 @@ class _LivingLayerState extends State<LivingLayer>
   Widget build(BuildContext context) => IgnorePointer(
     child: RepaintBoundary(
       child: CustomPaint(
-        willChange: true,
+        willChange: !_still,
         painter: _still ? null : LivingPainter(_renderer, _clock),
         child: const SizedBox.expand(),
       ),

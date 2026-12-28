@@ -42,7 +42,7 @@ class SceneryRenderer {
     ..strokeCap = StrokeCap.round;
 
   static Paint _halo(Color center, Color edge) => Paint()
-    ..shader = Gradient.radial(Offset.zero, 1, [center, edge, const Color(0)],
+    ..shader = Gradient.radial(Offset.zero, 1, [center, edge, const Color(0x00000000)],
         const [0, .35, 1]);
 
   static final _warm = _halo(const Color(0xfffff4ad), const Color(0x9fffaa36));
@@ -156,7 +156,9 @@ class SceneryRenderer {
         opacity *= ((.875 - y) * 22).clamp(0.0, 1.0);
       }
       if (opacity < .01 || px < -60 || px > size.width + 60 ||
-          py < -60 || py > size.height + 60) continue;
+          py < -60 || py > size.height + 60) {
+        continue;
+      }
       final at = Offset(px, py);
       switch (f.effect) {
         case Effect.flurry:
