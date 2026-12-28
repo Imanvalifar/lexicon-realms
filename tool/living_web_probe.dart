@@ -5,14 +5,29 @@ import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
+import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/theme/app_theme.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/living_layer.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
+import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
+import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
+import 'package:lexicon_realms/features/session/presentation/pages/game_session_page.dart';
+import 'package:lexicon_realms/features/session/presentation/widgets/session_hud_widgets.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 final boundary = GlobalKey();
@@ -153,7 +168,78 @@ Future<void> exercise() async {
   await report('30 further swaps, cached bytes $before -> $after, live 0, pending 0');
   cache.clear();
   if (cache.currentSizeBytes != 0) throw StateError('Cache did not clear');
-  await report('PASS 60 illustrations, cleared bytes ${cache.currentSizeBytes}');
+  await report('60 illustrations, cleared bytes ${cache.currentSizeBytes}');
+  await profileSessions();
+  await report('PASS 60 illustrations, world selector and all six session boards');
+}
+
+// Use production settings, seeded browser database, session state and HUD.
+// No taps or purchases. Each run uses a temporary Chrome user data directory.
+Future<void> profileSessions() async {
+  await initServiceLocator();
+  final settings = sl<SettingsCubit>();
+  if (settings.state.sfxEnabled) await settings.toggleSfx();
+  if (settings.state.musicEnabled) await settings.toggleMusic();
+  if (settings.state.ttsEnabled) await settings.toggleTts();
+  final progression = sl<ProgressionBloc>()..add(const ProgressionStarted());
+  const menu = Size(940, 680);
+  Widget page(Widget child, WorldMode world, Size size) => MultiBlocProvider(
+    providers: [
+      BlocProvider.value(value: settings),
+      BlocProvider.value(value: progression),
+    ],
+    child: MaterialApp(
+      theme: AppTheme.themeFor(world, isDark: world.isAdult),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, body) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(size: size),
+        child: body!,
+      ),
+      home: child,
+    ),
+  );
+  await show(page(const WorldSelectionPage(), WorldMode.adult, menu), menu);
+  await sample('World selector with two live heroes');
+  await show(const SizedBox.shrink(), menu);
+
+  for (final (mode, world, size) in [
+    (GameMode.orchardRush, WorldMode.children, const Size(360, 640)),
+    (GameMode.runeBridge, WorldMode.adult, const Size(844, 390)),
+    (GameMode.treasureQuest, WorldMode.children, const Size(844, 390)),
+    (GameMode.spellForge, WorldMode.adult, const Size(360, 640)),
+    (GameMode.bossBattle, WorldMode.children, const Size(844, 390)),
+    (GameMode.prismPutt, WorldMode.adult, const Size(360, 640)),
+  ]) {
+    await settings.selectWorld(world);
+    final config = SessionConfig(
+      mode: mode, title: 'Practice', goalCount: 6, maxHearts: 4,
+      cefrLevels: const ['A1', 'A2'], categories: const [],
+      rewardXp: 100, rewardCoins: 50, seed: 14,
+    );
+    await show(page(GameSessionPage(config: config), world, size), size);
+    final wait = Stopwatch()..start();
+    var playing = false;
+    var moving = false;
+    void inspect(Element element) {
+      final widget = element.widget;
+      if (widget is SessionTopBar) playing = widget.state.phase == SessionPhase.playing;
+      if (widget is CustomPaint && widget.painter is LivingPainter) {
+        moving = (widget.painter as LivingPainter).clock.seconds > 0;
+      }
+      element.visitChildElements(inspect);
+    }
+    while (!playing || !moving) {
+      if (wait.elapsed.inSeconds > 20) {
+        throw StateError('Board $mode did not start, playing $playing, moving $moving');
+      }
+      await frames(4);
+      boundary.currentContext!.visitChildElements(inspect);
+    }
+    await sample('Session ${mode.name} ${world.name} ${size.width}x${size.height}');
+    await show(const SizedBox.shrink(), size);
+  }
+  await progression.close();
 }
 
 Future<void> main() async {

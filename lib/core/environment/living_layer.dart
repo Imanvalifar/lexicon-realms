@@ -81,7 +81,8 @@ class _LivingLayerState extends State<LivingLayer>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final media = MediaQuery.maybeOf(context);
+    _still = media?.disableAnimations == true || media?.accessibleNavigation == true;
     _allowed = TickerMode.valuesOf(context).enabled && (ModalRoute.isCurrentOf(context) ?? true);
     _clock.refreshRate = View.of(context).display.refreshRate.clamp(60.0, 120.0).toDouble();
     _scroll = Scrollable.maybeOf(context);

@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/environment/scenery.dart';
+import 'package:lexicon_realms/core/environment/scenery_renderer.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/games/shared/components/floating_label.dart';
@@ -88,6 +90,7 @@ class RuneBridgeGame extends FlameGame {
       }
     }
   }
+  bool sceneryEnabled = true;
   double _time = 0;
 
   /// World Y of the bridge deck, derived from the responsive layout.
@@ -121,7 +124,7 @@ class RuneBridgeGame extends FlameGame {
   void update(double dt) {
     if (sessionBloc.state.phase == SessionPhase.paused) return;
     super.update(dt);
-    _time += dt;
+    if (sceneryEnabled) _time += math.min(dt, .05);
 
     final state = sessionBloc.state;
     if (state.phase == SessionPhase.playing &&
@@ -463,6 +466,28 @@ class BridgeScenery extends Component {
 
   final RuneBridgeGame game;
 
+  late final _river = SceneryRenderer(game.worldMode.isChildren
+      ? const Scenery([
+          Field(Effect.ripple, 12, 0, 0, 100, 100, scale: 2),
+          Field(Effect.bubble, 6, 0, 0, 100, 100, scale: 1.5),
+        ])
+      : const Scenery([
+          Field(Effect.magic, 5, 0, 0, 100, 100, scale: 2),
+          Field(Effect.glint, 12, 0, 0, 100, 100, scale: 1.8),
+        ]));
+  final _tint = Paint();
+  final _cliff = Paint()..color = const Color(0xFF1E1B4B);
+  final _turf = Paint()..color = const Color(0xFF10B981);
+  final _halo = Paint()..color = const Color(0x2422D3EE);
+  final _portal = Paint()
+    ..shader = const RadialGradient(
+      colors: [
+        Color(0xEBFFFFFF), Color(0xD922D3EE),
+        Color(0x664F46E5), Colors.transparent,
+      ],
+      stops: [0, 0.45, 0.8, 1],
+    ).createShader(const Rect.fromLTWH(-46, -46, 92, 92));
+
   @override
   void render(Canvas canvas) {
     final w = game.size.x;
@@ -471,27 +496,20 @@ class BridgeScenery extends Component {
     final leftEdge = game.bridgeStartX - 10;
     final rightEdge = game.bridgeEndX + 10;
 
-    // Nebula river at bottom
-    final riverTop = h - 54;
-    final riverPaint = Paint()
-      ..color = Color.lerp(
-        const Color(0xFF4C1D95),
-        const Color(0xFF7C3AED),
-        (math.sin(game._time * 1.5) + 1) / 2,
-      )!.withValues(alpha: 0.36);
-    canvas.drawRect(Rect.fromLTWH(0, riverTop, w, 54), riverPaint);
-    for (var i = 0; i < 14; i++) {
-      final fx = ((i * 89 + game._time * 60) % w);
-      final fy = riverTop + 18 + math.sin(game._time * 2 + i) * 10;
-      canvas.drawCircle(
-        Offset(fx, fy),
-        3,
-        Paint()..color = const Color(0xFFC4B5FD).withValues(alpha: 0.55),
-      );
-    }
+    // Local to the deck, using Flame's own simulation clock.
+    final kids = game.worldMode.isChildren;
+    _tint.color = Color.lerp(
+      kids ? const Color(0x8061DCF1) : const Color(0x5C4C1D95),
+      kids ? const Color(0x8048CFAE) : const Color(0x5C7C3AED),
+      (math.sin(game._time * 1.5) + 1) / 2,
+    )!;
+    canvas.save();
+    canvas.translate(0, h - 54);
+    canvas.drawRect(Rect.fromLTWH(0, 0, w, 54), _tint);
+    _river.paint(canvas, Size(w, 54), game._time);
+    canvas.restore();
 
     // Left & right cliffs aligned directly to deckY (zero aspect distortion)
-    final cliffPaint = Paint()..color = const Color(0xFF1E1B4B);
     canvas.drawPath(
       Path()
         ..moveTo(0, deckY)
@@ -500,7 +518,7 @@ class BridgeScenery extends Component {
         ..lineTo(leftEdge - 50, h)
         ..lineTo(0, h)
         ..close(),
-      cliffPaint,
+      _cliff,
     );
     canvas.drawPath(
       Path()
@@ -510,7 +528,7 @@ class BridgeScenery extends Component {
         ..lineTo(rightEdge + 50, h)
         ..lineTo(rightEdge + 16, deckY + 90)
         ..close(),
-      cliffPaint,
+      _cliff,
     );
 
     // Emerald turf caps
@@ -519,37 +537,22 @@ class BridgeScenery extends Component {
         Rect.fromLTWH(0, deckY - 6, leftEdge + 2, 14),
         const Radius.circular(7),
       ),
-      Paint()..color = const Color(0xFF10B981),
+      _turf,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(rightEdge - 2, deckY - 6, w - rightEdge + 2, 14),
         const Radius.circular(7),
       ),
-      Paint()..color = const Color(0xFF10B981),
+      _turf,
     );
 
     // Circular glowing portal on right cliff (true aspect ratio)
-    final portalCenter = Offset(game.heroEndX, deckY - 68);
-    canvas.drawCircle(
-      portalCenter,
-      58,
-      Paint()..color = const Color(0xFF22D3EE).withValues(alpha: 0.14),
-    );
-    canvas.drawCircle(
-      portalCenter,
-      40 + math.sin(game._time * 3) * 3,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            Colors.white.withValues(alpha: 0.92),
-            const Color(0xFF22D3EE).withValues(alpha: 0.85),
-            const Color(0xFF4F46E5).withValues(alpha: 0.4),
-            Colors.transparent,
-          ],
-          stops: const [0, 0.45, 0.8, 1],
-        ).createShader(Rect.fromCircle(center: portalCenter, radius: 46)),
-    );
+    canvas.save();
+    canvas.translate(game.heroEndX, deckY - 68);
+    canvas.drawCircle(Offset.zero, 58, _halo);
+    canvas.drawCircle(Offset.zero, 40 + math.sin(game._time * 3) * 3, _portal);
+    canvas.restore();
 
     _renderBridgeOverlay(canvas);
   }

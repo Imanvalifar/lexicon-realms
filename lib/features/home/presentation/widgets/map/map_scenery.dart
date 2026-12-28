@@ -98,6 +98,7 @@ class IllustratedTerrain extends StatelessWidget {
                           LivingLayer(profile: profiles[panels[i]]!, seed: i),
                       ],
                     ),
+                    errorBuilder: (_, _, _) => ColoredBox(color: theme.land),
                     excludeFromSemantics: true,
                     fit: BoxFit.fill,
                     centerSlice: width > 492

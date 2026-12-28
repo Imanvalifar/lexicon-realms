@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/environment/living_layer.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
@@ -119,6 +122,20 @@ void main() {
             bossName: null,
             seed: 14,
           );
+          // Resolve the real frame before mounting in the simulated clock.
+          final fallback = switch (mode) {
+            GameMode.spellForge => 'forge',
+            GameMode.runeBridge => 'grove',
+            GameMode.bossBattle => 'academy',
+            GameMode.prismPutt => world.isChildren ? 'beach' : 'archive',
+            GameMode.orchardRush => 'village',
+            GameMode.treasureQuest => world.isChildren ? 'meadow' : 'harbor',
+          };
+          final background = AvifAsset(RealmArt.path(null,
+              children: world.isChildren, fallback: fallback));
+          await tester.pumpWidget(const SizedBox.shrink());
+          final host = tester.element(find.byType(SizedBox));
+          await tester.runAsync(() => precacheImage(background, host));
           // Keep the countdown on the fake clock so a pump advances it.
           await tester.pumpWidget(
             MaterialApp(
@@ -151,6 +168,22 @@ void main() {
             isNull,
             reason: 'Mode $mode threw an error',
           );
+          expect(find.byType(RealmScene), findsOneWidget);
+          expect(find.byType(LivingLayer), findsOneWidget);
+          final landscape = find.descendant(
+            of: find.byType(RealmScene),
+            matching: find.byWidgetPredicate((w) => w is Image && w.image == background),
+          );
+          expect(landscape, findsOneWidget, reason: '$world $mode');
+          final motion = find.descendant(
+            of: find.byType(LivingLayer), matching: find.byType(CustomPaint),
+          );
+          final paint = tester.widget<CustomPaint>(motion).painter as LivingPainter?;
+          if (world.isChildren) {
+            expect(paint, isNull, reason: 'Reduced motion must keep the original image');
+          } else {
+            expect(paint!.clock.seconds, greaterThan(0));
+          }
           // Hero appears in HUD bust and/or in-board figure.
           expect(
             find.byType(HeroBustAvatar).evaluate().isNotEmpty ||
@@ -168,6 +201,11 @@ void main() {
             tester.view.physicalSize = viewport;
             await pumpFrames(4);
             expect(tester.takeException(), isNull, reason: '$mode at $viewport');
+            expect(landscape, findsOneWidget);
+            if (paint != null) {
+              final updated = tester.widget<CustomPaint>(motion).painter as LivingPainter;
+              expect(updated.clock, same(paint.clock), reason: 'Rotation reset $mode');
+            }
           }
           final session = tester.widget<SessionTopBar>(find.byType(SessionTopBar)).state;
           final challenge = session.currentChallenge!;

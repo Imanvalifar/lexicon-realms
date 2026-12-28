@@ -31,6 +31,7 @@ def main() -> None:
     ], cwd=ROOT, check=True)
     (OUT / 'index.html').write_text(
         '<!doctype html><html><head><base href="/"></head><body>'
+        '<script src="vocab_seed.js"></script><script src="sfx_bundle.js"></script>'
         '<script src="flutter_bootstrap.js" async></script></body></html>', encoding='utf8')
     results = queue.Queue()
 
@@ -65,7 +66,7 @@ def main() -> None:
             'http://127.0.0.1:' + str(server.server_port) + '/',
         ])
         try:
-            deadline = time.monotonic() + 180
+            deadline = time.monotonic() + 300
             while time.monotonic() < deadline and proc.poll() is None:
                 try:
                     line = results.get(timeout=1)
@@ -76,7 +77,7 @@ def main() -> None:
                     raise SystemExit('Chrome scenery probe failed')
                 if line.startswith('PASS'):
                     return
-            raise SystemExit('Chrome exited or did not finish in three minutes')
+            raise SystemExit('Chrome exited or did not finish in five minutes')
         finally:
             proc.terminate()
             try:

@@ -399,6 +399,9 @@ class _GameSessionPageState extends State<GameSessionPage>
   Widget build(BuildContext context) {
     final config = _sessionBloc.state.config;
     final mode = config.mode;
+    _runeBridge?.sceneryEnabled = !MediaQuery.disableAnimationsOf(context) &&
+        !MediaQuery.accessibleNavigationOf(context) &&
+        (ModalRoute.isCurrentOf(context) ?? true);
     final persianEnabled = context
         .watch<SettingsCubit>()
         .state

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
@@ -15,6 +17,7 @@ import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'map_cartouche.dart';
+import 'map_scenery.dart';
 import 'map_stage_state.dart';
 import 'map_theme.dart';
 import 'stage_preview_sheet.dart';
@@ -54,6 +57,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
 
   /// Manual atlas selection; null means "follow the active category map".
   String? _viewMapId;
+  int _selection = 0;
   String? _lastActiveMapId;
   TreasureMap? _newlyUnlocked;
   Timer? _bannerTimer;
@@ -160,6 +164,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     }
     if (_lastActiveMapId == active.id) return;
     _lastActiveMapId = active.id;
+    _selection++;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() {
@@ -178,6 +183,23 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     if (_newlyUnlocked != null) setState(() => _newlyUnlocked = null);
   }
 
+  // Keep the current island in place until the requested three panels are
+  // ready. The image provider deduplicates common banks and pending loads.
+  Future<void> _showIsland(TreasureMap target, {required bool current}) async {
+    final selection = ++_selection;
+    final art = GameArt.of(context);
+    final style = TreasureMapThemes.resolve(target.theme).style;
+    await Future.wait([
+      for (final id in style.landmarks)
+        precacheImage(AvifAsset(MapAssets.terrain(id, art)), context),
+    ]);
+    if (!mounted || selection != _selection || art != GameArt.of(context)) return;
+    setState(() {
+      _viewMapId = current ? null : target.id;
+      _newlyUnlocked = null;
+    });
+  }
+
   Future<void> _openAtlas(
     List<TreasureMap> maps,
     List<Stage> stages,
@@ -192,10 +214,8 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
       activeMapId: active?.id,
     );
     if (!mounted || selected == null) return;
-    setState(() {
-      _viewMapId = selected == active?.id ? null : selected;
-      _newlyUnlocked = null;
-    });
+    await _showIsland(maps.firstWhere((m) => m.id == selected),
+        current: selected == active?.id);
   }
 
   @override
@@ -248,7 +268,6 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     }
     final viewStages = _policy.stagesForMap(viewMap, stages);
     final nextStage = _policy.recommendedNextStage(maps, stages, profile);
-    final viewingOther = active != null && viewMap.id != active.id;
 
     // Track where the hero should stand on the displayed map and queue a run
     // along the road whenever a lesson on this map was just completed.
@@ -371,14 +390,11 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                     onLocate: () => _animateToLesson(following: false),
                   ),
                 ),
-                if (viewingOther)
+                if (active != null && viewMap.id != active.id)
                   Padding(
                     padding: const EdgeInsets.only(top: 5),
                     child: _BackToCurrentChip(
-                      onTap: () => setState(() {
-                        _viewMapId = null;
-                        _newlyUnlocked = null;
-                      }),
+                      onTap: () => unawaited(_showIsland(active, current: true)),
                     ),
                   ),
               ],
