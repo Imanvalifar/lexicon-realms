@@ -136,6 +136,36 @@ void main() {
     expect(result.isSuccess, isFalse);
   });
 
+  test('verifyPassword accepts the signed-in account password only', () async {
+    await repo.signUp(identifier: id('a@b.com'), password: 'secret1');
+    await repo.signIn(identifier: id('a@b.com'), password: 'secret1');
+
+    final ok = await repo.verifyPassword('secret1');
+    expect(ok.isSuccess, isTrue);
+    expect(repo.isAuthenticated, isTrue);
+
+    final wrong = await repo.verifyPassword('wrong12');
+    expect(wrong.isSuccess, isFalse);
+    expect(wrong.failureOrNull, isA<CloudAuthFailure>());
+    expect((wrong.failureOrNull as CloudAuthFailure).code, 'invalid_credentials');
+    expect(repo.isAuthenticated, isTrue);
+  });
+
+  test('verifyPassword fails cleanly when signed out', () async {
+    final result = await repo.verifyPassword('secret1');
+    expect(result.isSuccess, isFalse);
+    expect(result.failureOrNull, isA<CloudAuthFailure>());
+    expect((result.failureOrNull as CloudAuthFailure).code, 'not_authenticated');
+  });
+
+  test('verifyPassword uses the phone identifier for phone accounts', () async {
+    await repo.signUp(identifier: id('09121234567'), password: 'secret1');
+    await repo.signIn(identifier: id('09121234567'), password: 'secret1');
+    expect(repo.currentSession?.user.email, isEmpty);
+    expect((await repo.verifyPassword('secret1')).isSuccess, isTrue);
+    expect((await repo.verifyPassword('wrong12')).isSuccess, isFalse);
+  });
+
   test('verifyOtp persists the session after confirming the account',
       () async {
     server.autoConfirmSignup = false;

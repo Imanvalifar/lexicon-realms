@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
-import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/parental_gate_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// First-launch onboarding screen where the player chooses between the
@@ -108,9 +109,12 @@ class WorldSelectionPage extends StatelessWidget {
                                     accentColor: const Color(0xFFF59E0B),
                                     textColor: Colors.white,
                                     subtitleColor: const Color(0xFFCBD5E1),
-                                    onSelect: () => context
-                                        .read<SettingsCubit>()
-                                        .selectWorld(WorldMode.adult),
+                                    onSelect: () => unawaited(
+                                      requestWorldModeChange(
+                                        context,
+                                        WorldMode.adult,
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: 20),
@@ -133,9 +137,12 @@ class WorldSelectionPage extends StatelessWidget {
                                     accentColor: const Color(0xFF10B981),
                                     textColor: const Color(0xFF0F172A),
                                     subtitleColor: const Color(0xFF334155),
-                                    onSelect: () => context
-                                        .read<SettingsCubit>()
-                                        .selectWorld(WorldMode.children),
+                                    onSelect: () => unawaited(
+                                      requestWorldModeChange(
+                                        context,
+                                        WorldMode.children,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -156,9 +163,9 @@ class WorldSelectionPage extends StatelessWidget {
                             accentColor: const Color(0xFFF59E0B),
                             textColor: Colors.white,
                             subtitleColor: const Color(0xFFCBD5E1),
-                            onSelect: () => context
-                                .read<SettingsCubit>()
-                                .selectWorld(WorldMode.adult),
+                            onSelect: () => unawaited(
+                              requestWorldModeChange(context, WorldMode.adult),
+                            ),
                           ),
                           const SizedBox(height: 18),
                           _WorldCard(
@@ -175,9 +182,12 @@ class WorldSelectionPage extends StatelessWidget {
                             accentColor: const Color(0xFF10B981),
                             textColor: const Color(0xFF0F172A),
                             subtitleColor: const Color(0xFF334155),
-                            onSelect: () => context
-                                .read<SettingsCubit>()
-                                .selectWorld(WorldMode.children),
+                            onSelect: () => unawaited(
+                              requestWorldModeChange(
+                                context,
+                                WorldMode.children,
+                              ),
+                            ),
                           ),
                         ],
                       ],

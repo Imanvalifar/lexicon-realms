@@ -255,6 +255,45 @@ final class CloudAuthRepositoryImpl implements CloudAuthRepository {
     }
   }
 
+  @override
+  Future<Result<void>> verifyPassword(String password) async {
+    final session = _session;
+    if (session == null) {
+      return const ErrorResult(
+        CloudAuthFailure('Not signed in', code: 'not_authenticated'),
+      );
+    }
+    final identifier = _identifierFor(session.user);
+    if (identifier == null) {
+      return const ErrorResult(
+        CloudAuthFailure(
+          'Account has no sign-in identifier',
+          code: 'invalid_identifier',
+        ),
+      );
+    }
+    try {
+      final refreshed = await _api.signIn(
+        identifier: identifier,
+        password: password,
+      );
+      await _persist(refreshed);
+      return const Success(null);
+    } on CloudApiException catch (e) {
+      return ErrorResult(e.failure);
+    } catch (e) {
+      return ErrorResult(CloudNetworkFailure('Password verification failed: $e'));
+    }
+  }
+
+  AuthIdentifier? _identifierFor(CloudUser user) {
+    final email = user.email.trim();
+    if (email.isNotEmpty) return AuthIdentifier.tryParse(email);
+    final phone = user.phone.trim();
+    if (phone.isNotEmpty) return AuthIdentifier.tryParse(phone);
+    return null;
+  }
+
   Future<Result<CloudSession>> _refresh(CloudSession session) async {
     try {
       final refreshed = await _api.refresh(session.refreshToken);

@@ -2855,4 +2855,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placementStartA1 => 'Start learning at A1';
+
+  @override
+  String get parentalGateSignInTitle => 'Parent sign-in required';
+
+  @override
+  String get parentalGateSignInSubtitle =>
+      'A parent must sign in with their account password to switch from Kid mode to Adult mode.';
+
+  @override
+  String get parentalGateConfirmTitle => 'Parent confirmation';
+
+  @override
+  String get parentalGateConfirmSubtitle =>
+      'Enter your account password to switch to Adult mode.';
+
+  @override
+  String get parentalGateConfirmAction => 'Confirm';
+
+  @override
+  String get parentalGateIncorrectPassword => 'Incorrect password. Try again.';
+
+  @override
+  String get parentalGateVerifyFailed =>
+      'Couldn\'t verify your password. Check your connection and try again.';
+
+  @override
+  String get parentalGateSessionExpired =>
+      'Your session expired. Sign in again to continue.';
 }

@@ -2849,4 +2849,33 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get placementStartA1 => 'شروع یادگیری از A1';
+
+  @override
+  String get parentalGateSignInTitle => 'ورود والدین لازم است';
+
+  @override
+  String get parentalGateSignInSubtitle =>
+      'برای رفتن از حالت کودک به حالت بزرگسال، والدین باید با ایمیل یا شماره و رمز عبور حساب خود وارد شوند.';
+
+  @override
+  String get parentalGateConfirmTitle => 'تأیید والدین';
+
+  @override
+  String get parentalGateConfirmSubtitle =>
+      'برای رفتن به حالت بزرگسال، رمز عبور حساب خود را وارد کن.';
+
+  @override
+  String get parentalGateConfirmAction => 'تأیید';
+
+  @override
+  String get parentalGateIncorrectPassword =>
+      'رمز عبور نادرست است. دوباره تلاش کن.';
+
+  @override
+  String get parentalGateVerifyFailed =>
+      'بررسی رمز عبور ممکن نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
+
+  @override
+  String get parentalGateSessionExpired =>
+      'نشست تو منقضی شد. برای ادامه دوباره وارد شو.';
 }

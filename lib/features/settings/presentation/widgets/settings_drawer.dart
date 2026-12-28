@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
@@ -5,6 +7,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/parental_gate_dialog.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
@@ -79,7 +82,8 @@ class SettingsDrawer extends StatelessWidget {
                 children: [
                   _WorldModePicker(
                     value: settings.worldMode,
-                    onChanged: settingsCubit.selectWorld,
+                    onChanged: (mode) =>
+                        unawaited(requestWorldModeChange(context, mode)),
                   ),
                   const SizedBox(height: 10),
                   _ThemeBrightnessPicker(

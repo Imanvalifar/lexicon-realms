@@ -102,6 +102,71 @@ void main() {
     await c.close();
   });
 
+  test('verifyPassword reports verified, incorrect and failed states',
+      () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    auth.verifyPasswordResult = const Success(null);
+    expect(
+      await c.verifyPassword('secret1'),
+      PasswordVerificationResult.verified,
+    );
+    expect(auth.calls, contains('verifyPassword'));
+
+    auth.verifyPasswordResult = const ErrorResult(
+      CloudAuthFailure('Invalid login credentials', code: 'invalid_credentials'),
+    );
+    expect(
+      await c.verifyPassword('wrong'),
+      PasswordVerificationResult.incorrect,
+    );
+    expect(c.state.isAuthenticated, isTrue);
+
+    auth.verifyPasswordResult = const ErrorResult(
+      CloudNetworkFailure('No internet connection', code: 'offline'),
+    );
+    expect(
+      await c.verifyPassword('secret1'),
+      PasswordVerificationResult.failed,
+    );
+    expect(c.state.isAuthenticated, isTrue);
+    await c.close();
+  });
+
+  test('verifyPassword returns notAuthenticated for guests', () async {
+    final c = cubit();
+    expect(
+      await c.verifyPassword('secret1'),
+      PasswordVerificationResult.notAuthenticated,
+    );
+    expect(auth.calls, isNot(contains('verifyPassword')));
+    await c.close();
+  });
+
+  test('verifyPassword drops a revoked session back to guest', () async {
+    auth.session = makeSession();
+    sync.nextResult = Success(report());
+    final c = cubit();
+    await c.restore();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    auth.verifyPasswordResult = const ErrorResult(
+      CloudAuthFailure('Not signed in', code: 'not_authenticated'),
+    );
+    expect(
+      await c.verifyPassword('secret1'),
+      PasswordVerificationResult.notAuthenticated,
+    );
+    expect(c.state.isAuthenticated, isFalse);
+    expect(c.state.user, isNull);
+    expect(c.state.notice, CloudNotice.none);
+    await c.close();
+  });
+
   test('signUp that needs email confirmation stays guest with a notice',
       () async {
     auth.signUpResult = const Success(AuthOutcome(needsConfirmation: true));

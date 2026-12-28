@@ -136,6 +136,7 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   Result<void>? resendResult;
   Result<void>? resetResult;
   Result<void>? changePasswordResult;
+  Result<void>? verifyPasswordResult;
   Result<CloudSession>? refreshResult;
   int signOutCalls = 0;
   final List<String> calls = [];
@@ -285,6 +286,13 @@ class FakeCloudAuthRepository implements CloudAuthRepository {
   Future<Result<void>> changePassword(String newPassword) async {
     calls.add('changePassword');
     return changePasswordResult ?? const Success(null);
+  }
+
+  @override
+  Future<Result<void>> verifyPassword(String password) async {
+    calls.add('verifyPassword');
+    return verifyPasswordResult ??
+        const ErrorResult(CloudAuthFailure('No verification configured'));
   }
 }
 

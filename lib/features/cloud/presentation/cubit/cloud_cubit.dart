@@ -11,6 +11,8 @@ import 'package:lexicon_realms/features/cloud/domain/services/login_notifier.dar
 
 import 'cloud_state.dart';
 
+enum PasswordVerificationResult { verified, incorrect, notAuthenticated, failed }
+
 class CloudCubit extends Cubit<CloudState> {
   CloudCubit({
     required CloudAuthRepository auth,
@@ -356,6 +358,33 @@ class CloudCubit extends Cubit<CloudState> {
       notice: CloudNotice.passwordChanged,
     ));
     return true;
+  }
+
+  Future<PasswordVerificationResult> verifyPassword(String password) async {
+    if (!state.isAuthenticated) {
+      return PasswordVerificationResult.notAuthenticated;
+    }
+    final result = await _auth.verifyPassword(password);
+    if (result.isSuccess) return PasswordVerificationResult.verified;
+    final failure = result.failureOrNull;
+    final code = failure is CloudFailure ? failure.code : null;
+    if (code == 'not_authenticated') {
+      _sessionEpoch++;
+      _autoSyncTimer?.cancel();
+      emit(state.copyWith(
+        authStatus: CloudAuthStatus.guest,
+        clearUser: true,
+        clearLastSynced: true,
+        syncStatus: CloudSyncStatus.idle,
+        isSubmittingAuth: false,
+        clearNotice: true,
+      ));
+      return PasswordVerificationResult.notAuthenticated;
+    }
+    if (code == 'invalid_credentials') {
+      return PasswordVerificationResult.incorrect;
+    }
+    return PasswordVerificationResult.failed;
   }
 
   void clearNotice() {

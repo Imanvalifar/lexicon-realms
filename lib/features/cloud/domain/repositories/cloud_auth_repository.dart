@@ -46,4 +46,6 @@ abstract interface class CloudAuthRepository {
   Future<Result<void>> requestPasswordReset(String email);
 
   Future<Result<void>> changePassword(String newPassword);
+
+  Future<Result<void>> verifyPassword(String password);
 }

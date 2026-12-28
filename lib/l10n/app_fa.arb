@@ -1222,5 +1222,13 @@
   "placementMarkedKnown": "به‌عنوان یادگرفته‌شده علامت خورد ✓",
   "placementKeepPrevious": "واژه‌های {levels} را برای مرور نگه دار",
   "@placementKeepPrevious": {"placeholders": {"levels": {"type": "String"}}},
-  "placementStartA1": "شروع یادگیری از A1"
+  "placementStartA1": "شروع یادگیری از A1",
+  "parentalGateSignInTitle": "ورود والدین لازم است",
+  "parentalGateSignInSubtitle": "برای رفتن از حالت کودک به حالت بزرگسال، والدین باید با ایمیل یا شماره و رمز عبور حساب خود وارد شوند.",
+  "parentalGateConfirmTitle": "تأیید والدین",
+  "parentalGateConfirmSubtitle": "برای رفتن به حالت بزرگسال، رمز عبور حساب خود را وارد کن.",
+  "parentalGateConfirmAction": "تأیید",
+  "parentalGateIncorrectPassword": "رمز عبور نادرست است. دوباره تلاش کن.",
+  "parentalGateVerifyFailed": "بررسی رمز عبور ممکن نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.",
+  "parentalGateSessionExpired": "نشست تو منقضی شد. برای ادامه دوباره وارد شو."
 }

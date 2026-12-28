@@ -5344,6 +5344,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start learning at A1'**
   String get placementStartA1;
+
+  /// No description provided for @parentalGateSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent sign-in required'**
+  String get parentalGateSignInTitle;
+
+  /// No description provided for @parentalGateSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent must sign in with their account password to switch from Kid mode to Adult mode.'**
+  String get parentalGateSignInSubtitle;
+
+  /// No description provided for @parentalGateConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent confirmation'**
+  String get parentalGateConfirmTitle;
+
+  /// No description provided for @parentalGateConfirmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account password to switch to Adult mode.'**
+  String get parentalGateConfirmSubtitle;
+
+  /// No description provided for @parentalGateConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get parentalGateConfirmAction;
+
+  /// No description provided for @parentalGateIncorrectPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Try again.'**
+  String get parentalGateIncorrectPassword;
+
+  /// No description provided for @parentalGateVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your password. Check your connection and try again.'**
+  String get parentalGateVerifyFailed;
+
+  /// No description provided for @parentalGateSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to continue.'**
+  String get parentalGateSessionExpired;
 }
 
 class _AppLocalizationsDelegate
