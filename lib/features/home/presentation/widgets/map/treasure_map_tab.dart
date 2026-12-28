@@ -75,6 +75,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
   final ScrollController _scrollController = ScrollController();
   Size _mapSize = Size.zero;
   Size _viewportSize = Size.zero;
+  double _hudBottom = 0;
 
   double _offsetForLesson(int index) {
     if (_mapSize == Size.zero ||
@@ -94,9 +95,8 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
     );
     final anchor = _viewportSize.height < 500 ? 0.55 : 0.62;
     final padding = MediaQuery.paddingOf(context);
-    final hud = padding.top + (_viewportSize.width - padding.horizontal < 500 ? 120 : 68);
     // Keep space for the standing hero and the label below its feet.
-    final low = hud + 94;
+    final low = _hudBottom + 94;
     final high = _viewportSize.height - padding.bottom - 74;
     final ground = high >= low
         ? (_viewportSize.height * anchor).clamp(low, high)
@@ -337,6 +337,8 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
         ),
     ];
 
+    final away = active != null && viewMap.id != active.id;
+    final padding = MediaQuery.paddingOf(context);
     return ColoredBox(
       color: theme.seaDeep,
       child: Stack(
@@ -374,6 +376,9 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                         0.0, _scrollController.position.maxScrollExtent));
                   });
                 }
+                _hudBottom = padding.top +
+                    _MapHud.height(viewport.width - padding.horizontal) +
+                    (away ? 42 : 0);
                 _viewportSize = viewport;
                 _mapSize = Size(viewport.width, mapHeight);
                 if (_pendingInitialScroll) {
@@ -386,6 +391,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                   child: TreasureMapCanvas(
                     key: ValueKey('treasure_map_${viewMap.id}'),
                     size: _mapSize,
+                    headerInset: _hudBottom,
                     map: viewMap,
                     theme: theme,
                     stages: viewStages,
@@ -421,7 +427,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                     onLocate: () => _animateToLesson(following: false),
                   ),
                 ),
-                if (active != null && viewMap.id != active.id)
+                if (away)
                   Padding(
                     padding: const EdgeInsets.only(top: 5),
                     child: _BackToCurrentChip(
@@ -453,6 +459,11 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
 }
 
 class _MapHud extends StatelessWidget {
+  static const _singleRowWidth = 500.0;
+  static const _gutter = 12.0;
+  static double height(double width) =>
+      width - 2 * _gutter >= _singleRowWidth ? 68 : 120;
+
   const _MapHud({
     required this.onAtlas,
     required this.totalStars,
@@ -555,10 +566,10 @@ class _MapHud extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+      padding: const EdgeInsets.fromLTRB(_gutter, 6, _gutter, 2),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 500;
+          final wide = constraints.maxWidth >= _singleRowWidth;
           final controls = Row(
             children: [
               Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: atlas)),

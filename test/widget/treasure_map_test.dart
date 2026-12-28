@@ -2,11 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/map_cartouche.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_canvas.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -285,5 +289,49 @@ void main() {
     await _pumpFrames(tester);
     expect(find.text('Play Orchard Rush'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('stage targets stay below the header across resizes and RTL',
+      (tester) async {
+    await _bootToMapTab(tester);
+    final hero = find.byKey(const ValueKey('map_hero_overlay'));
+    final canvas = find.byType(TreasureMapCanvas);
+    final first = find.byKey(const ValueKey('stage_marker_wildpaw_isle_1'));
+    final settings = sl<SettingsCubit>();
+    for (final rtl in [false, true]) {
+      if (rtl) {
+        await tester.runAsync(() async {
+          await settings.selectWorld(WorldMode.children);
+          await settings.setLocale('fa');
+        });
+        await _pumpFrames(tester);
+      }
+      expect(Directionality.of(tester.element(canvas)),
+          rtl ? TextDirection.rtl : TextDirection.ltr);
+      for (final (width, height, dpr) in const [
+        (320, 568, 2), (390, 844, 3), (430, 932, 2), (844, 390, 3),
+        (932, 430, 2), (768, 1024, 2), (1024, 768, 1.5), (1366, 768, 1),
+        (1920, 1080, 1), (2560, 1440, 1), (3440, 1440, 1), (5120, 1440, 1),
+      ]) {
+        final size = Size(width.toDouble(), height.toDouble());
+        tester.view.devicePixelRatio = dpr.toDouble();
+        tester.view.physicalSize = size * dpr.toDouble();
+        await _pumpFrames(tester, 4);
+        final title = tester.getRect(find.byType(MapCartouche));
+        final world = tester.getRect(canvas);
+        final clip = tester.widget<ClipRect>(find.descendant(
+          of: canvas,
+          matching: find.byWidgetPredicate(
+              (w) => w is ClipRect && w.clipper != null),
+        ).first);
+        final visible = clip.clipper!.getClip(world.size).shift(world.topLeft);
+        expect(visible.top, greaterThanOrEqualTo(title.bottom - .01), reason: '$size');
+        expect(tester.getRect(hero).top, greaterThanOrEqualTo(visible.top - .01),
+            reason: '$size');
+        expect(tester.getRect(first).bottom, lessThan(height - 60), reason: '$size');
+        expect(hero.hitTestable(), findsOneWidget, reason: '$size');
+        expect(tester.takeException(), isNull);
+      }
+    }
   });
 }

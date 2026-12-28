@@ -27,6 +27,7 @@ class StageMarker extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const double width = 148;
+  static const double maxHeight = 116;
   static const double groundOffset = 44;
 
   @override
@@ -54,7 +55,7 @@ class StageMarker extends StatelessWidget {
         onTap: onTap,
         child: SizedBox(
           width: width,
-          height: state.completed ? 116 : 98,
+          height: state.completed ? maxHeight : 98,
           child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.topCenter,

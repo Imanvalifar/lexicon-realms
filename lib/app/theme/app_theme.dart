@@ -57,7 +57,10 @@ abstract final class AppTheme {
             fontWeight: FontWeight.w800,
             color: palette.textPrimary,
           ),
-        );
+        )
+        // CanvasKit otherwise downloads Arabic glyphs on the first offline
+        // visit. Keep the existing Latin faces first in both worlds.
+        .apply(fontFamilyFallback: const ['NotoSansArabic']);
 
     return base.copyWith(
       scaffoldBackgroundColor: palette.bgDeep,

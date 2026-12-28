@@ -46,6 +46,7 @@ class TreasureMapCanvas extends StatefulWidget {
     required this.heroIndex,
     required this.onStageTap,
     this.heroRun,
+    this.headerInset = 0,
   });
 
   final Size size;
@@ -61,6 +62,7 @@ class TreasureMapCanvas extends StatefulWidget {
 
   /// Non-null triggers the hero to run from -> to along the road once per id.
   final HeroRun? heroRun;
+  final double headerInset;
   final void Function(Stage stage) onStageTap;
 
   @override
@@ -120,6 +122,7 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
     );
     final grounds = geom.grounds;
     final bossIdx = widget.stages.length - 1;
+    final scroll = Scrollable.maybeOf(context)?.position;
 
     return SizedBox(
       width: widget.size.width,
@@ -145,112 +148,140 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
             ),
           ),
 
-          // Treasure chest beside the boss platform (closed until mastered).
-          if (bossIdx >= 0 && bossIdx < grounds.length)
-            Positioned(
-              left: grounds[bossIdx].dx + (widget.mirrored ? -86 : 48),
-              top: grounds[bossIdx].dy - 48,
-              child: IgnorePointer(
-                child: SvgAsset(
-                  widget.states[bossIdx].completed
-                      ? GameArt.of(context).chestOpen
-                      : GameArt.of(context).chestClosed,
-                  width: 38,
-                  height: 38,
-                ),
-              ),
-            ),
-
-          for (var i = 0; i < widget.stages.length && i < grounds.length; i++)
-            Positioned(
-              left: grounds[i].dx - StageMarker.width / 2,
-              top: grounds[i].dy - StageMarker.groundOffset,
-              child: StageMarker(
-                key: ValueKey('stage_marker_${widget.stages[i].id}'),
-                stage: widget.stages[i],
-                occupied: showHero && i == hero,
-                state: widget.states[i],
-                theme: widget.theme,
-                onTap: widget.states[i].unlocked
-                    ? () => widget.onStageTap(widget.stages[i])
-                    : null,
-              ),
-            ),
-
-          if (showHero)
-            Positioned.fill(
-              child: AnimatedBuilder(
-                animation: _runController,
-                child: ActiveHeroPreview(
-                  profile: widget.profile,
-                  size: 92,
-                  animate: animate,
-                  showPedestal: false,
-                ),
-                builder: (context, child) {
-                  final running = animate && _runController.isAnimating;
-                  double d = geom.stageOffsets[hero];
-                  double hop = 0;
-                  double tilt = 0;
-                  bool faceLeft = false;
-
-                  if (running && _activeRun != null) {
-                    final run = _activeRun!;
-                    final fromD =
-                        geom.stageOffsets[run.fromIndex.clamp(
-                          0,
-                          geom.stageOffsets.length - 1,
-                        )];
-                    final toD =
-                        geom.stageOffsets[run.toIndex.clamp(
-                          0,
-                          geom.stageOffsets.length - 1,
-                        )];
-                    final t = Curves.easeInOutCubic.transform(
-                      _runController.value,
-                    );
-                    d = ui.lerpDouble(fromD, toD, t) ?? fromD;
-                    final tangent = geom.tangentAtDistance(d);
-                    faceLeft = tangent.dx < -0.5;
-                    hop =
-                        math.sin(_runController.value * math.pi * 14).abs() *
-                        5.5;
-                    tilt = math.sin(_runController.value * math.pi * 14) * 0.07;
-                  }
-
-                  final pos = geom.pointAtDistance(d);
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      if (running)
-                        for (var k = 1; k <= 3; k++)
-                          _dustPuff(geom, d - k * 11, k),
-                      Positioned(
-                        key: const ValueKey('map_hero_overlay'),
-                        left: pos.dx - 46,
-                        top: pos.dy - 90 - hop,
-                        width: 92,
-                        height: 92,
-                        child: GestureDetector(
-                          excludeFromSemantics: true,
-                          behavior: HitTestBehavior.opaque,
-                          onTap: running
-                              ? null
-                              : () => widget.onStageTap(widget.stages[hero]),
-                          child: Transform(
-                            alignment: Alignment.bottomCenter,
-                            // The shared rig's feet sit 48 / 460 above its base.
-                            transform: Matrix4.translationValues(0, 7, 0)
-                              ..rotateZ(tilt),
-                            child: Transform.flip(flipX: faceLeft, child: child),
-                          ),
+          Positioned.fill(
+            child: ClipRect(
+              clipper: scroll == null || widget.headerInset == 0
+                  ? null
+                  : _StageWindow(scroll, widget.headerInset, grounds),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  // Treasure chest beside the boss platform (closed until mastered).
+                  if (bossIdx >= 0 && bossIdx < grounds.length)
+                    Positioned(
+                      left: grounds[bossIdx].dx + (widget.mirrored ? -86 : 48),
+                      top: grounds[bossIdx].dy - 48,
+                      child: IgnorePointer(
+                        child: SvgAsset(
+                          widget.states[bossIdx].completed
+                              ? GameArt.of(context).chestOpen
+                              : GameArt.of(context).chestClosed,
+                          width: 38,
+                          height: 38,
                         ),
                       ),
-                    ],
-                  );
-                },
+                    ),
+
+                  for (
+                    var i = 0;
+                    i < widget.stages.length && i < grounds.length;
+                    i++
+                  )
+                    Positioned(
+                      left: grounds[i].dx - StageMarker.width / 2,
+                      top: grounds[i].dy - StageMarker.groundOffset,
+                      child: StageMarker(
+                        key: ValueKey('stage_marker_${widget.stages[i].id}'),
+                        stage: widget.stages[i],
+                        occupied: showHero && i == hero,
+                        state: widget.states[i],
+                        theme: widget.theme,
+                        onTap: widget.states[i].unlocked
+                            ? () => widget.onStageTap(widget.stages[i])
+                            : null,
+                      ),
+                    ),
+
+                  if (showHero)
+                    Positioned.fill(
+                      child: AnimatedBuilder(
+                        animation: _runController,
+                        child: ActiveHeroPreview(
+                          profile: widget.profile,
+                          size: 92,
+                          animate: animate,
+                          showPedestal: false,
+                        ),
+                        builder: (context, child) {
+                          final running = animate && _runController.isAnimating;
+                          double d = geom.stageOffsets[hero];
+                          double hop = 0;
+                          double tilt = 0;
+                          bool faceLeft = false;
+
+                          if (running && _activeRun != null) {
+                            final run = _activeRun!;
+                            final fromD =
+                                geom.stageOffsets[run.fromIndex.clamp(
+                                  0,
+                                  geom.stageOffsets.length - 1,
+                                )];
+                            final toD =
+                                geom.stageOffsets[run.toIndex.clamp(
+                                  0,
+                                  geom.stageOffsets.length - 1,
+                                )];
+                            final t = Curves.easeInOutCubic.transform(
+                              _runController.value,
+                            );
+                            d = ui.lerpDouble(fromD, toD, t) ?? fromD;
+                            final tangent = geom.tangentAtDistance(d);
+                            faceLeft = tangent.dx < -0.5;
+                            hop =
+                                math
+                                    .sin(_runController.value * math.pi * 14)
+                                    .abs() *
+                                5.5;
+                            tilt =
+                                math.sin(_runController.value * math.pi * 14) *
+                                0.07;
+                          }
+
+                          final pos = geom.pointAtDistance(d);
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              if (running)
+                                for (var k = 1; k <= 3; k++)
+                                  _dustPuff(geom, d - k * 11, k),
+                              Positioned(
+                                key: const ValueKey('map_hero_overlay'),
+                                left: pos.dx - 46,
+                                top: pos.dy - 90 - hop,
+                                width: 92,
+                                height: 92,
+                                child: GestureDetector(
+                                  excludeFromSemantics: true,
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: running
+                                      ? null
+                                      : () => widget.onStageTap(
+                                          widget.stages[hero],
+                                        ),
+                                  child: Transform(
+                                    alignment: Alignment.bottomCenter,
+                                    // The shared rig's feet sit 48 / 460 above its base.
+                                    transform: Matrix4.translationValues(
+                                      0,
+                                      7,
+                                      0,
+                                    )..rotateZ(tilt),
+                                    child: Transform.flip(
+                                      flipX: faceLeft,
+                                      child: child,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                ],
               ),
             ),
+          ),
         ],
       ),
     );
@@ -273,4 +304,34 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
       ),
     );
   }
+}
+
+/// Only the scenery and road slide under the header. Clip the interactive
+/// layer at paint time, so scrolling never rebuilds markers or the hero.
+/// If a platform has passed the edge, take its label and stars with it.
+class _StageWindow extends CustomClipper<Rect> {
+  _StageWindow(this.scroll, this.inset, this.grounds) : super(reclip: scroll);
+
+  final ScrollPosition scroll;
+  final double inset;
+  final List<Offset> grounds;
+
+  @override
+  Rect getClip(Size size) {
+    final edge = scroll.pixels + inset;
+    var top = edge;
+    for (final ground in grounds) {
+      if (ground.dy - StageMarker.groundOffset < edge) {
+        top = math.max(
+          top,
+          ground.dy + StageMarker.maxHeight - StageMarker.groundOffset,
+        );
+      }
+    }
+    return Rect.fromLTRB(0, top, size.width, size.height);
+  }
+
+  @override
+  bool shouldReclip(_StageWindow old) =>
+      scroll != old.scroll || inset != old.inset || grounds != old.grounds;
 }

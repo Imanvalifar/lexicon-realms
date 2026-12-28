@@ -181,7 +181,10 @@ class _QualityPicker extends StatelessWidget {
       initialValue: value,
       dropdownColor: palette.bgElevated,
       isExpanded: true,
-      style: TextStyle(color: palette.textPrimary, fontFamily: 'Nunito', fontSize: 15),
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+        color: palette.textPrimary,
+        fontSize: 15,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: palette.bgElevated,

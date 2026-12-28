@@ -66,6 +66,7 @@ flutter:
     - assets/environment/masks/
     - assets/environment/layers/
     - assets/environment/ground/
+    - assets/fonts/NotoSansArabic-OFL.txt
     - assets/data/grammar.json
     - assets/data/campaign.json
     - assets/database/
@@ -111,6 +112,9 @@ flutter:
     - family: Fredoka
       fonts:
         - asset: assets/fonts/Fredoka.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito.ttf

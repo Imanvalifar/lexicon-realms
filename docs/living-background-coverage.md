@@ -77,6 +77,8 @@ The two windmills have independent, registered sheets. Each pairs a small restor
 
 Map space uses 492 × 1024 source pixels per panel at a vertical pitch of 864. Left and right banks translate apart, with the original 56 px on each side of the join feathered into a centered crop of a 1024 × 1024 clearing. Both axes have the same scale. The full width is capped at 1404 source pixels by increasing scrollable height on wider screens. The existing road, hero and stage markers continue to share one spline. Narrow maps use a center crop. The camera follows the hero when centered, and preserves a manually inspected section across resizing. Landscape paintings use a uniform cover crop.
 
+The road and scenery scroll behind the map header. The interactive layer uses a paint-time clip that tracks the scroll position and moves a platform’s caption and stars out of view with it. The HUD breakpoint includes safe-area padding and the side gutters. Noto Sans Arabic is bundled as a fallback for Persian labels and the graphics selector, including on an offline CanvasKit install. Its [SIL Open Font License](../assets/fonts/NotoSansArabic-OFL.txt) is packaged with it.
+
 Masks are roughly one third of the original dimensions per axis. The scenery cache uses a 20 MiB retention budget. It counts a panel as 2 MiB, a clearing as 4 MiB, and auxiliary textures by decoded size. Active and pending images can exceed this budget during transitions. Preview images use Flutter's ordinary cache. The normal renderer samples the painting and mask, with a clearing sampler only needed for extended areas. A scene owns its mask, optional rotor sheet, shaders and mesh buffers. It never disposes the parent Image's borrowed handle.
 
 ### Quality and fallback
