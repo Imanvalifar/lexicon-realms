@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,7 +135,7 @@ class BabelBoss extends PositionComponent {
       reactionProgress: _castPulse > 0
           ? (1 - _castPulse).clamp(0.0, 0.99)
           : (_recoil > 0 ? (1 - _recoil).clamp(0.0, 0.99) : 0),
-      reactionKind: _recoil > 0 ? 1 : 2,
+      reactionKind: _recoil > 0 ? HeroReaction.hop : HeroReaction.cast,
       showPedestal: false,
     );
 

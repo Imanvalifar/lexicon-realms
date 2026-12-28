@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/features/story_reader/data/datasources/story_lemma_data_source.dart';
 import 'package:lexicon_realms/features/story_reader/domain/services/story_lemma_resolver.dart';
 import 'package:lexicon_realms/features/story_reader/domain/services/story_tokenizer.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
@@ -107,7 +108,7 @@ void main() {
       await db.customStatement(
         "INSERT INTO word_forms (form, word_id, form_type) VALUES ('went', 'w_go', 'past'), ('better', 'w_go', 'past')",
       );
-      final snap = await StoryLemmaSnapshot.load(db);
+      final snap = await StoryLemmaDataSource.load(db);
       final r = StoryLemmaResolver(snap);
       expect(r.resolveWord('went').lemma, 'go');
       expect(r.resolveWord('went').lemmaId, 'w_go');

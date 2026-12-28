@@ -144,7 +144,7 @@ class _RootShellPageState extends State<RootShellPage> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgAsset(
-                              GameArt.of(context).icon('coin'),
+                              GameArt.of(context).icon(GameIcon.coin),
                               width: 20,
                               height: 20,
                             ),

@@ -5,6 +5,7 @@ import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
@@ -72,7 +73,7 @@ class LayeredCharacterRig {
     Rect bounds, {
     double timeSec = 0,
     double reactionProgress = 0,
-    int reactionKind = 0,
+    HeroReaction reactionKind = HeroReaction.flourish,
     bool showPedestal = false,
     Offset gaze = Offset.zero,
   }) {
@@ -153,7 +154,7 @@ class LayeredHeroActor extends PositionComponent {
       Rect.fromLTWH(0, hop, w, h),
       timeSec: _time,
       reactionProgress: _cheer > 0 ? (1 - _cheer / 0.95).clamp(0.0, 0.99) : 0,
-      reactionKind: 2,
+      reactionKind: HeroReaction.cast,
       showPedestal: false,
     );
   }

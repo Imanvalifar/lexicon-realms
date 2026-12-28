@@ -43,9 +43,11 @@ class PlayerProfile extends Equatable {
     this.claimedDailyWordDate,
   });
 
+  static const defaultName = 'Explorer';
+
   factory PlayerProfile.initial() {
     return const PlayerProfile(
-      name: 'Explorer',
+      name: defaultName,
       level: 1,
       xp: 0,
       totalXp: 0,

@@ -202,6 +202,32 @@ class DatasetInfo {
 
 enum SearchLanguage { english, persian }
 
+enum VocabularySyncCode {
+  idle('idle'),
+  updateAvailable('update_available'),
+  upToDate('up_to_date'),
+  offline('offline'),
+  error('error'),
+  inProgress('in_progress'),
+  throttled('throttled'),
+  manifestVersionMismatch('manifest_version_mismatch'),
+  manifestIncomplete('manifest_incomplete'),
+  downloadFailed('download_failed'),
+  success('success'),
+  updated('updated');
+
+  const VocabularySyncCode(this.storageKey);
+
+  final String storageKey;
+
+  static VocabularySyncCode? fromStorage(String value) {
+    for (final code in values) {
+      if (code.storageKey == value) return code;
+    }
+    return null;
+  }
+}
+
 /// Persisted sync state (stored in `app_meta`).
 class SyncStatus {
   const SyncStatus({
@@ -218,6 +244,7 @@ class SyncStatus {
   final DateTime? lastAttemptAt;
   final DateTime? lastSuccessAt;
   final String status;
+  VocabularySyncCode? get code => VocabularySyncCode.fromStorage(status);
   final String? message;
 }
 
@@ -240,7 +267,7 @@ class SyncCheckResult {
 class SyncOutcome {
   const SyncOutcome({
     required this.success,
-    required this.status,
+    required this.code,
     this.message,
     this.fromVersion,
     this.toVersion,
@@ -248,7 +275,8 @@ class SyncOutcome {
   });
 
   final bool success;
-  final String status;
+  final VocabularySyncCode code;
+  String get status => code.storageKey;
   final String? message;
   final String? fromVersion;
   final String? toVersion;

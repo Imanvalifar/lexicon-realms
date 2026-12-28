@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lexicon_realms/features/story_reader/data/datasources/local_story_data_source.dart';
+import 'package:lexicon_realms/features/story_reader/data/datasources/story_lemma_data_source.dart';
 import 'package:lexicon_realms/features/story_reader/data/repositories/story_repository_impl.dart';
 import 'package:lexicon_realms/features/story_reader/data/services/story_knowledge_store.dart';
 import 'package:lexicon_realms/features/story_reader/domain/entities/reader_word_status.dart';
@@ -82,7 +83,7 @@ void main() {
     return StoryRepositoryImpl(
       local: LocalStoryDataSource(db),
       resolverProvider: () async =>
-          StoryLemmaResolver(await StoryLemmaSnapshot.load(db)),
+          StoryLemmaResolver(await StoryLemmaDataSource.load(db)),
       audioDirectoryProvider: () async => tempDir,
       httpClient: client,
     );
@@ -171,7 +172,7 @@ void main() {
     final repoHtmlAudio = StoryRepositoryImpl(
       local: LocalStoryDataSource(db),
       resolverProvider: () async =>
-          StoryLemmaResolver(await StoryLemmaSnapshot.load(db)),
+          StoryLemmaResolver(await StoryLemmaDataSource.load(db)),
       audioDirectoryProvider: () async => tempDir,
       httpClient: htmlClient,
     );

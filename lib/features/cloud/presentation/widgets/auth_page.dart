@@ -12,6 +12,9 @@ import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_message
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'auth_header_badge.dart';
+import 'auth_message_banner.dart';
+
 /// Screens of the account flow.
 ///
 /// Sign in and sign up share one page so a switch never closes the page or
@@ -346,7 +349,7 @@ class _AuthPageState extends State<AuthPage> {
             startCooldown: true,
           );
         } else if (next.notice == CloudNotice.error &&
-            next.errorCode == 'over_email_send_rate_limit') {
+            next.errorCode == cloudEmailSendRateLimitCode) {
           _startCooldown(
             Duration(seconds: _retrySeconds(next.errorDetail) ?? 60),
           );
@@ -438,7 +441,7 @@ class _AuthPageState extends State<AuthPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Center(child: _HeaderBadge(icon: icon)),
+                            Center(child: AuthHeaderBadge(icon: icon)),
                             const SizedBox(height: 16),
                             Text(
                               title,
@@ -700,7 +703,7 @@ class _AuthPageState extends State<AuthPage> {
             (notice == CloudNotice.otpSent ||
                 notice == CloudNotice.confirmationResent));
     if (!isError && !showSuccess) return null;
-    return _MessageBanner(
+    return AuthMessageBanner(
       message: cloudNoticeText(context, state),
       isError: isError,
     );
@@ -987,90 +990,6 @@ class _AuthPageState extends State<AuthPage> {
               icon: Icon(icon, size: 17),
               label: text,
             ),
-    );
-  }
-}
-
-class _HeaderBadge extends StatelessWidget {
-  const _HeaderBadge({required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    return Container(
-      width: 68,
-      height: 68,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          colors: [palette.primary, palette.primaryDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(
-          color: palette.gold.withValues(alpha: 0.55),
-          width: 1.6,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: palette.primary.withValues(alpha: 0.3),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Icon(icon, size: 32, color: Colors.white),
-    );
-  }
-}
-
-class _MessageBanner extends StatelessWidget {
-  const _MessageBanner({required this.message, required this.isError});
-
-  final String message;
-  final bool isError;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final color = isError ? palette.danger : palette.success;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: color.withValues(alpha: 0.35)),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              isError
-                  ? Icons.error_outline_rounded
-                  : Icons.check_circle_outline_rounded,
-              size: 18,
-              color: color,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                  height: 1.35,
-                  color: color,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

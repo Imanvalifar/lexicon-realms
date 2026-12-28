@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/games/shared/game_theme.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
@@ -90,7 +91,7 @@ class HeroMage extends PositionComponent {
       Rect.fromLTWH(0, -8, w, h + 2),
       timeSec: _time,
       reactionProgress: _lunge > 0 ? (1 - _lunge).clamp(0.0, 0.99) : 0,
-      reactionKind: 2,
+      reactionKind: HeroReaction.cast,
       showPedestal: false,
     );
 

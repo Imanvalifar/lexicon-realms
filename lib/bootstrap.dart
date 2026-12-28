@@ -7,8 +7,8 @@ import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/utils/app_logger.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
-import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/services/vocabulary_sync.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> bootstrap() async {
@@ -42,10 +42,11 @@ Future<void> bootstrap() async {
   // Background dataset update check. Local-first: the bundled database is
   // already open and gameplay never waits for the network. Throttled to once
   // per day and silently keeps the current dataset when offline.
-  if (sl.isRegistered<VocabularySyncService>()) {
+  if (sl.isRegistered<VocabularySync>()) {
     unawaited(
-      sl<VocabularySyncService>().syncIfNeeded().catchError(
-        (_) => const SyncOutcome(success: false, status: 'error'),
+      sl<VocabularySync>().syncIfNeeded().catchError(
+        (_) =>
+            const SyncOutcome(success: false, code: VocabularySyncCode.error),
       ),
     );
   }

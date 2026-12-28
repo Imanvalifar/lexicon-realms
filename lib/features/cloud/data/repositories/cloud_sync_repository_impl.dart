@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_auth_rep
 import 'package:lexicon_realms/features/cloud/domain/repositories/cloud_sync_repository.dart';
 import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 
 final class CloudSyncRepositoryImpl implements CloudSyncRepository {
   CloudSyncRepositoryImpl({
@@ -417,7 +418,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
       case CloudDoc.profile:
         try {
           final profile = PlayerProfileModel.fromJson(payload);
-          return profile.name != 'Explorer' ||
+          return profile.name != PlayerProfile.defaultName ||
               profile.totalXp > 0 ||
               profile.level > 1 ||
               profile.totalStagesCompleted > 0 ||

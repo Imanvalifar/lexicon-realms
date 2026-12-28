@@ -11,6 +11,7 @@ import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
@@ -25,7 +26,10 @@ import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'journey/customize_hero_button.dart';
+import 'journey/hero_bonus_rack.dart';
 import 'journey/hero_sanctuary_scene.dart';
+import 'journey/responsive_sanctuary.dart';
 
 /// Character-first Home Sanctuary. The live, customizable hero owns the page;
 /// level, gear, XP bonuses, due reviews and next quest sync around them.
@@ -140,10 +144,10 @@ class _JourneyTabState extends State<JourneyTab> {
     }
   }
 
-  void _onHeroTap(String companionId, int dueCount, int streakDays, int kind) {
+  void _onHeroTap(String companionId, int dueCount, int streakDays, HeroReaction kind) {
     if (sl.isRegistered<AudioService>()) {
       sl<AudioService>().playSfx(
-        kind == 2 ? SoundEffect.spellCast : SoundEffect.pop,
+        kind == HeroReaction.cast ? SoundEffect.spellCast : SoundEffect.pop,
         volume: 0.8,
       );
     }
@@ -198,7 +202,7 @@ class _JourneyTabState extends State<JourneyTab> {
           ),
         ),
         SafeArea(
-          child: _ResponsiveSanctuary(
+          child: ResponsiveSanctuary(
             child: Column(
               children: [
                 // Slim floating player & currency HUD (no bulky AppBar)
@@ -299,7 +303,7 @@ class _JourneyTabState extends State<JourneyTab> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgAsset(
-                              GameArt.of(context).icon('coin'),
+                              GameArt.of(context).icon(GameIcon.coin),
                               width: 22,
                               height: 22,
                             ),
@@ -380,7 +384,7 @@ class _JourneyTabState extends State<JourneyTab> {
                             bottom: 0,
                             child: Center(
                               child: IgnorePointer(
-                                child: _HeroBonusRack(
+                                child: HeroBonusRack(
                                   palette: palette,
                                   level: compLevel,
                                   tierTitle: tierTitle,
@@ -649,7 +653,7 @@ class _JourneyTabState extends State<JourneyTab> {
                                 ),
                               ),
                               const SizedBox(width: 10),
-                              _CustomizeHeroButton(
+                              CustomizeHeroButton(
                                 color: palette.primary,
                                 onTap: () => showCompanionArmorySheet(context),
                               ),
@@ -665,73 +669,6 @@ class _JourneyTabState extends State<JourneyTab> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _CustomizeHeroButton extends StatefulWidget {
-  const _CustomizeHeroButton({required this.color, required this.onTap});
-
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  State<_CustomizeHeroButton> createState() => _CustomizeHeroButtonState();
-}
-
-class _CustomizeHeroButtonState extends State<_CustomizeHeroButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final shadow = Color.lerp(widget.color, Colors.black, 0.42)!;
-    return Tooltip(
-      message: context.worldPalette.mode.isChildren ? 'Open Play Box' : 'Customize Hero',
-      child: GestureDetector(
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTap: () {
-          if (sl.isRegistered<AudioService>()) {
-            sl<AudioService>().playSfx(SoundEffect.tap);
-          }
-          widget.onTap();
-        },
-        child: AnimatedSlide(
-          duration: const Duration(milliseconds: 90),
-          offset: Offset(0, _pressed ? 0.12 : 0),
-          child: Container(
-            width: 62,
-            height: 58,
-            decoration: BoxDecoration(
-              color: shadow,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Container(
-              margin: EdgeInsets.only(bottom: _pressed ? 2 : 5),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    widget.color,
-                    Color.lerp(widget.color, Colors.black, 0.15)!,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-              ),
-              child: Center(
-                child: SvgAsset(
-                  GameArt.of(context).icon(context.worldPalette.mode.isChildren ? 'chest' : 'armor'),
-                  width: 34,
-                  height: 34,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -760,190 +697,4 @@ class _GlassPill extends StatelessWidget {
       child: child,
     );
   }
-}
-
-/// Vertical rack of level, XP & coin emblems floating beside the hero.
-class _HeroBonusRack extends StatelessWidget {
-  const _HeroBonusRack({
-    required this.palette,
-    required this.level,
-    required this.tierTitle,
-    required this.xpBonus,
-    required this.coinBonus,
-  });
-
-  final WorldPalette palette;
-  final int level;
-  final String tierTitle;
-  final int xpBonus;
-  final int coinBonus;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _HeroStatBadge(
-          palette: palette,
-          iconAsset: GameArt.of(context).icon('crown'),
-          value: 'Lv.$level',
-          label: tierTitle.toUpperCase(),
-          accent: const Color(0xFFA78BFA),
-        ),
-        const SizedBox(height: 10),
-        _HeroStatBadge(
-          palette: palette,
-          iconAsset: GameArt.of(context).icon('bolt'),
-          value: '+$xpBonus%',
-          label: 'XP',
-          accent: const Color(0xFF38BDF8),
-        ),
-        const SizedBox(height: 10),
-        _HeroStatBadge(
-          palette: palette,
-          iconAsset: GameArt.of(context).icon('coin'),
-          value: '+$coinBonus%',
-          label: 'COINS',
-          accent: const Color(0xFFF59E0B),
-        ),
-      ],
-    );
-  }
-}
-
-/// Ornate stacked stat emblem: glowing icon medallion, bold value and a
-/// letter-spaced caption — deliberately not a pill chip.
-class _HeroStatBadge extends StatelessWidget {
-  const _HeroStatBadge({
-    required this.palette,
-    required this.iconAsset,
-    required this.value,
-    required this.label,
-    required this.accent,
-  });
-
-  final WorldPalette palette;
-  final String iconAsset;
-  final String value;
-  final String label;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    final captionColor = palette.isDark
-        ? Color.lerp(accent, Colors.white, 0.25)!
-        : Color.lerp(accent, Colors.black, 0.32)!;
-    return Container(
-      width: 76,
-      padding: const EdgeInsets.fromLTRB(6, 9, 6, 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: palette.isDark
-              ? [
-                  Color.lerp(palette.bgElevated, accent, 0.30)!,
-                  Color.lerp(palette.bgElevated, Colors.black, 0.25)!,
-                ]
-              : [Colors.white, Color.lerp(Colors.white, accent, 0.16)!],
-        ),
-        border: Border.all(
-          color: accent.withValues(alpha: palette.isDark ? 0.55 : 0.45),
-          width: 1.4,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: palette.isDark ? 0.32 : 0.22),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-          BoxShadow(
-            color: Colors.black.withValues(alpha: palette.isDark ? 0.38 : 0.12),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color.lerp(accent, Colors.white, palette.isDark ? 0.45 : 0.65)!,
-                  accent.withValues(alpha: 0.85),
-                ],
-              ),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.6),
-                width: 1.2,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.55),
-                  blurRadius: 10,
-                  spreadRadius: 0.5,
-                ),
-              ],
-            ),
-            child: SvgAsset(iconAsset, width: 20, height: 20),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            maxLines: 1,
-            style: TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              height: 1.0,
-              color: palette.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 2),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              maxLines: 1,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 9.5,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.0,
-                height: 1.0,
-                color: captionColor,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Keep the hero and shop reachable on short screens and at large font sizes.
-class _ResponsiveSanctuary extends StatelessWidget {
-  const _ResponsiveSanctuary({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final extra = (MediaQuery.textScalerOf(context).scale(16) - 16).clamp(0, 32);
-      final minHeight = 570.0 + extra * 12;
-      if (constraints.maxHeight >= minHeight) return child;
-      return SingleChildScrollView(
-        child: SizedBox(height: minHeight, child: child),
-      );
-    },
-  );
 }

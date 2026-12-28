@@ -5,25 +5,25 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/environment/environment_art.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
-import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
-import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
-import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'back_to_current_map_chip.dart';
 import 'map_cartouche.dart';
 import 'map_scenery.dart';
 import 'map_stage_state.dart';
 import 'map_theme.dart';
+import 'new_map_banner.dart';
 import 'stage_preview_sheet.dart';
 import 'treasure_atlas_sheet.dart';
 import 'treasure_map_canvas.dart';
+import 'treasure_map_hud.dart';
 import 'treasure_map_layout.dart';
 
 /// Full-bleed category treasure map.
@@ -377,7 +377,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                   });
                 }
                 _hudBottom = padding.top +
-                    _MapHud.height(viewport.width - padding.horizontal) +
+                    TreasureMapHud.height(viewport.width - padding.horizontal) +
                     (away ? 42 : 0);
                 _viewportSize = viewport;
                 _mapSize = Size(viewport.width, mapHeight);
@@ -415,7 +415,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _MapHud(
+                TreasureMapHud(
                   onAtlas: () => _openAtlas(maps, stages, profile, active),
                   totalStars: profile.totalStars,
                   title: MapCartouche(
@@ -430,7 +430,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
                 if (away)
                   Padding(
                     padding: const EdgeInsets.only(top: 5),
-                    child: _BackToCurrentChip(
+                    child: BackToCurrentMapChip(
                       onTap: () => unawaited(_showIsland(active, current: true)),
                     ),
                   ),
@@ -445,7 +445,7 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 62, 14, 0),
-                  child: _NewMapBanner(
+                  child: NewMapBanner(
                     map: _newlyUnlocked!,
                     onDismiss: _dismissBanner,
                   ),
@@ -453,293 +453,6 @@ class _TreasureMapTabState extends State<TreasureMapTab> {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _MapHud extends StatelessWidget {
-  static const _singleRowWidth = 500.0;
-  static const _gutter = 12.0;
-  static double height(double width) =>
-      width - 2 * _gutter >= _singleRowWidth ? 68 : 120;
-
-  const _MapHud({
-    required this.onAtlas,
-    required this.totalStars,
-    required this.title,
-  });
-
-  final VoidCallback onAtlas;
-  final int totalStars;
-  final Widget title;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    const gold = Color(0xFFFFDB88);
-    final skin = BoxDecoration(
-      borderRadius: BorderRadius.circular(26),
-      color: context.worldPalette.mode.isChildren
-          ? const Color(0xFA134957)
-          : const Color(0xFA162640),
-      border: Border.all(color: gold, width: 1.3),
-      boxShadow: const [
-        BoxShadow(color: Colors.black45, blurRadius: 5, offset: Offset(0, 3)),
-      ],
-    );
-    final atlas = DecoratedBox(
-      decoration: skin,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onAtlas,
-          borderRadius: BorderRadius.circular(26),
-          child: SizedBox(
-            height: 44,
-            width: 96,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.explore_rounded, size: 22, color: gold),
-                    const SizedBox(width: 6),
-                    Text(
-                      l10n.atlasShort,
-                      style: const TextStyle(
-                        fontFamily: 'Fredoka', fontSize: 16,
-                        fontWeight: FontWeight.w700, color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    final actions = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(
-          child: DecoratedBox(
-            decoration: skin,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  children: [
-                    const Icon(Icons.star_rounded, size: 22, color: gold),
-                    const SizedBox(width: 3),
-                    Text(
-                      '$totalStars',
-                      style: const TextStyle(
-                        fontFamily: 'Fredoka', fontSize: 16,
-                        fontWeight: FontWeight.w700, color: gold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 6),
-        DecoratedBox(
-          decoration: skin,
-          child: Material(
-            color: Colors.transparent,
-            child: IconButton(
-              tooltip: l10n.settings,
-              onPressed: () => openAppSettingsDrawer(context),
-              icon: const Icon(Icons.settings_rounded, size: 22, color: Colors.white),
-            ),
-          ),
-        ),
-        const SizedBox(width: 6),
-        const ProfileAvatarButton(size: 36),
-      ],
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(_gutter, 6, _gutter, 2),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final wide = constraints.maxWidth >= _singleRowWidth;
-          final controls = Row(
-            children: [
-              Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: atlas)),
-              if (wide) Flexible(flex: 2, child: Center(child: title)),
-              Expanded(child: Align(alignment: AlignmentDirectional.centerEnd, child: actions)),
-            ],
-          );
-          if (wide) return controls;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [controls, const SizedBox(height: 4), title],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _BackToCurrentChip extends StatelessWidget {
-  const _BackToCurrentChip({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: palette.bgSurface.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: palette.borderBright),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.my_location_rounded, size: 14, color: palette.accent),
-              const SizedBox(width: 5),
-              Text(
-                context.l10n.returnToCurrentMap,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w900,
-                  color: palette.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NewMapBanner extends StatelessWidget {
-  const _NewMapBanner({required this.map, required this.onDismiss});
-
-  final TreasureMap map;
-  final VoidCallback onDismiss;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = TreasureMapThemes.resolve(map.theme);
-    final onAccent = theme.accent.computeLuminance() > 0.55
-        ? theme.ink
-        : theme.paperTop;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 480),
-      curve: Curves.easeOutBack,
-      builder: (context, v, child) {
-        return Opacity(
-          opacity: v.clamp(0, 1),
-          child: Transform.translate(
-            offset: Offset(0, (1 - v) * -18),
-            child: child,
-          ),
-        );
-      },
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onDismiss,
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [theme.accent, theme.accentDark],
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: theme.paperTop.withValues(alpha: 0.75),
-                width: 1.6,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.4),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: theme.paperTop.withValues(alpha: 0.92),
-                    shape: BoxShape.circle,
-                  ),
-                  child: ClipOval(
-                    child: RealmScene(
-                      location: map.id,
-                      thumbnail: true,
-                      shade: Colors.transparent,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.categoryMastered.toUpperCase(),
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.1,
-                          color: onAccent.withValues(alpha: 0.9),
-                        ),
-                      ),
-                      const SizedBox(height: 1),
-                      Text(
-                        '${l10n.newMapUnlocked} '
-                        '${l10n.mapName(map.id, fallback: map.name)}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: onAccent,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.close_rounded,
-                  size: 18,
-                  color: onAccent.withValues(alpha: 0.85),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

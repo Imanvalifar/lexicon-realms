@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
 import 'package:lexicon_realms/features/cloud/domain/services/local_sync_source.dart';
+import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/srs/data/models/review_card_model.dart';
@@ -147,7 +148,7 @@ final class LocalSyncSourceImpl implements LocalSyncSource {
         flag('hasSelectedWorld', false) || flag('hasCompletedPlacement', false),
       ),
       'onboardingStep': raw['onboardingStep'] is num
-          ? (raw['onboardingStep'] as num).toInt().clamp(0, 5)
+          ? OnboardingStage.normalizeSavedStep(raw['onboardingStep'] as num)
           : 0,
       'nativeLanguageCode': raw['nativeLanguageCode'] is String
           ? raw['nativeLanguageCode'] as String

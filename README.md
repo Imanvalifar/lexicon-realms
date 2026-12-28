@@ -156,7 +156,9 @@ lib/
 ```
 
 **Key architectural rules:**
-- Domain entities are pure Dart — zero Flutter/widget dependencies.
+- Domain code keeps feature rules independent of widgets, SQL, and network clients. Data sources translate external records into domain values.
+- Keep a screen's navigation and state wiring in the screen. Put self-contained UI in feature widgets with explicit inputs and callbacks.
+- Use enums for closed sets and named constants for shared identifiers. Keep serialized values explicit so a rename does not change saved data.
 - Layers communicate through repository interfaces and `Result<T>` (no exceptions thrown across boundaries).
 - State management is BLoC/Cubit; `GetIt` is used only at the composition root and for BLoC factory params (`sl<GameSessionBloc>(param1: config)`).
 - Fixed virtual game resolution `1280 × 720` via `CameraComponent.withFixedResolution(width: 1280, height: 720)`; HUD and Flame world share one `FittedBox` around a `SizedBox(width: 1280, height: 720)` so there is zero coordinate drift across devices.

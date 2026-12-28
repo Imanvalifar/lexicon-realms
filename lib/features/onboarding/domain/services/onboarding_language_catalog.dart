@@ -25,9 +25,15 @@ class OnboardingLanguage {
 /// fully available today. Everything else is shown with an honest "coming
 /// soon" badge instead of a dead end.
 abstract final class OnboardingLanguageCatalog {
+  static const defaultNativeCode = 'fa';
+  static const defaultLearningCode = 'en';
+
+  static bool supports(String? native, String? learning) =>
+      native == defaultNativeCode && learning == defaultLearningCode;
+
   static const List<OnboardingLanguage> nativeLanguages = [
     OnboardingLanguage(
-      code: 'fa',
+      code: defaultNativeCode,
       nativeName: 'فارسی',
       englishName: 'Persian',
       flag: 'ir',
@@ -67,7 +73,7 @@ abstract final class OnboardingLanguageCatalog {
 
   static const List<OnboardingLanguage> learningLanguages = [
     OnboardingLanguage(
-      code: 'en',
+      code: defaultLearningCode,
       nativeName: 'English',
       englishName: 'English',
       flag: 'gb',

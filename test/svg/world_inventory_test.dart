@@ -37,8 +37,8 @@ void main() {
         for (final occupied in [false, true])
           for (final completed in [false, true])
             MapAssets.marker(children: kids, occupied: occupied, completed: completed),
-        for (final id in ['bolt', 'cape', 'chest', 'coin', 'crown',
-          if (kids) ...['heart', 'gem', 'star'] else ...['armor', 'helmet', 'shield', 'sword'],
+        for (final id in [GameIcon.bolt, GameIcon.cape, GameIcon.chest, GameIcon.coin, GameIcon.crown,
+          if (kids) ...[GameIcon.heart, GameIcon.gem, GameIcon.star] else ...[GameIcon.armor, GameIcon.helmet, GameIcon.shield, GameIcon.sword],
         ]) art.icon(id),
         ...art.gems, art.rockPeak, art.chestClosed, art.chestOpen, art.magicAnvil,
         art.prismAtlas, art.orchardAtlas, art.crateMystery, art.crateDanger,

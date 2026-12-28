@@ -7,6 +7,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+import '../database/dataset_meta_keys.dart';
+
 /// Result of ensuring the offline seed database is installed.
 class SeedInstallResult {
   const SeedInstallResult({
@@ -148,7 +150,7 @@ final class SeedDatabaseInstaller {
       final db = sqlite3.open(path, mode: OpenMode.readOnly);
       try {
         final rows = db.select(
-          "SELECT value FROM app_meta WHERE key = 'local_dataset_version'",
+          "SELECT value FROM app_meta WHERE key = '${DatasetMetaKeys.localVersion}'",
         );
         if (rows.isEmpty) return null;
         return rows.first['value'] as String?;
@@ -248,7 +250,7 @@ final class SeedDatabaseInstaller {
             db.execute('INSERT INTO $table SELECT * FROM seed.$table');
           }
           db.execute(
-            "INSERT OR REPLACE INTO app_meta (key, value) VALUES ('local_dataset_version', ?), ('local_schema_version', ?)",
+            "INSERT OR REPLACE INTO app_meta (key, value) VALUES ('${DatasetMetaKeys.localVersion}', ?), ('${DatasetMetaKeys.localSchemaVersion}', ?)",
             [version, schema],
           );
           db.execute('COMMIT');

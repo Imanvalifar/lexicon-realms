@@ -1,7 +1,8 @@
 import 'package:lexicon_realms/features/session/domain/services/difficulty_adjuster.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../presentation/catalog/hero_visual_catalog.dart';
+import '../entities/hero_layer_spec.dart';
+import 'companion_artwork.dart';
 
 /// Enemy progression tier derived from the player's level.
 ///
@@ -92,11 +93,11 @@ class EnemyScaling {
         suitLabel: 'Word Buddy',
         primaryColor: const Color(0xFF75D8CF),
         secondaryColor: const Color(0xFFFFCF78),
-        headPath: HeroVisualCatalog.assetForStem('pet_face_$species'),
-        bodyPath: HeroVisualCatalog.assetForStem('pet_body_$species'),
-        eyesPath: HeroVisualCatalog.petEyes(species),
-        hatPath: HeroVisualCatalog.assetForStem('kid_hat_$set'),
-        backPath: HeroVisualCatalog.assetForStem('kid_back_$set'),
+        headPath: CompanionArtwork.assetForStem('pet_face_$species'),
+        bodyPath: CompanionArtwork.assetForStem('pet_body_$species'),
+        eyesPath: CompanionArtwork.petEyes(species),
+        hatPath: CompanionArtwork.assetForStem('kid_hat_$set'),
+        backPath: CompanionArtwork.assetForStem('kid_back_$set'),
       );
     }
     final look = switch (stageId) {
@@ -120,11 +121,11 @@ class EnemyScaling {
       primaryColor: Color(primary),
       secondaryColor: Color(secondary),
       headPath: '$_enemyBosses/mask_$set.svg',
-      bodyPath: HeroVisualCatalog.assetForStem('outfit_$set'),
-      weaponPath: HeroVisualCatalog.assetForStem('weapon_$set'),
-      backPath: HeroVisualCatalog.assetForStem('back_$set'),
-      offhandPath: HeroVisualCatalog.assetForStem('offhand_$set'),
-      hatPath: HeroVisualCatalog.assetForStem('hat_$set'),
+      bodyPath: CompanionArtwork.assetForStem('outfit_$set'),
+      weaponPath: CompanionArtwork.assetForStem('weapon_$set'),
+      backPath: CompanionArtwork.assetForStem('back_$set'),
+      offhandPath: CompanionArtwork.assetForStem('offhand_$set'),
+      hatPath: CompanionArtwork.assetForStem('hat_$set'),
     );
   }
 
@@ -144,12 +145,12 @@ class EnemyScaling {
         sizeScale: 1.2,
         primaryColor: const Color(0xFFEF4444),
         secondaryColor: const Color(0xFFFCA5A5),
-        headPath: HeroVisualCatalog.assetForStem('head_malakor'),
-        eyesPath: HeroVisualCatalog.assetForStem('eyes_malakor'),
-        bodyPath: HeroVisualCatalog.assetForStem('outfit_darklord'),
-        weaponPath: HeroVisualCatalog.assetForStem('weapon_crimson_greatsword'),
-        backPath: HeroVisualCatalog.assetForStem('back_crimson'),
-        hatPath: HeroVisualCatalog.assetForStem('hat_horned_helm'),
+        headPath: CompanionArtwork.assetForStem('head_malakor'),
+        eyesPath: CompanionArtwork.assetForStem('eyes_malakor'),
+        bodyPath: CompanionArtwork.assetForStem('outfit_darklord'),
+        weaponPath: CompanionArtwork.assetForStem('weapon_crimson_greatsword'),
+        backPath: CompanionArtwork.assetForStem('back_crimson'),
+        hatPath: CompanionArtwork.assetForStem('hat_horned_helm'),
       );
     }
     if (level >= 6) {
@@ -168,7 +169,7 @@ class EnemyScaling {
         bodyPath: '$_enemyBodies/enemy_body_t3.svg',
         weaponPath: '$_enemyWeapons/enemy_weapon_dark_sword.svg',
         offhandPath: '$_enemyShields/enemy_shield_t3.svg',
-        backPath: HeroVisualCatalog.assetForStem('cloak_crimson'),
+        backPath: CompanionArtwork.assetForStem('cloak_crimson'),
       );
     }
     if (level >= 3) {
@@ -186,7 +187,7 @@ class EnemyScaling {
         headPath: '$_enemyHeads/enemy_head_t2.svg',
         bodyPath: '$_enemyBodies/enemy_body_t2.svg',
         weaponPath: '$_enemyWeapons/enemy_weapon_axe.svg',
-        offhandPath: HeroVisualCatalog.assetForStem('offhand_wooden_buckler'),
+        offhandPath: CompanionArtwork.assetForStem('offhand_wooden_buckler'),
       );
     }
     return EnemyScaling(

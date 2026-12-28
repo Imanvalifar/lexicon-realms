@@ -8,10 +8,8 @@ import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
-import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
-import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
@@ -32,6 +30,10 @@ import 'package:lexicon_realms/features/session/presentation/widgets/session_hud
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../widgets/boss_health_header.dart';
+import '../widgets/compact_session_card.dart';
+import '../widgets/session_pause_dialog.dart';
 
 /// Hosts the live playfield and reserves safe space for the session HUD.
 class GameSessionPage extends StatefulWidget {
@@ -190,119 +192,16 @@ class _GameSessionPageState extends State<GameSessionPage>
     if (!alreadyPaused) _sessionBloc.add(const PauseRequested());
     unawaited(_speechService.stop());
 
-    void resumeAndClose(BuildContext dialogContext) {
-      Navigator.of(dialogContext).pop();
-      if (!mounted) return;
-      setState(() => _pauseDialogOpen = false);
-      _sessionBloc.add(const ResumeRequested());
-    }
-
     showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) {
-        final compact = MediaQuery.sizeOf(dialogContext).shortestSide < 600;
-        final buttonHeight = compact ? 46.0 : 58.0;
-        // Intercept Android back inside the dialog so it resumes the game
-        // instead of silently popping the dialog and stranding `paused`.
-        return PopScope(
-          canPop: false,
-          onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
-            resumeAndClose(dialogContext);
-          },
-          child: AlertDialog(
-            backgroundColor: AppColors.bgSurface,
-            insetPadding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 16,
-            ),
-            titlePadding: EdgeInsets.fromLTRB(24, compact ? 16 : 24, 24, 0),
-            contentPadding: EdgeInsets.fromLTRB(
-              24,
-              compact ? 8 : 16,
-              24,
-              compact ? 12 : 24,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
-            ),
-            title: Text(
-              context.l10n.adventurePaused,
-              style: const TextStyle(
-                fontFamily: 'Fredoka',
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            content: SizedBox(
-              width: 340,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      context.l10n.modeInstruction(widget.config.mode),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: 'Nunito',
-                        color: AppColors.textSecondary,
-                        height: 1.4,
-                      ),
-                    ),
-                    SizedBox(height: compact ? 12 : 24),
-                    JuicyButton(
-                      label: context.l10n.resume,
-                      icon: Icons.play_arrow_rounded,
-                      width: double.infinity,
-                      height: buttonHeight,
-                      color: AppColors.success,
-                      shadowColor: AppColors.successDark,
-                      onPressed: () {
-                        Navigator.of(dialogContext).pop();
-                        if (!mounted) return;
-                        setState(() => _pauseDialogOpen = false);
-                        _sessionBloc.add(const ResumeRequested());
-                      },
-                    ),
-                    SizedBox(height: compact ? 8 : 12),
-                    JuicyButton(
-                      label: context.l10n.restart,
-                      icon: Icons.replay_rounded,
-                      width: double.infinity,
-                      height: buttonHeight,
-                      color: AppColors.primary,
-                      onPressed: () {
-                        Navigator.of(dialogContext).pop();
-                        if (!mounted) return;
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute<void>(
-                            builder: (_) => GameSessionPage(
-                              config: widget.config,
-                              priorityWordIds: widget.priorityWordIds,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: compact ? 8 : 12),
-                    JuicyButton(
-                      label: context.l10n.exitToMap,
-                      icon: Icons.map_rounded,
-                      width: double.infinity,
-                      height: buttonHeight,
-                      color: AppColors.danger,
-                      shadowColor: AppColors.dangerDark,
-                      onPressed: () {
-                        Navigator.of(dialogContext).pop();
-                        if (!mounted) return;
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+        return SessionPauseDialog(
+          mode: widget.config.mode,
+          l10n: context.l10n,
+          onResume: () => _resumeAndClose(dialogContext),
+          onRestart: () => _restartAndClose(dialogContext),
+          onExit: () => _exitAndClose(dialogContext),
         );
       },
     ).then((_) {
@@ -316,6 +215,32 @@ class _GameSessionPageState extends State<GameSessionPage>
         _sessionBloc.add(const ResumeRequested());
       }
     });
+  }
+
+  void _resumeAndClose(BuildContext dialogContext) {
+    Navigator.of(dialogContext).pop();
+    if (!mounted) return;
+    setState(() => _pauseDialogOpen = false);
+    _sessionBloc.add(const ResumeRequested());
+  }
+
+  void _restartAndClose(BuildContext dialogContext) {
+    Navigator.of(dialogContext).pop();
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => GameSessionPage(
+          config: widget.config,
+          priorityWordIds: widget.priorityWordIds,
+        ),
+      ),
+    );
+  }
+
+  void _exitAndClose(BuildContext dialogContext) {
+    Navigator.of(dialogContext).pop();
+    if (!mounted) return;
+    Navigator.of(context).pop();
   }
 
   void _useHint() {
@@ -625,7 +550,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                           ),
                                         const SizedBox(width: 8),
                                         Expanded(
-                                          child: _BossHealthHeader(
+                                          child: BossHealthHeader(
                                             state: state,
                                             playerLevel: playerProfile.level,
                                           ),
@@ -649,7 +574,7 @@ class _GameSessionPageState extends State<GameSessionPage>
                                         ),
                                         child: SizedBox(
                                           height: cardHeight,
-                                          child: _ShortCard(
+                                          child: CompactSessionCard(
                                             compact: short,
                                             child: isFeedback
                                               ? FeedbackCard(
@@ -770,118 +695,6 @@ class _GameSessionPageState extends State<GameSessionPage>
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Fit both sides of the prompt card on short landscape devices.
-class _ShortCard extends StatelessWidget {
-  const _ShortCard({required this.compact, required this.child});
-  final bool compact;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!compact) return child;
-    return LayoutBuilder(builder: (context, bounds) {
-      const height = 116.0;
-      final scale = bounds.maxHeight / height;
-      return FittedBox(
-        fit: BoxFit.contain,
-        child: SizedBox(width: bounds.maxWidth / scale, height: height, child: child),
-      );
-    });
-  }
-}
-
-class _BossHealthHeader extends StatelessWidget {
-  const _BossHealthHeader({required this.state, required this.playerLevel});
-
-  final GameSessionState state;
-  final int playerLevel;
-
-  @override
-  Widget build(BuildContext context) {
-    final ratio = state.bossHpRatio;
-    final enraged = ratio < 0.5 && ratio > 0;
-    final children = context.worldPalette.mode.isChildren;
-    final enemy = EnemyScaling.forEncounter(
-      playerLevel,
-      state.config.stageId,
-      children: children,
-    );
-    final bossName = children || state.config.bossName == null
-        ? enemy.name
-        : context.l10n.bossName(state.config.bossName);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Text(
-                enraged && !children
-                    ? context.l10n.enraged
-                    : 'LV.${enemy.playerLevel} · ${enemy.suitLabel}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: enraged ? AppColors.danger : const Color(0xFFFDE68A),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                bossName.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontWeight: FontWeight.w700,
-                  fontSize: playerLevel >= 6 ? 14 : 16,
-                  letterSpacing: 1.1,
-                  color: const Color(0xFFFCA5A5),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Stack(
-            children: [
-              Container(
-                height: 22,
-                width: double.infinity,
-                color: Colors.white.withValues(alpha: 0.12),
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: AnimatedFractionallySizedBox(
-                  duration: const Duration(milliseconds: 350),
-                  widthFactor: ratio <= 0 ? 0.001 : ratio,
-                  child: Container(
-                    height: 22,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: enraged
-                            ? const [Color(0xFFEF4444), Color(0xFFB91C1C)]
-                            : const [Color(0xFFF87171), Color(0xFFDC2626)],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

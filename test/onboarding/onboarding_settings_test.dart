@@ -1,11 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 
 import '../helpers/test_fixtures.dart';
 
 void main() {
   group('Onboarding settings', () {
+    test('saved completion is distinct from the last resumable screen', () {
+      final completed = AppSettings.fromJson({'onboardingStep': 99});
+      expect(completed.onboardingStep, 5);
+      expect(OnboardingStage.fromSavedStep(completed.onboardingStep),
+          OnboardingStage.account);
+      expect(OnboardingStage.fromSavedStep(-1), OnboardingStage.language);
+      expect(OnboardingStage.fromSavedStep(2), OnboardingStage.hero);
+    });
+
     test('persists language, world, step and completion across reloads', () async {
       final storage = FakeStorageService();
       final audio = FakeAudioService();

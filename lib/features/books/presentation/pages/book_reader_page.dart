@@ -10,7 +10,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/book_models.dart';
 import '../cubit/book_reader_cubit.dart';
 import '../cubit/book_reader_state.dart';
+import '../widgets/book_chapter_audio_bar.dart';
+import '../widgets/book_chapter_header.dart';
 import '../widgets/book_chapter_text_view.dart';
+import '../widgets/book_download_text_prompt.dart';
 
 final class BookReaderPage extends StatefulWidget {
   const BookReaderPage({super.key, required this.bookUid});
@@ -300,7 +303,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                               ? ListView(
                                   padding: const EdgeInsets.only(bottom: 100),
                                   children: [
-                                    _BookChapterHeader(
+                                    BookChapterHeader(
                                       book: book,
                                       chapterNumber: state.chapterNumber,
                                       l10n: l10n,
@@ -308,7 +311,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                     BookChapterTextView(cubit: _cubit),
                                   ],
                                 )
-                              : _DownloadTextPrompt(
+                              : BookDownloadTextPrompt(
                                   book: book,
                                   downloading: state.isDownloadingText,
                                   progress: state.textProgress,
@@ -316,7 +319,7 @@ class _BookReaderPageState extends State<BookReaderPage> {
                                   l10n: l10n,
                                 ),
                         ),
-                        _ChapterAudioBar(
+                        BookChapterAudioBar(
                           cubit: _cubit,
                           state: state,
                           l10n: l10n,
@@ -325,343 +328,6 @@ class _BookReaderPageState extends State<BookReaderPage> {
                     ),
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _BookChapterHeader extends StatelessWidget {
-  const _BookChapterHeader({
-    required this.book,
-    required this.chapterNumber,
-    required this.l10n,
-  });
-
-  final MatchedBook book;
-  final int chapterNumber;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final ch = book.chapters
-        .where((c) => c.number == chapterNumber)
-        .firstOrNull;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.booksChapterLabel(chapterNumber),
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
-          if (ch != null && ch.title.isNotEmpty)
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                ch.title,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ),
-          if (ch?.readerLine.isNotEmpty ?? false)
-            Text(
-              '${l10n.booksReader}: ${ch!.readerLine}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-            ),
-          if (book.editionWarning != null) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.gold.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '${l10n.booksEditionWarning}: ${book.editionWarning}',
-                style: const TextStyle(fontSize: 11.5, color: AppColors.gold),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _DownloadTextPrompt extends StatelessWidget {
-  const _DownloadTextPrompt({
-    required this.book,
-    required this.downloading,
-    required this.progress,
-    required this.onDownload,
-    required this.l10n,
-  });
-
-  final MatchedBook book;
-  final bool downloading;
-  final double progress;
-  final VoidCallback onDownload;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.menu_book_rounded,
-              size: 64,
-              color: AppColors.accent,
-            ),
-            const SizedBox(height: 16),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                book.title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(book.authorLine, textAlign: TextAlign.center),
-            if (book.legal.reader.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(
-                '${l10n.booksReader}: ${book.legal.reader}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              alignment: WrapAlignment.center,
-              children: [
-                if (book.gutenbergId != null)
-                  _pill(
-                    '${l10n.booksSourceGutenberg} #${book.gutenbergId}',
-                    AppColors.success,
-                  ),
-                if (book.librivoxId != null)
-                  _pill(
-                    '${l10n.booksSourceLibrivox} #${book.librivoxId}',
-                    AppColors.primary,
-                  ),
-                if (book.matchedByTextSource)
-                  _pill(l10n.booksMatchedBySource, AppColors.accent),
-                _pill(
-                  book.legal.licenseVerificationStatus.label,
-                  AppColors.gold,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            if (downloading)
-              LinearProgressIndicator(value: progress > 0 ? progress : null),
-            const SizedBox(height: 12),
-            ElevatedButton.icon(
-              onPressed: downloading ? null : onDownload,
-              icon: const Icon(Icons.cloud_download_rounded),
-              label: Text(l10n.booksDownloadText),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _pill(String text, Color color) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.15),
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: Text(
-      text,
-      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: color),
-    ),
-  );
-}
-
-class _ChapterAudioBar extends StatelessWidget {
-  const _ChapterAudioBar({
-    required this.cubit,
-    required this.state,
-    required this.l10n,
-  });
-
-  final BookReaderCubit cubit;
-  final BookReaderState state;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final book = state.book;
-    final totalChapters = book?.chapters.length ?? 1;
-    final currentChapter = book?.chapters
-        .where((c) => c.number == state.chapterNumber)
-        .firstOrNull;
-    final canDownloadAudio =
-        currentChapter != null &&
-        currentChapter.listenUrl.isNotEmpty &&
-        !currentChapter.isDownloaded;
-    return Material(
-      color: AppColors.bgSurface,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (state.isDownloadingAudio) ...[
-                LinearProgressIndicator(
-                  value: state.audioProgress > 0 ? state.audioProgress : null,
-                ),
-                Text(
-                  '${(state.audioProgress * 100).round()}%',
-                  style: const TextStyle(fontSize: 11, color: AppColors.accent),
-                ),
-              ],
-              AnimatedBuilder(
-                animation: Listenable.merge([
-                  cubit.positionMs,
-                  cubit.durationMs,
-                ]),
-                builder: (context, _) {
-                  final pos = cubit.positionMs.value;
-                  final dur = cubit.durationMs.value > 0
-                      ? cubit.durationMs.value
-                      : pos;
-                  return SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      trackHeight: 3,
-                      thumbShape: const RoundSliderThumbShape(
-                        enabledThumbRadius: 8,
-                      ),
-                    ),
-                    child: Slider(
-                      min: 0,
-                      max: (dur > pos ? dur : pos + 1).toDouble(),
-                      value: pos.clamp(0, dur > 0 ? dur : pos).toDouble(),
-                      onChanged: (v) => cubit.seekTo(v.round()),
-                    ),
-                  );
-                },
-              ),
-              Row(
-                children: [
-                  IconButton.filled(
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                    ),
-                    onPressed: state.audioLoading
-                        ? null
-                        : cubit.togglePlayPause,
-                    icon: state.audioLoading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Icon(
-                            state.isPlaying
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded,
-                          ),
-                  ),
-                  IconButton(
-                    onPressed: state.chapterNumber > 1
-                        ? () => cubit.selectChapter(state.chapterNumber - 1)
-                        : null,
-                    icon: const Icon(Icons.skip_previous_rounded),
-                  ),
-                  IconButton(
-                    onPressed: state.chapterNumber < totalChapters
-                        ? () => cubit.selectChapter(state.chapterNumber + 1)
-                        : null,
-                    icon: const Icon(Icons.skip_next_rounded),
-                  ),
-                  Expanded(
-                    child: Text(
-                      '${l10n.booksChapterLabel(state.chapterNumber)} / $totalChapters',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                  if (!kIsWeb &&
-                      (canDownloadAudio || currentChapter?.isDownloaded == true))
-                    IconButton(
-                      tooltip: l10n.booksDownloadChapter,
-                      onPressed: canDownloadAudio && !state.isDownloadingAudio
-                          ? cubit.downloadCurrentChapterAudio
-                          : null,
-                      icon: Icon(
-                        currentChapter?.isDownloaded == true
-                            ? Icons.download_done_rounded
-                            : Icons.download_for_offline_rounded,
-                        color: currentChapter?.isDownloaded == true
-                            ? AppColors.success
-                            : AppColors.accent,
-                      ),
-                    ),
-                  PopupMenuButton<double>(
-                    onSelected: (v) => cubit.setPlaybackRate(v),
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 0.75, child: Text('0.75×')),
-                      PopupMenuItem(value: 1.0, child: Text('1.0×')),
-                      PopupMenuItem(value: 1.25, child: Text('1.25×')),
-                    ],
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Text(
-                        '${state.playbackRate.toStringAsFixed(2)}×',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.booksTtsSpeak,
-                    onPressed: cubit.speakChapterWithTts,
-                    icon: const Icon(
-                      Icons.record_voice_over_rounded,
-                      color: AppColors.gold,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
         ),
       ),
     );

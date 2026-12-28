@@ -1,94 +1,19 @@
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/domain/entities/hero_layer_spec.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_artwork.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String kImagesRoot = 'assets/images';
-
-/// Resolved SVG layer paths for a humanoid companion on the shared 360x460 rig.
-@immutable
-class HeroLayerSpec {
-  const HeroLayerSpec({
-    required this.backPath,
-    required this.weaponPath,
-    required this.bodyPath,
-    required this.headPath,
-    this.eyesPath,
-    this.costumePath,
-    this.toyPath,
-    this.offhandPath,
-    this.hatPath,
-    this.isHalo = false,
-    this.isWings = false,
-    this.enableBlink = true,
-  });
-
-  final String? backPath;
-  final String? weaponPath;
-  final String bodyPath;
-  final String headPath;
-  final String? eyesPath;
-  final String? costumePath;
-  final String? toyPath;
-
-  bool get isAnimal => headPath.contains('/pet_face_');
-  final String? offhandPath;
-  final String? hatPath;
-  final bool isHalo;
-  final bool isWings;
-  final bool enableBlink;
-
-  List<String> get allPaths => [
-    ?backPath,
-    ?weaponPath,
-    bodyPath,
-    ?costumePath,
-    ?toyPath,
-    ?offhandPath,
-    headPath,
-    ?eyesPath,
-    ?hatPath,
-  ];
-}
+export '../../domain/entities/hero_layer_spec.dart';
+export '../../domain/services/companion_artwork.dart' show kImagesRoot;
 
 /// Maps domain companion & shop item IDs to layered SVG artwork and tight
 /// thumbnail crop rectangles on the shared 360x460 character canvas.
 abstract final class HeroVisualCatalog {
-  /// Part stem prefix -> folder under [kImagesRoot]. The first folder is the
-  /// world (`adult` or `kid`), the rest is the category path.
-  static const Map<String, String> _stemFolders = {
-    'kid_back_': 'kid/companions/backs',
-    'kid_hat_': 'kid/companions/hats',
-    'kid_outfit_': 'kid/companions/outfits',
-    'kid_pocket_': 'kid/companions/pockets',
-    'kid_toy_': 'kid/companions/toys',
-    'pet_': 'kid/companions/pets',
-    'outfit_': 'adult/companions/outfits',
-    'weapon_': 'adult/companions/weapons',
-    'offhand_': 'adult/companions/offhands',
-    'hat_': 'adult/companions/hats',
-    'head_': 'adult/companions/heads',
-    'eyes_': 'adult/companions/eyes',
-    'back_': 'adult/companions/backs',
-    'cloak_': 'adult/companions/backs',
-    'aura_': 'adult/companions/auras',
-    'wings_': 'adult/companions/auras',
-  };
+  static String assetForStem(String stem) =>
+      CompanionArtwork.assetForStem(stem);
 
-  /// Maps a part stem (for example `head_aldric`) to the SVG inside its
-  /// world and kind folders under `assets/images/`.
-  static String assetForStem(String stem) {
-    for (final entry in _stemFolders.entries) {
-      if (stem.startsWith(entry.key)) {
-        return '$kImagesRoot/${entry.value}/$stem.svg';
-      }
-    }
-    return '$kImagesRoot/$stem.svg';
-  }
-
-  static String petEyes(String species) => assetForStem(switch (species) {
-    'bunny' || 'kitten' || 'owl' => 'pet_eyes_lashes',
-    _ => 'pet_eyes_round',
-  });
+  static String petEyes(String species) => CompanionArtwork.petEyes(species);
 
   static const Map<String, String> _headKeyById = {
     'ranger_sylva': 'sylva',

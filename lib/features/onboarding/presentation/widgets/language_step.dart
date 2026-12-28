@@ -27,7 +27,7 @@ class LanguageStep extends StatelessWidget {
   final ValueChanged<String> onLearningSelected;
   final VoidCallback? onContinue;
 
-  bool get _ready => nativeCode == 'fa' && learningCode == 'en';
+  bool get _ready => OnboardingLanguageCatalog.supports(nativeCode, learningCode);
 
   @override
   Widget build(BuildContext context) {

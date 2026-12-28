@@ -2,6 +2,8 @@ import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dar
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+const cloudEmailSendRateLimitCode = 'over_email_send_rate_limit';
+
 String cloudErrorText(BuildContext context, CloudState state) {
   final l10n = context.l10n;
   return switch (state.errorCode) {
@@ -18,7 +20,7 @@ String cloudErrorText(BuildContext context, CloudState state) {
     'email_limit_reached' => l10n.authErrorEmailLimit,
     'offline' || 'timeout' => l10n.authErrorNetwork,
     'rate_limit_exceeded' ||
-    'over_email_send_rate_limit' ||
+    cloudEmailSendRateLimitCode ||
     'over_request_rate_limit' =>
       l10n.authErrorRateLimit,
     _ => l10n.authErrorGeneric,

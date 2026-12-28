@@ -5,17 +5,20 @@ import 'dart:isolate';
 import 'package:path/path.dart' as p;
 
 import '../../domain/entities/vocabulary_models.dart';
+import '../../domain/services/vocabulary_sync.dart';
 import '../database/app_database.dart';
+import '../database/dataset_meta_keys.dart';
 import '../datasources/local_vocabulary_data_source.dart';
 import '../datasources/remote_vocabulary_data_source.dart';
 import 'openjam_dataset_builder_stub.dart'
-    if (dart.library.io) 'openjam_dataset_builder.dart' as dataset_builder;
+    if (dart.library.io) 'openjam_dataset_builder.dart'
+    as dataset_builder;
 
 /// Checks `/v1/meta` and, when a newer compatible dataset exists, downloads the
 /// bulk exports listed in `/v1/bulk/manifest`, validates them and swaps the
 /// dictionary tables transactionally. User progress is never touched and a
 /// failed sync always leaves the previous working dataset in place.
-final class VocabularySyncService {
+final class VocabularySyncService implements VocabularySync {
   VocabularySyncService({
     required AppDatabase db,
     required LocalVocabularyDataSource local,
@@ -43,26 +46,29 @@ final class VocabularySyncService {
   static const _kStatus = 'last_sync_status';
   static const _kMessage = 'last_sync_message';
 
+  @override
   Future<SyncStatus> getStatus() async {
     final localVersion =
-        await _db.readAppMeta('local_dataset_version') ?? 'unknown';
+        await _db.readAppMeta(DatasetMetaKeys.localVersion) ?? 'unknown';
     final schemaVersion =
-        await _db.readAppMeta('local_schema_version') ?? 'unknown';
+        await _db.readAppMeta(DatasetMetaKeys.localSchemaVersion) ?? 'unknown';
     return SyncStatus(
       localDatasetVersion: localVersion,
       schemaVersion: schemaVersion,
       lastAttemptAt: DateTime.tryParse(await _db.readAppMeta(_kAttempt) ?? ''),
       lastSuccessAt: DateTime.tryParse(await _db.readAppMeta(_kSuccess) ?? ''),
-      status: await _db.readAppMeta(_kStatus) ?? 'idle',
+      status:
+          await _db.readAppMeta(_kStatus) ?? VocabularySyncCode.idle.storageKey,
       message: await _db.readAppMeta(_kMessage),
     );
   }
 
   /// Compares the remote dataset version with the local one. Throttled so it
   /// never runs on every screen open; [force] bypasses the throttle.
+  @override
   Future<SyncCheckResult> checkForUpdate({bool force = false}) async {
     final localVersion =
-        await _db.readAppMeta('local_dataset_version') ?? '0.0.0';
+        await _db.readAppMeta(DatasetMetaKeys.localVersion) ?? '0.0.0';
     final now = _clock();
     final lastAttempt = DateTime.tryParse(
       await _db.readAppMeta(_kAttempt) ?? '',
@@ -75,7 +81,7 @@ final class VocabularySyncService {
         updateAvailable: false,
         remoteVersion: localVersion,
         localVersion: localVersion,
-        message: 'throttled',
+        message: VocabularySyncCode.throttled.storageKey,
       );
     }
 
@@ -91,7 +97,10 @@ final class VocabularySyncService {
           compareVersions(remoteVersion, localVersion) > 0;
       await _db.writeAppMeta(
         _kStatus,
-        updateAvailable ? 'update_available' : 'up_to_date',
+        (updateAvailable
+                ? VocabularySyncCode.updateAvailable
+                : VocabularySyncCode.upToDate)
+            .storageKey,
       );
       await _db.writeAppMeta(_kMessage, '');
       return SyncCheckResult(
@@ -103,7 +112,10 @@ final class VocabularySyncService {
     } on RemoteApiException catch (e) {
       await _db.writeAppMeta(
         _kStatus,
-        e.kind == RemoteErrorKind.offline ? 'offline' : 'error',
+        (e.kind == RemoteErrorKind.offline
+                ? VocabularySyncCode.offline
+                : VocabularySyncCode.error)
+            .storageKey,
       );
       await _db.writeAppMeta(_kMessage, e.message);
       return SyncCheckResult(
@@ -114,7 +126,7 @@ final class VocabularySyncService {
         message: e.message,
       );
     } catch (e) {
-      await _db.writeAppMeta(_kStatus, 'error');
+      await _db.writeAppMeta(_kStatus, VocabularySyncCode.error.storageKey);
       await _db.writeAppMeta(_kMessage, '$e');
       return SyncCheckResult(
         checked: false,
@@ -127,24 +139,27 @@ final class VocabularySyncService {
   }
 
   /// Downloads and applies a newer dataset when one exists.
+  @override
   Future<SyncOutcome> syncIfNeeded({bool force = false}) async {
     if (_running) {
       return const SyncOutcome(
         success: false,
-        status: 'in_progress',
+        code: VocabularySyncCode.inProgress,
         message: 'Sync already running',
       );
     }
     _running = true;
     final fromVersion =
-        await _db.readAppMeta('local_dataset_version') ?? '0.0.0';
+        await _db.readAppMeta(DatasetMetaKeys.localVersion) ?? '0.0.0';
     String tempPath = '';
     try {
       final check = await checkForUpdate(force: force);
       if (!check.checked) {
         return SyncOutcome(
           success: false,
-          status: check.message == 'throttled' ? 'throttled' : 'offline',
+          code: check.message == VocabularySyncCode.throttled.storageKey
+              ? VocabularySyncCode.throttled
+              : VocabularySyncCode.offline,
           message: check.message,
           fromVersion: fromVersion,
         );
@@ -152,7 +167,7 @@ final class VocabularySyncService {
       if (!check.updateAvailable) {
         return SyncOutcome(
           success: true,
-          status: 'up_to_date',
+          code: VocabularySyncCode.upToDate,
           fromVersion: fromVersion,
           toVersion: fromVersion,
         );
@@ -163,7 +178,7 @@ final class VocabularySyncService {
       if (remoteVersion.isEmpty || remoteVersion != check.remoteVersion) {
         return await _fail(
           fromVersion,
-          'manifest_version_mismatch',
+          VocabularySyncCode.manifestVersionMismatch,
           'Manifest version "$remoteVersion" does not match meta "${check.remoteVersion}"',
         );
       }
@@ -174,7 +189,7 @@ final class VocabularySyncService {
       if (missing.isNotEmpty) {
         return await _fail(
           fromVersion,
-          'manifest_incomplete',
+          VocabularySyncCode.manifestIncomplete,
           'Manifest missing files: ${missing.join(', ')}',
         );
       }
@@ -185,7 +200,7 @@ final class VocabularySyncService {
         if (bytes.isEmpty) {
           return await _fail(
             fromVersion,
-            'download_failed',
+            VocabularySyncCode.downloadFailed,
             'Empty download for $name',
           );
         }
@@ -236,7 +251,7 @@ final class VocabularySyncService {
       } finally {
         await _db.customStatement('DETACH DATABASE seed');
       }
-      await _db.writeAppMeta('local_dataset_version', remoteVersion);
+      await _db.writeAppMeta(DatasetMetaKeys.localVersion, remoteVersion);
       final schema = await _db
           .customSelect(
             "SELECT value FROM dataset_meta WHERE key = 'schema_version'",
@@ -244,18 +259,18 @@ final class VocabularySyncService {
           .getSingleOrNull();
       if (schema != null) {
         await _db.writeAppMeta(
-          'local_schema_version',
+          DatasetMetaKeys.localSchemaVersion,
           schema.read<String>('value'),
         );
       }
       await _db.writeAppMeta(_kSuccess, _clock().toIso8601String());
-      await _db.writeAppMeta(_kStatus, 'success');
+      await _db.writeAppMeta(_kStatus, VocabularySyncCode.success.storageKey);
       await _db.writeAppMeta(_kMessage, '');
       _local.invalidateGameWordCache();
 
       return SyncOutcome(
         success: true,
-        status: 'updated',
+        code: VocabularySyncCode.updated,
         fromVersion: fromVersion,
         toVersion: remoteVersion,
         wordsImported: counts['words'] ?? 0,
@@ -263,11 +278,13 @@ final class VocabularySyncService {
     } on RemoteApiException catch (e) {
       return await _fail(
         fromVersion,
-        e.kind == RemoteErrorKind.offline ? 'offline' : 'error',
+        e.kind == RemoteErrorKind.offline
+            ? VocabularySyncCode.offline
+            : VocabularySyncCode.error,
         e.message,
       );
     } catch (e) {
-      return await _fail(fromVersion, 'error', '$e');
+      return await _fail(fromVersion, VocabularySyncCode.error, '$e');
     } finally {
       _running = false;
       if (tempPath.isNotEmpty) {
@@ -285,18 +302,18 @@ final class VocabularySyncService {
 
   Future<SyncOutcome> _fail(
     String fromVersion,
-    String status,
+    VocabularySyncCode code,
     String message,
   ) async {
     try {
-      await _db.writeAppMeta(_kStatus, status);
+      await _db.writeAppMeta(_kStatus, code.storageKey);
       await _db.writeAppMeta(_kMessage, message);
     } catch (_) {
       // Status persistence must never mask the original failure.
     }
     return SyncOutcome(
       success: false,
-      status: status,
+      code: code,
       message: message,
       fromVersion: fromVersion,
     );

@@ -5,6 +5,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_language_catalog.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/environment/environment_quality.dart';
@@ -167,10 +169,7 @@ class AppSettings extends Equatable {
       hasCompletedOnboarding:
           json['hasCompletedOnboarding'] as bool? ??
           (hasSelectedWorld || hasCompletedPlacement),
-      onboardingStep: ((json['onboardingStep'] as num?)?.toInt() ?? 0).clamp(
-        0,
-        5,
-      ),
+      onboardingStep: OnboardingStage.normalizeSavedStep(json['onboardingStep'] as num?),
       nativeLanguageCode: json['nativeLanguageCode'] as String?,
       learningLanguageCode: json['learningLanguageCode'] as String?,
     );
@@ -304,7 +303,7 @@ class SettingsCubit extends Cubit<AppSettings> {
   /// Picks the mother tongue on step 1. Persian is the only fully available
   /// native language today, and it also becomes the interface language.
   Future<void> selectNativeLanguage(String code) async {
-    if (code != 'fa') return;
+    if (code != OnboardingLanguageCatalog.defaultNativeCode) return;
     final next = state.copyWith(nativeLanguageCode: code, localeCode: code);
     emit(next);
     await _persist();
@@ -313,14 +312,14 @@ class SettingsCubit extends Cubit<AppSettings> {
   /// Picks the language to learn on step 1. English is the only available
   /// course today.
   Future<void> selectLearningLanguage(String code) async {
-    if (code != 'en') return;
+    if (code != OnboardingLanguageCatalog.defaultLearningCode) return;
     final next = state.copyWith(learningLanguageCode: code);
     emit(next);
     await _persist();
   }
 
   Future<void> setOnboardingStep(int step) async {
-    final clamped = step.clamp(0, 4);
+    final clamped = OnboardingStage.fromSavedStep(step).savedStep;
     if (clamped == state.onboardingStep) return;
     final next = state.copyWith(onboardingStep: clamped);
     emit(next);
@@ -332,7 +331,7 @@ class SettingsCubit extends Cubit<AppSettings> {
       hasCompletedOnboarding: true,
       hasSelectedWorld: true,
       hasCompletedPlacement: true,
-      onboardingStep: 5,
+      onboardingStep: OnboardingStage.completedStep,
     );
     emit(next);
     await _persist();

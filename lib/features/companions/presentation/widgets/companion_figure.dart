@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
@@ -35,7 +36,7 @@ class CompanionFigure extends StatefulWidget {
   final int reactionTrigger;
 
   /// Called when the figure is tapped. Passes local tap position and reaction kind.
-  final void Function(Offset localPosition, int reactionKind)? onCharacterTap;
+  final void Function(Offset localPosition, HeroReaction reactionKind)? onCharacterTap;
 
   @override
   State<CompanionFigure> createState() => _CompanionFigureState();
@@ -51,7 +52,7 @@ class _CompanionFigureState extends State<CompanionFigure>
   Timer? _gazeTimer;
   Offset _gaze = Offset.zero;
   int _tapCounter = 0;
-  int _reactionKind = 0;
+  HeroReaction _reactionKind = HeroReaction.flourish;
 
   @override
   void initState() {
@@ -116,7 +117,7 @@ class _CompanionFigureState extends State<CompanionFigure>
     if (mounted) setState(() {});
   }
 
-  void _startReaction(int kind) {
+  void _startReaction(HeroReaction kind) {
     setState(() => _reactionKind = kind);
     _reaction.forward(from: 0);
   }
@@ -132,7 +133,7 @@ class _CompanionFigureState extends State<CompanionFigure>
       ((local.dy - cy) / (widget.size * 0.5)).clamp(-1.0, 1.0),
     );
 
-    final kind = _tapCounter % 3;
+    final kind = HeroReaction.values[_tapCounter % HeroReaction.values.length];
     _tapCounter++;
     _gazeTimer?.cancel();
     _gazeTimer = Timer(const Duration(milliseconds: 1900), () {

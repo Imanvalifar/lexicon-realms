@@ -176,7 +176,7 @@ class PlayerProfileModel extends PlayerProfile {
     };
 
     return PlayerProfileModel(
-      name: json['name'] as String? ?? 'Explorer',
+      name: json['name'] as String? ?? PlayerProfile.defaultName,
       level: ((json['level'] as int?) ?? 1).clamp(1, 1000000).toInt(),
       xp: json['xp'] as int? ?? 0,
       totalXp: json['totalXp'] as int? ?? 0,

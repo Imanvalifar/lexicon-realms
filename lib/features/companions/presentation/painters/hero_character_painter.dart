@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
@@ -125,7 +126,7 @@ class HeroCharacterPainter extends CustomPainter {
     required this.primaryColor,
     required this.secondaryColor,
     this.reactionProgress = 0,
-    this.reactionKind = 0,
+    this.reactionKind = HeroReaction.flourish,
     this.gaze = Offset.zero,
     this.showPedestal = true,
     this.clock,
@@ -146,7 +147,7 @@ class HeroCharacterPainter extends CustomPainter {
   final double reactionProgress;
 
   /// 0 = weapon flourish, 1 = joyful hop & hearts, 2 = spellcast burst.
-  final int reactionKind;
+  final HeroReaction reactionKind;
   final Offset gaze;
   final bool showPedestal;
 
@@ -170,7 +171,7 @@ class HeroCharacterPainter extends CustomPainter {
     final rp = (reaction?.value ?? reactionProgress).clamp(0.0, 1.0).toDouble();
     final active = rp > 0 && rp < 1;
     final pulse = active ? math.sin(math.pi * rp) : 0.0;
-    final hop = reactionKind == 1 ? pulse * 34 * s : pulse * 10 * s;
+    final hop = reactionKind == HeroReaction.hop ? pulse * 34 * s : pulse * 10 * s;
 
     final elapsed = clock?.elapsedMicroseconds;
     final t = elapsed == null ? timeSec : elapsed / 1e6;
@@ -292,7 +293,7 @@ class HeroCharacterPainter extends CustomPainter {
 
     // Whole-body reaction hop + subtle rotation
     final rootTilt = active
-        ? (reactionKind == 1
+        ? (reactionKind == HeroReaction.hop
               ? math.sin(rp * math.pi * 4) * 0.08
               : math.sin(rp * math.pi * 2) * 0.05)
         : math.sin(t * 0.9) * 0.008;
@@ -353,7 +354,7 @@ class HeroCharacterPainter extends CustomPainter {
       // ── 3. Weapon (rotates around right-hand grip 264,276) ───────────
       if (layer.weaponPath != null) {
         final swing = active
-            ? (reactionKind == 2
+            ? (reactionKind == HeroReaction.cast
                   ? -math.sin(rp * math.pi) * 0.95
                   : -math.sin(rp * math.pi) *
                         0.62 *
@@ -440,7 +441,7 @@ class HeroCharacterPainter extends CustomPainter {
           pivot: const Offset(96, 276),
           angle:
               (floats ? math.sin(t * 1.8) * 0.06 : -math.sin(t * 1.5) * 0.03) +
-              (active && reactionKind == 2 ? pulse * 0.12 : 0),
+              (active && reactionKind == HeroReaction.cast ? pulse * 0.12 : 0),
           dy: offBob + breath * 1.2,
         );
       }
@@ -519,7 +520,7 @@ class HeroCharacterPainter extends CustomPainter {
 
     // ── 7. Reaction particle burst (stars or hearts) ────────────────────
     if (active) {
-      final burstCenter = reactionKind == 2
+      final burstCenter = reactionKind == HeroReaction.cast
           ? Offset(ox + 248 * s, oy + 120 * s)
           : Offset(ox + 180 * s, oy + 150 * s);
       for (var i = 0; i < 14; i++) {
@@ -532,7 +533,7 @@ class HeroCharacterPainter extends CustomPainter {
         );
         final alpha = ((1 - rp) * 0.95).clamp(0.0, 1.0);
         final color = i.isEven ? const Color(0xFFFDE047) : secondaryColor;
-        if (reactionKind == 1 && i % 3 == 0) {
+        if (reactionKind == HeroReaction.hop && i % 3 == 0) {
           _drawHeart(
             canvas,
             pos,

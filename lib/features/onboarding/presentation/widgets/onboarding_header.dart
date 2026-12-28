@@ -102,7 +102,7 @@ class OnboardingHeader extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          l10n.onboardingStepOf(currentStep + 1, 5),
+                          l10n.onboardingStepOf(currentStep + 1, labels.length),
                           style: TextStyle(
                             fontFamily: 'Nunito',
                             fontSize: 12,

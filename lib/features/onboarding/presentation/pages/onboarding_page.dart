@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -8,14 +7,18 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dart';
+import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_language_catalog.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/account_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/hero_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/language_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_backdrop.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_header.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_step_viewport.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/placement_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/world_step.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_exam_page.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_state.dart';
@@ -60,7 +63,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   late final TextEditingController _nameController;
   StreamSubscription<ProgressionState>? _profileSubscription;
 
-  late int _step;
+  late OnboardingStage _stage;
   String? _nativeCode;
   String? _learningCode;
   WorldMode? _world;
@@ -75,17 +78,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.initState();
     final settings = context.read<SettingsCubit>().state;
     final profile = context.read<ProgressionBloc>().state.profile;
-    _step = settings.onboardingStep.clamp(0, 4);
+    _stage = OnboardingStage.fromSavedStep(settings.onboardingStep);
     // Default to Persian → English when a save predates the language step.
-    _nativeCode = settings.nativeLanguageCode ?? 'fa';
-    _learningCode = settings.learningLanguageCode ?? 'en';
+    _nativeCode =
+        settings.nativeLanguageCode ??
+        OnboardingLanguageCatalog.defaultNativeCode;
+    _learningCode =
+        settings.learningLanguageCode ??
+        OnboardingLanguageCatalog.defaultLearningCode;
     // The world is only pre-selected when the player is already past step 2;
     // arriving at the world step should still require an explicit choice.
-    _world = _step >= 2 ? settings.worldMode : null;
+    _world = _stage.index >= OnboardingStage.hero.index
+        ? settings.worldMode
+        : null;
     _characterId = profile.activeCompanionIdFor(_world ?? settings.worldMode);
-    var profileReady = profile.name != 'Explorer' || profile.totalXp > 0;
+    var profileReady =
+        profile.name != PlayerProfile.defaultName || profile.totalXp > 0;
     _nameController = TextEditingController(
-      text: profile.name == 'Explorer' ? '' : profile.name,
+      text: profile.name == PlayerProfile.defaultName ? '' : profile.name,
     );
     _profileSubscription = context.read<ProgressionBloc>().stream.listen((
       state,
@@ -96,11 +106,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
       if (state.status == ProgressionStatus.ready) {
         var changed = false;
         if (_nameController.text.trim().isEmpty &&
-            state.profile.name != 'Explorer') {
+            state.profile.name != PlayerProfile.defaultName) {
           _nameController.text = state.profile.name;
           changed = true;
         }
-        if (!profileReady && !_characterTouched && _step <= 2) {
+        if (!profileReady &&
+            !_characterTouched &&
+            _stage.index <= OnboardingStage.hero.index) {
           _characterId = state.profile.activeCompanionIdFor(
             _world ?? settings.worldMode,
           );
@@ -125,18 +137,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
     }
   }
 
-  void _goToStep(int next) {
-    final clamped = next.clamp(0, 4);
-    if (clamped == _step) return;
+  void _goToStage(OnboardingStage next) {
+    if (next == _stage) return;
     FocusScope.of(context).unfocus();
-    setState(() => _step = clamped);
-    unawaited(context.read<SettingsCubit>().setOnboardingStep(clamped));
+    setState(() => _stage = next);
+    unawaited(context.read<SettingsCubit>().setOnboardingStep(next.savedStep));
   }
 
   void _handleBack() {
-    if (_step == 0) return;
+    final previous = _stage.previous;
+    if (previous == null) return;
     _sfx(SoundEffect.tap);
-    _goToStep(_step - 1);
+    _goToStage(previous);
   }
 
   void _selectNative(String code) {
@@ -154,19 +166,19 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   void _continueLanguage() {
-    if (_nativeCode != 'fa' || _learningCode != 'en') return;
+    if (!OnboardingLanguageCatalog.supports(_nativeCode, _learningCode)) return;
     _sfx(SoundEffect.tap);
     final settings = context.read<SettingsCubit>();
-    // Persist the default path on first launch so later steps and restarts
-    // know which languages were chosen.
-    if (settings.state.nativeLanguageCode != 'fa' ||
-        settings.state.localeCode != 'fa') {
-      unawaited(settings.selectNativeLanguage('fa'));
+    const native = OnboardingLanguageCatalog.defaultNativeCode;
+    const learning = OnboardingLanguageCatalog.defaultLearningCode;
+    if (settings.state.nativeLanguageCode != native ||
+        settings.state.localeCode != native) {
+      unawaited(settings.selectNativeLanguage(native));
     }
-    if (settings.state.learningLanguageCode != 'en') {
-      unawaited(settings.selectLearningLanguage('en'));
+    if (settings.state.learningLanguageCode != learning) {
+      unawaited(settings.selectLearningLanguage(learning));
     }
-    _goToStep(1);
+    _goToStage(OnboardingStage.world);
   }
 
   void _selectWorld(WorldMode mode) {
@@ -184,7 +196,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void _continueWorld() {
     if (_world == null) return;
     _sfx(SoundEffect.tap);
-    _goToStep(2);
+    _goToStage(OnboardingStage.hero);
   }
 
   void _selectCharacter(String id) {
@@ -215,7 +227,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     progression
       ..add(PlayerNameChanged(name))
       ..add(CompanionSelected(_characterId!));
-    _goToStep(3);
+    _goToStage(OnboardingStage.placement);
   }
 
   Future<void> _startPlacementExam() async {
@@ -247,14 +259,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
     );
     if (!mounted) return;
-    if (finished == true) _goToStep(4);
+    if (finished == true) _goToStage(OnboardingStage.account);
   }
 
   Future<void> _skipPlacement() async {
     _sfx(SoundEffect.tap);
     await context.read<SettingsCubit>().completePlacement('A1');
     if (!mounted) return;
-    _goToStep(4);
+    _goToStage(OnboardingStage.account);
   }
 
   Future<void> _openAuth(AuthMode mode) async {
@@ -280,7 +292,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final settings = context.watch<SettingsCubit>().state;
 
     return PopScope(
-      canPop: _step == 0,
+      canPop: _stage == OnboardingStage.language,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _handleBack();
       },
@@ -296,105 +308,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
               child: Column(
                 children: [
                   OnboardingHeader(
-                    currentStep: _step,
-                    onBack: _step > 0 ? _handleBack : null,
+                    currentStep: _stage.index,
+                    onBack: _stage == OnboardingStage.language
+                        ? null
+                        : _handleBack,
                   ),
                   Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final compact = constraints.maxWidth < 640;
-                        final horizontal = compact ? 12.0 : 32.0;
-                        final top = compact ? 10.0 : 24.0;
-                        final bottom = compact ? 14.0 : 36.0;
-                        final contentWidth = math.min(
-                          constraints.maxWidth - horizontal * 2,
-                          1120.0,
-                        );
-                        final availableHeight =
-                            constraints.maxHeight - top - bottom;
-
-                        return AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 420),
-                          switchInCurve: Curves.easeOutCubic,
-                          switchOutCurve: Curves.easeInCubic,
-                          layoutBuilder: (currentChild, previousChildren) {
-                            return Stack(
-                              alignment: Alignment.topCenter,
-                              children: [...previousChildren, ?currentChild],
-                            );
-                          },
-                          transitionBuilder: (child, animation) {
-                            final key = child.key;
-                            final incoming =
-                                key is ValueKey<int> && key.value == _step;
-                            final rtl =
-                                Directionality.of(context) == TextDirection.rtl;
-                            final forwardX = rtl ? -0.055 : 0.055;
-                            final begin = Offset(
-                              incoming ? forwardX : -forwardX,
-                              incoming ? 0.015 : -0.015,
-                            );
-                            final curved = CurvedAnimation(
-                              parent: animation,
-                              curve: Curves.easeOutCubic,
-                              reverseCurve: Curves.easeInCubic,
-                            );
-                            return FadeTransition(
-                              opacity: curved,
-                              child: SlideTransition(
-                                position: Tween<Offset>(
-                                  begin: begin,
-                                  end: Offset.zero,
-                                ).animate(curved),
-                                child: ScaleTransition(
-                                  scale: Tween<double>(
-                                    begin: 0.985,
-                                    end: 1,
-                                  ).animate(curved),
-                                  child: child,
-                                ),
-                              ),
-                            );
-                          },
-                          child: KeyedSubtree(
-                            key: ValueKey<int>(_step),
-                            child: Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                horizontal,
-                                top,
-                                horizontal,
-                                bottom,
-                              ),
-                              child: availableHeight < 520
-                                  // Extremely short viewports (e.g. split-screen
-                                  // or a landscape phone) keep a scroll fallback.
-                                  ? SingleChildScrollView(
-                                      child: Center(
-                                        child: ConstrainedBox(
-                                          constraints: const BoxConstraints(
-                                            maxWidth: 1120,
-                                          ),
-                                          child: _buildStep(settings),
-                                        ),
-                                      ),
-                                    )
-                                  // Normal viewports fit the step to the
-                                  // available height instead of scrolling.
-                                  : Align(
-                                      alignment: Alignment.topCenter,
-                                      child: FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        alignment: Alignment.topCenter,
-                                        child: SizedBox(
-                                          width: contentWidth,
-                                          child: _buildStep(settings),
-                                        ),
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        );
-                      },
+                    child: OnboardingStepViewport(
+                      stage: _stage,
+                      child: _buildStep(settings),
                     ),
                   ),
                 ],
@@ -407,8 +329,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Widget _buildStep(AppSettings settings) {
-    switch (_step) {
-      case 0:
+    switch (_stage) {
+      case OnboardingStage.language:
         return LanguageStep(
           nativeCode: _nativeCode,
           learningCode: _learningCode,
@@ -416,13 +338,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
           onLearningSelected: _selectLearning,
           onContinue: _continueLanguage,
         );
-      case 1:
+      case OnboardingStage.world:
         return WorldStep(
           selectedWorld: _world,
           onSelected: _selectWorld,
           onContinue: _continueWorld,
         );
-      case 2:
+      case OnboardingStage.hero:
         return HeroStep(
           world: _world ?? settings.worldMode,
           nameController: _nameController,
@@ -434,15 +356,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
           onCharacterSelected: _selectCharacter,
           onContinue: _continueHero,
         );
-      case 3:
+      case OnboardingStage.placement:
         return PlacementStep(
           currentLevel: settings.userCefrLevel,
           placementDone: settings.hasCompletedPlacement,
           onStartExam: _startPlacementExam,
           onSkip: _skipPlacement,
-          onContinue: () => _goToStep(4),
+          onContinue: () => _goToStage(OnboardingStage.account),
         );
-      default:
+      case OnboardingStage.account:
         return AccountStep(
           onCreateAccount: () => _openAuth(AuthMode.signUp),
           onSignIn: () => _openAuth(AuthMode.signIn),

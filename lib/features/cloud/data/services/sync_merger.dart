@@ -1,5 +1,7 @@
 import 'package:lexicon_realms/features/cloud/domain/entities/cloud_models.dart';
+import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/srs/data/models/review_card_model.dart';
 import 'package:lexicon_realms/features/srs/domain/entities/review_card.dart';
 
@@ -60,7 +62,7 @@ final class SyncMerger {
     }
 
     final merged = base.copyWith(
-      name: base.name == 'Explorer' ? other.name : base.name,
+      name: base.name == PlayerProfile.defaultName ? other.name : base.name,
       totalCorrectAnswers: _max(a.totalCorrectAnswers, b.totalCorrectAnswers),
       totalWrongAnswers: _max(a.totalWrongAnswers, b.totalWrongAnswers),
       totalStagesCompleted: _max(a.totalStagesCompleted, b.totalStagesCompleted),
@@ -253,10 +255,10 @@ final class SyncMerger {
       remoteSelected || remotePlaced,
     );
     final onboarded = localOnboarded || remoteOnboarded;
-    int step(Map<String, dynamic> map) =>
-        map['onboardingStep'] is num
-            ? (map['onboardingStep'] as num).toInt().clamp(0, 5)
-            : 0;
+    int step(Map<String, dynamic> map) {
+      final value = map['onboardingStep'];
+      return OnboardingStage.normalizeSavedStep(value is num ? value : null);
+    }
     String? optionalText(Map<String, dynamic> map, String key) =>
         map[key] is String ? map[key] as String : null;
     final localStep = step(local);
@@ -275,7 +277,7 @@ final class SyncMerger {
       'userCefrLevel': level,
       'hasCompletedOnboarding': onboarded,
       'onboardingStep': onboarded
-          ? 5
+          ? OnboardingStage.completedStep
           : (localStep > remoteStep ? localStep : remoteStep),
       'nativeLanguageCode': optionalText(preferences, 'nativeLanguageCode'),
       'learningLanguageCode': optionalText(preferences, 'learningLanguageCode'),

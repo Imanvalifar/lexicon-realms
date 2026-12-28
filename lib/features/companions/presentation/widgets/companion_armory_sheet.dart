@@ -13,9 +13,10 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../catalog/hero_visual_catalog.dart';
+import 'armory/armory_gear_card.dart';
+import 'armory/armory_hero_card.dart';
+import 'armory/armory_tag.dart';
 import 'companion_figure.dart';
-import 'hero_part_views.dart';
 
 enum ArmoryTab { heroes, weapons, outfits, headgear, offhand, cloaks }
 
@@ -81,22 +82,23 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
     ArmoryTab.cloaks => 'Cloaks',
   };
 
-  String _tabIcon(ArmoryTab tab, WorldPalette palette) =>
-      palette.mode.isChildren ? GameArt.of(context).icon(switch (tab) {
-        ArmoryTab.heroes => 'heart',
-        ArmoryTab.weapons => 'star',
-        ArmoryTab.outfits => 'cape',
-        ArmoryTab.headgear => 'crown',
-        ArmoryTab.offhand => 'chest',
-        ArmoryTab.cloaks => 'gem',
-      }) : switch (tab) {
-    ArmoryTab.heroes => GameArt.of(context).icon('helmet'),
-    ArmoryTab.weapons => GameArt.of(context).icon('sword'),
-    ArmoryTab.outfits => GameArt.of(context).icon('armor'),
-    ArmoryTab.headgear => GameArt.of(context).icon('crown'),
-    ArmoryTab.offhand => GameArt.of(context).icon('shield'),
-    ArmoryTab.cloaks => GameArt.of(context).icon('cape'),
-  };
+  String _tabIcon(ArmoryTab tab, WorldPalette palette) {
+    final icon = switch ((palette.mode.isChildren, tab)) {
+      (true, ArmoryTab.heroes) => GameIcon.heart,
+      (true, ArmoryTab.weapons) => GameIcon.star,
+      (true, ArmoryTab.outfits) => GameIcon.cape,
+      (true, ArmoryTab.headgear) => GameIcon.crown,
+      (true, ArmoryTab.offhand) => GameIcon.chest,
+      (true, ArmoryTab.cloaks) => GameIcon.gem,
+      (false, ArmoryTab.heroes) => GameIcon.helmet,
+      (false, ArmoryTab.weapons) => GameIcon.sword,
+      (false, ArmoryTab.outfits) => GameIcon.armor,
+      (false, ArmoryTab.headgear) => GameIcon.crown,
+      (false, ArmoryTab.offhand) => GameIcon.shield,
+      (false, ArmoryTab.cloaks) => GameIcon.cape,
+    };
+    return GameArt.of(context).icon(icon);
+  }
 
   CompanionItemSlot? _slotForTab(ArmoryTab tab) => switch (tab) {
     ArmoryTab.heroes => null,
@@ -163,7 +165,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                 Row(
                   children: [
                     SvgAsset(
-                      GameArt.of(context).icon('chest'),
+                      GameArt.of(context).icon(GameIcon.chest),
                       width: 28,
                       height: 28,
                     ),
@@ -272,7 +274,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                                 spacing: 6,
                                 runSpacing: 4,
                                 children: [
-                                  _Tag(
+                                  ArmoryTag(
                                     text:
                                         'Lv.$previewLevel · ${CompanionSpec.tierTitle(previewLevel, palette.mode)}',
                                     color: previewSpec.primaryColor,
@@ -280,7 +282,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                                         ? Colors.white
                                         : palette.textPrimary,
                                   ),
-                                  _Tag(
+                                  ArmoryTag(
                                     text:
                                         '+${profile.totalXpBonusPercent(palette.mode)}% XP',
                                     color: palette.accent,
@@ -425,7 +427,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                       );
                       final selectedForPreview = previewId == c.id;
                       final canBuy = profile.coins >= c.unlockCostCoins;
-                      return _HeroCard(
+                      return ArmoryHeroCard(
                         spec: c,
                         isActive: isActive,
                         isUnlocked: unlocked,
@@ -538,7 +540,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                               );
                               final equippedNow = currentValue == item.id;
                               final canAfford = profile.coins >= item.costCoins;
-                              return _GearCard(
+                              return ArmoryGearCard(
                                 item: item,
                                 palette: palette,
                                 isOwned: owned,
@@ -597,7 +599,7 @@ class _CoinBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgAsset(GameArt.of(context).icon('coin'), width: 20, height: 20),
+          SvgAsset(GameArt.of(context).icon(GameIcon.coin), width: 20, height: 20),
           const SizedBox(width: 5),
           Text(
             '$coins',
@@ -609,39 +611,6 @@ class _CoinBadge extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Tag extends StatelessWidget {
-  const _Tag({
-    required this.text,
-    required this.color,
-    required this.textColor,
-  });
-
-  final String text;
-  final Color color;
-  final Color textColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.22),
-        borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: 10.5,
-          fontWeight: FontWeight.w900,
-          color: textColor,
-        ),
       ),
     );
   }
@@ -815,322 +784,6 @@ class _SlotResetChip extends StatelessWidget {
         color: selected ? palette.primary : palette.borderSubtle,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-    );
-  }
-}
-
-class _GearCard extends StatelessWidget {
-  const _GearCard({
-    required this.item,
-    required this.palette,
-    required this.isOwned,
-    required this.isEquipped,
-    required this.canAfford,
-    required this.activeCompanionId,
-    required this.companionLevel,
-    required this.onTap,
-  });
-
-  final CompanionShopItem item;
-  final WorldPalette palette;
-  final bool isOwned;
-  final bool isEquipped;
-  final bool canAfford;
-  final String activeCompanionId;
-  final int companionLevel;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final svgPath = HeroVisualCatalog.itemAssetPath(item.id);
-    final showsOnHero =
-        item.slot == CompanionItemSlot.outfit ||
-        item.slot == CompanionItemSlot.headgear ||
-        svgPath == null;
-
-    return Material(
-      color: palette.bgElevated,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: isOwned || canAfford ? onTap : null,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            gradient: LinearGradient(
-              colors: [
-                item.primaryColor.withValues(alpha: isEquipped ? 0.22 : 0.10),
-                palette.bgElevated,
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-            border: Border.all(
-              color: isEquipped
-                  ? item.primaryColor
-                  : item.primaryColor.withValues(alpha: 0.22),
-              width: isEquipped ? 2.2 : 1,
-            ),
-          ),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: showsOnHero
-                        ? CompanionFigure(
-                            companionId: activeCompanionId,
-                            level: companionLevel,
-                            equippedItems: {item.slot.storageKey: item.id},
-                            size: 118,
-                            animate: false,
-                          )
-                        : HeroGearIcon(
-                            itemId: item.id,
-                            size: 104,
-                            width: 118,
-                            height: 102,
-                          ),
-                  ),
-                ),
-              ),
-              Text(
-                item.name,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  height: 1.15,
-                  color: palette.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                item.bonusLabel.replaceAll(' • ', ' · '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w900,
-                  color: item.accentColor == const Color(0xFF450A0A)
-                      ? palette.gold
-                      : (palette.isDark
-                            ? item.primaryColor
-                            : Color.lerp(
-                                item.primaryColor,
-                                Colors.black,
-                                0.25,
-                              )),
-                ),
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                height: 34,
-                child: FilledButton(
-                  onPressed: (isOwned || canAfford) ? onTap : null,
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    backgroundColor: isEquipped
-                        ? palette.success
-                        : isOwned
-                        ? item.primaryColor
-                        : palette.gold,
-                    disabledBackgroundColor: palette.textMuted.withValues(
-                      alpha: 0.2,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                  ),
-                  child: isEquipped
-                      ? const Text(
-                          'Equipped',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        )
-                      : isOwned
-                      ? const Text(
-                          'Equip',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        )
-                      : Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.monetization_on_rounded,
-                              size: 14,
-                              color: Color(0xFF451A03),
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${item.costCoins}',
-                              style: const TextStyle(
-                                fontFamily: 'Fredoka',
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF451A03),
-                              ),
-                            ),
-                          ],
-                        ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({
-    required this.spec,
-    required this.isActive,
-    required this.isUnlocked,
-    required this.isPreviewing,
-    required this.previewingBorder,
-    required this.palette,
-    required this.level,
-    required this.equipped,
-    required this.canBuy,
-    required this.onPreview,
-    required this.onAction,
-  });
-
-  final CompanionSpec spec;
-  final bool isActive;
-  final bool isUnlocked;
-  final bool isPreviewing;
-  final Color previewingBorder;
-  final WorldPalette palette;
-  final int level;
-  final Map<String, String> equipped;
-  final bool canBuy;
-  final VoidCallback onPreview;
-  final VoidCallback onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: palette.bgElevated,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: onPreview,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isActive
-                  ? const Color(0xFFFDE047)
-                  : isPreviewing
-                  ? previewingBorder
-                  : spec.primaryColor.withValues(alpha: 0.22),
-              width: isActive || isPreviewing ? 2.2 : 1,
-            ),
-          ),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: CompanionFigure(
-                      companionId: spec.id,
-                      level: level,
-                      equippedItems: equipped,
-                      size: 118,
-                      animate: false,
-                    ),
-                  ),
-                ),
-              ),
-              Text(
-                spec.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: palette.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                '+${spec.baseXpBonusPercent}% XP · +${spec.baseCoinBonusPercent}% Coins',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: palette.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 7),
-              SizedBox(
-                width: double.infinity,
-                height: 34,
-                child: FilledButton(
-                  onPressed: isActive
-                      ? null
-                      : isUnlocked || canBuy
-                      ? onAction
-                      : null,
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    backgroundColor: isActive
-                        ? palette.success
-                        : isUnlocked
-                        ? spec.primaryColor
-                        : palette.gold,
-                    disabledBackgroundColor: isActive
-                        ? palette.success
-                        : palette.textMuted.withValues(alpha: 0.2),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                  ),
-                  child: Text(
-                    isActive
-                        ? 'Active'
-                        : isUnlocked
-                        ? 'Select'
-                        : '${spec.unlockCostCoins} coins',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: isActive || isUnlocked
-                          ? Colors.white
-                          : canBuy
-                          ? const Color(0xFF451A03)
-                          : Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

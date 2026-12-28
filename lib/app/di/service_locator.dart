@@ -54,6 +54,7 @@ import 'package:lexicon_realms/features/srs/domain/services/sm2_scheduler.dart';
 import 'package:lexicon_realms/features/srs/domain/usecases/srs_use_cases.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/features/story_reader/data/datasources/local_story_data_source.dart';
+import 'package:lexicon_realms/features/story_reader/data/datasources/story_lemma_data_source.dart';
 import 'package:lexicon_realms/features/story_reader/data/repositories/story_repository_impl.dart';
 import 'package:lexicon_realms/features/story_reader/data/services/story_knowledge_store.dart';
 import 'package:lexicon_realms/features/story_reader/data/services/story_word_lookup.dart';
@@ -61,6 +62,7 @@ import 'package:lexicon_realms/features/story_reader/domain/repositories/story_r
 import 'package:lexicon_realms/features/story_reader/domain/services/story_lemma_resolver.dart';
 import 'package:lexicon_realms/features/story_reader/presentation/cubit/story_reader_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:lexicon_realms/features/vocabulary/data/database/dataset_meta_keys.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/remote_vocabulary_data_source.dart';
 import 'package:lexicon_realms/features/vocabulary/data/repositories/player_progress_repository_impl.dart';
@@ -70,6 +72,7 @@ import 'package:lexicon_realms/features/vocabulary/data/services/vocabulary_sync
 import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/services/game_question_generator.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/services/vocabulary_question_source.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/services/vocabulary_sync.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,18 +84,53 @@ final GetIt sl = GetIt.instance;
 /// [databaseOverride] lets widget/unit tests inject an in-memory database and
 /// skip the bundled-seed extraction + background sync.
 Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
-  // 1. Core infrastructure
-  final sharedPreferences = await SharedPreferences.getInstance();
+  _registerCore(await SharedPreferences.getInstance());
+  final database = databaseOverride == null
+      ? await openPlatformDatabase()
+      : PlatformDatabaseHandle(database: databaseOverride);
+  _registerVocabulary(database);
+  _registerCurriculum();
+  _registerSrs();
+  _registerProgression();
+  _registerSettings();
+  _registerGameSessions();
+
+  final loadStoryLemmaResolver = _createStoryLemmaResolverLoader();
+  _registerStoryReader(loadStoryLemmaResolver);
+  _registerBilling();
+  _registerCloud();
+  _registerBooks(loadStoryLemmaResolver);
+}
+
+Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {
+  Future<StoryLemmaResolver>? storyLemmaFuture;
+  String? storyLemmaVersion;
+  Future<StoryLemmaResolver> loadStoryLemmaResolver() async {
+    final db = sl<AppDatabase>();
+    final version =
+        await db.readAppMeta(DatasetMetaKeys.localVersion) ?? 'default';
+    if (storyLemmaFuture == null || storyLemmaVersion != version) {
+      storyLemmaVersion = version;
+      storyLemmaFuture = StoryLemmaDataSource.load(db)
+          .then(StoryLemmaResolver.new);
+    }
+    return storyLemmaFuture!;
+  }
+
+  return loadStoryLemmaResolver;
+}
+
+void _registerCore(SharedPreferences sharedPreferences) {
   sl.registerSingleton<StorageService>(
     SharedPreferencesStorageService(sharedPreferences),
   );
   sl.registerLazySingleton<AudioService>(() => AudioplayersAudioService());
   sl.registerLazySingleton<SpeechService>(() => FlutterTtsSpeechService());
+}
 
-  // 2. Vocabulary database (offline-first)
-  final opened = databaseOverride == null ? await openPlatformDatabase() : null;
-  final databaseFile = opened?.databaseFile;
-  sl.registerSingleton<AppDatabase>(databaseOverride ?? opened!.database);
+void _registerVocabulary(PlatformDatabaseHandle handle) {
+  final databaseFile = handle.databaseFile;
+  sl.registerSingleton<AppDatabase>(handle.database);
   sl.registerLazySingleton<LocalVocabularyDataSource>(
     () => LocalVocabularyDataSource(sl()),
   );
@@ -119,7 +157,7 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
     );
   }
   if (databaseFile != null) {
-    sl.registerLazySingleton<VocabularySyncService>(
+    sl.registerLazySingleton<VocabularySync>(
       () => VocabularySyncService(
         db: sl(),
         local: sl(),
@@ -128,8 +166,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
       ),
     );
   }
+}
 
-  // 3. Curriculum (data -> domain -> presentation)
+void _registerCurriculum() {
   sl.registerLazySingleton<CurriculumLocalDataSource>(
     () => CurriculumLocalDataSourceImpl(),
   );
@@ -140,8 +179,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
     () => LoadCurriculumUseCase(sl()),
   );
   sl.registerFactory<CurriculumCubit>(() => CurriculumCubit(sl()));
+}
 
-  // 4. SRS / Spaced Repetition
+void _registerSrs() {
   sl.registerLazySingleton<SrsRepository>(() => SrsRepositoryImpl(sl()));
   sl.registerLazySingleton<ReviewScheduler>(() => const Sm2ReviewScheduler());
   sl.registerLazySingleton<ReviewBatchUseCase>(
@@ -151,8 +191,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerFactory<SrsCubit>(
     () => SrsCubit(repository: sl(), reviewBatch: sl()),
   );
+}
 
-  // 5. Progression
+void _registerProgression() {
   sl.registerLazySingleton<ProgressionRepository>(
     () => ProgressionRepositoryImpl(sl()),
   );
@@ -163,13 +204,15 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerFactory<ProgressionBloc>(
     () => ProgressionBloc(repository: sl(), domainService: sl()),
   );
+}
 
-  // 6. Settings
+void _registerSettings() {
   sl.registerLazySingleton<SettingsCubit>(
     () => SettingsCubit(storage: sl(), audioService: sl(), speechService: sl()),
   );
+}
 
-  // 7. Game session domain services & factory params
+void _registerGameSessions() {
   sl.registerLazySingleton<ChallengeFactory>(() => ChallengeFactory());
   sl.registerLazySingleton<DifficultyStrategy>(
     () => const FlowDifficultyStrategy(),
@@ -193,24 +236,14 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
       l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
     ),
   );
+}
 
-  // 8. Interactive Story Reader (offline-first, lemma-linked knowledge)
+void _registerStoryReader(
+  Future<StoryLemmaResolver> Function() loadStoryLemmaResolver,
+) {
   sl.registerLazySingleton<LocalStoryDataSource>(
     () => LocalStoryDataSource(sl<AppDatabase>()),
   );
-  Future<StoryLemmaResolver>? storyLemmaFuture;
-  String? storyLemmaVersion;
-  Future<StoryLemmaResolver> loadStoryLemmaResolver() async {
-    final db = sl<AppDatabase>();
-    final version = await db.readAppMeta('local_dataset_version') ?? 'default';
-    if (storyLemmaFuture == null || storyLemmaVersion != version) {
-      storyLemmaVersion = version;
-      storyLemmaFuture = StoryLemmaSnapshot.load(db)
-          .then(StoryLemmaResolver.new);
-    }
-    return storyLemmaFuture!;
-  }
-
   sl.registerLazySingleton<StoryKnowledgeStore>(
     () => StoryKnowledgeStore(
       local: sl(),
@@ -233,8 +266,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerFactory<StoryReaderCubit>(
     () => StoryReaderCubit(repository: sl(), knowledge: sl(), speech: sl()),
   );
+}
 
-  // 9. Billing (provider-agnostic contract; CafeBazaar + redeem codes)
+void _registerBilling() {
   sl.registerLazySingleton<BillingPlatformDataSource>(
     () => CafeBazaarMethodChannelDataSource(),
   );
@@ -247,9 +281,7 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerLazySingleton<RedeemCodeCodec>(
     () => HmacRedeemCodeCodec(BillingConfig.redeemCodeKey),
   );
-  sl.registerLazySingleton<EntitlementStore>(
-    () => EntitlementStore(sl()),
-  );
+  sl.registerLazySingleton<EntitlementStore>(() => EntitlementStore(sl()));
   sl.registerLazySingleton<BillingRepository>(
     () => BillingRepositoryImpl(
       platform: sl(),
@@ -260,8 +292,9 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
     ),
   );
   sl.registerLazySingleton<BillingCubit>(() => BillingCubit(repository: sl()));
+}
 
-  // 10. Cloud account & sync (Arianet BaaS, optional)
+void _registerCloud() {
   sl.registerLazySingleton<ArianetApiClient>(() => ArianetApiClient());
   sl.registerLazySingleton<TokenStore>(() => SecureTokenStore());
   sl.registerLazySingleton<SyncStateStore>(() => SyncStateStore(sl()));
@@ -285,8 +318,11 @@ Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
   sl.registerLazySingleton<CloudCubit>(
     () => CloudCubit(auth: sl(), sync: sl(), loginNotifier: sl()),
   );
+}
 
-  // 11. Real Books & Audiobooks (LibriVox + Gutenberg via Gutendex/OPDS)
+void _registerBooks(
+  Future<StoryLemmaResolver> Function() loadStoryLemmaResolver,
+) {
   sl.registerLazySingleton<BookLocalDataSource>(
     () => BookLocalDataSource(sl<AppDatabase>()),
   );
