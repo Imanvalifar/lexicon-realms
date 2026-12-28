@@ -36,11 +36,12 @@ class WorldStep extends StatelessWidget {
           subtitle: l10n.onboardingWorldSubtitle,
           icon: Icons.castle_rounded,
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 860;
+            final compact = constraints.maxWidth < 700;
             final adult = _WorldCard(
+              compact: compact,
               key: const ValueKey('onboarding-world-adult'),
               mode: WorldMode.adult,
               title: l10n.onboardingWorldAdultTitle,
@@ -70,6 +71,7 @@ class WorldStep extends StatelessWidget {
             );
             final child = _WorldCard(
               key: const ValueKey('onboarding-world-children'),
+              compact: compact,
               mode: WorldMode.children,
               title: l10n.onboardingWorldChildTitle,
               tag: l10n.onboardingWorldChildTag,
@@ -96,34 +98,45 @@ class WorldStep extends StatelessWidget {
               selected: selectedWorld == WorldMode.children,
               onTap: () => onSelected(WorldMode.children),
             );
-            if (wide) {
-              return IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: adult),
-                    const SizedBox(width: 18),
-                    Expanded(child: child),
-                  ],
-                ),
-              );
-            }
-            return Column(children: [adult, const SizedBox(height: 16), child]);
+            // Both worlds always sit side by side. Compact cards keep the
+            // full description while trimming secondary decoration.
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: adult),
+                  SizedBox(width: compact ? 10 : 18),
+                  Expanded(child: child),
+                ],
+              ),
+            );
           },
         ),
-        const SizedBox(height: 10),
-        OnboardingHint(
-          text: l10n.onboardingWorldSwitchLater,
-          icon: Icons.swap_horiz_rounded,
-          color: palette.textMuted,
-        ),
-        const SizedBox(height: 14),
-        OnboardingContinueBar(
-          ready: selectedWorld != null,
-          hint: l10n.onboardingSelectWorldHint,
-          label: l10n.onboardingContinue,
-          buttonKey: const ValueKey('onboarding-continue'),
-          onPressed: selectedWorld != null ? onContinue : null,
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 700;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!compact) ...[
+                  const SizedBox(height: 10),
+                  OnboardingHint(
+                    text: l10n.onboardingWorldSwitchLater,
+                    icon: Icons.swap_horiz_rounded,
+                    color: palette.textMuted,
+                  ),
+                ],
+                SizedBox(height: compact ? 8 : 14),
+                OnboardingContinueBar(
+                  ready: selectedWorld != null,
+                  hint: l10n.onboardingSelectWorldHint,
+                  label: l10n.onboardingContinue,
+                  buttonKey: const ValueKey('onboarding-continue'),
+                  onPressed: selectedWorld != null ? onContinue : null,
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
@@ -133,6 +146,7 @@ class WorldStep extends StatelessWidget {
 class _WorldCard extends StatelessWidget {
   const _WorldCard({
     super.key,
+    required this.compact,
     required this.mode,
     required this.title,
     required this.tag,
@@ -148,6 +162,7 @@ class _WorldCard extends StatelessWidget {
     required this.onTap,
   });
 
+  final bool compact;
   final WorldMode mode;
   final String title;
   final String tag;
@@ -165,7 +180,7 @@ class _WorldCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final radius = BorderRadius.circular(28);
+    final radius = BorderRadius.circular(compact ? 20 : 28);
 
     return Semantics(
       button: true,
@@ -185,16 +200,18 @@ class _WorldCard extends StatelessWidget {
               color: selected
                   ? accent
                   : accent.withValues(alpha: mode.isChildren ? 0.5 : 0.4),
-              width: selected ? 3 : 1.5,
+              width: selected ? (compact ? 2.2 : 3) : (compact ? 1.2 : 1.5),
             ),
             boxShadow: [
               BoxShadow(
                 color: selected
                     ? accent.withValues(alpha: 0.38)
                     : const Color(0xFF020617).withValues(alpha: 0.26),
-                blurRadius: selected ? 28 : 18,
-                offset: const Offset(0, 12),
-                spreadRadius: selected ? 1 : -2,
+                blurRadius: compact
+                    ? (selected ? 14 : 9)
+                    : (selected ? 28 : 18),
+                offset: Offset(0, compact ? 6 : 12),
+                spreadRadius: selected ? (compact ? 0 : 1) : -2,
               ),
               if (!kIsWeb && selected)
                 BoxShadow(
@@ -214,11 +231,11 @@ class _WorldCard extends StatelessWidget {
                 children: [
                   // Soft decorative glow behind the character.
                   PositionedDirectional(
-                    top: -70,
-                    end: -50,
+                    top: compact ? -36 : -70,
+                    end: compact ? -28 : -50,
                     child: Container(
-                      width: 210,
-                      height: 210,
+                      width: compact ? 120 : 210,
+                      height: compact ? 120 : 210,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
@@ -231,7 +248,9 @@ class _WorldCard extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 16, 22, 18),
+                    padding: compact
+                        ? const EdgeInsets.fromLTRB(9, 9, 9, 10)
+                        : const EdgeInsets.fromLTRB(22, 16, 22, 18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -239,9 +258,9 @@ class _WorldCard extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 11,
-                                  vertical: 6,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: compact ? 6 : 11,
+                                  vertical: compact ? 3 : 6,
                                 ),
                                 decoration: BoxDecoration(
                                   color: accent.withValues(alpha: 0.18),
@@ -256,14 +275,15 @@ class _WorldCard extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Nunito',
-                                    fontSize: 11.5,
+                                    fontSize: compact ? 8.8 : 11.5,
                                     fontWeight: FontWeight.w900,
+                                    height: 1.1,
                                     color: accent,
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            SizedBox(width: compact ? 4 : 8),
                             AnimatedSwitcher(
                               duration: const Duration(milliseconds: 240),
                               transitionBuilder: (child, animation) =>
@@ -275,20 +295,37 @@ class _WorldCard extends StatelessWidget {
                                     ),
                                   ),
                               child: selected
-                                  ? OnboardingTag(
-                                      key: const ValueKey('selected'),
-                                      label: l10n.onboardingWorldSelected,
-                                      color: accent,
-                                      filled: true,
-                                      icon: Icons.check_rounded,
-                                      textColor: mode.isChildren
-                                          ? Colors.white
-                                          : const Color(0xFF1E1B4B),
-                                    )
+                                  ? (compact
+                                        ? Container(
+                                            key: const ValueKey('selected'),
+                                            width: 22,
+                                            height: 22,
+                                            decoration: BoxDecoration(
+                                              color: accent,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(
+                                              Icons.check_rounded,
+                                              size: 14,
+                                              color: mode.isChildren
+                                                  ? Colors.white
+                                                  : const Color(0xFF1E1B4B),
+                                            ),
+                                          )
+                                        : OnboardingTag(
+                                            key: const ValueKey('selected'),
+                                            label: l10n.onboardingWorldSelected,
+                                            color: accent,
+                                            filled: true,
+                                            icon: Icons.check_rounded,
+                                            textColor: mode.isChildren
+                                                ? Colors.white
+                                                : const Color(0xFF1E1B4B),
+                                          ))
                                   : Container(
                                       key: const ValueKey('unselected'),
-                                      width: 24,
-                                      height: 24,
+                                      width: compact ? 20 : 24,
+                                      height: compact ? 20 : 24,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         border: Border.all(
@@ -305,7 +342,7 @@ class _WorldCard extends StatelessWidget {
                           child: CompanionFigure(
                             companionId: companionId,
                             level: 3,
-                            size: 140,
+                            size: compact ? 82 : 140,
                             animate: true,
                             interactive: false,
                           ),
@@ -316,67 +353,74 @@ class _WorldCard extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Fredoka',
-                            fontSize: 26,
+                            fontSize: compact ? 16.5 : 26,
                             fontWeight: FontWeight.w700,
                             height: 1.1,
                             color: textColor,
                           ),
                         ),
-                        const SizedBox(height: 7),
+                        SizedBox(height: compact ? 4 : 7),
                         Text(
                           description,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Nunito',
-                            fontSize: 12.8,
+                            fontSize: compact ? 10.2 : 12.8,
                             fontWeight: FontWeight.w600,
-                            height: 1.42,
+                            height: compact ? 1.38 : 1.42,
                             color: mutedColor,
                           ),
                         ),
-                        const SizedBox(height: 11),
-                        for (final feature in features)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 22,
-                                  height: 22,
-                                  decoration: BoxDecoration(
-                                    color: accent.withValues(alpha: 0.18),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(
-                                    Icons.check_rounded,
-                                    size: 14,
-                                    color: accent,
-                                  ),
-                                ),
-                                const SizedBox(width: 9),
-                                Expanded(
-                                  child: Text(
-                                    feature,
-                                    style: TextStyle(
-                                      fontFamily: 'Nunito',
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w800,
-                                      color: textColor,
+                        if (!compact) ...[
+                          const SizedBox(height: 11),
+                          for (final feature in features)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 22,
+                                    height: 22,
+                                    decoration: BoxDecoration(
+                                      color: accent.withValues(alpha: 0.18),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.check_rounded,
+                                      size: 14,
+                                      color: accent,
                                     ),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 9),
+                                  Expanded(
+                                    child: Text(
+                                      feature,
+                                      style: TextStyle(
+                                        fontFamily: 'Nunito',
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w800,
+                                        color: textColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        const SizedBox(height: 5),
+                        ],
+                        const Spacer(),
+                        SizedBox(height: compact ? 8 : 5),
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 260),
-                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          padding: EdgeInsets.symmetric(
+                            vertical: compact ? 7 : 10,
+                          ),
                           decoration: BoxDecoration(
                             color: selected
                                 ? accent
                                 : accent.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(
+                              compact ? 12 : 16,
+                            ),
                             border: Border.all(
                               color: accent.withValues(alpha: 0.55),
                             ),
@@ -388,14 +432,14 @@ class _WorldCard extends StatelessWidget {
                                 selected
                                     ? Icons.check_circle_rounded
                                     : Icons.touch_app_rounded,
-                                size: 18,
+                                size: compact ? 13 : 18,
                                 color: selected
                                     ? (mode.isChildren
                                           ? Colors.white
                                           : const Color(0xFF1E1B4B))
                                     : accent,
                               ),
-                              const SizedBox(width: 7),
+                              SizedBox(width: compact ? 4 : 7),
                               Flexible(
                                 child: Text(
                                   selected
@@ -405,7 +449,7 @@ class _WorldCard extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: 'Nunito',
-                                    fontSize: 14,
+                                    fontSize: compact ? 10.5 : 14,
                                     fontWeight: FontWeight.w900,
                                     color: selected
                                         ? (mode.isChildren

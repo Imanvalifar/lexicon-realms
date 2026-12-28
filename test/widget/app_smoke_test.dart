@@ -39,17 +39,23 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(OnboardingPage), findsOneWidget);
-      expect(find.text('Choose your languages'), findsOneWidget);
-      expect(find.text('Coming soon'), findsWidgets);
-
-      // Step 1 — Persian as mother tongue flips the whole flow to RTL Persian.
-      await tester.tap(find.byKey(const ValueKey('onboarding-native-fa')));
-      await pumpFrames(5);
       expect(find.text('زبان‌هایت را انتخاب کن'), findsOneWidget);
-      expect(sl<SettingsCubit>().state.localeCode, 'fa');
+      expect(find.text('به‌زودی'), findsWidgets);
 
-      await tester.tap(find.byKey(const ValueKey('onboarding-learning-en')));
-      await pumpFrames(3);
+      // Step 1 — Persian → English is preselected by default, so Continue is
+      // ready immediately and the flow opens in Persian RTL.
+      final defaultSettings = sl<SettingsCubit>().state;
+      expect(defaultSettings.localeCode, 'fa');
+      expect(defaultSettings.nativeLanguageCode, 'fa');
+      expect(defaultSettings.learningLanguageCode, 'en');
+      expect(
+        find.byKey(const ValueKey('onboarding-native-fa')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('onboarding-learning-en')),
+        findsOneWidget,
+      );
       await tester.ensureVisible(
         find.byKey(const ValueKey('onboarding-continue')),
       );

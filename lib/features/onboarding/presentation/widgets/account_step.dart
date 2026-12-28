@@ -45,223 +45,280 @@ class AccountStep extends StatelessWidget {
       ),
     ];
 
-    final actions = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final benefit in benefits)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: benefit.$2.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(13),
-                    border: Border.all(
-                      color: benefit.$2.withValues(alpha: 0.3),
+    Widget buildBenefits({required bool compact}) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final benefit in benefits)
+            Padding(
+              padding: EdgeInsets.only(bottom: compact ? 6 : 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: compact ? 26 : 38,
+                    height: compact ? 26 : 38,
+                    decoration: BoxDecoration(
+                      color: benefit.$2.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(compact ? 9 : 13),
+                      border: Border.all(
+                        color: benefit.$2.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Icon(
+                      benefit.$1,
+                      size: compact ? 14 : 20,
+                      color: benefit.$2,
                     ),
                   ),
-                  child: Icon(benefit.$1, size: 20, color: benefit.$2),
+                  SizedBox(width: compact ? 6 : 11),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          benefit.$3,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: compact ? 11.5 : 14,
+                            fontWeight: FontWeight.w900,
+                            height: 1.15,
+                            color: palette.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: compact ? 0 : 1),
+                        Text(
+                          benefit.$4,
+                          maxLines: compact ? 2 : null,
+                          overflow: compact ? TextOverflow.ellipsis : null,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: compact ? 9.5 : 12.5,
+                            fontWeight: FontWeight.w600,
+                            height: 1.28,
+                            color: palette.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      );
+    }
+
+    Widget buildActions({required bool compact}) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          JuicyButton(
+            key: const ValueKey('onboarding-account-create'),
+            label: l10n.onboardingAccountCreate,
+            icon: Icons.person_add_alt_1_rounded,
+            width: double.infinity,
+            height: compact ? 46 : 56,
+            fontSize: compact ? 13.5 : 19,
+            color: palette.primary,
+            shadowColor: palette.primaryDark,
+            onPressed: onCreateAccount,
+          ),
+          SizedBox(height: compact ? 8 : 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: const ValueKey('onboarding-account-signin'),
+              onPressed: onSignIn,
+              icon: Icon(
+                Icons.login_rounded,
+                size: compact ? 16 : 19,
+                color: palette.textPrimary,
+              ),
+              label: Text(
+                l10n.onboardingAccountSignIn,
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: compact ? 12.5 : 14.5,
+                  fontWeight: FontWeight.w900,
+                  color: palette.textPrimary,
                 ),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        benefit.$3,
+              ),
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.symmetric(
+                  horizontal: compact ? 8 : 14,
+                  vertical: compact ? 10 : 15,
+                ),
+                side: BorderSide(color: palette.borderBright, width: 1.4),
+                backgroundColor: palette.bgElevated.withValues(
+                  alpha: palette.isDark ? 0.5 : 0.7,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(compact ? 14 : 18),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: compact ? 8 : 16),
+          Row(
+            children: [
+              Expanded(child: Divider(color: palette.borderSubtle)),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10),
+                child: Text(
+                  '•',
+                  style: TextStyle(
+                    color: palette.textMuted,
+                    fontSize: compact ? 12 : 16,
+                  ),
+                ),
+              ),
+              Expanded(child: Divider(color: palette.borderSubtle)),
+            ],
+          ),
+          SizedBox(height: compact ? 8 : 14),
+          Material(
+            color: palette.accent.withValues(
+              alpha: palette.isDark ? 0.12 : 0.09,
+            ),
+            borderRadius: BorderRadius.circular(compact ? 14 : 18),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: const ValueKey('onboarding-account-skip'),
+              onTap: onSkip,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: compact ? 8 : 14,
+                  vertical: compact ? 10 : 15,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(compact ? 14 : 18),
+                  border: Border.all(
+                    color: palette.accent.withValues(alpha: 0.38),
+                    width: 1.4,
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.explore_rounded,
+                      size: compact ? 15 : 19,
+                      color: palette.accent,
+                    ),
+                    SizedBox(width: compact ? 5 : 8),
+                    Flexible(
+                      child: Text(
+                        l10n.onboardingAccountSkip,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Nunito',
-                          fontSize: 14,
+                          fontSize: compact ? 12 : 14.5,
                           fontWeight: FontWeight.w900,
                           color: palette.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 1),
-                      Text(
-                        benefit.$4,
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          height: 1.35,
-                          color: palette.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        const SizedBox(height: 6),
-        JuicyButton(
-          key: const ValueKey('onboarding-account-create'),
-          label: l10n.onboardingAccountCreate,
-          icon: Icons.person_add_alt_1_rounded,
-          width: double.infinity,
-          height: 56,
-          color: palette.primary,
-          shadowColor: palette.primaryDark,
-          onPressed: onCreateAccount,
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            key: const ValueKey('onboarding-account-signin'),
-            onPressed: onSignIn,
-            icon: Icon(
-              Icons.login_rounded,
-              size: 19,
-              color: palette.textPrimary,
-            ),
-            label: Text(
-              l10n.onboardingAccountSignIn,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 14.5,
-                fontWeight: FontWeight.w900,
-                color: palette.textPrimary,
-              ),
-            ),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
-              side: BorderSide(color: palette.borderBright, width: 1.4),
-              backgroundColor: palette.bgElevated.withValues(
-                alpha: palette.isDark ? 0.5 : 0.7,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(child: Divider(color: palette.borderSubtle)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Text(
-                '•',
-                style: TextStyle(color: palette.textMuted, fontSize: 16),
-              ),
-            ),
-            Expanded(child: Divider(color: palette.borderSubtle)),
-          ],
-        ),
-        const SizedBox(height: 14),
-        Material(
-          color: palette.accent.withValues(alpha: palette.isDark ? 0.12 : 0.09),
-          borderRadius: BorderRadius.circular(18),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            key: const ValueKey('onboarding-account-skip'),
-            onTap: onSkip,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: palette.accent.withValues(alpha: 0.38),
-                  width: 1.4,
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.explore_rounded, size: 19, color: palette.accent),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      l10n.onboardingAccountSkip,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w900,
-                        color: palette.textPrimary,
-                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    onboardingForwardIcon(context),
-                    size: 18,
-                    color: palette.accent,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        OnboardingHint(
-          text: l10n.onboardingAccountGuestNote,
-          icon: Icons.lock_open_rounded,
-          color: palette.textMuted,
-        ),
-      ],
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        OnboardingStepIntro(
-          eyebrow: l10n.onboardingAccountEyebrow,
-          title: l10n.onboardingAccountTitle,
-          subtitle: l10n.onboardingAccountSubtitle,
-          icon: Icons.cloud_done_rounded,
-        ),
-        const SizedBox(height: 22),
-        OnboardingPanel(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
-          borderColor: palette.primary.withValues(alpha: 0.32),
-          gradient: LinearGradient(
-            colors: [
-              palette.primary.withValues(alpha: palette.isDark ? 0.22 : 0.12),
-              palette.cardSurface.withValues(
-                alpha: palette.isDark ? 0.82 : 0.94,
-              ),
-              palette.accent.withValues(alpha: palette.isDark ? 0.14 : 0.08),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = constraints.maxWidth >= 760;
-              if (wide) {
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(
-                      width: 270,
-                      child: Center(child: _CloudEmblem(size: 230)),
+                    SizedBox(width: compact ? 5 : 8),
+                    Icon(
+                      onboardingForwardIcon(context),
+                      size: compact ? 15 : 18,
+                      color: palette.accent,
                     ),
-                    const SizedBox(width: 24),
-                    Expanded(child: actions),
                   ],
-                );
-              }
-              return Column(
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: compact ? 6 : 12),
+          OnboardingHint(
+            text: l10n.onboardingAccountGuestNote,
+            icon: Icons.lock_open_rounded,
+            color: palette.textMuted,
+            fontSize: compact ? 10 : 12.5,
+          ),
+        ],
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 700;
+        final content = compact
+            ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // A smaller emblem on phones keeps the guest/skip action
-                  // visible without scrolling.
-                  const Center(child: _CloudEmblem(size: 150)),
-                  const SizedBox(height: 10),
-                  actions,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const _CloudEmblem(size: 104),
+                      const SizedBox(width: 10),
+                      Expanded(child: buildBenefits(compact: true)),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  buildActions(compact: true),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(
+                    width: 270,
+                    child: Center(child: _CloudEmblem(size: 230)),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buildBenefits(compact: false),
+                        const SizedBox(height: 6),
+                        buildActions(compact: false),
+                      ],
+                    ),
+                  ),
                 ],
               );
-            },
-          ),
-        ),
-      ],
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnboardingStepIntro(
+              eyebrow: l10n.onboardingAccountEyebrow,
+              title: l10n.onboardingAccountTitle,
+              subtitle: l10n.onboardingAccountSubtitle,
+              icon: Icons.cloud_done_rounded,
+            ),
+            SizedBox(height: compact ? 8 : 22),
+            OnboardingPanel(
+              padding: compact
+                  ? const EdgeInsets.fromLTRB(10, 10, 10, 10)
+                  : const EdgeInsets.fromLTRB(20, 20, 20, 22),
+              radius: compact ? 20 : 26,
+              borderColor: palette.primary.withValues(alpha: 0.32),
+              gradient: LinearGradient(
+                colors: [
+                  palette.primary.withValues(
+                    alpha: palette.isDark ? 0.22 : 0.12,
+                  ),
+                  palette.cardSurface.withValues(
+                    alpha: palette.isDark ? 0.82 : 0.94,
+                  ),
+                  palette.accent.withValues(
+                    alpha: palette.isDark ? 0.14 : 0.08,
+                  ),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              child: content,
+            ),
+          ],
+        );
+      },
     );
   }
 }

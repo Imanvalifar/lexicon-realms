@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -75,8 +76,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final settings = context.read<SettingsCubit>().state;
     final profile = context.read<ProgressionBloc>().state.profile;
     _step = settings.onboardingStep.clamp(0, 4);
-    _nativeCode = settings.nativeLanguageCode;
-    _learningCode = settings.learningLanguageCode;
+    // Default to Persian → English when a save predates the language step.
+    _nativeCode = settings.nativeLanguageCode ?? 'fa';
+    _learningCode = settings.learningLanguageCode ?? 'en';
     // The world is only pre-selected when the player is already past step 2;
     // arriving at the world step should still require an explicit choice.
     _world = _step >= 2 ? settings.worldMode : null;
@@ -154,6 +156,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void _continueLanguage() {
     if (_nativeCode != 'fa' || _learningCode != 'en') return;
     _sfx(SoundEffect.tap);
+    final settings = context.read<SettingsCubit>();
+    // Persist the default path on first launch so later steps and restarts
+    // know which languages were chosen.
+    if (settings.state.nativeLanguageCode != 'fa' ||
+        settings.state.localeCode != 'fa') {
+      unawaited(settings.selectNativeLanguage('fa'));
+    }
+    if (settings.state.learningLanguageCode != 'en') {
+      unawaited(settings.selectLearningLanguage('en'));
+    }
     _goToStep(1);
   }
 
@@ -266,7 +278,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     final settings = context.watch<SettingsCubit>().state;
-    final compact = MediaQuery.sizeOf(context).width < 640;
 
     return PopScope(
       canPop: _step == 0,
@@ -275,6 +286,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
       },
       child: Scaffold(
         backgroundColor: palette.bgDeep,
+        // Keep the fitted layout stable while the phone keyboard is open; the
+        // name field stays above the keyboard in the two-column hero step.
+        resizeToAvoidBottomInset: false,
         body: Stack(
           children: [
             const Positioned.fill(child: OnboardingBackdrop()),
@@ -286,67 +300,101 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     onBack: _step > 0 ? _handleBack : null,
                   ),
                   Expanded(
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 420),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      layoutBuilder: (currentChild, previousChildren) {
-                        return Stack(
-                          alignment: Alignment.topCenter,
-                          children: [...previousChildren, ?currentChild],
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final compact = constraints.maxWidth < 640;
+                        final horizontal = compact ? 12.0 : 32.0;
+                        final top = compact ? 10.0 : 24.0;
+                        final bottom = compact ? 14.0 : 36.0;
+                        final contentWidth = math.min(
+                          constraints.maxWidth - horizontal * 2,
+                          1120.0,
                         );
-                      },
-                      transitionBuilder: (child, animation) {
-                        final key = child.key;
-                        final incoming =
-                            key is ValueKey<int> && key.value == _step;
-                        final rtl =
-                            Directionality.of(context) == TextDirection.rtl;
-                        final forwardX = rtl ? -0.055 : 0.055;
-                        final begin = Offset(
-                          incoming ? forwardX : -forwardX,
-                          incoming ? 0.015 : -0.015,
-                        );
-                        final curved = CurvedAnimation(
-                          parent: animation,
-                          curve: Curves.easeOutCubic,
-                          reverseCurve: Curves.easeInCubic,
-                        );
-                        return FadeTransition(
-                          opacity: curved,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: begin,
-                              end: Offset.zero,
-                            ).animate(curved),
-                            child: ScaleTransition(
-                              scale: Tween<double>(
-                                begin: 0.985,
-                                end: 1,
-                              ).animate(curved),
-                              child: child,
+                        final availableHeight =
+                            constraints.maxHeight - top - bottom;
+
+                        return AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 420),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          layoutBuilder: (currentChild, previousChildren) {
+                            return Stack(
+                              alignment: Alignment.topCenter,
+                              children: [...previousChildren, ?currentChild],
+                            );
+                          },
+                          transitionBuilder: (child, animation) {
+                            final key = child.key;
+                            final incoming =
+                                key is ValueKey<int> && key.value == _step;
+                            final rtl =
+                                Directionality.of(context) == TextDirection.rtl;
+                            final forwardX = rtl ? -0.055 : 0.055;
+                            final begin = Offset(
+                              incoming ? forwardX : -forwardX,
+                              incoming ? 0.015 : -0.015,
+                            );
+                            final curved = CurvedAnimation(
+                              parent: animation,
+                              curve: Curves.easeOutCubic,
+                              reverseCurve: Curves.easeInCubic,
+                            );
+                            return FadeTransition(
+                              opacity: curved,
+                              child: SlideTransition(
+                                position: Tween<Offset>(
+                                  begin: begin,
+                                  end: Offset.zero,
+                                ).animate(curved),
+                                child: ScaleTransition(
+                                  scale: Tween<double>(
+                                    begin: 0.985,
+                                    end: 1,
+                                  ).animate(curved),
+                                  child: child,
+                                ),
+                              ),
+                            );
+                          },
+                          child: KeyedSubtree(
+                            key: ValueKey<int>(_step),
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                horizontal,
+                                top,
+                                horizontal,
+                                bottom,
+                              ),
+                              child: availableHeight < 520
+                                  // Extremely short viewports (e.g. split-screen
+                                  // or a landscape phone) keep a scroll fallback.
+                                  ? SingleChildScrollView(
+                                      child: Center(
+                                        child: ConstrainedBox(
+                                          constraints: const BoxConstraints(
+                                            maxWidth: 1120,
+                                          ),
+                                          child: _buildStep(settings),
+                                        ),
+                                      ),
+                                    )
+                                  // Normal viewports fit the step to the
+                                  // available height instead of scrolling.
+                                  : Align(
+                                      alignment: Alignment.topCenter,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.topCenter,
+                                        child: SizedBox(
+                                          width: contentWidth,
+                                          child: _buildStep(settings),
+                                        ),
+                                      ),
+                                    ),
                             ),
                           ),
                         );
                       },
-                      child: KeyedSubtree(
-                        key: ValueKey<int>(_step),
-                        child: SingleChildScrollView(
-                          key: PageStorageKey<String>('onboarding-step-$_step'),
-                          padding: EdgeInsets.fromLTRB(
-                            compact ? 16 : 32,
-                            compact ? 18 : 24,
-                            compact ? 16 : 32,
-                            36,
-                          ),
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1120),
-                              child: _buildStep(settings),
-                            ),
-                          ),
-                        ),
-                      ),
                     ),
                   ),
                 ],

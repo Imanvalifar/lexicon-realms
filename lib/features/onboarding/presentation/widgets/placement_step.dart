@@ -31,230 +31,222 @@ class PlacementStep extends StatelessWidget {
     final palette = context.worldPalette;
     final l10n = context.l10n;
 
-    final copy = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (placementDone) ...[
-          OnboardingHint(
-            text: l10n.onboardingPlacementSkipNote,
-            icon: Icons.replay_rounded,
-            color: palette.textSecondary,
-            center: false,
-          ),
-        ] else ...[
-          for (final bullet in [
-            l10n.onboardingPlacementBullet1,
-            l10n.onboardingPlacementBullet2,
-            l10n.onboardingPlacementBullet3,
-          ])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
-                children: [
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: palette.primary.withValues(alpha: 0.18),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 15,
-                      color: palette.primary,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      bullet,
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: palette.textPrimary,
-                      ),
-                    ),
-                  ),
-                ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 700;
+        final copy = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (placementDone) ...[
+              OnboardingHint(
+                text: l10n.onboardingPlacementSkipNote,
+                icon: Icons.replay_rounded,
+                color: palette.textSecondary,
+                center: false,
+                fontSize: compact ? 10.5 : 12.5,
               ),
-            ),
-        ],
-      ],
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        OnboardingStepIntro(
-          eyebrow: l10n.onboardingPlacementEyebrow,
-          title: placementDone
-              ? l10n.onboardingPlacementDoneTitle
-              : l10n.onboardingPlacementTitle,
-          subtitle: placementDone
-              ? l10n.onboardingPlacementDoneSubtitle(currentLevel)
-              : l10n.onboardingPlacementSubtitle,
-          icon: Icons.school_rounded,
-        ),
-        const SizedBox(height: 22),
-        OnboardingPanel(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
-          borderColor: palette.primary.withValues(alpha: 0.32),
-          gradient: LinearGradient(
-            colors: [
-              palette.primary.withValues(alpha: palette.isDark ? 0.24 : 0.13),
-              palette.cardSurface.withValues(
-                alpha: palette.isDark ? 0.82 : 0.94,
-              ),
-              palette.accent.withValues(alpha: palette.isDark ? 0.14 : 0.08),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = constraints.maxWidth >= 760;
-              final dial = _LevelDial(
-                size: wide ? 280 : 244,
-                highlightLevel: placementDone ? currentLevel : null,
-              );
-              if (wide) {
-                return Row(
-                  children: [
-                    dial,
-                    const SizedBox(width: 26),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (placementDone) ...[
-                            Row(
-                              children: [
-                                OnboardingTag(
-                                  label: l10n.onboardingPlacementCurrent,
-                                  color: palette.accent,
-                                  icon: Icons.stairs_rounded,
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  currentLevel,
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontSize: 34,
-                                    fontWeight: FontWeight.w700,
-                                    color: palette.textPrimary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                          ],
-                          copy,
-                          const SizedBox(height: 8),
-                          if (!placementDone) ...[
-                            JuicyButton(
-                              key: const ValueKey('onboarding-placement-start'),
-                              label: l10n.onboardingPlacementStart,
-                              icon: Icons.quiz_rounded,
-                              width: double.infinity,
-                              height: 56,
-                              color: palette.primary,
-                              shadowColor: palette.primaryDark,
-                              onPressed: onStartExam,
-                            ),
-                            const SizedBox(height: 12),
-                            _SkipButton(onTap: onSkip),
-                            const SizedBox(height: 12),
-                            OnboardingHint(
-                              text: l10n.onboardingPlacementSkipNote,
-                              icon: Icons.info_outline_rounded,
-                              color: palette.textMuted,
-                            ),
-                          ] else
-                            OnboardingContinueBar(
-                              ready: true,
-                              hint: '',
-                              label: l10n.onboardingContinue,
-                              buttonKey: const ValueKey('onboarding-continue'),
-                              onPressed: onContinue,
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(child: dial),
-                  const SizedBox(height: 16),
-                  if (placementDone) ...[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        OnboardingTag(
-                          label: l10n.onboardingPlacementCurrent,
-                          color: palette.accent,
-                          icon: Icons.stairs_rounded,
+            ] else ...[
+              for (final bullet in [
+                l10n.onboardingPlacementBullet1,
+                l10n.onboardingPlacementBullet2,
+                l10n.onboardingPlacementBullet3,
+              ])
+                Padding(
+                  padding: EdgeInsets.only(bottom: compact ? 6 : 10),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: compact ? 18 : 24,
+                        height: compact ? 18 : 24,
+                        decoration: BoxDecoration(
+                          color: palette.primary.withValues(alpha: 0.18),
+                          shape: BoxShape.circle,
                         ),
-                        const SizedBox(width: 8),
-                        Text(
-                          currentLevel,
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: compact ? 12 : 15,
+                          color: palette.primary,
+                        ),
+                      ),
+                      SizedBox(width: compact ? 6 : 10),
+                      Expanded(
+                        child: Text(
+                          bullet,
                           style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
+                            fontFamily: 'Nunito',
+                            fontSize: compact ? 11.5 : 14,
+                            fontWeight: FontWeight.w800,
+                            height: 1.25,
                             color: palette.textPrimary,
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        );
+
+        final actions = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!placementDone) ...[
+              JuicyButton(
+                key: const ValueKey('onboarding-placement-start'),
+                label: l10n.onboardingPlacementStart,
+                icon: Icons.quiz_rounded,
+                width: double.infinity,
+                height: compact ? 48 : 56,
+                fontSize: compact ? 13.5 : 19,
+                color: palette.primary,
+                shadowColor: palette.primaryDark,
+                onPressed: onStartExam,
+              ),
+              SizedBox(height: compact ? 8 : 12),
+              _SkipButton(onTap: onSkip, compact: compact),
+              SizedBox(height: compact ? 7 : 12),
+              OnboardingHint(
+                text: l10n.onboardingPlacementSkipNote,
+                icon: Icons.info_outline_rounded,
+                color: palette.textMuted,
+                fontSize: compact ? 10.5 : 12.5,
+              ),
+            ] else
+              OnboardingContinueBar(
+                ready: true,
+                hint: '',
+                label: l10n.onboardingContinue,
+                buttonKey: const ValueKey('onboarding-continue'),
+                onPressed: onContinue,
+              ),
+          ],
+        );
+
+        final levelBadge = Row(
+          mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+          children: [
+            OnboardingTag(
+              label: l10n.onboardingPlacementCurrent,
+              color: palette.accent,
+              icon: Icons.stairs_rounded,
+              dense: compact,
+            ),
+            SizedBox(width: compact ? 5 : 8),
+            Text(
+              currentLevel,
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: compact ? 23 : 34,
+                fontWeight: FontWeight.w700,
+                color: palette.textPrimary,
+              ),
+            ),
+          ],
+        );
+
+        final dial = _LevelDial(
+          size: compact ? 136 : 280,
+          highlightLevel: placementDone ? currentLevel : null,
+        );
+
+        final panelContent = compact
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      dial,
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (placementDone) ...[
+                              levelBadge,
+                              const SizedBox(height: 6),
+                            ],
+                            copy,
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  actions,
+                ],
+              )
+            : Row(
+                children: [
+                  dial,
+                  const SizedBox(width: 26),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (placementDone) ...[
+                          levelBadge,
+                          const SizedBox(height: 12),
+                        ],
+                        copy,
+                        const SizedBox(height: 8),
+                        actions,
                       ],
                     ),
-                    const SizedBox(height: 12),
-                  ],
-                  copy,
-                  const SizedBox(height: 8),
-                  if (!placementDone) ...[
-                    JuicyButton(
-                      key: const ValueKey('onboarding-placement-start'),
-                      label: l10n.onboardingPlacementStart,
-                      icon: Icons.quiz_rounded,
-                      width: double.infinity,
-                      height: 56,
-                      color: palette.primary,
-                      shadowColor: palette.primaryDark,
-                      onPressed: onStartExam,
-                    ),
-                    const SizedBox(height: 12),
-                    _SkipButton(onTap: onSkip),
-                    const SizedBox(height: 12),
-                    OnboardingHint(
-                      text: l10n.onboardingPlacementSkipNote,
-                      icon: Icons.info_outline_rounded,
-                      color: palette.textMuted,
-                    ),
-                  ] else
-                    OnboardingContinueBar(
-                      ready: true,
-                      hint: '',
-                      label: l10n.onboardingContinue,
-                      buttonKey: const ValueKey('onboarding-continue'),
-                      onPressed: onContinue,
-                    ),
+                  ),
                 ],
               );
-            },
-          ),
-        ),
-      ],
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnboardingStepIntro(
+              eyebrow: l10n.onboardingPlacementEyebrow,
+              title: placementDone
+                  ? l10n.onboardingPlacementDoneTitle
+                  : l10n.onboardingPlacementTitle,
+              subtitle: placementDone
+                  ? l10n.onboardingPlacementDoneSubtitle(currentLevel)
+                  : l10n.onboardingPlacementSubtitle,
+              icon: Icons.school_rounded,
+            ),
+            SizedBox(height: compact ? 8 : 22),
+            OnboardingPanel(
+              padding: compact
+                  ? const EdgeInsets.fromLTRB(10, 10, 10, 10)
+                  : const EdgeInsets.fromLTRB(20, 20, 20, 22),
+              radius: compact ? 20 : 26,
+              borderColor: palette.primary.withValues(alpha: 0.32),
+              gradient: LinearGradient(
+                colors: [
+                  palette.primary.withValues(
+                    alpha: palette.isDark ? 0.24 : 0.13,
+                  ),
+                  palette.cardSurface.withValues(
+                    alpha: palette.isDark ? 0.82 : 0.94,
+                  ),
+                  palette.accent.withValues(
+                    alpha: palette.isDark ? 0.14 : 0.08,
+                  ),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              child: panelContent,
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
 class _SkipButton extends StatelessWidget {
-  const _SkipButton({required this.onTap});
+  const _SkipButton({required this.onTap, this.compact = false});
 
   final VoidCallback onTap;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +258,7 @@ class _SkipButton extends StatelessWidget {
         onPressed: onTap,
         icon: Icon(
           Icons.fast_forward_rounded,
-          size: 19,
+          size: compact ? 16 : 19,
           color: palette.textPrimary,
         ),
         label: Text(
@@ -280,13 +272,16 @@ class _SkipButton extends StatelessWidget {
           ),
         ),
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 8 : 14,
+            vertical: compact ? 10 : 15,
+          ),
           side: BorderSide(color: palette.borderBright, width: 1.4),
           backgroundColor: palette.bgElevated.withValues(
             alpha: palette.isDark ? 0.5 : 0.7,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(compact ? 14 : 18),
           ),
         ),
       ),
@@ -354,18 +349,18 @@ class _LevelDial extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.translate_rounded,
                       color: Colors.white,
-                      size: 26,
+                      size: size < 200 ? 15 : 26,
                     ),
-                    const SizedBox(height: 3),
+                    SizedBox(height: size < 200 ? 1 : 3),
                     Text(
                       'A1 → C1',
                       textDirection: TextDirection.ltr,
                       style: TextStyle(
                         fontFamily: 'Fredoka',
-                        fontSize: size * 0.075,
+                        fontSize: size < 200 ? 8.5 : size * 0.075,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
@@ -386,6 +381,7 @@ class _LevelDial extends StatelessWidget {
                     highlighted: highlightIndex == i,
                     palette: palette,
                     compact: size < 260,
+                    tiny: size < 200,
                   ),
                 ),
             ],
@@ -402,20 +398,22 @@ class _LevelChip extends StatelessWidget {
     required this.highlighted,
     required this.palette,
     required this.compact,
+    this.tiny = false,
   });
 
   final String label;
   final bool highlighted;
   final WorldPalette palette;
   final bool compact;
+  final bool tiny;
 
   @override
   Widget build(BuildContext context) {
-    final w = compact ? 38.0 : 44.0;
+    final w = tiny ? 28.0 : (compact ? 38.0 : 44.0);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 320),
       width: w,
-      height: compact ? 27 : 31,
+      height: tiny ? 20 : (compact ? 27 : 31),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: highlighted
@@ -440,7 +438,7 @@ class _LevelChip extends StatelessWidget {
         label,
         style: TextStyle(
           fontFamily: 'Fredoka',
-          fontSize: compact ? 11 : 12.5,
+          fontSize: tiny ? 8.5 : (compact ? 11 : 12.5),
           fontWeight: FontWeight.w700,
           color: highlighted ? const Color(0xFF451A03) : palette.textPrimary,
         ),

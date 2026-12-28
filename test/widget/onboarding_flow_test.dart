@@ -101,15 +101,36 @@ void main() {
       );
       expect(nameField.controller?.text, 'Sara');
 
-      // Pick a character that used to cost coins; it must be free now.
-      await tester.ensureVisible(
-        find.byKey(const ValueKey('onboarding-character-animal_panda')),
+      // The active character card shows the player's name, not its class name.
+      final bearCard = find.byKey(
+        const ValueKey('onboarding-character-animal_bear'),
       );
-      await tester.tap(
-        find.byKey(const ValueKey('onboarding-character-animal_panda')),
+      expect(
+        find.descendant(of: bearCard, matching: find.text('Sara')),
+        findsOneWidget,
       );
+      expect(
+        find.descendant(of: bearCard, matching: find.text('Pip')),
+        findsNothing,
+      );
+
+      // Pick a character that used to cost coins; it must be free now and the
+      // synced name must move to the newly active card.
+      final pandaCard = find.byKey(
+        const ValueKey('onboarding-character-animal_panda'),
+      );
+      await tester.ensureVisible(pandaCard);
+      await tester.tap(pandaCard);
       await pumpFrames(tester, 4);
       expect(tester.takeException(), isNull);
+      expect(
+        find.descendant(of: pandaCard, matching: find.text('Sara')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bearCard, matching: find.text('Pip')),
+        findsOneWidget,
+      );
 
       await tester.ensureVisible(
         find.byKey(const ValueKey('onboarding-continue')),

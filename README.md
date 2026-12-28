@@ -56,13 +56,13 @@ else:      repetitions += 1
 
 New players enter a five-step, fully animated onboarding flow (`lib/features/onboarding/`) instead of the old single world chooser:
 
-1. **Languages** — choose a mother tongue and a language to learn. Flags are hand-drawn for consistent rendering on Android, Windows and web. Persian → English is the only fully available path today; every other language is visible with a clear **Coming soon** badge and cannot be selected.
+1. **Languages** — choose a mother tongue and a language to learn. Flags are hand-drawn for consistent rendering on Android, Windows and web. Persian → English is the only fully available path today and is preselected by default; every other language is visible with a clear **Coming soon** badge and cannot be selected.
 2. **World** — pick **Knight's Citadel** (adults & teens) or **Animal Kingdom** (kids & young explorers), each with a full description, feature list and live hero preview. Choosing a world applies its signature palette.
-3. **Hero** — type a name (or roll an idea) and choose any of the eight characters in the selected world. **Every character is free**; only outfits and gear are purchasable in the Armory.
+3. **Hero** — type a name (or roll an idea) and choose any of the eight characters in the selected world. The active character card and preview stay in sync with the entered name. **Every character is free**; only outfits and gear are purchasable in the Armory.
 4. **Placement** — take the 10-question CEFR exam to reveal a level, or skip and start at A1. The exam can be retaken later from Settings.
 5. **Account** — create an account, sign in, or continue as a guest. Both the exam and the account step are skippable.
 
-Every choice (language, world, onboarding step, name, hero) is persisted, so an interrupted first launch resumes on the same step. Legacy saves that already picked a world skip onboarding automatically, and the app now honours the saved Persian locale instead of resetting to English on each launch.
+Every step uses a two-column layout, including on phones, and scales to fit the viewport instead of scrolling; a scroll fallback only appears on extremely short viewports. Every choice (language, world, onboarding step, name, hero) is persisted, so an interrupted first launch resumes on the same step. Legacy saves that already picked a world skip onboarding automatically, and the app now honours the saved Persian locale instead of resetting to English on each launch.
 
 ### Illustrated campaign map
 

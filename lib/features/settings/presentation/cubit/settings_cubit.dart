@@ -36,7 +36,9 @@ class AppSettings extends Equatable {
     musicEnabled: true,
     ttsEnabled: true,
     persianHintsEnabled: true,
-    localeCode: 'en',
+    // Persian → English is the only available path today, so the start flow
+    // opens with both choices already selected and ready to continue.
+    localeCode: 'fa',
     worldMode: WorldMode.adult,
     darkMode: true,
     hasSelectedWorld: false,
@@ -44,6 +46,8 @@ class AppSettings extends Equatable {
     userCefrLevel: 'A1',
     hasCompletedOnboarding: false,
     onboardingStep: 0,
+    nativeLanguageCode: 'fa',
+    learningLanguageCode: 'en',
   );
 
   final bool sfxEnabled;

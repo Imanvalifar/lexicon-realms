@@ -18,8 +18,10 @@ void main() {
 
       expect(cubit.state.hasCompletedOnboarding, isFalse);
       expect(cubit.state.onboardingStep, 0);
-      expect(cubit.state.nativeLanguageCode, isNull);
-      expect(cubit.state.learningLanguageCode, isNull);
+      // Persian → English is preselected as the default available path.
+      expect(cubit.state.nativeLanguageCode, 'fa');
+      expect(cubit.state.learningLanguageCode, 'en');
+      expect(cubit.state.localeCode, 'fa');
 
       await cubit.selectNativeLanguage('fa');
       expect(cubit.state.nativeLanguageCode, 'fa');
@@ -73,9 +75,9 @@ void main() {
       await cubit.selectLearningLanguage('fr');
       await cubit.selectLearningLanguage('ja');
 
-      expect(cubit.state.nativeLanguageCode, isNull);
-      expect(cubit.state.learningLanguageCode, isNull);
-      expect(cubit.state.localeCode, 'en');
+      expect(cubit.state.nativeLanguageCode, 'fa');
+      expect(cubit.state.learningLanguageCode, 'en');
+      expect(cubit.state.localeCode, 'fa');
       await cubit.close();
     });
 

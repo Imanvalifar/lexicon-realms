@@ -47,114 +47,92 @@ class HeroStep extends StatelessWidget {
       orElse: () => companions.first,
     );
     final ready = _nameValid && selectedCompanionId != null;
+    final playerName = _nameValid ? name.trim() : null;
 
-    final preview = _CharacterPreview(
-      spec: selected,
-      playerName: _nameValid ? name.trim() : null,
-      reactionTick: reactionTick,
-    );
-    final editor = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _NameEditor(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 760;
+        final preview = _CharacterPreview(
+          spec: selected,
+          playerName: playerName,
+          reactionTick: reactionTick,
+          compact: compact,
+        );
+        final nameEditor = _NameEditor(
           controller: nameController,
           name: name,
           showError: name.isNotEmpty && !_nameValid,
           onChanged: onNameChanged,
           onIdea: onIdea,
-        ),
-        const SizedBox(height: 14),
-        Row(
+          compact: compact,
+        );
+        final rosterHeader = Row(
           children: [
             Expanded(
               child: Text(
                 l10n.onboardingChooseCharacter,
+                maxLines: compact ? 2 : 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: 'Fredoka',
-                  fontSize: 18,
+                  fontSize: compact ? 13 : 18,
                   fontWeight: FontWeight.w700,
+                  height: 1.15,
                   color: palette.textPrimary,
                 ),
               ),
             ),
-            OnboardingTag(
-              label: '${companions.length} ${l10n.onboardingFree}',
-              color: palette.success,
-              icon: Icons.redeem_rounded,
-            ),
+            if (!compact)
+              OnboardingTag(
+                label: '${companions.length} ${l10n.onboardingFree}',
+                color: palette.success,
+                icon: Icons.redeem_rounded,
+              ),
           ],
-        ),
-        const SizedBox(height: 10),
-        _CharacterGrid(
+        );
+        final grid = _CharacterGrid(
           companions: companions,
           selectedId: selectedCompanionId,
+          displayName: playerName,
+          compact: compact,
           onSelected: onCharacterSelected,
-        ),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        );
+        final freeNote = Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 8 : 12,
+            vertical: compact ? 7 : 10,
+          ),
           decoration: BoxDecoration(
             color: palette.success.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(compact ? 12 : 15),
             border: Border.all(color: palette.success.withValues(alpha: 0.28)),
           ),
           child: Row(
             children: [
               Icon(
                 Icons.card_giftcard_rounded,
-                size: 18,
+                size: compact ? 14 : 18,
                 color: palette.success,
               ),
-              const SizedBox(width: 9),
+              SizedBox(width: compact ? 6 : 9),
               Expanded(
                 child: Text(
                   l10n.onboardingCharacterFreeNote,
+                  maxLines: compact ? 2 : 3,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: 12,
+                    fontSize: compact ? 10 : 12,
                     fontWeight: FontWeight.w800,
-                    height: 1.35,
+                    height: 1.3,
                     color: palette.textSecondary,
                   ),
                 ),
               ),
             ],
           ),
-        ),
-      ],
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        OnboardingStepIntro(
-          eyebrow: l10n.onboardingHeroEyebrow,
-          title: l10n.onboardingHeroTitle,
-          subtitle: l10n.onboardingHeroSubtitle,
-          icon: Icons.auto_awesome_rounded,
-        ),
-        const SizedBox(height: 16),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 920;
-            if (wide) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(width: 330, child: preview),
-                  const SizedBox(width: 22),
-                  Expanded(child: editor),
-                ],
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [preview, const SizedBox(height: 18), editor],
-            );
-          },
-        ),
-        const SizedBox(height: 16),
-        OnboardingContinueBar(
+        );
+        final continueBar = OnboardingContinueBar(
           ready: ready,
           hint: l10n.onboardingNameRequiredHint,
           label: _nameValid
@@ -162,8 +140,89 @@ class HeroStep extends StatelessWidget {
               : l10n.onboardingContinue,
           buttonKey: const ValueKey('onboarding-continue'),
           onPressed: ready ? onContinue : null,
-        ),
-      ],
+        );
+
+        if (compact) {
+          // Two columns on phones too: hero preview + name on the left,
+          // the free character roster on the right.
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              OnboardingStepIntro(
+                eyebrow: l10n.onboardingHeroEyebrow,
+                title: l10n.onboardingHeroTitle,
+                subtitle: l10n.onboardingHeroSubtitle,
+                icon: Icons.auto_awesome_rounded,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 45,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        preview,
+                        const SizedBox(height: 8),
+                        nameEditor,
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 55,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [rosterHeader, const SizedBox(height: 6), grid],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              freeNote,
+              const SizedBox(height: 8),
+              continueBar,
+            ],
+          );
+        }
+
+        final editor = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            nameEditor,
+            const SizedBox(height: 14),
+            rosterHeader,
+            const SizedBox(height: 10),
+            grid,
+            const SizedBox(height: 12),
+            freeNote,
+          ],
+        );
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnboardingStepIntro(
+              eyebrow: l10n.onboardingHeroEyebrow,
+              title: l10n.onboardingHeroTitle,
+              subtitle: l10n.onboardingHeroSubtitle,
+              icon: Icons.auto_awesome_rounded,
+            ),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: 330, child: preview),
+                const SizedBox(width: 22),
+                Expanded(child: editor),
+              ],
+            ),
+            const SizedBox(height: 16),
+            continueBar,
+          ],
+        );
+      },
     );
   }
 }
@@ -173,18 +232,23 @@ class _CharacterPreview extends StatelessWidget {
     required this.spec,
     required this.playerName,
     required this.reactionTick,
+    required this.compact,
   });
 
   final CompanionSpec spec;
   final String? playerName;
   final int reactionTick;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     final l10n = context.l10n;
     return OnboardingPanel(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: compact
+          ? const EdgeInsets.fromLTRB(8, 8, 8, 9)
+          : const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      radius: compact ? 18 : 26,
       borderColor: spec.primaryColor.withValues(alpha: 0.5),
       gradient: LinearGradient(
         colors: [
@@ -200,25 +264,41 @@ class _CharacterPreview extends StatelessWidget {
         children: [
           Row(
             children: [
-              OnboardingTag(
-                label: l10n.onboardingSelectedCharacter,
-                color: spec.primaryColor,
-                icon: Icons.favorite_rounded,
-              ),
-              const Spacer(),
+              if (compact)
+                Expanded(
+                  child: Text(
+                    l10n.onboardingSelectedCharacter,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w900,
+                      color: spec.primaryColor,
+                    ),
+                  ),
+                )
+              else
+                OnboardingTag(
+                  label: l10n.onboardingSelectedCharacter,
+                  color: spec.primaryColor,
+                  icon: Icons.favorite_rounded,
+                ),
+              if (!compact) const Spacer(),
               OnboardingTag(
                 label: l10n.onboardingFree,
                 color: palette.success,
                 filled: true,
                 icon: Icons.check_rounded,
+                dense: compact,
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: compact ? 2 : 6),
           Center(
             child: Container(
-              width: 192,
-              height: 192,
+              width: compact ? 104 : 192,
+              height: compact ? 104 : 192,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
@@ -243,7 +323,7 @@ class _CharacterPreview extends StatelessWidget {
                   key: ValueKey(spec.id),
                   companionId: spec.id,
                   level: 3,
-                  size: 176,
+                  size: compact ? 94 : 176,
                   animate: true,
                   interactive: true,
                   reactionTrigger: reactionTick,
@@ -262,7 +342,7 @@ class _CharacterPreview extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Fredoka',
-                fontSize: 23,
+                fontSize: compact ? 16.5 : 23,
                 fontWeight: FontWeight.w700,
                 color: palette.textPrimary,
               ),
@@ -281,18 +361,20 @@ class _CharacterPreview extends StatelessWidget {
               color: spec.primaryColor,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: compact ? 5 : 10),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 260),
             child: Text(
               spec.lore,
               key: ValueKey(spec.id),
               textAlign: TextAlign.center,
+              maxLines: compact ? 4 : null,
+              overflow: compact ? TextOverflow.ellipsis : null,
               style: TextStyle(
                 fontFamily: 'Nunito',
-                fontSize: 12.5,
+                fontSize: compact ? 9.5 : 12.5,
                 fontWeight: FontWeight.w600,
-                height: 1.45,
+                height: compact ? 1.3 : 1.45,
                 color: palette.textSecondary,
               ),
             ),
@@ -310,6 +392,7 @@ class _NameEditor extends StatelessWidget {
     required this.showError,
     required this.onChanged,
     required this.onIdea,
+    required this.compact,
   });
 
   final TextEditingController controller;
@@ -317,6 +400,7 @@ class _NameEditor extends StatelessWidget {
   final bool showError;
   final ValueChanged<String> onChanged;
   final VoidCallback onIdea;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -327,14 +411,18 @@ class _NameEditor extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.badge_rounded, size: 18, color: palette.accent),
-            const SizedBox(width: 7),
+            Icon(
+              Icons.badge_rounded,
+              size: compact ? 13 : 18,
+              color: palette.accent,
+            ),
+            SizedBox(width: compact ? 4 : 7),
             Expanded(
               child: Text(
                 l10n.onboardingNameLabel,
                 style: TextStyle(
                   fontFamily: 'Fredoka',
-                  fontSize: 17,
+                  fontSize: compact ? 12 : 17,
                   fontWeight: FontWeight.w700,
                   color: palette.textPrimary,
                 ),
@@ -344,14 +432,14 @@ class _NameEditor extends StatelessWidget {
               '${name.length}/20',
               style: TextStyle(
                 fontFamily: 'Nunito',
-                fontSize: 11.5,
+                fontSize: compact ? 9 : 11.5,
                 fontWeight: FontWeight.w800,
                 color: palette.textMuted,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: compact ? 4 : 8),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -366,7 +454,7 @@ class _NameEditor extends StatelessWidget {
                 inputFormatters: [LengthLimitingTextInputFormatter(20)],
                 style: TextStyle(
                   fontFamily: 'Nunito',
-                  fontSize: 16,
+                  fontSize: compact ? 13 : 16,
                   fontWeight: FontWeight.w800,
                   color: palette.textPrimary,
                 ),
@@ -374,7 +462,7 @@ class _NameEditor extends StatelessWidget {
                   hintText: l10n.onboardingNameHint,
                   hintStyle: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: 14.5,
+                    fontSize: compact ? 10.5 : 14.5,
                     fontWeight: FontWeight.w600,
                     color: palette.textMuted,
                   ),
@@ -383,14 +471,16 @@ class _NameEditor extends StatelessWidget {
                   fillColor: palette.bgElevated.withValues(
                     alpha: palette.isDark ? 0.72 : 0.86,
                   ),
-                  prefixIcon: Icon(
-                    Icons.edit_rounded,
-                    size: 19,
-                    color: palette.textMuted,
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 16,
+                  prefixIcon: compact
+                      ? null
+                      : Icon(
+                          Icons.edit_rounded,
+                          size: 19,
+                          color: palette.textMuted,
+                        ),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: compact ? 8 : 14,
+                    vertical: compact ? 11 : 16,
                   ),
                   errorText: showError ? l10n.onboardingNameError : null,
                   errorStyle: TextStyle(
@@ -423,43 +513,47 @@ class _NameEditor extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 9),
+            SizedBox(width: compact ? 5 : 9),
             Tooltip(
               message: l10n.onboardingNameIdea,
               child: Material(
                 color: palette.accent.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(17),
+                borderRadius: BorderRadius.circular(compact ? 12 : 17),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   key: const ValueKey('onboarding-name-idea'),
                   onTap: onIdea,
                   child: Container(
-                    height: 54,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    height: compact ? 40 : 54,
+                    width: compact ? 38 : null,
+                    padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 12),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(17),
+                      borderRadius: BorderRadius.circular(compact ? 12 : 17),
                       border: Border.all(
                         color: palette.accent.withValues(alpha: 0.34),
                       ),
                     ),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
                           Icons.casino_rounded,
-                          size: 19,
+                          size: compact ? 17 : 19,
                           color: palette.accent,
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          l10n.onboardingNameIdea,
-                          style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w900,
-                            color: palette.textPrimary,
+                        if (!compact) ...[
+                          const SizedBox(width: 6),
+                          Text(
+                            l10n.onboardingNameIdea,
+                            style: TextStyle(
+                              fontFamily: 'Nunito',
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w900,
+                              color: palette.textPrimary,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
@@ -477,11 +571,15 @@ class _CharacterGrid extends StatelessWidget {
   const _CharacterGrid({
     required this.companions,
     required this.selectedId,
+    required this.displayName,
+    required this.compact,
     required this.onSelected,
   });
 
   final List<CompanionSpec> companions;
   final String? selectedId;
+  final String? displayName;
+  final bool compact;
   final ValueChanged<String> onSelected;
 
   @override
@@ -491,17 +589,21 @@ class _CharacterGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
       itemCount: companions.length,
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 148,
-        mainAxisExtent: 156,
-        crossAxisSpacing: 9,
-        mainAxisSpacing: 9,
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: compact ? 120 : 148,
+        mainAxisExtent: compact ? 98 : 156,
+        crossAxisSpacing: compact ? 6 : 9,
+        mainAxisSpacing: compact ? 6 : 9,
       ),
       itemBuilder: (context, index) {
         final spec = companions[index];
+        final selected = selectedId == spec.id;
         return _CharacterCard(
           spec: spec,
-          selected: selectedId == spec.id,
+          selected: selected,
+          // The active hero's name stays in sync with the name field.
+          displayName: selected ? displayName : null,
+          compact: compact,
           onTap: () => onSelected(spec.id),
         );
       },
@@ -513,22 +615,26 @@ class _CharacterCard extends StatelessWidget {
   const _CharacterCard({
     required this.spec,
     required this.selected,
+    required this.displayName,
+    required this.compact,
     required this.onTap,
   });
 
   final CompanionSpec spec;
   final bool selected;
+  final String? displayName;
+  final bool compact;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     final l10n = context.l10n;
-    final radius = BorderRadius.circular(19);
+    final radius = BorderRadius.circular(compact ? 13 : 19);
     return Semantics(
       button: true,
       selected: selected,
-      label: '${spec.name}, ${spec.title}',
+      label: '${displayName ?? spec.name}, ${spec.title}',
       child: AnimatedScale(
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
@@ -543,7 +649,9 @@ class _CharacterCard extends StatelessWidget {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 240),
               curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.fromLTRB(6, 5, 6, 7),
+              padding: compact
+                  ? const EdgeInsets.fromLTRB(4, 4, 4, 5)
+                  : const EdgeInsets.fromLTRB(6, 5, 6, 7),
               decoration: BoxDecoration(
                 color: selected
                     ? spec.primaryColor.withValues(
@@ -557,7 +665,7 @@ class _CharacterCard extends StatelessWidget {
                   color: selected
                       ? spec.primaryColor
                       : spec.primaryColor.withValues(alpha: 0.24),
-                  width: selected ? 2.4 : 1.1,
+                  width: selected ? (compact ? 2 : 2.4) : 1.1,
                 ),
                 boxShadow: selected
                     ? [
@@ -580,43 +688,49 @@ class _CharacterCard extends StatelessWidget {
                             child: CompanionFigure(
                               companionId: spec.id,
                               level: 2,
-                              size: 78,
+                              size: compact ? 52 : 78,
                               animate: false,
                               showPedestal: false,
                             ),
                           ),
                         ),
                       ),
-                      Text(
-                        spec.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: palette.textPrimary,
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: Text(
+                          displayName ?? spec.name,
+                          key: ValueKey(displayName ?? spec.name),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: compact ? 10.5 : 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: palette.textPrimary,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 1),
-                      Text(
-                        spec.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 9,
-                          fontWeight: FontWeight.w800,
-                          color: palette.textMuted,
+                      if (!compact) ...[
+                        const SizedBox(height: 1),
+                        Text(
+                          spec.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            color: palette.textMuted,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
+                      ],
+                      SizedBox(height: compact ? 2 : 4),
                       OnboardingTag(
                         label: l10n.onboardingFree,
                         color: palette.success,
-                        icon: Icons.check_rounded,
+                        icon: compact ? null : Icons.check_rounded,
                         dense: true,
                       ),
                     ],
@@ -626,19 +740,19 @@ class _CharacterCard extends StatelessWidget {
                       top: 0,
                       end: 0,
                       child: Container(
-                        width: 22,
-                        height: 22,
+                        width: compact ? 16 : 22,
+                        height: compact ? 16 : 22,
                         decoration: BoxDecoration(
                           color: spec.primaryColor,
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: palette.bgSurface,
-                            width: 1.6,
+                            width: 1.4,
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.check_rounded,
-                          size: 14,
+                          size: compact ? 10 : 14,
                           color: Colors.white,
                         ),
                       ),

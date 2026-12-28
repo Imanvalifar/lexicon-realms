@@ -35,7 +35,10 @@ class OnboardingStepIntro extends StatelessWidget {
           : CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 9 : 11,
+            vertical: compact ? 4 : 6,
+          ),
           decoration: BoxDecoration(
             color: palette.primary.withValues(
               alpha: palette.isDark ? 0.2 : 0.12,
@@ -46,8 +49,8 @@ class OnboardingStepIntro extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 14, color: palette.accent),
-              const SizedBox(width: 6),
+              Icon(icon, size: compact ? 12 : 14, color: palette.accent),
+              const SizedBox(width: 5),
               Flexible(
                 child: Text(
                   eyebrow,
@@ -55,9 +58,9 @@ class OnboardingStepIntro extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: 12,
+                    fontSize: compact ? 10.5 : 12,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 0.5,
+                    letterSpacing: 0.3,
                     color: palette.isDark ? palette.accent : palette.primary,
                   ),
                 ),
@@ -65,19 +68,19 @@ class OnboardingStepIntro extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: compact ? 9 : 14),
         Text(
           title,
           textAlign: center ? TextAlign.center : TextAlign.start,
           style: TextStyle(
             fontFamily: 'Fredoka',
-            fontSize: compact ? 28 : 36,
+            fontSize: compact ? 25 : 36,
             fontWeight: FontWeight.w700,
             height: 1.12,
             color: palette.textPrimary,
           ),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: compact ? 6 : 10),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 700),
           child: Text(
@@ -85,9 +88,9 @@ class OnboardingStepIntro extends StatelessWidget {
             textAlign: center ? TextAlign.center : TextAlign.start,
             style: TextStyle(
               fontFamily: 'Nunito',
-              fontSize: compact ? 14 : 15.5,
+              fontSize: compact ? 13 : 15.5,
               fontWeight: FontWeight.w600,
-              height: 1.5,
+              height: compact ? 1.42 : 1.5,
               color: palette.textSecondary,
             ),
           ),
@@ -156,12 +159,14 @@ class OnboardingHint extends StatelessWidget {
     this.icon = Icons.info_outline_rounded,
     this.color,
     this.center = true,
+    this.fontSize = 12.5,
   });
 
   final String text;
   final IconData icon;
   final Color? color;
   final bool center;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -173,15 +178,15 @@ class OnboardingHint extends StatelessWidget {
           : MainAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: tint),
-        const SizedBox(width: 7),
+        Icon(icon, size: fontSize + 2, color: tint),
+        const SizedBox(width: 6),
         Flexible(
           child: Text(
             text,
             textAlign: center ? TextAlign.center : TextAlign.start,
             style: TextStyle(
               fontFamily: 'Nunito',
-              fontSize: 12.5,
+              fontSize: fontSize,
               fontWeight: FontWeight.w700,
               height: 1.35,
               color: tint,
@@ -287,8 +292,8 @@ class OnboardingContinueBar extends StatelessWidget {
           label: label,
           icon: icon ?? onboardingForwardIcon(context),
           width: compact ? double.infinity : width,
-          height: 56,
-          fontSize: 17,
+          height: compact ? 50 : 56,
+          fontSize: compact ? 15.5 : 17,
           color: palette.primary,
           shadowColor: palette.primaryDark,
           enabled: ready && onPressed != null,
