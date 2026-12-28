@@ -46,7 +46,11 @@ abstract final class MapAssets {
     required bool completed,
   }) {
     final collection = children ? 'garden' : 'royal';
-    final state = occupied ? 'base' : completed ? 'cleared' : 'locked';
+    final state = occupied
+        ? 'base'
+        : completed
+        ? 'cleared'
+        : 'locked';
     final art = children ? GameArt.kid : GameArt.adult;
     return '${art.root}/maps/${collection}_$state.webp';
   }
@@ -55,7 +59,11 @@ abstract final class MapAssets {
 /// Bottom edges have baked-in, irregular transparency. Overlap the three
 /// images back to front, preserving the original 160 px transition.
 class IllustratedTerrain extends StatelessWidget {
-  const IllustratedTerrain({super.key, required this.theme, required this.size});
+  const IllustratedTerrain({
+    super.key,
+    required this.theme,
+    required this.size,
+  });
 
   final TreasureMapTheme theme;
   final Size size;
@@ -67,7 +75,23 @@ class IllustratedTerrain extends StatelessWidget {
     final panels = theme.style.landmarks;
     final step = size.height / panels.length;
     final height = step * PanelSpace.height / PanelSpace.step;
-    final wide = PanelSpace.widthFor(Size(size.width, height)) > PanelSpace.width;
+    final wide =
+        PanelSpace.widthFor(Size(size.width, height)) > PanelSpace.width;
+
+    Widget panelAt(int i) {
+      final image = EnvironmentImage(
+        art: MapAssets.panel(panels[i], art),
+        wide: wide,
+        profile: profiles[panels[i]]!,
+        seed: i,
+        fallback: theme.land,
+      );
+      if (i + 1 == panels.length) return image;
+      final outline = MapAssets.panel(panels[i + 1], art).foreground;
+      if (outline.isEmpty) return image;
+      return ClipPath(clipper: _PanelOverlap(outline), child: image);
+    }
+
     return ColoredBox(
       color: theme.land,
       child: Stack(
@@ -78,16 +102,39 @@ class IllustratedTerrain extends StatelessWidget {
               left: 0,
               right: 0,
               height: height,
-              child: EnvironmentImage(
-                art: MapAssets.panel(panels[i], art),
-                wide: wide,
-                profile: profiles[panels[i]]!,
-                seed: i,
-                fallback: theme.land,
-              ),
+              child: panelAt(i),
             ),
         ],
       ),
     );
   }
+}
+
+/// Cut the next panel's foreground out of this panel's translucent fringe.
+/// The same clip applies to the shader, textured mesh and still painting.
+/// Flutter caches the path between resizes without allocating a new texture.
+class _PanelOverlap extends CustomClipper<Path> {
+  const _PanelOverlap(this.outline);
+
+  final List<Offset> outline;
+
+  @override
+  Path getClip(Size size) {
+    final span = PanelSpace.widthFor(size);
+    final scale = size.height / PanelSpace.height;
+    final left = (size.width - span * scale) / 2;
+    return Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Offset.zero & size)
+      ..addPolygon([
+        for (final p in outline)
+          Offset(
+            left + PanelSpace.bankX(p.dx / PanelSpace.width, span) * scale,
+            (PanelSpace.step + p.dy) * scale,
+          ),
+      ], true);
+  }
+
+  @override
+  bool shouldReclip(_PanelOverlap oldClipper) => oldClipper.outline != outline;
 }

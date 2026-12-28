@@ -37,7 +37,7 @@ const environments = <String, EnvironmentArt>{
   'kid/maps/bakery': EnvironmentArt('kid/maps/bakery', 492, 1024, Biome.garden, 0.83, Ground.shore),
   'kid/maps/bazaar': EnvironmentArt('kid/maps/bazaar', 492, 1024, Biome.desert, 1.1, Ground.sand),
   'kid/maps/beacon': EnvironmentArt('kid/maps/beacon', 492, 1024, Biome.coast, 1.12, Ground.shore),
-  'kid/maps/brook': EnvironmentArt('kid/maps/brook', 492, 1024, Biome.forest, 1.18, Ground.grass),
+  'kid/maps/brook': EnvironmentArt('kid/maps/brook', 492, 1024, Biome.forest, 1.18, Ground.grass, null, [Offset(380, 85), Offset(383, 80), Offset(382, 74), Offset(385, 71), Offset(383, 70), Offset(386, 68), Offset(388, 64), Offset(392, 61), Offset(391, 56), Offset(397, 55), Offset(398, 51), Offset(402, 51), Offset(404, 48), Offset(408, 49), Offset(410, 46), Offset(413, 47), Offset(417, 45), Offset(420, 46), Offset(422, 45), Offset(426, 46), Offset(431, 46), Offset(435, 48), Offset(438, 48), Offset(439, 51), Offset(442, 51), Offset(443, 54), Offset(447, 55), Offset(446, 59), Offset(450, 61), Offset(449, 65), Offset(454, 68), Offset(454, 72), Offset(457, 74), Offset(456, 77), Offset(460, 83), Offset(459, 90), Offset(456, 99), Offset(453, 111), Offset(444, 118), Offset(426, 118), Offset(415, 117), Offset(409, 117), Offset(400, 113), Offset(394, 112), Offset(391, 109), Offset(390, 106), Offset(387, 104), Offset(386, 100), Offset(383, 98), Offset(385, 93), Offset(382, 91), Offset(384, 89)]),
   'kid/maps/canopy': EnvironmentArt('kid/maps/canopy', 492, 1024, Biome.garden, 1.02, Ground.grass),
   'kid/maps/citadel': EnvironmentArt('kid/maps/citadel', 492, 1024, Biome.citadel, 0.91, Ground.sand),
   'kid/maps/clock': EnvironmentArt('kid/maps/clock', 492, 1024, Biome.garden, 0.82, Ground.meadow),

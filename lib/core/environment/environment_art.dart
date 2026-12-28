@@ -43,6 +43,7 @@ class EnvironmentArt {
     this.wind, [
     this.ground,
     this.rotor,
+    this.foreground = const [],
   ]);
 
   final String key;
@@ -51,6 +52,10 @@ class EnvironmentArt {
   final double wind;
   final Ground? ground;
   final Rotor? rotor;
+
+  /// Outline in source pixels that must stay in front of the panel above.
+  /// Only needed when a landmark crosses the feathered top overlap.
+  final List<Offset> foreground;
 
   String get source => 'assets/images/$key.avif';
   String get _world => key.split('/').first;
