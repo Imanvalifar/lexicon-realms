@@ -1,6 +1,6 @@
 # Living background coverage
 
-The two worlds have 44 [exclusive island landscapes](island-art.md) and 48 map paintings. Every AVIF has a registered motion mask and atmosphere. Each island has ten stages. Each stage retains its landscape across all six game modes.
+The two worlds have 44 [exclusive island landscapes](island-art.md) and 84 map paintings. Every AVIF has a registered motion mask and atmosphere. Each island has ten stages. Each stage retains its landscape across all six game modes.
 
 ## Where the player sees them
 

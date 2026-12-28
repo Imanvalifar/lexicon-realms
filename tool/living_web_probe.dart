@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -243,8 +244,13 @@ Future<void> exercise() async {
     await sample('${art.name} landscape map');
     await show(const SizedBox.shrink(), portrait);
     controller.dispose();
-    if (visited.length != 24) throw StateError('Missing panels for $art');
-    await report('${art.name} 24 scrolled panels passed pixel checks');
+    final profiles = art == GameArt.kid ? kidPanels : adultPanels;
+    if (!setEquals(visited, profiles.keys.toSet())) {
+      throw StateError('Missing panels for $art');
+    }
+    await report(
+      '${art.name} ${visited.length} scrolled panels passed pixel checks',
+    );
   }
   for (final id in ['academy', 'grove']) {
     await warm(RealmArt.path(null, fallback: id));

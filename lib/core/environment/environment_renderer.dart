@@ -59,7 +59,7 @@ class EnvironmentRenderer {
         ..setFloat(4, art.biome.current)
         ..setFloat(5, art.biome.sunlight)
         ..setFloat(8, PanelSpace.blendStart)
-        ..setFloat(9, art.ground == Ground.sea ? 1 : 0)
+        ..setFloat(9, art.ground?.isWater == true ? 1 : 0)
         ..setFloat(10, opacity)
         ..setFloat(11, art.ground == null ? 0 : 1)
         ..setImageSampler(0, image, filterQuality: FilterQuality.low)

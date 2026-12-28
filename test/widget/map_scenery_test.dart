@@ -19,32 +19,42 @@ void main() {
       expect(style.landmarks.toSet(), hasLength(3));
       expect(routes.add(style.landmarks.join('/')), isTrue, reason: style.name);
       for (final art in GameArt.values) {
-        paths.addAll(style.landmarks.map((name) => MapAssets.terrain(name, art)));
+        paths.addAll(
+          style.landmarks.map((name) => MapAssets.terrain(name, art)),
+        );
       }
     }
     expect(routes, hasLength(22));
-    expect(paths, hasLength(48));
+    expect(paths, hasLength(84));
     for (final path in paths) {
       expect(path, endsWith('.avif'));
-      expect(String.fromCharCodes(File(path).readAsBytesSync(), 4, 12), 'ftypavif');
+      expect(
+        String.fromCharCodes(File(path).readAsBytesSync(), 4, 12),
+        'ftypavif',
+      );
     }
     for (final children in [false, true]) {
       for (final occupied in [false, true]) {
         for (final completed in [false, true]) {
-          paths.add(MapAssets.marker(
-            children: children, occupied: occupied, completed: completed,
-          ));
+          paths.add(
+            MapAssets.marker(
+              children: children,
+              occupied: occupied,
+              completed: completed,
+            ),
+          );
         }
       }
     }
-    expect(paths, hasLength(54));
+    expect(paths, hasLength(90));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);
       expect(file.existsSync(), isTrue, reason: path);
       totalBytes += file.lengthSync();
     }
-    expect(totalBytes, lessThan(3500000));
+    // Keep the original 3.5 MB / 54 file budget per asset as the atlas grows.
+    expect(totalBytes, lessThan(3500000 * paths.length / 54));
   });
 
   test('the camera, hero and marker agree at all ten stops', () {
@@ -68,35 +78,54 @@ void main() {
         viewport.width,
         TreasureMapLayout.mapHeightFor(viewport, 10),
       );
-      final panel = Size(size.width, size.height / 3 * PanelSpace.height / PanelSpace.step);
+      final panel = Size(
+        size.width,
+        size.height / 3 * PanelSpace.height / PanelSpace.step,
+      );
       final span = PanelSpace.widthFor(panel);
       for (final dpr in [1.0, 1.5, 2.0, 3.0]) {
         final scale = dpr * panel.height / PanelSpace.height;
         expect(span * scale, greaterThanOrEqualTo(dpr * size.width - 1e-6));
-        expect(span - 2*PanelSpace.blendStart, lessThanOrEqualTo(PanelSpace.height));
-        expect(PanelSpace.bankX(.9, span) - PanelSpace.bankX(.8, span),
-            closeTo(PanelSpace.width * .1, 1e-5));
+        expect(
+          span - 2 * PanelSpace.blendStart,
+          lessThanOrEqualTo(PanelSpace.height),
+        );
+        expect(
+          PanelSpace.bankX(.9, span) - PanelSpace.bankX(.8, span),
+          closeTo(PanelSpace.width * .1, 1e-5),
+        );
       }
       for (final mirrored in [true, false]) {
         final geometry = TreasureMapGeometry.build(
-          size: size, mirrored: mirrored, count: 10,
+          size: size,
+          mirrored: mirrored,
+          count: 10,
         );
         var previous = 0.0;
         for (var i = 0; i < 10; i++) {
           final distance = geometry.stageOffsets[i];
           final ground = geometry.grounds[i];
           expect(distance, greaterThan(previous));
-          expect((geometry.pointAtDistance(distance) - ground).distance, lessThan(1));
-          expect(ground.dx, inInclusiveRange(
-            StageMarker.width / 2, size.width - StageMarker.width / 2,
-          ));
+          expect(
+            (geometry.pointAtDistance(distance) - ground).distance,
+            lessThan(1),
+          );
+          expect(
+            ground.dx,
+            inInclusiveRange(
+              StageMarker.width / 2,
+              size.width - StageMarker.width / 2,
+            ),
+          );
           previous = distance;
         }
       }
     }
   });
 
-  testWidgets('wide terrain uses just the three active paintings', (tester) async {
+  testWidgets('wide terrain uses just the three active paintings', (
+    tester,
+  ) async {
     const size = Size(844, 390);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -106,7 +135,10 @@ void main() {
     final context = tester.element(find.byType(SizedBox));
     await tester.runAsync(() async {
       for (final name in theme.style.landmarks) {
-        await precacheImage(AvifAsset(MapAssets.terrain(name, GameArt.adult)), context);
+        await precacheImage(
+          AvifAsset(MapAssets.terrain(name, GameArt.adult)),
+          context,
+        );
       }
     });
     await tester.pumpWidget(
@@ -115,7 +147,10 @@ void main() {
         child: SingleChildScrollView(
           child: SizedBox(
             height: 2068,
-            child: IllustratedTerrain(theme: theme, size: const Size(844, 2068)),
+            child: IllustratedTerrain(
+              theme: theme,
+              size: const Size(844, 2068),
+            ),
           ),
         ),
       ),
@@ -123,13 +158,22 @@ void main() {
     await tester.pump();
     expect(find.byType(EnvironmentImage), findsNWidgets(3));
     final sources = tester.widgetList<Image>(find.byType(Image));
-    expect(sources.where((w) => w.image is AvifAsset &&
-        (w.image as AvifAsset).path.contains('/maps/')), hasLength(3));
+    expect(
+      sources.where(
+        (w) =>
+            w.image is AvifAsset &&
+            (w.image as AvifAsset).path.contains('/maps/'),
+      ),
+      hasLength(3),
+    );
     for (final image in sources) {
       expect(image.centerSlice, isNull);
       expect(image.fit, isNot(BoxFit.fill));
     }
-    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -600));
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -600),
+    );
     await tester.pump(const Duration(milliseconds: 350));
     expect(tester.takeException(), isNull);
   });

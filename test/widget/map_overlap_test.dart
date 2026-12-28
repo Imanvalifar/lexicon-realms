@@ -31,7 +31,8 @@ void main() {
     for (final (name, width) in [
       ('jungle', 388),
       ('jungle', 492),
-      ('wilds', 844),
+      ('jungle', 844),
+      ('jungle', 1404),
     ]) {
       final theme = TreasureMapThemes.resolve(name);
       final panels = theme.style.landmarks;

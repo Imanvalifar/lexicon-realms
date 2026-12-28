@@ -4,7 +4,9 @@ Development only: Python 3.11+, Pillow >=12 (AVIF), numpy and scipy.
 Motion regions use percentages. Foreground contours and rotors use source pixels.
 """
 import argparse
+import io
 import json
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +17,27 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/environment'
 ART = ROOT / 'assets/images'
 SCENES = json.loads(Path(__file__).with_name('scenery.json').read_text())
+
+
+def publish(path, data):
+    """Never expose a partially encoded texture to a running Flutter build."""
+    if path.exists() and path.read_bytes() == data:
+        return
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        pending = Path(tmp.name)
+        try:
+            tmp.write(data)
+            tmp.close()
+            pending.chmod(0o644)
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def save(image, path, **options):
+    encoded = io.BytesIO()
+    image.save(encoded, format=Image.registered_extensions()[path.suffix], **options)
+    publish(path, encoded.getvalue())
 
 
 def motion(image, scene, panel):
@@ -133,7 +156,7 @@ def rotor(image, spec, name):
 
 
 def quilt(inputs):
-    """Synthesize one non-periodic clearing per material, shared by islands.
+    """Synthesize one non-periodic clearing from matching panels.
 
     Sample the unobstructed middle of matching paintings at native scale.
     Minimize overlap error among candidate patches, cross-fading only a
@@ -206,7 +229,7 @@ def main():
             if args.check:
                 assert np.array_equal(mask, Image.open(path)), key
             else:
-                mask.save(path, optimize=True)
+                save(mask, path, optimize=True)
             extension = f", Ground.{ground}" if panel else ''
             if spec := scene.get('rotor'):
                 layer = OUT / 'layers' / f'{world}_{name}.webp'
@@ -214,7 +237,7 @@ def main():
                 if args.check:
                     assert Image.open(layer).size == sheet.size
                 else:
-                    sheet.save(layer, quality=95, method=6)
+                    save(sheet, layer, quality=95, method=6)
                 x, y, radius = spec['pivot']
                 extension += f", Rotor({x}, {y}, {radius}, {spec['rate']})"
             if points := scene.get('foreground'):
@@ -233,11 +256,11 @@ def main():
     if args.check:
         assert data == dart.read_text()
     else:
-        dart.write_text(data)
+        publish(dart, data.encode())
     for name, keys in grounds.items():
         path = OUT / 'ground' / f'{name}.avif'
         if not args.check:
-            quilt(keys).save(path, quality=63, speed=7, max_threads=2)
+            save(quilt(keys), path, quality=63, speed=7, max_threads=2)
         with Image.open(path) as im:
             assert im.size == (1024, 1024) and im.mode == 'RGBA'
     print(f'{len(SCENES)} masks, {len(grounds)} clearings, '

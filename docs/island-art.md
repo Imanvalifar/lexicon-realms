@@ -41,3 +41,11 @@ The registered [mask regions](../tool/scenery.json) are authored in source perce
 - `python3 tool/prepare_scenery.py --check` verifies inventory, mask registration and generated definitions.
 - `flutter test --no-pub test/session/atlas_expansion_test.dart test/svg/world_inventory_test.dart test/widget/animated_art_test.dart test/widget/map_overlap_test.dart` exercises stage routing, reachable art, motion, fallback and overlap.
 - `python3 tool/profile_living_web.py` checks the registered landscapes in both orientations using a software-rendered release build.
+
+## Scrolling terrain
+
+The first six new routes are Emerald Wilds, Tailor's Cove, Cobble Cottage Isle, Wayfarer's Archipelago, Clockwork Quay and Apothecary Atoll. Each adds three independent landmarks in each world. The [route table](../lib/features/home/presentation/widgets/map/map_scenery.dart) lists them from summit to shore.
+
+These original ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. A low-error cut across the 160-pixel overlap keeps the banks opaque, with a softer transition over unobstructed ground. The original Wildpaw hedgehog retains its independent foreground clip. The wide version reveals a non-tiling clearing sampled from the route's own terrain. Its additional water carries the local current through the opening. Mask regions exclude the joins and protect faces, buildings and props.
+
+The Flutter map budget check retains the original average bytes per asset. Only three panels and, on wide screens, the active clearing are needed at once. No source sheets ship in the app.

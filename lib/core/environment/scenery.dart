@@ -454,6 +454,105 @@ const adultPanels = <String, Scenery>{
     Field(Effect.glint, 5, 70, 35, 22, 35),
     Field(Effect.sand, 7, 2, 69, 96, 16, speed: 1.4),
   ], panel: true),
+  'aerodrome': Scenery([
+    _shoals,
+    Field(Effect.lantern, 1, 25, 59, 0, 0),
+    Field(Effect.glint, 7, 4, 5, 29, 31),
+  ], panel: true),
+  'apiary': Scenery([
+    _pollen,
+    Field(Effect.butterfly, 1, 3, 38, 27, 35),
+    Field(Effect.glint, 4, 77, 41, 19, 21),
+  ], panel: true),
+  'bobbin': Scenery([
+    _pollen,
+    Field(Effect.glint, 10, 2, 12, 21, 64),
+    Field(Effect.butterfly, 1, 74, 62, 26, 17),
+  ], panel: true),
+  'carillon': Scenery([
+    _petals,
+    Field(Effect.lantern, 1, 18, 18, 0, 0),
+    Field(Effect.lantern, 1, 18, 41, 0, 0),
+    Field(Effect.glint, 4, 89, 21, 10, 15),
+    Field(Effect.ripple, 4, 84, 65, 14, 6),
+  ], panel: true),
+  'compass': Scenery([
+    _shoals,
+    Field(Effect.glint, 6, 1, 41, 21, 17),
+    Field(Effect.glint, 7, 75, 49, 23, 15),
+  ], panel: true),
+  'elixir': Scenery([
+    _pollen,
+    Field(Effect.magic, 5, 5, 43, 9, 9),
+    Field(Effect.bubble, 4, 17, 29, 8, 15),
+  ], panel: true),
+  'ferry': Scenery([
+    _leaves,
+    Field(Effect.smoke, 3, 5, 29, 6, 9),
+    Field(Effect.ripple, 8, 2, 69, 17, 14),
+  ], panel: true),
+  'hearth': Scenery([
+    _petals,
+    Field(Effect.lantern, 1, 14, 43, 0, 0, scale: 1.7),
+    Field(Effect.butterfly, 2, 63, 39, 24, 35),
+  ], panel: true),
+  'herbalist': Scenery([
+    _leaves,
+    Field(Effect.lantern, 1, 17, 39, 0, 0, scale: 1.8),
+    Field(Effect.butterfly, 2, 57, 38, 31, 30),
+  ], panel: true),
+  'indigo': Scenery([
+    _leaves,
+    Field(Effect.ripple, 5, 75, 42, 20, 5),
+    Field(Effect.ripple, 5, 78, 56, 19, 3),
+    Field(Effect.ripple, 4, 82, 68, 14, 3),
+  ], panel: true),
+  'kitchen': Scenery([
+    _pollen,
+    Field(Effect.ember, 5, 0, 33, 11, 14),
+    Field(Effect.smoke, 4, 14, 23, 8, 12),
+  ], panel: true),
+  'lagoon': Scenery([
+    _shoals,
+    Field(Effect.cascade, 7, 92, 11, 4, 16),
+    Field(Effect.cascade, 5, 85, 56, 4, 15),
+    Field(Effect.bubble, 6, 14, 48, 28, 31),
+  ], panel: true),
+  'owlgate': Scenery([
+    _leaves,
+    Field(Effect.glint, 4, 7, 18, 19, 15),
+    Field(Effect.butterfly, 1, 68, 35, 25, 38),
+  ], panel: true),
+  'pottery': Scenery([
+    _sparks,
+    Field(Effect.smoke, 5, 13, 27, 5, 19),
+    Field(Effect.butterfly, 1, 70, 24, 28, 32),
+  ], panel: true),
+  'quayside': Scenery([
+    _pollen,
+    Field(Effect.lantern, 1, 17, 52, 0, 0),
+    Field(Effect.lantern, 1, 17, 74, 0, 0),
+    Field(Effect.glint, 6, 3, 36, 15, 9),
+  ], panel: true),
+  'spring': Scenery([
+    _petals,
+    Field(Effect.cascade, 7, 81, 25, 6, 20),
+    Field(Effect.ripple, 8, 64, 50, 31, 11),
+    Field(Effect.smoke, 3, 65, 38, 13, 12),
+  ], panel: true),
+  'velvet': Scenery([
+    _petals,
+    Field(Effect.lantern, 1, 27, 29, 0, 0),
+    Field(Effect.glint, 6, 3, 46, 22, 27),
+  ], panel: true),
+  'willow': Scenery([
+    _pollen,
+    Field(Effect.cascade, 7, 10, 43, 5, 9),
+    Field(Effect.ripple, 6, 5, 52, 22, 7),
+    Field(Effect.lantern, 1, 80, 23, 0, 0),
+    Field(Effect.lantern, 1, 84, 35, 0, 0),
+    Field(Effect.lantern, 1, 86, 47, 0, 0),
+  ], panel: true),
 };
 
 const kidPanels = <String, Scenery>{
@@ -584,5 +683,99 @@ const kidPanels = <String, Scenery>{
     _sand,
     Field(Effect.glint, 5, 65, 8, 28, 21),
     Field(Effect.butterfly, 1, 11, 31, 32, 37),
+  ], panel: true),
+  'aerodrome': Scenery([
+    _shoals,
+    Field(Effect.bubble, 6, 63, 40, 13, 19),
+    Field(Effect.glint, 4, 1, 20, 15, 17),
+  ], panel: true),
+  'apiary': Scenery([
+    _pollen,
+    Field(Effect.butterfly, 2, 7, 21, 24, 38),
+    Field(Effect.lantern, 1, 84, 23, 0, 0),
+    Field(Effect.lantern, 1, 94, 38, 0, 0),
+  ], panel: true),
+  'bobbin': Scenery([
+    _petals,
+    Field(Effect.glint, 4, 70, 38, 23, 15),
+    Field(Effect.butterfly, 1, 2, 66, 24, 13),
+  ], panel: true),
+  'carillon': Scenery([
+    _pollen,
+    Field(Effect.lantern, 1, 12, 70, 0, 0, scale: 1.3),
+    Field(Effect.glint, 4, 75, 22, 19, 16),
+  ], panel: true),
+  'compass': Scenery([
+    _shoals,
+    Field(Effect.glint, 6, 66, 20, 34, 16),
+    Field(Effect.bubble, 4, 6, 34, 17, 31),
+  ], panel: true),
+  'elixir': Scenery([
+    _pollen,
+    Field(Effect.magic, 4, 75, 29, 19, 11),
+    Field(Effect.glint, 4, 72, 54, 14, 18),
+  ], panel: true),
+  'ferry': Scenery([
+    _petals,
+    Field(Effect.ripple, 5, 74, 69, 18, 7),
+    Field(Effect.glint, 5, 12, 25, 12, 34),
+  ], panel: true),
+  'hearth': Scenery([
+    _pollen,
+    Field(Effect.lantern, 1, 9, 51, 0, 0, scale: 1.7),
+    Field(Effect.glint, 4, 65, 43, 21, 18),
+  ], panel: true),
+  'herbalist': Scenery([
+    _pollen,
+    Field(Effect.butterfly, 2, 60, 29, 16, 35),
+    Field(Effect.glint, 6, 69, 43, 21, 23),
+  ], panel: true),
+  'indigo': Scenery([
+    _pollen,
+    Field(Effect.glint, 4, 76, 55, 16, 15),
+    Field(Effect.petal, 5, 4, 0, 19, 38),
+  ], panel: true),
+  'kitchen': Scenery([
+    _petals,
+    Field(Effect.smoke, 4, 59, 10, 6, 16),
+    Field(Effect.lantern, 1, 90, 38, 0, 0),
+    Field(Effect.butterfly, 1, 3, 33, 23, 27),
+  ], panel: true),
+  'lagoon': Scenery([
+    _shoals,
+    Field(Effect.bubble, 6, 11, 9, 15, 16),
+    Field(Effect.glint, 6, 70, 34, 25, 27),
+  ], panel: true),
+  'owlgate': Scenery([
+    _pollen,
+    Field(Effect.lantern, 1, 6, 25, 0, 0),
+    Field(Effect.lantern, 1, 11, 49, 0, 0),
+    Field(Effect.lantern, 1, 9, 71, 0, 0),
+  ], panel: true),
+  'pottery': Scenery([
+    _petals,
+    Field(Effect.glint, 4, 67, 15, 19, 14),
+    Field(Effect.butterfly, 1, 12, 34, 23, 23),
+  ], panel: true),
+  'quayside': Scenery([
+    _leaves,
+    Field(Effect.lantern, 1, 83, 24, 0, 0, scale: 1.6),
+    Field(Effect.glint, 5, 12, 38, 14, 22),
+  ], panel: true),
+  'spring': Scenery([
+    _petals,
+    Field(Effect.smoke, 3, 15, 16, 8, 11),
+    Field(Effect.butterfly, 1, 69, 22, 21, 44),
+  ], panel: true),
+  'velvet': Scenery([
+    _petals,
+    Field(Effect.glint, 6, 0, 33, 29, 25),
+    Field(Effect.butterfly, 1, 64, 5, 24, 29),
+  ], panel: true),
+  'willow': Scenery([
+    _petals,
+    Field(Effect.cascade, 6, 86, 19, 9, 8),
+    Field(Effect.cascade, 5, 74, 30, 9, 8),
+    Field(Effect.ripple, 6, 70, 55, 19, 6),
   ], panel: true),
 };

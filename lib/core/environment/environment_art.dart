@@ -4,7 +4,27 @@ import 'package:flutter/foundation.dart';
 
 part 'environment_art.g.dart';
 
-enum Ground { grass, meadow, shore, sand, paving, basalt, sea, ice, violet }
+/// Each material has a dedicated non-tiling clearing per world.
+/// Only open water carries the current through the extended centre.
+enum Ground {
+  grass,
+  meadow,
+  shore,
+  sand,
+  paving,
+  basalt,
+  sea,
+  ice,
+  violet,
+  wildgrass,
+  roseTile,
+  honeyBrick,
+  lagoon,
+  slate,
+  mint;
+
+  bool get isWater => this == sea || this == lagoon;
+}
 
 enum Biome {
   forest,

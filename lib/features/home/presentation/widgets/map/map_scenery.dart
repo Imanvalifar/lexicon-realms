@@ -7,19 +7,18 @@ import 'package:material_ui/material_ui.dart';
 import 'map_theme.dart';
 
 /// Each entry runs from the destination down to the starting shore.
-/// Share individual paintings without repeating an entire island.
 extension MapScenery on MapArtStyle {
   List<String> get landmarks => switch (this) {
     MapArtStyle.jungle => const ['guardian', 'canopy', 'brook'],
     MapArtStyle.feast => const ['beacon', 'bakery', 'market'],
-    MapArtStyle.wilds => const ['canopy', 'brook', 'guardian'],
+    MapArtStyle.wilds => const ['owlgate', 'willow', 'apiary'],
     MapArtStyle.prism => const ['coral', 'sails', 'shipyard'],
     MapArtStyle.village => const ['clock', 'cloth', 'mill'],
-    MapArtStyle.tailor => const ['cloth', 'clock', 'market'],
-    MapArtStyle.cottage => const ['mill', 'canopy', 'cloth'],
-    MapArtStyle.voyage => const ['beacon', 'coral', 'sails'],
-    MapArtStyle.harbor => const ['clock', 'bakery', 'beacon'],
-    MapArtStyle.apothecary => const ['brook', 'canopy', 'mill'],
+    MapArtStyle.tailor => const ['velvet', 'indigo', 'bobbin'],
+    MapArtStyle.cottage => const ['kitchen', 'hearth', 'pottery'],
+    MapArtStyle.voyage => const ['aerodrome', 'lagoon', 'compass'],
+    MapArtStyle.harbor => const ['carillon', 'ferry', 'quayside'],
+    MapArtStyle.apothecary => const ['elixir', 'spring', 'herbalist'],
     MapArtStyle.dockyard => const ['shipyard', 'sails', 'beacon'],
     MapArtStyle.academy => const ['library', 'orrery', 'citadel'],
     MapArtStyle.guild => const ['citadel', 'clock', 'market'],
