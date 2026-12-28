@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
@@ -233,13 +234,28 @@ class _WorldCard extends StatelessWidget {
               color: accentColor.withValues(alpha: 0.65),
               width: 2,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: accentColor.withValues(alpha: 0.22),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
+            // Large blur masks are expensive to composite every time a
+            // hero or a background moves in a software-rendered browser.
+            boxShadow: kIsWeb
+                ? [
+                    const BoxShadow(
+                      color: Color(0x66030618),
+                      offset: Offset(0, 12),
+                      spreadRadius: -3,
+                    ),
+                    BoxShadow(
+                      color: accentColor.withValues(alpha: .36),
+                      offset: const Offset(0, 6),
+                      spreadRadius: -1,
+                    ),
+                  ]
+                : [
+                    BoxShadow(
+                      color: accentColor.withValues(alpha: .22),
+                      blurRadius: 24,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
           ),
           child: RealmCard(
             children: mode.isChildren,

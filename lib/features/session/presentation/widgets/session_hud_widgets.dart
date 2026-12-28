@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
@@ -348,11 +349,11 @@ class PromptCard extends StatelessWidget {
           color: mode.accentColor.withValues(alpha: 0.45),
           width: 1.6,
         ),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: Color(0x59000000),
+            blurRadius: kIsWeb ? 0 : 20,
+            offset: Offset(0, kIsWeb ? 5 : 8),
           ),
         ],
       ),
@@ -501,8 +502,8 @@ class FeedbackCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: accent.withValues(alpha: 0.28),
-            blurRadius: 26,
-            offset: const Offset(0, 8),
+            blurRadius: kIsWeb ? 0 : 26,
+            offset: const Offset(0, kIsWeb ? 5 : 8),
           ),
         ],
       ),

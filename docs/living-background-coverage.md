@@ -86,4 +86,18 @@ Small web characters reuse up to 24 cropped textures made from their SVG layers.
 - `flutter test test/widget/game_hero_integration_test.dart` exercises six real session boards in both worlds and rotates through phone sizes. Map tests cover stage alignment, camera and hero movement.
 - `python3 tool/profile_living_web.py` builds an independent release entry point, exercises production scenery widgets in local headless Chrome, verifies frame changes, measures 90 delivered frame intervals per sample and checks image-cache references after 30 more scene switches. A second pass loads the bundled vocabulary seed and mounts the world selector and all six game session pages. It waits for the HUD to enter play and for the environmental clock to advance. The shipping client uses its own entry point. The Flutter release workflow logs these results under `SCENERY`.
 
+### Measured cache and frame delivery
+
+The [December 28 Chrome run](https://github.com/Imanvalifar/lexicon-realms/actions/runs/52238847847) used 90 delivered frames per sample on a GitHub runner with SwiftShader. All 60 motion checks passed. After all backgrounds had been visited, decoded image-cache bytes held steady at 19,100,064 over 30 additional switches, down from 104,191,344 before the retention limit. Live and pending image counts were zero after unmounting. Clearing the cache released the remaining entries.
+
+| Sample before web shadow tuning | Mean FPS |
+| --- | ---: |
+| Grove / Snow | 59.2 / 59.4 |
+| Adult map / Kids’ map, stationary camera | 53.1 / 60.0 |
+| World selector | 21.5 |
+| Orchard Rush / Rune Bridge / Treasure Quest | 59.3 / 49.7 / 43.9 |
+| Spell Forge / Boss Battle / Prism Putt | 49.0 / 47.0 / 46.2 |
+
+The selector was the slowest sample. The next revision uses offset shadows on the web selector, game prompt and Prism Putt controls to avoid repeatedly compositing large blurred regions. See the [latest release run](https://github.com/Imanvalifar/lexicon-realms/actions/workflows/flutter.yml) for the corresponding measurements.
+
 Frame rates vary with hardware and browser load. The first software WebGL pass isolates scenery. Session samples include the game, characters and HUD, with audio off and no input during timing. Cache counters track retained Flutter images and do not measure total process or GPU memory. Physical 60 Hz and 120 Hz device profiling and iOS visual review remain release checks for a device lab.

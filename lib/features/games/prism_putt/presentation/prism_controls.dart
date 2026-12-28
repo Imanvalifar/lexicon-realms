@@ -45,8 +45,11 @@ class _WordPocket extends StatelessWidget {
               width: highlight ? 2.4 : 1.4,
             ),
             boxShadow: [
-              BoxShadow(color: color.withValues(alpha: highlight ? 0.30 : 0.12),
-                  blurRadius: highlight ? 12 : 5),
+              BoxShadow(
+                color: color.withValues(alpha: highlight ? .30 : .12),
+                blurRadius: kIsWeb ? 0 : (highlight ? 12 : 5),
+                offset: kIsWeb ? const Offset(0, 3) : Offset.zero,
+              ),
             ],
           ),
           child: Padding(
