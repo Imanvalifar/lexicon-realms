@@ -1,0 +1,43 @@
+# Island art and companion expansion
+
+## Campaign landscapes
+
+Each of the 22 islands has an exclusive landscape in each world. The same island keeps its identity across its ten lessons, all six games, atlas tile, notice and preview. Practice mode retains its existing defaults. The source of truth is [RealmArt.islands](../lib/core/widgets/realm_scene.dart).
+
+| Island | Citadel | Animal Kingdom |
+| --- | --- | --- |
+| Wildpaw Isle | grove | meadow |
+| Feast Harbor | banquet | shortcake |
+| Emerald Wilds | greenheart | rainwood |
+| Prism Reef | prismatic | rainreef |
+| Hearthstone Village | village | cosyvillage |
+| Tailor's Cove | silkshore | patchwork |
+| Cobble Cottage Isle | lanternhouse | teacottage |
+| Wayfarer's Archipelago | harbor | airmail |
+| Clockwork Quay | clockport | beach |
+| Apothecary Atoll | physic | mint |
+| Artisan's Dockyard | dockworks | toydocks |
+| Scholar's Spire | academy | storybook |
+| Merchant Guild Isle | exchange | penny |
+| Parley Point | echoes | seasong |
+| Summit of Trials | trial | peaklet |
+| Crown of Honor | honor | regalia |
+| Isle of Riddles | labyrinth | puzzles |
+| Astral Observatory | observatory | moonbear |
+| Frostbound Fjord | frost | snow |
+| Hourglass Sands | dunes | caramel |
+| Wyrmfire Forge | forge | warmwing |
+| Celestial Archive | archive | dreamstack |
+
+### Source and registration
+
+The 12 original landscapes are unchanged. The 32 additional scenes are original OpenAI ImageGen illustrations made for this project. The art direction pairs luminous fantasy gouache with handmade felt dioramas. Each location was composed separately on a production sheet. Each full panel was exported once, with a six-pixel guard against neighbouring art, to a 756 × 500 AVIF. There are 14 new Citadel paintings and 18 new Animal Kingdom paintings. The existing 75 KiB average budget per Citadel landscape remains in effect.
+
+The registered [mask regions](../tool/scenery.json) are authored in source percentages. For example, Clockwork Quay separates the canal current from the boat hulls and the clock dial, while Emerald Wilds keeps raindrops off the mushroom door. Use [prepare_scenery.py](../tool/prepare_scenery.py) to rebuild masks. The [atmosphere profiles](../lib/core/environment/scenery.dart) follow each painting's aspect ratio.
+
+### Verification
+
+- `python3 tool/audit_island_art.py` compares exact file hashes and 99-bit luminance DCT fingerprints against every other full illustration, reflection, and 70–90% central and corner crops. A distance of 10 bits or less flags a pair for review. This is a screening tool. Review composition, focal subjects and joins visually as well.
+- `python3 tool/prepare_scenery.py --check` verifies inventory, mask registration and generated definitions.
+- `flutter test --no-pub test/session/atlas_expansion_test.dart test/svg/world_inventory_test.dart test/widget/animated_art_test.dart test/widget/map_overlap_test.dart` exercises stage routing, reachable art, motion, fallback and overlap.
+- `python3 tool/profile_living_web.py` checks the registered landscapes in both orientations using a software-rendered release build.

@@ -35,30 +35,69 @@ void main() {
           config: SessionConfig.fromStage(stage),
           bundle: bundle,
         );
-        expect(questions.length, greaterThanOrEqualTo(stage.goalCount),
-            reason: stage.id);
+        expect(
+          questions.length,
+          greaterThanOrEqualTo(stage.goalCount),
+          reason: stage.id,
+        );
       }
     }
-    expect(scenes, hasLength(8));
+    expect(scenes, hasLength(bundle.maps.length));
     final size = scenes.fold<int>(0, (n, path) => n + File(path).lengthSync());
-    expect(size, lessThan(600 * 1024));
+    // Preserve the original 600 KiB for 8 landscapes per-image budget.
+    expect(size, lessThan(scenes.length * 75 * 1024));
   });
 
-  test('All four expedition bosses keep player scaling and load their gear', () {
-    final heads = <String>{};
-    for (final map in bundle.maps.where((map) => map.order > 18)) {
-      final stages = bundle.stages.where((stage) => stage.mapId == map.id);
-      expect(stages.map((s) => s.mode).toSet(), GameMode.values.toSet());
-      final boss = EnemyScaling.forEncounter(8, stages.last.id);
-      expect(boss.name, stages.last.bossName);
-      expect(boss.power, EnemyScaling.forLevel(8).power);
-      expect(heads.add(boss.headPath), isTrue);
-      for (final path in boss.assetPaths) {
-        expect(File(path).existsSync(), isTrue, reason: path);
+  test(
+    'Island addresses never alias across worlds or fall back to practice',
+    () {
+      expect(
+        RealmArt.islands.keys.toSet(),
+        bundle.maps.map((map) => map.id).toSet(),
+      );
+      final seen = <String>{};
+      for (final map in bundle.maps) {
+        for (final kids in [false, true]) {
+          final image = RealmArt.path(map.id, children: kids);
+          expect(seen.add(image), isTrue, reason: map.id);
+          for (final stage in bundle.stages.where(
+            (stage) => stage.mapId == map.id,
+          )) {
+            expect(RealmArt.path(stage.id, children: kids), image);
+          }
+        }
       }
-    }
-    expect(heads, hasLength(4));
-  });
+      expect(seen, hasLength(44));
+      expect(RealmArt.resolve('future_isle_5', fallback: 'forge'), 'forge');
+      expect(
+        RealmArt.resolve(null, children: true, fallback: 'forge'),
+        'storybook',
+      );
+      expect(
+        RealmArt.resolve(null, children: true, fallback: 'harbor'),
+        'beach',
+      );
+    },
+  );
+
+  test(
+    'All four expedition bosses keep player scaling and load their gear',
+    () {
+      final heads = <String>{};
+      for (final map in bundle.maps.where((map) => map.order > 18)) {
+        final stages = bundle.stages.where((stage) => stage.mapId == map.id);
+        expect(stages.map((s) => s.mode).toSet(), GameMode.values.toSet());
+        final boss = EnemyScaling.forEncounter(8, stages.last.id);
+        expect(boss.name, stages.last.bossName);
+        expect(boss.power, EnemyScaling.forLevel(8).power);
+        expect(heads.add(boss.headPath), isTrue);
+        for (final path in boss.assetPaths) {
+          expect(File(path).existsSync(), isTrue, reason: path);
+        }
+      }
+      expect(heads, hasLength(4));
+    },
+  );
 
   test('Play Box items, scenes and challengers use only animal artwork', () {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);
@@ -86,11 +125,14 @@ void main() {
       expect(clean.hatPath, isNull);
       checkPaths(clean.allPaths);
       for (final item in items) {
-        final rig = HeroVisualCatalog.resolveLayers(
-          pet.id, {item.slot.storageKey: item.id},
-        );
+        final rig = HeroVisualCatalog.resolveLayers(pet.id, {
+          item.slot.storageKey: item.id,
+        });
         expect(rig.weaponPath, isNull);
-        expect(rig.allPaths, contains(HeroVisualCatalog.itemAssetPath(item.id)));
+        expect(
+          rig.allPaths,
+          contains(HeroVisualCatalog.itemAssetPath(item.id)),
+        );
         checkPaths(rig.allPaths);
       }
     }
@@ -103,7 +145,7 @@ void main() {
       expect(File(scene).existsSync(), isTrue);
       sets.add(scene);
     }
-    expect(sets, hasLength(4));
+    expect(sets, hasLength(bundle.maps.length));
   });
 
   test('Every recruit can wear each shop item in its designated slot', () {
@@ -111,10 +153,13 @@ void main() {
     expect(items.map((item) => item.id).toSet(), hasLength(52));
     for (final hero in CompanionCatalog.companionsFor(WorldMode.adult)) {
       for (final item in items) {
-        final layers = HeroVisualCatalog.resolveLayers(
-          hero.id, {item.slot.storageKey: item.id},
+        final layers = HeroVisualCatalog.resolveLayers(hero.id, {
+          item.slot.storageKey: item.id,
+        });
+        expect(
+          layers.allPaths,
+          contains(HeroVisualCatalog.itemAssetPath(item.id)),
         );
-        expect(layers.allPaths, contains(HeroVisualCatalog.itemAssetPath(item.id)));
         for (final path in layers.allPaths) {
           expect(File(path).existsSync(), isTrue, reason: path);
         }

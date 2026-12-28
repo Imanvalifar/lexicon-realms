@@ -56,17 +56,10 @@ int _differentPixels(Uint8List a, Uint8List b) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final scenes = <String, Scenery>{
-    for (final entry in realmProfiles.entries)
-      RealmArt.path(
-        null,
-        fallback: entry.key,
-        children: const {
-          'meadow',
-          'beach',
-          'storybook',
-          'snow',
-        }.contains(entry.key),
-      ): entry.value,
+    for (final entry in RealmArt.islands.entries) ...{
+      RealmArt.path(entry.key): realmProfiles[entry.value.adult]!,
+      RealmArt.path(entry.key, children: true): realmProfiles[entry.value.kid]!,
+    },
     for (final art in GameArt.values)
       for (final entry
           in (art == GameArt.kid ? kidPanels : adultPanels).entries)
@@ -77,7 +70,7 @@ void main() {
       environments.values.map((art) => art.source).toSet(),
       scenes.keys.toSet(),
     );
-    expect(environments.length, 60);
+    expect(environments.length, 92);
   });
 
   for (final art in environments.values) {

@@ -56,7 +56,8 @@ Future<void> show(Widget scene, Size size) async {
 }
 
 Future<Uint8List> capture() async {
-  final box = boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final box =
+      boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   final image = await box.toImage(pixelRatio: .65);
   try {
     final bytes = (await image.toByteData())!;
@@ -79,6 +80,7 @@ Future<void> verify(String name, EnvironmentArt art) async {
     }
     e.visitChildElements(visit);
   }
+
   while (!ready) {
     await frames(1);
     boundary.currentContext!.visitChildElements(visit);
@@ -128,14 +130,22 @@ Future<void> sample(String label) async {
     }
     e.visitChildElements(visit);
   }
+
   boundary.currentContext!.visitChildElements(visit);
-  await report('$label ($mode), 90 delivered frames, $rate fps, median $median ms, p95 $p95 ms, $late intervals >25ms');
+  await report(
+    '$label ($mode), 90 delivered frames, $rate fps, median $median ms, p95 $p95 ms, $late intervals >25ms',
+  );
 }
 
 Future<void> warm(String path) async {
   Object? failure;
-  await precacheImage(AvifAsset(path), boundary.currentContext!,
-      onError: (error, stack) { failure = error; });
+  await precacheImage(
+    AvifAsset(path),
+    boundary.currentContext!,
+    onError: (error, stack) {
+      failure = error;
+    },
+  );
   if (failure != null) throw StateError('Decode failed for $path ($failure)');
 }
 
@@ -145,19 +155,31 @@ Future<void> exercise() async {
   final cache = PaintingBinding.instance.imageCache;
   await report('Chrome release, production scenery widgets, software WebGL');
   final startup = Stopwatch()..start();
-  for (final id in realmProfiles.keys) {
-    final kids = const {'meadow', 'beach', 'storybook', 'snow'}.contains(id);
-    final scene = RealmScene(fallback: id, children: kids);
-    await warm(RealmArt.path(null, fallback: id, children: kids));
-    await show(scene, portrait);
-    if (id == realmProfiles.keys.first) await report('First landscape after mount, ${startup.elapsedMilliseconds} ms');
-    final art = environments['${kids ? 'kid' : 'adult'}/realms/$id']!;
-    await verify('$id portrait', art);
-    await show(scene, landscape);
-    await verify('$id landscape', art);
-    if (id == 'grove' || id == 'snow') await sample('$id landscape');
+  final landscapes = <String>{};
+  for (final island in RealmArt.islands.keys) {
+    for (final kids in [false, true]) {
+      final id = RealmArt.resolve(island, children: kids);
+      if (!landscapes.add(id)) throw StateError('Landscape reused: $id');
+      final scene = RealmScene(location: island, children: kids);
+      await warm(RealmArt.path(island, children: kids));
+      await show(scene, portrait);
+      if (landscapes.length == 1)
+        await report(
+          'First landscape after mount, ${startup.elapsedMilliseconds} ms',
+        );
+      final art = environments['${kids ? 'kid' : 'adult'}/realms/$id']!;
+      await verify('$id portrait', art);
+      await show(scene, landscape);
+      await verify('$id landscape', art);
+      if (id == 'grove' || id == 'snow') await sample('$id landscape');
+    }
   }
-  await report('12 landscapes in both orientations passed pixel checks');
+  if (landscapes.length != realmProfiles.length) {
+    throw StateError('Incomplete landscape coverage');
+  }
+  await report(
+    '${landscapes.length} landscapes in both orientations passed pixel checks',
+  );
   for (final art in GameArt.values) {
     final visited = <String>{};
     final kids = art == GameArt.kid;
@@ -171,22 +193,29 @@ Future<void> exercise() async {
       for (final id in panels) {
         await warm(MapAssets.terrain(id, art));
       }
-      await show(Theme(
-        data: theme,
-        child: SingleChildScrollView(
-          controller: controller,
-          child: SizedBox.fromSize(
-            size: tile,
-            child: IllustratedTerrain(theme: map, size: tile),
+      await show(
+        Theme(
+          data: theme,
+          child: SingleChildScrollView(
+            controller: controller,
+            child: SizedBox.fromSize(
+              size: tile,
+              child: IllustratedTerrain(theme: map, size: tile),
+            ),
           ),
         ),
-      ), portrait);
+        portrait,
+      );
       for (var i = 0; i < panels.length; i++) {
         if (!visited.add(panels[i])) continue;
         controller.jumpTo(i * tile.height / 3);
         await frames(3);
-        await verify('${art.name}/${panels[i]}', MapAssets.panel(panels[i], art));
-        if (visited.length == 1) await sample('${art.name} scrolling map at rest');
+        await verify(
+          '${art.name}/${panels[i]}',
+          MapAssets.panel(panels[i], art),
+        );
+        if (visited.length == 1)
+          await sample('${art.name} scrolling map at rest');
       }
     }
     const wide = Size(844, 2068);
@@ -195,16 +224,19 @@ Future<void> exercise() async {
       await warm(MapAssets.terrain(id, art));
       await warm(MapAssets.panel(id, art).clearing);
     }
-    await show(Theme(
-      data: theme,
-      child: SingleChildScrollView(
-        controller: controller,
-        child: SizedBox.fromSize(
-          size: wide,
-          child: IllustratedTerrain(theme: jungle, size: wide),
+    await show(
+      Theme(
+        data: theme,
+        child: SingleChildScrollView(
+          controller: controller,
+          child: SizedBox.fromSize(
+            size: wide,
+            child: IllustratedTerrain(theme: jungle, size: wide),
+          ),
         ),
       ),
-    ), landscape);
+      landscape,
+    );
     controller.jumpTo(1380);
     await frames(3);
     await verify('${art.name}/wide brook', MapAssets.panel('brook', art));
@@ -218,7 +250,9 @@ Future<void> exercise() async {
     await warm(RealmArt.path(null, fallback: id));
     // Include both resources in the baseline. The tour may have evicted
     // either of these masks during the wide-panel samples.
-    final mask = await SceneryCache.texture(environments['adult/realms/$id']!.mask);
+    final mask = await SceneryCache.texture(
+      environments['adult/realms/$id']!.mask,
+    );
     mask.dispose();
   }
   await frames(3);
@@ -232,17 +266,27 @@ Future<void> exercise() async {
   await show(const SizedBox.shrink(), portrait);
   await frames(3);
   final after = cache.currentSizeBytes;
-  if (after > before || cache.pendingImageCount != 0 || cache.liveImageCount != 0) {
-    throw StateError('Image references remained after teardown, live '
-        '${cache.liveImageCount}, pending ${cache.pendingImageCount}, bytes $before -> $after');
+  if (after > before ||
+      cache.pendingImageCount != 0 ||
+      cache.liveImageCount != 0) {
+    throw StateError(
+      'Image references remained after teardown, live '
+      '${cache.liveImageCount}, pending ${cache.pendingImageCount}, bytes $before -> $after',
+    );
   }
-  await report('30 further swaps, cached bytes $before -> $after, live 0, pending 0');
+  await report(
+    '30 further swaps, cached bytes $before -> $after, live 0, pending 0',
+  );
   cache.clear();
   if (cache.currentSizeBytes != 0) throw StateError('Cache did not clear');
-  await report('60 illustrations, cleared bytes ${cache.currentSizeBytes}');
+  await report(
+    '${environments.length} illustrations, cleared bytes ${cache.currentSizeBytes}',
+  );
   await profileSessions();
   await verifyRigLayers();
-  await report('PASS 60 illustrations, world selector and all six session boards');
+  await report(
+    'PASS ${environments.length} illustrations, world selector and all six session boards',
+  );
 }
 
 // Compare the web acceleration path with the original vector output at 1x.
@@ -260,7 +304,10 @@ Future<void> verifyRigLayers() async {
       final image = await picture.toImage(360, 460);
       try {
         final bytes = (await image.toByteData())!;
-        return bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+        return bytes.buffer.asUint8List(
+          bytes.offsetInBytes,
+          bytes.lengthInBytes,
+        );
       } finally {
         image.dispose();
       }
@@ -269,7 +316,10 @@ Future<void> verifyRigLayers() async {
     }
   }
 
-  for (final id in [CompanionCatalog.defaultAdultId, CompanionCatalog.defaultChildId]) {
+  for (final id in [
+    CompanionCatalog.defaultAdultId,
+    CompanionCatalog.defaultChildId,
+  ]) {
     final rig = HeroVisualCatalog.resolveLayers(id, const {});
     final layers = await HeroPartCache.preload(rig.allPaths);
     for (final entry in layers.entries) {
@@ -282,7 +332,9 @@ Future<void> verifyRigLayers() async {
         coverage += a[i];
       }
       if (coverage == 0 || difference > .025 * coverage) {
-        throw StateError('Web rig changed ${entry.key} by $difference of $coverage');
+        throw StateError(
+          'Web rig changed ${entry.key} by $difference of $coverage',
+        );
       }
     }
     await report('Matched ${layers.length} original vector layers for $id');
@@ -329,9 +381,15 @@ Future<void> profileSessions() async {
   ]) {
     await settings.selectWorld(world);
     final config = SessionConfig(
-      mode: mode, title: 'Practice', goalCount: 6, maxHearts: 4,
-      cefrLevels: const ['A1', 'A2'], categories: const [],
-      rewardXp: 100, rewardCoins: 50, seed: 14,
+      mode: mode,
+      title: 'Practice',
+      goalCount: 6,
+      maxHearts: 4,
+      cefrLevels: const ['A1', 'A2'],
+      categories: const [],
+      rewardXp: 100,
+      rewardCoins: 50,
+      seed: 14,
     );
     await show(page(GameSessionPage(config: config), world, size), size);
     final wait = Stopwatch()..start();
@@ -339,20 +397,26 @@ Future<void> profileSessions() async {
     var moving = false;
     void inspect(Element element) {
       final widget = element.widget;
-      if (widget is SessionTopBar) playing = widget.state.phase == SessionPhase.playing;
+      if (widget is SessionTopBar)
+        playing = widget.state.phase == SessionPhase.playing;
       if (widget is CustomPaint && widget.painter is LivingPainter) {
         moving = (widget.painter as LivingPainter).clock.seconds > 0;
       }
       element.visitChildElements(inspect);
     }
+
     while (!playing || !moving) {
       if (wait.elapsed.inSeconds > 20) {
-        throw StateError('Board $mode did not start, playing $playing, moving $moving');
+        throw StateError(
+          'Board $mode did not start, playing $playing, moving $moving',
+        );
       }
       await frames(4);
       boundary.currentContext!.visitChildElements(inspect);
     }
-    await sample('Session ${mode.name} ${world.name} ${size.width}x${size.height}');
+    await sample(
+      'Session ${mode.name} ${world.name} ${size.width}x${size.height}',
+    );
     await show(const SizedBox.shrink(), size);
   }
   await progression.close();
@@ -363,18 +427,20 @@ Future<void> main() async {
   FlutterError.onError = (error) {
     unawaited(report('FAIL Flutter ${error.exceptionAsString()}'));
   };
-  runApp(Directionality(
-    textDirection: TextDirection.ltr,
-    child: Center(
-      child: RepaintBoundary(
-        key: boundary,
-        child: ValueListenableBuilder<Widget>(
-          valueListenable: surface,
-          builder: (_, scene, _) => scene,
+  runApp(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: RepaintBoundary(
+          key: boundary,
+          child: ValueListenableBuilder<Widget>(
+            valueListenable: surface,
+            builder: (_, scene, _) => scene,
+          ),
         ),
       ),
     ),
-  ));
+  );
   try {
     await frames(2);
     await exercise();

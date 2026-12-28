@@ -8,7 +8,35 @@ import 'package:material_ui/material_ui.dart';
 /// Both Flutter and Flame use the same scene for a given campaign encounter.
 /// Practice sessions without a campaign stage retain their own fallback.
 abstract final class RealmArt {
-  static String path(String? mapOrStage, {
+  /// Paired by island, never by biome. The atlas and all ten lessons use
+  /// the same identity, including in the six different game boards.
+  static const islands = <String, ({String adult, String kid})>{
+    'wildpaw_isle': (adult: 'grove', kid: 'meadow'),
+    'feast_harbor': (adult: 'banquet', kid: 'shortcake'),
+    'emerald_wilds': (adult: 'greenheart', kid: 'rainwood'),
+    'prism_reef': (adult: 'prismatic', kid: 'rainreef'),
+    'hearthstone_village': (adult: 'village', kid: 'cosyvillage'),
+    'tailors_cove': (adult: 'silkshore', kid: 'patchwork'),
+    'cobble_cottage_isle': (adult: 'lanternhouse', kid: 'teacottage'),
+    'wayfarers_archipelago': (adult: 'harbor', kid: 'airmail'),
+    'clockwork_quay': (adult: 'clockport', kid: 'beach'),
+    'apothecary_atoll': (adult: 'physic', kid: 'mint'),
+    'artisans_dockyard': (adult: 'dockworks', kid: 'toydocks'),
+    'scholars_spire': (adult: 'academy', kid: 'storybook'),
+    'merchant_guild_isle': (adult: 'exchange', kid: 'penny'),
+    'parley_point': (adult: 'echoes', kid: 'seasong'),
+    'summit_of_trials': (adult: 'trial', kid: 'peaklet'),
+    'crown_of_honor': (adult: 'honor', kid: 'regalia'),
+    'isle_of_riddles': (adult: 'labyrinth', kid: 'puzzles'),
+    'astral_observatory': (adult: 'observatory', kid: 'moonbear'),
+    'frostbound_fjord': (adult: 'frost', kid: 'snow'),
+    'hourglass_sands': (adult: 'dunes', kid: 'caramel'),
+    'wyrmfire_forge': (adult: 'forge', kid: 'warmwing'),
+    'celestial_archive': (adult: 'archive', kid: 'dreamstack'),
+  };
+
+  static String path(
+    String? mapOrStage, {
     String fallback = 'grove',
     bool children = false,
   }) {
@@ -23,29 +51,18 @@ abstract final class RealmArt {
     bool children = false,
   }) {
     final map = mapOrStage?.replaceFirst(RegExp(r'_\d+$'), '');
-    final scene = switch (map) {
-      'wildpaw_isle' || 'emerald_wilds' || 'apothecary_atoll' => 'grove',
-      'feast_harbor' || 'prism_reef' || 'wayfarers_archipelago' ||
-      'clockwork_quay' || 'artisans_dockyard' || 'parley_point' => 'harbor',
-      'hearthstone_village' || 'tailors_cove' || 'cobble_cottage_isle' ||
-      'merchant_guild_isle' => 'village',
-      'scholars_spire' || 'crown_of_honor' || 'isle_of_riddles' => 'academy',
-      'summit_of_trials' || 'frostbound_fjord' => 'frost',
-      'astral_observatory' || 'celestial_archive' => 'archive',
-      'hourglass_sands' => 'dunes',
-      'wyrmfire_forge' => 'forge',
-      _ => fallback,
+    final island = islands[map];
+    if (island != null) return children ? island.kid : island.adult;
+
+    // Practice rounds predate the island catalog. Keep their defaults even
+    // when the caller provides an unknown stage from a newer save.
+    if (!children) return fallback;
+    return switch (fallback) {
+      'harbor' || 'dunes' || 'beach' => 'beach',
+      'frost' || 'snow' => 'snow',
+      'archive' || 'academy' || 'forge' || 'storybook' => 'storybook',
+      _ => 'meadow',
     };
-    if (children) {
-      final soft = switch (scene) {
-        'harbor' || 'dunes' || 'beach' => 'beach',
-        'frost' || 'snow' => 'snow',
-        'archive' || 'academy' || 'forge' || 'storybook' => 'storybook',
-        _ => 'meadow',
-      };
-      return soft;
-    }
-    return scene;
   }
 }
 

@@ -1,6 +1,6 @@
 # Living background coverage
 
-All 60 original AVIF illustrations have registered motion masks and separate atmospheric profiles. The 22 islands have 10 stages each and can be played in either world. The same campaign stage resolves to the same landscape across all six game modes. The art inventory covers 148 adult and 91 children's game images, including 169 SVGs, six map markers and four game-piece sheets. The AVIFs account for 3,877,967 bytes. The 60 masks, 15 shared terrain extensions and two windmill sheets add 1,870,914 source bytes. The original paintings are unchanged.
+The two worlds have 44 [exclusive island landscapes](island-art.md) and 48 map paintings. Every AVIF has a registered motion mask and atmosphere. Each island has ten stages. Each stage retains its landscape across all six game modes.
 
 ## Where the player sees them
 
@@ -16,7 +16,9 @@ All 60 original AVIF illustrations have registered motion masks and separate atm
 
 Launch icons, operating system splash imagery, hero layers, markers, HUD art and game pieces are outside the environmental pass. The trail is stationary to keep it aligned with touch targets.
 
-## Landscape profiles
+## Original landscape profiles
+
+See [the island inventory](island-art.md) for the expanded catalog.
 
 The source aspect ratio determines the center crop. All positions are relative to the original painting. The effect canvas clips to the view.
 
