@@ -155,6 +155,9 @@ Future<void> exercise() async {
   }
   await frames(3);
   final before = cache.currentSizeBytes;
+  if (before > 21 * 1024 * 1024) {
+    throw StateError('Decoded landscape cache exceeded 21 MiB after the tour');
+  }
   for (var i = 0; i < 30; i++) {
     await show(RealmScene(fallback: i.isEven ? 'academy' : 'grove'), portrait);
   }

@@ -1,6 +1,6 @@
 # Living background coverage
 
-All 60 AVIF illustrations have hand-placed motion profiles. The 22 islands have 10 stages each and can be played in either world. The same campaign stage resolves to the same landscape across all six game modes. The art inventory covers 148 adult and 97 children's game images, including 175 SVGs, six map markers and four game-piece sheets. The AVIFs account for 3,877,967 bytes. The animation layers add no raster files.
+All 60 AVIF illustrations have hand-placed motion profiles. The 22 islands have 10 stages each and can be played in either world. The same campaign stage resolves to the same landscape across all six game modes. The art inventory covers 148 adult and 91 children's game images, including 169 SVGs, six map markers and four game-piece sheets. The AVIFs account for 3,877,967 bytes. The animation layers add no raster files.
 
 ## Where the player sees them
 
@@ -74,11 +74,11 @@ The table uses the landmark keys in [map_scenery.dart](../lib/features/home/pres
 3. Link a landscape through `RealmArt.resolve` or a panel through `MapArtStyle.landmarks`. Check the narrowest crop and the bottom overlap. The [renderer](../lib/core/environment/scenery_renderer.dart) contains no asset paths.
 4. Run the tests below and review the result with reduced motion both on and off.
 
-[LivingLayer](../lib/core/environment/living_layer.dart) isolates repainting from the base image and game UI. Paths, shaders and motion parameters are reused. The clock stops when its app, tab, route or scroll area is inactive. It discards elapsed time while paused, bounds a long frame to 50 ms, and fades optional effects down when frames repeatedly miss the display cadence. Reduced motion removes the environmental painter. No simulation input, gameplay timer or score depends on the environment clock.
+[LivingLayer](../lib/core/environment/living_layer.dart) isolates repainting from the base image and game UI. Paths, shaders and motion parameters are reused. The image provider retains ten recently used full-size keys and skips live or pending images when evicting old landscapes. Thumbnails use the regular image cache. Island selection warms the next three panels before switching. The clock stops when its app, tab, route or scroll area is inactive. It discards elapsed time while paused, bounds a long frame to 50 ms, and fades optional effects down when frames repeatedly miss the display cadence. Reduced motion removes the environmental painter. No simulation input, gameplay timer or score depends on the environment clock.
 
 ## Verification
 
-- `flutter test test/svg/world_inventory_test.dart` verifies world ownership, all reachable sprites and campaign coverage. It rejects missing art, unused images and identical copies across worlds.
+- `flutter test test/svg/world_inventory_test.dart` verifies world ownership, all reachable sprites and campaign coverage. It rejects missing art, unused images and identical files within or across worlds.
 - `flutter test test/widget/animated_art_test.dart` decodes every AVIF and compares the original and two animated frames at two aspect ratios. It checks visible pixel differences, overlay coverage, overlap protection and balanced canvas saves.
 - `flutter test test/widget/living_layer_test.dart` checks pause, resume, motion preferences, scrolling, quality recovery and retained clock state.
 - `flutter test test/widget/game_hero_integration_test.dart` exercises six real session boards in both worlds and rotates through phone sizes. Map tests cover stage alignment, camera and hero movement.

@@ -19,6 +19,36 @@ class AvifAsset extends ImageProvider<AvifAsset> {
   Future<AvifAsset> obtainKey(ImageConfiguration configuration) =>
       SynchronousFuture(this);
 
+  // The atlas can otherwise fill the global cache with nearly 100 MiB of
+  // decoded terrain. Keep enough full-size entries for three islands plus a
+  // landscape without imposing a cache limit on unrelated Flutter images.
+  static const _fullSizeLimit = 10;
+  static final _recent = <AvifAsset>{};
+
+  @override
+  void resolveStreamForKey(
+    ImageConfiguration configuration,
+    ImageStream stream,
+    AvifAsset key,
+    ImageErrorListener handleError,
+  ) {
+    super.resolveStreamForKey(configuration, stream, key, handleError);
+    if (key.thumbnailWidth != null) return;
+    _recent
+      ..remove(key)
+      ..add(key);
+    if (_recent.length <= _fullSizeLimit) return;
+
+    final cache = PaintingBinding.instance.imageCache;
+    for (final old in _recent.toList(growable: false)) {
+      if (_recent.length <= _fullSizeLimit || old == key) break;
+      final status = cache.statusForKey(old);
+      if (status.live || status.pending) continue;
+      _recent.remove(old);
+      cache.evict(old, includeLive: false);
+    }
+  }
+
   @override
   ImageStreamCompleter loadImage(AvifAsset key, ImageDecoderCallback decode) =>
       OneFrameImageStreamCompleter(key._load());

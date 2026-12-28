@@ -85,6 +85,11 @@ abstract final class HeroVisualCatalog {
     return '$kImagesRoot/$stem.svg';
   }
 
+  static String petEyes(String species) => assetForStem(switch (species) {
+    'bunny' || 'kitten' || 'owl' => 'pet_eyes_lashes',
+    _ => 'pet_eyes_round',
+  });
+
   static const Map<String, String> _headKeyById = {
     'ranger_sylva': 'sylva',
     'mage_orin': 'orin',
@@ -237,7 +242,7 @@ abstract final class HeroVisualCatalog {
         costumePath: part(CompanionItemSlot.outfit),
         offhandPath: part(CompanionItemSlot.shieldOrBadge),
         headPath: assetForStem('pet_face_$species'),
-        eyesPath: assetForStem('pet_eyes_$species'),
+        eyesPath: petEyes(species),
         hatPath: part(CompanionItemSlot.headgear),
       );
     }

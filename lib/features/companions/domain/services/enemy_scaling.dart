@@ -94,7 +94,7 @@ class EnemyScaling {
         secondaryColor: const Color(0xFFFFCF78),
         headPath: HeroVisualCatalog.assetForStem('pet_face_$species'),
         bodyPath: HeroVisualCatalog.assetForStem('pet_body_$species'),
-        eyesPath: HeroVisualCatalog.assetForStem('pet_eyes_$species'),
+        eyesPath: HeroVisualCatalog.petEyes(species),
         hatPath: HeroVisualCatalog.assetForStem('kid_hat_$set'),
         backPath: HeroVisualCatalog.assetForStem('kid_back_$set'),
       );

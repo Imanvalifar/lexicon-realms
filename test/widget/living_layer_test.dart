@@ -23,6 +23,9 @@ void main() {
     expect(clock.seconds, phase);
     run(600, 16);
     expect(clock.density, closeTo(1, .001));
+    run(150, 20);
+    expect(clock.density, lessThan(.6));
+    run(600, 16);
     clock.refreshRate = 120;
     run(300, 8);
     expect(clock.density, 1);

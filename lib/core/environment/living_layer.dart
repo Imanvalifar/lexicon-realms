@@ -23,9 +23,11 @@ class SceneClock extends ChangeNotifier {
     final delta = (elapsed - last).inMicroseconds / 1e6;
     final dt = delta.clamp(0.0, .05).toDouble();
     seconds += dt;
-    final lateFrame = delta > 1.55 / refreshRate;
-    _pressure += ((lateFrame ? 1 : 0) - _pressure) * dt;
-    if (_pressure > .28) _target = .45;
+    // A renderer delivering 50 Hz on a 60 Hz display can be consistently
+    // over budget without ever dropping a whole frame.
+    final miss = ((delta * refreshRate - 1.06) * 2).clamp(0.0, 1.0);
+    _pressure += (miss - _pressure) * dt * 2;
+    if (_pressure > .21) _target = .45;
     if (_pressure < .055) _target = 1;
     density += (_target - density).clamp(-dt * .6, dt * .16);
     notifyListeners();

@@ -14,9 +14,9 @@ import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.
 import '../helpers/test_fixtures.dart';
 
 void main() {
-  test('only reachable artwork ships, with no cross-world copies', () {
+  test('only reachable artwork ships, with no duplicate images', () {
     final campaign = loadBundleFromDisk();
-    final adult = <String>{};
+    final contents = <String, String>{};
     final paths = <String>{};
     final scenes = <String>{};
     for (final mode in WorldMode.values) {
@@ -48,11 +48,8 @@ void main() {
         expect(path, startsWith('${art.root}/'));
         expect(File(path).existsSync(), isTrue, reason: path);
         final data = String.fromCharCodes(File(path).readAsBytesSync());
-        if (kids) {
-          expect(adult.contains(data), isFalse, reason: path);
-        } else {
-          adult.add(data);
-        }
+        expect(contents[data], isNull, reason: 'Identical art at $path and ${contents[data]}');
+        contents[data] = path;
       }
       paths.addAll(expected);
       expect(panels.keys.toSet(), MapArtStyle.values.expand((s) => s.landmarks).toSet());
