@@ -107,7 +107,7 @@ void main() {
         final scale = dpr * panel.height / PanelSpace.height;
         expect(span * scale, greaterThanOrEqualTo(dpr * size.width - 1e-6));
         expect(
-          span - 2 * PanelSpace.blendStart,
+          span - PanelSpace.width + 2 * PanelSpace.feather,
           lessThanOrEqualTo(PanelSpace.height),
         );
         expect(

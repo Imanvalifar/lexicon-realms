@@ -5,12 +5,166 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/environment/environment_art.dart';
+import 'package:lexicon_realms/core/environment/environment_renderer.dart';
+import 'package:lexicon_realms/core/environment/motion_mesh.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'every route seam is narrow and both banks agree on the opening',
+    () async {
+      for (final art in GameArt.values) {
+        for (final style in MapArtStyle.values) {
+          final names = style.landmarks;
+          for (var i = 1; i < names.length; i++) {
+            final above = MapAssets.panel(names[i - 1], art);
+            final below = MapAssets.panel(names[i], art);
+            final image = await AvifAsset(above.source).decodeImage();
+            try {
+              final pixels = (await image.toByteData())!;
+              var partial = 0;
+              for (var y = PanelSpace.step.toInt(); y < image.height; y++) {
+                expect(
+                  above.splitAt(y.toDouble()),
+                  below.splitAt(y - PanelSpace.step),
+                  reason: above.key,
+                );
+                for (var x = 0; x < image.width; x++) {
+                  final a = pixels.getUint8(4 * (y * image.width + x) + 3);
+                  if (a > 12 && a < 243) partial++;
+                }
+              }
+              // Allow a winding antialiased edge and a few extra samples over
+              // similar ground textures. An opacity ramp affected ~80 rows.
+              expect(partial, lessThan(10 * image.width), reason: above.key);
+            } finally {
+              image.dispose();
+            }
+          }
+        }
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+
+  for (final (upper, lower, rightBank, regions) in [
+    (
+      'guardian',
+      'canopy',
+      false,
+      const [
+        Rect.fromLTRB(68, 83, 118, 110), // tiled roof
+        Rect.fromLTRB(183, 64, 232, 92), // hanging flowers
+        Rect.fromLTRB(255, 40, 292, 60), // branch beyond the old split
+      ],
+    ),
+    (
+      'canopy',
+      'brook',
+      true,
+      const [
+        Rect.fromLTRB(352, 40, 384, 77), // rock face
+        Rect.fromLTRB(394, 39, 431, 98), // waterfall
+      ],
+    ),
+  ]) {
+    test(
+      'Wildpaw $lower is opaque at every motion tier and bank width',
+      () async {
+        final above = MapAssets.panel(upper, GameArt.adult);
+        final below = MapAssets.panel(lower, GameArt.adult);
+        final image = await AvifAsset(above.source).decodeImage();
+        final source = await AvifAsset(below.source).decodeImage();
+        final tile = await AvifAsset(above.clearing).decodeImage();
+        final mask = await SceneryCache.texture(above.mask);
+        final renderer = EnvironmentRenderer(above, image, clearing: tile);
+        final loading = EnvironmentRenderer(above, image);
+        addTearDown(() {
+          renderer.dispose();
+          loading.dispose();
+          mask.dispose();
+          image.dispose();
+          source.dispose();
+          tile.dispose();
+        });
+        final original = (await source.toByteData())!;
+        renderer.setMesh(
+          MotionMesh(
+            above,
+            image,
+            mask.image,
+            (await mask.image.toByteData())!,
+          ),
+        );
+        renderer.bind((await EnvironmentRenderer.program)!, mask.image);
+        expect(renderer.hasShader, isTrue);
+        for (final width in [388, 492, 844, 1404]) {
+          final dx = width < source.width
+              ? (width - source.width) ~/ 2
+              : rightBank
+              ? width - source.width
+              : 0;
+          for (final (mode, time, detail) in [
+            ('loading', 0.0, 1.0),
+            ('still', 0.0, 1.0),
+            ('shader', .33, 1.0),
+            ('shader', 4.25, 1.0),
+            ('mesh', .78, .5),
+            ('mesh', 3.64, .5),
+          ]) {
+            final recorder = ui.PictureRecorder();
+            final canvas = Canvas(recorder);
+            // Isolate the neighbour's contribution over the original AVIF.
+            canvas.drawImage(source, Offset(dx.toDouble(), 0), Paint());
+            canvas.translate(0, -PanelSpace.step);
+            (mode == 'loading' ? loading : renderer).paint(
+              canvas,
+              Size(width.toDouble(), PanelSpace.height),
+              time,
+              detail,
+              still: mode == 'still',
+            );
+            if (mode == 'mesh' || mode == 'shader') {
+              expect(renderer.usingMesh, mode == 'mesh');
+            }
+            final picture = recorder.endRecording();
+            final frame = await picture.toImage(
+              width,
+              (PanelSpace.height - PanelSpace.step).toInt(),
+            );
+            picture.dispose();
+            final actual = (await frame.toByteData())!;
+            frame.dispose();
+            for (final rect in regions) {
+              var samples = 0;
+              var differences = 0;
+              for (var y = rect.top.toInt(); y < rect.bottom; y++) {
+                for (var x = rect.left.toInt(); x < rect.right; x++) {
+                  if (dx + x < 0 || dx + x >= width) continue;
+                  samples++;
+                  if (actual.getUint32(4 * (y * width + dx + x)) !=
+                      original.getUint32(4 * (y * source.width + x))) {
+                    differences++;
+                  }
+                }
+              }
+              expect(samples, greaterThan(0));
+              expect(
+                differences,
+                0,
+                reason: '$lower $mode $time at $width in $rect',
+              );
+            }
+          }
+        }
+      },
+    );
+  }
+
   testWidgets('the canopy fringe never paints through the brook hedgehog', (
     tester,
   ) async {

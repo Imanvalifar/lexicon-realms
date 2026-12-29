@@ -8,12 +8,13 @@ import 'environment_art.dart';
 
 /// Lower fill-rate alternative to the fragment program. Sample the decoded
 /// mask once at the grid nodes. Only active nodes change texture coordinates.
-/// Use even columns so a bank can end exactly at the middle of the source.
+/// Align the two grids along the same ground strip as the shader.
 class MotionMesh {
   MotionMesh(this.art, Image image, Image mask, ByteData pixels) {
     const pitch = 16;
     final columns = (art.width / (2 * pitch)).ceil() * 2;
     final rows = (art.height / pitch).ceil();
+    final divider = columns ~/ 2;
     final count = (columns + 1) * (rows + 1);
     _points = Float32List(count * 2);
     _velocity = Float32List(count * 4);
@@ -22,13 +23,19 @@ class MotionMesh {
     final left = <int>[];
     final right = <int>[];
     for (var y = 0; y <= rows; y++) {
+      final split = art.ground == null
+          ? art.width / 2
+          : art.splitAt(y * art.height / rows);
       for (var x = 0; x <= columns; x++) {
         final i = y * (columns + 1) + x;
-        _points[2 * i] = x * art.width / columns;
+        final px = x < divider
+            ? x * split / divider
+            : split + (x - divider) * (art.width - split) / (columns - divider);
+        _points[2 * i] = px;
         _points[2 * i + 1] = y * art.height / rows;
         if (x < columns && y < rows) {
           final below = i + columns + 1;
-          (x < columns / 2 ? left : right).addAll([
+          (x < divider ? left : right).addAll([
             i,
             below,
             i + 1,
@@ -41,7 +48,7 @@ class MotionMesh {
         final sample =
             4 *
             ((y * mask.height ~/ rows) * mask.width +
-                x * mask.width ~/ columns);
+                px * mask.width ~/ art.width);
         final dx = pixels.getUint8(sample) - 128;
         final dy = pixels.getUint8(sample + 1);
         final light = pixels.getUint8(sample + 2);

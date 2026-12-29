@@ -71,9 +71,15 @@ There are 132 unique map paintings across 44 routes. The original 48 paintings e
 | Wyrmfire Forge | lava | foundry | citadel |
 | Celestial Archive | cosmos | scrolls | ink |
 
-The new ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. A low-error cut across the 160-pixel overlap keeps the banks opaque, with a softer transition over unobstructed ground. The original Wildpaw hedgehog retains its independent foreground clip. The wide version reveals a non-tiling clearing sampled from the route's own terrain. Its additional water carries the local current through the opening. Mask regions exclude the joins and protect faces, buildings and props.
+The new ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. The upper painting at each of the 88 joins carries a contour mask in its existing AVIF alpha channel. A graph cut follows the painted edges in the 160-pixel overlap. The blend is restricted to antialiasing and short transitions on similar textures. The original Wildpaw hedgehog retains its independent foreground clip.
 
-The Flutter map budget check retains the original average bytes per asset. Only three panels and, on wide screens, the active clearing are needed at once. No source sheets ship in the app.
+When adjusting an island, edit the source-pixel guides in [map_joins.json](../tool/map_joins.json) where the automatic boundary would intersect an important object. Run these steps in order.
+
+1. Run `python3 tool/prepare_map_joins.py` to register adjacent panels. It preserves the compressed colour stream, verifies the decoded RGB and writes the new coverage losslessly. It supports the two single-frame AVIF layouts used here.
+2. Run `python3 tool/prepare_scenery.py` to register the motion masks. The safe displacement area depends on the opacity of the join. Both tools accept `--check` for verification without rewriting assets.
+3. Run `flutter test --no-pub test/widget/map_overlap_test.dart test/widget/map_scenery_test.dart test/widget/animated_art_test.dart`. Review both joins in each orientation, including the first frame after rotating.
+
+Wide views use the same three paintings and a single non-tiling clearing sampled from that route. The active route resolves this shared texture in advance so it is ready when the device rotates. In [scenery.json](../tool/scenery.json), optional `bankSplit` coordinates place the opening in unobstructed ground. The first and last 160 pixels of adjacent paintings share an identical split. Between the ends, the shader, mesh and still renderer move the opening through the lane while keeping both banks at source scale. This keeps overhanging branches together. No source sheets, contour guides or extra mask textures ship with the app.
 
 ## Home gallery
 

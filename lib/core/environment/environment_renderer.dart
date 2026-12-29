@@ -65,10 +65,12 @@ class EnvironmentRenderer {
         ..setFloat(3, art.wind)
         ..setFloat(4, art.biome.current)
         ..setFloat(5, art.biome.sunlight)
-        ..setFloat(8, PanelSpace.blendStart)
+        ..setFloat(8, PanelSpace.feather)
         ..setFloat(9, art.ground?.isWater == true ? 1 : 0)
         ..setFloat(10, opacity)
         ..setFloat(11, art.ground == null ? 0 : 1)
+        ..setFloat(12, art.bank.top)
+        ..setFloat(13, art.bank.bottom)
         ..setImageSampler(0, image, filterQuality: FilterQuality.low)
         ..setImageSampler(1, mask, filterQuality: FilterQuality.low)
         ..setImageSampler(
@@ -108,7 +110,7 @@ class EnvironmentRenderer {
     bool still = false,
   }) {
     if (size.isEmpty) return;
-    final width = clearing == null
+    final width = art.ground == null
         ? art.width.toDouble()
         : PanelSpace.widthFor(size);
     final height = art.height.toDouble();
@@ -126,7 +128,11 @@ class EnvironmentRenderer {
     final shader = _shader;
     if (detail < .64) _compact = true;
     if (detail > .84) _compact = false;
-    if (!still && usingMesh) {
+    if (width > art.width && clearing == null) {
+      // A rotation can precede the asynchronous clearing decode. Cover-fit
+      // would crop every panel independently and break scroll registration.
+      _paintStatic(canvas, rect);
+    } else if (!still && usingMesh) {
       try {
         _mesh!.paint(canvas, seconds, width - art.width, opacity);
         if (width > art.width) _paintClearing(canvas, rect);
@@ -195,20 +201,33 @@ class EnvironmentRenderer {
       canvas.drawImageRect(image, src, dst, _paint);
       return;
     }
-    // A textured strip with two feathered ends. Texture coordinates advance
-    // one pixel per world pixel, including across both transition zones.
-    const half = PanelSpace.width / 2;
-    final right = dst.width - half;
-    final bounds = Rect.fromLTWH(0, 0, half, dst.height);
-    canvas.drawImageRect(image, bounds, bounds, _paint);
-    canvas.drawImageRect(
-      image,
-      bounds.translate(half, 0),
-      bounds.translate(right, 0),
-      _paint,
-    );
-    _paintClearing(canvas, dst);
+    final gap = dst.width - src.width;
+    // Until the shared clearing resolves, the map's land colour remains
+    // visible between the banks. Never stretch a column of scenery.
+    for (final left in [true, false]) {
+      final edge = left ? 0.0 : src.width;
+      final clip = Path()..moveTo(edge, 0);
+      for (final y in _rows) {
+        clip.lineTo(art.splitAt(y), y);
+      }
+      clip
+        ..lineTo(edge, src.height)
+        ..close();
+      canvas.save();
+      if (!left) canvas.translate(gap, 0);
+      canvas.clipPath(clip, doAntiAlias: false);
+      canvas.drawImageRect(image, src, src, _paint);
+      canvas.restore();
+    }
+    if (clearing != null) _paintClearing(canvas, dst);
   }
+
+  static const _rows = [
+    0.0,
+    PanelSpace.height - PanelSpace.step,
+    PanelSpace.step,
+    PanelSpace.height,
+  ];
 
   void _paintClearing(Canvas canvas, Rect dst) {
     if (_strip == null || _stripWidth != dst.width) {
@@ -227,26 +246,33 @@ class EnvironmentRenderer {
   }
 
   Vertices _createStrip(Rect dst) {
-    const half = PanelSpace.width / 2;
-    const edge = PanelSpace.blendStart;
-    final right = dst.width - half;
+    final gap = dst.width - PanelSpace.width;
+    const feather = PanelSpace.feather;
     final positions = <Offset>[];
     final coordinates = <Offset>[];
     final colors = <Color>[];
-    for (final x in [edge, half, right, dst.width - edge]) {
-      for (final y in [0.0, dst.height]) {
-        positions.add(Offset(x, y));
-        coordinates.add(Offset(x + (PanelSpace.height - dst.width) / 2, y));
+    final indices = <int>[];
+    for (final y in _rows) {
+      final split = art.splitAt(y);
+      final start = positions.length;
+      for (final dx in [-feather, 0.0, gap, gap + feather]) {
+        positions.add(Offset(split + dx, y));
+        coordinates.add(Offset(dx + (PanelSpace.height - gap) / 2, y));
         colors.add(
-          x == half || x == right
+          dx == 0 || dx == gap
               ? const Color(0xffffffff)
               : const Color(0x00ffffff),
         );
       }
+      if (start == 0) continue;
+      for (var i = start; i < start + 3; i++) {
+        indices.addAll([i - 4, i, i - 3, i - 3, i, i + 1]);
+      }
     }
     return Vertices(
-      VertexMode.triangleStrip,
+      VertexMode.triangles,
       positions,
+      indices: indices,
       textureCoordinates: coordinates,
       colors: colors,
     );

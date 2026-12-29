@@ -256,6 +256,13 @@ def main():
                     extension += ", null"
                 offsets = ', '.join(f'Offset({x}, {y})' for x, y in points)
                 extension += f", [{offsets}]"
+            if split := scene.get('bankSplit'):
+                assert panel and len(split) == 2 and all(100 < x < im.width - 100 for x in split), key
+                if not scene.get('foreground'):
+                    if not scene.get('rotor'):
+                        extension += ", null"
+                    extension += ", []"
+                extension += f", (top: {split[0]}, bottom: {split[1]})"
             definitions.append(f"  '{key}': EnvironmentArt('{key}', {im.width}, {im.height}, "
                                f"Biome.{scene['biome']}, {scene['wind']}{extension}),")
     definitions.append('};\n')

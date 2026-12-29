@@ -61,11 +61,15 @@ class EnvironmentImage extends StatelessWidget {
           opacity: opacity,
         ),
       );
-      if (!wide) return layer(null);
+      // Resolve the one shared clearing while the active route is visible.
+      // Keep the same Image subtree across rotations, so a resize never
+      // replaces a registered bank with a cover-fitted loading frame.
+      if (art.ground == null) return layer(null);
       return Image(
         image: AvifAsset(art.clearing),
         excludeFromSemantics: true,
-        frameBuilder: (_, tile, _, _) => layer(tile is RawImage ? tile : null),
+        frameBuilder: (_, tile, _, _) =>
+            layer(wide && tile is RawImage ? tile : null),
         errorBuilder: (_, error, _) {
           EnvironmentRenderer.report(art.clearing, error);
           return layer(null);

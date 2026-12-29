@@ -73,6 +73,7 @@ class EnvironmentArt {
     this.ground,
     this.rotor,
     this.foreground = const [],
+    this.bank = (top: PanelSpace.width / 2, bottom: PanelSpace.width / 2),
   ]);
 
   final String key;
@@ -85,6 +86,18 @@ class EnvironmentArt {
   /// Outline in source pixels that must stay in front of the panel above.
   /// Only needed when a landmark crosses the feathered top overlap.
   final List<Offset> foreground;
+
+  /// Centre of an unoccupied strip of terrain in source pixels. A bank can
+  /// extend beyond the midpoint (e.g. an overhanging flowering branch).
+  final ({double top, double bottom}) bank;
+
+  /// Neighbours agree for their full overlap. Between joins, the opening
+  /// can move across the unoccupied lane without stretching either bank.
+  double splitAt(double y) {
+    const overlap = PanelSpace.height - PanelSpace.step;
+    final t = ((y - overlap) / (PanelSpace.step - overlap)).clamp(0.0, 1.0);
+    return bank.top + (bank.bottom - bank.top) * t;
+  }
 
   String get source => 'assets/images/$key.avif';
   String get _world => key.split('/').first;
@@ -109,8 +122,9 @@ abstract final class PanelSpace {
   static const width = 492.0;
   static const height = 1024.0;
   static const step = 864.0;
-  static const blendStart = 190.0;
-  static const maxWidth = 2 * blendStart + height;
+  static const feather = 18.0;
+  // Preserve the map camera's existing upper bound and texture budget.
+  static const maxWidth = 1404.0;
   static double widthFor(Size size) =>
       (size.width * height / size.height).clamp(width, maxWidth);
 

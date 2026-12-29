@@ -55,8 +55,8 @@ abstract final class MapAssets {
   }
 }
 
-/// Bottom edges have baked-in, irregular transparency. Overlap the three
-/// images back to front, preserving the original 160 px transition.
+/// Bottom edges carry the registered contour of the next panel. Composite
+/// back to front at the original 160 px overlap without another opacity ramp.
 class IllustratedTerrain extends StatelessWidget {
   const IllustratedTerrain({
     super.key,
