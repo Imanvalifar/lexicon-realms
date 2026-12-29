@@ -4135,4 +4135,93 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackTaffy => 'پاپیون‌های ویفری';
+
+  @override
+  String get wordBuddy => 'دوست واژه‌ها';
+
+  @override
+  String get mapStormglassReach => 'کرانهٔ توفان‌نما';
+
+  @override
+  String get mapStormglassReachSub =>
+      'مسیر باد را پیدا کن و ناوگان را به خانه برسان';
+
+  @override
+  String get bossStormglassReach => 'وسپر گیل';
+
+  @override
+  String get bossTitleStormglassReach => 'نگهبان توفان‌نما';
+
+  @override
+  String get stageStormglassReach1 => 'آخرین لنگرگاه';
+
+  @override
+  String get stageStormglassReach2 => 'تغییر جهت باد';
+
+  @override
+  String get stageStormglassReach3 => 'پرچم‌های پیام';
+
+  @override
+  String get stageStormglassReach4 => 'بالا رفتن آب‌سنج';
+
+  @override
+  String get stageStormglassReach5 => 'باران را بگیر';
+
+  @override
+  String get stageStormglassReach6 => 'پیش‌بینی نادرست';
+
+  @override
+  String get stageStormglassReach7 => 'میان دو جبههٔ هوا';
+
+  @override
+  String get stageStormglassReach8 => 'آذرخشی در شرق';
+
+  @override
+  String get stageStormglassReach9 => 'پیام رفع خطر';
+
+  @override
+  String get stageStormglassReach10 => 'چشم توفان';
+
+  @override
+  String get mapLanternOpera => 'اپرای فانوس‌ها';
+
+  @override
+  String get mapLanternOperaSub =>
+      'پیش از بالا رفتن پرده، بیت‌های گمشده را پیدا کن';
+
+  @override
+  String get bossLanternOpera => 'میرانل';
+
+  @override
+  String get bossTitleLanternOpera => 'رهبر ارکستر دو نقاب';
+
+  @override
+  String get stageLanternOpera1 => 'فراخوان نوازندگان';
+
+  @override
+  String get stageLanternOpera2 => 'کوک سازها';
+
+  @override
+  String get stageLanternOpera3 => 'بیت‌های گمشده';
+
+  @override
+  String get stageLanternOpera4 => 'یک نقاب برای دو نفر';
+
+  @override
+  String get stageLanternOpera5 => 'پچ‌پچ پشت صحنه';
+
+  @override
+  String get stageLanternOpera6 => 'بازیگر جایگزین';
+
+  @override
+  String get stageLanternOpera7 => 'فانوس‌ها را روشن کن';
+
+  @override
+  String get stageLanternOpera8 => 'صدایی از کنار صحنه';
+
+  @override
+  String get stageLanternOpera9 => 'آخرین تمرین';
+
+  @override
+  String get stageLanternOpera10 => 'دوخوانی در سپیده‌دم';
 }

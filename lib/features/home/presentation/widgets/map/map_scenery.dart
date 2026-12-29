@@ -31,6 +31,8 @@ extension MapScenery on MapArtStyle {
     MapArtStyle.dunes => const ['sundial', 'kites', 'dhow'],
     MapArtStyle.forge => const ['lava', 'foundry', 'citadel'],
     MapArtStyle.archive => const ['cosmos', 'scrolls', 'ink'],
+    MapArtStyle.weather => const ['tempest', 'cistern', 'mooring'],
+    MapArtStyle.pageant => const ['proscenium', 'carousel', 'costumes'],
   };
 }
 

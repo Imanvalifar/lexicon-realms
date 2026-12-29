@@ -43,7 +43,7 @@ void main() {
         ...adultPanels.values,
         ...kidPanels.values,
       ];
-      expect(profiles, hasLength(188));
+      expect(profiles, hasLength(204));
       for (final profile in profiles) {
         expect(profile.passages, isNotEmpty);
         for (final path in profile.passages) {

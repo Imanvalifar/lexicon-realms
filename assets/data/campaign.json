@@ -198,6 +198,24 @@
       "subtitle": "Piece together the final argument to restore the atlas",
       "theme": "archive",
       "emoji": "🌌"
+    },
+    {
+      "id": "stormglass_reach",
+      "order": 23,
+      "category": "Environment",
+      "name": "Stormglass Reach",
+      "subtitle": "Read the winds and guide the fleet home",
+      "theme": "weather",
+      "emoji": "⛈️"
+    },
+    {
+      "id": "lantern_opera",
+      "order": 24,
+      "category": "Communication",
+      "name": "Lantern Opera",
+      "subtitle": "Find the missing verses before the curtain rises",
+      "theme": "pageant",
+      "emoji": "🎭"
     }
   ],
   "stages": [
@@ -4586,6 +4604,456 @@
       "rewardXp": 915,
       "bossName": "Eidolon",
       "bossTitle": "Archivist of Unwritten Words"
+    },
+    {
+      "id": "stormglass_reach_1",
+      "mapId": "stormglass_reach",
+      "index": 1,
+      "title": "The Last Mooring",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 226,
+      "rewardXp": 450,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_2",
+      "mapId": "stormglass_reach",
+      "index": 2,
+      "title": "A Change in the Wind",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 246,
+      "rewardXp": 490,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_3",
+      "mapId": "stormglass_reach",
+      "index": 3,
+      "title": "Signal Flags",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 266,
+      "rewardXp": 530,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_4",
+      "mapId": "stormglass_reach",
+      "index": 4,
+      "title": "The Rising Gauge",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 286,
+      "rewardXp": 570,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_5",
+      "mapId": "stormglass_reach",
+      "index": 5,
+      "title": "Catch the Rain",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 306,
+      "rewardXp": 610,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_6",
+      "mapId": "stormglass_reach",
+      "index": 6,
+      "title": "The Broken Forecast",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 326,
+      "rewardXp": 650,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_7",
+      "mapId": "stormglass_reach",
+      "index": 7,
+      "title": "Between Two Fronts",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 346,
+      "rewardXp": 690,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_8",
+      "mapId": "stormglass_reach",
+      "index": 8,
+      "title": "A Flash to the East",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 366,
+      "rewardXp": 730,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_9",
+      "mapId": "stormglass_reach",
+      "index": 9,
+      "title": "The All-Clear",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 386,
+      "rewardXp": 770,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "stormglass_reach_10",
+      "mapId": "stormglass_reach",
+      "index": 10,
+      "title": "Eye of the Storm",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Environment",
+        "Technology",
+        "Thinking"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 466,
+      "rewardXp": 930,
+      "bossName": "Vesper Gale",
+      "bossTitle": "Keeper of the Stormglass"
+    },
+    {
+      "id": "lantern_opera_1",
+      "mapId": "lantern_opera",
+      "index": 1,
+      "title": "Orchestra Call",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 234,
+      "rewardXp": 465,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_2",
+      "mapId": "lantern_opera",
+      "index": 2,
+      "title": "Tuning the Strings",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 254,
+      "rewardXp": 505,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_3",
+      "mapId": "lantern_opera",
+      "index": 3,
+      "title": "The Missing Verses",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 274,
+      "rewardXp": 545,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_4",
+      "mapId": "lantern_opera",
+      "index": 4,
+      "title": "A Mask for Two",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 294,
+      "rewardXp": 585,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_5",
+      "mapId": "lantern_opera",
+      "index": 5,
+      "title": "Backstage Whispers",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 314,
+      "rewardXp": 625,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_6",
+      "mapId": "lantern_opera",
+      "index": 6,
+      "title": "The Understudy",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 334,
+      "rewardXp": 665,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_7",
+      "mapId": "lantern_opera",
+      "index": 7,
+      "title": "Light the Lanterns",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 354,
+      "rewardXp": 705,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_8",
+      "mapId": "lantern_opera",
+      "index": 8,
+      "title": "A Voice in the Wings",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 374,
+      "rewardXp": 745,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_9",
+      "mapId": "lantern_opera",
+      "index": 9,
+      "title": "The Last Rehearsal",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 394,
+      "rewardXp": 785,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "lantern_opera_10",
+      "mapId": "lantern_opera",
+      "index": 10,
+      "title": "Duet at Daybreak",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Character",
+        "Emotions & Mind",
+        "History & Culture"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 474,
+      "rewardXp": 945,
+      "bossName": "Miranel",
+      "bossTitle": "Maestro of the Twin Masks"
     }
   ]
 }

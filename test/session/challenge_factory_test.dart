@@ -32,11 +32,11 @@ void main() {
   }
 
   group('Curriculum assets integrity', () {
-    test('contains 482+ unique words, 22 maps and 220 stages', () {
+    test('contains 482+ unique words, 24 maps and 240 stages', () {
       expect(bundle.words.length, greaterThanOrEqualTo(480));
       expect(bundle.words.map((w) => w.id).toSet().length, bundle.words.length);
-      expect(bundle.maps.length, 22);
-      expect(bundle.stages.length, 220);
+      expect(bundle.maps.length, 24);
+      expect(bundle.stages.length, 240);
       expect(bundle.sentences.length, greaterThanOrEqualTo(90));
       expect(bundle.clozeItems.length, greaterThanOrEqualTo(30));
     });

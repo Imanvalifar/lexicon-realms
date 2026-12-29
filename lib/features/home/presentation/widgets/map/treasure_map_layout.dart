@@ -18,7 +18,8 @@ class TreasureMapLayout {
     final needed = 250 + (count - 1) * lessonVerticalStep + 270;
     final minH = viewport.height * 2.6;
     // Keep an equal-scale clearing even when the display is ultrawide.
-    final fullWidth = viewport.width * (3 * PanelSpace.step / PanelSpace.maxWidth);
+    final fullWidth =
+        viewport.width * (3 * PanelSpace.step / PanelSpace.maxWidth);
     return math.max(needed, math.max(minH, fullWidth));
   }
 
@@ -28,16 +29,31 @@ class TreasureMapLayout {
     Size mapSize, {
     required bool mirrored,
     required int count,
+    List<double>? portraitTrail,
   }) {
     if (count <= 0) return const [];
     const bends = [0.36, 0.66, 0.38, 0.62, 0.34, 0.58, 0.37, 0.65, 0.35, 0.56];
     // Keep the walk in the central clearing, even on a desktop window.
     final span = mapSize.width.clamp(0.0, 620.0);
+    // The artwork stops cropping at one panel width. As the clearing
+    // opens, ease back to the normal zig-zag over half a panel of space.
+    final panelWidth =
+        mapSize.height * PanelSpace.width / (3 * PanelSpace.step);
+    final clearing = panelWidth > 0
+        ? ((mapSize.width / panelWidth - 1) * 2).clamp(0.0, 1.0)
+        : 1.0;
     final list = <Offset>[];
     for (var i = 0; i < count; i++) {
       final baseX = bends[i % bends.length];
-      final x = mapSize.width / 2 + (mirrored ? 0.5 - baseX : baseX - 0.5) * span;
-      final y = mapSize.height - 260 - i * (mapSize.height - 520) / (count > 1 ? count - 1 : 1);
+      final normal =
+          mapSize.width / 2 + (mirrored ? 0.5 - baseX : baseX - 0.5) * span;
+      final x = portraitTrail != null && i < portraitTrail.length
+          ? lerpDouble(mapSize.width * portraitTrail[i], normal, clearing)!
+          : normal;
+      final y =
+          mapSize.height -
+          260 -
+          i * (mapSize.height - 520) / (count > 1 ? count - 1 : 1);
       list.add(Offset(x, y));
     }
     return list;
@@ -49,6 +65,7 @@ class TreasureMapLayout {
     Size size, {
     required bool mirrored,
     required int count,
+    List<double>? portraitTrail,
   }) {
     final entry = Offset(
       size.width / 2 + (mirrored ? -0.07 : 0.07) * size.width.clamp(0.0, 620.0),
@@ -56,7 +73,12 @@ class TreasureMapLayout {
     );
     final pts = [
       entry,
-      ...stageGroundsPx(size, mirrored: mirrored, count: count),
+      ...stageGroundsPx(
+        size,
+        mirrored: mirrored,
+        count: count,
+        portraitTrail: portraitTrail,
+      ),
     ];
     final path = Path()..moveTo(pts[0].dx, pts[0].dy);
     final n = pts.length;
@@ -102,11 +124,13 @@ class TreasureMapGeometry {
     required Size size,
     required bool mirrored,
     required int count,
+    List<double>? portraitTrail,
   }) {
     final road = TreasureMapLayout.roadPath(
       size,
       mirrored: mirrored,
       count: count,
+      portraitTrail: portraitTrail,
     );
     final metrics = road.computeMetrics().toList();
     final metric = metrics.first;
@@ -115,6 +139,7 @@ class TreasureMapGeometry {
       size,
       mirrored: mirrored,
       count: count,
+      portraitTrail: portraitTrail,
     );
     // The spline climbs strictly upwards. Locate each crossing in log time
     // instead of walking the entire road in two-pixel steps for every stage.

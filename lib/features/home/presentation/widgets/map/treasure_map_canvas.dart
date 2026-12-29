@@ -74,6 +74,7 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
   late final AnimationController _runController;
   HeroRun? _activeRun;
   TreasureMapGeometry? _geometry;
+  List<double>? _trail;
 
   @override
   void initState() {
@@ -115,7 +116,16 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
     final animate = !MediaQuery.disableAnimationsOf(context);
     final hero = widget.heroIndex.clamp(0, widget.stages.length - 1);
     final showHero = widget.states[hero].unlocked;
+    final paths = widget.theme.portraitTrail;
+    final trail = context.worldPalette.mode.isChildren
+        ? paths?.kid
+        : paths?.adult;
+    if (_trail != trail) {
+      _trail = trail;
+      _geometry = null;
+    }
     final geom = _geometry ??= TreasureMapGeometry.build(
+      portraitTrail: trail,
       size: widget.size,
       mirrored: widget.mirrored,
       count: widget.stages.length,

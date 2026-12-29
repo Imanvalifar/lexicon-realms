@@ -7870,6 +7870,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wafer Bows'**
   String get lookKidBackTaffy;
+
+  /// No description provided for @wordBuddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Buddy'**
+  String get wordBuddy;
+
+  /// No description provided for @mapStormglassReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Stormglass Reach'**
+  String get mapStormglassReach;
+
+  /// No description provided for @mapStormglassReachSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the winds and guide the fleet home'**
+  String get mapStormglassReachSub;
+
+  /// No description provided for @bossStormglassReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Vesper Gale'**
+  String get bossStormglassReach;
+
+  /// No description provided for @bossTitleStormglassReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Stormglass'**
+  String get bossTitleStormglassReach;
+
+  /// No description provided for @stageStormglassReach1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Last Mooring'**
+  String get stageStormglassReach1;
+
+  /// No description provided for @stageStormglassReach2.
+  ///
+  /// In en, this message translates to:
+  /// **'A Change in the Wind'**
+  String get stageStormglassReach2;
+
+  /// No description provided for @stageStormglassReach3.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal Flags'**
+  String get stageStormglassReach3;
+
+  /// No description provided for @stageStormglassReach4.
+  ///
+  /// In en, this message translates to:
+  /// **'The Rising Gauge'**
+  String get stageStormglassReach4;
+
+  /// No description provided for @stageStormglassReach5.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch the Rain'**
+  String get stageStormglassReach5;
+
+  /// No description provided for @stageStormglassReach6.
+  ///
+  /// In en, this message translates to:
+  /// **'The Broken Forecast'**
+  String get stageStormglassReach6;
+
+  /// No description provided for @stageStormglassReach7.
+  ///
+  /// In en, this message translates to:
+  /// **'Between Two Fronts'**
+  String get stageStormglassReach7;
+
+  /// No description provided for @stageStormglassReach8.
+  ///
+  /// In en, this message translates to:
+  /// **'A Flash to the East'**
+  String get stageStormglassReach8;
+
+  /// No description provided for @stageStormglassReach9.
+  ///
+  /// In en, this message translates to:
+  /// **'The All-Clear'**
+  String get stageStormglassReach9;
+
+  /// No description provided for @stageStormglassReach10.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye of the Storm'**
+  String get stageStormglassReach10;
+
+  /// No description provided for @mapLanternOpera.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Opera'**
+  String get mapLanternOpera;
+
+  /// No description provided for @mapLanternOperaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the missing verses before the curtain rises'**
+  String get mapLanternOperaSub;
+
+  /// No description provided for @bossLanternOpera.
+  ///
+  /// In en, this message translates to:
+  /// **'Miranel'**
+  String get bossLanternOpera;
+
+  /// No description provided for @bossTitleLanternOpera.
+  ///
+  /// In en, this message translates to:
+  /// **'Maestro of the Twin Masks'**
+  String get bossTitleLanternOpera;
+
+  /// No description provided for @stageLanternOpera1.
+  ///
+  /// In en, this message translates to:
+  /// **'Orchestra Call'**
+  String get stageLanternOpera1;
+
+  /// No description provided for @stageLanternOpera2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuning the Strings'**
+  String get stageLanternOpera2;
+
+  /// No description provided for @stageLanternOpera3.
+  ///
+  /// In en, this message translates to:
+  /// **'The Missing Verses'**
+  String get stageLanternOpera3;
+
+  /// No description provided for @stageLanternOpera4.
+  ///
+  /// In en, this message translates to:
+  /// **'A Mask for Two'**
+  String get stageLanternOpera4;
+
+  /// No description provided for @stageLanternOpera5.
+  ///
+  /// In en, this message translates to:
+  /// **'Backstage Whispers'**
+  String get stageLanternOpera5;
+
+  /// No description provided for @stageLanternOpera6.
+  ///
+  /// In en, this message translates to:
+  /// **'The Understudy'**
+  String get stageLanternOpera6;
+
+  /// No description provided for @stageLanternOpera7.
+  ///
+  /// In en, this message translates to:
+  /// **'Light the Lanterns'**
+  String get stageLanternOpera7;
+
+  /// No description provided for @stageLanternOpera8.
+  ///
+  /// In en, this message translates to:
+  /// **'A Voice in the Wings'**
+  String get stageLanternOpera8;
+
+  /// No description provided for @stageLanternOpera9.
+  ///
+  /// In en, this message translates to:
+  /// **'The Last Rehearsal'**
+  String get stageLanternOpera9;
+
+  /// No description provided for @stageLanternOpera10.
+  ///
+  /// In en, this message translates to:
+  /// **'Duet at Daybreak'**
+  String get stageLanternOpera10;
 }
 
 class _AppLocalizationsDelegate

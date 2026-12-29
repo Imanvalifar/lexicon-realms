@@ -2,7 +2,7 @@
 
 ## Campaign landscapes
 
-Each of the 22 islands has an exclusive landscape in each world. The same island keeps its identity across its ten lessons, all six games, atlas tile, notice and preview. Practice mode retains its existing defaults. The source of truth is [RealmArt.islands](../lib/core/widgets/realm_scene.dart).
+Each of the 24 islands has an exclusive landscape in each world. The same island keeps its identity across its ten lessons, all six games, atlas tile, notice and preview. Practice mode retains its existing defaults. The source of truth is [RealmArt.islands](../lib/core/widgets/realm_scene.dart).
 
 | Island | Citadel | Animal Kingdom |
 | --- | --- | --- |
@@ -28,12 +28,16 @@ Each of the 22 islands has an exclusive landscape in each world. The same island
 | Hourglass Sands | dunes | caramel |
 | Wyrmfire Forge | forge | warmwing |
 | Celestial Archive | archive | dreamstack |
+| Stormglass Reach | stormglass | drizzle |
+| Lantern Opera | footlights | puppetshow |
 
 ### Source and registration
 
-The 12 original landscapes are unchanged. The 32 additional scenes are original OpenAI ImageGen illustrations made for this project. The art direction pairs luminous fantasy gouache with handmade felt dioramas. Each location was composed separately on a production sheet. Each full panel was exported once, with a six-pixel guard against neighbouring art, to a 756 × 500 AVIF. There are 14 new Citadel paintings and 18 new Animal Kingdom paintings. The existing 75 KiB average budget per Citadel landscape remains in effect.
+The 12 original landscapes are unchanged. The 36 additional scenes are original OpenAI ImageGen illustrations made for this project. The art direction pairs luminous fantasy gouache with handmade felt dioramas. Each location was composed separately on a production sheet. Each full panel was exported once, with a six-pixel guard against neighbouring art, to a 756 × 500 AVIF. There are 16 new Citadel paintings and 20 new Animal Kingdom paintings. The existing 75 KiB average budget per Citadel landscape remains in effect.
 
 The registered [mask regions](../tool/scenery.json) are authored in source percentages. For example, Clockwork Quay separates the canal current from the boat hulls and the clock dial, while Emerald Wilds keeps raindrops off the mushroom door. Use [prepare_scenery.py](../tool/prepare_scenery.py) to rebuild masks. The [atmosphere profiles](../lib/core/environment/scenery.dart) follow each painting's aspect ratio.
+
+Stormglass Reach pairs a brass observatory above a gorge with a rain garden built around a boot. The courier follows the sag of the suspension bridge behind the near cable. The garden keeps the duck and paper boat still while the mill spillway flows. Lantern Opera pairs a maple theater with a puppet fair. The backstage scholar and the mouse walk on the rear edge of their respective stages. The two original vector masks for the Citadel encounters fit the Channel Captain and Song Envoy rigs. Animal Kingdom uses Clover and Peaches with their own hats and back pieces.
 
 ### Verification
 
@@ -44,7 +48,7 @@ The registered [mask regions](../tool/scenery.json) are authored in source perce
 
 ## Scrolling terrain
 
-There are 132 unique map paintings across 44 routes. The original 48 paintings each appear on a single route. The 84 new paintings replace repeated assignments. Each world has 22 separate wide-screen clearings. The [route table](../lib/features/home/presentation/widgets/map/map_scenery.dart) lists the landmarks from summit to shore.
+There are 144 unique map paintings across 48 routes. The original 48 paintings each appear on a single route. The 84 new paintings replace repeated assignments. Stormglass Reach and Lantern Opera add another 12 paintings. Each world has 24 separate wide-screen clearings. The [route table](../lib/features/home/presentation/widgets/map/map_scenery.dart) lists the landmarks from summit to shore.
 
 | Island | Summit | Middle | Shore |
 | --- | --- | --- | --- |
@@ -70,6 +74,8 @@ There are 132 unique map paintings across 44 routes. The original 48 paintings e
 | Hourglass Sands | sundial | kites | dhow |
 | Wyrmfire Forge | lava | foundry | citadel |
 | Celestial Archive | cosmos | scrolls | ink |
+| Stormglass Reach | tempest | cistern | mooring |
+| Lantern Opera | proscenium | carousel | costumes |
 
 The new ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. The upper painting at each of the 88 joins carries a contour mask in its existing AVIF alpha channel. A graph cut follows the painted edges in the 160-pixel overlap. The blend is restricted to antialiasing and short transitions on similar textures. The original Wildpaw hedgehog retains its independent foreground clip.
 
@@ -85,13 +91,13 @@ Wide views use the same three paintings and a single non-tiling clearing sampled
 
 The six original Home settings each have two separately composed ImageGen paintings. The portrait camera uses 1024 × 1536 pixels and the landscape camera uses 1536 × 1024. The 12 AVIFs occupy 2,012,520 bytes together. The still image, mask, articulated layers and atmospheric fields all use one cover transform with the same focal point. The Buttonberry mill uses separately registered pivots and clean plates for its two viewpoints. Only the compiled layer textures ship with the game.
 
-Each world offers three of these settings, its 22 island views and one option that follows the current journey. The two selections persist independently. Existing saves start on the terrace or at Buttonberry. A picker tile uses a small still thumbnail. Only the selected background runs a live scene. The foreground character and the controls stay outside the backdrop painter.
+Each world offers three of these settings, its 24 island views and one option that follows the current journey. The two selections persist independently. Existing saves start on the terrace or at Buttonberry. A picker tile uses a small still thumbnail. Only the selected background runs a live scene. The foreground character and the controls stay outside the backdrop painter.
 
 See [SanctuaryArt](../lib/core/environment/sanctuary_art.dart), the [profiles](../lib/core/environment/sanctuary_profiles.dart) and the [Home interaction test](../test/widget/responsive_sanctuary_test.dart). The test checks the bounds and hit targets of the active character and actions at 12 viewport sizes, including 844 × 390, in English and Persian.
 
 ## Wildlife and passersby
 
-All 188 paintings have at least one passage. The 216 paths use 18 original articulated designs drawn in Dart. They include migratory swifts, gulls, owls, hummingbirds, bats, bees, moths, dragonflies, koi, reef fish, mice, rabbits, crabs, planes, balloons, couriers, climbers and scholars. Each path specifies its own endpoints, height, scale and pace in the original picture. The clock is shared with the existing atmosphere layer. The stride follows the distance walked, and wings, legs and fins have separate joints. Characters turn on their route and keep their opaque centers.
+All 204 paintings have at least one passage. The 236 paths use 18 original articulated designs drawn in Dart. They include migratory swifts, gulls, owls, hummingbirds, bats, bees, moths, dragonflies, koi, reef fish, mice, rabbits, crabs, planes, balloons, couriers, climbers and scholars. Each path specifies its own endpoints, height, scale and pace in the original picture. The clock is shared with the existing atmosphere layer. The stride follows the distance walked, and wings, legs and fins have separate joints. Characters turn on their route and keep their opaque centers.
 
 The map paths stay on one side of the route and outside the 160-pixel join. On wider maps each endpoint stays attached to its bank. [Foreground polygons](../lib/core/environment/sanctuary_rails.dart) clip only the traveler under bridge rails, banners and dock posts. The base artwork, foreground texture and original hedgehog clip are independent. Thumbnails skip the visitors. Reduced motion keeps the still illustration, and lower quality reduces fine details.
 

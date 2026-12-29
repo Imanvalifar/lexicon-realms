@@ -4140,4 +4140,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackTaffy => 'Wafer Bows';
+
+  @override
+  String get wordBuddy => 'Word Buddy';
+
+  @override
+  String get mapStormglassReach => 'Stormglass Reach';
+
+  @override
+  String get mapStormglassReachSub => 'Read the winds and guide the fleet home';
+
+  @override
+  String get bossStormglassReach => 'Vesper Gale';
+
+  @override
+  String get bossTitleStormglassReach => 'Keeper of the Stormglass';
+
+  @override
+  String get stageStormglassReach1 => 'The Last Mooring';
+
+  @override
+  String get stageStormglassReach2 => 'A Change in the Wind';
+
+  @override
+  String get stageStormglassReach3 => 'Signal Flags';
+
+  @override
+  String get stageStormglassReach4 => 'The Rising Gauge';
+
+  @override
+  String get stageStormglassReach5 => 'Catch the Rain';
+
+  @override
+  String get stageStormglassReach6 => 'The Broken Forecast';
+
+  @override
+  String get stageStormglassReach7 => 'Between Two Fronts';
+
+  @override
+  String get stageStormglassReach8 => 'A Flash to the East';
+
+  @override
+  String get stageStormglassReach9 => 'The All-Clear';
+
+  @override
+  String get stageStormglassReach10 => 'Eye of the Storm';
+
+  @override
+  String get mapLanternOpera => 'Lantern Opera';
+
+  @override
+  String get mapLanternOperaSub =>
+      'Find the missing verses before the curtain rises';
+
+  @override
+  String get bossLanternOpera => 'Miranel';
+
+  @override
+  String get bossTitleLanternOpera => 'Maestro of the Twin Masks';
+
+  @override
+  String get stageLanternOpera1 => 'Orchestra Call';
+
+  @override
+  String get stageLanternOpera2 => 'Tuning the Strings';
+
+  @override
+  String get stageLanternOpera3 => 'The Missing Verses';
+
+  @override
+  String get stageLanternOpera4 => 'A Mask for Two';
+
+  @override
+  String get stageLanternOpera5 => 'Backstage Whispers';
+
+  @override
+  String get stageLanternOpera6 => 'The Understudy';
+
+  @override
+  String get stageLanternOpera7 => 'Light the Lanterns';
+
+  @override
+  String get stageLanternOpera8 => 'A Voice in the Wings';
+
+  @override
+  String get stageLanternOpera9 => 'The Last Rehearsal';
+
+  @override
+  String get stageLanternOpera10 => 'Duet at Daybreak';
 }

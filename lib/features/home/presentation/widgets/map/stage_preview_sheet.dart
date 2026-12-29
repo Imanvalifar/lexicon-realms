@@ -294,7 +294,7 @@ class _StagePreviewSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  children ? rival.name : l10n.bossName(stage.bossName),
+                  l10n.bossName(children ? rival.name : stage.bossName),
                   style: TextStyle(
                     fontFamily: 'Fredoka',
                     fontSize: 15,
@@ -303,9 +303,7 @@ class _StagePreviewSheet extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  children
-                      ? (l10n.isPersian ? 'دوست واژه‌ها' : 'Word Buddy')
-                      : l10n.bossTitle(stage.bossTitle),
+                  children ? l10n.wordBuddy : l10n.bossTitle(stage.bossTitle),
                   style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 11.5,

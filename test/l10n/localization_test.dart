@@ -86,6 +86,8 @@ void main() {
         'hourglass_sands',
         'wyrmfire_forge',
         'celestial_archive',
+        'stormglass_reach',
+        'lantern_opera',
       ];
       final stageIds = [
         for (final mapId in mapIds) for (var i = 1; i <= 10; i++) '${mapId}_$i',
@@ -100,6 +102,15 @@ void main() {
 
       expect(fa.bossName('Grumbleclaw'), isNot('Grumbleclaw'));
       expect(fa.bossName('Astral Archon'), isNot('Astral Archon'));
+      for (final name in ['Vesper Gale', 'Miranel', 'Clover', 'Peaches']) {
+        expect(fa.bossName(name), isNot(name));
+      }
+      for (final name in [
+        'Keeper of the Stormglass',
+        'Maestro of the Twin Masks',
+      ]) {
+        expect(fa.bossTitle(name), isNot(name));
+      }
       expect(fa.bossName(null), fa.babelTitan);
       expect(fa.bossTitle('Keeper of the Cosmic Observatory'), isNot('Keeper of the Cosmic Observatory'));
 

@@ -139,6 +139,10 @@ class SceneryRenderer {
           v = .08 + .84 * (a / _tau);
           u = .07 + u * .76 + .1 * life;
           r *= .6 + .4 * opacity;
+        case Effect.shower:
+          v = (s.phase + t / 1.46) % 1;
+          u = .08 + .92 * s.lane - .08 * v;
+          opacity *= math.min(1.0, 6 * math.min(v, 1 - v));
         case Effect.cascade:
           v = (s.phase + t / 1.13) % 1;
           opacity *= math.sin(math.pi * v);
@@ -235,6 +239,11 @@ class SceneryRenderer {
           canvas.drawCircle(at, 4 * r, _stroke);
           _ink.color = const Color(0xffffffff).withValues(alpha: .8 * opacity);
           canvas.drawCircle(Offset(px - r, py - 2 * r), r, _ink);
+        case Effect.shower:
+          _stroke
+            ..color = const Color(0xffddfbff).withValues(alpha: .48 * opacity)
+            ..strokeWidth = r;
+          canvas.drawLine(at, Offset(px - 1.2 * r, py + 8 * r), _stroke);
         case Effect.cascade:
           _stroke
             ..color = const Color(0xffecffff).withValues(alpha: .54 * opacity)

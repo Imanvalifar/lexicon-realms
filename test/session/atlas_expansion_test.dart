@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/home/domain/services/home_backdrop_acces
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/stage_record.dart';
+import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
 
@@ -48,6 +49,61 @@ void main() {
       [firstIsland.id, nextIsland.id],
     );
   });
+
+  test(
+    'An Archive save continues to Stormglass and earns Lantern Opera in order',
+    () {
+      const policy = StageUnlockPolicy();
+      for (final (completed, current, unlocked) in [
+        (219, 'celestial_archive', 22),
+        (220, 'stormglass_reach', 23),
+        (229, 'stormglass_reach', 23),
+        (230, 'lantern_opera', 24),
+        (240, 'lantern_opera', 24),
+      ]) {
+        final player = PlayerProfile.initial().copyWith(
+          stageRecords: {
+            for (final stage in bundle.stages.take(completed))
+              stage.id: StageRecord(stageId: stage.id, stars: 1, attempts: 1),
+          },
+        );
+        final active = policy.activeMap(bundle.maps, bundle.stages, player)!;
+        expect(active.id, current);
+        for (final mode in WorldMode.values) {
+          final access = HomeBackdropAccess(mode, player, bundle);
+          expect(
+            access.reachedIslands,
+            bundle.maps.take(unlocked).map((m) => m.id),
+          );
+          expect(access.canUse(current), isTrue);
+          expect(access.canUse('lantern_opera'), completed >= 230);
+        }
+        final route = policy.stagesForMap(active, bundle.stages);
+        expect(
+          policy.isStageUnlocked(
+            route.first,
+            active,
+            bundle.maps,
+            bundle.stages,
+            player,
+          ),
+          isTrue,
+        );
+        if (completed == 220 || completed == 230) {
+          expect(
+            policy.isStageUnlocked(
+              route[1],
+              active,
+              bundle.maps,
+              bundle.stages,
+              player,
+            ),
+            isFalse,
+          );
+        }
+      }
+    },
+  );
 
   test('Every stage has a usable question pool and matching landscape', () {
     final factory = ChallengeFactory();
@@ -100,7 +156,7 @@ void main() {
           }
         }
       }
-      expect(seen, hasLength(44));
+      expect(seen, hasLength(48));
       expect(RealmArt.resolve('future_isle_5', fallback: 'forge'), 'forge');
       expect(
         RealmArt.resolve(null, children: true, fallback: 'forge'),
@@ -113,24 +169,30 @@ void main() {
     },
   );
 
-  test(
-    'All four expedition bosses keep player scaling and load their gear',
-    () {
-      final heads = <String>{};
-      for (final map in bundle.maps.where((map) => map.order > 18)) {
-        final stages = bundle.stages.where((stage) => stage.mapId == map.id);
-        expect(stages.map((s) => s.mode).toSet(), GameMode.values.toSet());
-        final boss = EnemyScaling.forEncounter(8, stages.last.id);
-        expect(boss.name, stages.last.bossName);
-        expect(boss.power, EnemyScaling.forLevel(8).power);
-        expect(heads.add(boss.headPath), isTrue);
-        for (final path in boss.assetPaths) {
-          expect(File(path).existsSync(), isTrue, reason: path);
-        }
+  test('All six expedition bosses keep player scaling and load their gear', () {
+    final heads = <String>{};
+    final friends = <String>{};
+    for (final map in bundle.maps.where((map) => map.order > 18)) {
+      final stages = bundle.stages.where((stage) => stage.mapId == map.id);
+      expect(stages.map((s) => s.mode).toSet(), GameMode.values.toSet());
+      final friend = EnemyScaling.forEncounter(
+        8,
+        stages.last.id,
+        children: true,
+      );
+      expect(friends.add(friend.headPath), isTrue);
+      expect(friend.weaponPath, isNull);
+      expect(friend.power, EnemyScaling.forLevel(8).power);
+      final boss = EnemyScaling.forEncounter(8, stages.last.id);
+      expect(boss.name, stages.last.bossName);
+      expect(boss.power, EnemyScaling.forLevel(8).power);
+      expect(heads.add(boss.headPath), isTrue);
+      for (final path in boss.assetPaths) {
+        expect(File(path).existsSync(), isTrue, reason: path);
       }
-      expect(heads, hasLength(4));
-    },
-  );
+    }
+    expect(heads, hasLength(6));
+  });
 
   test('Play Box items, scenes and challengers use only animal artwork', () {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);

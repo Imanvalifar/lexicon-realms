@@ -43,9 +43,9 @@ void main() {
         expect(File(banks.single).existsSync(), isTrue, reason: banks.single);
       }
     }
-    expect(routes, hasLength(22));
-    expect(paths, hasLength(132));
-    expect(clearings, hasLength(44));
+    expect(routes, hasLength(24));
+    expect(paths, hasLength(144));
+    expect(clearings, hasLength(48));
     for (final path in paths) {
       expect(path, endsWith('.avif'));
       expect(
@@ -66,7 +66,7 @@ void main() {
         }
       }
     }
-    expect(paths, hasLength(138));
+    expect(paths, hasLength(150));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);
@@ -75,6 +75,50 @@ void main() {
     }
     // Keep the original 3.5 MB / 54 file budget per asset as the atlas grows.
     expect(totalBytes, lessThan(3500000 * paths.length / 54));
+  });
+
+  test('Narrow routes clear the props and merge into the wide road', () {
+    for (final theme in TreasureMapThemes.byKey.values) {
+      final paths = theme.portraitTrail;
+      if (paths == null) continue;
+      for (final trail in [paths.adult, paths.kid]) {
+        expect(trail, hasLength(10));
+        for (final width in [320.0, 390.0, 512.0, 844.0]) {
+          final size = Size(
+            width,
+            TreasureMapLayout.mapHeightFor(Size(width, 844), 10),
+          );
+          final geometry = TreasureMapGeometry.build(
+            size: size,
+            mirrored: false,
+            count: 10,
+            portraitTrail: trail,
+          );
+          final plain = TreasureMapLayout.stageGroundsPx(
+            size,
+            mirrored: false,
+            count: 10,
+          );
+          for (final (i, point) in geometry.grounds.indexed) {
+            expect(point.dy, plain[i].dy);
+            expect(
+              point.dx,
+              inInclusiveRange(
+                StageMarker.width / 2,
+                width - StageMarker.width / 2,
+              ),
+            );
+            expect(
+              (geometry.pointAtDistance(geometry.stageOffsets[i]) - point)
+                  .distance,
+              lessThan(1),
+            );
+            if (width <= 390) expect(point.dx, closeTo(trail[i] * width, .01));
+            if (width >= 844) expect(point.dx, closeTo(plain[i].dx, .01));
+          }
+        }
+      }
+    }
   });
 
   test('the camera, hero and marker agree at all ten stops', () {

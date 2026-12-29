@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../entities/hero_layer_spec.dart';
 import 'companion_artwork.dart';
+import 'companion_catalog.dart';
 
 /// Enemy progression tier derived from the player's level.
 ///
@@ -29,6 +30,8 @@ class EnemyScaling {
     this.offhandPath,
     this.backPath,
     this.hatPath,
+    this.costumePath,
+    this.toyPath,
   });
 
   final int playerLevel;
@@ -54,6 +57,8 @@ class EnemyScaling {
   final String? offhandPath;
   final String? backPath;
   final String? hatPath;
+  final String? costumePath;
+  final String? toyPath;
 
   static const String _enemiesRoot = 'assets/images/adult/enemies';
   static const String _enemyBosses = '$_enemiesRoot/bosses';
@@ -75,6 +80,8 @@ class EnemyScaling {
         'hourglass_sands_10' => ('fox', 'Maple', 'picnic'),
         'wyrmfire_forge_10' => ('lion', 'Sunny', 'honey'),
         'celestial_archive_10' => ('owl', 'Lumi', 'berry'),
+        'stormglass_reach_10' => ('bunny', 'Clover', 'puddle'),
+        'lantern_opera_10' => ('kitten', 'Peaches', 'ribbon'),
         _ => switch (stats.tier) {
           1 => ('bunny', 'Clover', 'picnic'),
           2 => ('kitten', 'Peaches', 'ocean'),
@@ -82,8 +89,18 @@ class EnemyScaling {
           _ => ('bear', 'Pip', 'honey'),
         },
       };
+      // Legacy challengers wear a hat and back piece. Coordinated wardrobe
+      // sets also fit the three front layers on the same animal rig.
+      final dressed = CompanionCatalog.setsByItem.containsKey('kid_hat_$set');
       return EnemyScaling(
         playerLevel: stats.playerLevel,
+        costumePath: dressed
+            ? CompanionArtwork.assetForStem('kid_outfit_$set')
+            : null,
+        toyPath: dressed ? CompanionArtwork.assetForStem('kid_toy_$set') : null,
+        offhandPath: dressed
+            ? CompanionArtwork.assetForStem('kid_pocket_$set')
+            : null,
         tier: stats.tier,
         power: stats.power,
         speedFactor: stats.speedFactor,
@@ -102,9 +119,21 @@ class EnemyScaling {
     }
     final look = switch (stageId) {
       'frostbound_fjord_10' => ('frost', 'Veyra', 0xFF36AFE1, 0xFFD8FCFF),
-      'hourglass_sands_10' => ('dunes', 'Samir of the Glass', 0xFF0EB7AC, 0xFFFFBE49),
+      'hourglass_sands_10' => (
+        'dunes',
+        'Samir of the Glass',
+        0xFF0EB7AC,
+        0xFFFFBE49,
+      ),
       'wyrmfire_forge_10' => ('forge', 'Korr the Red', 0xFFEB473B, 0xFFFFBF4C),
       'celestial_archive_10' => ('archive', 'Eidolon', 0xFF9764F7, 0xFFFFDC88),
+      'stormglass_reach_10' => (
+        'skipper',
+        'Vesper Gale',
+        0xFF276DB4,
+        0xFF5FF7FA,
+      ),
+      'lantern_opera_10' => ('harp', 'Miranel', 0xFFBB405D, 0xFFFFCA45),
       _ => null,
     };
     if (look == null) return stats;
@@ -211,6 +240,8 @@ class EnemyScaling {
   HeroLayerSpec toLayerSpec() => HeroLayerSpec(
     backPath: backPath,
     weaponPath: weaponPath,
+    costumePath: costumePath,
+    toyPath: toyPath,
     bodyPath: bodyPath,
     offhandPath: offhandPath,
     headPath: headPath,

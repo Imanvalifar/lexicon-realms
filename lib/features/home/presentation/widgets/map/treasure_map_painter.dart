@@ -32,13 +32,23 @@ class TreasureMapPainter extends CustomPainter {
     }
 
     final timber = switch (style) {
-      MapArtStyle.voyage || MapArtStyle.dockyard || MapArtStyle.prism ||
-      MapArtStyle.parley || MapArtStyle.feast || MapArtStyle.harbor => true,
+      MapArtStyle.pageant ||
+      MapArtStyle.voyage ||
+      MapArtStyle.dockyard ||
+      MapArtStyle.prism ||
+      MapArtStyle.parley ||
+      MapArtStyle.feast ||
+      MapArtStyle.harbor => true,
       _ => false,
     };
     final moonlit = switch (style) {
-      MapArtStyle.archive || MapArtStyle.academy || MapArtStyle.astral ||
-      MapArtStyle.crown || MapArtStyle.frost || MapArtStyle.summit => true,
+      MapArtStyle.weather ||
+      MapArtStyle.archive ||
+      MapArtStyle.academy ||
+      MapArtStyle.astral ||
+      MapArtStyle.crown ||
+      MapArtStyle.frost ||
+      MapArtStyle.summit => true,
       _ => false,
     };
     final tiles = timber

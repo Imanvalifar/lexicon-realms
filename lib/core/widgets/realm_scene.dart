@@ -33,6 +33,8 @@ abstract final class RealmArt {
     'hourglass_sands': (adult: 'dunes', kid: 'caramel'),
     'wyrmfire_forge': (adult: 'forge', kid: 'warmwing'),
     'celestial_archive': (adult: 'archive', kid: 'dreamstack'),
+    'stormglass_reach': (adult: 'stormglass', kid: 'drizzle'),
+    'lantern_opera': (adult: 'footlights', kid: 'puppetshow'),
   };
 
   static String path(

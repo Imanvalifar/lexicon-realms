@@ -30,7 +30,9 @@ enum Ground {
   nebula,
   ochre,
   parchment,
-  terracotta;
+  terracotta,
+  rainstone,
+  stagewood;
 
   bool get isWater => this == sea || this == lagoon || this == sapphire;
 }

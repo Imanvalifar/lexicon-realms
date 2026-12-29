@@ -26,8 +26,11 @@ class BossHealthHeader extends StatelessWidget {
       children: children,
     );
     final bossName = children || state.config.bossName == null
-        ? enemy.name
+        ? context.l10n.bossName(enemy.name)
         : context.l10n.bossName(state.config.bossName);
+    final role = children
+        ? context.l10n.wordBuddy
+        : context.l10n.bossName(enemy.suitLabel);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -38,7 +41,7 @@ class BossHealthHeader extends StatelessWidget {
               child: Text(
                 enraged && !children
                     ? context.l10n.enraged
-                    : 'LV.${enemy.playerLevel} · ${enemy.suitLabel}',
+                    : '${context.l10n.armoryLevel(enemy.playerLevel)} · $role',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

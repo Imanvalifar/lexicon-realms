@@ -24,6 +24,8 @@ enum MapArtStyle {
   dunes,
   forge,
   archive,
+  weather,
+  pageant,
 }
 
 /// Complete hand-tuned colour story for one category treasure map.
@@ -46,6 +48,7 @@ class TreasureMapTheme {
     required this.accentDark,
     required this.deskTop,
     required this.deskBottom,
+    this.portraitTrail,
   });
 
   final MapArtStyle style;
@@ -62,6 +65,10 @@ class TreasureMapTheme {
   final Color accentDark;
   final Color deskTop;
   final Color deskBottom;
+
+  /// Horizontal fractions measured from the left of each narrow painting,
+  /// from the first stage to the summit. The two worlds have different props.
+  final ({List<double> adult, List<double> kid})? portraitTrail;
 }
 
 abstract final class TreasureMapThemes {
@@ -439,6 +446,48 @@ abstract final class TreasureMapThemes {
     deskBottom: Color(0xFF080C23),
   );
 
+  static const _weather = TreasureMapTheme(
+    style: MapArtStyle.weather,
+    portraitTrail: (
+      adult: [.49, .68, .45, .64, .35, .57, .37, .67, .535, .65],
+      kid: [.35, .56, .36, .62, .455, .63, .35, .52, .32, .49],
+    ),
+    paperTop: Color(0xFFE5FAFF),
+    paperBottom: Color(0xFF92BED6),
+    ink: Color(0xFF0C2745),
+    inkSoft: Color(0xFF31536C),
+    sea: Color(0xFF2B638D),
+    seaDeep: Color(0xFF112D55),
+    land: Color(0xFF487698),
+    landLight: Color(0xFF87B2CD),
+    sand: Color(0xFFFFE2AF),
+    accent: Color(0xFF62F5F8),
+    accentDark: Color(0xFF116882),
+    deskTop: Color(0xFF183B55),
+    deskBottom: Color(0xFF091327),
+  );
+
+  static const _pageant = TreasureMapTheme(
+    style: MapArtStyle.pageant,
+    portraitTrail: (
+      adult: [.45, .31, .49, .35, .61, .46, .59, .34, .57, .39],
+      kid: [.66, .5, .675, .51, .67, .485, .59, .32, .414, .34],
+    ),
+    paperTop: Color(0xFFFFF2D2),
+    paperBottom: Color(0xFFEEB89C),
+    ink: Color(0xFF48102A),
+    inkSoft: Color(0xFF813C43),
+    sea: Color(0xFFA44351),
+    seaDeep: Color(0xFF551A40),
+    land: Color(0xFFC37154),
+    landLight: Color(0xFFE4A168),
+    sand: Color(0xFFFFE194),
+    accent: Color(0xFFFFD669),
+    accentDark: Color(0xFFA44629),
+    deskTop: Color(0xFF501B2C),
+    deskBottom: Color(0xFF200D24),
+  );
+
   static const Map<String, TreasureMapTheme> byKey = {
     'jungle': _jungle,
     'feast': _feast,
@@ -462,6 +511,8 @@ abstract final class TreasureMapThemes {
     'dunes': _dunes,
     'forge': _forge,
     'archive': _archive,
+    'weather': _weather,
+    'pageant': _pageant,
   };
 
   static TreasureMapTheme resolve(String key) => byKey[key] ?? _jungle;

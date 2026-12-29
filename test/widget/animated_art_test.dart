@@ -73,7 +73,7 @@ void main() {
       environments.values.map((art) => art.source).toSet(),
       scenes.keys.toSet(),
     );
-    expect(environments.length, 188);
+    expect(environments.length, 204);
   });
 
   for (final art in environments.values) {

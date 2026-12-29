@@ -1,8 +1,10 @@
 import 'passage.dart';
+import 'sanctuary_rails.dart';
 
 /// Rectangles are percentages of the uncropped painting. Fields describe
 /// atmospheric details above the independently masked artwork.
 enum Effect {
+  shower,
   flurry,
   petal,
   leaf,
@@ -69,6 +71,100 @@ const _frost = Field(Effect.flurry, 20, 0, 0, 100, 87);
 
 /// Landscape profiles follow the physical proportions of the source paintings.
 const realmProfiles = <String, Scenery>{
+  'stormglass': Scenery(
+    [
+      Field(Effect.shower, 34, 2, 0, 95, 78),
+      Field(Effect.cloud, 3, 33, 31, 64, 23),
+      Field(Effect.ripple, 9, 25, 74, 55, 16),
+      Field(Effect.magic, 2, 33, 11, 8, 12),
+      Field(Effect.glint, 4, 39, 14, 4, 6),
+    ],
+    aspect: 756 / 500,
+    focusX: .46,
+    passages: [
+      Passage(Traveler.swift, 49, 28, 79, 18, rise: 6, scale: .76, seconds: 5),
+      Passage(
+        Traveler.courier,
+        63.5,
+        49.7,
+        83.3,
+        50.2,
+        rise: -1.65,
+        scale: .46,
+        seconds: 11,
+        foreground: stormBridge,
+      ),
+    ],
+  ),
+  'footlights': Scenery(
+    [
+      Field(Effect.leaf, 9, 0, 2, 42, 77),
+      Field(Effect.lantern, 1, 37, 15, 0, 0),
+      Field(Effect.glint, 8, 41, 21, 46, 41),
+      Field(Effect.lantern, 1, 26, 53, 0, 0),
+    ],
+    aspect: 756 / 500,
+    focusX: .57,
+    passages: [
+      Passage(Traveler.moth, 14, 22, 37, 37, rise: 9, scale: .8, seconds: 6),
+      Passage(
+        Traveler.scholar,
+        61,
+        64.3,
+        89,
+        64,
+        rise: .28,
+        scale: .64,
+        seconds: 10,
+      ),
+    ],
+  ),
+  'drizzle': Scenery(
+    [
+      Field(Effect.shower, 22, 2, 3, 96, 58, speed: .76, scale: 1.23),
+      Field(Effect.ripple, 8, 2, 66, 19, 7),
+      Field(Effect.ripple, 5, 71, 85, 24, 9),
+      Field(Effect.butterfly, 3, 25, 34, 31, 26),
+    ],
+    aspect: 756 / 500,
+    focusX: .52,
+    passages: [
+      Passage(
+        Traveler.dragonfly,
+        7,
+        64,
+        36,
+        54,
+        rise: 4,
+        scale: .85,
+        seconds: 5,
+      ),
+      Passage(Traveler.bee, 80, 35, 94, 54, rise: 3, scale: .91, seconds: 6),
+    ],
+  ),
+  'puppetshow': Scenery(
+    [
+      Field(Effect.glint, 12, 5, 1, 92, 35),
+      Field(Effect.lantern, 1, 46, 40, 0, 0),
+      Field(Effect.lantern, 1, 10, 40, 0, 0),
+      Field(Effect.pollen, 7, 28, 38, 66, 42),
+    ],
+    aspect: 756 / 500,
+    focusX: .44,
+    passages: [
+      Passage(Traveler.mouse, 63, 70, 85, 69, scale: .94, seconds: 6),
+      Passage(
+        Traveler.paperPlane,
+        28,
+        12,
+        73,
+        30,
+        rise: 3,
+        scale: .84,
+        seconds: 8,
+      ),
+    ],
+  ),
   'academy': Scenery(
     [
       Field(Effect.glint, 22, 6, 2, 72, 49),
@@ -629,6 +725,89 @@ const daySky = Scenery([
 ]);
 
 const adultPanels = <String, Scenery>{
+  'tempest': Scenery(
+    [
+      Field(Effect.magic, 4, 2, 32, 26, 18),
+      Field(Effect.shower, 21, 2, 3, 96, 78),
+      Field(Effect.glint, 9, 6, 22, 22, 31),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.swift, 71, 45, 91, 23, rise: 4, scale: 1.05, seconds: 5),
+    ],
+  ),
+  'cistern': Scenery(
+    [
+      Field(Effect.cascade, 7, 80, 41, 3, 13),
+      Field(Effect.ripple, 6, 77, 53, 17, 4),
+      Field(Effect.cascade, 6, 81, 66, 3, 11),
+      Field(Effect.lantern, 1, 74, 17, 0, 0),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.dragonfly,
+        71,
+        58,
+        87,
+        37,
+        rise: 3,
+        scale: .87,
+        seconds: 7,
+      ),
+    ],
+  ),
+  'mooring': Scenery(
+    [
+      Field(Effect.shower, 25, 0, 6, 98, 73),
+      Field(Effect.lantern, 1, 93, 66, 0, 0),
+      Field(Effect.glint, 6, 5, 33, 19, 28),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.courier,
+        73,
+        56,
+        77,
+        31,
+        rise: .1,
+        scale: 1.08,
+        seconds: 8,
+      ),
+    ],
+  ),
+  'proscenium': Scenery(
+    [
+      Field(Effect.leaf, 10, 0, 0, 65, 80),
+      Field(Effect.glint, 8, 58, 6, 36, 34),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.moth, 74, 36, 92, 30, rise: 4, scale: 1.02, seconds: 5),
+    ],
+  ),
+  'carousel': Scenery(
+    [
+      Field(Effect.lantern, 1, 31, 26, 0, 0),
+      Field(Effect.lantern, 1, 29, 56, 0, 0),
+      Field(Effect.glint, 6, 3, 49, 19, 19),
+      Field(Effect.leaf, 8, 73, 3, 25, 74),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.scholar, 72, 69, 75, 46, scale: .96, seconds: 10),
+    ],
+  ),
+  'costumes': Scenery(
+    [
+      Field(Effect.leaf, 11, 3, 0, 94, 77),
+      Field(Effect.lantern, 1, 58, 54, 0, 0),
+      Field(Effect.glint, 7, 65, 39, 23, 33),
+    ],
+    panel: true,
+    passages: [Passage(Traveler.mouse, 15, 59, 29, 71, scale: 1.1, seconds: 4)],
+  ),
   'bakery': Scenery(
     [
       _petals,
@@ -1419,6 +1598,108 @@ const adultPanels = <String, Scenery>{
 };
 
 const kidPanels = <String, Scenery>{
+  'tempest': Scenery(
+    [
+      Field(Effect.shower, 19, 3, 6, 94, 70, speed: .78),
+      Field(Effect.cascade, 6, 62, 34, 4, 9),
+      Field(Effect.bubble, 7, 70, 15, 26, 18),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.bee, 8, 57, 24, 41, rise: 3, scale: 1.04, seconds: 5),
+    ],
+  ),
+  'cistern': Scenery(
+    [
+      Field(Effect.shower, 13, 2, 3, 96, 80, speed: .85),
+      Field(Effect.butterfly, 3, 71, 20, 29, 55),
+      Field(Effect.lantern, 1, 14, 32, 0, 0),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.hummingbird,
+        75,
+        61,
+        93,
+        36,
+        rise: 2,
+        scale: 1.12,
+        seconds: 6,
+      ),
+    ],
+  ),
+  'mooring': Scenery(
+    [
+      Field(Effect.ripple, 8, 53, 71, 39, 8),
+      Field(Effect.cascade, 5, 70, 63, 3, 7),
+      Field(Effect.glint, 6, 84, 15, 13, 24),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.dragonfly,
+        71,
+        69,
+        92,
+        58,
+        rise: 4,
+        scale: 1.12,
+        seconds: 5,
+      ),
+    ],
+  ),
+  'proscenium': Scenery(
+    [
+      Field(Effect.glint, 12, 59, 6, 34, 31),
+      Field(Effect.lantern, 3, 65, 32, 22, 5),
+      Field(Effect.pollen, 9, 7, 42, 78, 36),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.paperPlane,
+        8,
+        26,
+        29,
+        47,
+        rise: 7,
+        scale: .9,
+        seconds: 7,
+      ),
+    ],
+  ),
+  'carousel': Scenery(
+    [
+      Field(Effect.lantern, 1, 80, 21, 0, 0),
+      Field(Effect.lantern, 1, 83, 44, 0, 0),
+      Field(Effect.glint, 9, 2, 32, 29, 36),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.moth, 74, 51, 88, 68, rise: 2, scale: .95, seconds: 4),
+    ],
+  ),
+  'costumes': Scenery(
+    [
+      Field(Effect.glint, 8, 9, 6, 29, 22),
+      Field(Effect.pollen, 10, 2, 30, 89, 46),
+      Field(Effect.lantern, 1, 24, 29, 0, 0),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.rabbit,
+        73,
+        37,
+        76,
+        60,
+        rise: .25,
+        scale: 1.04,
+        seconds: 7,
+      ),
+    ],
+  ),
   'bakery': Scenery(
     [
       _petals,
