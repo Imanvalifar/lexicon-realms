@@ -2886,7 +2886,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homeBackdrops => 'منظرهٔ خانه';
 
   @override
-  String get homeFollow => 'همراه با سفر من';
+  String get homeReachIsland => 'برای باز کردن به این جزیره برسید';
 
   @override
   String get homeTerrace => 'ایوان روشنایی';

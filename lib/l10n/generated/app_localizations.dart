@@ -5405,11 +5405,11 @@ abstract class AppLocalizations {
   /// **'Home scenery'**
   String get homeBackdrops;
 
-  /// No description provided for @homeFollow.
+  /// No description provided for @homeReachIsland.
   ///
   /// In en, this message translates to:
-  /// **'Follow my journey'**
-  String get homeFollow;
+  /// **'Reach this island to unlock'**
+  String get homeReachIsland;
 
   /// No description provided for @homeTerrace.
   ///

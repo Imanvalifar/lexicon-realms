@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 
 import '../../domain/services/progression_domain_service.dart';
 
@@ -60,6 +61,15 @@ final class CompanionUpgraded extends ProgressionEvent {
 
   @override
   List<Object?> get props => [companionId];
+}
+
+final class SanctuaryBackdropPurchased extends ProgressionEvent {
+  const SanctuaryBackdropPurchased(this.backdrop);
+
+  final SanctuaryBackdrop backdrop;
+
+  @override
+  List<Object?> get props => [backdrop];
 }
 
 final class ShopItemPurchasedOrEquipped extends ProgressionEvent {

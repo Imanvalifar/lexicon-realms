@@ -5,12 +5,12 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
 import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_language_catalog.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/environment/environment_quality.dart';
-import '../../../../core/environment/sanctuary_art.dart';
 import '../../../../core/services/audio_service.dart';
 import '../../../../core/services/speech_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -70,7 +70,7 @@ class AppSettings extends Equatable {
   final String? adultBackdrop, childBackdrop;
   String backdropFor(WorldMode world) =>
       (world.isChildren ? childBackdrop : adultBackdrop) ??
-      SanctuaryArt.initial(world).id;
+      SanctuaryBackdrop.initial(world).id;
 
   /// Independent of [worldMode]: both worlds support dark and light themes.
   final bool darkMode;

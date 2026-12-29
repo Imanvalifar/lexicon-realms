@@ -1,4 +1,5 @@
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 
 import '../constants/game_svg_assets.dart';
 import 'environment_art.dart';
@@ -8,27 +9,27 @@ import 'scenery.dart';
 /// Storage values are separate from enum names. Every selection has two
 /// original compositions with matching motion profiles.
 enum SanctuaryArt {
-  terrace('terrace', WorldMode.adult),
-  saffron('saffron', WorldMode.adult),
-  skydock('skydock', WorldMode.adult),
-  buttonberry('buttonberry', WorldMode.children),
-  firefly('firefly', WorldMode.children),
-  snowbell('snowbell', WorldMode.children);
+  terrace(SanctuaryBackdrop.terrace),
+  saffron(SanctuaryBackdrop.saffron),
+  skydock(SanctuaryBackdrop.skydock),
+  buttonberry(SanctuaryBackdrop.buttonberry),
+  firefly(SanctuaryBackdrop.firefly),
+  snowbell(SanctuaryBackdrop.snowbell);
 
-  const SanctuaryArt(this.id, this.world);
+  const SanctuaryArt(this.backdrop);
 
-  final String id;
-  final WorldMode world;
-  static const followJourney = 'journey';
+  final SanctuaryBackdrop backdrop;
+  String get id => backdrop.id;
+  static const followJourney = SanctuaryBackdrop.followJourney;
 
   static SanctuaryArt initial(WorldMode world) =>
-      world.isChildren ? buttonberry : terrace;
+      values.firstWhere((s) => s.backdrop == SanctuaryBackdrop.initial(world));
   static Iterable<SanctuaryArt> forWorld(WorldMode world) =>
-      values.where((s) => s.world == world);
+      values.where((s) => s.backdrop.world == world);
 
   EnvironmentArt art(bool wide) {
     final key =
-        '${GameArt.forMode(world).name}/realms/$id${wide ? '_wide' : ''}';
+        '${GameArt.forMode(backdrop.world).name}/realms/$id${wide ? '_wide' : ''}';
     return environments[key]!;
   }
 

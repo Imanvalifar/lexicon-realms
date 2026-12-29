@@ -1308,7 +1308,7 @@
   "parentalGateVerifyFailed": "Couldn't verify your password. Check your connection and try again.",
   "parentalGateSessionExpired": "Your session expired. Sign in again to continue.",
   "homeBackdrops": "Home scenery",
-  "homeFollow": "Follow my journey",
+  "homeReachIsland": "Reach this island to unlock",
   "homeTerrace": "Lightkeeper’s Terrace",
   "homeSaffron": "Saffron Court",
   "homeSkydock": "Cloud Atlas",

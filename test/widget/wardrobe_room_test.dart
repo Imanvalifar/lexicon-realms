@@ -39,7 +39,12 @@ void main() {
           'hasCompletedOnboarding': true,
           'userCefrLevel': 'A1',
         }),
-        'player_profile_v1': jsonEncode({'coins': 2000}),
+        'player_profile_v1': jsonEncode({
+          'coins': 2000,
+          'stageRecords': {
+            'wildpaw_isle_1': {'stageId': 'wildpaw_isle_1', 'stars': 1},
+          },
+        }),
       });
       await sl.reset();
       final database = AppDatabase.memory();

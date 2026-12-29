@@ -2891,7 +2891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBackdrops => 'Home scenery';
 
   @override
-  String get homeFollow => 'Follow my journey';
+  String get homeReachIsland => 'Reach this island to unlock';
 
   @override
   String get homeTerrace => 'Lightkeeper’s Terrace';

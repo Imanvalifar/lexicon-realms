@@ -13,6 +13,8 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
+import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -180,12 +182,16 @@ class _JourneyTabState extends State<JourneyTab> {
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
-    final backdrop = context.select(
+    final savedBackdrop = context.select(
       (SettingsCubit cubit) => cubit.state.backdropFor(palette.mode),
     );
     final profile = context.watch<ProgressionBloc>().state.profile;
     final dueCount = context.watch<SrsCubit>().state.dueCount;
     final bundle = context.watch<CurriculumCubit>().state.bundle;
+    final backdropAccess = HomeBackdropAccess(palette.mode, profile, bundle);
+    final backdrop = backdropAccess.canUse(savedBackdrop)
+        ? savedBackdrop
+        : SanctuaryBackdrop.initial(palette.mode).id;
 
     final compId = profile.activeCompanionIdFor(palette.mode);
     final spec = CompanionCatalog.byId(compId);
@@ -214,7 +220,7 @@ class _JourneyTabState extends State<JourneyTab> {
 
     return HeroSanctuaryScene(
       backdrop: backdrop,
-      mapId: recommended?.mapId,
+      mapId: backdropAccess.reachedIslands.lastOrNull,
       accentColor: palette.primary,
       secondaryColor: palette.accent,
       isDark: palette.isDark,
@@ -399,6 +405,7 @@ class _JourneyTabState extends State<JourneyTab> {
         controls: SanctuaryControls(
           frame: frame,
           onBackdrop: () async {
+            final progression = context.read<ProgressionBloc>();
             final selection = await showModalBottomSheet<String>(
               context: context,
               isScrollControlled: true,
@@ -406,10 +413,13 @@ class _JourneyTabState extends State<JourneyTab> {
               constraints: const BoxConstraints(maxWidth: 940),
               builder: (_) => FractionallySizedBox(
                 heightFactor: .84,
-                child: BackdropPicker(
-                  selected: backdrop,
-                  world: palette.mode,
-                  maps: bundle?.maps ?? const [],
+                child: BlocProvider.value(
+                  value: progression,
+                  child: BackdropPicker(
+                    selected: savedBackdrop,
+                    world: palette.mode,
+                    curriculum: bundle,
+                  ),
                 ),
               ),
             );

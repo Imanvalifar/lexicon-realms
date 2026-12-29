@@ -5,6 +5,8 @@ import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
+import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
@@ -197,18 +199,59 @@ void main() {
     );
   });
 
-  test('Every hero is free to select and never charges coins', () async {
+  test('A locked hero requires a purchase and charges once', () async {
     final repo = _MemoryProgressionRepo();
     final bloc = makeBloc(repo)..add(const ProgressionStarted());
-    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Scout');
+    final checked = bloc.stream.firstWhere((s) => s.profile.name == 'Locked');
     bloc
       ..add(const CompanionSelected('warden_eira'))
+      ..add(const PlayerNameChanged('Locked'));
+    final locked = (await checked).profile;
+    expect(locked.activeAdultCompanionId, CompanionCatalog.defaultAdultId);
+    expect(locked.unlockedCompanionIds, CompanionCatalog.starters);
+    expect(locked.coins, 1000);
+
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Scout');
+    bloc
+      ..add(const CompanionUnlocked('warden_eira'))
+      ..add(const CompanionUnlocked('warden_eira'))
       ..add(const PlayerNameChanged('Scout'));
     final profile = (await done).profile;
     expect(profile.activeAdultCompanionId, 'warden_eira');
     expect(profile.unlockedCompanionIds, contains('warden_eira'));
-    expect(profile.unlockedCompanionIds, hasLength(16));
-    expect(profile.coins, 1000);
+    expect(profile.coins, 1000 - CompanionCatalog.recruitCostCoins);
+    await bloc.close();
+  });
+
+  test('Buying scenery charges once and ownership survives reload', () async {
+    const scene = SanctuaryBackdrop.skydock;
+    final repo = _MemoryProgressionRepo();
+    repo.stored = repo.stored.copyWith(coins: scene.costCoins);
+    final bloc = makeBloc(repo);
+    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Scenery');
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(const SanctuaryBackdropPurchased(scene))
+      ..add(const SanctuaryBackdropPurchased(scene))
+      ..add(const SanctuaryBackdropPurchased(SanctuaryBackdrop.snowbell))
+      ..add(const PlayerNameChanged('Scenery'));
+    await done;
+    final restored = PlayerProfileModel.fromJson(
+      PlayerProfileModel.fromEntity(repo.stored).toJson(),
+    );
+    expect(restored.coins, 0);
+    expect(
+      HomeBackdropAccess(WorldMode.adult, restored, null).canUse(scene.id),
+      isTrue,
+    );
+    expect(
+      HomeBackdropAccess(
+        WorldMode.children,
+        restored,
+        null,
+      ).canUse(SanctuaryBackdrop.snowbell.id),
+      isFalse,
+    );
     await bloc.close();
   });
 
@@ -216,6 +259,13 @@ void main() {
     'Concurrent taps preserve gear, charge once for gear and survive reload',
     () async {
       final repo = _MemoryProgressionRepo();
+      repo.stored = repo.stored.copyWith(
+        unlockedCompanionIds: {
+          ...CompanionCatalog.starters,
+          'ranger_sylva',
+          'smith_azra',
+        },
+      );
       final bloc = makeBloc(repo);
       final done = bloc.stream.firstWhere((s) => s.profile.name == 'Moon');
       bloc
@@ -244,7 +294,7 @@ void main() {
       await done;
       final json = PlayerProfileModel.fromEntity(repo.stored).toJson();
       final restored = PlayerProfileModel.fromJson(json);
-      // The last free hero selection wins; buying the same gear twice only
+      // The last owned hero selection wins; buying the same gear twice only
       // charges once and keeps it equipped.
       expect(restored.activeAdultCompanionId, 'smith_azra');
       expect(restored.coins, 1000 - 380);

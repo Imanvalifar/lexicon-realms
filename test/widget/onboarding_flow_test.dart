@@ -63,7 +63,7 @@ void main() {
   }
 
   testWidgets(
-    'Children hero step lists all eight free characters on a phone and continues',
+    'Children hero step lists the two starters on a phone and continues',
     (tester) async {
       await bootApp(
         tester,
@@ -89,10 +89,9 @@ void main() {
       final companions = CompanionCatalog.companionsFor(WorldMode.children);
       expect(companions, hasLength(8));
       for (final spec in companions) {
-        expect(spec.unlockCostCoins, 0);
         expect(
           find.byKey(ValueKey('onboarding-character-${spec.id}')),
-          findsOneWidget,
+          spec.unlockCostCoins == 0 ? findsOneWidget : findsNothing,
         );
       }
 
@@ -114,17 +113,16 @@ void main() {
         findsNothing,
       );
 
-      // Pick a character that used to cost coins; it must be free now and the
-      // synced name must move to the newly active card.
-      final pandaCard = find.byKey(
-        const ValueKey('onboarding-character-animal_panda'),
+      // The synced name moves to the newly active card.
+      final foxCard = find.byKey(
+        const ValueKey('onboarding-character-animal_fox'),
       );
-      await tester.ensureVisible(pandaCard);
-      await tester.tap(pandaCard);
+      await tester.ensureVisible(foxCard);
+      await tester.tap(foxCard);
       await pumpFrames(tester, 4);
       expect(tester.takeException(), isNull);
       expect(
-        find.descendant(of: pandaCard, matching: find.text('Sara')),
+        find.descendant(of: foxCard, matching: find.text('Sara')),
         findsOneWidget,
       );
       expect(

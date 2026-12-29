@@ -350,6 +350,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
           nameController: _nameController,
           name: _nameController.text,
           selectedCompanionId: _characterId,
+          unlockedCompanionIds: context
+              .watch<ProgressionBloc>()
+              .state
+              .profile
+              .unlockedCompanionIds,
           reactionTick: _reactionTick,
           onNameChanged: (_) => setState(() {}),
           onIdea: _suggestName,

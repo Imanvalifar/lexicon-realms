@@ -7,6 +7,8 @@ import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
+import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -30,6 +32,7 @@ Future<void> showCompanionArmorySheet(
 }) {
   final progression = context.read<ProgressionBloc>();
   final settings = context.read<SettingsCubit?>();
+  final curriculum = context.read<CurriculumCubit?>()?.state.bundle;
   return showModalBottomSheet<void>(
     context: context,
     useSafeArea: true,
@@ -38,7 +41,11 @@ Future<void> showCompanionArmorySheet(
     backgroundColor: Colors.transparent,
     builder: (_) => BlocProvider<ProgressionBloc>.value(
       value: progression,
-      child: _CompanionArmorySheet(initialTab: initialTab, settings: settings),
+      child: _CompanionArmorySheet(
+        initialTab: initialTab,
+        settings: settings,
+        curriculum: curriculum,
+      ),
     ),
   );
 }
@@ -47,9 +54,11 @@ class _CompanionArmorySheet extends StatefulWidget {
   const _CompanionArmorySheet({
     required this.initialTab,
     required this.settings,
+    required this.curriculum,
   });
   final ArmoryTab initialTab;
   final SettingsCubit? settings;
+  final CurriculumBundle? curriculum;
 
   @override
   State<_CompanionArmorySheet> createState() => _CompanionArmorySheetState();
@@ -116,6 +125,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
           full: full,
           onApply: _apply,
           settings: widget.settings,
+          curriculum: widget.curriculum,
         ),
       ),
     );

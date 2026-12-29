@@ -7,7 +7,10 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/stage_record.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/challenge_factory.dart';
 
@@ -15,6 +18,36 @@ import '../helpers/test_fixtures.dart';
 
 void main() {
   final bundle = loadBundleFromDisk();
+
+  test('Home scenery is collected as the player reaches each island', () {
+    final player = PlayerProfile.initial();
+    final firstIsland = bundle.maps.first;
+    final nextIsland = bundle.maps[1];
+    final firstStages = bundle.stages.where(
+      (stage) => stage.mapId == firstIsland.id,
+    );
+    HomeBackdropAccess access(Map<String, StageRecord> records) =>
+        HomeBackdropAccess(
+          WorldMode.adult,
+          player.copyWith(stageRecords: records),
+          bundle,
+        );
+
+    expect(access({}).reachedIslands, isEmpty);
+    final firstStageId = firstStages.first.id;
+    final arrival = access({
+      firstStageId: StageRecord(stageId: firstStageId, attempts: 1),
+    });
+    expect(arrival.canUse(firstIsland.id), isTrue);
+    expect(arrival.canUse(nextIsland.id), isFalse);
+    expect(
+      access({
+        for (final stage in firstStages)
+          stage.id: StageRecord(stageId: stage.id, stars: 1),
+      }).reachedIslands,
+      [firstIsland.id, nextIsland.id],
+    );
+  });
 
   test('Every stage has a usable question pool and matching landscape', () {
     final factory = ChallengeFactory();
@@ -102,7 +135,7 @@ void main() {
   test('Play Box items, scenes and challengers use only animal artwork', () {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);
     final items = CompanionCatalog.itemsFor(WorldMode.children);
-    expect(animals.where((pet) => pet.unlockCostCoins == 0), hasLength(8));
+    expect(animals, hasLength(8));
     expect(items.map((item) => item.id).toSet(), hasLength(95));
     expect(items.map((item) => item.slot).toSet(), hasLength(5));
     final sets = <String>{};

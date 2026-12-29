@@ -43,6 +43,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
         await _onCompanionUnlocked(event, emit);
       case CompanionUpgraded():
         await _onCompanionUpgraded(event, emit);
+      case SanctuaryBackdropPurchased():
+        await _onSanctuaryBackdropPurchased(event, emit);
       case ShopItemPurchasedOrEquipped():
         await _onShopItemPurchasedOrEquipped(event, emit);
       case WardrobeSetEquipped():
@@ -186,6 +188,27 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       companionLevels: updatedLevels,
     );
     await _saveChange(updated, emit);
+  }
+
+  Future<void> _onSanctuaryBackdropPurchased(
+    SanctuaryBackdropPurchased event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final profile = state.profile;
+    final backdrop = event.backdrop;
+    final cost = backdrop.costCoins;
+    if (cost == 0 ||
+        profile.coins < cost ||
+        profile.ownedShopItemIds.contains(backdrop.ownershipKey)) {
+      return;
+    }
+    await _saveChange(
+      profile.copyWith(
+        coins: profile.coins - cost,
+        ownedShopItemIds: {...profile.ownedShopItemIds, backdrop.ownershipKey},
+      ),
+      emit,
+    );
   }
 
   Future<void> _onShopItemPurchasedOrEquipped(

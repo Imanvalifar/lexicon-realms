@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -30,12 +32,14 @@ class FittingRoom extends StatefulWidget {
     required this.full,
     required this.onApply,
     required this.settings,
+    required this.curriculum,
   });
 
   final CompanionShopItem initialItem;
   final bool full;
   final ValueChanged<CompanionShopItem> onApply;
   final SettingsCubit? settings;
+  final CurriculumBundle? curriculum;
 
   @override
   State<FittingRoom> createState() => _FittingRoomState();
@@ -54,6 +58,13 @@ class _FittingRoomState extends State<FittingRoom> {
     final profile = context.watch<ProgressionBloc>().state.profile;
     final hero = profile.activeCompanionIdFor(palette.mode);
     final look = _look;
+    final canUseScenery =
+        look != null &&
+        HomeBackdropAccess(
+          palette.mode,
+          profile,
+          widget.curriculum,
+        ).canUse(look.setting);
     final equipment = profile.equippedItemsFor(hero);
     final fitting = _full
         ? look!.equipment
@@ -104,10 +115,15 @@ class _FittingRoomState extends State<FittingRoom> {
               bloc: widget.settings,
               builder: (context, settings) {
                 final selected =
+                    canUseScenery &&
                     settings.backdropFor(palette.mode) == look.setting;
                 return IconButton.filled(
                   key: const Key('apply-scenery'),
-                  tooltip: selected ? l.armoryCurrentScene : l.armoryUseScene,
+                  tooltip: !canUseScenery
+                      ? l.homeReachIsland
+                      : selected
+                      ? l.armoryCurrentScene
+                      : l.armoryUseScene,
                   style: IconButton.styleFrom(
                     backgroundColor: const Color(0xe31d213b),
                     foregroundColor: selected
@@ -116,10 +132,18 @@ class _FittingRoomState extends State<FittingRoom> {
                     fixedSize: const Size.square(48),
                   ),
                   icon: Icon(
-                    selected ? Icons.home_rounded : Icons.add_home_outlined,
+                    !canUseScenery
+                        ? Icons.lock_rounded
+                        : selected
+                        ? Icons.home_rounded
+                        : Icons.add_home_outlined,
                   ),
-                  onPressed: () =>
-                      widget.settings!.setBackdrop(palette.mode, look.setting),
+                  onPressed: !canUseScenery
+                      ? null
+                      : () => widget.settings!.setBackdrop(
+                          palette.mode,
+                          look.setting,
+                        ),
                 );
               },
             ),

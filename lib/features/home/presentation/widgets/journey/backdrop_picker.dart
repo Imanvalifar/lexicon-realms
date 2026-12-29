@@ -1,9 +1,15 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
-import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
+import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
+import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
+import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,11 +20,11 @@ class BackdropPicker extends StatelessWidget {
     super.key,
     required this.world,
     required this.selected,
-    required this.maps,
+    required this.curriculum,
   });
   final WorldMode world;
   final String selected;
-  final List<TreasureMap> maps;
+  final CurriculumBundle? curriculum;
 
   String _label(SanctuaryArt scene, AppLocalizations l10n) => switch (scene) {
     SanctuaryArt.terrace => l10n.homeTerrace,
@@ -32,23 +38,38 @@ class BackdropPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final profile = context.watch<ProgressionBloc>().state.profile;
+    final access = HomeBackdropAccess(world, profile, curriculum);
+    final currentId = access.canUse(selected)
+        ? selected
+        : SanctuaryBackdrop.initial(world).id;
     final scenes = SanctuaryArt.forWorld(world);
-    final cards = <({String id, String label, String? image})>[
-      for (final scene in scenes)
-        (
-          id: scene.id,
-          label: _label(scene, l10n),
-          image: scene.art(true).source,
-        ),
-      (id: SanctuaryArt.followJourney, label: l10n.homeFollow, image: null),
-      for (final map in maps)
-        if (RealmArt.islands.containsKey(map.id))
-          (
-            id: map.id,
-            label: l10n.mapName(map.id, fallback: map.name),
-            image: RealmArt.path(map.id, children: world.isChildren),
-          ),
-    ];
+    final islands = const StageUnlockPolicy()
+        .orderedMaps(curriculum?.maps ?? const [])
+        .where((map) => RealmArt.islands.containsKey(map.id));
+    final nextIslandId = islands
+        .where((map) => !access.canUse(map.id))
+        .firstOrNull
+        ?.id;
+    final cards =
+        <
+          ({String id, String label, String image, SanctuaryBackdrop? backdrop})
+        >[
+          for (final scene in scenes)
+            (
+              id: scene.id,
+              label: _label(scene, l10n),
+              image: scene.art(true).source,
+              backdrop: scene.backdrop,
+            ),
+          for (final map in islands)
+            (
+              id: map.id,
+              label: l10n.mapName(map.id, fallback: map.name),
+              image: RealmArt.path(map.id, children: world.isChildren),
+              backdrop: null,
+            ),
+        ];
     final palette = context.worldPalette;
     return SafeArea(
       child: Column(
@@ -65,6 +86,7 @@ class BackdropPicker extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
+                Text(l10n.armoryCost(profile.coins)),
                 const CloseButton(),
               ],
             ),
@@ -81,7 +103,18 @@ class BackdropPicker extends StatelessWidget {
               itemCount: cards.length,
               itemBuilder: (context, i) {
                 final card = cards[i];
-                final current = selected == card.id;
+                final current = currentId == card.id;
+                final available = access.canUse(card.id);
+                final scenery = card.backdrop;
+                final cost = scenery?.costCoins ?? 0;
+                final canBuy = scenery != null && profile.coins >= cost;
+                final status = available
+                    ? null
+                    : scenery == null
+                    ? (card.id == nextIslandId ? l10n.homeReachIsland : null)
+                    : canBuy
+                    ? l10n.armoryBuy(cost)
+                    : '${l10n.armoryCost(cost)} · ${l10n.armoryMissing(cost - profile.coins)}';
                 return Semantics(
                   selected: current,
                   button: true,
@@ -91,24 +124,27 @@ class BackdropPicker extends StatelessWidget {
                     color: palette.bgElevated,
                     borderRadius: BorderRadius.circular(18),
                     child: InkWell(
-                      onTap: () => Navigator.of(context).pop(card.id),
+                      onTap: available
+                          ? () => Navigator.of(context).pop(card.id)
+                          : canBuy
+                          ? () => context.read<ProgressionBloc>().add(
+                              SanctuaryBackdropPurchased(scenery),
+                            )
+                          : null,
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          if (card.image case final String path)
-                            Image(
-                              image: AvifAsset(
-                                path,
-                                thumbnailWidth:
-                                    View.of(context).devicePixelRatio > 1.5
-                                    ? 352
-                                    : 176,
-                              ),
-                              fit: BoxFit.cover,
-                              excludeFromSemantics: true,
-                            )
-                          else
-                            const _JourneyCompass(),
+                          Image(
+                            image: AvifAsset(
+                              card.image,
+                              thumbnailWidth:
+                                  View.of(context).devicePixelRatio > 1.5
+                                  ? 352
+                                  : 176,
+                            ),
+                            fit: BoxFit.cover,
+                            excludeFromSemantics: true,
+                          ),
                           const DecoratedBox(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -138,20 +174,47 @@ class BackdropPicker extends StatelessWidget {
                                 ),
                               ),
                             ),
+                          if (!available)
+                            const PositionedDirectional(
+                              top: 6,
+                              end: 6,
+                              child: CircleAvatar(
+                                radius: 13,
+                                backgroundColor: Color(0xd6090b21),
+                                foregroundColor: Colors.white,
+                                child: Icon(Icons.lock_rounded, size: 16),
+                              ),
+                            ),
                           Align(
                             alignment: AlignmentDirectional.bottomStart,
                             child: Padding(
                               padding: const EdgeInsets.all(10),
-                              child: Text(
-                                card.label,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  height: 1.15,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 14,
-                                ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    card.label,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      height: 1.15,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  if (status != null)
+                                    Text(
+                                      status,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           ),
@@ -164,79 +227,6 @@ class BackdropPicker extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// The automatic choice has its own compass so the gallery never repeats
-/// one of the island paintings.
-class _JourneyCompass extends StatelessWidget {
-  const _JourneyCompass();
-
-  @override
-  Widget build(BuildContext context) {
-    final light = context.worldPalette.mode.isChildren;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          radius: .85,
-          center: const Alignment(0, -.18),
-          colors: light
-              ? const [Color(0xff39bdad), Color(0xff1b6286)]
-              : const [Color(0xff40609c), Color(0xff231447)],
-        ),
-      ),
-      child: const FractionallySizedBox(
-        alignment: Alignment(0, -.5),
-        heightFactor: .64,
-        child: FittedBox(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(width: 106, height: 58),
-              Icon(Icons.wb_sunny_outlined, size: 55, color: Color(0xffffcb64)),
-              Icon(Icons.circle, size: 41, color: Color(0xff313a72)),
-              Icon(Icons.explore_rounded, size: 39, color: Color(0xffffecc7)),
-              Positioned(
-                left: 10,
-                top: 13,
-                child: Icon(
-                  Icons.auto_awesome,
-                  size: 13,
-                  color: Color(0xffffcb64),
-                ),
-              ),
-              Positioned(
-                right: 10,
-                bottom: 16,
-                child: Icon(
-                  Icons.auto_awesome,
-                  size: 17,
-                  color: Color(0xffffecc7),
-                ),
-              ),
-              Positioned(
-                right: 7,
-                top: 8,
-                child: Icon(
-                  Icons.star_rounded,
-                  size: 7,
-                  color: Color(0xffffcb64),
-                ),
-              ),
-              Positioned(
-                left: 2,
-                bottom: 11,
-                child: Icon(
-                  Icons.star_rounded,
-                  size: 8,
-                  color: Color(0xffffecc7),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

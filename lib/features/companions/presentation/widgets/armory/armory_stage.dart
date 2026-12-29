@@ -33,10 +33,13 @@ class ArmoryStage extends StatelessWidget {
     final p = context.worldPalette;
     final l = context.l10n;
     final active = profile.activeCompanionIdFor(p.mode) == hero.id;
+    final owned = profile.unlockedCompanionIds.contains(hero.id);
     final level = profile.companionLevel(hero.id);
     final cost = CompanionSpec.upgradeCostCoins(level);
     final canUpgrade = level < 10 && profile.coins >= cost;
-    final buttonText = !active
+    final buttonText = !owned
+        ? l.armoryBuy(hero.unlockCostCoins)
+        : !active
         ? (p.mode.isChildren ? l.armoryPick : l.armorySelect)
         : level < 10
         ? l.armoryUpgrade(cost)
@@ -100,7 +103,9 @@ class ArmoryStage extends StatelessWidget {
           width: double.infinity,
           child: FilledButton(
             onPressed: !active
-                ? onChoose
+                ? (owned || profile.coins >= hero.unlockCostCoins
+                      ? onChoose
+                      : null)
                 : canUpgrade
                 ? onUpgrade
                 : null,

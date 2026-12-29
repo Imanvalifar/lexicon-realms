@@ -1233,7 +1233,7 @@
   "parentalGateVerifyFailed": "بررسی رمز عبور ممکن نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.",
   "parentalGateSessionExpired": "نشست تو منقضی شد. برای ادامه دوباره وارد شو.",
   "homeBackdrops": "منظرهٔ خانه",
-  "homeFollow": "همراه با سفر من",
+  "homeReachIsland": "برای باز کردن به این جزیره برسید",
   "homeTerrace": "ایوان روشنایی",
   "homeSaffron": "باغ زعفران",
   "homeSkydock": "بندر ابرها",

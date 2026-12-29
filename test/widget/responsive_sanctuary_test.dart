@@ -8,6 +8,7 @@ import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/backdrop_picker.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/customize_hero_button.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_bonus_rack.dart';
@@ -53,6 +54,8 @@ void main() {
           'ttsEnabled': false,
           'worldMode': mode,
           'localeCode': language,
+          'adultBackdrop': 'feast_harbor',
+          'childBackdrop': 'feast_harbor',
           'hasSelectedWorld': true,
           'hasCompletedPlacement': true,
           'hasCompletedOnboarding': true,
@@ -206,6 +209,42 @@ void main() {
       await tester.tap(find.byIcon(Icons.landscape_rounded));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(BackdropPicker), findsOneWidget);
+      final current = mode == 'adult' ? 'terrace' : 'buttonberry';
+      expect(
+        tester
+            .widget<HeroSanctuaryScene>(find.byType(HeroSanctuaryScene))
+            .backdrop,
+        current,
+      );
+      final lockedIsland = find.byKey(const ValueKey('backdrop_wildpaw_isle'));
+      expect(
+        tester
+            .widget<InkWell>(
+              find.descendant(of: lockedIsland, matching: find.byType(InkWell)),
+            )
+            .onTap,
+        isNull,
+      );
+      final premium = mode == 'adult'
+          ? SanctuaryBackdrop.skydock
+          : SanctuaryBackdrop.snowbell;
+      final paidTile = find.byKey(ValueKey('backdrop_${premium.id}'));
+      final beforePurchase = progression.state.profile.coins;
+      await tester.tap(paidTile);
+      await tester.pump();
+      if (progression.state.profile.coins == beforePurchase) {
+        await tester.runAsync(
+          () => progression.stream
+              .firstWhere((s) => s.profile.coins != beforePurchase)
+              .timeout(const Duration(seconds: 8)),
+        );
+      }
+      await tester.pump();
+      expect(
+        progression.state.profile.coins,
+        beforePurchase - premium.costCoins,
+      );
       expect(find.byType(BackdropPicker), findsOneWidget);
       final next = mode == 'adult' ? 'saffron' : 'firefly';
       await tester.tap(find.byKey(ValueKey('backdrop_$next')));

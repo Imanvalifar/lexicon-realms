@@ -9,8 +9,7 @@ import 'onboarding_character_preview.dart';
 import 'onboarding_name_editor.dart';
 import 'onboarding_ui.dart';
 
-/// Step 3 — name the player and choose one of the eight free characters for
-/// the selected world. Gear and outfits are the only paid items in the game.
+/// Step 3 — name the player and choose an available character.
 class HeroStep extends StatelessWidget {
   const HeroStep({
     super.key,
@@ -18,6 +17,7 @@ class HeroStep extends StatelessWidget {
     required this.nameController,
     required this.name,
     required this.selectedCompanionId,
+    required this.unlockedCompanionIds,
     required this.reactionTick,
     required this.onNameChanged,
     required this.onIdea,
@@ -29,6 +29,7 @@ class HeroStep extends StatelessWidget {
   final TextEditingController nameController;
   final String name;
   final String? selectedCompanionId;
+  final Set<String> unlockedCompanionIds;
   final int reactionTick;
   final ValueChanged<String> onNameChanged;
   final VoidCallback onIdea;
@@ -41,7 +42,9 @@ class HeroStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
     final l10n = context.l10n;
-    final companions = CompanionCatalog.companionsFor(world);
+    final companions = CompanionCatalog.companionsFor(world)
+        .where((hero) => unlockedCompanionIds.contains(hero.id))
+        .toList(growable: false);
     final selected = companions.firstWhere(
       (c) => c.id == selectedCompanionId,
       orElse: () => companions.first,
