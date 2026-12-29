@@ -10,6 +10,7 @@ import 'package:lexicon_realms/features/companions/domain/entities/companion.dar
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
+import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_rank_card.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_sanctuary_scene.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/word_of_day_card.dart';
@@ -21,7 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets(
-    'Hero changes from Settings without altering Home, XP or gear',
+    'Hero changes from Settings without altering the Home scenery, XP or gear',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
@@ -44,7 +45,9 @@ void main() {
       });
 
       await sl.reset();
-      await initServiceLocator(databaseOverride: AppDatabase.memory());
+      final db = AppDatabase.memory();
+      addTearDown(db.close);
+      await initServiceLocator(databaseOverride: db);
 
       Future<void> pumpFrames(int n) async {
         for (var i = 0; i < n; i++) {
@@ -57,6 +60,20 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 900));
       });
       await pumpFrames(12);
+
+      // The next quest is asynchronous, especially on busy build hosts.
+      final curriculum = tester
+          .element(find.byType(HeroSanctuaryScene))
+          .read<CurriculumCubit>();
+      if (curriculum.state.status == CurriculumStatus.loading) {
+        await tester.runAsync(
+          () => curriculum.stream
+              .firstWhere((s) => s.status != CurriculumStatus.loading)
+              .timeout(const Duration(seconds: 20)),
+        );
+        await pumpFrames(2);
+      }
+      expect(curriculum.state.status, CurriculumStatus.ready);
 
       // App boots in English; Home has NO character/gender switcher avatars.
       // The hero nameplate shows the player's own name, never a fixed hero name.
@@ -330,7 +347,9 @@ void main() {
       });
 
       await sl.reset();
-      await initServiceLocator(databaseOverride: AppDatabase.memory());
+      final db = AppDatabase.memory();
+      addTearDown(db.close);
+      await initServiceLocator(databaseOverride: db);
 
       await tester.runAsync(() async {
         await tester.pumpWidget(const LexiconRealmsApp());

@@ -44,8 +44,13 @@ class ThemedBottomNavBar extends StatelessWidget {
       valueListenable: mapThemeNotifier,
       builder: (context, mapTheme, _) {
         final onMap = selectedIndex == 1;
+        final home = selectedIndex == 0;
         final accent = _accentForTab(selectedIndex, mapTheme, palette);
-        final bgColor = onMap
+        final bgColor = home
+            ? (palette.isDark
+                  ? const Color(0xda111931)
+                  : const Color(0xdbfffaf0))
+            : onMap
             ? Color.lerp(
                 mapTheme?.seaDeep ?? palette.bgSurface,
                 const Color(0xFF0B1424),
@@ -56,7 +61,11 @@ class ThemedBottomNavBar extends StatelessWidget {
                 accent,
                 0.10,
               )!.withValues(alpha: 0.72);
-        final selectedColor = onMap
+        final selectedColor = home
+            ? (palette.isDark
+                  ? const Color(0xffffd475)
+                  : const Color(0xff005546))
+            : onMap
             ? const Color(0xFFFFDF90)
             : accent;
         final unselectedColor = onMap
@@ -135,7 +144,7 @@ class ThemedBottomNavBar extends StatelessWidget {
                       Icons.local_library_rounded,
                       color: selectedColor,
                     ),
-                    label: 'Library',
+                    label: context.l10n.navLibrary,
                   ),
                   NavigationDestination(
                     icon: Badge(

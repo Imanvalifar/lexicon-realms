@@ -22,6 +22,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get navRealms => 'نقشه';
 
   @override
+  String get navLibrary => 'کتابخانه';
+
+  @override
   String get navLexicon => 'واژه‌نامه';
 
   @override

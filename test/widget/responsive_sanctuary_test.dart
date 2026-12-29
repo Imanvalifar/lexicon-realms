@@ -1,16 +1,20 @@
 import 'dart:convert';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/backdrop_picker.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/customize_hero_button.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_bonus_rack.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_sanctuary_scene.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/themed_bottom_nav_bar.dart';
+import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:material_ui/material_ui.dart';
@@ -82,6 +86,7 @@ void main() {
         Size(1024, 768),
         Size(1366, 768),
         Size(1920, 1080),
+        Size(2560, 720),
         Size(3440, 1440),
         Size(5120, 1440),
       ]) {
@@ -121,7 +126,82 @@ void main() {
         }
         expect(tester.getRect(hero).overlaps(tester.getRect(cta)), isFalse);
       }
-      tester.view.physicalSize = const Size(844, 390);
+      // Simulate a notch and system gesture area with large text. Keep
+      // motion off while checking that input, speech and upgrades still work.
+      tester.platformDispatcher.textScaleFactorTestValue = 1.65;
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      final upgrade = find.byTooltip(
+        language == 'en' ? 'Upgrade · 80' : 'ارتقا · 80',
+      );
+      final hero = find.byKey(const ValueKey('active_home_hero'));
+      for (final (size, padding) in const [
+        (Size(320, 568), FakeViewPadding(top: 38, bottom: 24)),
+        (Size(390, 844), FakeViewPadding(top: 47, bottom: 34)),
+        (Size(568, 320), FakeViewPadding(left: 44, right: 39, bottom: 21)),
+        (Size(844, 390), FakeViewPadding(left: 44, right: 39, bottom: 21)),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.view.viewPadding = padding;
+        tester.view.padding = padding;
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        final actor = tester.widget<CompanionFigure>(hero);
+        expect(actor.showPedestal, isFalse);
+        expect(actor.contact, isNotNull);
+        for (final target in [
+          hero,
+          upgrade,
+          find.byType(JuicyButton),
+          find.byType(CustomizeHeroButton),
+          find.byType(ProfileAvatarButton),
+          find.byIcon(Icons.landscape_rounded),
+          find.byIcon(Icons.settings_rounded),
+          find.byIcon(Icons.shopping_bag_outlined),
+        ]) {
+          expect(target.hitTestable(), findsOneWidget, reason: '$target $size');
+          final bounds = tester.getRect(target.hitTestable());
+          expect(bounds.top, greaterThanOrEqualTo(padding.top));
+          expect(bounds.left, greaterThanOrEqualTo(padding.left));
+          expect(bounds.right, lessThanOrEqualTo(size.width - padding.right));
+          expect(
+            bounds.bottom,
+            lessThanOrEqualTo(
+              tester.getTopLeft(find.byType(ThemedBottomNavBar)).dy,
+            ),
+          );
+        }
+        expect(tester.takeException(), isNull, reason: '$size');
+      }
+      final standing = tester.getRect(hero);
+      await tester.tap(hero);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+      final progression = tester.element(hero).read<ProgressionBloc>();
+      final balance = progression.state.profile.coins;
+      await tester.tap(upgrade);
+      await tester.pump();
+      if (progression.state.profile.coins == balance) {
+        await tester.runAsync(
+          () => progression.stream
+              .firstWhere((s) => s.profile.coins != balance)
+              .timeout(const Duration(seconds: 8)),
+        );
+      }
+      expect(progression.state.profile.coins, balance - 80);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(tester.widget<CompanionFigure>(hero).level, 2);
+      expect(tester.getRect(hero), standing);
+      expect(tester.takeException(), isNull);
+      tester.view.resetPadding();
+      tester.view.resetViewPadding();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
       await tester.pump();
       await tester.tap(find.byIcon(Icons.landscape_rounded));
       await tester.pump();

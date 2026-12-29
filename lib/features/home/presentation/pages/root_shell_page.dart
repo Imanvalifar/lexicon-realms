@@ -186,7 +186,7 @@ class _RootShellPageState extends State<RootShellPage> {
                     const SizedBox(width: 8),
                   ],
                 ),
-          extendBody: _index == 1,
+          extendBody: _index == 0 || _index == 1,
           body: curriculumStatus == CurriculumStatus.failure
               ? Center(
                   child: Column(

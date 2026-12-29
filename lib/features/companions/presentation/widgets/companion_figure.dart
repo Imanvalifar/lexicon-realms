@@ -7,6 +7,7 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
+import '../painters/foot_contact.dart';
 import '../painters/hero_character_painter.dart';
 
 /// Live, animated layered-SVG hero figure used on Home and inside every game.
@@ -21,6 +22,7 @@ class CompanionFigure extends StatefulWidget {
     this.size = 140,
     this.animate = true,
     this.showPedestal = true,
+    this.contact,
     this.interactive = false,
     this.reactionTrigger = 0,
     this.onCharacterTap,
@@ -32,6 +34,7 @@ class CompanionFigure extends StatefulWidget {
   final double size;
   final bool animate;
   final bool showPedestal;
+  final FootContact? contact;
   final bool interactive;
 
   /// Increment from a parent widget to play a reaction without a direct tap.
@@ -202,6 +205,7 @@ class _CompanionFigureState extends State<CompanionFigure>
             reaction: _reaction,
             repaint: _motion,
             showPedestal: widget.showPedestal,
+            contact: widget.contact,
             level: widget.level,
             reactionKind: _reactionKind,
             gaze: _gaze,

@@ -119,6 +119,12 @@ abstract class AppLocalizations {
   /// **'Map'**
   String get navRealms;
 
+  /// No description provided for @navLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get navLibrary;
+
   /// No description provided for @navLexicon.
   ///
   /// In en, this message translates to:

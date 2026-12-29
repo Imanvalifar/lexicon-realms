@@ -22,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navRealms => 'Map';
 
   @override
+  String get navLibrary => 'Library';
+
+  @override
   String get navLexicon => 'Lexicon';
 
   @override

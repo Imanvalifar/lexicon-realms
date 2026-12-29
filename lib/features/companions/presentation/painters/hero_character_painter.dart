@@ -8,6 +8,7 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
+import 'foot_contact.dart';
 import 'gear_painter.dart';
 
 /// In-memory synchronous lookup for already-decoded [ParsedSvg] layers so
@@ -147,6 +148,7 @@ class HeroCharacterPainter extends CustomPainter {
     this.reactionKind = HeroReaction.flourish,
     this.gaze = Offset.zero,
     this.showPedestal = true,
+    this.contact,
     this.quality = 1,
     this.reserveReactionSpace = false,
     this.clock,
@@ -172,17 +174,27 @@ class HeroCharacterPainter extends CustomPainter {
   final HeroReaction reactionKind;
   final Offset gaze;
   final bool showPedestal;
+  final FootContact? contact;
 
   static const Size _vbSize = Size(360, 460);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final s = math.min(
-      size.width / (_vbSize.width + (reserveReactionSpace ? 48 : 0)),
-      size.height / (_vbSize.height + (reserveReactionSpace ? 46 : 0)),
-    );
+    final floor = contact;
+    final grounded = floor != null;
+    final body = parts[layer.bodyPath];
+    if (grounded && body == null) return;
+    final sole = grounded ? FootContact.sole(body!, layer.isAnimal) : 406.0;
+    final s = grounded
+        ? math.min(size.height, size.width / FootContact.aspect) / 460
+        : math.min(
+            size.width / (_vbSize.width + (reserveReactionSpace ? 48 : 0)),
+            size.height / (_vbSize.height + (reserveReactionSpace ? 46 : 0)),
+          );
     final ox = (size.width - _vbSize.width * s) / 2;
-    final oy = size.height - _vbSize.height * s;
+    final oy = grounded
+        ? size.height * FootContact.baseline - sole * s
+        : size.height - _vbSize.height * s;
     final fitRect = Rect.fromLTWH(
       ox,
       oy,
@@ -201,119 +213,16 @@ class HeroCharacterPainter extends CustomPainter {
     final t = elapsed == null ? timeSec : elapsed / 1e6;
     final tier = CompanionSpec.tierForLevel(level);
 
-    // ── 1. Optional stone dais, contact shadow & arcane sigil ────────
-    final groundCenter = Offset(ox + 180 * s, oy + 412 * s);
-    if (showPedestal) {
-      final daisW = 140 * s;
-      final daisH = 36 * s;
-      final daisDepth = 11 * s;
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: groundCenter.translate(0, daisDepth),
-          width: daisW * 2.16,
-          height: daisH * 2.2,
-        ),
-        Paint()..color = const Color(0xFF0B1124),
+    if (grounded) {
+      floor.paint(
+        canvas,
+        Offset(size.width / 2, oy + sole * s),
+        s,
+        layer.isAnimal,
       );
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: groundCenter.translate(0, daisDepth * 0.55),
-          width: daisW * 2.08,
-          height: daisH * 2.08,
-        ),
-        Paint()..color = const Color(0xFF16203C),
-      );
-      final topRect = Rect.fromCenter(
-        center: groundCenter,
-        width: daisW * 2,
-        height: daisH * 2,
-      );
-      canvas.drawOval(
-        topRect,
-        Paint()
-          ..shader = const LinearGradient(
-            colors: [Color(0xFF34426B), Color(0xFF1D2849)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ).createShader(topRect),
-      );
-      canvas.drawOval(
-        topRect,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2 * s
-          ..color = secondaryColor.withValues(alpha: 0.38),
-      );
+    } else {
+      _paintStand(canvas, ox, oy, s, t, pulse, hop, tier);
     }
-    final shadowW = (90 - 18 * (hop / (34 * s).clamp(1, 100))) * s;
-    final shadowPaint = Paint()
-      ..shader =
-          RadialGradient(
-            colors: [
-              Colors.black.withValues(alpha: 0.5),
-              Colors.black.withValues(alpha: 0.0),
-            ],
-          ).createShader(
-            Rect.fromCenter(
-              center: groundCenter,
-              width: shadowW * 2,
-              height: 28 * s,
-            ),
-          );
-    canvas.drawOval(
-      Rect.fromCenter(center: groundCenter, width: shadowW * 2, height: 28 * s),
-      shadowPaint,
-    );
-
-    final ringColor = layer.isHalo || layer.isWings
-        ? const Color(0xFF67E8F9)
-        : (tier >= 2 ? secondaryColor : primaryColor);
-    final ringAlpha = (0.26 + tier * 0.05 + pulse * 0.35).clamp(0.0, 0.9);
-    final ringPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2 * s
-      ..color = ringColor.withValues(alpha: ringAlpha);
-    canvas.drawOval(
-      Rect.fromCenter(center: groundCenter, width: 142 * s, height: 34 * s),
-      ringPaint,
-    );
-
-    // Rotating rune ticks along the ground ellipse
-    canvas.save();
-    canvas.translate(groundCenter.dx, groundCenter.dy);
-    canvas.scale(1, 0.24);
-    for (var i = 0; i < 12; i++) {
-      final a = (i / 12) * math.pi * 2 + t * 0.55;
-      final r1 = 64 * s;
-      final r2 = (i.isEven ? 73 : 69) * s;
-      canvas.drawLine(
-        Offset(math.cos(a) * r1, math.sin(a) * r1),
-        Offset(math.cos(a) * r2, math.sin(a) * r2),
-        ringPaint..strokeWidth = 2.6 * s,
-      );
-    }
-    canvas.restore();
-
-    // Soft ambient aura behind the hero, synced to class & gear
-    final auraCenter = Offset(ox + 180 * s, oy + 245 * s);
-    canvas.drawRect(
-      Rect.fromCenter(center: auraCenter, width: 320 * s, height: 360 * s),
-      Paint()
-        ..shader =
-            RadialGradient(
-              colors: [
-                (layer.isWings ? const Color(0xFF38BDF8) : primaryColor)
-                    .withValues(alpha: 0.16 + tier * 0.03 + pulse * 0.18),
-                Colors.transparent,
-              ],
-            ).createShader(
-              Rect.fromCenter(
-                center: auraCenter,
-                width: 320 * s,
-                height: 360 * s,
-              ),
-            ),
-    );
 
     // Whole-body reaction hop + subtle rotation
     final rootTilt = active
@@ -324,9 +233,19 @@ class HeroCharacterPainter extends CustomPainter {
 
     void withRoot(VoidCallback body) {
       canvas.save();
-      canvas.translate(ox + 180 * s, oy + 406 * s);
-      canvas.rotate(rootTilt);
-      canvas.translate(-(ox + 180 * s), -(oy + 406 * s) + hop * -1);
+      canvas.translate(ox + 180 * s, oy + sole * s);
+      if (grounded) {
+        // Lean and spring from the planted feet. Never rotate the soles
+        // through the pavement or lift the shadow along with the body.
+        canvas.skew(-rootTilt * .55, 0);
+        if (active && reactionKind == HeroReaction.hop) {
+          canvas.scale(1, 1 - .05 * math.sin(rp * math.pi * 2) * pulse);
+        }
+      } else {
+        canvas.rotate(rootTilt);
+        canvas.translate(0, -hop);
+      }
+      canvas.translate(-(ox + 180 * s), -(oy + sole * s));
       body();
       canvas.restore();
     }
@@ -392,7 +311,9 @@ class HeroCharacterPainter extends CustomPainter {
           ox,
           oy,
           pivot: const Offset(264, 276),
-          angle: math.sin(t * 1.6 + 0.5) * 0.042 + swing,
+          angle:
+              math.sin(t * 1.6 + 0.5) * 0.042 +
+              (grounded ? swing * .46 : swing),
           dy: math.sin(t * 2.5) * 1.6,
         );
       }
@@ -406,9 +327,9 @@ class HeroCharacterPainter extends CustomPainter {
         s,
         ox,
         oy,
-        pivot: const Offset(180, 396),
+        pivot: Offset(180, grounded ? sole : 396),
         scaleY: 1 + breath * 0.011,
-        dy: breath * 1.5,
+        dy: grounded ? 0 : breath * 1.5,
       );
 
       final costume = layer.costumePath;
@@ -420,9 +341,9 @@ class HeroCharacterPainter extends CustomPainter {
           s,
           ox,
           oy,
-          pivot: const Offset(180, 396),
+          pivot: Offset(180, grounded ? sole : 396),
           scaleY: 1 + breath * 0.011,
-          dy: breath * 1.5,
+          dy: grounded ? 0 : breath * 1.5,
         );
       }
       final toy = layer.toyPath;
@@ -551,7 +472,9 @@ class HeroCharacterPainter extends CustomPainter {
 
     // ── 7. Reaction particle burst (stars or hearts) ────────────────────
     if (active) {
-      final burstCenter = reactionKind == HeroReaction.cast
+      final burstCenter = grounded
+          ? Offset(ox + 267 * s, oy + 180 * s)
+          : reactionKind == HeroReaction.cast
           ? Offset(ox + 248 * s, oy + 120 * s)
           : Offset(ox + 180 * s, oy + 150 * s);
       for (var i = 0; i < 14; i++) {
@@ -581,6 +504,131 @@ class HeroCharacterPainter extends CustomPainter {
         }
       }
     }
+  }
+
+  void _paintStand(
+    Canvas canvas,
+    double ox,
+    double oy,
+    double s,
+    double t,
+    double pulse,
+    double hop,
+    int tier,
+  ) {
+    // ── 1. Optional stone dais, contact shadow & arcane sigil ────────
+    final groundCenter = Offset(ox + 180 * s, oy + 412 * s);
+    if (showPedestal) {
+      final daisW = 140 * s;
+      final daisH = 36 * s;
+      final daisDepth = 11 * s;
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: groundCenter.translate(0, daisDepth),
+          width: daisW * 2.16,
+          height: daisH * 2.2,
+        ),
+        Paint()..color = const Color(0xFF0B1124),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: groundCenter.translate(0, daisDepth * 0.55),
+          width: daisW * 2.08,
+          height: daisH * 2.08,
+        ),
+        Paint()..color = const Color(0xFF16203C),
+      );
+      final topRect = Rect.fromCenter(
+        center: groundCenter,
+        width: daisW * 2,
+        height: daisH * 2,
+      );
+      canvas.drawOval(
+        topRect,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0xFF34426B), Color(0xFF1D2849)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ).createShader(topRect),
+      );
+      canvas.drawOval(
+        topRect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2 * s
+          ..color = secondaryColor.withValues(alpha: 0.38),
+      );
+    }
+    final shadowW = (90 - 18 * (hop / (34 * s).clamp(1, 100))) * s;
+    final shadowPaint = Paint()
+      ..shader =
+          RadialGradient(
+            colors: [
+              Colors.black.withValues(alpha: 0.5),
+              Colors.black.withValues(alpha: 0.0),
+            ],
+          ).createShader(
+            Rect.fromCenter(
+              center: groundCenter,
+              width: shadowW * 2,
+              height: 28 * s,
+            ),
+          );
+    canvas.drawOval(
+      Rect.fromCenter(center: groundCenter, width: shadowW * 2, height: 28 * s),
+      shadowPaint,
+    );
+
+    final ringColor = layer.isHalo || layer.isWings
+        ? const Color(0xFF67E8F9)
+        : (tier >= 2 ? secondaryColor : primaryColor);
+    final ringAlpha = (0.26 + tier * 0.05 + pulse * 0.35).clamp(0.0, 0.9);
+    final ringPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2 * s
+      ..color = ringColor.withValues(alpha: ringAlpha);
+    canvas.drawOval(
+      Rect.fromCenter(center: groundCenter, width: 142 * s, height: 34 * s),
+      ringPaint,
+    );
+
+    // Rotating rune ticks along the ground ellipse
+    canvas.save();
+    canvas.translate(groundCenter.dx, groundCenter.dy);
+    canvas.scale(1, 0.24);
+    for (var i = 0; i < 12; i++) {
+      final a = (i / 12) * math.pi * 2 + t * 0.55;
+      final r1 = 64 * s;
+      final r2 = (i.isEven ? 73 : 69) * s;
+      canvas.drawLine(
+        Offset(math.cos(a) * r1, math.sin(a) * r1),
+        Offset(math.cos(a) * r2, math.sin(a) * r2),
+        ringPaint..strokeWidth = 2.6 * s,
+      );
+    }
+    canvas.restore();
+
+    // Soft ambient aura behind the hero, synced to class & gear
+    final auraCenter = Offset(ox + 180 * s, oy + 245 * s);
+    canvas.drawRect(
+      Rect.fromCenter(center: auraCenter, width: 320 * s, height: 360 * s),
+      Paint()
+        ..shader =
+            RadialGradient(
+              colors: [
+                (layer.isWings ? const Color(0xFF38BDF8) : primaryColor)
+                    .withValues(alpha: 0.16 + tier * 0.03 + pulse * 0.18),
+                Colors.transparent,
+              ],
+            ).createShader(
+              Rect.fromCenter(
+                center: auraCenter,
+                width: 320 * s,
+                height: 360 * s,
+              ),
+            ),
+    );
   }
 
   void _paintPart(
@@ -707,7 +755,8 @@ class HeroCharacterPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant HeroCharacterPainter old) {
-    return old.quality != quality ||
+    return old.contact?.cast != contact?.cast ||
+        old.quality != quality ||
         old.reserveReactionSpace != reserveReactionSpace ||
         old.timeSec != timeSec ||
         old.clock != clock ||

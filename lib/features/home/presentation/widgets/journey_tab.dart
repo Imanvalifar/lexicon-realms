@@ -8,6 +8,7 @@ import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/armory_labels.dart';
 import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
@@ -211,222 +212,235 @@ class _JourneyTabState extends State<JourneyTab> {
         ? null
         : '${recommendedMap == null ? context.l10n.stageTitle(recommended.id, fallback: recommended.title) : context.l10n.mapName(recommendedMap.id, fallback: recommendedMap.name)} · ${context.l10n.modeLabel(recommended.mode)}';
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: HeroSanctuaryScene(
-            backdrop: backdrop,
-            mapId: recommended?.mapId,
-            accentColor: palette.primary,
-            secondaryColor: palette.accent,
-            isDark: palette.isDark,
-            worldMode: palette.mode,
+    return HeroSanctuaryScene(
+      backdrop: backdrop,
+      mapId: recommended?.mapId,
+      accentColor: palette.primary,
+      secondaryColor: palette.accent,
+      isDark: palette.isDark,
+      worldMode: palette.mode,
+      hud: (frame) => ResponsiveSanctuary(
+        frame: frame,
+        header: SanctuaryHeader(
+          profile: profile,
+          onStore: () => showStorePage(context),
+          onSettings: () => openAppSettingsDrawer(context),
+        ),
+        figure: (figSize, contact) => Semantics(
+          button: true,
+          label: palette.mode.isChildren
+              ? context.l10n.homeTalkBuddy
+              : context.l10n.homeTalkHero,
+          child: CompanionFigure(
+            contact: contact,
+            showPedestal: false,
+            key: const ValueKey('active_home_hero'),
+            companionId: spec.id,
+            level: compLevel,
+            equippedItems: equipped,
+            size: figSize,
+            animate: true,
+            interactive: true,
+            onCharacterTap: (_, kind) =>
+                _onHeroTap(spec.id, dueCount, profile.streakDays, kind),
           ),
         ),
-        SafeArea(
-          child: ResponsiveSanctuary(
-            header: SanctuaryHeader(
-              profile: profile,
-              onStore: () => showStorePage(context),
-              onSettings: () => openAppSettingsDrawer(context),
-            ),
-            stage: SanctuaryStage(
-              figure: (figSize) => CompanionFigure(
-                key: const ValueKey('active_home_hero'),
-                companionId: spec.id,
-                level: compLevel,
-                equippedItems: equipped,
-                size: figSize,
-                animate: true,
-                interactive: true,
-                onCharacterTap: (_, kind) =>
-                    _onHeroTap(spec.id, dueCount, profile.streakDays, kind),
-              ),
 
-              bonuses: HeroBonusRack(
-                palette: palette,
-                level: compLevel,
-                tierTitle: tierTitle,
-                xpBonus: xpBonus,
-                coinBonus: coinBonus,
-              ),
+        bonuses: HeroBonusRack(
+          palette: palette,
+          level: compLevel,
+          tierTitle: context.l10n.heroTier(tierTitle),
+          xpBonus: xpBonus,
+          coinBonus: coinBonus,
+        ),
 
-              message: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: _speechOpen && _speechLine != null
-                    ? Center(
-                        key: const ValueKey('speech'),
-                        child: GestureDetector(
-                          onTap: () => _speak(_speechLine!),
-                          child: Container(
-                            constraints: const BoxConstraints(maxWidth: 310),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 9,
-                            ),
-                            decoration: BoxDecoration(
-                              color: palette.isDark
-                                  ? const Color(0xFF1B2444)
-                                        .withValues(alpha: 0.96)
-                                  : Colors.white.withValues(alpha: 0.97),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: palette.primary,
-                                width: 2,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: palette.primary.withValues(
-                                    alpha: 0.28,
-                                  ),
-                                  blurRadius: 22,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    _speechLine!,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontFamily: 'Nunito',
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w800,
-                                      height: 1.25,
-                                      color: palette.textPrimary,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 7),
-                                Icon(
-                                  Icons.volume_up_rounded,
-                                  size: 18,
-                                  color: palette.primary,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      )
-                    : dueCount > 0
-                    ? Center(
-                        key: const ValueKey('review'),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () => showSrsModePicker(context),
-                            borderRadius: BorderRadius.circular(20),
-                            child: _GlassPill(
-                              palette: palette,
-                              accent: const Color(0xFF38BDF8),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.bolt_rounded,
-                                    size: 15,
-                                    color: Color(0xFF38BDF8),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    context.l10n.homeWordsDue(dueCount),
-                                    style: TextStyle(
-                                      fontFamily: 'Nunito',
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w900,
-                                      color: palette.isDark
-                                          ? const Color(0xFF7DD3FC)
-                                          : const Color(0xFF0369A1),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      )
-                    : _hintDismissed
-                    ? const SizedBox.shrink(key: ValueKey('empty'))
-                    : Center(
-                        key: const ValueKey('hint'),
-                        child: _GlassPill(
-                          palette: palette,
-                          accent: palette.primary,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.touch_app_rounded,
-                                size: 13,
-                                color: palette.primary,
-                              ),
-                              const SizedBox(width: 5),
-                              Text(
-                                palette.mode.isChildren
-                                    ? context.l10n.homeTalkBuddy
-                                    : context.l10n.homeTalkHero,
-                                style: TextStyle(
-                                  fontFamily: 'Nunito',
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: palette.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+        message: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 200),
+          child: _speechOpen && _speechLine != null
+              ? Center(
+                  key: const ValueKey('speech'),
+                  child: GestureDetector(
+                    onTap: () => _speak(_speechLine!),
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        maxWidth: 310,
+                        minHeight: 44,
                       ),
-              ),
-            ),
-            controls: SanctuaryControls(
-              onBackdrop: () async {
-                final selection = await showModalBottomSheet<String>(
-                  context: context,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  constraints: const BoxConstraints(maxWidth: 940),
-                  builder: (_) => FractionallySizedBox(
-                    heightFactor: .84,
-                    child: BackdropPicker(
-                      selected: backdrop,
-                      world: palette.mode,
-                      maps: bundle?.maps ?? const [],
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: palette.isDark
+                            ? const Color(0xFF1B2444).withValues(alpha: 0.96)
+                            : Colors.white.withValues(alpha: 0.97),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: palette.primary, width: 2),
+                        boxShadow: [
+                          BoxShadow(
+                            color: palette.primary.withValues(alpha: 0.28),
+                            blurRadius: 22,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: SizedBox(
+                                width: (frame.message.width - 45).clamp(
+                                  164,
+                                  265,
+                                ),
+                                child: Text(
+                                  _speechLine!,
+                                  textDirection:
+                                      _speechLine == context.l10n.homeLevelUp
+                                      ? Directionality.of(context)
+                                      : TextDirection.ltr,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                    height: 1.2,
+                                    color: palette.textPrimary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 7),
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 18,
+                            color: palette.primary,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                );
-                if (selection != null && context.mounted) {
-                  await context.read<SettingsCubit>().setBackdrop(
-                    palette.mode,
-                    selection,
-                  );
-                }
-              },
-              name: profile.name,
-              title: spec.title,
-              upgradeCost: upgradeCost,
-              subtitle: continueSubtitle,
-              onCustomize: () => showCompanionArmorySheet(context),
-              onPlay: recommended == null
-                  ? null
-                  : () => launchStage(context, recommended),
-              onUpgrade: !canUpgrade
-                  ? null
-                  : () {
-                      context.read<ProgressionBloc>().add(
-                        CompanionUpgraded(spec.id),
-                      );
-                      _showSpeech(context.l10n.homeLevelUp, speakAloud: false);
-                      if (sl.isRegistered<AudioService>()) {
-                        sl<AudioService>().playSfx(SoundEffect.levelUp);
-                      }
-                    },
-            ),
-          ),
+                )
+              : dueCount > 0
+              ? Center(
+                  key: const ValueKey('review'),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () => showSrsModePicker(context),
+                      borderRadius: BorderRadius.circular(20),
+                      child: _GlassPill(
+                        palette: palette,
+                        accent: const Color(0xFF38BDF8),
+                        interactive: true,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.bolt_rounded,
+                              size: 15,
+                              color: Color(0xFF38BDF8),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              context.l10n.homeWordsDue(dueCount),
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                                color: palette.isDark
+                                    ? const Color(0xFF7DD3FC)
+                                    : const Color(0xFF0369A1),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : _hintDismissed
+              ? const SizedBox.shrink(key: ValueKey('empty'))
+              : Center(
+                  key: const ValueKey('hint'),
+                  child: _GlassPill(
+                    palette: palette,
+                    accent: palette.primary,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.touch_app_rounded,
+                          size: 13,
+                          color: palette.primary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          palette.mode.isChildren
+                              ? context.l10n.homeTalkBuddy
+                              : context.l10n.homeTalkHero,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: palette.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
         ),
-      ],
+        controls: SanctuaryControls(
+          frame: frame,
+          onBackdrop: () async {
+            final selection = await showModalBottomSheet<String>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              constraints: const BoxConstraints(maxWidth: 940),
+              builder: (_) => FractionallySizedBox(
+                heightFactor: .84,
+                child: BackdropPicker(
+                  selected: backdrop,
+                  world: palette.mode,
+                  maps: bundle?.maps ?? const [],
+                ),
+              ),
+            );
+            if (selection != null && context.mounted) {
+              await context.read<SettingsCubit>().setBackdrop(
+                palette.mode,
+                selection,
+              );
+            }
+          },
+          name: profile.name,
+          title: context.l10n.heroRole(spec),
+          upgradeCost: upgradeCost,
+          subtitle: continueSubtitle,
+          onCustomize: () => showCompanionArmorySheet(context),
+          onPlay: recommended == null
+              ? null
+              : () => launchStage(context, recommended),
+          onUpgrade: !canUpgrade
+              ? null
+              : () {
+                  context.read<ProgressionBloc>().add(
+                    CompanionUpgraded(spec.id),
+                  );
+                  _showSpeech(context.l10n.homeLevelUp, speakAloud: false);
+                  if (sl.isRegistered<AudioService>()) {
+                    sl<AudioService>().playSfx(SoundEffect.levelUp);
+                  }
+                },
+        ),
+      ),
     );
   }
 }
@@ -435,16 +449,19 @@ class _GlassPill extends StatelessWidget {
   const _GlassPill({
     required this.palette,
     required this.accent,
+    this.interactive = false,
     required this.child,
   });
 
   final WorldPalette palette;
   final Color accent;
+  final bool interactive;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: (palette.isDark ? const Color(0xFF111A36) : Colors.white)
