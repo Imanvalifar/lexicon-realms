@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Penguin Suit</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#778bab"/><stop offset="0.5" stop-color="#3a578a"/><stop offset="1" stop-color="#353a5f"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe7e"/><stop offset="0.5" stop-color="#ff9d48"/><stop offset="1" stop-color="#a46641"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#384a77"/><stop offset="1" stop-color="#292e52"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#lining)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#lining)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 322 Q180 362 260 322 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<ellipse cx="180" cy="284" rx="58" ry="55" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M108 230 Q114 280 139 290 Q114 300 89 268Z" fill="url(#lining)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 230 Q114 280 139 290 Q114 300 89 268Z" fill="url(#lining)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<g transform="translate(180 288)">
+<ellipse cx="0" cy="-2" rx="6" ry="6" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="0" cy="20" rx="6" ry="6" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M109 218 Q178 258 251 218 L252 245 L228 250 L247 303 L221 311 L198 258 L109 243Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M120 235 Q179 262 237 237 M223 300 L239 294" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Sun Disk</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9ead"/><stop offset="0.5" stop-color="#12738d"/><stop offset="1" stop-color="#224760"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f7c8bc"/><stop offset="0.5" stop-color="#e55347"/><stop offset="1" stop-color="#8a3c44"/></linearGradient></defs>
+<path d="M171 44 L96 29 L120 89 L179 69Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M156 47 L117 42 L124 64 L158 63Z" fill="url(#velvet)" stroke="#302039" stroke-width="2"/>
+<path d="M133 46 L137 62 M146 48 L149 64" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M171 44 L96 29 L120 89 L179 69Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M156 47 L117 42 L124 64 L158 63Z" fill="url(#velvet)" stroke="#302039" stroke-width="2"/>
+<path d="M133 46 L137 62 M146 48 L149 64" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<path d="M95 77 Q181 50 265 77 L258 98 Q181 80 102 98Z" fill="url(#velvet)" stroke="#302039" stroke-width="4.3"/>
+<path d="M104 79 Q178 59 256 79" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+<ellipse cx="180" cy="71" rx="13" ry="13" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="180" cy="71" rx="8.97" ry="8.97" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="177.66" cy="67.75" rx="3.38" ry="1.95" fill="#fffff3"/>
+<ellipse cx="180" cy="43" rx="33" ry="33" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="180" cy="43" rx="24" ry="24" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M164 41 Q164 27 181 26" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<path d="M180 92 Q132 79 141 24 Q156 73 180 72Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M180 92 Q132 79 141 24 Q156 73 180 72Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

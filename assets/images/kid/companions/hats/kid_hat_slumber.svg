@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Nightcap</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a292d5"/><stop offset="0.5" stop-color="#7861c7"/><stop offset="1" stop-color="#523f7c"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6dcdd"/><stop offset="0.5" stop-color="#71cddf"/><stop offset="1" stop-color="#548196"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffeec0"/><stop offset="0.5" stop-color="#ffcb54"/><stop offset="1" stop-color="#987b4b"/></linearGradient></defs>
+<path d="M94 77 Q127 -6 204 21 Q241 32 274 61 Q217 46 234 79Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M159 23 Q207 9 251 45 Q220 31 194 57Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M143 35 L147.28 43.11 L156.31 44.67 L149.92 51.25 L151.23 60.33 L143 56.28 L134.77 60.33 L136.08 51.25 L129.69 44.67 L138.72 43.11Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="267" cy="59" rx="19" ry="19" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.6"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</svg>

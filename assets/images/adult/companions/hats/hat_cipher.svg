@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Gatehouse Helm</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#689691"/><stop offset="0.5" stop-color="#246765"/><stop offset="1" stop-color="#2a414e"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdcb"/><stop offset="0.5" stop-color="#d7fa76"/><stop offset="1" stop-color="#83945d"/></linearGradient></defs>
+<path d="M102 78 L95 30 H120 V51 H139 V20 H163 V39 H196 V20 H220 V51 H240 V30 H265 L258 78Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M104 39 L111 71 H147 V31 H157" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M104 39 L111 71 H147 V31 H157" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+<path d="M95 77 Q181 50 265 77 L258 98 Q181 80 102 98Z" fill="url(#gold)" stroke="#302039" stroke-width="4.3"/>
+<path d="M104 79 Q178 59 256 79" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+<rect x="159" y="47" width="42" height="45" rx="4" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="180" cy="62" rx="8" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.7"/>
+<path d="M178 65 L171 82 L189 82 L182 65Z" fill="url(#bright)" stroke="#302039" stroke-width="2.2"/>
+</svg>

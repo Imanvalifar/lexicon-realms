@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Northern Lights</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94d6c9"/><stop offset="0.5" stop-color="#55c4c0"/><stop offset="1" stop-color="#457c85"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#e0fff3"/><stop offset="0.5" stop-color="#9ffff3"/><stop offset="1" stop-color="#65979f"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#304874"/><stop offset="1" stop-color="#272d51"/></linearGradient></defs>
+<path d="M132 139 L102 309 L62 348 L48 305 L21 331 L24 162 L51 195 L78 138 L94 180Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M30 179 L52 220 L76 159 L93 200 L118 170 L90 240 L67 192 L52 284Z" fill="url(#bright)"/>
+<path d="M29 225 L46 282 L32 304Z M60 267 L92 218 L69 315Z" fill="url(#trim)"/>
+<g transform="translate(50 171) scale(0.53 0.53)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+<g transform="rotate(60)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+<g transform="rotate(60)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<ellipse cx="0" cy="0" rx="7" ry="7" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.83" ry="4.83" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.26" cy="-1.75" rx="1.82" ry="1.05" fill="#fffff3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M132 139 L102 309 L62 348 L48 305 L21 331 L24 162 L51 195 L78 138 L94 180Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M30 179 L52 220 L76 159 L93 200 L118 170 L90 240 L67 192 L52 284Z" fill="url(#bright)"/>
+<path d="M29 225 L46 282 L32 304Z M60 267 L92 218 L69 315Z" fill="url(#trim)"/>
+<g transform="translate(50 171) scale(0.53 0.53)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+<g transform="rotate(60)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#242140" stroke-width="7"/>
+</g>
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+<g transform="rotate(60)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0 0 V-27 M-8 -21 L0 -13 L8 -21" fill="none" stroke="#78fcf6" stroke-width="3.5"/>
+</g>
+<ellipse cx="0" cy="0" rx="7" ry="7" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.83" ry="4.83" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.26" cy="-1.75" rx="1.82" ry="1.05" fill="#fffff3"/>
+</g>
+</g>
+</svg>

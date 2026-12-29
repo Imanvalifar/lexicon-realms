@@ -292,3 +292,96 @@ KID.extend(
         ),
     ]
 )
+
+ADULT.extend(
+    [
+        Design(
+            "leonine",
+            "crown_of_honor",
+            3,
+            "9c2447 ecb95e 63fff0",
+            "Lion Regent|Sunlit Scepter|Coronation Robe|Regent’s Crown|Lion Rampart|Ermine Train",
+            "فرمانروای شیران|عصای آفتاب|ردای تاج‌گذاری|تاج فرمانروا|سپر شیر|شنل قاقم",
+        ),
+        Design(
+            "cipher",
+            "isle_of_riddles",
+            1,
+            "246765 dbb160 d7fa76",
+            "Warden of Keys|Labyrinth Key|Gatekeeper’s Coat|Gatehouse Helm|Puzzle Lock|Hidden Stair",
+            "کلیددار هزارتو|کلید هزارتو|قبای دروازه‌بان|خود قلعه|قفل معمایی|پلکان پنهان",
+        ),
+        Design(
+            "umbra",
+            "astral_observatory",
+            3,
+            "423394 5bd0dc ffc451",
+            "Eclipse Seer|Solstice Staff|Midnight Vestments|Moon Tiara|Pocket Orrery|Planetary Rings",
+            "پیشگوی کسوف|عصای انقلاب تابستانی|ردای نیمه‌شب|نیم‌تاج ماه|افلاک‌نمای جیبی|حلقه‌های سیاره‌ای",
+        ),
+        Design(
+            "narwhal",
+            "frostbound_fjord",
+            2,
+            "305587 55c4c0 9ffff3",
+            "Aurora Voyager|Glacier Pick|Fjord Parka|Tusked Hood|Narwhal Shield|Northern Lights",
+            "مسافر شفق|کلنگ یخچال|پالتوی آبدره|کلاه عاج‌دار|سپر تک‌شاخ دریایی|شفق قطبی",
+        ),
+        Design(
+            "khepri",
+            "hourglass_sands",
+            2,
+            "12738d f7ac39 e55347",
+            "Dune Sentinel|Sun Crook|Turquoise Scales|Sun Disk|Scarab Guard|Falcon Pinions",
+            "نگهبان تپه‌های شنی|عصای خورشید|زره فیروزه‌ای|قرص خورشید|سپر سوسک زرین|شاهپرهای شاهین",
+            True,
+        ),
+    ]
+)
+
+KID.extend(
+    [
+        Design(
+            "ribbon",
+            "crown_of_honor",
+            2,
+            "c34968 723bb1 ffce58",
+            "Little Champion|Winner’s Cup|Rosette Jacket|Victory Wreath|First Medal|Prize Ribbons",
+            "قهرمان کوچک|جام پیروزی|کت گل‌نشان|تاج پیروزی|مدال اول|روبان‌های جایزه",
+        ),
+        Design(
+            "tinker",
+            "isle_of_riddles",
+            0,
+            "3994bf fa6f5b ffe15c",
+            "Puzzle Pal|Magic Cube|Jigsaw Jumper|Puzzle Cap|Shape Sorter|Tangram Wings",
+            "دوست معماها|مکعب جادویی|بلوز پازلی|کلاه پازلی|جعبهٔ شکل‌ها|بال‌های تنگرام",
+            True,
+        ),
+        Design(
+            "slumber",
+            "astral_observatory",
+            1,
+            "7861c7 71cddf ffcb54",
+            "Moonbeam Nap|Star Plush|Striped Pajamas|Nightcap|Little Moon|Bedtime Blanket",
+            "چرت مهتابی|عروسک ستاره|لباس خواب راه‌راه|کلاه خواب|ماه کوچولو|پتوی شب",
+        ),
+        Design(
+            "waddle",
+            "frostbound_fjord",
+            2,
+            "3a578a ff9d48 68dfe6",
+            "Penguin Club|Snow Globe|Penguin Suit|Chick Hood|Fish Pillow|Ice Fans",
+            "باشگاه پنگوئن‌ها|گوی برفی|لباس پنگوئن|کلاه جوجه پنگوئن|بالش ماهی|بادبزن‌های یخی",
+            True,
+        ),
+        Design(
+            "taffy",
+            "hourglass_sands",
+            1,
+            "de7840 68c6ba f55581",
+            "Caramel Swirl|Candy Pop|Toffee Apron|Pudding Hat|Wrapped Sweet|Wafer Bows",
+            "پیچک کاراملی|آبنبات چوبی|پیش‌بند تافی|کلاه پودینگ|شکلات کاغذی|پاپیون‌های ویفری",
+        ),
+    ]
+)

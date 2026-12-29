@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Puzzle Cap</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76b5cf"/><stop offset="0.5" stop-color="#3994bf"/><stop offset="1" stop-color="#345778"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca18a"/><stop offset="0.5" stop-color="#fa6f5b"/><stop offset="1" stop-color="#a14c4c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff5c3"/><stop offset="0.5" stop-color="#ffe15c"/><stop offset="1" stop-color="#98874f"/></linearGradient></defs>
+<path d="M100 79 Q99 34 145 30 Q207 7 244 45 Q263 60 260 84Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M113 65 Q120 39 166 37" fill="none" stroke="#fff5d9" stroke-width="4" opacity="0.8"/>
+<path d="M211 30 Q229 53 218 72 L252 80 Q254 48 211 30Z" fill="#302039" opacity="0.23"/>
+<path d="M104 72 Q103 34 165 27 L151 69Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(183 66) scale(0.79 0.79)">
+<path d="M-27 -26 H-10 C-27 -57 24 -57 10 -26 H26 V-8 C1 -24 1 32 26 13 V27 H8 C20 1 -18 1 -9 27 H-27 V10 C-58 24 -58 -24 -27 -10Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.8"/>
+<path d="M-19 -17 H-9" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+</svg>

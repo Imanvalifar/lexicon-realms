@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Puzzle Lock</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#689691"/><stop offset="0.5" stop-color="#246765"/><stop offset="1" stop-color="#2a414e"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdcb"/><stop offset="0.5" stop-color="#d7fa76"/><stop offset="1" stop-color="#83945d"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27565a"/><stop offset="1" stop-color="#243249"/></linearGradient></defs>
+<path d="M46 257 V238 C46 174 126 174 126 238 V257 H110 V239 C110 202 64 202 64 239 V257Z" fill="url(#gold)" stroke="#302039" stroke-width="5"/>
+<path d="M54 225 Q66 194 96 204" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<rect x="26" y="236" width="117" height="97" rx="15" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<rect x="32" y="241" width="104" height="86" rx="12" fill="url(#gold)" stroke="#302039" stroke-width="2.5"/>
+<g transform="translate(84 284)">
+<path d="M-41 -32 H5 V-22 H31 L41 -12 V31 H-41Z" fill="url(#lining)" stroke="#302039" stroke-width="3"/>
+<path d="M-36 -25 H-24 V-9 H-33 V14 H-26 V24 M24 -12 H34 V0 H27 V21 H34 M-20 -27 H-10 M1 18 V28 H19 V17" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+<g transform="scale(0.6 0.6)">
+<ellipse cx="0" cy="0" rx="40" ry="40" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="31" ry="31" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+<g transform="rotate(45)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(90)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(135)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(225)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(270)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(315)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+</g>
+</g>
+<ellipse cx="84" cy="280" rx="8" ry="8" fill="#302039"/>
+<path d="M81 283 L76 297 L92 297 L87 283Z" fill="#302039"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Hidden Stair</title>
+<defs><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdcb"/><stop offset="0.5" stop-color="#d7fa76"/><stop offset="1" stop-color="#83945d"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27565a"/><stop offset="1" stop-color="#243249"/></linearGradient></defs>
+<path d="M169 140 H116 V165 H87 V187 H57 V210 H27 V363 L56 356 V339 H84 V319 H111 V301 H153Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M124 150 V174 H95 V196 H66 V219 H38 V344 H46 V328 H72 V309 H101 V291 H127" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<path d="M91 192 V168 H66 V146 H39 V122 H18 V174 H42 V196 H66 V222" fill="none" stroke="#dbb160" stroke-width="5"/>
+<path d="M18 115 L39 143 L18 165 L7 143Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M169 140 H116 V165 H87 V187 H57 V210 H27 V363 L56 356 V339 H84 V319 H111 V301 H153Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M124 150 V174 H95 V196 H66 V219 H38 V344 H46 V328 H72 V309 H101 V291 H127" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<path d="M91 192 V168 H66 V146 H39 V122 H18 V174 H42 V196 H66 V222" fill="none" stroke="#dbb160" stroke-width="5"/>
+<path d="M18 115 L39 143 L18 165 L7 143Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+</g>
+</svg>

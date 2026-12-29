@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pudding Hat</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0d7c5"/><stop offset="0.5" stop-color="#68c6ba"/><stop offset="1" stop-color="#4f7d81"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fcc9cf"/><stop offset="0.5" stop-color="#f55581"/><stop offset="1" stop-color="#933d62"/></linearGradient></defs>
+<path d="M109 78 L128 30 Q140 18 214 24 Q227 26 232 40 L251 82Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M121 46 Q118 19 193 23 Q235 24 232 48 Q222 62 202 46 Q192 83 167 50 Q151 34 141 50 Q133 62 121 46Z" fill="url(#wood)" stroke="#5d3850" stroke-width="3.2"/>
+<path d="M142 33 L164 30" fill="none" stroke="#fff5d9" stroke-width="3.4"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<ellipse cx="192" cy="24" rx="16" ry="16" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="186" cy="19" rx="5" ry="5" fill="#fffff3"/>
+<g transform="translate(205 24) rotate(60) scale(0.73 0.73)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#trim)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+</svg>

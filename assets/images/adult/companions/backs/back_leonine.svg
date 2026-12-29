@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ermine Train</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb687c"/><stop offset="0.5" stop-color="#9c2447"/><stop offset="1" stop-color="#632240"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#822344"/><stop offset="1" stop-color="#412242"/></linearGradient></defs>
+<path d="M154 173 Q74 158 46 233 Q6 310 12 379 L72 353 L169 383Z" fill="url(#velvet)" stroke="#302039" stroke-width="6"/>
+<path d="M126 185 Q52 196 25 351 L69 326 L111 343Z" fill="url(#lining)"/>
+<path d="M20 311 Q7 355 12 379 L79 360 L103 344 L78 328Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M25 298 Q46 208 109 199" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<ellipse cx="30" cy="346" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="51" cy="341" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="73" cy="336" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M154 173 Q74 158 46 233 Q6 310 12 379 L72 353 L169 383Z" fill="url(#velvet)" stroke="#302039" stroke-width="6"/>
+<path d="M126 185 Q52 196 25 351 L69 326 L111 343Z" fill="url(#lining)"/>
+<path d="M20 311 Q7 355 12 379 L79 360 L103 344 L78 328Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M25 298 Q46 208 109 199" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<ellipse cx="30" cy="346" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="51" cy="341" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="73" cy="336" rx="4" ry="4" fill="#302039" stroke="#302039" stroke-width="1.25"/>
+</g>
+</svg>

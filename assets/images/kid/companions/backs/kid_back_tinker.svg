@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Tangram Wings</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76b5cf"/><stop offset="0.5" stop-color="#3994bf"/><stop offset="1" stop-color="#345778"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca18a"/><stop offset="0.5" stop-color="#fa6f5b"/><stop offset="1" stop-color="#a14c4c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff5c3"/><stop offset="0.5" stop-color="#ffe15c"/><stop offset="1" stop-color="#98874f"/></linearGradient></defs>
+<path d="M98 220 L16 154 L21 234Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M27 248 L78 226 L111 286 L56 327Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M99 275 L33 341 L125 357Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M20 270 L13 342 L59 310Z" fill="#80d678" stroke="#5d3850" stroke-width="4"/>
+<path d="M111 158 L100 211 L58 177Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M98 220 L16 154 L21 234Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M27 248 L78 226 L111 286 L56 327Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M99 275 L33 341 L125 357Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M20 270 L13 342 L59 310Z" fill="#80d678" stroke="#5d3850" stroke-width="4"/>
+<path d="M111 158 L100 211 L58 177Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.6"/>
+</g>
+</svg>

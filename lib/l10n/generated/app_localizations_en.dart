@@ -3960,4 +3960,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get armoryUseScene => 'Use as Home scenery';
+
+  @override
+  String get lookLeonine => 'Lion Regent';
+
+  @override
+  String get lookWeaponLeonine => 'Sunlit Scepter';
+
+  @override
+  String get lookOutfitLeonine => 'Coronation Robe';
+
+  @override
+  String get lookHatLeonine => 'Regent’s Crown';
+
+  @override
+  String get lookOffhandLeonine => 'Lion Rampart';
+
+  @override
+  String get lookBackLeonine => 'Ermine Train';
+
+  @override
+  String get lookCipher => 'Warden of Keys';
+
+  @override
+  String get lookWeaponCipher => 'Labyrinth Key';
+
+  @override
+  String get lookOutfitCipher => 'Gatekeeper’s Coat';
+
+  @override
+  String get lookHatCipher => 'Gatehouse Helm';
+
+  @override
+  String get lookOffhandCipher => 'Puzzle Lock';
+
+  @override
+  String get lookBackCipher => 'Hidden Stair';
+
+  @override
+  String get lookUmbra => 'Eclipse Seer';
+
+  @override
+  String get lookWeaponUmbra => 'Solstice Staff';
+
+  @override
+  String get lookOutfitUmbra => 'Midnight Vestments';
+
+  @override
+  String get lookHatUmbra => 'Moon Tiara';
+
+  @override
+  String get lookOffhandUmbra => 'Pocket Orrery';
+
+  @override
+  String get lookBackUmbra => 'Planetary Rings';
+
+  @override
+  String get lookNarwhal => 'Aurora Voyager';
+
+  @override
+  String get lookWeaponNarwhal => 'Glacier Pick';
+
+  @override
+  String get lookOutfitNarwhal => 'Fjord Parka';
+
+  @override
+  String get lookHatNarwhal => 'Tusked Hood';
+
+  @override
+  String get lookOffhandNarwhal => 'Narwhal Shield';
+
+  @override
+  String get lookBackNarwhal => 'Northern Lights';
+
+  @override
+  String get lookKhepri => 'Dune Sentinel';
+
+  @override
+  String get lookWeaponKhepri => 'Sun Crook';
+
+  @override
+  String get lookOutfitKhepri => 'Turquoise Scales';
+
+  @override
+  String get lookHatKhepri => 'Sun Disk';
+
+  @override
+  String get lookOffhandKhepri => 'Scarab Guard';
+
+  @override
+  String get lookBackKhepri => 'Falcon Pinions';
+
+  @override
+  String get lookRibbon => 'Little Champion';
+
+  @override
+  String get lookKidToyRibbon => 'Winner’s Cup';
+
+  @override
+  String get lookKidOutfitRibbon => 'Rosette Jacket';
+
+  @override
+  String get lookKidHatRibbon => 'Victory Wreath';
+
+  @override
+  String get lookKidPocketRibbon => 'First Medal';
+
+  @override
+  String get lookKidBackRibbon => 'Prize Ribbons';
+
+  @override
+  String get lookTinker => 'Puzzle Pal';
+
+  @override
+  String get lookKidToyTinker => 'Magic Cube';
+
+  @override
+  String get lookKidOutfitTinker => 'Jigsaw Jumper';
+
+  @override
+  String get lookKidHatTinker => 'Puzzle Cap';
+
+  @override
+  String get lookKidPocketTinker => 'Shape Sorter';
+
+  @override
+  String get lookKidBackTinker => 'Tangram Wings';
+
+  @override
+  String get lookSlumber => 'Moonbeam Nap';
+
+  @override
+  String get lookKidToySlumber => 'Star Plush';
+
+  @override
+  String get lookKidOutfitSlumber => 'Striped Pajamas';
+
+  @override
+  String get lookKidHatSlumber => 'Nightcap';
+
+  @override
+  String get lookKidPocketSlumber => 'Little Moon';
+
+  @override
+  String get lookKidBackSlumber => 'Bedtime Blanket';
+
+  @override
+  String get lookWaddle => 'Penguin Club';
+
+  @override
+  String get lookKidToyWaddle => 'Snow Globe';
+
+  @override
+  String get lookKidOutfitWaddle => 'Penguin Suit';
+
+  @override
+  String get lookKidHatWaddle => 'Chick Hood';
+
+  @override
+  String get lookKidPocketWaddle => 'Fish Pillow';
+
+  @override
+  String get lookKidBackWaddle => 'Ice Fans';
+
+  @override
+  String get lookTaffy => 'Caramel Swirl';
+
+  @override
+  String get lookKidToyTaffy => 'Candy Pop';
+
+  @override
+  String get lookKidOutfitTaffy => 'Toffee Apron';
+
+  @override
+  String get lookKidHatTaffy => 'Pudding Hat';
+
+  @override
+  String get lookKidPocketTaffy => 'Wrapped Sweet';
+
+  @override
+  String get lookKidBackTaffy => 'Wafer Bows';
 }

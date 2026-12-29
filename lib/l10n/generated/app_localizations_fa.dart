@@ -3955,4 +3955,184 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get armoryUseScene => 'انتخاب برای منظرهٔ خانه';
+
+  @override
+  String get lookLeonine => 'فرمانروای شیران';
+
+  @override
+  String get lookWeaponLeonine => 'عصای آفتاب';
+
+  @override
+  String get lookOutfitLeonine => 'ردای تاج‌گذاری';
+
+  @override
+  String get lookHatLeonine => 'تاج فرمانروا';
+
+  @override
+  String get lookOffhandLeonine => 'سپر شیر';
+
+  @override
+  String get lookBackLeonine => 'شنل قاقم';
+
+  @override
+  String get lookCipher => 'کلیددار هزارتو';
+
+  @override
+  String get lookWeaponCipher => 'کلید هزارتو';
+
+  @override
+  String get lookOutfitCipher => 'قبای دروازه‌بان';
+
+  @override
+  String get lookHatCipher => 'خود قلعه';
+
+  @override
+  String get lookOffhandCipher => 'قفل معمایی';
+
+  @override
+  String get lookBackCipher => 'پلکان پنهان';
+
+  @override
+  String get lookUmbra => 'پیشگوی کسوف';
+
+  @override
+  String get lookWeaponUmbra => 'عصای انقلاب تابستانی';
+
+  @override
+  String get lookOutfitUmbra => 'ردای نیمه‌شب';
+
+  @override
+  String get lookHatUmbra => 'نیم‌تاج ماه';
+
+  @override
+  String get lookOffhandUmbra => 'افلاک‌نمای جیبی';
+
+  @override
+  String get lookBackUmbra => 'حلقه‌های سیاره‌ای';
+
+  @override
+  String get lookNarwhal => 'مسافر شفق';
+
+  @override
+  String get lookWeaponNarwhal => 'کلنگ یخچال';
+
+  @override
+  String get lookOutfitNarwhal => 'پالتوی آبدره';
+
+  @override
+  String get lookHatNarwhal => 'کلاه عاج‌دار';
+
+  @override
+  String get lookOffhandNarwhal => 'سپر تک‌شاخ دریایی';
+
+  @override
+  String get lookBackNarwhal => 'شفق قطبی';
+
+  @override
+  String get lookKhepri => 'نگهبان تپه‌های شنی';
+
+  @override
+  String get lookWeaponKhepri => 'عصای خورشید';
+
+  @override
+  String get lookOutfitKhepri => 'زره فیروزه‌ای';
+
+  @override
+  String get lookHatKhepri => 'قرص خورشید';
+
+  @override
+  String get lookOffhandKhepri => 'سپر سوسک زرین';
+
+  @override
+  String get lookBackKhepri => 'شاهپرهای شاهین';
+
+  @override
+  String get lookRibbon => 'قهرمان کوچک';
+
+  @override
+  String get lookKidToyRibbon => 'جام پیروزی';
+
+  @override
+  String get lookKidOutfitRibbon => 'کت گل‌نشان';
+
+  @override
+  String get lookKidHatRibbon => 'تاج پیروزی';
+
+  @override
+  String get lookKidPocketRibbon => 'مدال اول';
+
+  @override
+  String get lookKidBackRibbon => 'روبان‌های جایزه';
+
+  @override
+  String get lookTinker => 'دوست معماها';
+
+  @override
+  String get lookKidToyTinker => 'مکعب جادویی';
+
+  @override
+  String get lookKidOutfitTinker => 'بلوز پازلی';
+
+  @override
+  String get lookKidHatTinker => 'کلاه پازلی';
+
+  @override
+  String get lookKidPocketTinker => 'جعبهٔ شکل‌ها';
+
+  @override
+  String get lookKidBackTinker => 'بال‌های تنگرام';
+
+  @override
+  String get lookSlumber => 'چرت مهتابی';
+
+  @override
+  String get lookKidToySlumber => 'عروسک ستاره';
+
+  @override
+  String get lookKidOutfitSlumber => 'لباس خواب راه‌راه';
+
+  @override
+  String get lookKidHatSlumber => 'کلاه خواب';
+
+  @override
+  String get lookKidPocketSlumber => 'ماه کوچولو';
+
+  @override
+  String get lookKidBackSlumber => 'پتوی شب';
+
+  @override
+  String get lookWaddle => 'باشگاه پنگوئن‌ها';
+
+  @override
+  String get lookKidToyWaddle => 'گوی برفی';
+
+  @override
+  String get lookKidOutfitWaddle => 'لباس پنگوئن';
+
+  @override
+  String get lookKidHatWaddle => 'کلاه جوجه پنگوئن';
+
+  @override
+  String get lookKidPocketWaddle => 'بالش ماهی';
+
+  @override
+  String get lookKidBackWaddle => 'بادبزن‌های یخی';
+
+  @override
+  String get lookTaffy => 'پیچک کاراملی';
+
+  @override
+  String get lookKidToyTaffy => 'آبنبات چوبی';
+
+  @override
+  String get lookKidOutfitTaffy => 'پیش‌بند تافی';
+
+  @override
+  String get lookKidHatTaffy => 'کلاه پودینگ';
+
+  @override
+  String get lookKidPocketTaffy => 'شکلات کاغذی';
+
+  @override
+  String get lookKidBackTaffy => 'پاپیون‌های ویفری';
 }

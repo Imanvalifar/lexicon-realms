@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Falcon Pinions</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9ead"/><stop offset="0.5" stop-color="#12738d"/><stop offset="1" stop-color="#224760"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fac774"/><stop offset="0.5" stop-color="#f7ac39"/><stop offset="1" stop-color="#9f6e39"/></linearGradient></defs>
+<g transform="translate(126 250) rotate(-157) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-138) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-119) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-100) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-81) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-62) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-43) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(126 250) rotate(-157) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-138) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-119) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-100) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-81) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-62) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+<g transform="translate(126 250) rotate(-43) scale(0.68 0.68)">
+<path d="M6 9 Q-36 -7 -6 -123 Q-4 -141 2 -167 Q33 -86 12 -10Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -83 L-3 -131 L12 -78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M-1 -102 L-1 -12" fill="none" stroke="#ffd86e" stroke-width="3.4"/>
+</g>
+</g>
+</svg>

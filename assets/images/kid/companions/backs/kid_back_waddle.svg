@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ice Fans</title>
+<defs><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cff5ef"/><stop offset="0.5" stop-color="#68dfe6"/><stop offset="1" stop-color="#488698"/></linearGradient></defs>
+<g transform="translate(96 256) rotate(-126) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-100) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-72) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-43) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(96 256) rotate(-126) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-100) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-72) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(96 256) rotate(-43) scale(0.88 0.88)">
+<path d="M-13 3 L-28 -57 L0 -106 L24 -60 L15 7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -94 L-12 -47 L8 -5Z" fill="#fffff3"/>
+<path d="M0 -93 L13 -59 L8 -14" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+</g>
+</svg>

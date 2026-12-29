@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Planetary Rings</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98dedb"/><stop offset="0.5" stop-color="#5bd0dc"/><stop offset="1" stop-color="#488394"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffecbf"/><stop offset="0.5" stop-color="#ffc451"/><stop offset="1" stop-color="#987749"/></linearGradient></defs>
+<g transform="translate(180 240) rotate(31)">
+<ellipse cx="0" cy="0" rx="175" ry="65" fill="none" stroke="#302039" stroke-width="12"/>
+<ellipse cx="0" cy="0" rx="175" ry="65" fill="none" stroke="#5bd0dc" stroke-width="6"/>
+<ellipse cx="0" cy="0" rx="165" ry="52" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<ellipse cx="-144" cy="-32" rx="23" ry="23" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="-144" cy="-32" rx="15.87" ry="15.87" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-148.14" cy="-37.75" rx="5.98" ry="3.45" fill="#fffff3"/>
+<path d="M141 18 L147.24 32.76 L162 39 L147.24 45.24 L141 60 L134.76 45.24 L120 39 L134.76 32.76Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+</g>
+<g transform="translate(180 240) rotate(-34)">
+<ellipse cx="0" cy="0" rx="174" ry="75" fill="none" stroke="#302039" stroke-width="10"/>
+<ellipse cx="0" cy="0" rx="174" ry="75" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<path d="M-149 16 L-142.78 31.78 L-127 38 L-142.78 44.22 L-149 60 L-155.22 44.22 L-171 38 L-155.22 31.78Z" fill="url(#trim)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="136" cy="-48" rx="19" ry="19" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="136" cy="-48" rx="13.11" ry="13.11" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="132.58" cy="-52.75" rx="4.94" ry="2.85" fill="#fffff3"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Chick Hood</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe7e"/><stop offset="0.5" stop-color="#ff9d48"/><stop offset="1" stop-color="#a46641"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#384a77"/><stop offset="1" stop-color="#292e52"/></linearGradient></defs>
+<path d="M100 79 Q99 34 145 30 Q207 7 244 45 Q263 60 260 84Z" fill="url(#lining)" stroke="#302039" stroke-width="4"/>
+<path d="M113 65 Q120 39 166 37" fill="none" stroke="#fff5d9" stroke-width="4" opacity="0.8"/>
+<path d="M211 30 Q229 53 218 72 L252 80 Q254 48 211 30Z" fill="#302039" opacity="0.23"/>
+<path d="M180 54 Q132 22 114 79 L180 87Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="148" cy="64" rx="7" ry="7" fill="#302039"/>
+<ellipse cx="146" cy="62" rx="3" ry="3" fill="#fffff3"/>
+<ellipse cx="136" cy="77" rx="8" ry="4" fill="#fa796d"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M180 54 Q132 22 114 79 L180 87Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="148" cy="64" rx="7" ry="7" fill="#302039"/>
+<ellipse cx="146" cy="62" rx="3" ry="3" fill="#fffff3"/>
+<ellipse cx="136" cy="77" rx="8" ry="4" fill="#fa796d"/>
+</g>
+<path d="M161 75 Q181 60 199 75 L180 91Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+</svg>

@@ -96,6 +96,53 @@ abstract final class GearPainter {
           c.restore();
           c.rotate(math.pi * 2 / 3);
         }
+      case GearMove.rays:
+        // Alternate short and long rays just beyond the solid sun emblem.
+        final rays = detail ? 12 : 6;
+        c.rotate(.32 * t);
+        for (var i = 0; i < rays; i++) {
+          final reach = .5 + .5 * math.sin(3.1 * t + (i.isOdd ? math.pi : 0));
+          final from = Offset(0, -r * .98);
+          final to = Offset(0, -r * (1.08 + .16 * reach));
+          c.drawLine(from, to, _stroke(_ink, 4.3));
+          c.drawLine(from, to, _stroke(i.isEven ? _white : _gold, 2.5));
+          c.rotate(math.pi * 2 / rays);
+        }
+      case GearMove.snow:
+        // Snow settles inside the glass rather than falling over the hand.
+        for (var i = 0; i < (detail ? 11 : 5); i++) {
+          final fall = (i * .61 + t * (.31 + i % 3 * .037)) % 1;
+          final x = .72 * math.sin(i * 2.4) + .13 * math.sin(t * 2 + i);
+          final y = (fall * 2 - 1) * math.sqrt(1 - x * x);
+          final size = (1.9 + .7 * math.cos(i * 2)) * math.sin(fall * math.pi);
+          _dot(c, x * r, y * r, size + .25, _ice);
+          _dot(c, x * r, y * r, size, _white);
+        }
+      case GearMove.constellation:
+        // A point of light follows the stitched stars on the moon pillow.
+        const stars = [
+          Offset(-.37, -.63),
+          Offset(.12, -.92),
+          Offset(.78, -.54),
+          Offset(.55, .21),
+          Offset(-.04, .82),
+        ];
+        final progress = (t * 1.45) % stars.length;
+        final index = progress.floor();
+        for (var i = 0; i < stars.length; i++) {
+          final a = stars[i] * r;
+          final b = stars[(i + 1) % stars.length] * r;
+          if (detail) c.drawLine(a, b, _stroke(_ice, 1.5));
+          _dot(c, a.dx, a.dy, 2.3, _white);
+          if (i == index) {
+            final at = Offset.lerp(a, b, progress - index)!;
+            c.save();
+            c.translate(at.dx, at.dy);
+            c.scale(.63);
+            c.drawPath(_spark, _fill..color = _gold);
+            c.restore();
+          }
+        }
       case GearMove.moth:
       case GearMove.firefly:
       case GearMove.bee:

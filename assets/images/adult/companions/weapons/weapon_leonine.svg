@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Sunlit Scepter</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb687c"/><stop offset="0.5" stop-color="#9c2447"/><stop offset="1" stop-color="#632240"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdfff2"/><stop offset="0.5" stop-color="#63fff0"/><stop offset="1" stop-color="#45979d"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(12)">
+<rect x="-7" y="-124" width="14" height="188" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-2 -119 L-2 -34" fill="none" stroke="#fff5d9" stroke-width="2" opacity="0.67"/>
+<rect x="-9" y="-33" width="18" height="60" rx="5" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M-8 -23 L8 -31 M-8 -13 L9 -21 M-8 18 L7 11 M-6 26 L9 20" fill="none" stroke="#ffd86e" stroke-width="2"/>
+<rect x="-11" y="22" width="22" height="8" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="64" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="64" rx="6.9" ry="6.9" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.8" cy="61.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+<path d="M-7 -111 Q-45 -128 -41 -164 L-21 -142 L-17 -174 L0 -153 L0 -114Z" fill="url(#gold)" stroke="#302039" stroke-width="3.7"/>
+<g transform="scale(-1 1)">
+<path d="M-7 -111 Q-45 -128 -41 -164 L-21 -142 L-17 -174 L0 -153 L0 -114Z" fill="url(#gold)" stroke="#302039" stroke-width="3.7"/>
+</g>
+<path d="M0 -201 L24 -162 L0 -119 L-24 -162Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="0" cy="-162" rx="17" ry="17" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="-162" rx="11.73" ry="11.73" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-3.06" cy="-166.25" rx="4.42" ry="2.55" fill="#fffff3"/>
+<rect x="-17" y="-118" width="34" height="12" rx="4" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

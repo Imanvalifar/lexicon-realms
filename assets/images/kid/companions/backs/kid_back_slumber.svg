@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Bedtime Blanket</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a292d5"/><stop offset="0.5" stop-color="#7861c7"/><stop offset="1" stop-color="#523f7c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffeec0"/><stop offset="0.5" stop-color="#ffcb54"/><stop offset="1" stop-color="#987b4b"/></linearGradient></defs>
+<path d="M165 187 Q43 140 22 217 L12 348 Q49 317 109 351 L155 335Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M47 202 L32 317 Q67 308 99 331" fill="none" stroke="#71cddf" stroke-width="9"/>
+<path d="M53 199 L58.66 213.34 L73 219 L58.66 224.66 L53 239 L47.34 224.66 L33 219 L47.34 213.34Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M79 309 L82.06 317.79 L91.36 317.98 L83.95 323.61 L86.64 332.52 L79 327.2 L71.36 332.52 L74.05 323.61 L66.64 317.98 L75.94 317.79Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M165 187 Q43 140 22 217 L12 348 Q49 317 109 351 L155 335Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M47 202 L32 317 Q67 308 99 331" fill="none" stroke="#71cddf" stroke-width="9"/>
+<path d="M53 199 L58.66 213.34 L73 219 L58.66 224.66 L53 239 L47.34 224.66 L33 219 L47.34 213.34Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M79 309 L82.06 317.79 L91.36 317.98 L83.95 323.61 L86.64 332.52 L79 327.2 L71.36 332.52 L74.05 323.61 L66.64 317.98 L75.94 317.79Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

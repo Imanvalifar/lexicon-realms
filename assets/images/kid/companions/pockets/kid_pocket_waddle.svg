@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Fish Pillow</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#778bab"/><stop offset="0.5" stop-color="#3a578a"/><stop offset="1" stop-color="#353a5f"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe7e"/><stop offset="0.5" stop-color="#ff9d48"/><stop offset="1" stop-color="#a46641"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cff5ef"/><stop offset="0.5" stop-color="#68dfe6"/><stop offset="1" stop-color="#488698"/></linearGradient></defs>
+<path d="M105 265 L130 248 Q138 272 126 277 Q141 284 129 303 L105 284Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="72" cy="275" rx="44" ry="32" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M68 263 L85 235 L98 250 L88 264Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="49" cy="271" rx="5" ry="5" fill="#302039"/>
+<ellipse cx="47" cy="269" rx="2" ry="2" fill="#fffff3"/>
+<path d="M42 285 Q45 289 51 284 M71 249 Q89 274 70 301" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M71 274 Q101 268 92 287 Q81 294 71 274Z" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</svg>

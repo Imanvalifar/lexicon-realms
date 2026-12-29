@@ -15,6 +15,9 @@ enum GearMove {
   steam,
   wheel,
   note,
+  rays,
+  snow,
+  constellation,
 }
 
 class GearAccent {

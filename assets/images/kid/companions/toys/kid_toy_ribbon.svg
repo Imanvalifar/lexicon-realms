@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Winner’s Cup</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d68193"/><stop offset="0.5" stop-color="#c34968"/><stop offset="1" stop-color="#75334f"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a680c0"/><stop offset="0.5" stop-color="#723bb1"/><stop offset="1" stop-color="#552f7c"/></linearGradient></defs>
+<g transform="translate(288 258) rotate(8)">
+<path d="M-20 -24 C-67 -54 -55 1 -16 3 V-7 Q-37 -9 -39 -23 L-23 -12Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3.5"/>
+<g transform="scale(-1 1)">
+<path d="M-20 -24 C-67 -54 -55 1 -16 3 V-7 Q-37 -9 -39 -23 L-23 -12Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3.5"/>
+</g>
+<rect x="-7" y="1" width="14" height="40" rx="4" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-26" y="32" width="52" height="13" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-32 -41 H32 C32 37 -32 37 -32 -41Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-35" y="-44" width="70" height="11" rx="4" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 -27 L4.44 -19.12 L13.31 -17.33 L7.19 -10.66 L8.23 -1.67 L0 -5.44 L-8.23 -1.67 L-7.19 -10.66 L-13.31 -17.33 L-4.44 -19.12Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-23 -25 L-19 -13" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+</svg>

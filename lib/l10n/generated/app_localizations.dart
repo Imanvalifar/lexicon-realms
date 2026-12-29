@@ -7510,6 +7510,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use as Home scenery'**
   String get armoryUseScene;
+
+  /// No description provided for @lookLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Lion Regent'**
+  String get lookLeonine;
+
+  /// No description provided for @lookWeaponLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlit Scepter'**
+  String get lookWeaponLeonine;
+
+  /// No description provided for @lookOutfitLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Coronation Robe'**
+  String get lookOutfitLeonine;
+
+  /// No description provided for @lookHatLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Regent’s Crown'**
+  String get lookHatLeonine;
+
+  /// No description provided for @lookOffhandLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Lion Rampart'**
+  String get lookOffhandLeonine;
+
+  /// No description provided for @lookBackLeonine.
+  ///
+  /// In en, this message translates to:
+  /// **'Ermine Train'**
+  String get lookBackLeonine;
+
+  /// No description provided for @lookCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Warden of Keys'**
+  String get lookCipher;
+
+  /// No description provided for @lookWeaponCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Labyrinth Key'**
+  String get lookWeaponCipher;
+
+  /// No description provided for @lookOutfitCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Gatekeeper’s Coat'**
+  String get lookOutfitCipher;
+
+  /// No description provided for @lookHatCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Gatehouse Helm'**
+  String get lookHatCipher;
+
+  /// No description provided for @lookOffhandCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle Lock'**
+  String get lookOffhandCipher;
+
+  /// No description provided for @lookBackCipher.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden Stair'**
+  String get lookBackCipher;
+
+  /// No description provided for @lookUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipse Seer'**
+  String get lookUmbra;
+
+  /// No description provided for @lookWeaponUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Solstice Staff'**
+  String get lookWeaponUmbra;
+
+  /// No description provided for @lookOutfitUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Vestments'**
+  String get lookOutfitUmbra;
+
+  /// No description provided for @lookHatUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon Tiara'**
+  String get lookHatUmbra;
+
+  /// No description provided for @lookOffhandUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket Orrery'**
+  String get lookOffhandUmbra;
+
+  /// No description provided for @lookBackUmbra.
+  ///
+  /// In en, this message translates to:
+  /// **'Planetary Rings'**
+  String get lookBackUmbra;
+
+  /// No description provided for @lookNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora Voyager'**
+  String get lookNarwhal;
+
+  /// No description provided for @lookWeaponNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Glacier Pick'**
+  String get lookWeaponNarwhal;
+
+  /// No description provided for @lookOutfitNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fjord Parka'**
+  String get lookOutfitNarwhal;
+
+  /// No description provided for @lookHatNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tusked Hood'**
+  String get lookHatNarwhal;
+
+  /// No description provided for @lookOffhandNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Narwhal Shield'**
+  String get lookOffhandNarwhal;
+
+  /// No description provided for @lookBackNarwhal.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Lights'**
+  String get lookBackNarwhal;
+
+  /// No description provided for @lookKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Dune Sentinel'**
+  String get lookKhepri;
+
+  /// No description provided for @lookWeaponKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun Crook'**
+  String get lookWeaponKhepri;
+
+  /// No description provided for @lookOutfitKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Turquoise Scales'**
+  String get lookOutfitKhepri;
+
+  /// No description provided for @lookHatKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun Disk'**
+  String get lookHatKhepri;
+
+  /// No description provided for @lookOffhandKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarab Guard'**
+  String get lookOffhandKhepri;
+
+  /// No description provided for @lookBackKhepri.
+  ///
+  /// In en, this message translates to:
+  /// **'Falcon Pinions'**
+  String get lookBackKhepri;
+
+  /// No description provided for @lookRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Champion'**
+  String get lookRibbon;
+
+  /// No description provided for @lookKidToyRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner’s Cup'**
+  String get lookKidToyRibbon;
+
+  /// No description provided for @lookKidOutfitRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Rosette Jacket'**
+  String get lookKidOutfitRibbon;
+
+  /// No description provided for @lookKidHatRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Victory Wreath'**
+  String get lookKidHatRibbon;
+
+  /// No description provided for @lookKidPocketRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'First Medal'**
+  String get lookKidPocketRibbon;
+
+  /// No description provided for @lookKidBackRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize Ribbons'**
+  String get lookKidBackRibbon;
+
+  /// No description provided for @lookTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle Pal'**
+  String get lookTinker;
+
+  /// No description provided for @lookKidToyTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic Cube'**
+  String get lookKidToyTinker;
+
+  /// No description provided for @lookKidOutfitTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Jigsaw Jumper'**
+  String get lookKidOutfitTinker;
+
+  /// No description provided for @lookKidHatTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle Cap'**
+  String get lookKidHatTinker;
+
+  /// No description provided for @lookKidPocketTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Sorter'**
+  String get lookKidPocketTinker;
+
+  /// No description provided for @lookKidBackTinker.
+  ///
+  /// In en, this message translates to:
+  /// **'Tangram Wings'**
+  String get lookKidBackTinker;
+
+  /// No description provided for @lookSlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonbeam Nap'**
+  String get lookSlumber;
+
+  /// No description provided for @lookKidToySlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Plush'**
+  String get lookKidToySlumber;
+
+  /// No description provided for @lookKidOutfitSlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Striped Pajamas'**
+  String get lookKidOutfitSlumber;
+
+  /// No description provided for @lookKidHatSlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightcap'**
+  String get lookKidHatSlumber;
+
+  /// No description provided for @lookKidPocketSlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Moon'**
+  String get lookKidPocketSlumber;
+
+  /// No description provided for @lookKidBackSlumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime Blanket'**
+  String get lookKidBackSlumber;
+
+  /// No description provided for @lookWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Penguin Club'**
+  String get lookWaddle;
+
+  /// No description provided for @lookKidToyWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow Globe'**
+  String get lookKidToyWaddle;
+
+  /// No description provided for @lookKidOutfitWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Penguin Suit'**
+  String get lookKidOutfitWaddle;
+
+  /// No description provided for @lookKidHatWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chick Hood'**
+  String get lookKidHatWaddle;
+
+  /// No description provided for @lookKidPocketWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish Pillow'**
+  String get lookKidPocketWaddle;
+
+  /// No description provided for @lookKidBackWaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice Fans'**
+  String get lookKidBackWaddle;
+
+  /// No description provided for @lookTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Caramel Swirl'**
+  String get lookTaffy;
+
+  /// No description provided for @lookKidToyTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Candy Pop'**
+  String get lookKidToyTaffy;
+
+  /// No description provided for @lookKidOutfitTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Toffee Apron'**
+  String get lookKidOutfitTaffy;
+
+  /// No description provided for @lookKidHatTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pudding Hat'**
+  String get lookKidHatTaffy;
+
+  /// No description provided for @lookKidPocketTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrapped Sweet'**
+  String get lookKidPocketTaffy;
+
+  /// No description provided for @lookKidBackTaffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wafer Bows'**
+  String get lookKidBackTaffy;
 }
 
 class _AppLocalizationsDelegate

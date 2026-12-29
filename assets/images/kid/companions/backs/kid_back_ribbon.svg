@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Prize Ribbons</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a680c0"/><stop offset="0.5" stop-color="#723bb1"/><stop offset="1" stop-color="#552f7c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffefc1"/><stop offset="0.5" stop-color="#ffce58"/><stop offset="1" stop-color="#987d4d"/></linearGradient></defs>
+<path d="M117 208 C60 139 16 147 20 206 Q20 261 103 246 L103 214 Q31 206 52 184Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M109 199 Q61 300 15 338 L48 336 L54 367 Q97 341 135 231Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M102 218 Q97 313 62 364 L84 356 L96 374 Q127 344 139 241Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.5"/>
+<path d="M83 278 L46 324 M88 348 Q104 319 104 296" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M117 208 C60 139 16 147 20 206 Q20 261 103 246 L103 214 Q31 206 52 184Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M109 199 Q61 300 15 338 L48 336 L54 367 Q97 341 135 231Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M102 218 Q97 313 62 364 L84 356 L96 374 Q127 344 139 241Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.5"/>
+<path d="M83 278 L46 324 M88 348 Q104 319 104 296" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+</svg>

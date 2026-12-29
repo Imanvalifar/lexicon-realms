@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Little Moon</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffeec0"/><stop offset="0.5" stop-color="#ffcb54"/><stop offset="1" stop-color="#987b4b"/></linearGradient></defs>
+<path d="M100 223 C21 198 9 332 93 329 Q131 326 135 290 Q96 308 83 278 Q71 250 100 223Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M40 259 Q45 240 61 236 M45 275 Q51 283 57 275 M60 289 Q66 294 72 289" fill="none" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="57" cy="289" rx="6" ry="4" fill="#fa796d"/>
+<path d="M110 237 L116.22 252.78 L132 259 L116.22 265.22 L110 281 L103.78 265.22 L88 259 L103.78 252.78Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+</svg>
