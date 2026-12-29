@@ -184,10 +184,11 @@ Future<void> exercise() async {
     '${landscapes.length} landscapes in both orientations passed pixel checks',
   );
   for (final scene in SanctuaryArt.values) {
+    final world = scene.backdrop.world;
     final widget = HeroSanctuaryScene(
       backdrop: scene.id,
-      worldMode: scene.world,
-      isDark: scene.world.isAdult,
+      worldMode: world,
+      isDark: world.isAdult,
       accentColor: const Color(0xff764ce8),
       secondaryColor: const Color(0xff0dc8b4),
     );
@@ -196,7 +197,7 @@ Future<void> exercise() async {
       await warm(art.source);
       await show(widget, viewport);
       await verify(art.key, art);
-      if (scene == SanctuaryArt.initial(scene.world) && viewport == landscape)
+      if (scene == SanctuaryArt.initial(world) && viewport == landscape)
         await sample('Home ${scene.id} landscape');
     }
   }
