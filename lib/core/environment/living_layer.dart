@@ -113,6 +113,8 @@ class _LivingLayerState extends State<LivingLayer>
             textures.image,
             clearing: textures.clearing,
             opacity: textures.opacity,
+            focusX: widget.profile.focusX,
+            focusY: widget.profile.focusY,
           );
   }
 
@@ -217,7 +219,10 @@ class _LivingLayerState extends State<LivingLayer>
   @override
   void didUpdateWidget(LivingLayer oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.textures != oldWidget.textures) _replaceArtwork();
+    if (widget.textures != oldWidget.textures ||
+        widget.profile != oldWidget.profile) {
+      _replaceArtwork();
+    }
     if (widget.profile != oldWidget.profile ||
         widget.preview != oldWidget.preview ||
         widget.seed != oldWidget.seed) {

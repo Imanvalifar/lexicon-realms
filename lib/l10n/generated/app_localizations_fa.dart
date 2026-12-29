@@ -2878,4 +2878,53 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get parentalGateSessionExpired =>
       'نشست تو منقضی شد. برای ادامه دوباره وارد شو.';
+
+  @override
+  String get homeBackdrops => 'منظرهٔ خانه';
+
+  @override
+  String get homeFollow => 'همراه با سفر من';
+
+  @override
+  String get homeTerrace => 'ایوان روشنایی';
+
+  @override
+  String get homeSaffron => 'باغ زعفران';
+
+  @override
+  String get homeSkydock => 'بندر ابرها';
+
+  @override
+  String get homeButtonberry => 'باغ توت‌دکمه‌ای';
+
+  @override
+  String get homeFirefly => 'پیک‌نیک کرم‌های شب‌تاب';
+
+  @override
+  String get homeSnowbell => 'ایستگاه زنگولهٔ برفی';
+
+  @override
+  String get homeTalkHero => 'برای گفت‌وگو روی قهرمانت بزن';
+
+  @override
+  String get homeTalkBuddy => 'برای گفت‌وگو روی دوستت بزن';
+
+  @override
+  String homeWordsDue(int count) {
+    return '$count واژه برای مرور';
+  }
+
+  @override
+  String homeUpgrade(int coins) {
+    return 'ارتقا · $coins';
+  }
+
+  @override
+  String get homeLevelUp => 'یک سطح بالاتر رفتم! حالا قوی‌ترم!';
+
+  @override
+  String get openPlayBox => 'باز کردن جعبهٔ بازی';
+
+  @override
+  String get openArmory => 'شخصی‌سازی قهرمان';
 }

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
+import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
@@ -24,6 +25,10 @@ void main() {
       final kids = mode.isChildren;
       final panels = kids ? kidPanels : adultPanels;
       final expected = <String>{
+        for (final scene in SanctuaryArt.forWorld(mode)) ...[
+          scene.art(false).source,
+          scene.art(true).source,
+        ],
         for (final hero in CompanionCatalog.companionsFor(mode))
           ...HeroVisualCatalog.resolveLayers(hero.id, const {}).allPaths,
         for (final item in CompanionCatalog.itemsFor(mode))
@@ -36,23 +41,58 @@ void main() {
         for (final id in panels.keys) MapAssets.terrain(id, art),
         for (final occupied in [false, true])
           for (final completed in [false, true])
-            MapAssets.marker(children: kids, occupied: occupied, completed: completed),
-        for (final id in [GameIcon.bolt, GameIcon.cape, GameIcon.chest, GameIcon.coin, GameIcon.crown,
-          if (kids) ...[GameIcon.heart, GameIcon.gem, GameIcon.star] else ...[GameIcon.armor, GameIcon.helmet, GameIcon.shield, GameIcon.sword],
-        ]) art.icon(id),
-        ...art.gems, art.rockPeak, art.chestClosed, art.chestOpen, art.magicAnvil,
-        art.prismAtlas, art.orchardAtlas, art.crateMystery, art.crateDanger,
-        art.trophyGold, art.trophySilver, art.trophyBronze,
+            MapAssets.marker(
+              children: kids,
+              occupied: occupied,
+              completed: completed,
+            ),
+        for (final id in [
+          GameIcon.bolt,
+          GameIcon.cape,
+          GameIcon.chest,
+          GameIcon.coin,
+          GameIcon.crown,
+          if (kids) ...[
+            GameIcon.heart,
+            GameIcon.gem,
+            GameIcon.star,
+          ] else ...[
+            GameIcon.armor,
+            GameIcon.helmet,
+            GameIcon.shield,
+            GameIcon.sword,
+          ],
+        ])
+          art.icon(id),
+        ...art.gems,
+        art.rockPeak,
+        art.chestClosed,
+        art.chestOpen,
+        art.magicAnvil,
+        art.prismAtlas,
+        art.orchardAtlas,
+        art.crateMystery,
+        art.crateDanger,
+        art.trophyGold,
+        art.trophySilver,
+        art.trophyBronze,
       };
       for (final path in expected) {
         expect(path, startsWith('${art.root}/'));
         expect(File(path).existsSync(), isTrue, reason: path);
         final data = String.fromCharCodes(File(path).readAsBytesSync());
-        expect(contents[data], isNull, reason: 'Identical art at $path and ${contents[data]}');
+        expect(
+          contents[data],
+          isNull,
+          reason: 'Identical art at $path and ${contents[data]}',
+        );
         contents[data] = path;
       }
       paths.addAll(expected);
-      expect(panels.keys.toSet(), MapArtStyle.values.expand((s) => s.landmarks).toSet());
+      expect(
+        panels.keys.toSet(),
+        MapArtStyle.values.expand((s) => s.landmarks).toSet(),
+      );
       for (final stage in campaign.stages) {
         final id = RealmArt.resolve(stage.id, children: kids);
         expect(realmProfiles, contains(id));
@@ -60,8 +100,11 @@ void main() {
       }
     }
     expect(realmProfiles.keys.toSet(), scenes);
-    final bundled = Directory('assets/images').listSync(recursive: true)
-        .whereType<File>().map((f) => f.path.replaceAll('\\', '/')).toSet();
+    final bundled = Directory('assets/images')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .map((f) => f.path.replaceAll('\\', '/'))
+        .toSet();
     expect(bundled.difference(paths), isEmpty);
   });
 }

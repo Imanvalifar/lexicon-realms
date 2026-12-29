@@ -147,7 +147,13 @@ def rotor(image, spec, name):
     with Image.open(ROOT / 'tool/plates' / (name + '.webp')) as roof:
         plate.paste(roof, (u-left, v-top))
     yy, xx = np.ogrid[top:y+radius, left:x+radius]
-    fade = np.clip(np.minimum(xx-start, end-yy) / 12, 0, 1)
+    if (u, v) == (left, top) and (start, end) == (x + radius, y + radius):
+        # A freestanding rotor needs a clean plate on all four sides.
+        distance = np.minimum(np.minimum(xx-left, start-xx), np.minimum(yy-top, end-yy))
+    else:
+        # Bank-mounted sails extend beyond the top and right edges.
+        distance = np.minimum(xx-start, end-yy)
+    fade = np.clip(distance / 12, 0, 1)
     plate.putalpha(Image.fromarray((255 * fade * (xx < image.width)).astype('uint8')))
     sheet = Image.new('RGBA', (2*d, d))
     sheet.paste(plate)
@@ -232,6 +238,8 @@ def main():
                 save(mask, path, optimize=True)
             extension = f", Ground.{ground}" if panel else ''
             if spec := scene.get('rotor'):
+                if not panel:
+                    extension += ", null"
                 layer = OUT / 'layers' / f'{world}_{name}.webp'
                 sheet = rotor(im, spec, f'{world}_{name}')
                 if args.check:

@@ -1305,5 +1305,34 @@
   "parentalGateConfirmAction": "Confirm",
   "parentalGateIncorrectPassword": "Incorrect password. Try again.",
   "parentalGateVerifyFailed": "Couldn't verify your password. Check your connection and try again.",
-  "parentalGateSessionExpired": "Your session expired. Sign in again to continue."
+  "parentalGateSessionExpired": "Your session expired. Sign in again to continue.",
+  "homeBackdrops": "Home scenery",
+  "homeFollow": "Follow my journey",
+  "homeTerrace": "Lightkeeper’s Terrace",
+  "homeSaffron": "Saffron Court",
+  "homeSkydock": "Cloud Atlas",
+  "homeButtonberry": "Buttonberry Garden",
+  "homeFirefly": "Firefly Picnic",
+  "homeSnowbell": "Snowbell Station",
+  "homeTalkHero": "Tap your hero to talk",
+  "homeTalkBuddy": "Tap your buddy to talk",
+  "homeWordsDue": "{count} words to review",
+  "homeUpgrade": "Upgrade · {coins}",
+  "homeLevelUp": "Level up! I feel stronger already!",
+  "openPlayBox": "Open Play Box",
+  "openArmory": "Customize Hero",
+  "@homeWordsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeUpgrade": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  }
 }

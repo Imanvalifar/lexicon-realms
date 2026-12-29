@@ -10,11 +10,11 @@ const _tau = 2 * math.pi;
 /// within each field so even short cascades have a steady supply of spray.
 class _Sprite {
   _Sprite(this.field, this.index, math.Random rng)
-      : phase = (index + rng.nextDouble()) / field.count,
-        lane = rng.nextDouble(),
-        angle = rng.nextDouble() * _tau,
-        speed = (.76 + rng.nextDouble() * .52) * field.speed,
-        scale = (.76 + rng.nextDouble() * .55) * field.scale;
+    : phase = (index + rng.nextDouble()) / field.count,
+      lane = rng.nextDouble(),
+      angle = rng.nextDouble() * _tau,
+      speed = (.76 + rng.nextDouble() * .52) * field.speed,
+      scale = (.76 + rng.nextDouble() * .55) * field.scale;
 
   final Field field;
   final int index;
@@ -43,8 +43,12 @@ class SceneryRenderer {
     ..strokeCap = StrokeCap.round;
 
   static Paint _halo(Color center, Color edge) => Paint()
-    ..shader = Gradient.radial(Offset.zero, 1, [center, edge, const Color(0x00000000)],
-        const [0, .35, 1]);
+    ..shader = Gradient.radial(
+      Offset.zero,
+      1,
+      [center, edge, const Color(0x00000000)],
+      const [0, .35, 1],
+    );
 
   static final _warm = _halo(const Color(0xfffff4ad), const Color(0x9fffaa36));
   static final _cool = _halo(const Color(0xfffaf4ff), const Color(0x9477ecff));
@@ -77,20 +81,26 @@ class SceneryRenderer {
     // whole view, including the newly revealed clearing.
     final panel = profile.panel;
     final span = panel ? PanelSpace.widthFor(size) : 0.0;
-    final w = panel ? span * size.height / PanelSpace.height : aspect == null ? size.width : math.max(size.width, size.height * aspect);
+    final w = panel
+        ? span * size.height / PanelSpace.height
+        : aspect == null
+        ? size.width
+        : math.max(size.width, size.height * aspect);
     final h = aspect == null ? size.height : w / aspect;
-    final dx = (size.width - w) / 2;
-    final dy = (size.height - h) / 2;
-    final unit = panel ? 1.25 * size.height / PanelSpace.height :
-        (size.shortestSide / 415).clamp(preview ? .32 : .65, 1.65).toDouble();
+    final dx = (size.width - w) * profile.focusX;
+    final dy = (size.height - h) * profile.focusY;
+    final unit = panel
+        ? 1.25 * size.height / PanelSpace.height
+        : (size.shortestSide / 415).clamp(preview ? .32 : .65, 1.65).toDouble();
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     for (final s in _sprites) {
       final f = s.field;
       // Preserve lone landmark emitters. Fade optional particles by index
       // rather than respawning a different distribution on quality changes.
-      final quality = s.index == 0 ? 1.0 :
-          (density * f.count - s.index).clamp(0.0, 1.0).toDouble();
+      final quality = s.index == 0
+          ? 1.0
+          : (density * f.count - s.index).clamp(0.0, 1.0).toDouble();
       if (quality == 0) continue;
       final t = seconds * s.speed * (preview ? .72 : 1);
       final a = s.angle;
@@ -132,8 +142,10 @@ class SceneryRenderer {
         case Effect.bubble:
         case Effect.pollen:
           final duration = switch (f.effect) {
-            Effect.smoke => 5.8, Effect.ember => 8.5,
-            Effect.bubble => 14.0, _ => 22.0,
+            Effect.smoke => 5.8,
+            Effect.ember => 8.5,
+            Effect.bubble => 14.0,
+            _ => 22.0,
           };
           v = 1 - (s.phase + t / duration) % 1;
           opacity *= math.sin(math.pi * v);
@@ -154,8 +166,11 @@ class SceneryRenderer {
       if (profile.panel) {
         opacity *= ((.875 - y) * 22).clamp(0.0, 1.0);
       }
-      if (opacity < .01 || px < -60 || px > size.width + 60 ||
-          py < -60 || py > size.height + 60) {
+      if (opacity < .01 ||
+          px < -60 ||
+          px > size.width + 60 ||
+          py < -60 ||
+          py > size.height + 60) {
         continue;
       }
       final at = Offset(px, py);
@@ -172,18 +187,32 @@ class SceneryRenderer {
         case Effect.ember:
           final fire = f.effect == Effect.ember;
           _glow(canvas, at, _warm, r * 5, r * 5, .45 * opacity);
-          _ink.color = (fire ? const Color(0xffff9642) : const Color(0xfffff9a4))
-              .withValues(alpha: .82 * opacity);
+          _ink.color =
+              (fire ? const Color(0xffff9642) : const Color(0xfffff9a4))
+                  .withValues(alpha: .82 * opacity);
           canvas.drawCircle(at, r * 1.45, _ink);
         case Effect.lantern:
         case Effect.magic:
           final warm = f.effect == Effect.lantern;
           final radius = r * (warm ? 24 : 12);
-          _glow(canvas, at, warm ? _warm : _cool, radius, radius, .78 * opacity);
+          _glow(
+            canvas,
+            at,
+            warm ? _warm : _cool,
+            radius,
+            radius,
+            .78 * opacity,
+          );
         case Effect.cloud:
           _glow(canvas, at, _mist, 83 * r, 19 * r, .24 * opacity);
-          _glow(canvas, Offset(px - 22 * r, py - 8 * r), _mist,
-              38 * r, 22 * r, .19 * opacity);
+          _glow(
+            canvas,
+            Offset(px - 22 * r, py - 8 * r),
+            _mist,
+            38 * r,
+            22 * r,
+            .19 * opacity,
+          );
         case Effect.smoke:
           _glow(canvas, at, _mist, 10 * r, 13 * r, .39 * opacity);
         case Effect.bubble:
@@ -220,8 +249,11 @@ class SceneryRenderer {
           canvas.rotate(.35 * wind);
           final span = (.62 + .38 * math.sin(t * 18 + a)) * r * 5.6;
           canvas.scale(span, r * 5);
-          _ink.color = (s.index.isEven ? const Color(0xffffbc54) :
-              const Color(0xff91f9ff)).withValues(alpha: .93 * opacity);
+          _ink.color =
+              (s.index.isEven
+                      ? const Color(0xffffbc54)
+                      : const Color(0xff91f9ff))
+                  .withValues(alpha: .93 * opacity);
           _stroke
             ..strokeWidth = .15
             ..color = const Color(0xff632e69).withValues(alpha: .69 * opacity);
@@ -237,8 +269,11 @@ class SceneryRenderer {
           canvas.translate(px, py);
           canvas.rotate(.8 * t + a + wind);
           canvas.scale(4.5 * r, (2.8 + 1.3 * wind) * r);
-          final tint = f.effect == Effect.petal ? const Color(0xffffb1c6) :
-              (s.index.isEven ? const Color(0xffe6a84b) : const Color(0xffb3ca58));
+          final tint = f.effect == Effect.petal
+              ? const Color(0xffffb1c6)
+              : (s.index.isEven
+                    ? const Color(0xffe6a84b)
+                    : const Color(0xffb3ca58));
           _ink.color = tint.withValues(alpha: .84 * opacity);
           canvas.drawPath(_leaf, _ink);
           canvas.restore();
@@ -247,7 +282,14 @@ class SceneryRenderer {
     canvas.restore();
   }
 
-  void _glow(Canvas canvas, Offset at, Paint paint, double rx, double ry, double alpha) {
+  void _glow(
+    Canvas canvas,
+    Offset at,
+    Paint paint,
+    double rx,
+    double ry,
+    double alpha,
+  ) {
     canvas.save();
     canvas.translate(at.dx, at.dy);
     canvas.scale(rx, ry);

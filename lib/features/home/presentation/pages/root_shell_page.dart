@@ -57,14 +57,18 @@ class _RootShellPageState extends State<RootShellPage> {
     return BlocListener<ProgressionBloc, ProgressionState>(
       listenWhen: (previous, next) => next.saveFailures > previous.saveFailures,
       listener: (context, state) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(context.l10n.isPersian
-              ? 'تغییرات ذخیره نشد. فضای دستگاه را بررسی کن.'
-              : 'Unable to save changes. Check the available device storage.'),
-        ));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              context.l10n.isPersian
+                  ? 'تغییرات ذخیره نشد. فضای دستگاه را بررسی کن.'
+                  : 'Unable to save changes. Check the available device storage.',
+            ),
+          ),
+        );
       },
       child: AmbientBackground(
-        enabled: _index != 1,
+        enabled: _index > 1,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           endDrawer: const SettingsDrawer(),
@@ -208,19 +212,24 @@ class _RootShellPageState extends State<RootShellPage> {
                 )
               : IndexedStack(
                   index: _index,
-                  children: <Widget>[
-                    const JourneyTab(),
-                    TreasureMapTab(
-                      themeNotifier: _mapThemeNotifier,
-                      isActive: _index == 1,
-                    ),
-                    const LibraryTab(),
-                    const LexiconBookTab(),
-                    const TrophiesTab(),
-                  ].indexed.map((entry) => TickerMode(
-                    enabled: entry.$1 == _index,
-                    child: entry.$2,
-                  )).toList(growable: false),
+                  children:
+                      <Widget>[
+                            const JourneyTab(),
+                            TreasureMapTab(
+                              themeNotifier: _mapThemeNotifier,
+                              isActive: _index == 1,
+                            ),
+                            const LibraryTab(),
+                            const LexiconBookTab(),
+                            const TrophiesTab(),
+                          ].indexed
+                          .map(
+                            (entry) => TickerMode(
+                              enabled: entry.$1 == _index,
+                              child: entry.$2,
+                            ),
+                          )
+                          .toList(growable: false),
                 ),
           bottomNavigationBar: ThemedBottomNavBar(
             selectedIndex: _index,

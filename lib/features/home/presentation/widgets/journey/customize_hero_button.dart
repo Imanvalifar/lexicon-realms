@@ -3,6 +3,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomizeHeroButton extends StatefulWidget {
@@ -27,8 +28,8 @@ class _CustomizeHeroButtonState extends State<CustomizeHeroButton> {
     final shadow = Color.lerp(widget.color, Colors.black, 0.42)!;
     return Tooltip(
       message: context.worldPalette.mode.isChildren
-          ? 'Open Play Box'
-          : 'Customize Hero',
+          ? context.l10n.openPlayBox
+          : context.l10n.openArmory,
       child: GestureDetector(
         onTapDown: (_) => setState(() => _pressed = true),
         onTapCancel: () => setState(() => _pressed = false),

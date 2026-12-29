@@ -98,15 +98,18 @@ class SanctuaryHeader extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    rank,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'Fredoka',
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: palette.textPrimary,
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      rank,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontFamily: 'Fredoka',
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                        color: palette.textPrimary,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(height: 3),

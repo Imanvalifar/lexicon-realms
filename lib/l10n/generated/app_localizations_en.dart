@@ -2883,4 +2883,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get parentalGateSessionExpired =>
       'Your session expired. Sign in again to continue.';
+
+  @override
+  String get homeBackdrops => 'Home scenery';
+
+  @override
+  String get homeFollow => 'Follow my journey';
+
+  @override
+  String get homeTerrace => 'Lightkeeper’s Terrace';
+
+  @override
+  String get homeSaffron => 'Saffron Court';
+
+  @override
+  String get homeSkydock => 'Cloud Atlas';
+
+  @override
+  String get homeButtonberry => 'Buttonberry Garden';
+
+  @override
+  String get homeFirefly => 'Firefly Picnic';
+
+  @override
+  String get homeSnowbell => 'Snowbell Station';
+
+  @override
+  String get homeTalkHero => 'Tap your hero to talk';
+
+  @override
+  String get homeTalkBuddy => 'Tap your buddy to talk';
+
+  @override
+  String homeWordsDue(int count) {
+    return '$count words to review';
+  }
+
+  @override
+  String homeUpgrade(int coins) {
+    return 'Upgrade · $coins';
+  }
+
+  @override
+  String get homeLevelUp => 'Level up! I feel stronger already!';
+
+  @override
+  String get openPlayBox => 'Open Play Box';
+
+  @override
+  String get openArmory => 'Customize Hero';
 }

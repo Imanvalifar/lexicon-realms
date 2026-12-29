@@ -16,6 +16,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/environment/environment_art.dart';
 import 'package:lexicon_realms/core/environment/living_layer.dart';
+import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
@@ -25,6 +26,7 @@ import 'package:lexicon_realms/features/companions/presentation/catalog/hero_vis
 import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/world_selection_page.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_sanctuary_scene.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -181,6 +183,24 @@ Future<void> exercise() async {
   await report(
     '${landscapes.length} landscapes in both orientations passed pixel checks',
   );
+  for (final scene in SanctuaryArt.values) {
+    final widget = HeroSanctuaryScene(
+      backdrop: scene.id,
+      worldMode: scene.world,
+      isDark: scene.world.isAdult,
+      accentColor: const Color(0xff764ce8),
+      secondaryColor: const Color(0xff0dc8b4),
+    );
+    for (final viewport in [portrait, landscape]) {
+      final art = scene.art(viewport.width >= viewport.height);
+      await warm(art.source);
+      await show(widget, viewport);
+      await verify(art.key, art);
+      if (scene == SanctuaryArt.initial(scene.world) && viewport == landscape)
+        await sample('Home ${scene.id} landscape');
+    }
+  }
+  await report('Home artwork passed both compositions');
   for (final art in GameArt.values) {
     final visited = <String>{};
     final kids = art == GameArt.kid;

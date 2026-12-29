@@ -1230,5 +1230,20 @@
   "parentalGateConfirmAction": "تأیید",
   "parentalGateIncorrectPassword": "رمز عبور نادرست است. دوباره تلاش کن.",
   "parentalGateVerifyFailed": "بررسی رمز عبور ممکن نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.",
-  "parentalGateSessionExpired": "نشست تو منقضی شد. برای ادامه دوباره وارد شو."
+  "parentalGateSessionExpired": "نشست تو منقضی شد. برای ادامه دوباره وارد شو.",
+  "homeBackdrops": "منظرهٔ خانه",
+  "homeFollow": "همراه با سفر من",
+  "homeTerrace": "ایوان روشنایی",
+  "homeSaffron": "باغ زعفران",
+  "homeSkydock": "بندر ابرها",
+  "homeButtonberry": "باغ توت‌دکمه‌ای",
+  "homeFirefly": "پیک‌نیک کرم‌های شب‌تاب",
+  "homeSnowbell": "ایستگاه زنگولهٔ برفی",
+  "homeTalkHero": "برای گفت‌وگو روی قهرمانت بزن",
+  "homeTalkBuddy": "برای گفت‌وگو روی دوستت بزن",
+  "homeWordsDue": "{count} واژه برای مرور",
+  "homeUpgrade": "ارتقا · {coins}",
+  "homeLevelUp": "یک سطح بالاتر رفتم! حالا قوی‌ترم!",
+  "openPlayBox": "باز کردن جعبهٔ بازی",
+  "openArmory": "شخصی‌سازی قهرمان"
 }

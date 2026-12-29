@@ -7,6 +7,7 @@ import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/environment/environment_art.dart';
 import 'package:lexicon_realms/core/environment/environment_renderer.dart';
 import 'package:lexicon_realms/core/environment/motion_mesh.dart';
+import 'package:lexicon_realms/core/environment/sanctuary_profiles.dart';
 import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/environment/scenery_renderer.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
@@ -56,6 +57,8 @@ int _differentPixels(Uint8List a, Uint8List b) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final scenes = <String, Scenery>{
+    for (final entry in sanctuaryProfiles.entries)
+      environments[entry.key]!.source: entry.value,
     for (final entry in RealmArt.islands.entries) ...{
       RealmArt.path(entry.key): realmProfiles[entry.value.adult]!,
       RealmArt.path(entry.key, children: true): realmProfiles[entry.value.kid]!,
@@ -70,7 +73,7 @@ void main() {
       environments.values.map((art) => art.source).toSet(),
       scenes.keys.toSet(),
     );
-    expect(environments.length, 176);
+    expect(environments.length, 188);
   });
 
   for (final art in environments.values) {
@@ -96,7 +99,13 @@ void main() {
         expect((tile.width, tile.height), (1024, 1024));
         addTearDown(tile.dispose);
       }
-      final surface = EnvironmentRenderer(art, image, clearing: tile);
+      final surface = EnvironmentRenderer(
+        art,
+        image,
+        clearing: tile,
+        focusX: profile.focusX,
+        focusY: profile.focusY,
+      );
       addTearDown(surface.dispose);
       if (art.rotor != null) {
         final layer = await SceneryCache.texture(art.layer);
@@ -147,7 +156,13 @@ void main() {
         format: ui.ImageByteFormat.rawStraightRgba,
       );
       // Exercise the non-fragment-program backend directly.
-      final fallback = EnvironmentRenderer(art, image, clearing: tile);
+      final fallback = EnvironmentRenderer(
+        art,
+        image,
+        clearing: tile,
+        focusX: profile.focusX,
+        focusY: profile.focusY,
+      );
       addTearDown(fallback.dispose);
       fallback.setMesh(MotionMesh(art, image, mask.image, samples!));
       const size = Size(280, 232);

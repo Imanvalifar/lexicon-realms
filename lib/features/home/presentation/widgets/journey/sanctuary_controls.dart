@@ -15,16 +15,18 @@ class SanctuaryControls extends StatelessWidget {
     required this.onUpgrade,
     required this.onPlay,
     required this.onCustomize,
+    required this.onBackdrop,
   });
   final String name, title;
   final String? subtitle;
   final int upgradeCost;
   final VoidCallback? onUpgrade, onPlay;
-  final VoidCallback onCustomize;
+  final VoidCallback onCustomize, onBackdrop;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
+    final compact = MediaQuery.sizeOf(context).height < 460;
     final identity = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -58,7 +60,8 @@ class SanctuaryControls extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           title,
-          maxLines: 1,
+          textAlign: TextAlign.center,
+          maxLines: compact ? 2 : 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontFamily: 'Nunito',
@@ -84,7 +87,7 @@ class SanctuaryControls extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            'Upgrade · $upgradeCost',
+            context.l10n.homeUpgrade(upgradeCost),
             style: const TextStyle(
               fontFamily: 'Fredoka',
               fontSize: 14,
@@ -95,43 +98,77 @@ class SanctuaryControls extends StatelessWidget {
         ),
       ),
     );
-    final compact = MediaQuery.sizeOf(context).height < 460;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (compact && onUpgrade != null)
+        if (compact)
           Row(
             children: [
               Expanded(child: identity),
               const SizedBox(width: 8),
-              Flexible(child: upgrade),
+              if (onUpgrade != null) Flexible(child: upgrade),
+              IconButton(
+                tooltip: context.l10n.homeBackdrops,
+                onPressed: onBackdrop,
+                icon: const Icon(Icons.landscape_rounded),
+              ),
             ],
           )
         else ...[
           identity,
-          if (onUpgrade != null) ...[const SizedBox(height: 4), upgrade],
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (onUpgrade != null) ...[
+                Flexible(child: upgrade),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(44, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  onPressed: onBackdrop,
+                  icon: const Icon(Icons.landscape_rounded, size: 20),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(context.l10n.homeBackdrops, maxLines: 1),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
         const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
-              child: JuicyButton(
-                label: context.l10n.continueAdventure,
-                subtitle: subtitle,
-                icon: Icons.play_arrow_rounded,
-                width: double.infinity,
-                height:
-                    62 +
-                    (MediaQuery.textScalerOf(context).scale(16) - 16).clamp(
-                          0,
-                          32,
-                        ) *
-                        2.4,
-                fontSize: MediaQuery.sizeOf(context).width < 370 ? 15 : 17,
-                color: palette.success,
-                shadowColor: const Color(0xFF047857),
-                enabled: onPlay != null,
-                onPressed: onPlay,
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  // On short landscape screens the action panel can be as
+                  // narrow as it is on a phone in portrait.
+                  final narrow = box.maxWidth < 256;
+                  return JuicyButton(
+                    label: context.l10n.continueAdventure,
+                    subtitle: subtitle,
+                    icon: narrow ? null : Icons.play_arrow_rounded,
+                    width: double.infinity,
+                    height:
+                        62 +
+                        (MediaQuery.textScalerOf(context).scale(16) - 16).clamp(
+                              0,
+                              32,
+                            ) *
+                            2.4,
+                    fontSize: narrow ? (box.maxWidth < 205 ? 14 : 15) : 17,
+                    color: palette.success,
+                    shadowColor: const Color(0xFF047857),
+                    enabled: onPlay != null,
+                    onPressed: onPlay,
+                  );
+                },
               ),
             ),
             const SizedBox(width: 10),

@@ -36,11 +36,20 @@ class Field {
 }
 
 class Scenery {
-  const Scenery(this.fields, {this.aspect, this.panel = false});
+  const Scenery(
+    this.fields, {
+    this.aspect,
+    this.panel = false,
+    this.focusX = .5,
+    this.focusY = .5,
+  });
 
   final List<Field> fields;
   final double? aspect;
   final bool panel;
+
+  /// Fractions of the excess width and height that crop off the left and top.
+  final double focusX, focusY;
 }
 
 const _snow = Field(Effect.flurry, 32, 0, 0, 100, 100);

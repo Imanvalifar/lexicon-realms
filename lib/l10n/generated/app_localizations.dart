@@ -5392,6 +5392,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session expired. Sign in again to continue.'**
   String get parentalGateSessionExpired;
+
+  /// No description provided for @homeBackdrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Home scenery'**
+  String get homeBackdrops;
+
+  /// No description provided for @homeFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my journey'**
+  String get homeFollow;
+
+  /// No description provided for @homeTerrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightkeeper’s Terrace'**
+  String get homeTerrace;
+
+  /// No description provided for @homeSaffron.
+  ///
+  /// In en, this message translates to:
+  /// **'Saffron Court'**
+  String get homeSaffron;
+
+  /// No description provided for @homeSkydock.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Atlas'**
+  String get homeSkydock;
+
+  /// No description provided for @homeButtonberry.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttonberry Garden'**
+  String get homeButtonberry;
+
+  /// No description provided for @homeFirefly.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly Picnic'**
+  String get homeFirefly;
+
+  /// No description provided for @homeSnowbell.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowbell Station'**
+  String get homeSnowbell;
+
+  /// No description provided for @homeTalkHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your hero to talk'**
+  String get homeTalkHero;
+
+  /// No description provided for @homeTalkBuddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your buddy to talk'**
+  String get homeTalkBuddy;
+
+  /// No description provided for @homeWordsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words to review'**
+  String homeWordsDue(int count);
+
+  /// No description provided for @homeUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade · {coins}'**
+  String homeUpgrade(int coins);
+
+  /// No description provided for @homeLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up! I feel stronger already!'**
+  String get homeLevelUp;
+
+  /// No description provided for @openPlayBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Play Box'**
+  String get openPlayBox;
+
+  /// No description provided for @openArmory.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize Hero'**
+  String get openArmory;
 }
 
 class _AppLocalizationsDelegate

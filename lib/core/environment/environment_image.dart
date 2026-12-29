@@ -36,7 +36,7 @@ class EnvironmentImage extends StatelessWidget {
           ? (View.of(context).devicePixelRatio > 1.5 ? 352 : 176)
           : null,
     ),
-    gaplessPlayback: true,
+    key: ValueKey(art.key),
     excludeFromSemantics: true,
     fit: BoxFit.cover,
     filterQuality: FilterQuality.low,

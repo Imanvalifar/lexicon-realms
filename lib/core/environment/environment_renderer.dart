@@ -9,12 +9,19 @@ import 'motion_mesh.dart';
 /// The surrounding Image widgets own their decoded image handles. This
 /// renderer owns only the shader instance and its bindings, never the cache.
 class EnvironmentRenderer {
-  EnvironmentRenderer(this.art, this.image, {this.clearing, this.opacity = 1});
+  EnvironmentRenderer(
+    this.art,
+    this.image, {
+    this.clearing,
+    this.opacity = 1,
+    this.focusX = .5,
+    this.focusY = .5,
+  });
 
   final EnvironmentArt art;
   final Image image;
   final Image? clearing;
-  final double opacity;
+  final double opacity, focusX, focusY;
   final _paint = Paint()..filterQuality = FilterQuality.low;
   FragmentShader? _shader;
   MotionMesh? _mesh;
@@ -111,8 +118,8 @@ class EnvironmentRenderer {
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     canvas.translate(
-      (size.width - width * scale) / 2,
-      (size.height - height * scale) / 2,
+      (size.width - width * scale) * focusX,
+      (size.height - height * scale) * focusY,
     );
     canvas.scale(scale);
     final rect = Rect.fromLTWH(0, 0, width, height);
@@ -158,7 +165,9 @@ class EnvironmentRenderer {
       );
       canvas.clipRect(rect);
       canvas.translate(
-        PanelSpace.bankX(rotor.x / PanelSpace.width, width),
+        art.ground == null
+            ? rotor.x
+            : PanelSpace.bankX(rotor.x / PanelSpace.width, width),
         rotor.y,
       );
       canvas.drawImageRect(sheet, plate, destination, _layerPaint);

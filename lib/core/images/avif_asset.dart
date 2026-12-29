@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
+import '../environment/environment_art.dart';
 import 'avif_native.dart' if (dart.library.js_interop) 'avif_web.dart' as codec;
 
 /// Still artwork only. Identical asset and width keys share Flutter's cache,
@@ -12,6 +13,11 @@ import 'avif_native.dart' if (dart.library.js_interop) 'avif_web.dart' as codec;
 @immutable
 class AvifAsset extends ImageProvider<AvifAsset> {
   const AvifAsset(this.path, {this.thumbnailWidth});
+
+  static final _decodedBytes = {
+    for (final art in environments.values)
+      art.source: art.width * art.height * 4,
+  };
 
   final String path;
   final int? thumbnailWidth;
@@ -29,11 +35,9 @@ class AvifAsset extends ImageProvider<AvifAsset> {
   ) {
     super.resolveStreamForKey(configuration, stream, key, handleError);
     if (key.thumbnailWidth == null) {
-      // A clearing is 1024², a source at most 492×1024.
-      SceneryCache.touch(
-        key,
-        key.path.startsWith('assets/environment/') ? 4 << 20 : 2 << 20,
-      );
+      // Home sources are larger than the map paintings. Budget full
+      // resolution RGBA from the same dimensions used by the renderer.
+      SceneryCache.touch(key, _decodedBytes[key.path] ?? (4 << 20));
     }
   }
 

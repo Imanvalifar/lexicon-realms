@@ -74,3 +74,11 @@ There are 132 unique map paintings across 44 routes. The original 48 paintings e
 The new ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. A low-error cut across the 160-pixel overlap keeps the banks opaque, with a softer transition over unobstructed ground. The original Wildpaw hedgehog retains its independent foreground clip. The wide version reveals a non-tiling clearing sampled from the route's own terrain. Its additional water carries the local current through the opening. Mask regions exclude the joins and protect faces, buildings and props.
 
 The Flutter map budget check retains the original average bytes per asset. Only three panels and, on wide screens, the active clearing are needed at once. No source sheets ship in the app.
+
+## Home gallery
+
+The six original Home settings each have two separately composed ImageGen paintings. The portrait camera uses 1024 × 1536 pixels and the landscape camera uses 1536 × 1024. The 12 AVIFs occupy 2,012,520 bytes together. The still image, mask, articulated layers and atmospheric fields all use one cover transform with the same focal point. The Buttonberry mill uses separately registered pivots and clean plates for its two viewpoints. Only the compiled layer textures ship with the game.
+
+Each world offers three of these settings, its 22 island views and one option that follows the current journey. The two selections persist independently. Existing saves start on the terrace or at Buttonberry. A picker tile uses a small still thumbnail. Only the selected background runs a live scene. The foreground character and the controls stay outside the backdrop painter.
+
+See [SanctuaryArt](../lib/core/environment/sanctuary_art.dart), the [profiles](../lib/core/environment/sanctuary_profiles.dart) and the [Home interaction test](../test/widget/responsive_sanctuary_test.dart). The test checks the bounds and hit targets of the active character and actions at 12 viewport sizes, including 844 × 390, in English and Persian.

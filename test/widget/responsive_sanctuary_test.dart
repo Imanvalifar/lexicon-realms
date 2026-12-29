@@ -3,15 +3,38 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/journey/backdrop_picker.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/customize_hero_button.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_bonus_rack.dart';
+import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_sanctuary_scene.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/themed_bottom_nav_bar.dart';
+import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test(
+    'legacy saves, independent Home settings and unknown IDs round-trip',
+    () {
+      final defaults = AppSettings.fromJson({});
+      expect(defaults.backdropFor(WorldMode.adult), 'terrace');
+      expect(defaults.backdropFor(WorldMode.children), 'buttonberry');
+      final custom = defaults.copyWith(
+        adultBackdrop: SanctuaryArt.followJourney,
+        childBackdrop: 'future',
+      );
+      final back = AppSettings.fromJson(custom.toJson());
+      expect(back, custom);
+      expect(
+        back.copyWith(childBackdrop: 'firefly').adultBackdrop,
+        SanctuaryArt.followJourney,
+      );
+    },
+  );
   for (final (mode, language) in [('adult', 'en'), ('children', 'fa')]) {
     testWidgets('Home keeps the whole hero and actions in reach in $language', (
       tester,
@@ -34,10 +57,12 @@ void main() {
         'player_profile_v1': jsonEncode({'coins': 2000}),
       });
       await sl.reset();
-      await initServiceLocator(databaseOverride: AppDatabase.memory());
+      final database = AppDatabase.memory();
+      await initServiceLocator(databaseOverride: database);
       addTearDown(() async {
         await tester.pumpWidget(const SizedBox.shrink());
         await sl.reset();
+        await database.close();
       });
       await tester.runAsync(() async {
         await tester.pumpWidget(const LexiconRealmsApp());
@@ -96,6 +121,23 @@ void main() {
         }
         expect(tester.getRect(hero).overlaps(tester.getRect(cta)), isFalse);
       }
+      tester.view.physicalSize = const Size(844, 390);
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.landscape_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(BackdropPicker), findsOneWidget);
+      final next = mode == 'adult' ? 'saffron' : 'firefly';
+      await tester.tap(find.byKey(ValueKey('backdrop_$next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        tester
+            .widget<HeroSanctuaryScene>(find.byType(HeroSanctuaryScene))
+            .backdrop,
+        next,
+      );
+      expect(tester.takeException(), isNull);
     });
   }
 }

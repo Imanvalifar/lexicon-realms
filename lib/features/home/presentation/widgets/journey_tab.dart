@@ -22,6 +22,7 @@ import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'journey/backdrop_picker.dart';
 import 'journey/hero_bonus_rack.dart';
 import 'journey/hero_sanctuary_scene.dart';
 import 'journey/responsive_sanctuary.dart';
@@ -178,6 +179,9 @@ class _JourneyTabState extends State<JourneyTab> {
   @override
   Widget build(BuildContext context) {
     final palette = context.worldPalette;
+    final backdrop = context.select(
+      (SettingsCubit cubit) => cubit.state.backdropFor(palette.mode),
+    );
     final profile = context.watch<ProgressionBloc>().state.profile;
     final dueCount = context.watch<SrsCubit>().state.dueCount;
     final bundle = context.watch<CurriculumCubit>().state.bundle;
@@ -211,6 +215,7 @@ class _JourneyTabState extends State<JourneyTab> {
       children: [
         Positioned.fill(
           child: HeroSanctuaryScene(
+            backdrop: backdrop,
             mapId: recommended?.mapId,
             accentColor: palette.primary,
             secondaryColor: palette.accent,
@@ -327,7 +332,7 @@ class _JourneyTabState extends State<JourneyTab> {
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '$dueCount words to review',
+                                    context.l10n.homeWordsDue(dueCount),
                                     style: TextStyle(
                                       fontFamily: 'Nunito',
                                       fontSize: 12,
@@ -361,8 +366,8 @@ class _JourneyTabState extends State<JourneyTab> {
                               const SizedBox(width: 5),
                               Text(
                                 palette.mode.isChildren
-                                    ? 'Tap your buddy to talk'
-                                    : 'Tap your hero to talk',
+                                    ? context.l10n.homeTalkBuddy
+                                    : context.l10n.homeTalkHero,
                                 style: TextStyle(
                                   fontFamily: 'Nunito',
                                   fontSize: 11.5,
@@ -377,6 +382,29 @@ class _JourneyTabState extends State<JourneyTab> {
               ),
             ),
             controls: SanctuaryControls(
+              onBackdrop: () async {
+                final selection = await showModalBottomSheet<String>(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  constraints: const BoxConstraints(maxWidth: 940),
+                  builder: (_) => FractionallySizedBox(
+                    heightFactor: .84,
+                    child: BackdropPicker(
+                      selected: backdrop,
+                      world: palette.mode,
+                      maps: bundle?.maps ?? const [],
+                      recommended: recommended?.mapId,
+                    ),
+                  ),
+                );
+                if (selection != null && context.mounted) {
+                  await context.read<SettingsCubit>().setBackdrop(
+                    palette.mode,
+                    selection,
+                  );
+                }
+              },
               name: profile.name,
               title: spec.title,
               upgradeCost: upgradeCost,
@@ -391,10 +419,7 @@ class _JourneyTabState extends State<JourneyTab> {
                       context.read<ProgressionBloc>().add(
                         CompanionUpgraded(spec.id),
                       );
-                      _showSpeech(
-                        'Level up! I feel stronger already!',
-                        speakAloud: false,
-                      );
+                      _showSpeech(context.l10n.homeLevelUp, speakAloud: false);
                       if (sl.isRegistered<AudioService>()) {
                         sl<AudioService>().playSfx(SoundEffect.levelUp);
                       }

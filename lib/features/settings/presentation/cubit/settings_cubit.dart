@@ -10,6 +10,7 @@ import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_la
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/environment/environment_quality.dart';
+import '../../../../core/environment/sanctuary_art.dart';
 import '../../../../core/services/audio_service.dart';
 import '../../../../core/services/speech_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -22,6 +23,8 @@ class AppSettings extends Equatable {
     required this.persianHintsEnabled,
     this.localeCode = 'en',
     this.worldMode = WorldMode.adult,
+    this.adultBackdrop,
+    this.childBackdrop,
     this.environmentQuality = EnvironmentQuality.automatic,
     this.darkMode = true,
     this.hasSelectedWorld = false,
@@ -62,6 +65,13 @@ class AppSettings extends Equatable {
   final WorldMode worldMode;
   final EnvironmentQuality environmentQuality;
 
+  /// A saved location can be a sanctuary, a campaign island ID or the
+  /// adaptive journey option. Unknown IDs survive upgrades and sync.
+  final String? adultBackdrop, childBackdrop;
+  String backdropFor(WorldMode world) =>
+      (world.isChildren ? childBackdrop : adultBackdrop) ??
+      SanctuaryArt.initial(world).id;
+
   /// Independent of [worldMode]: both worlds support dark and light themes.
   final bool darkMode;
   final bool hasSelectedWorld;
@@ -93,6 +103,8 @@ class AppSettings extends Equatable {
     String? localeCode,
     WorldMode? worldMode,
     EnvironmentQuality? environmentQuality,
+    String? adultBackdrop,
+    String? childBackdrop,
     bool? darkMode,
     bool? hasSelectedWorld,
     bool? hasCompletedPlacement,
@@ -109,6 +121,8 @@ class AppSettings extends Equatable {
       persianHintsEnabled: persianHintsEnabled ?? this.persianHintsEnabled,
       localeCode: localeCode ?? this.localeCode,
       worldMode: worldMode ?? this.worldMode,
+      adultBackdrop: adultBackdrop ?? this.adultBackdrop,
+      childBackdrop: childBackdrop ?? this.childBackdrop,
       environmentQuality: environmentQuality ?? this.environmentQuality,
       darkMode: darkMode ?? this.darkMode,
       hasSelectedWorld: hasSelectedWorld ?? this.hasSelectedWorld,
@@ -131,6 +145,8 @@ class AppSettings extends Equatable {
     'localeCode': localeCode,
     'worldMode': worldMode.name,
     'environmentQuality': environmentQuality.name,
+    'adultBackdrop': ?adultBackdrop,
+    'childBackdrop': ?childBackdrop,
     'darkMode': darkMode,
     'hasSelectedWorld': hasSelectedWorld,
     'hasCompletedPlacement': hasCompletedPlacement,
@@ -154,6 +170,12 @@ class AppSettings extends Equatable {
       persianHintsEnabled: json['persianHintsEnabled'] as bool? ?? true,
       localeCode: storedLocale == 'fa' ? 'fa' : 'en',
       worldMode: worldMode,
+      adultBackdrop: json['adultBackdrop'] is String
+          ? json['adultBackdrop'] as String
+          : null,
+      childBackdrop: json['childBackdrop'] is String
+          ? json['childBackdrop'] as String
+          : null,
       environmentQuality: EnvironmentQuality.values.firstWhere(
         (quality) => quality.name == json['environmentQuality'],
         orElse: () => EnvironmentQuality.automatic,
@@ -169,7 +191,9 @@ class AppSettings extends Equatable {
       hasCompletedOnboarding:
           json['hasCompletedOnboarding'] as bool? ??
           (hasSelectedWorld || hasCompletedPlacement),
-      onboardingStep: OnboardingStage.normalizeSavedStep(json['onboardingStep'] as num?),
+      onboardingStep: OnboardingStage.normalizeSavedStep(
+        json['onboardingStep'] as num?,
+      ),
       nativeLanguageCode: json['nativeLanguageCode'] as String?,
       learningLanguageCode: json['learningLanguageCode'] as String?,
     );
@@ -184,6 +208,8 @@ class AppSettings extends Equatable {
     localeCode,
     worldMode,
     environmentQuality,
+    adultBackdrop,
+    childBackdrop,
     darkMode,
     hasSelectedWorld,
     hasCompletedPlacement,
@@ -282,6 +308,16 @@ class SettingsCubit extends Cubit<AppSettings> {
   Future<void> selectWorld(WorldMode mode) async {
     final next = state.copyWith(worldMode: mode, hasSelectedWorld: true);
     emit(next);
+    await _persist();
+  }
+
+  Future<void> setBackdrop(WorldMode world, String id) async {
+    if (state.backdropFor(world) == id) return;
+    emit(
+      world.isChildren
+          ? state.copyWith(childBackdrop: id)
+          : state.copyWith(adultBackdrop: id),
+    );
     await _persist();
   }
 
