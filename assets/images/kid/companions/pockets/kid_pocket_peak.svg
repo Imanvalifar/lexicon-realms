@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Warm Mug</title>
+<defs><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7abfcc"/><stop offset="0.5" stop-color="#2c9fc5"/><stop offset="1" stop-color="#2e6787"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#eafdf2"/><stop offset="0.5" stop-color="#bdfaef"/><stop offset="1" stop-color="#75949d"/></linearGradient></defs>
+<g transform="translate(75 281) scale(1.04 1.04)">
+<ellipse cx="30" cy="5" rx="23" ry="23" fill="none" stroke="#5d3850" stroke-width="16"/>
+<ellipse cx="30" cy="5" rx="23" ry="23" fill="none" stroke="#fff5d9" stroke-width="8"/>
+<rect x="-40" y="-30" width="72" height="72" rx="15" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="-5" cy="-30" rx="35" ry="10" fill="url(#leather)" stroke="#fff5d9" stroke-width="4"/>
+<path d="M-4 -14 L2.09 -3.55 L14.19 -3.5 L8.18 7 L14.19 17.5 L2.09 17.55 L-4 28 L-10.09 17.55 L-22.19 17.5 L-16.18 7 L-22.19 -3.5 L-10.09 -3.55Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Twin Sails</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d07a79"/><stop offset="0.5" stop-color="#b53241"/><stop offset="1" stop-color="#7a2a3d"/></linearGradient></defs>
+<path d="M109 145 Q12 153 25 289 L100 264 L71 319 L127 299Z" fill="url(#porcelain)" stroke="#302039" stroke-width="5"/>
+<path d="M100 163 Q57 168 39 241 L82 177Z" fill="url(#trim)"/>
+<path d="M27 274 L89 253" fill="none" stroke="#9a4a29" stroke-width="4"/>
+<g transform="translate(104 225) rotate(9)">
+<rect x="-4" y="-117" width="9" height="247" rx="3" fill="url(#wood)" stroke="#302039" stroke-width="3"/>
+</g>
+<path d="M117 114 L33 111 L51 128 L25 148 L113 142Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M109 145 Q12 153 25 289 L100 264 L71 319 L127 299Z" fill="url(#porcelain)" stroke="#302039" stroke-width="5"/>
+<path d="M100 163 Q57 168 39 241 L82 177Z" fill="url(#trim)"/>
+<path d="M27 274 L89 253" fill="none" stroke="#9a4a29" stroke-width="4"/>
+<g transform="translate(104 225) rotate(9)">
+<rect x="-4" y="-117" width="9" height="247" rx="3" fill="url(#wood)" stroke="#302039" stroke-width="3"/>
+</g>
+<path d="M117 114 L33 111 L51 128 L25 148 L113 142Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+</g>
+</svg>

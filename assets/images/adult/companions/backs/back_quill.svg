@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Parchment Cape</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff3ce"/><stop offset="0.5" stop-color="#ffdb7e"/><stop offset="1" stop-color="#988461"/></linearGradient></defs>
+<path d="M131 196 Q44 120 24 209 L32 326 Q26 392 118 364 L151 313Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<rect x="20" y="161" width="94" height="31" rx="14" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="35" cy="178" rx="14" ry="14" fill="url(#porcelain)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="35" cy="178" rx="7" ry="7" fill="url(#leather)" stroke="#302039" stroke-width="3"/>
+<path d="M45 206 L73 201 M48 220 L89 211 M44 322 L104 313 M46 336 L74 330" fill="none" stroke="#9a4a29" stroke-width="4"/>
+<ellipse cx="66" cy="349" rx="15" ry="15" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="66" cy="349" rx="10.35" ry="10.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="63.3" cy="345.25" rx="3.9" ry="2.25" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M131 196 Q44 120 24 209 L32 326 Q26 392 118 364 L151 313Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<rect x="20" y="161" width="94" height="31" rx="14" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="35" cy="178" rx="14" ry="14" fill="url(#porcelain)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="35" cy="178" rx="7" ry="7" fill="url(#leather)" stroke="#302039" stroke-width="3"/>
+<path d="M45 206 L73 201 M48 220 L89 211 M44 322 L104 313 M46 336 L74 330" fill="none" stroke="#9a4a29" stroke-width="4"/>
+<ellipse cx="66" cy="349" rx="15" ry="15" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="66" cy="349" rx="10.35" ry="10.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="63.3" cy="345.25" rx="3.9" ry="2.25" fill="#fffff3"/>
+</g>
+</svg>

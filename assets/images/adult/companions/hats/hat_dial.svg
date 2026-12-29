@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Brass Top Hat</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a17f73"/><stop offset="0.5" stop-color="#77463a"/><stop offset="1" stop-color="#513239"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b772"/><stop offset="0.5" stop-color="#d89335"/><stop offset="1" stop-color="#8e6037"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ccf5f1"/><stop offset="0.5" stop-color="#61e0ee"/><stop offset="1" stop-color="#44869c"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#663d3a"/><stop offset="1" stop-color="#382a3f"/></linearGradient></defs>
+<rect x="112" y="12" width="136" height="76" rx="10" fill="url(#lining)" stroke="#302039" stroke-width="4"/>
+<rect x="109" y="13" width="142" height="18" rx="6" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M81 62 Q188 83 280 61 L266 91 Q177 80 94 94Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(210 54) scale(0.78 0.78)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="rotate(40)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(80)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(120)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(160)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(200)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(240)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(280)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(320)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<ellipse cx="0" cy="0" rx="30" ry="30" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+<g transform="rotate(72)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(144)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(216)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(288)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.62" cy="-2.25" rx="2.34" ry="1.35" fill="#fffff3"/>
+</g>
+<g transform="translate(146 53) scale(0.47 0.47)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="rotate(40)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(80)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(120)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(160)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(200)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(240)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(280)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="rotate(320)">
+<rect x="-5" y="-40" width="10" height="15" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<ellipse cx="0" cy="0" rx="30" ry="30" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+<g transform="rotate(72)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(144)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(216)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<g transform="rotate(288)">
+<path d="M0 -20 L0 -6" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+</g>
+<ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.62" cy="-2.25" rx="2.34" ry="1.35" fill="#fffff3"/>
+</g>
+</svg>

@@ -3112,4 +3112,364 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackNest => 'Quilt Cape';
+
+  @override
+  String get lookBrocade => 'Peacock Tailor';
+
+  @override
+  String get lookWeaponBrocade => 'Golden Needle';
+
+  @override
+  String get lookOutfitBrocade => 'Brocade Frock';
+
+  @override
+  String get lookHatBrocade => 'Plumed Cap';
+
+  @override
+  String get lookOffhandBrocade => 'Silk Spool';
+
+  @override
+  String get lookBackBrocade => 'Peacock Train';
+
+  @override
+  String get lookCopper => 'Coppersmith';
+
+  @override
+  String get lookWeaponCopper => 'Kettle Mallet';
+
+  @override
+  String get lookOutfitCopper => 'Copper Apron';
+
+  @override
+  String get lookHatCopper => 'Furnace Goggles';
+
+  @override
+  String get lookOffhandCopper => 'Coal Scuttle';
+
+  @override
+  String get lookBackCopper => 'Chimney Pack';
+
+  @override
+  String get lookSkipper => 'Channel Captain';
+
+  @override
+  String get lookWeaponSkipper => 'Wave Cutlass';
+
+  @override
+  String get lookOutfitSkipper => 'Captain’s Coat';
+
+  @override
+  String get lookHatSkipper => 'Three-corner Hat';
+
+  @override
+  String get lookOffhandSkipper => 'Sea Compass';
+
+  @override
+  String get lookBackSkipper => 'Twin Sails';
+
+  @override
+  String get lookDial => 'Hour Keeper';
+
+  @override
+  String get lookWeaponDial => 'Key of Hours';
+
+  @override
+  String get lookOutfitDial => 'Clockwork Suit';
+
+  @override
+  String get lookHatDial => 'Brass Top Hat';
+
+  @override
+  String get lookOffhandDial => 'Pocket Watch';
+
+  @override
+  String get lookBackDial => 'Pendulum Wings';
+
+  @override
+  String get lookSage => 'Wild Herb Doctor';
+
+  @override
+  String get lookWeaponSage => 'Viper Staff';
+
+  @override
+  String get lookOutfitSage => 'Sage Smock';
+
+  @override
+  String get lookHatSage => 'Lavender Hood';
+
+  @override
+  String get lookOffhandSage => 'Herb Satchel';
+
+  @override
+  String get lookBackSage => 'Foxglove Sprigs';
+
+  @override
+  String get lookRiveter => 'Dock Engineer';
+
+  @override
+  String get lookWeaponRiveter => 'Rivet Wrench';
+
+  @override
+  String get lookOutfitRiveter => 'Shipyard Harness';
+
+  @override
+  String get lookHatRiveter => 'Copper Hard Hat';
+
+  @override
+  String get lookOffhandRiveter => 'Iron Tool Case';
+
+  @override
+  String get lookBackRiveter => 'Twin Cranes';
+
+  @override
+  String get lookQuill => 'Royal Scribe';
+
+  @override
+  String get lookWeaponQuill => 'Swan Quill';
+
+  @override
+  String get lookOutfitQuill => 'Academy Gown';
+
+  @override
+  String get lookHatQuill => 'Scholar’s Cap';
+
+  @override
+  String get lookOffhandQuill => 'Inkbound Codex';
+
+  @override
+  String get lookBackQuill => 'Parchment Cape';
+
+  @override
+  String get lookBalance => 'Lapis Merchant';
+
+  @override
+  String get lookWeaponBalance => 'Guild Scales';
+
+  @override
+  String get lookOutfitBalance => 'Lapis Kaftan';
+
+  @override
+  String get lookHatBalance => 'Bazaar Headdress';
+
+  @override
+  String get lookOffhandBalance => 'Guild Seal';
+
+  @override
+  String get lookBackBalance => 'Floating Ingots';
+
+  @override
+  String get lookHarp => 'Song Envoy';
+
+  @override
+  String get lookWeaponHarp => 'Chorus Chimes';
+
+  @override
+  String get lookOutfitHarp => 'Troubadour Vest';
+
+  @override
+  String get lookHatHarp => 'Velvet Beret';
+
+  @override
+  String get lookOffhandHarp => 'Rose Lyre';
+
+  @override
+  String get lookBackHarp => 'Staff Ribbons';
+
+  @override
+  String get lookFalcon => 'Summit Falcon';
+
+  @override
+  String get lookWeaponFalcon => 'Climbing Axe';
+
+  @override
+  String get lookOutfitFalcon => 'Guide Jacket';
+
+  @override
+  String get lookHatFalcon => 'Falcon Helm';
+
+  @override
+  String get lookOffhandFalcon => 'Rescue Rope';
+
+  @override
+  String get lookBackFalcon => 'Ridge Glider';
+
+  @override
+  String get lookCotton => 'Woolly Stitcher';
+
+  @override
+  String get lookKidToyCotton => 'Yarn Ball';
+
+  @override
+  String get lookKidOutfitCotton => 'Patch Pocket Vest';
+
+  @override
+  String get lookKidHatCotton => 'Thimble Cap';
+
+  @override
+  String get lookKidPocketCotton => 'Button Cushion';
+
+  @override
+  String get lookKidBackCotton => 'Button Butterfly';
+
+  @override
+  String get lookTeapot => 'Tea Party';
+
+  @override
+  String get lookKidToyTeapot => 'Sugar Spoon';
+
+  @override
+  String get lookKidOutfitTeapot => 'Porcelain Dress';
+
+  @override
+  String get lookKidHatTeapot => 'Kettle Hat';
+
+  @override
+  String get lookKidPocketTeapot => 'Rose Teacup';
+
+  @override
+  String get lookKidBackTeapot => 'Biscuit Wreath';
+
+  @override
+  String get lookPost => 'Sky Post';
+
+  @override
+  String get lookKidToyPost => 'Letter Plane';
+
+  @override
+  String get lookKidOutfitPost => 'Postie Jacket';
+
+  @override
+  String get lookKidHatPost => 'Pilot Cap';
+
+  @override
+  String get lookKidPocketPost => 'Love Letter';
+
+  @override
+  String get lookKidBackPost => 'Parcel Wings';
+
+  @override
+  String get lookSandcastle => 'Beach Builder';
+
+  @override
+  String get lookKidToySandcastle => 'Crabby Friend';
+
+  @override
+  String get lookKidOutfitSandcastle => 'Seashell Romper';
+
+  @override
+  String get lookKidHatSandcastle => 'Sand Fort Hat';
+
+  @override
+  String get lookKidPocketSandcastle => 'Star Bucket';
+
+  @override
+  String get lookKidBackSandcastle => 'Foamy Waves';
+
+  @override
+  String get lookLime => 'Mint Lemonade';
+
+  @override
+  String get lookKidToyLime => 'Lime Ice Pop';
+
+  @override
+  String get lookKidOutfitLime => 'Citrus Shirt';
+
+  @override
+  String get lookKidHatLime => 'Lemon Slice Hat';
+
+  @override
+  String get lookKidPocketLime => 'Mint Cooler';
+
+  @override
+  String get lookKidBackLime => 'Spearmint Leaves';
+
+  @override
+  String get lookTug => 'Toy Shipwright';
+
+  @override
+  String get lookKidToyTug => 'Little Tugboat';
+
+  @override
+  String get lookKidOutfitTug => 'Deck Bib';
+
+  @override
+  String get lookKidHatTug => 'Boat Cap';
+
+  @override
+  String get lookKidPocketTug => 'Repair Kit';
+
+  @override
+  String get lookKidBackTug => 'Anchor Flags';
+
+  @override
+  String get lookFable => 'Fable Friend';
+
+  @override
+  String get lookKidToyFable => 'Dragon Puppet';
+
+  @override
+  String get lookKidOutfitFable => 'Storytime Robe';
+
+  @override
+  String get lookKidHatFable => 'Paper Crown';
+
+  @override
+  String get lookKidPocketFable => 'Tiny Tales';
+
+  @override
+  String get lookKidBackFable => 'Book Wings';
+
+  @override
+  String get lookPiggy => 'Penny Saver';
+
+  @override
+  String get lookKidToyPiggy => 'Lucky Coin';
+
+  @override
+  String get lookKidOutfitPiggy => 'Pocket Jacket';
+
+  @override
+  String get lookKidHatPiggy => 'Piglet Cap';
+
+  @override
+  String get lookKidPocketPiggy => 'Piggy Bank';
+
+  @override
+  String get lookKidBackPiggy => 'Purse Bows';
+
+  @override
+  String get lookChime => 'Parade Leader';
+
+  @override
+  String get lookKidToyChime => 'Party Horn';
+
+  @override
+  String get lookKidOutfitChime => 'Band Uniform';
+
+  @override
+  String get lookKidHatChime => 'Marching Hat';
+
+  @override
+  String get lookKidPocketChime => 'Tambourine';
+
+  @override
+  String get lookKidBackChime => 'Musical Streamers';
+
+  @override
+  String get lookPeak => 'Little Skier';
+
+  @override
+  String get lookKidToyPeak => 'Snow Poles';
+
+  @override
+  String get lookKidOutfitPeak => 'Ski Parka';
+
+  @override
+  String get lookKidHatPeak => 'Pompom Goggles';
+
+  @override
+  String get lookKidPocketPeak => 'Warm Mug';
+
+  @override
+  String get lookKidBackPeak => 'Crossed Skis';
 }

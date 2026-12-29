@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rescue Rope</title>
+<defs><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#768ca9"/><stop offset="0.5" stop-color="#395988"/><stop offset="1" stop-color="#343b5e"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374b75"/><stop offset="1" stop-color="#292e51"/></linearGradient></defs>
+<ellipse cx="86" cy="271" rx="45" ry="55" fill="none" stroke="#302039" stroke-width="15"/>
+<ellipse cx="86" cy="271" rx="45" ry="55" fill="none" stroke="#ffd86e" stroke-width="9"/>
+<ellipse cx="92" cy="271" rx="43" ry="55" fill="none" stroke="#302039" stroke-width="15"/>
+<ellipse cx="92" cy="271" rx="43" ry="55" fill="none" stroke="#e16d30" stroke-width="9"/>
+<ellipse cx="98" cy="271" rx="41" ry="55" fill="none" stroke="#302039" stroke-width="15"/>
+<ellipse cx="98" cy="271" rx="41" ry="55" fill="none" stroke="#ffd86e" stroke-width="9"/>
+<ellipse cx="104" cy="271" rx="39" ry="55" fill="none" stroke="#302039" stroke-width="15"/>
+<ellipse cx="104" cy="271" rx="39" ry="55" fill="none" stroke="#e16d30" stroke-width="9"/>
+<g transform="translate(55 310) rotate(30) scale(1.14 1.14)">
+<rect x="-14" y="-24" width="28" height="57" rx="11" fill="url(#silver)" stroke="#302039" stroke-width="3"/>
+<rect x="-7" y="-15" width="14" height="35" rx="6" fill="url(#lining)" stroke="#302039" stroke-width="3"/>
+</g>
+<rect x="58" y="215" width="47" height="26" rx="7" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+</svg>

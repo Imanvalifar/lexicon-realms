@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Book Wings</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8cce"/><stop offset="0.5" stop-color="#7259be"/><stop offset="1" stop-color="#4f3b78"/></linearGradient></defs>
+<path d="M179 317 Q91 280 24 347 V177 Q80 155 184 226Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M164 277 L35 314 L36 160 Q84 157 163 219Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M149 252 L56 284 L57 145 Q115 164 139 230Z" fill="#fff5d9" stroke="#5d3850" stroke-width="3"/>
+<path d="M47 195 V267 M68 179 V266 M46 327 L87 313" fill="none" stroke="#43b9ab" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M179 317 Q91 280 24 347 V177 Q80 155 184 226Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M164 277 L35 314 L36 160 Q84 157 163 219Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M149 252 L56 284 L57 145 Q115 164 139 230Z" fill="#fff5d9" stroke="#5d3850" stroke-width="3"/>
+<path d="M47 195 V267 M68 179 V266 M46 327 L87 313" fill="none" stroke="#43b9ab" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pilot Cap</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f29a83"/><stop offset="0.5" stop-color="#ea6451"/><stop offset="1" stop-color="#984646"/></linearGradient></defs>
+<path d="M100 79 Q99 34 145 30 Q207 7 244 45 Q263 60 260 84Z" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<path d="M113 65 Q120 39 166 37" fill="none" stroke="#fff5d9" stroke-width="4" opacity="0.8"/>
+<path d="M211 30 Q229 53 218 72 L252 80 Q254 48 211 30Z" fill="#302039" opacity="0.23"/>
+<g transform="translate(145 61) rotate(7)">
+<ellipse cx="0" cy="0" rx="29" ry="21" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="0" cy="0" rx="21" ry="15" fill="url(#silver)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-13 3 L0 -10" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(145 61) rotate(7)">
+<ellipse cx="0" cy="0" rx="29" ry="21" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="0" cy="0" rx="21" ry="15" fill="url(#silver)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-13 3 L0 -10" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(125 65) rotate(-54) scale(1.4 1.4)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(125 65) rotate(-54) scale(1.4 1.4)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+</g>
+<rect x="166" y="59" width="26" height="8" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</svg>

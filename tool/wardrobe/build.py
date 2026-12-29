@@ -8,12 +8,14 @@ from xml.etree import ElementTree
 
 import designs
 import glen
+import guilds
+import playroom
 import meadow
 from ink import artwork
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURE = ROOT / "lib/features/companions"
-MODULES = [glen, meadow]
+MODULES = [glen, meadow, guilds, playroom]
 SLOTS = [
     ("tool", "weaponOrToy", "weapon", "toy"),
     ("coat", "outfit", "outfit", "outfit"),

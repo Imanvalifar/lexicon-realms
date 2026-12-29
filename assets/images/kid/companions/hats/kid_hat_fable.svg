@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Paper Crown</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8cce"/><stop offset="0.5" stop-color="#7259be"/><stop offset="1" stop-color="#4f3b78"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89cfbc"/><stop offset="0.5" stop-color="#43b9ab"/><stop offset="1" stop-color="#3b7679"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fde2bb"/><stop offset="0.5" stop-color="#f8a544"/><stop offset="1" stop-color="#946742"/></linearGradient></defs>
+<path d="M96 29 L149 53 L180 10 L211 53 L264 29 L244 86 L117 86Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M108 44 L149 67 L180 26 L210 68 L250 44" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<rect x="106" y="69" width="148" height="20" rx="4" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M180 46 L187.11 58.21 L200.92 61.2 L191.51 71.74 L192.93 85.8 L180 80.1 L167.07 85.8 L168.49 71.74 L159.08 61.2 L172.89 58.21Z" fill="url(#trim)" stroke="#302039" stroke-width="2"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Sugar Spoon</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecbec4"/><stop offset="0.5" stop-color="#e19eb7"/><stop offset="1" stop-color="#936780"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset="0.5" stop-color="#ffd66f"/><stop offset="1" stop-color="#988159"/></linearGradient></defs>
+<g transform="translate(288 275) rotate(16)">
+<rect x="-8" y="-22" width="16" height="76" rx="7" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-10" y="37" width="20" height="11" rx="5" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-3 0 L-3 29" fill="none" stroke="#fff5d9" stroke-width="2.8"/>
+</g>
+<g transform="translate(299 247) rotate(17)">
+<ellipse cx="0" cy="0" rx="27" ry="35" fill="url(#silver)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="1" cy="1" rx="20" ry="27" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-12 -4 L0 -13 L12 -5 V8 L0 16 L-12 7Z" fill="#fff5d9" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="translate(288 286) scale(0.79 0.79)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#trim)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</svg>

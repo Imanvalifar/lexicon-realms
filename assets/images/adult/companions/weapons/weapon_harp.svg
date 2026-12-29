@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Chorus Chimes</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f69e94"/><stop offset="0.5" stop-color="#f06b6b"/><stop offset="1" stop-color="#9c4a55"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fdf9cb"/><stop offset="0.5" stop-color="#faec75"/><stop offset="1" stop-color="#958d5c"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(14)">
+<rect x="-6" y="-197" width="12" height="273" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-2 -192 L-2 -34" fill="none" stroke="#fff5d9" stroke-width="2" opacity="0.67"/>
+<rect x="-9" y="-33" width="18" height="60" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-8 -23 L8 -31 M-8 -13 L9 -21 M-8 18 L7 11 M-6 26 L9 20" fill="none" stroke="#ffd86e" stroke-width="2"/>
+<rect x="-11" y="22" width="22" height="8" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="76" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="76" rx="6.9" ry="6.9" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.8" cy="73.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+<rect x="-41" y="-192" width="82" height="12" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="-196" rx="13" ry="13" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="-196" rx="8.97" ry="8.97" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-2.34" cy="-199.25" rx="3.38" ry="1.95" fill="#fffff3"/>
+<path d="M-27 -185 V-146 M28 -185 V-128" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(-27 -139) scale(0.62 0.62)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+<g transform="translate(28 -119) scale(0.53 0.53)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+</g>
+</svg>

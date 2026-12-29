@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Yarn Ball</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7a7d2"/><stop offset="0.5" stop-color="#8d79ce"/><stop offset="1" stop-color="#64528c"/></linearGradient></defs>
+<g transform="translate(290 270)">
+<ellipse cx="0" cy="0" rx="42" ry="42" fill="url(#trim)" stroke="#5d3850" stroke-width="3.5"/>
+<path d="M-34 -17 Q-4 -8 23 27 M-30 -24 Q4 -9 26 20 M-27 -29 L-8 -38 M-16 -24 L5 -38 M-9 -20 L18 -35 M5 -13 L27 -29 M-24 -8 L-36 8 M-16 -3 L-30 23 M-11 3 L-24 31 M-3 10 L-13 36 M5 18 L0 38" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<path d="M25 24 Q61 54 11 48 Q-19 47 -11 74" fill="none" stroke="#8d79ce" stroke-width="6"/>
+</g>
+</svg>

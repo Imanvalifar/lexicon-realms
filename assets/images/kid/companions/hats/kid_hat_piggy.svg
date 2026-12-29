@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Piglet Cap</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e99fb1"/><stop offset="0.5" stop-color="#df7494"/><stop offset="1" stop-color="#824764"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcfb1"/><stop offset="0.5" stop-color="#66b99a"/><stop offset="1" stop-color="#4e766f"/></linearGradient></defs>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(179 57) scale(1.23 1.23)">
+<path d="M-31 2 Q-46 -34 -28 -35 L-9 -27Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="scale(-1 1)">
+<path d="M-31 2 Q-46 -34 -28 -35 L-9 -27Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<ellipse cx="0" cy="0" rx="40" ry="32" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(0 -4) scale(1.25 1.25)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<ellipse cx="0" cy="9" rx="17" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="-6" cy="9" rx="3" ry="5" fill="#5d3850"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-6" cy="9" rx="3" ry="5" fill="#5d3850"/>
+</g>
+</g>
+</svg>

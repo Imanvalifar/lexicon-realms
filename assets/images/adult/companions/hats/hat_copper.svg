@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Furnace Goggles</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9ea0"/><stop offset="0.5" stop-color="#46727a"/><stop offset="1" stop-color="#3a4758"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a275"/><stop offset="0.5" stop-color="#c3723a"/><stop offset="1" stop-color="#824e3a"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.5" stop-color="#ffcc62"/><stop offset="1" stop-color="#987c52"/></linearGradient></defs>
+<path d="M100 79 Q99 34 145 30 Q207 7 244 45 Q263 60 260 84Z" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<path d="M113 65 Q120 39 166 37" fill="none" stroke="#fff5d9" stroke-width="4" opacity="0.8"/>
+<path d="M211 30 Q229 53 218 72 L252 80 Q254 48 211 30Z" fill="#302039" opacity="0.23"/>
+<path d="M95 77 Q181 50 265 77 L258 98 Q181 80 102 98Z" fill="url(#velvet)" stroke="#302039" stroke-width="4.3"/>
+<path d="M104 79 Q178 59 256 79" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+<rect x="163" y="57" width="35" height="21" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="140" cy="64" rx="34" ry="29" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="140" cy="64" rx="25" ry="21" fill="url(#silver)" stroke="#302039" stroke-width="3"/>
+<path d="M125 62 L134 52 M136 68 L151 53" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<ellipse cx="106" cy="63" rx="6" ry="6" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="106" cy="63" rx="4.14" ry="4.14" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="104.92" cy="61.5" rx="1.56" ry="0.9" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="140" cy="64" rx="34" ry="29" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="140" cy="64" rx="25" ry="21" fill="url(#silver)" stroke="#302039" stroke-width="3"/>
+<path d="M125 62 L134 52 M136 68 L151 53" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<ellipse cx="106" cy="63" rx="6" ry="6" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="106" cy="63" rx="4.14" ry="4.14" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="104.92" cy="61.5" rx="1.56" ry="0.9" fill="#fffff3"/>
+</g>
+</svg>

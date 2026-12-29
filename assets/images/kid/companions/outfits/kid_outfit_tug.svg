@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Deck Bib</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e78778"/><stop offset="0.5" stop-color="#dc5141"/><stop offset="1" stop-color="#81373d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77a8ba"/><stop offset="0.5" stop-color="#277ba8"/><stop offset="1" stop-color="#2b5377"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset="0.5" stop-color="#ffe597"/><stop offset="1" stop-color="#98896e"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M102 325 Q159 369 257 325 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M111 221 H141 L155 278 L124 265Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(136 248) scale(0.71 0.71)">
+<ellipse cx="0" cy="0" rx="14" ry="14" fill="url(#bright)" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="none" stroke="#fff5d9" stroke-width="1.6"/>
+<path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#5d3850" stroke-width="3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M111 221 H141 L155 278 L124 265Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(136 248) scale(0.71 0.71)">
+<ellipse cx="0" cy="0" rx="14" ry="14" fill="url(#bright)" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="none" stroke="#fff5d9" stroke-width="1.6"/>
+<path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#5d3850" stroke-width="3"/>
+</g>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<g transform="translate(0 2) scale(0.9 0.9)">
+<ellipse cx="0" cy="-23" rx="9" ry="9" fill="none" stroke="#5d3850" stroke-width="5"/>
+<path d="M0 -15 V30 M-14 -8 H14 M-24 6 Q0 51 24 6 M-27 18 L-24 6 L-14 14 M27 18 L24 6 L14 14" fill="none" stroke="#fff5d9" stroke-width="5"/>
+</g>
+</g>
+</svg>

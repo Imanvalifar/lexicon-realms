@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Seashell Romper</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74bccd"/><stop offset="0.5" stop-color="#359ebc"/><stop offset="1" stop-color="#325b77"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1bb7c"/><stop offset="0.5" stop-color="#e89946"/><stop offset="1" stop-color="#976440"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f8cabb"/><stop offset="0.5" stop-color="#e95945"/><stop offset="1" stop-color="#8c3f43"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M103 327 Q134 356 182 339 Q221 356 257 327 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M108 260 Q178 283 252 260 M119 318 Q181 336 241 318" fill="none" stroke="#fff5d9" stroke-width="6"/>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+<g transform="rotate(60)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(120)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(240)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(300)">
+<ellipse cx="0" cy="-10" rx="11" ry="18" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M0 -21 L6.67 -9.17 L19.97 -6.49 L10.78 3.5 L12.34 16.99 L0 11.34 L-12.34 16.99 L-10.78 3.5 L-19.97 -6.49 L-6.67 -9.17Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

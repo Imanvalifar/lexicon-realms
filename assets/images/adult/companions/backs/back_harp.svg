@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Staff Ribbons</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f69e94"/><stop offset="0.5" stop-color="#f06b6b"/><stop offset="1" stop-color="#9c4a55"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fdf9cb"/><stop offset="0.5" stop-color="#faec75"/><stop offset="1" stop-color="#958d5c"/></linearGradient></defs>
+<path d="M136 210 Q41 224 21 106 M147 280 Q46 358 26 274" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 221 Q41 235 21 117 M147 291 Q46 369 26 285" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 232 Q41 246 21 128 M147 302 Q46 380 26 296" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 243 Q41 257 21 139 M147 313 Q46 391 26 307" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(50 181) rotate(-21) scale(0.76 0.76)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+<g transform="translate(55 336) rotate(15) scale(0.72 0.72)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+<path d="M92 117 L98.22 132.78 L114 139 L98.22 145.22 L92 161 L85.78 145.22 L70 139 L85.78 132.78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M136 210 Q41 224 21 106 M147 280 Q46 358 26 274" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 221 Q41 235 21 117 M147 291 Q46 369 26 285" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 232 Q41 246 21 128 M147 302 Q46 380 26 296" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M136 243 Q41 257 21 139 M147 313 Q46 391 26 307" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(50 181) rotate(-21) scale(0.76 0.76)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+<g transform="translate(55 336) rotate(15) scale(0.72 0.72)">
+<ellipse cx="0" cy="24" rx="9" ry="9" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-34 16 Q-25 7 -25 -8 C-22 -39 21 -39 25 -8 Q26 8 34 16Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-15 -5 Q-15 -17 -6 -18" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-34" y="12" width="68" height="12" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+</g>
+<path d="M92 117 L98.22 132.78 L114 139 L98.22 145.22 L92 161 L85.78 145.22 L70 139 L85.78 132.78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

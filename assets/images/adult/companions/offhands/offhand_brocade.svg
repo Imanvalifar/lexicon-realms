@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Silk Spool</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d77ea7"/><stop offset="0.5" stop-color="#c03889"/><stop offset="1" stop-color="#812d66"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cbfbe2"/><stop offset="0.5" stop-color="#5cf4bd"/><stop offset="1" stop-color="#429182"/></linearGradient></defs>
+<g transform="translate(85 279) rotate(-13) scale(1.03 1.03)">
+<rect x="-34" y="-40" width="68" height="82" rx="6" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-30 -27 L33 4 L-30 26 L31 9 L-30 -5 L31 -17" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<rect x="-43" y="-52" width="86" height="17" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<rect x="-43" y="36" width="86" height="16" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M21 23 Q65 7 46 54 Q36 73 8 59" fill="none" stroke="#c03889" stroke-width="6"/>
+<g transform="scale(1.14 1.14)">
+<ellipse cx="0" cy="0" rx="14" ry="14" fill="url(#bright)" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="none" stroke="#fff5d9" stroke-width="1.6"/>
+<path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#5d3850" stroke-width="3"/>
+</g>
+</g>
+</svg>

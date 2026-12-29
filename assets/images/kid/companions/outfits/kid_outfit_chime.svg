@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Band Uniform</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8808c"/><stop offset="0.5" stop-color="#de475e"/><stop offset="1" stop-color="#82324a"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ca1ca"/><stop offset="0.5" stop-color="#486fc1"/><stop offset="1" stop-color="#3d4c85"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffefc1"/><stop offset="0.5" stop-color="#ffce56"/><stop offset="1" stop-color="#987d4c"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M103 327 Q183 353 257 327 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M133 253 Q180 275 227 253" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<ellipse cx="137" cy="253" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="137" cy="253" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M133 278 Q180 300 227 278" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<ellipse cx="137" cy="278" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="137" cy="278" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M133 303 Q180 325 227 303" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<ellipse cx="137" cy="303" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="137" cy="303" rx="6" ry="6" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<path d="M0 3 L6 11.75 L16.17 14.75 L9.7 23.15 L9.99 33.75 L0 30.2 L-9.99 33.75 L-9.7 23.15 L-16.17 14.75 L-6 11.75Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

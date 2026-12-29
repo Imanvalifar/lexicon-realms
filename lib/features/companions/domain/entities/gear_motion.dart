@@ -1,6 +1,9 @@
 /// An articulated accent in the 360 × 460 character rig. Coordinates are
 /// local to its host part and follow that part through each reaction.
 enum GearMove {
+  gear,
+  needle,
+  clock,
   firefly,
   glint,
   orbit,

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Tiny Tales</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8cce"/><stop offset="0.5" stop-color="#7259be"/><stop offset="1" stop-color="#4f3b78"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89cfbc"/><stop offset="0.5" stop-color="#43b9ab"/><stop offset="1" stop-color="#3b7679"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fde2bb"/><stop offset="0.5" stop-color="#f8a544"/><stop offset="1" stop-color="#946742"/></linearGradient></defs>
+<g transform="translate(79 278) rotate(-9) scale(0.92 0.92)">
+<path d="M-45 -52 L37 -52 Q24 -40 38 -30 L39 55 L-39 55 Q-53 55 -53 44 L-53 -39 Q-53 -49 -45 -52Z" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<rect x="-48" y="-46" width="82" height="16" rx="6" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+<path d="M-38 -37 L27 -37" fill="none" stroke="#5d3850" stroke-width="1.5"/>
+<rect x="-45" y="-30" width="93" height="86" rx="4" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<rect x="-40" y="-28" width="12" height="81" rx="3" fill="url(#trim)" stroke="#302039" stroke-width="2"/>
+<path d="M-20 -21 L37 -21 L37 46 L-20 46Z" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M19 -41 L32 -41 L30 -8 L23 -17 L17 -12Z" fill="url(#bright)" stroke="#302039" stroke-width="2.5"/>
+<g transform="translate(8 14)">
+<path d="M0 -21 L7.44 -8.23 L21.87 -5.11 L12.03 5.91 L13.52 20.61 L0 14.65 L-13.52 20.61 L-12.03 5.91 L-21.87 -5.11 L-7.44 -8.23Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(0 4) scale(0.58 0.58)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Star Bucket</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74bccd"/><stop offset="0.5" stop-color="#359ebc"/><stop offset="1" stop-color="#325b77"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1bb7c"/><stop offset="0.5" stop-color="#e89946"/><stop offset="1" stop-color="#976440"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f8cabb"/><stop offset="0.5" stop-color="#e95945"/><stop offset="1" stop-color="#8c3f43"/></linearGradient></defs>
+<g transform="translate(82 286) scale(1.13 1.13)">
+<path d="M-35 -11 Q0 -81 35 -11" fill="none" stroke="#5d3850" stroke-width="12"/>
+<path d="M-35 -11 Q0 -81 35 -11" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M-40 -18 L40 -18 L30 39 H-30Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-44" y="-24" width="88" height="14" rx="5" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -10 L6.79 1.66 L19.97 4.51 L10.98 14.57 L12.34 27.99 L0 22.55 L-12.34 27.99 L-10.98 14.57 L-19.97 4.51 L-6.79 1.66Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

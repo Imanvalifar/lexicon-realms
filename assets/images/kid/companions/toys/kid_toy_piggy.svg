@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Lucky Coin</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcfb1"/><stop offset="0.5" stop-color="#66b99a"/><stop offset="1" stop-color="#4e766f"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffefbb"/><stop offset="0.5" stop-color="#ffcd43"/><stop offset="1" stop-color="#987c42"/></linearGradient></defs>
+<g transform="translate(291 269) rotate(10)">
+<rect x="-8" y="-22" width="16" height="76" rx="7" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-10" y="37" width="20" height="11" rx="5" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-3 0 L-3 29" fill="none" stroke="#fff5d9" stroke-width="2.8"/>
+</g>
+<g transform="translate(290 264) scale(1.43 1.43)">
+<g transform="scale(0.75 0.75)">
+<ellipse cx="0" cy="0" rx="40" ry="40" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="31" ry="31" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+<g transform="rotate(36)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(108)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(252)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(324)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+</g>
+<path d="M0 -20 L6 -8.25 L19.02 -6.18 L9.7 3.15 L11.76 16.18 L0 10.2 L-11.76 16.18 L-9.7 3.15 L-19.02 -6.18 L-6 -8.25Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(280 303) scale(0.58 0.58)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

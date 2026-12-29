@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Musical Streamers</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ca1ca"/><stop offset="0.5" stop-color="#486fc1"/><stop offset="1" stop-color="#3d4c85"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffefc1"/><stop offset="0.5" stop-color="#ffce56"/><stop offset="1" stop-color="#987d4c"/></linearGradient></defs>
+<path d="M121 236 Q15 148 20 184 C79 302 6 305 53 360 L70 329 L101 338 Q94 282 145 272Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M32 191 Q77 267 56 323" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<path d="M55 186 L62.71 198.39 L76.87 201.89 L67.47 213.05 L68.52 227.61 L55 222.11 L41.48 227.61 L42.53 213.05 L33.13 201.89 L47.29 198.39Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M53 299 L58.7 308.16 L69.17 310.75 L62.22 318.99 L62.99 329.75 L53 325.69 L43.01 329.75 L43.78 318.99 L36.83 310.75 L47.3 308.16Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M121 236 Q15 148 20 184 C79 302 6 305 53 360 L70 329 L101 338 Q94 282 145 272Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M32 191 Q77 267 56 323" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<path d="M55 186 L62.71 198.39 L76.87 201.89 L67.47 213.05 L68.52 227.61 L55 222.11 L41.48 227.61 L42.53 213.05 L33.13 201.89 L47.29 198.39Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M53 299 L58.7 308.16 L69.17 310.75 L62.22 318.99 L62.99 329.75 L53 325.69 L43.01 329.75 L43.78 318.99 L36.83 310.75 L47.3 308.16Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

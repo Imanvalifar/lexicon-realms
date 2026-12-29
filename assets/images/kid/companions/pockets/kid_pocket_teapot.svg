@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rose Teacup</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7db1d0"/><stop offset="0.5" stop-color="#428ec1"/><stop offset="1" stop-color="#385479"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecbec4"/><stop offset="0.5" stop-color="#e19eb7"/><stop offset="1" stop-color="#936780"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset="0.5" stop-color="#ffd66f"/><stop offset="1" stop-color="#988159"/></linearGradient></defs>
+<g transform="translate(78 283)">
+<ellipse cx="0" cy="30" rx="58" ry="12" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-36" cy="-1" rx="19" ry="19" fill="none" stroke="#5d3850" stroke-width="12"/>
+<ellipse cx="-36" cy="-1" rx="19" ry="19" fill="none" stroke="#fff5d9" stroke-width="6"/>
+<path d="M-40 -26 L43 -26 Q34 38 2 32 Q-38 32 -40 -26Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="1" cy="-25" rx="41" ry="10" fill="url(#wood)" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(6 5)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</g>
+</svg>

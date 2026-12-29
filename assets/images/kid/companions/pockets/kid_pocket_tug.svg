@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Repair Kit</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e78778"/><stop offset="0.5" stop-color="#dc5141"/><stop offset="1" stop-color="#81373d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77a8ba"/><stop offset="0.5" stop-color="#277ba8"/><stop offset="1" stop-color="#2b5377"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset="0.5" stop-color="#ffe597"/><stop offset="1" stop-color="#98896e"/></linearGradient></defs>
+<g transform="translate(79 283) rotate(-10) scale(1.12 1.12)">
+<rect x="-22" y="-46" width="44" height="31" rx="7" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-43" y="-25" width="86" height="64" rx="10" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-45" y="-23" width="90" height="22" rx="5" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="0" cy="2" rx="11" ry="11" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="2" rx="7.59" ry="7.59" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.98" cy="-0.75" rx="2.86" ry="1.65" fill="#fffff3"/>
+<path d="M-33 23 L31 23" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+</svg>

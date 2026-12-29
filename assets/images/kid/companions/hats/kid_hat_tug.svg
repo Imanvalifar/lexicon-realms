@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Boat Cap</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77a8ba"/><stop offset="0.5" stop-color="#277ba8"/><stop offset="1" stop-color="#2b5377"/></linearGradient></defs>
+<path d="M97 37 L182 59 L266 37 L240 89 L122 89Z" fill="#fff5d9" stroke="#5d3850" stroke-width="4"/>
+<path d="M120 65 L180 15 L242 65Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<rect x="108" y="63" width="145" height="26" rx="7" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(182 64) scale(0.63 0.63)">
+<ellipse cx="0" cy="-23" rx="9" ry="9" fill="none" stroke="#5d3850" stroke-width="5"/>
+<path d="M0 -15 V30 M-14 -8 H14 M-24 6 Q0 51 24 6 M-27 18 L-24 6 L-14 14 M27 18 L24 6 L14 14" fill="none" stroke="#fff5d9" stroke-width="5"/>
+</g>
+</svg>

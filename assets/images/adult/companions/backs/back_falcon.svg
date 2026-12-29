@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ridge Glider</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#768ca9"/><stop offset="0.5" stop-color="#395988"/><stop offset="1" stop-color="#343b5e"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec9f6f"/><stop offset="0.5" stop-color="#e16d30"/><stop offset="1" stop-color="#934b34"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f8fbf7"/><stop offset="0.5" stop-color="#e8f4ff"/><stop offset="1" stop-color="#8c91a5"/></linearGradient></defs>
+<path d="M148 214 L17 109 L40 261 L137 323Z" fill="url(#trim)" stroke="#302039" stroke-width="5"/>
+<path d="M31 130 L117 213 L48 245Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M33 140 L124 291 L45 252Z" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<rect x="68" y="234" width="49" height="90" rx="12" fill="url(#silver)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="88" cy="300" rx="15" ry="15" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="88" cy="300" rx="10.35" ry="10.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="85.3" cy="296.25" rx="3.9" ry="2.25" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M148 214 L17 109 L40 261 L137 323Z" fill="url(#trim)" stroke="#302039" stroke-width="5"/>
+<path d="M31 130 L117 213 L48 245Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M33 140 L124 291 L45 252Z" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<rect x="68" y="234" width="49" height="90" rx="12" fill="url(#silver)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="88" cy="300" rx="15" ry="15" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="88" cy="300" rx="10.35" ry="10.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="85.3" cy="296.25" rx="3.9" ry="2.25" fill="#fffff3"/>
+</g>
+</svg>

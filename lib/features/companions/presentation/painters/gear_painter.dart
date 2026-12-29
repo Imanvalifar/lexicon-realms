@@ -53,6 +53,35 @@ abstract final class GearPainter {
     c.save();
     c.translate(accent.x, accent.y);
     switch (accent.kind) {
+      case GearMove.needle:
+        c.rotate(.49 + .73 * math.sin(1.65 * t) + .15 * math.sin(4 * t));
+        for (final color in const [_rose, _ice]) {
+          c.drawLine(Offset.zero, Offset(0, -r), _stroke(_ink, 9));
+          c.drawLine(Offset.zero, Offset(0, -r), _stroke(color, 5.2));
+          c.rotate(math.pi);
+        }
+        _dot(c, 0, 0, 6, _gold);
+      case GearMove.clock:
+        c.save();
+        c.rotate(1.2 + t * .095);
+        c.drawLine(Offset.zero, Offset(0, -r * .64), _stroke(_ink, 5.8));
+        c.restore();
+        c.rotate(t * 1.14);
+        c.drawLine(
+          Offset.zero,
+          Offset(0, -r),
+          _stroke(const Color(0xffb93646), 3.9),
+        );
+        _dot(c, 0, 0, 4, _gold);
+      case GearMove.gear:
+        c.rotate(t * .68);
+        _dot(c, 0, 0, r, _ink);
+        for (var tooth = 0; tooth < 8; tooth++) {
+          c.drawLine(Offset.zero, Offset(0, -r * 1.07), _stroke(_gold, 5.8));
+          c.rotate(math.pi / 4);
+        }
+        c.drawCircle(Offset.zero, r * .73, _stroke(_gold, 4));
+        _dot(c, 0, 0, 6, _ice);
       case GearMove.glint:
         c.rotate(t * .77);
         c.scale(r * (.67 + .33 * math.sin(3 * t)) / 10);

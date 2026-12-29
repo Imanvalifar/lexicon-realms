@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Crabby Friend</title>
+<defs><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f8cabb"/><stop offset="0.5" stop-color="#e95945"/><stop offset="1" stop-color="#8c3f43"/></linearGradient></defs>
+<g transform="translate(285 275)">
+<path d="M-21 1 Q-60 4 -49 -27 L-37 -17 L-32 -36 Q-13 -17 -26 -3Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-18 16 L-41 9 M-16 21 L-34 24 M-13 23 L-25 33" fill="none" stroke="#5d3850" stroke-width="4"/>
+<g transform="scale(-1 1)">
+<path d="M-21 1 Q-60 4 -49 -27 L-37 -17 L-32 -36 Q-13 -17 -26 -3Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-18 16 L-41 9 M-16 21 L-34 24 M-13 23 L-25 33" fill="none" stroke="#5d3850" stroke-width="4"/>
+</g>
+<ellipse cx="0" cy="5" rx="31" ry="23" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

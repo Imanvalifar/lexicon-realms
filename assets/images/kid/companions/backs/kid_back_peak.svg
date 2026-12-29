@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Crossed Skis</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7aa79"/><stop offset="0.5" stop-color="#f38442"/><stop offset="1" stop-color="#8c4f3d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7abfcc"/><stop offset="0.5" stop-color="#2c9fc5"/><stop offset="1" stop-color="#2e6787"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#eafdf2"/><stop offset="0.5" stop-color="#bdfaef"/><stop offset="1" stop-color="#75949d"/></linearGradient></defs>
+<g transform="translate(180 241) rotate(-43) scale(1.28 1.28)">
+<rect x="-16" y="-142" width="32" height="284" rx="16" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-15" y="-110" width="30" height="19" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+<path d="M0 -88 V97" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M0 95 L3.78 102.45 L12.12 102 L7.56 109 L12.12 116 L3.78 115.55 L0 123 L-3.78 115.55 L-12.12 116 L-7.56 109 L-12.12 102 L-3.78 102.45Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(180 241) rotate(-43) scale(1.28 1.28)">
+<rect x="-16" y="-142" width="32" height="284" rx="16" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-15" y="-110" width="30" height="19" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+<path d="M0 -88 V97" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M0 95 L3.78 102.45 L12.12 102 L7.56 109 L12.12 116 L3.78 115.55 L0 123 L-3.78 115.55 L-12.12 116 L-7.56 109 L-12.12 102 L-3.78 102.45Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</g>
+</svg>

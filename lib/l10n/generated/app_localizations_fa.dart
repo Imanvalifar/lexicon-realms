@@ -3107,4 +3107,364 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackNest => 'شنل لحافی';
+
+  @override
+  String get lookBrocade => 'خیاط طاووس';
+
+  @override
+  String get lookWeaponBrocade => 'سوزن طلایی';
+
+  @override
+  String get lookOutfitBrocade => 'قبای زربفت';
+
+  @override
+  String get lookHatBrocade => 'کلاه پردار';
+
+  @override
+  String get lookOffhandBrocade => 'قرقرهٔ ابریشم';
+
+  @override
+  String get lookBackBrocade => 'دنبالهٔ طاووس';
+
+  @override
+  String get lookCopper => 'مسگر';
+
+  @override
+  String get lookWeaponCopper => 'چکش کتری';
+
+  @override
+  String get lookOutfitCopper => 'پیش‌بند مسگری';
+
+  @override
+  String get lookHatCopper => 'عینک کوره';
+
+  @override
+  String get lookOffhandCopper => 'سطل زغال';
+
+  @override
+  String get lookBackCopper => 'کولهٔ دودکش';
+
+  @override
+  String get lookSkipper => 'ناخدای تنگه';
+
+  @override
+  String get lookWeaponSkipper => 'شمشیر موج';
+
+  @override
+  String get lookOutfitSkipper => 'کت ناخدا';
+
+  @override
+  String get lookHatSkipper => 'کلاه سه‌گوش';
+
+  @override
+  String get lookOffhandSkipper => 'قطب‌نمای دریایی';
+
+  @override
+  String get lookBackSkipper => 'بادبان دوقلو';
+
+  @override
+  String get lookDial => 'نگهبان زمان';
+
+  @override
+  String get lookWeaponDial => 'کلید ساعت';
+
+  @override
+  String get lookOutfitDial => 'لباس چرخ‌دنده‌ای';
+
+  @override
+  String get lookHatDial => 'کلاه سیلندری';
+
+  @override
+  String get lookOffhandDial => 'ساعت جیبی';
+
+  @override
+  String get lookBackDial => 'بال‌های آونگی';
+
+  @override
+  String get lookSage => 'پزشک گیاهان';
+
+  @override
+  String get lookWeaponSage => 'عصای افعی';
+
+  @override
+  String get lookOutfitSage => 'ردای مریم‌گلی';
+
+  @override
+  String get lookHatSage => 'سرپوش اسطوخودوس';
+
+  @override
+  String get lookOffhandSage => 'کیف گیاهان';
+
+  @override
+  String get lookBackSage => 'شاخه‌های گل انگشتانه';
+
+  @override
+  String get lookRiveter => 'مهندس اسکله';
+
+  @override
+  String get lookWeaponRiveter => 'آچار پرچ';
+
+  @override
+  String get lookOutfitRiveter => 'کمربند کشتی‌سازی';
+
+  @override
+  String get lookHatRiveter => 'کلاه ایمنی مسی';
+
+  @override
+  String get lookOffhandRiveter => 'جعبه‌ابزار آهنی';
+
+  @override
+  String get lookBackRiveter => 'جرثقیل‌های دوقلو';
+
+  @override
+  String get lookQuill => 'کاتب دربار';
+
+  @override
+  String get lookWeaponQuill => 'پر قو';
+
+  @override
+  String get lookOutfitQuill => 'ردای دانشکده';
+
+  @override
+  String get lookHatQuill => 'کلاه دانشور';
+
+  @override
+  String get lookOffhandQuill => 'نسخهٔ خطی';
+
+  @override
+  String get lookBackQuill => 'شنل کاغذی';
+
+  @override
+  String get lookBalance => 'بازرگان لاجورد';
+
+  @override
+  String get lookWeaponBalance => 'ترازوی صنف';
+
+  @override
+  String get lookOutfitBalance => 'قبای لاجوردی';
+
+  @override
+  String get lookHatBalance => 'سربند بازار';
+
+  @override
+  String get lookOffhandBalance => 'مهر صنف';
+
+  @override
+  String get lookBackBalance => 'شمش‌های شناور';
+
+  @override
+  String get lookHarp => 'سفیر ترانه';
+
+  @override
+  String get lookWeaponHarp => 'زنگ‌های هم‌آوا';
+
+  @override
+  String get lookOutfitHarp => 'جلیقهٔ نوازنده';
+
+  @override
+  String get lookHatHarp => 'کلاه مخملی';
+
+  @override
+  String get lookOffhandHarp => 'چنگ گل سرخ';
+
+  @override
+  String get lookBackHarp => 'روبان‌های نغمه';
+
+  @override
+  String get lookFalcon => 'شاهین قله';
+
+  @override
+  String get lookWeaponFalcon => 'کلنگ کوهستان';
+
+  @override
+  String get lookOutfitFalcon => 'کاپشن راهنما';
+
+  @override
+  String get lookHatFalcon => 'خود شاهین';
+
+  @override
+  String get lookOffhandFalcon => 'طناب نجات';
+
+  @override
+  String get lookBackFalcon => 'بال کوهستان';
+
+  @override
+  String get lookCotton => 'بافندهٔ کوچولو';
+
+  @override
+  String get lookKidToyCotton => 'کلاف کاموا';
+
+  @override
+  String get lookKidOutfitCotton => 'جلیقهٔ وصله‌دوزی';
+
+  @override
+  String get lookKidHatCotton => 'کلاه انگشتانه';
+
+  @override
+  String get lookKidPocketCotton => 'بالش دکمه‌ای';
+
+  @override
+  String get lookKidBackCotton => 'پروانهٔ دکمه‌ای';
+
+  @override
+  String get lookTeapot => 'مهمانی چای';
+
+  @override
+  String get lookKidToyTeapot => 'قاشق شکر';
+
+  @override
+  String get lookKidOutfitTeapot => 'پیراهن چینی';
+
+  @override
+  String get lookKidHatTeapot => 'کلاه قوری';
+
+  @override
+  String get lookKidPocketTeapot => 'فنجان گل سرخ';
+
+  @override
+  String get lookKidBackTeapot => 'حلقهٔ بیسکویت';
+
+  @override
+  String get lookPost => 'پست هوایی';
+
+  @override
+  String get lookKidToyPost => 'هواپیمای نامه';
+
+  @override
+  String get lookKidOutfitPost => 'کت پستچی';
+
+  @override
+  String get lookKidHatPost => 'کلاه خلبانی';
+
+  @override
+  String get lookKidPocketPost => 'نامهٔ محبت';
+
+  @override
+  String get lookKidBackPost => 'بال‌های بستهٔ پستی';
+
+  @override
+  String get lookSandcastle => 'قلعه‌ساز ساحل';
+
+  @override
+  String get lookKidToySandcastle => 'خرچنگ دوست‌داشتنی';
+
+  @override
+  String get lookKidOutfitSandcastle => 'سرهمی صدفی';
+
+  @override
+  String get lookKidHatSandcastle => 'کلاه قلعهٔ شنی';
+
+  @override
+  String get lookKidPocketSandcastle => 'سطل ستاره‌ای';
+
+  @override
+  String get lookKidBackSandcastle => 'موج‌های کف‌آلود';
+
+  @override
+  String get lookLime => 'شربت نعناع';
+
+  @override
+  String get lookKidToyLime => 'بستنی یخی لیمو';
+
+  @override
+  String get lookKidOutfitLime => 'پیراهن مرکبات';
+
+  @override
+  String get lookKidHatLime => 'کلاه لیمویی';
+
+  @override
+  String get lookKidPocketLime => 'نوشیدنی نعناع';
+
+  @override
+  String get lookKidBackLime => 'برگ‌های نعناع';
+
+  @override
+  String get lookTug => 'قایق‌ساز کوچولو';
+
+  @override
+  String get lookKidToyTug => 'یدک‌کش کوچک';
+
+  @override
+  String get lookKidOutfitTug => 'پیش‌بند عرشه';
+
+  @override
+  String get lookKidHatTug => 'کلاه قایقی';
+
+  @override
+  String get lookKidPocketTug => 'کیف تعمیر';
+
+  @override
+  String get lookKidBackTug => 'پرچم‌های لنگر';
+
+  @override
+  String get lookFable => 'یار قصه';
+
+  @override
+  String get lookKidToyFable => 'عروسک اژدها';
+
+  @override
+  String get lookKidOutfitFable => 'ردای قصه‌خوانی';
+
+  @override
+  String get lookKidHatFable => 'تاج کاغذی';
+
+  @override
+  String get lookKidPocketFable => 'قصه‌های کوچک';
+
+  @override
+  String get lookKidBackFable => 'بال‌های کتابی';
+
+  @override
+  String get lookPiggy => 'پس‌انداز کوچولو';
+
+  @override
+  String get lookKidToyPiggy => 'سکهٔ شانس';
+
+  @override
+  String get lookKidOutfitPiggy => 'کت جیب‌دار';
+
+  @override
+  String get lookKidHatPiggy => 'کلاه خوکچه';
+
+  @override
+  String get lookKidPocketPiggy => 'قلک خوکی';
+
+  @override
+  String get lookKidBackPiggy => 'پاپیون‌های کیف پول';
+
+  @override
+  String get lookChime => 'رهبر رژه';
+
+  @override
+  String get lookKidToyChime => 'شیپور جشن';
+
+  @override
+  String get lookKidOutfitChime => 'لباس گروه موسیقی';
+
+  @override
+  String get lookKidHatChime => 'کلاه رژه';
+
+  @override
+  String get lookKidPocketChime => 'دایره‌زنگی';
+
+  @override
+  String get lookKidBackChime => 'روبان‌های موسیقی';
+
+  @override
+  String get lookPeak => 'اسکی‌باز کوچک';
+
+  @override
+  String get lookKidToyPeak => 'باتوم اسکی';
+
+  @override
+  String get lookKidOutfitPeak => 'کاپشن اسکی';
+
+  @override
+  String get lookKidHatPeak => 'عینک منگوله‌دار';
+
+  @override
+  String get lookKidPocketPeak => 'لیوان گرم';
+
+  @override
+  String get lookKidBackPeak => 'چوب‌های اسکی';
 }

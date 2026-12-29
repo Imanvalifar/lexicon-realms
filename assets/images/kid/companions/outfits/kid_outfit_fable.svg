@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Storytime Robe</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8cce"/><stop offset="0.5" stop-color="#7259be"/><stop offset="1" stop-color="#4f3b78"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89cfbc"/><stop offset="0.5" stop-color="#43b9ab"/><stop offset="1" stop-color="#3b7679"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fde2bb"/><stop offset="0.5" stop-color="#f8a544"/><stop offset="1" stop-color="#946742"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M94 332 Q162 362 180 335 Q204 362 266 332 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M125 217 L172 239 L143 327 L101 329Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M137 276 L141.94 284.2 L151.27 286.36 L144.99 293.6 L145.82 303.14 L137 299.4 L128.18 303.14 L129.01 293.6 L122.73 286.36 L132.06 284.2Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M125 217 L172 239 L143 327 L101 329Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M137 276 L141.94 284.2 L151.27 286.36 L144.99 293.6 L145.82 303.14 L137 299.4 L128.18 303.14 L129.01 293.6 L122.73 286.36 L132.06 284.2Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<g transform="translate(0 -18) scale(1.15 1.15)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#trim)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Herb Satchel</title>
+<defs><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea57e"/><stop offset="0.5" stop-color="#447d4a"/><stop offset="1" stop-color="#394c41"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efd3a7"/><stop offset="0.5" stop-color="#e5bf89"/><stop offset="1" stop-color="#957966"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#e8d8eb"/><stop offset="0.5" stop-color="#b685db"/><stop offset="1" stop-color="#715692"/></linearGradient></defs>
+<g transform="translate(88 284)">
+<g transform="translate(-11 -26) scale(0.72 0.72)">
+<g transform="translate(0 4) rotate(-39) scale(1.52 1.52)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(0 4) rotate(69) scale(1.32 1.32)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<path d="M0 17 Q-16 -46 16 -71" fill="none" stroke="#25725a" stroke-width="5"/>
+<g transform="translate(0 -33) rotate(27)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(5 -45) rotate(27) scale(0.91 0.91)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(10 -57) rotate(27) scale(0.82 0.82)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(15 -69) rotate(27) scale(0.73 0.73)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(20 -81) rotate(27) scale(0.64 0.64)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</g>
+<g transform="translate(8 -18) rotate(35)">
+<g transform="scale(0.65 0.65)">
+<g transform="translate(0 4) rotate(-39) scale(1.52 1.52)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(0 4) rotate(69) scale(1.32 1.32)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<path d="M0 17 Q-16 -46 16 -71" fill="none" stroke="#25725a" stroke-width="5"/>
+<g transform="translate(0 -33) rotate(27)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(5 -45) rotate(27) scale(0.91 0.91)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(10 -57) rotate(27) scale(0.82 0.82)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(15 -69) rotate(27) scale(0.73 0.73)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(20 -81) rotate(27) scale(0.64 0.64)">
+<ellipse cx="0" cy="0" rx="8" ry="11" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</g>
+</g>
+<rect x="-46" y="-25" width="92" height="79" rx="14" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<path d="M-48 -26 L46 -26 L41 7 L0 21 L-45 7Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-35 39 L31 39" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(0 27) rotate(26)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+</g>
+</svg>
