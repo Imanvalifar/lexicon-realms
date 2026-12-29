@@ -553,6 +553,124 @@ const adultPanels = <String, Scenery>{
     Field(Effect.lantern, 1, 84, 35, 0, 0),
     Field(Effect.lantern, 1, 86, 47, 0, 0),
   ], panel: true),
+  'auction': Scenery([
+    _petals,
+    Field(Effect.glint, 6, 72, 37, 19, 19),
+  ], panel: true),
+  'basecamp': Scenery([
+    _frost,
+    Field(Effect.smoke, 4, 5, 10, 9, 14),
+    Field(Effect.lantern, 1, 15, 42, 0, 0, scale: 1.7),
+  ], panel: true),
+  'cable': Scenery([
+    _frost,
+    Field(Effect.glint, 8, 72, 16, 25, 51),
+  ], panel: true),
+  'caravan': Scenery([
+    _leaves,
+    Field(Effect.glint, 7, 6, 27, 23, 33),
+    Field(Effect.butterfly, 1, 71, 6, 20, 27),
+  ], panel: true),
+  'comet': Scenery([
+    _crystals,
+    Field(Effect.glint, 13, 5, 6, 82, 59),
+    Field(Effect.magic, 1, 78, 33, 0, 0, scale: 2),
+  ], panel: true),
+  'cosmos': Scenery([
+    _stars,
+    Field(Effect.magic, 4, 7, 18, 13, 26),
+    Field(Effect.magic, 2, 74, 39, 16, 16),
+  ], panel: true),
+  'dhow': Scenery([
+    _sand,
+    Field(Effect.glint, 6, 67, 43, 25, 15),
+    Field(Effect.petal, 3, 76, 9, 18, 63),
+  ], panel: true),
+  'drydock': Scenery([
+    _sand,
+    Field(Effect.glint, 8, 69, 4, 26, 33),
+    Field(Effect.leaf, 4, 2, 2, 20, 52),
+  ], panel: true),
+  'echo': Scenery([
+    _shoals,
+    Field(Effect.cascade, 7, 94, 30, 4, 14),
+    Field(Effect.cascade, 8, 89, 58, 7, 14),
+    Field(Effect.glint, 4, 1, 15, 24, 16),
+  ], panel: true),
+  'ink': Scenery([
+    _crystals,
+    Field(Effect.magic, 3, 73, 43, 24, 14),
+    Field(Effect.glint, 4, 3, 35, 16, 16),
+  ], panel: true),
+  'joust': Scenery([
+    _petals,
+    Field(Effect.glint, 6, 2, 52, 22, 19),
+  ], panel: true),
+  'kites': Scenery([
+    _sand,
+    Field(Effect.glint, 5, 72, 17, 22, 31),
+  ], panel: true),
+  'letters': Scenery([
+    _shoals,
+    Field(Effect.glint, 4, 1, 62, 15, 11),
+    Field(Effect.bubble, 3, 70, 64, 14, 12),
+  ], panel: true),
+  'peak': Scenery([
+    _frost,
+    Field(Effect.glint, 4, 74, 46, 21, 12),
+    Field(Effect.glint, 4, 7, 58, 19, 21),
+  ], panel: true),
+  'ropes': Scenery([
+    _sand,
+    Field(Effect.lantern, 1, 13, 45, 0, 0, scale: 1.5),
+    Field(Effect.glint, 4, 3, 52, 17, 7),
+  ], panel: true),
+  'rose': Scenery([
+    _petals,
+    Field(Effect.cascade, 5, 18, 43, 5, 20),
+    Field(Effect.ripple, 6, 3, 65, 26, 4),
+    Field(Effect.butterfly, 2, 66, 19, 23, 49),
+  ], panel: true),
+  'sawmill': Scenery([
+    _pollen,
+    Field(Effect.sand, 7, 5, 40, 24, 26),
+    Field(Effect.glint, 5, 2, 41, 17, 14),
+  ], panel: true),
+  'scrolls': Scenery([
+    _leaves,
+    Field(Effect.lantern, 1, 77, 24, 0, 0, scale: 1.6),
+    Field(Effect.glint, 6, 10, 18, 12, 46),
+  ], panel: true),
+  'semaphore': Scenery([
+    _shoals,
+    Field(Effect.lantern, 1, 10, 25, 0, 0),
+    Field(Effect.glint, 5, 64, 59, 29, 21),
+  ], panel: true),
+  'stargazer': Scenery([
+    _stars,
+    Field(Effect.magic, 5, 24, 14, 53, 53),
+    Field(Effect.lantern, 1, 92, 36, 0, 0, scale: 1.6),
+  ], panel: true),
+  'sundial': Scenery([
+    _sand,
+    Field(Effect.glint, 6, 0, 37, 26, 21),
+    Field(Effect.magic, 1, 89, 48, 0, 0, scale: 1.2),
+  ], panel: true),
+  'throne': Scenery([
+    _stars,
+    Field(Effect.glint, 6, 1, 41, 21, 7),
+    Field(Effect.petal, 5, 55, 4, 41, 69),
+  ], panel: true),
+  'treasury': Scenery([
+    _stars,
+    Field(Effect.glint, 7, 76, 40, 23, 31),
+    Field(Effect.butterfly, 1, 68, 4, 22, 16),
+  ], panel: true),
+  'zodiac': Scenery([
+    _stars,
+    Field(Effect.magic, 1, 9, 43, 0, 0, scale: 1.9),
+    Field(Effect.magic, 7, 14, 31, 61, 22),
+  ], panel: true),
 };
 
 const kidPanels = <String, Scenery>{
@@ -777,5 +895,114 @@ const kidPanels = <String, Scenery>{
     Field(Effect.cascade, 6, 86, 19, 9, 8),
     Field(Effect.cascade, 5, 74, 30, 9, 8),
     Field(Effect.ripple, 6, 70, 55, 19, 6),
+  ], panel: true),
+  'auction': Scenery([
+    _pollen,
+    Field(Effect.glint, 4, 6, 53, 21, 22),
+  ], panel: true),
+  'basecamp': Scenery([
+    _frost,
+    Field(Effect.lantern, 1, 27, 61, 0, 0, scale: 1.6),
+    Field(Effect.ember, 4, 23, 49, 11, 12),
+  ], panel: true),
+  'cable': Scenery([
+    _frost,
+    Field(Effect.glint, 6, 69, 29, 19, 16),
+  ], panel: true),
+  'caravan': Scenery([
+    _petals,
+    Field(Effect.glint, 7, 64, 36, 31, 21),
+  ], panel: true),
+  'comet': Scenery([
+    _crystals,
+    Field(Effect.glint, 7, 13, 12, 18, 19),
+    Field(Effect.ember, 4, 79, 55, 11, 9),
+  ], panel: true),
+  'cosmos': Scenery([
+    _stars,
+    Field(Effect.glint, 5, 81, 21, 18, 44),
+    Field(Effect.magic, 1, 11, 50, 0, 0, scale: 1.3),
+  ], panel: true),
+  'dhow': Scenery([
+    _sand,
+    Field(Effect.petal, 4, 2, 8, 22, 61),
+    Field(Effect.glint, 4, 75, 52, 22, 9),
+  ], panel: true),
+  'drydock': Scenery([
+    _sand,
+    Field(Effect.smoke, 4, 8, 12, 5, 16),
+    Field(Effect.ripple, 5, 3, 69, 23, 8),
+  ], panel: true),
+  'echo': Scenery([
+    _shoals,
+    Field(Effect.glint, 6, 8, 26, 18, 15),
+    Field(Effect.bubble, 6, 65, 22, 14, 18),
+  ], panel: true),
+  'ink': Scenery([
+    _crystals,
+    Field(Effect.glint, 5, 71, 52, 17, 8),
+    Field(Effect.magic, 3, 2, 42, 17, 13),
+  ], panel: true),
+  'joust': Scenery([
+    _petals,
+    Field(Effect.glint, 4, 2, 43, 18, 21),
+  ], panel: true),
+  'kites': Scenery([
+    _sand,
+    Field(Effect.glint, 5, 69, 43, 21, 17),
+  ], panel: true),
+  'letters': Scenery([
+    _shoals,
+    Field(Effect.ripple, 4, 62, 54, 25, 5),
+    Field(Effect.bubble, 4, 24, 51, 11, 19),
+  ], panel: true),
+  'peak': Scenery([_frost, Field(Effect.glint, 6, 2, 41, 16, 21)], panel: true),
+  'ropes': Scenery([
+    _sand,
+    Field(Effect.glint, 6, 68, 66, 21, 14),
+  ], panel: true),
+  'rose': Scenery([
+    _petals,
+    Field(Effect.butterfly, 1, 60, 14, 21, 24),
+    Field(Effect.ripple, 6, 67, 65, 27, 6),
+  ], panel: true),
+  'sawmill': Scenery([
+    _pollen,
+    Field(Effect.glint, 5, 7, 48, 20, 18),
+    Field(Effect.butterfly, 1, 12, 8, 21, 16),
+  ], panel: true),
+  'scrolls': Scenery([
+    _petals,
+    Field(Effect.glint, 4, 2, 28, 14, 33),
+    Field(Effect.magic, 2, 76, 49, 19, 13),
+  ], panel: true),
+  'semaphore': Scenery([
+    _shoals,
+    Field(Effect.glint, 6, 2, 41, 17, 13),
+    Field(Effect.bubble, 4, 76, 54, 13, 12),
+  ], panel: true),
+  'stargazer': Scenery([
+    _stars,
+    Field(Effect.lantern, 1, 9, 36, 0, 0),
+    Field(Effect.magic, 3, 58, 26, 19, 16),
+  ], panel: true),
+  'sundial': Scenery([
+    _sand,
+    Field(Effect.glint, 6, 69, 54, 26, 7),
+    Field(Effect.butterfly, 1, 2, 25, 24, 24),
+  ], panel: true),
+  'throne': Scenery([
+    _stars,
+    Field(Effect.petal, 4, 52, 3, 38, 46),
+  ], panel: true),
+  'treasury': Scenery([
+    _stars,
+    Field(Effect.glint, 5, 70, 49, 23, 17),
+    Field(Effect.petal, 4, 8, 5, 46, 51),
+  ], panel: true),
+  'zodiac': Scenery([
+    _stars,
+    Field(Effect.magic, 5, 55, 54, 27, 9),
+    Field(Effect.glint, 8, 1, 30, 32, 42),
   ], panel: true),
 };

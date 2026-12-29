@@ -21,9 +21,18 @@ enum Ground {
   honeyBrick,
   lagoon,
   slate,
-  mint;
+  mint,
+  sawdust,
+  amber,
+  sapphire,
+  powder,
+  marble,
+  nebula,
+  ochre,
+  parchment,
+  terracotta;
 
-  bool get isWater => this == sea || this == lagoon;
+  bool get isWater => this == sea || this == lagoon || this == sapphire;
 }
 
 enum Biome {

@@ -190,7 +190,6 @@ Future<void> exercise() async {
     const tile = Size(360, 2068);
     for (final map in TreasureMapThemes.byKey.values) {
       final panels = map.style.landmarks;
-      if (panels.every(visited.contains)) continue;
       for (final id in panels) {
         await warm(MapAssets.terrain(id, art));
       }
@@ -208,7 +207,9 @@ Future<void> exercise() async {
         portrait,
       );
       for (var i = 0; i < panels.length; i++) {
-        if (!visited.add(panels[i])) continue;
+        if (!visited.add(panels[i])) {
+          throw StateError('Repeated panel ${panels[i]} for $art');
+        }
         controller.jumpTo(i * tile.height / 3);
         await frames(3);
         await verify(

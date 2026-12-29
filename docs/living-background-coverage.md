@@ -1,6 +1,6 @@
 # Living background coverage
 
-The two worlds have 44 [exclusive island landscapes](island-art.md) and 84 map paintings. Every AVIF has a registered motion mask and atmosphere. Each island has ten stages. Each stage retains its landscape across all six game modes.
+The two worlds have 44 [exclusive island landscapes](island-art.md) and 132 map paintings. Every AVIF has a registered motion mask and atmosphere. Each island has ten stages. Each stage retains its landscape across all six game modes.
 
 ## Where the player sees them
 
@@ -39,7 +39,7 @@ The source aspect ratio determines the center crop. All positions are relative t
 
 ## Map panels
 
-The table uses the landmark keys in [map_scenery.dart](../lib/features/home/presentation/widgets/map/map_scenery.dart). Each cell represents a separate source image and profile. The banks retain their authored proportions. Wider views reveal more of a precomputed clearing. The effects fade before the lower overlap. These tables describe the supplementary details. See [the motion annotations](../tool/scenery.json) for the exact displacement, light and exclusion regions.
+The table covers the original 24 landmarks in each world. The [full inventory](island-art.md) includes 42 additional landmarks per world. It uses the landmark keys in [map_scenery.dart](../lib/features/home/presentation/widgets/map/map_scenery.dart). Each cell represents a separate source image and profile. The banks retain their authored proportions. Wider views reveal more of a precomputed clearing. The effects fade before the lower overlap. These tables describe the supplementary details. See [the motion annotations](../tool/scenery.json) for the exact displacement, light and exclusion regions.
 
 | Landmark | Adult world | Kids’ world |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ The two windmills have independent, registered sheets. Each pairs a small restor
 
 ### Layout and memory
 
-Map space uses 492 × 1024 source pixels per panel at a vertical pitch of 864. Left and right banks translate apart, with the original 56 px on each side of the join feathered into a centered crop of a 1024 × 1024 clearing. Both axes have the same scale. The full width is capped at 1404 source pixels by increasing scrollable height on wider screens. The existing road, hero and stage markers continue to share one spline. Narrow maps use a center crop. Where a subject crosses the overlap, its lower panel supplies a foreground outline. The panel above clips only that shape out of its translucent fringe. This keeps the hedgehog in front of the basket on Wildpaw Isle and Emerald Wilds. The same clip applies in shader, mesh and still modes without another decoded texture.
+Map space uses 492 × 1024 source pixels per panel at a vertical pitch of 864. Left and right banks translate apart, with the original 56 px on each side of the join feathered into a centered crop of a 1024 × 1024 clearing. Both axes have the same scale. The full width is capped at 1404 source pixels by increasing scrollable height on wider screens. The existing road, hero and stage markers continue to share one spline. Narrow maps use a center crop. Where a subject crosses the overlap, its lower panel supplies a foreground outline. The panel above clips only that shape out of its translucent fringe. This keeps the hedgehog in front of the basket on Wildpaw Isle. Emerald Wilds now has a separate woodland with an owl, a koala and a honey bear. The same clip applies in shader, mesh and still modes without another decoded texture.
 
 The camera follows the hero when centered, and preserves a manually inspected section across resizing. Landscape paintings use a uniform cover crop.
 

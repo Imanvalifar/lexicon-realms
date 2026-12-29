@@ -15,17 +15,37 @@ void main() {
   test('each island has a distinct route and the art stays within budget', () {
     final routes = <String>{};
     final paths = <String>{};
+    final clearings = <String>{};
     for (final style in MapArtStyle.values) {
       expect(style.landmarks.toSet(), hasLength(3));
       expect(routes.add(style.landmarks.join('/')), isTrue, reason: style.name);
       for (final art in GameArt.values) {
-        paths.addAll(
-          style.landmarks.map((name) => MapAssets.terrain(name, art)),
+        final banks = <String>{};
+        for (final name in style.landmarks) {
+          final panel = MapAssets.panel(name, art);
+          expect(
+            paths.add(panel.source),
+            isTrue,
+            reason: '${style.name} repeats ${panel.source}',
+          );
+          banks.add(panel.clearing);
+        }
+        expect(
+          banks,
+          hasLength(1),
+          reason: '${style.name} changes ground mid-route',
         );
+        expect(
+          clearings.add(banks.single),
+          isTrue,
+          reason: '${style.name} repeats ${banks.single}',
+        );
+        expect(File(banks.single).existsSync(), isTrue, reason: banks.single);
       }
     }
     expect(routes, hasLength(22));
-    expect(paths, hasLength(84));
+    expect(paths, hasLength(132));
+    expect(clearings, hasLength(44));
     for (final path in paths) {
       expect(path, endsWith('.avif'));
       expect(
@@ -46,7 +66,7 @@ void main() {
         }
       }
     }
-    expect(paths, hasLength(90));
+    expect(paths, hasLength(138));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);

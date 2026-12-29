@@ -44,8 +44,33 @@ The registered [mask regions](../tool/scenery.json) are authored in source perce
 
 ## Scrolling terrain
 
-The first six new routes are Emerald Wilds, Tailor's Cove, Cobble Cottage Isle, Wayfarer's Archipelago, Clockwork Quay and Apothecary Atoll. Each adds three independent landmarks in each world. The [route table](../lib/features/home/presentation/widgets/map/map_scenery.dart) lists them from summit to shore.
+There are 132 unique map paintings across 44 routes. The original 48 paintings each appear on a single route. The 84 new paintings replace repeated assignments. Each world has 22 separate wide-screen clearings. The [route table](../lib/features/home/presentation/widgets/map/map_scenery.dart) lists the landmarks from summit to shore.
 
-These original ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. A low-error cut across the 160-pixel overlap keeps the banks opaque, with a softer transition over unobstructed ground. The original Wildpaw hedgehog retains its independent foreground clip. The wide version reveals a non-tiling clearing sampled from the route's own terrain. Its additional water carries the local current through the opening. Mask regions exclude the joins and protect faces, buildings and props.
+| Island | Summit | Middle | Shore |
+| --- | --- | --- | --- |
+| Wildpaw Isle | guardian | canopy | brook |
+| Feast Harbor | beacon | bakery | market |
+| Emerald Wilds | owlgate | willow | apiary |
+| Prism Reef | coral | sails | shipyard |
+| Hearthstone Village | clock | cloth | mill |
+| Tailor's Cove | velvet | indigo | bobbin |
+| Cobble Cottage Isle | kitchen | hearth | pottery |
+| Wayfarer's Archipelago | aerodrome | lagoon | compass |
+| Clockwork Quay | carillon | ferry | quayside |
+| Apothecary Atoll | elixir | spring | herbalist |
+| Artisan's Dockyard | drydock | sawmill | ropes |
+| Scholar's Spire | library | orrery | portal |
+| Merchant Guild Isle | treasury | auction | caravan |
+| Parley Point | semaphore | letters | echo |
+| Summit of Trials | peak | cable | basecamp |
+| Crown of Honor | throne | joust | rose |
+| Isle of Riddles | sphinx | bazaar | oasis |
+| Astral Observatory | zodiac | comet | stargazer |
+| Frostbound Fjord | railway | glacier | lodge |
+| Hourglass Sands | sundial | kites | dhow |
+| Wyrmfire Forge | lava | foundry | citadel |
+| Celestial Archive | cosmos | scrolls | ink |
+
+The new ImageGen paintings were composed in sets of three with a central lane reserved for the route. Each panel uses 492 × 1024 source pixels from one illustration. A low-error cut across the 160-pixel overlap keeps the banks opaque, with a softer transition over unobstructed ground. The original Wildpaw hedgehog retains its independent foreground clip. The wide version reveals a non-tiling clearing sampled from the route's own terrain. Its additional water carries the local current through the opening. Mask regions exclude the joins and protect faces, buildings and props.
 
 The Flutter map budget check retains the original average bytes per asset. Only three panels and, on wide screens, the active clearing are needed at once. No source sheets ship in the app.
