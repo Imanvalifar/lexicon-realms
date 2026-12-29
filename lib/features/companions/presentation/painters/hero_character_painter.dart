@@ -29,16 +29,28 @@ class HeroPartCache {
   static final _pending = <ParsedSvg, Future<void>>{};
   static final _sampling = Paint()..filterQuality = FilterQuality.low;
 
+  // The shop and CanvasKit share the same measured bounds. A short charm
+  // should fill its thumbnail just as well as a full-length staff.
+  static final _ink = Expando<Rect>();
+
+  static Rect inkBounds(ParsedSvg svg) {
+    final cached = _ink[svg];
+    if (cached != null) return cached;
+    Rect? bounds;
+    for (final part in svg.paths) {
+      final rect = part.path.getBounds().inflate(part.strokeWidth + 2);
+      bounds = bounds == null ? rect : bounds.expandToInclude(rect);
+    }
+    final result = bounds ?? svg.viewBox;
+    _ink[svg] = result;
+    return result;
+  }
+
   static Future<void> _prepareTexture(ParsedSvg svg) async {
     if (_textures.containsKey(svg) || svg.paths.isEmpty) return;
     await _pending
         .putIfAbsent(svg, () async {
-          Rect? bounds;
-          for (final part in svg.paths) {
-            final rect = part.path.getBounds().inflate(part.strokeWidth + 2);
-            bounds = bounds == null ? rect : bounds.expandToInclude(rect);
-          }
-          final box = bounds!;
+          final box = inkBounds(svg);
           final origin = Offset(
             box.left.floorToDouble(),
             box.top.floorToDouble(),

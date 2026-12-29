@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 
 class _MemoryProgressionRepo implements ProgressionRepository {
+  int writes = 0;
   bool failWrites = false;
   PlayerProfile stored = PlayerProfile.initial().copyWith(coins: 1000);
 
@@ -23,6 +24,7 @@ class _MemoryProgressionRepo implements ProgressionRepository {
   Future<Result<void>> saveProfile(PlayerProfile profile) async {
     await Future<void>.delayed(const Duration(milliseconds: 2));
     if (failWrites) return const ErrorResult(StorageFailure('Full'));
+    writes++;
     stored = profile;
     return const Success(null);
   }
@@ -33,6 +35,46 @@ void main() {
     repository: repo,
     domainService: const ProgressionDomainService(),
   );
+
+  test('An owned look equips atomically, in its own world only', () async {
+    for (final world in WorldMode.values) {
+      final set = wardrobeSets.firstWhere((s) => s.world == world);
+      final other = wardrobeSets.firstWhere((s) => s.world != world);
+      for (final complete in [false, true]) {
+        final repo = _MemoryProgressionRepo();
+        final owned = {
+          ...set.equipment.values.skip(complete ? 0 : 1),
+          ...other.equipment.values,
+        };
+        final before = repo.stored = repo.stored.copyWith(
+          ownedShopItemIds: owned,
+        );
+        final hero = before.activeCompanionIdFor(world);
+        final otherHero = before.activeCompanionIdFor(other.world);
+        final bloc = makeBloc(repo);
+        final done = bloc.stream.firstWhere((s) => s.profile.name == 'Done');
+        bloc
+          ..add(const ProgressionStarted())
+          ..add(WardrobeSetEquipped(companionId: hero, setKey: other.key))
+          ..add(WardrobeSetEquipped(companionId: 'unknown', setKey: set.key))
+          ..add(WardrobeSetEquipped(companionId: hero, setKey: set.key))
+          ..add(const PlayerNameChanged('Done'));
+        await done;
+        await bloc.close();
+        expect(repo.writes, complete ? 2 : 1);
+        expect(repo.stored.coins, before.coins);
+        expect(repo.stored.ownedShopItemIds, owned);
+        expect(
+          repo.stored.equippedItemsFor(otherHero),
+          before.equippedItemsFor(otherHero),
+        );
+        expect(
+          repo.stored.equippedItemsFor(hero),
+          complete ? set.equipment : before.equippedItemsFor(hero),
+        );
+      }
+    }
+  });
 
   test('Each complete look charges once, restores bonuses and fits its whole roster', () async {
     for (final set in wardrobeSets) {

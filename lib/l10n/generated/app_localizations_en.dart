@@ -3472,4 +3472,489 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackPeak => 'Crossed Skis';
+
+  @override
+  String get armoryTitle => 'Hero Armory';
+
+  @override
+  String get armoryBox => 'Play Box';
+
+  @override
+  String get armoryClose => 'Close';
+
+  @override
+  String get armoryHeroes => 'Heroes';
+
+  @override
+  String get armoryBuddies => 'Buddies';
+
+  @override
+  String get armorySets => 'Looks';
+
+  @override
+  String get armoryWeapons => 'Weapons';
+
+  @override
+  String get armoryToys => 'Toys';
+
+  @override
+  String get armoryOutfits => 'Outfits';
+
+  @override
+  String get armoryHeadgear => 'Headgear';
+
+  @override
+  String get armoryHats => 'Hats';
+
+  @override
+  String get armoryShields => 'Shields';
+
+  @override
+  String get armoryTreasures => 'Treasures';
+
+  @override
+  String get armoryCloaks => 'Cloaks';
+
+  @override
+  String get armoryWings => 'Wings';
+
+  @override
+  String get armoryMax => 'Max Level';
+
+  @override
+  String armoryLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String armoryUpgrade(int coins) {
+    return 'Upgrade · $coins';
+  }
+
+  @override
+  String get armorySelect => 'Select Hero';
+
+  @override
+  String get armoryPick => 'Pick buddy';
+
+  @override
+  String get armoryActive => 'Active';
+
+  @override
+  String get armoryChoose => 'Select';
+
+  @override
+  String armoryCost(int coins) {
+    return '$coins coins';
+  }
+
+  @override
+  String armoryBuy(int coins) {
+    return 'Buy · $coins';
+  }
+
+  @override
+  String armoryBonus(int xp, int gold) {
+    return '+$xp% XP · +$gold% Coins';
+  }
+
+  @override
+  String get armoryWear => 'Equip';
+
+  @override
+  String get armoryTakeOff => 'Put away';
+
+  @override
+  String get armoryDefault => 'Default';
+
+  @override
+  String get armoryNoHat => 'No Headgear';
+
+  @override
+  String get armoryNoCloak => 'No Cape';
+
+  @override
+  String get armoryNoShield => 'Empty Hand';
+
+  @override
+  String get armoryTry => 'Try on';
+
+  @override
+  String get armoryPiece => 'This piece';
+
+  @override
+  String get armoryWhole => 'Full look';
+
+  @override
+  String get armoryEquipped => 'Equipped';
+
+  @override
+  String armoryOwned(int count) {
+    return '$count of 5 owned';
+  }
+
+  @override
+  String armoryMissing(int coins) {
+    return 'Need $coins more coins';
+  }
+
+  @override
+  String get armoryPreview => 'Preview';
+
+  @override
+  String get armoryEquipSet => 'Equip full look';
+
+  @override
+  String get armoryPurchased => 'Owned';
+
+  @override
+  String get armoryOwnedOnly => 'Owned only';
+
+  @override
+  String get armoryShowAll => 'Show all';
+
+  @override
+  String get armoryEmpty => 'No pieces owned here yet';
+
+  @override
+  String get armoryHeroKnightAldric => 'Sir Aldric';
+
+  @override
+  String get armoryHeroKnightLyra => 'Lady Lyra';
+
+  @override
+  String get armoryHeroRangerSylva => 'Sylva';
+
+  @override
+  String get armoryHeroMageOrin => 'Orin';
+
+  @override
+  String get armoryHeroRogueKael => 'Kael';
+
+  @override
+  String get armoryHeroWardenEira => 'Eira';
+
+  @override
+  String get armoryHeroWeaverNima => 'Nima';
+
+  @override
+  String get armoryHeroSmithAzra => 'Azra';
+
+  @override
+  String get armoryHeroAnimalBear => 'Pip';
+
+  @override
+  String get armoryHeroAnimalFox => 'Maple';
+
+  @override
+  String get armoryHeroAnimalOwl => 'Lumi';
+
+  @override
+  String get armoryHeroAnimalBunny => 'Clover';
+
+  @override
+  String get armoryHeroAnimalPanda => 'Boba';
+
+  @override
+  String get armoryHeroAnimalLion => 'Sunny';
+
+  @override
+  String get armoryHeroAnimalElephant => 'Puddle';
+
+  @override
+  String get armoryHeroAnimalKitten => 'Peaches';
+
+  @override
+  String get armoryTitleKnightAldric => 'Knight of the Citadel';
+
+  @override
+  String get armoryTitleKnightLyra => 'Paladin of the Dawn';
+
+  @override
+  String get armoryTitleRangerSylva => 'Keeper of the Wilds';
+
+  @override
+  String get armoryTitleMageOrin => 'Moonlit Archivist';
+
+  @override
+  String get armoryTitleRogueKael => 'Rooftop Courier';
+
+  @override
+  String get armoryTitleWardenEira => 'Warden of the Fjord';
+
+  @override
+  String get armoryTitleWeaverNima => 'Keeper of Hours';
+
+  @override
+  String get armoryTitleSmithAzra => 'Keeper of the Flame';
+
+  @override
+  String get armoryTitleAnimalBear => 'Picnic Planner';
+
+  @override
+  String get armoryTitleAnimalFox => 'Leaf Collector';
+
+  @override
+  String get armoryTitleAnimalOwl => 'Bedtime Reader';
+
+  @override
+  String get armoryTitleAnimalBunny => 'Garden Helper';
+
+  @override
+  String get armoryTitleAnimalPanda => 'Bamboo Baker';
+
+  @override
+  String get armoryTitleAnimalLion => 'Giggle Leader';
+
+  @override
+  String get armoryTitleAnimalElephant => 'Bubble Artist';
+
+  @override
+  String get armoryTitleAnimalKitten => 'Cloud Watcher';
+
+  @override
+  String get armoryTierSquire => 'Squire';
+
+  @override
+  String get armoryTierPaladin => 'Paladin';
+
+  @override
+  String get armoryTierGrandmaster => 'Grandmaster';
+
+  @override
+  String get armoryTierMythicSovereign => 'Mythic Sovereign';
+
+  @override
+  String get armoryTierLittleCub => 'Little Cub';
+
+  @override
+  String get armoryTierTrailScout => 'Trail Scout';
+
+  @override
+  String get armoryTierForestGuardian => 'Forest Guardian';
+
+  @override
+  String get armoryTierWonderLegend => 'Wonder Legend';
+
+  @override
+  String get armoryGearArmorySunfireBlade => 'Sunfire Greatsword';
+
+  @override
+  String get armoryGearArmoryAstralLance => 'Astral Halberd';
+
+  @override
+  String get armoryGearWeaponElvenBow => 'Elven Longbow';
+
+  @override
+  String get armoryGearWeaponAzureStaff => 'Azure Orb Staff';
+
+  @override
+  String get armoryGearWeaponSolarStaff => 'Solar Scepter';
+
+  @override
+  String get armoryGearWeaponShadowDaggers => 'Shadowfang Daggers';
+
+  @override
+  String get armoryGearWeaponFrostAxe => 'Frostbite Greataxe';
+
+  @override
+  String get armoryGearWeaponDwarfHammer => 'Runed Warhammer';
+
+  @override
+  String get armoryGearWeaponVoidGreatsword => 'Voidbringer Greatsword';
+
+  @override
+  String get armoryGearArmoryAegisShield => 'Aegis of Dawn';
+
+  @override
+  String get armoryGearArmoryArcaneTome => 'Runed Grimoire';
+
+  @override
+  String get armoryGearOffhandCitadelShield => 'Citadel Kite Shield';
+
+  @override
+  String get armoryGearOffhandOakBuckler => 'Oak & Iron Buckler';
+
+  @override
+  String get armoryGearOffhandManaOrb => 'Levitating Mana Orb';
+
+  @override
+  String get armoryGearOffhandLantern => 'Firefly Lantern';
+
+  @override
+  String get armoryGearHeadSteelHelm => 'Vanguard Greathelm';
+
+  @override
+  String get armoryGearHeadRangerHood => 'Sylvan Ranger Hood';
+
+  @override
+  String get armoryGearHeadWizardHat => 'Archmage\'s Hat';
+
+  @override
+  String get armoryGearHeadShadowCowl => 'Nightstalker Cowl';
+
+  @override
+  String get armoryGearHeadGoldTiara => 'Celestial Tiara';
+
+  @override
+  String get armoryGearHeadRoyalCrown => 'Sovereign Crown';
+
+  @override
+  String get armoryGearHeadHornedHelm => 'Dreadhorn Helm';
+
+  @override
+  String get armoryGearOutfitCitadelPlate => 'Citadel Vanguard Plate';
+
+  @override
+  String get armoryGearOutfitSylvanGarb => 'Sylvan Ranger Leathers';
+
+  @override
+  String get armoryGearOutfitArchonRobes => 'Archon Starweave Robes';
+
+  @override
+  String get armoryGearOutfitNightGarb => 'Nightstalker Leathers';
+
+  @override
+  String get armoryGearOutfitDawnRegalia => 'Dawn Paladin Regalia';
+
+  @override
+  String get armoryGearOutfitObsidianPlate => 'Obsidian Warplate';
+
+  @override
+  String get armoryGearArmoryRoyalCloak => 'Crimson Sovereign Mantle';
+
+  @override
+  String get armoryGearArmoryCelestialWings => 'Celestial Aura Wings';
+
+  @override
+  String get armoryGearAuraEmeraldMantle => 'Ranger Mantle & Quiver';
+
+  @override
+  String get armoryGearAuraArcaneHalo => 'Arcane Rune Halo';
+
+  @override
+  String get armoryGearWeaponFrost => 'Rimeglass Blade';
+
+  @override
+  String get armoryGearOutfitFrost => 'Aurora Mail';
+
+  @override
+  String get armoryGearHatFrost => 'Glacier Crown';
+
+  @override
+  String get armoryGearOffhandFrost => 'Polar Aegis';
+
+  @override
+  String get armoryGearBackFrost => 'Prism Wings';
+
+  @override
+  String get armoryGearWeaponDunes => 'Sandsickle';
+
+  @override
+  String get armoryGearOutfitDunes => 'Caravan Silks';
+
+  @override
+  String get armoryGearHatDunes => 'Sunset Turban';
+
+  @override
+  String get armoryGearOffhandDunes => 'Chronometer';
+
+  @override
+  String get armoryGearBackDunes => 'Trade Winds';
+
+  @override
+  String get armoryGearWeaponForge => 'Caldera Maul';
+
+  @override
+  String get armoryGearOutfitForge => 'Cinder Plate';
+
+  @override
+  String get armoryGearHatForge => 'Basalt Horns';
+
+  @override
+  String get armoryGearOffhandForge => 'Furnace Guard';
+
+  @override
+  String get armoryGearBackForge => 'Drake Wings';
+
+  @override
+  String get armoryGearWeaponArchive => 'Quill of Orbits';
+
+  @override
+  String get armoryGearOutfitArchive => 'Starlit Robes';
+
+  @override
+  String get armoryGearHatArchive => 'Astral Diadem';
+
+  @override
+  String get armoryGearOffhandArchive => 'Living Atlas';
+
+  @override
+  String get armoryGearBackArchive => 'Orrery Halo';
+
+  @override
+  String get armoryGearKidToyPicnic => 'Berry Plush';
+
+  @override
+  String get armoryGearKidOutfitPicnic => 'Picnic Apron';
+
+  @override
+  String get armoryGearKidHatPicnic => 'Daisy Sunhat';
+
+  @override
+  String get armoryGearKidPocketPicnic => 'Berry Basket';
+
+  @override
+  String get armoryGearKidBackPicnic => 'Ribbon Bow';
+
+  @override
+  String get armoryGearKidToyOcean => 'Paper Boat';
+
+  @override
+  String get armoryGearKidOutfitOcean => 'Sailor Shirt';
+
+  @override
+  String get armoryGearKidHatOcean => 'Minnow Cap';
+
+  @override
+  String get armoryGearKidPocketOcean => 'Pearl Shell';
+
+  @override
+  String get armoryGearKidBackOcean => 'Bubble Fins';
+
+  @override
+  String get armoryGearKidToyBerry => 'Beach Ball';
+
+  @override
+  String get armoryGearKidOutfitBerry => 'Pocket Hoodie';
+
+  @override
+  String get armoryGearKidHatBerry => 'Berry Beret';
+
+  @override
+  String get armoryGearKidPocketBerry => 'Rainbow Bag';
+
+  @override
+  String get armoryGearKidBackBerry => 'Butterfly Wings';
+
+  @override
+  String get armoryGearKidToyHoney => 'Rubber Duck';
+
+  @override
+  String get armoryGearKidOutfitHoney => 'Bee Sweater';
+
+  @override
+  String get armoryGearKidHatHoney => 'Bumble Band';
+
+  @override
+  String get armoryGearKidPocketHoney => 'Honey Jar';
+
+  @override
+  String get armoryGearKidBackHoney => 'Cloud Wings';
+
+  @override
+  String get armoryCurrentScene => 'Current Home scene';
+
+  @override
+  String get armoryUseScene => 'Use as Home scenery';
 }

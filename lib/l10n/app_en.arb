@@ -1514,5 +1514,214 @@
   "lookKidOutfitPeak": "Ski Parka",
   "lookKidHatPeak": "Pompom Goggles",
   "lookKidPocketPeak": "Warm Mug",
-  "lookKidBackPeak": "Crossed Skis"
+  "lookKidBackPeak": "Crossed Skis",
+  "armoryTitle": "Hero Armory",
+  "armoryBox": "Play Box",
+  "armoryClose": "Close",
+  "armoryHeroes": "Heroes",
+  "armoryBuddies": "Buddies",
+  "armorySets": "Looks",
+  "armoryWeapons": "Weapons",
+  "armoryToys": "Toys",
+  "armoryOutfits": "Outfits",
+  "armoryHeadgear": "Headgear",
+  "armoryHats": "Hats",
+  "armoryShields": "Shields",
+  "armoryTreasures": "Treasures",
+  "armoryCloaks": "Cloaks",
+  "armoryWings": "Wings",
+  "armoryMax": "Max Level",
+  "armoryLevel": "Level {level}",
+  "@armoryLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryUpgrade": "Upgrade · {coins}",
+  "@armoryUpgrade": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "armorySelect": "Select Hero",
+  "armoryPick": "Pick buddy",
+  "armoryActive": "Active",
+  "armoryChoose": "Select",
+  "armoryCost": "{coins} coins",
+  "@armoryCost": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryBuy": "Buy · {coins}",
+  "@armoryBuy": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryBonus": "+{xp}% XP · +{gold}% Coins",
+  "@armoryBonus": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryWear": "Equip",
+  "armoryTakeOff": "Put away",
+  "armoryDefault": "Default",
+  "armoryNoHat": "No Headgear",
+  "armoryNoCloak": "No Cape",
+  "armoryNoShield": "Empty Hand",
+  "armoryTry": "Try on",
+  "armoryPiece": "This piece",
+  "armoryWhole": "Full look",
+  "armoryEquipped": "Equipped",
+  "armoryOwned": "{count} of 5 owned",
+  "@armoryOwned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryMissing": "Need {coins} more coins",
+  "@armoryMissing": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "armoryPreview": "Preview",
+  "armoryEquipSet": "Equip full look",
+  "armoryPurchased": "Owned",
+  "armoryOwnedOnly": "Owned only",
+  "armoryShowAll": "Show all",
+  "armoryEmpty": "No pieces owned here yet",
+  "armoryHeroKnightAldric": "Sir Aldric",
+  "armoryHeroKnightLyra": "Lady Lyra",
+  "armoryHeroRangerSylva": "Sylva",
+  "armoryHeroMageOrin": "Orin",
+  "armoryHeroRogueKael": "Kael",
+  "armoryHeroWardenEira": "Eira",
+  "armoryHeroWeaverNima": "Nima",
+  "armoryHeroSmithAzra": "Azra",
+  "armoryHeroAnimalBear": "Pip",
+  "armoryHeroAnimalFox": "Maple",
+  "armoryHeroAnimalOwl": "Lumi",
+  "armoryHeroAnimalBunny": "Clover",
+  "armoryHeroAnimalPanda": "Boba",
+  "armoryHeroAnimalLion": "Sunny",
+  "armoryHeroAnimalElephant": "Puddle",
+  "armoryHeroAnimalKitten": "Peaches",
+  "armoryTitleKnightAldric": "Knight of the Citadel",
+  "armoryTitleKnightLyra": "Paladin of the Dawn",
+  "armoryTitleRangerSylva": "Keeper of the Wilds",
+  "armoryTitleMageOrin": "Moonlit Archivist",
+  "armoryTitleRogueKael": "Rooftop Courier",
+  "armoryTitleWardenEira": "Warden of the Fjord",
+  "armoryTitleWeaverNima": "Keeper of Hours",
+  "armoryTitleSmithAzra": "Keeper of the Flame",
+  "armoryTitleAnimalBear": "Picnic Planner",
+  "armoryTitleAnimalFox": "Leaf Collector",
+  "armoryTitleAnimalOwl": "Bedtime Reader",
+  "armoryTitleAnimalBunny": "Garden Helper",
+  "armoryTitleAnimalPanda": "Bamboo Baker",
+  "armoryTitleAnimalLion": "Giggle Leader",
+  "armoryTitleAnimalElephant": "Bubble Artist",
+  "armoryTitleAnimalKitten": "Cloud Watcher",
+  "armoryTierSquire": "Squire",
+  "armoryTierPaladin": "Paladin",
+  "armoryTierGrandmaster": "Grandmaster",
+  "armoryTierMythicSovereign": "Mythic Sovereign",
+  "armoryTierLittleCub": "Little Cub",
+  "armoryTierTrailScout": "Trail Scout",
+  "armoryTierForestGuardian": "Forest Guardian",
+  "armoryTierWonderLegend": "Wonder Legend",
+  "armoryGearArmorySunfireBlade": "Sunfire Greatsword",
+  "armoryGearArmoryAstralLance": "Astral Halberd",
+  "armoryGearWeaponElvenBow": "Elven Longbow",
+  "armoryGearWeaponAzureStaff": "Azure Orb Staff",
+  "armoryGearWeaponSolarStaff": "Solar Scepter",
+  "armoryGearWeaponShadowDaggers": "Shadowfang Daggers",
+  "armoryGearWeaponFrostAxe": "Frostbite Greataxe",
+  "armoryGearWeaponDwarfHammer": "Runed Warhammer",
+  "armoryGearWeaponVoidGreatsword": "Voidbringer Greatsword",
+  "armoryGearArmoryAegisShield": "Aegis of Dawn",
+  "armoryGearArmoryArcaneTome": "Runed Grimoire",
+  "armoryGearOffhandCitadelShield": "Citadel Kite Shield",
+  "armoryGearOffhandOakBuckler": "Oak & Iron Buckler",
+  "armoryGearOffhandManaOrb": "Levitating Mana Orb",
+  "armoryGearOffhandLantern": "Firefly Lantern",
+  "armoryGearHeadSteelHelm": "Vanguard Greathelm",
+  "armoryGearHeadRangerHood": "Sylvan Ranger Hood",
+  "armoryGearHeadWizardHat": "Archmage's Hat",
+  "armoryGearHeadShadowCowl": "Nightstalker Cowl",
+  "armoryGearHeadGoldTiara": "Celestial Tiara",
+  "armoryGearHeadRoyalCrown": "Sovereign Crown",
+  "armoryGearHeadHornedHelm": "Dreadhorn Helm",
+  "armoryGearOutfitCitadelPlate": "Citadel Vanguard Plate",
+  "armoryGearOutfitSylvanGarb": "Sylvan Ranger Leathers",
+  "armoryGearOutfitArchonRobes": "Archon Starweave Robes",
+  "armoryGearOutfitNightGarb": "Nightstalker Leathers",
+  "armoryGearOutfitDawnRegalia": "Dawn Paladin Regalia",
+  "armoryGearOutfitObsidianPlate": "Obsidian Warplate",
+  "armoryGearArmoryRoyalCloak": "Crimson Sovereign Mantle",
+  "armoryGearArmoryCelestialWings": "Celestial Aura Wings",
+  "armoryGearAuraEmeraldMantle": "Ranger Mantle & Quiver",
+  "armoryGearAuraArcaneHalo": "Arcane Rune Halo",
+  "armoryGearWeaponFrost": "Rimeglass Blade",
+  "armoryGearOutfitFrost": "Aurora Mail",
+  "armoryGearHatFrost": "Glacier Crown",
+  "armoryGearOffhandFrost": "Polar Aegis",
+  "armoryGearBackFrost": "Prism Wings",
+  "armoryGearWeaponDunes": "Sandsickle",
+  "armoryGearOutfitDunes": "Caravan Silks",
+  "armoryGearHatDunes": "Sunset Turban",
+  "armoryGearOffhandDunes": "Chronometer",
+  "armoryGearBackDunes": "Trade Winds",
+  "armoryGearWeaponForge": "Caldera Maul",
+  "armoryGearOutfitForge": "Cinder Plate",
+  "armoryGearHatForge": "Basalt Horns",
+  "armoryGearOffhandForge": "Furnace Guard",
+  "armoryGearBackForge": "Drake Wings",
+  "armoryGearWeaponArchive": "Quill of Orbits",
+  "armoryGearOutfitArchive": "Starlit Robes",
+  "armoryGearHatArchive": "Astral Diadem",
+  "armoryGearOffhandArchive": "Living Atlas",
+  "armoryGearBackArchive": "Orrery Halo",
+  "armoryGearKidToyPicnic": "Berry Plush",
+  "armoryGearKidOutfitPicnic": "Picnic Apron",
+  "armoryGearKidHatPicnic": "Daisy Sunhat",
+  "armoryGearKidPocketPicnic": "Berry Basket",
+  "armoryGearKidBackPicnic": "Ribbon Bow",
+  "armoryGearKidToyOcean": "Paper Boat",
+  "armoryGearKidOutfitOcean": "Sailor Shirt",
+  "armoryGearKidHatOcean": "Minnow Cap",
+  "armoryGearKidPocketOcean": "Pearl Shell",
+  "armoryGearKidBackOcean": "Bubble Fins",
+  "armoryGearKidToyBerry": "Beach Ball",
+  "armoryGearKidOutfitBerry": "Pocket Hoodie",
+  "armoryGearKidHatBerry": "Berry Beret",
+  "armoryGearKidPocketBerry": "Rainbow Bag",
+  "armoryGearKidBackBerry": "Butterfly Wings",
+  "armoryGearKidToyHoney": "Rubber Duck",
+  "armoryGearKidOutfitHoney": "Bee Sweater",
+  "armoryGearKidHatHoney": "Bumble Band",
+  "armoryGearKidPocketHoney": "Honey Jar",
+  "armoryGearKidBackHoney": "Cloud Wings",
+  "armoryCurrentScene": "Current Home scene",
+  "armoryUseScene": "Use as Home scenery"
 }

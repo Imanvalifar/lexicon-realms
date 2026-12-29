@@ -3467,4 +3467,489 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackPeak => 'چوب‌های اسکی';
+
+  @override
+  String get armoryTitle => 'تجهیزات قهرمان';
+
+  @override
+  String get armoryBox => 'جعبهٔ بازی';
+
+  @override
+  String get armoryClose => 'بستن';
+
+  @override
+  String get armoryHeroes => 'قهرمان‌ها';
+
+  @override
+  String get armoryBuddies => 'دوستان';
+
+  @override
+  String get armorySets => 'ست‌ها';
+
+  @override
+  String get armoryWeapons => 'سلاح‌ها';
+
+  @override
+  String get armoryToys => 'اسباب‌بازی';
+
+  @override
+  String get armoryOutfits => 'لباس‌ها';
+
+  @override
+  String get armoryHeadgear => 'سرپوش';
+
+  @override
+  String get armoryHats => 'کلاه‌ها';
+
+  @override
+  String get armoryShields => 'سپرها';
+
+  @override
+  String get armoryTreasures => 'گنج‌ها';
+
+  @override
+  String get armoryCloaks => 'شنل‌ها';
+
+  @override
+  String get armoryWings => 'بال‌ها';
+
+  @override
+  String get armoryMax => 'آخرین سطح';
+
+  @override
+  String armoryLevel(int level) {
+    return 'سطح $level';
+  }
+
+  @override
+  String armoryUpgrade(int coins) {
+    return 'ارتقا · $coins';
+  }
+
+  @override
+  String get armorySelect => 'انتخاب قهرمان';
+
+  @override
+  String get armoryPick => 'انتخاب دوست';
+
+  @override
+  String get armoryActive => 'فعال';
+
+  @override
+  String get armoryChoose => 'انتخاب';
+
+  @override
+  String armoryCost(int coins) {
+    return '$coins سکه';
+  }
+
+  @override
+  String armoryBuy(int coins) {
+    return 'خرید · $coins';
+  }
+
+  @override
+  String armoryBonus(int xp, int gold) {
+    return '‎+$xp٪ تجربه · ‎+$gold٪ سکه';
+  }
+
+  @override
+  String get armoryWear => 'بپوش';
+
+  @override
+  String get armoryTakeOff => 'کنار بگذار';
+
+  @override
+  String get armoryDefault => 'پیش‌فرض';
+
+  @override
+  String get armoryNoHat => 'بدون سرپوش';
+
+  @override
+  String get armoryNoCloak => 'بدون شنل';
+
+  @override
+  String get armoryNoShield => 'دست خالی';
+
+  @override
+  String get armoryTry => 'امتحان کن';
+
+  @override
+  String get armoryPiece => 'یک وسیله';
+
+  @override
+  String get armoryWhole => 'ست کامل';
+
+  @override
+  String get armoryEquipped => 'پوشیده شده';
+
+  @override
+  String armoryOwned(int count) {
+    return '$count از ۵ وسیله داری';
+  }
+
+  @override
+  String armoryMissing(int coins) {
+    return '$coins سکهٔ دیگر لازم است';
+  }
+
+  @override
+  String get armoryPreview => 'پیش‌نمایش';
+
+  @override
+  String get armoryEquipSet => 'پوشیدن ست کامل';
+
+  @override
+  String get armoryPurchased => 'خریداری شده';
+
+  @override
+  String get armoryOwnedOnly => 'دارایی‌ها';
+
+  @override
+  String get armoryShowAll => 'نمایش همه';
+
+  @override
+  String get armoryEmpty => 'هنوز وسیله‌ای در این بخش نداری';
+
+  @override
+  String get armoryHeroKnightAldric => 'سِر آلدریک';
+
+  @override
+  String get armoryHeroKnightLyra => 'بانو لیرا';
+
+  @override
+  String get armoryHeroRangerSylva => 'سیلوا';
+
+  @override
+  String get armoryHeroMageOrin => 'اورین';
+
+  @override
+  String get armoryHeroRogueKael => 'کائل';
+
+  @override
+  String get armoryHeroWardenEira => 'ایرا';
+
+  @override
+  String get armoryHeroWeaverNima => 'نیما';
+
+  @override
+  String get armoryHeroSmithAzra => 'آزرا';
+
+  @override
+  String get armoryHeroAnimalBear => 'پیپ';
+
+  @override
+  String get armoryHeroAnimalFox => 'میپل';
+
+  @override
+  String get armoryHeroAnimalOwl => 'لومی';
+
+  @override
+  String get armoryHeroAnimalBunny => 'کلوور';
+
+  @override
+  String get armoryHeroAnimalPanda => 'بوبا';
+
+  @override
+  String get armoryHeroAnimalLion => 'سانی';
+
+  @override
+  String get armoryHeroAnimalElephant => 'پادل';
+
+  @override
+  String get armoryHeroAnimalKitten => 'پیچز';
+
+  @override
+  String get armoryTitleKnightAldric => 'شوالیهٔ دژ';
+
+  @override
+  String get armoryTitleKnightLyra => 'شوالیهٔ سپیده';
+
+  @override
+  String get armoryTitleRangerSylva => 'نگهبان طبیعت';
+
+  @override
+  String get armoryTitleMageOrin => 'کتابدار مهتاب';
+
+  @override
+  String get armoryTitleRogueKael => 'پیک بام‌ها';
+
+  @override
+  String get armoryTitleWardenEira => 'نگهبان آبدره';
+
+  @override
+  String get armoryTitleWeaverNima => 'نگهبان ساعت‌ها';
+
+  @override
+  String get armoryTitleSmithAzra => 'پاسدار شعله';
+
+  @override
+  String get armoryTitleAnimalBear => 'برنامه‌ریز پیک‌نیک';
+
+  @override
+  String get armoryTitleAnimalFox => 'گردآورندهٔ برگ‌ها';
+
+  @override
+  String get armoryTitleAnimalOwl => 'قصه‌خوان شب';
+
+  @override
+  String get armoryTitleAnimalBunny => 'یار باغبان';
+
+  @override
+  String get armoryTitleAnimalPanda => 'نانوای بامبو';
+
+  @override
+  String get armoryTitleAnimalLion => 'سرگروه خنده';
+
+  @override
+  String get armoryTitleAnimalElephant => 'هنرمند حباب‌ها';
+
+  @override
+  String get armoryTitleAnimalKitten => 'تماشاچی ابرها';
+
+  @override
+  String get armoryTierSquire => 'نوچهٔ شوالیه';
+
+  @override
+  String get armoryTierPaladin => 'شوالیه';
+
+  @override
+  String get armoryTierGrandmaster => 'استاد بزرگ';
+
+  @override
+  String get armoryTierMythicSovereign => 'فرمانروای افسانه‌ای';
+
+  @override
+  String get armoryTierLittleCub => 'تولهٔ کوچک';
+
+  @override
+  String get armoryTierTrailScout => 'پیشاهنگ';
+
+  @override
+  String get armoryTierForestGuardian => 'نگهبان جنگل';
+
+  @override
+  String get armoryTierWonderLegend => 'افسانهٔ شگفتی';
+
+  @override
+  String get armoryGearArmorySunfireBlade => 'شمشیر آفتاب';
+
+  @override
+  String get armoryGearArmoryAstralLance => 'تبرزین اختری';
+
+  @override
+  String get armoryGearWeaponElvenBow => 'کمان الف‌ها';
+
+  @override
+  String get armoryGearWeaponAzureStaff => 'عصای گوی آبی';
+
+  @override
+  String get armoryGearWeaponSolarStaff => 'عصای خورشید';
+
+  @override
+  String get armoryGearWeaponShadowDaggers => 'خنجرهای سایه';
+
+  @override
+  String get armoryGearWeaponFrostAxe => 'تبر یخی';
+
+  @override
+  String get armoryGearWeaponDwarfHammer => 'چکش جنگی';
+
+  @override
+  String get armoryGearWeaponVoidGreatsword => 'شمشیر خلأ';
+
+  @override
+  String get armoryGearArmoryAegisShield => 'سپر سپیده';
+
+  @override
+  String get armoryGearArmoryArcaneTome => 'کتاب جادو';
+
+  @override
+  String get armoryGearOffhandCitadelShield => 'سپر دژ';
+
+  @override
+  String get armoryGearOffhandOakBuckler => 'سپر بلوط و آهن';
+
+  @override
+  String get armoryGearOffhandManaOrb => 'گوی جادوی معلق';
+
+  @override
+  String get armoryGearOffhandLantern => 'فانوس کرم شب‌تاب';
+
+  @override
+  String get armoryGearHeadSteelHelm => 'خود پیشتاز';
+
+  @override
+  String get armoryGearHeadRangerHood => 'کلاه جنگلبان';
+
+  @override
+  String get armoryGearHeadWizardHat => 'کلاه جادوگر بزرگ';
+
+  @override
+  String get armoryGearHeadShadowCowl => 'سرپوش شبگرد';
+
+  @override
+  String get armoryGearHeadGoldTiara => 'نیم‌تاج آسمانی';
+
+  @override
+  String get armoryGearHeadRoyalCrown => 'تاج فرمانروا';
+
+  @override
+  String get armoryGearHeadHornedHelm => 'خود شاخ‌دار';
+
+  @override
+  String get armoryGearOutfitCitadelPlate => 'زره پیشتاز دژ';
+
+  @override
+  String get armoryGearOutfitSylvanGarb => 'لباس چرمی جنگلبان';
+
+  @override
+  String get armoryGearOutfitArchonRobes => 'ردای ستاره‌بافت';
+
+  @override
+  String get armoryGearOutfitNightGarb => 'لباس چرمی شبگرد';
+
+  @override
+  String get armoryGearOutfitDawnRegalia => 'جامهٔ شوالیهٔ سپیده';
+
+  @override
+  String get armoryGearOutfitObsidianPlate => 'زره ابسیدین';
+
+  @override
+  String get armoryGearArmoryRoyalCloak => 'شنل سرخ شاهی';
+
+  @override
+  String get armoryGearArmoryCelestialWings => 'بال‌های آسمانی';
+
+  @override
+  String get armoryGearAuraEmeraldMantle => 'شنل و ترکش جنگلبان';
+
+  @override
+  String get armoryGearAuraArcaneHalo => 'هالهٔ جادویی';
+
+  @override
+  String get armoryGearWeaponFrost => 'تیغهٔ یخی';
+
+  @override
+  String get armoryGearOutfitFrost => 'زره شفق';
+
+  @override
+  String get armoryGearHatFrost => 'تاج یخچال';
+
+  @override
+  String get armoryGearOffhandFrost => 'سپر قطبی';
+
+  @override
+  String get armoryGearBackFrost => 'بال‌های منشور';
+
+  @override
+  String get armoryGearWeaponDunes => 'داس شن';
+
+  @override
+  String get armoryGearOutfitDunes => 'ابریشم کاروان';
+
+  @override
+  String get armoryGearHatDunes => 'دستار غروب';
+
+  @override
+  String get armoryGearOffhandDunes => 'زمان‌سنج';
+
+  @override
+  String get armoryGearBackDunes => 'بادهای بازرگانی';
+
+  @override
+  String get armoryGearWeaponForge => 'پتک آتشفشان';
+
+  @override
+  String get armoryGearOutfitForge => 'زره اخگر';
+
+  @override
+  String get armoryGearHatForge => 'شاخ‌های بازالتی';
+
+  @override
+  String get armoryGearOffhandForge => 'سپر کوره';
+
+  @override
+  String get armoryGearBackForge => 'بال‌های اژدها';
+
+  @override
+  String get armoryGearWeaponArchive => 'قلم مدارها';
+
+  @override
+  String get armoryGearOutfitArchive => 'ردای ستاره‌باران';
+
+  @override
+  String get armoryGearHatArchive => 'تاج اختری';
+
+  @override
+  String get armoryGearOffhandArchive => 'اطلس زنده';
+
+  @override
+  String get armoryGearBackArchive => 'هالهٔ افلاک';
+
+  @override
+  String get armoryGearKidToyPicnic => 'عروسک توت';
+
+  @override
+  String get armoryGearKidOutfitPicnic => 'پیش‌بند پیک‌نیک';
+
+  @override
+  String get armoryGearKidHatPicnic => 'کلاه گل مینا';
+
+  @override
+  String get armoryGearKidPocketPicnic => 'سبد توت';
+
+  @override
+  String get armoryGearKidBackPicnic => 'پاپیون روبانی';
+
+  @override
+  String get armoryGearKidToyOcean => 'قایق کاغذی';
+
+  @override
+  String get armoryGearKidOutfitOcean => 'پیراهن ملوانی';
+
+  @override
+  String get armoryGearKidHatOcean => 'کلاه ماهی';
+
+  @override
+  String get armoryGearKidPocketOcean => 'صدف مروارید';
+
+  @override
+  String get armoryGearKidBackOcean => 'باله‌های حبابی';
+
+  @override
+  String get armoryGearKidToyBerry => 'توپ ساحلی';
+
+  @override
+  String get armoryGearKidOutfitBerry => 'هودی جیب‌دار';
+
+  @override
+  String get armoryGearKidHatBerry => 'کلاه توتی';
+
+  @override
+  String get armoryGearKidPocketBerry => 'کیف رنگین‌کمان';
+
+  @override
+  String get armoryGearKidBackBerry => 'بال‌های پروانه';
+
+  @override
+  String get armoryGearKidToyHoney => 'اردک پلاستیکی';
+
+  @override
+  String get armoryGearKidOutfitHoney => 'پلیور زنبوری';
+
+  @override
+  String get armoryGearKidHatHoney => 'تل زنبور';
+
+  @override
+  String get armoryGearKidPocketHoney => 'ظرف عسل';
+
+  @override
+  String get armoryGearKidBackHoney => 'بال‌های ابری';
+
+  @override
+  String get armoryCurrentScene => 'منظرهٔ فعلی خانه';
+
+  @override
+  String get armoryUseScene => 'انتخاب برای منظرهٔ خانه';
 }

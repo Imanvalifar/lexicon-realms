@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
 
 import '../../domain/entities/player_profile.dart';
 import '../../domain/repositories/progression_repository.dart';
@@ -44,6 +45,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
         await _onCompanionUpgraded(event, emit);
       case ShopItemPurchasedOrEquipped():
         await _onShopItemPurchasedOrEquipped(event, emit);
+      case WardrobeSetEquipped():
+        await _equipLook(event, emit);
       case CompanionSlotOverridden():
         await _onCompanionSlotOverridden(event, emit);
       case DailyWordStudied():
@@ -61,11 +64,13 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     Emitter<ProgressionState> emit,
   ) async {
     final result = await _repository.saveProfile(updated);
-    emit(state.copyWith(
-      profile: result.isSuccess ? updated : state.profile,
-      status: ProgressionStatus.ready,
-      saveFailures: state.saveFailures + (result.isSuccess ? 0 : 1),
-    ));
+    emit(
+      state.copyWith(
+        profile: result.isSuccess ? updated : state.profile,
+        status: ProgressionStatus.ready,
+        saveFailures: state.saveFailures + (result.isSuccess ? 0 : 1),
+      ),
+    );
   }
 
   Future<void> _onStarted(
@@ -133,8 +138,12 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final spec = CompanionCatalog.byId(event.companionId);
     if (!p.unlockedCompanionIds.contains(spec.id)) return;
     final updated = p.copyWith(
-      activeAdultCompanionId: spec.worldMode.isAdult ? spec.id : p.activeAdultCompanionId,
-      activeChildCompanionId: spec.worldMode.isChildren ? spec.id : p.activeChildCompanionId,
+      activeAdultCompanionId: spec.worldMode.isAdult
+          ? spec.id
+          : p.activeAdultCompanionId,
+      activeChildCompanionId: spec.worldMode.isChildren
+          ? spec.id
+          : p.activeChildCompanionId,
     );
     await _saveChange(updated, emit);
   }
@@ -150,8 +159,12 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final updated = p.copyWith(
       coins: alreadyOwned ? p.coins : p.coins - spec.unlockCostCoins,
       unlockedCompanionIds: {...p.unlockedCompanionIds, spec.id},
-      activeAdultCompanionId: spec.worldMode.isAdult ? spec.id : p.activeAdultCompanionId,
-      activeChildCompanionId: spec.worldMode.isChildren ? spec.id : p.activeChildCompanionId,
+      activeAdultCompanionId: spec.worldMode.isAdult
+          ? spec.id
+          : p.activeAdultCompanionId,
+      activeChildCompanionId: spec.worldMode.isChildren
+          ? spec.id
+          : p.activeChildCompanionId,
     );
     await _saveChange(updated, emit);
   }
@@ -182,7 +195,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final p = state.profile;
     final item = CompanionCatalog.itemById(event.itemId);
     final hero = CompanionCatalog.byId(event.companionId);
-    if (item == null || item.worldMode != hero.worldMode ||
+    if (item == null ||
+        item.worldMode != hero.worldMode ||
         !p.unlockedCompanionIds.contains(hero.id)) {
       return;
     }
@@ -215,6 +229,35 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     await _saveChange(updated, emit);
   }
 
+  Future<void> _equipLook(
+    WardrobeSetEquipped event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final p = state.profile;
+    final hero = CompanionCatalog.byId(event.companionId);
+    if (hero.id != event.companionId ||
+        !p.unlockedCompanionIds.contains(hero.id)) {
+      return;
+    }
+    final look = wardrobeSets
+        .where((s) => s.world == hero.worldMode && s.key == event.setKey)
+        .firstOrNull;
+    if (look == null) return;
+    final equipment = look.equipment;
+    if (!p.ownedShopItemIds.containsAll(equipment.values)) return;
+
+    final bucket = CompanionCatalog.wardrobeFor(hero.id);
+    await _saveChange(
+      p.copyWith(
+        equippedItemsByCompanion: {
+          ...p.equippedItemsByCompanion,
+          bucket: {...p.equippedItemsFor(bucket), ...equipment},
+        },
+      ),
+      emit,
+    );
+  }
+
   Future<void> _onCompanionSlotOverridden(
     CompanionSlotOverridden event,
     Emitter<ProgressionState> emit,
@@ -222,7 +265,9 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     final p = state.profile;
     final hero = CompanionCatalog.byId(event.companionId);
     if (!p.unlockedCompanionIds.contains(hero.id)) return;
-    if (!CompanionItemSlot.values.any((slot) => slot.storageKey == event.slotKey)) {
+    if (!CompanionItemSlot.values.any(
+      (slot) => slot.storageKey == event.slotKey,
+    )) {
       return;
     }
     if (event.itemId != null && event.itemId != 'none') {

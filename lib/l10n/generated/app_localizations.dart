@@ -6562,6 +6562,948 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crossed Skis'**
   String get lookKidBackPeak;
+
+  /// No description provided for @armoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hero Armory'**
+  String get armoryTitle;
+
+  /// No description provided for @armoryBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Box'**
+  String get armoryBox;
+
+  /// No description provided for @armoryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get armoryClose;
+
+  /// No description provided for @armoryHeroes.
+  ///
+  /// In en, this message translates to:
+  /// **'Heroes'**
+  String get armoryHeroes;
+
+  /// No description provided for @armoryBuddies.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddies'**
+  String get armoryBuddies;
+
+  /// No description provided for @armorySets.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks'**
+  String get armorySets;
+
+  /// No description provided for @armoryWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get armoryWeapons;
+
+  /// No description provided for @armoryToys.
+  ///
+  /// In en, this message translates to:
+  /// **'Toys'**
+  String get armoryToys;
+
+  /// No description provided for @armoryOutfits.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits'**
+  String get armoryOutfits;
+
+  /// No description provided for @armoryHeadgear.
+  ///
+  /// In en, this message translates to:
+  /// **'Headgear'**
+  String get armoryHeadgear;
+
+  /// No description provided for @armoryHats.
+  ///
+  /// In en, this message translates to:
+  /// **'Hats'**
+  String get armoryHats;
+
+  /// No description provided for @armoryShields.
+  ///
+  /// In en, this message translates to:
+  /// **'Shields'**
+  String get armoryShields;
+
+  /// No description provided for @armoryTreasures.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasures'**
+  String get armoryTreasures;
+
+  /// No description provided for @armoryCloaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloaks'**
+  String get armoryCloaks;
+
+  /// No description provided for @armoryWings.
+  ///
+  /// In en, this message translates to:
+  /// **'Wings'**
+  String get armoryWings;
+
+  /// No description provided for @armoryMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Level'**
+  String get armoryMax;
+
+  /// No description provided for @armoryLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String armoryLevel(int level);
+
+  /// No description provided for @armoryUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade · {coins}'**
+  String armoryUpgrade(int coins);
+
+  /// No description provided for @armorySelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Hero'**
+  String get armorySelect;
+
+  /// No description provided for @armoryPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick buddy'**
+  String get armoryPick;
+
+  /// No description provided for @armoryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get armoryActive;
+
+  /// No description provided for @armoryChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get armoryChoose;
+
+  /// No description provided for @armoryCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins'**
+  String armoryCost(int coins);
+
+  /// No description provided for @armoryBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy · {coins}'**
+  String armoryBuy(int coins);
+
+  /// No description provided for @armoryBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp}% XP · +{gold}% Coins'**
+  String armoryBonus(int xp, int gold);
+
+  /// No description provided for @armoryWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get armoryWear;
+
+  /// No description provided for @armoryTakeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Put away'**
+  String get armoryTakeOff;
+
+  /// No description provided for @armoryDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get armoryDefault;
+
+  /// No description provided for @armoryNoHat.
+  ///
+  /// In en, this message translates to:
+  /// **'No Headgear'**
+  String get armoryNoHat;
+
+  /// No description provided for @armoryNoCloak.
+  ///
+  /// In en, this message translates to:
+  /// **'No Cape'**
+  String get armoryNoCloak;
+
+  /// No description provided for @armoryNoShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty Hand'**
+  String get armoryNoShield;
+
+  /// No description provided for @armoryTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try on'**
+  String get armoryTry;
+
+  /// No description provided for @armoryPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'This piece'**
+  String get armoryPiece;
+
+  /// No description provided for @armoryWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Full look'**
+  String get armoryWhole;
+
+  /// No description provided for @armoryEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get armoryEquipped;
+
+  /// No description provided for @armoryOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 5 owned'**
+  String armoryOwned(int count);
+
+  /// No description provided for @armoryMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Need {coins} more coins'**
+  String armoryMissing(int coins);
+
+  /// No description provided for @armoryPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get armoryPreview;
+
+  /// No description provided for @armoryEquipSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip full look'**
+  String get armoryEquipSet;
+
+  /// No description provided for @armoryPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get armoryPurchased;
+
+  /// No description provided for @armoryOwnedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned only'**
+  String get armoryOwnedOnly;
+
+  /// No description provided for @armoryShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get armoryShowAll;
+
+  /// No description provided for @armoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pieces owned here yet'**
+  String get armoryEmpty;
+
+  /// No description provided for @armoryHeroKnightAldric.
+  ///
+  /// In en, this message translates to:
+  /// **'Sir Aldric'**
+  String get armoryHeroKnightAldric;
+
+  /// No description provided for @armoryHeroKnightLyra.
+  ///
+  /// In en, this message translates to:
+  /// **'Lady Lyra'**
+  String get armoryHeroKnightLyra;
+
+  /// No description provided for @armoryHeroRangerSylva.
+  ///
+  /// In en, this message translates to:
+  /// **'Sylva'**
+  String get armoryHeroRangerSylva;
+
+  /// No description provided for @armoryHeroMageOrin.
+  ///
+  /// In en, this message translates to:
+  /// **'Orin'**
+  String get armoryHeroMageOrin;
+
+  /// No description provided for @armoryHeroRogueKael.
+  ///
+  /// In en, this message translates to:
+  /// **'Kael'**
+  String get armoryHeroRogueKael;
+
+  /// No description provided for @armoryHeroWardenEira.
+  ///
+  /// In en, this message translates to:
+  /// **'Eira'**
+  String get armoryHeroWardenEira;
+
+  /// No description provided for @armoryHeroWeaverNima.
+  ///
+  /// In en, this message translates to:
+  /// **'Nima'**
+  String get armoryHeroWeaverNima;
+
+  /// No description provided for @armoryHeroSmithAzra.
+  ///
+  /// In en, this message translates to:
+  /// **'Azra'**
+  String get armoryHeroSmithAzra;
+
+  /// No description provided for @armoryHeroAnimalBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip'**
+  String get armoryHeroAnimalBear;
+
+  /// No description provided for @armoryHeroAnimalFox.
+  ///
+  /// In en, this message translates to:
+  /// **'Maple'**
+  String get armoryHeroAnimalFox;
+
+  /// No description provided for @armoryHeroAnimalOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumi'**
+  String get armoryHeroAnimalOwl;
+
+  /// No description provided for @armoryHeroAnimalBunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Clover'**
+  String get armoryHeroAnimalBunny;
+
+  /// No description provided for @armoryHeroAnimalPanda.
+  ///
+  /// In en, this message translates to:
+  /// **'Boba'**
+  String get armoryHeroAnimalPanda;
+
+  /// No description provided for @armoryHeroAnimalLion.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get armoryHeroAnimalLion;
+
+  /// No description provided for @armoryHeroAnimalElephant.
+  ///
+  /// In en, this message translates to:
+  /// **'Puddle'**
+  String get armoryHeroAnimalElephant;
+
+  /// No description provided for @armoryHeroAnimalKitten.
+  ///
+  /// In en, this message translates to:
+  /// **'Peaches'**
+  String get armoryHeroAnimalKitten;
+
+  /// No description provided for @armoryTitleKnightAldric.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight of the Citadel'**
+  String get armoryTitleKnightAldric;
+
+  /// No description provided for @armoryTitleKnightLyra.
+  ///
+  /// In en, this message translates to:
+  /// **'Paladin of the Dawn'**
+  String get armoryTitleKnightLyra;
+
+  /// No description provided for @armoryTitleRangerSylva.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Wilds'**
+  String get armoryTitleRangerSylva;
+
+  /// No description provided for @armoryTitleMageOrin.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlit Archivist'**
+  String get armoryTitleMageOrin;
+
+  /// No description provided for @armoryTitleRogueKael.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooftop Courier'**
+  String get armoryTitleRogueKael;
+
+  /// No description provided for @armoryTitleWardenEira.
+  ///
+  /// In en, this message translates to:
+  /// **'Warden of the Fjord'**
+  String get armoryTitleWardenEira;
+
+  /// No description provided for @armoryTitleWeaverNima.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of Hours'**
+  String get armoryTitleWeaverNima;
+
+  /// No description provided for @armoryTitleSmithAzra.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Flame'**
+  String get armoryTitleSmithAzra;
+
+  /// No description provided for @armoryTitleAnimalBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic Planner'**
+  String get armoryTitleAnimalBear;
+
+  /// No description provided for @armoryTitleAnimalFox.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Collector'**
+  String get armoryTitleAnimalFox;
+
+  /// No description provided for @armoryTitleAnimalOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime Reader'**
+  String get armoryTitleAnimalOwl;
+
+  /// No description provided for @armoryTitleAnimalBunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Garden Helper'**
+  String get armoryTitleAnimalBunny;
+
+  /// No description provided for @armoryTitleAnimalPanda.
+  ///
+  /// In en, this message translates to:
+  /// **'Bamboo Baker'**
+  String get armoryTitleAnimalPanda;
+
+  /// No description provided for @armoryTitleAnimalLion.
+  ///
+  /// In en, this message translates to:
+  /// **'Giggle Leader'**
+  String get armoryTitleAnimalLion;
+
+  /// No description provided for @armoryTitleAnimalElephant.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble Artist'**
+  String get armoryTitleAnimalElephant;
+
+  /// No description provided for @armoryTitleAnimalKitten.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Watcher'**
+  String get armoryTitleAnimalKitten;
+
+  /// No description provided for @armoryTierSquire.
+  ///
+  /// In en, this message translates to:
+  /// **'Squire'**
+  String get armoryTierSquire;
+
+  /// No description provided for @armoryTierPaladin.
+  ///
+  /// In en, this message translates to:
+  /// **'Paladin'**
+  String get armoryTierPaladin;
+
+  /// No description provided for @armoryTierGrandmaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandmaster'**
+  String get armoryTierGrandmaster;
+
+  /// No description provided for @armoryTierMythicSovereign.
+  ///
+  /// In en, this message translates to:
+  /// **'Mythic Sovereign'**
+  String get armoryTierMythicSovereign;
+
+  /// No description provided for @armoryTierLittleCub.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Cub'**
+  String get armoryTierLittleCub;
+
+  /// No description provided for @armoryTierTrailScout.
+  ///
+  /// In en, this message translates to:
+  /// **'Trail Scout'**
+  String get armoryTierTrailScout;
+
+  /// No description provided for @armoryTierForestGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest Guardian'**
+  String get armoryTierForestGuardian;
+
+  /// No description provided for @armoryTierWonderLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Wonder Legend'**
+  String get armoryTierWonderLegend;
+
+  /// No description provided for @armoryGearArmorySunfireBlade.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunfire Greatsword'**
+  String get armoryGearArmorySunfireBlade;
+
+  /// No description provided for @armoryGearArmoryAstralLance.
+  ///
+  /// In en, this message translates to:
+  /// **'Astral Halberd'**
+  String get armoryGearArmoryAstralLance;
+
+  /// No description provided for @armoryGearWeaponElvenBow.
+  ///
+  /// In en, this message translates to:
+  /// **'Elven Longbow'**
+  String get armoryGearWeaponElvenBow;
+
+  /// No description provided for @armoryGearWeaponAzureStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Azure Orb Staff'**
+  String get armoryGearWeaponAzureStaff;
+
+  /// No description provided for @armoryGearWeaponSolarStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Scepter'**
+  String get armoryGearWeaponSolarStaff;
+
+  /// No description provided for @armoryGearWeaponShadowDaggers.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadowfang Daggers'**
+  String get armoryGearWeaponShadowDaggers;
+
+  /// No description provided for @armoryGearWeaponFrostAxe.
+  ///
+  /// In en, this message translates to:
+  /// **'Frostbite Greataxe'**
+  String get armoryGearWeaponFrostAxe;
+
+  /// No description provided for @armoryGearWeaponDwarfHammer.
+  ///
+  /// In en, this message translates to:
+  /// **'Runed Warhammer'**
+  String get armoryGearWeaponDwarfHammer;
+
+  /// No description provided for @armoryGearWeaponVoidGreatsword.
+  ///
+  /// In en, this message translates to:
+  /// **'Voidbringer Greatsword'**
+  String get armoryGearWeaponVoidGreatsword;
+
+  /// No description provided for @armoryGearArmoryAegisShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Aegis of Dawn'**
+  String get armoryGearArmoryAegisShield;
+
+  /// No description provided for @armoryGearArmoryArcaneTome.
+  ///
+  /// In en, this message translates to:
+  /// **'Runed Grimoire'**
+  String get armoryGearArmoryArcaneTome;
+
+  /// No description provided for @armoryGearOffhandCitadelShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Citadel Kite Shield'**
+  String get armoryGearOffhandCitadelShield;
+
+  /// No description provided for @armoryGearOffhandOakBuckler.
+  ///
+  /// In en, this message translates to:
+  /// **'Oak & Iron Buckler'**
+  String get armoryGearOffhandOakBuckler;
+
+  /// No description provided for @armoryGearOffhandManaOrb.
+  ///
+  /// In en, this message translates to:
+  /// **'Levitating Mana Orb'**
+  String get armoryGearOffhandManaOrb;
+
+  /// No description provided for @armoryGearOffhandLantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly Lantern'**
+  String get armoryGearOffhandLantern;
+
+  /// No description provided for @armoryGearHeadSteelHelm.
+  ///
+  /// In en, this message translates to:
+  /// **'Vanguard Greathelm'**
+  String get armoryGearHeadSteelHelm;
+
+  /// No description provided for @armoryGearHeadRangerHood.
+  ///
+  /// In en, this message translates to:
+  /// **'Sylvan Ranger Hood'**
+  String get armoryGearHeadRangerHood;
+
+  /// No description provided for @armoryGearHeadWizardHat.
+  ///
+  /// In en, this message translates to:
+  /// **'Archmage\'s Hat'**
+  String get armoryGearHeadWizardHat;
+
+  /// No description provided for @armoryGearHeadShadowCowl.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightstalker Cowl'**
+  String get armoryGearHeadShadowCowl;
+
+  /// No description provided for @armoryGearHeadGoldTiara.
+  ///
+  /// In en, this message translates to:
+  /// **'Celestial Tiara'**
+  String get armoryGearHeadGoldTiara;
+
+  /// No description provided for @armoryGearHeadRoyalCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sovereign Crown'**
+  String get armoryGearHeadRoyalCrown;
+
+  /// No description provided for @armoryGearHeadHornedHelm.
+  ///
+  /// In en, this message translates to:
+  /// **'Dreadhorn Helm'**
+  String get armoryGearHeadHornedHelm;
+
+  /// No description provided for @armoryGearOutfitCitadelPlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Citadel Vanguard Plate'**
+  String get armoryGearOutfitCitadelPlate;
+
+  /// No description provided for @armoryGearOutfitSylvanGarb.
+  ///
+  /// In en, this message translates to:
+  /// **'Sylvan Ranger Leathers'**
+  String get armoryGearOutfitSylvanGarb;
+
+  /// No description provided for @armoryGearOutfitArchonRobes.
+  ///
+  /// In en, this message translates to:
+  /// **'Archon Starweave Robes'**
+  String get armoryGearOutfitArchonRobes;
+
+  /// No description provided for @armoryGearOutfitNightGarb.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightstalker Leathers'**
+  String get armoryGearOutfitNightGarb;
+
+  /// No description provided for @armoryGearOutfitDawnRegalia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn Paladin Regalia'**
+  String get armoryGearOutfitDawnRegalia;
+
+  /// No description provided for @armoryGearOutfitObsidianPlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian Warplate'**
+  String get armoryGearOutfitObsidianPlate;
+
+  /// No description provided for @armoryGearArmoryRoyalCloak.
+  ///
+  /// In en, this message translates to:
+  /// **'Crimson Sovereign Mantle'**
+  String get armoryGearArmoryRoyalCloak;
+
+  /// No description provided for @armoryGearArmoryCelestialWings.
+  ///
+  /// In en, this message translates to:
+  /// **'Celestial Aura Wings'**
+  String get armoryGearArmoryCelestialWings;
+
+  /// No description provided for @armoryGearAuraEmeraldMantle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranger Mantle & Quiver'**
+  String get armoryGearAuraEmeraldMantle;
+
+  /// No description provided for @armoryGearAuraArcaneHalo.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcane Rune Halo'**
+  String get armoryGearAuraArcaneHalo;
+
+  /// No description provided for @armoryGearWeaponFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Rimeglass Blade'**
+  String get armoryGearWeaponFrost;
+
+  /// No description provided for @armoryGearOutfitFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora Mail'**
+  String get armoryGearOutfitFrost;
+
+  /// No description provided for @armoryGearHatFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Glacier Crown'**
+  String get armoryGearHatFrost;
+
+  /// No description provided for @armoryGearOffhandFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Polar Aegis'**
+  String get armoryGearOffhandFrost;
+
+  /// No description provided for @armoryGearBackFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism Wings'**
+  String get armoryGearBackFrost;
+
+  /// No description provided for @armoryGearWeaponDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandsickle'**
+  String get armoryGearWeaponDunes;
+
+  /// No description provided for @armoryGearOutfitDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Caravan Silks'**
+  String get armoryGearOutfitDunes;
+
+  /// No description provided for @armoryGearHatDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset Turban'**
+  String get armoryGearHatDunes;
+
+  /// No description provided for @armoryGearOffhandDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronometer'**
+  String get armoryGearOffhandDunes;
+
+  /// No description provided for @armoryGearBackDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade Winds'**
+  String get armoryGearBackDunes;
+
+  /// No description provided for @armoryGearWeaponForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Caldera Maul'**
+  String get armoryGearWeaponForge;
+
+  /// No description provided for @armoryGearOutfitForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinder Plate'**
+  String get armoryGearOutfitForge;
+
+  /// No description provided for @armoryGearHatForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Basalt Horns'**
+  String get armoryGearHatForge;
+
+  /// No description provided for @armoryGearOffhandForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Furnace Guard'**
+  String get armoryGearOffhandForge;
+
+  /// No description provided for @armoryGearBackForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Drake Wings'**
+  String get armoryGearBackForge;
+
+  /// No description provided for @armoryGearWeaponArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Quill of Orbits'**
+  String get armoryGearWeaponArchive;
+
+  /// No description provided for @armoryGearOutfitArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Starlit Robes'**
+  String get armoryGearOutfitArchive;
+
+  /// No description provided for @armoryGearHatArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Astral Diadem'**
+  String get armoryGearHatArchive;
+
+  /// No description provided for @armoryGearOffhandArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Living Atlas'**
+  String get armoryGearOffhandArchive;
+
+  /// No description provided for @armoryGearBackArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Orrery Halo'**
+  String get armoryGearBackArchive;
+
+  /// No description provided for @armoryGearKidToyPicnic.
+  ///
+  /// In en, this message translates to:
+  /// **'Berry Plush'**
+  String get armoryGearKidToyPicnic;
+
+  /// No description provided for @armoryGearKidOutfitPicnic.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic Apron'**
+  String get armoryGearKidOutfitPicnic;
+
+  /// No description provided for @armoryGearKidHatPicnic.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy Sunhat'**
+  String get armoryGearKidHatPicnic;
+
+  /// No description provided for @armoryGearKidPocketPicnic.
+  ///
+  /// In en, this message translates to:
+  /// **'Berry Basket'**
+  String get armoryGearKidPocketPicnic;
+
+  /// No description provided for @armoryGearKidBackPicnic.
+  ///
+  /// In en, this message translates to:
+  /// **'Ribbon Bow'**
+  String get armoryGearKidBackPicnic;
+
+  /// No description provided for @armoryGearKidToyOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper Boat'**
+  String get armoryGearKidToyOcean;
+
+  /// No description provided for @armoryGearKidOutfitOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Sailor Shirt'**
+  String get armoryGearKidOutfitOcean;
+
+  /// No description provided for @armoryGearKidHatOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Minnow Cap'**
+  String get armoryGearKidHatOcean;
+
+  /// No description provided for @armoryGearKidPocketOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl Shell'**
+  String get armoryGearKidPocketOcean;
+
+  /// No description provided for @armoryGearKidBackOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble Fins'**
+  String get armoryGearKidBackOcean;
+
+  /// No description provided for @armoryGearKidToyBerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Beach Ball'**
+  String get armoryGearKidToyBerry;
+
+  /// No description provided for @armoryGearKidOutfitBerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket Hoodie'**
+  String get armoryGearKidOutfitBerry;
+
+  /// No description provided for @armoryGearKidHatBerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Berry Beret'**
+  String get armoryGearKidHatBerry;
+
+  /// No description provided for @armoryGearKidPocketBerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainbow Bag'**
+  String get armoryGearKidPocketBerry;
+
+  /// No description provided for @armoryGearKidBackBerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Butterfly Wings'**
+  String get armoryGearKidBackBerry;
+
+  /// No description provided for @armoryGearKidToyHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Rubber Duck'**
+  String get armoryGearKidToyHoney;
+
+  /// No description provided for @armoryGearKidOutfitHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Bee Sweater'**
+  String get armoryGearKidOutfitHoney;
+
+  /// No description provided for @armoryGearKidHatHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Bumble Band'**
+  String get armoryGearKidHatHoney;
+
+  /// No description provided for @armoryGearKidPocketHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey Jar'**
+  String get armoryGearKidPocketHoney;
+
+  /// No description provided for @armoryGearKidBackHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Wings'**
+  String get armoryGearKidBackHoney;
+
+  /// No description provided for @armoryCurrentScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Home scene'**
+  String get armoryCurrentScene;
+
+  /// No description provided for @armoryUseScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as Home scenery'**
+  String get armoryUseScene;
 }
 
 class _AppLocalizationsDelegate

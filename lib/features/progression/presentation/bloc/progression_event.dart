@@ -75,6 +75,17 @@ final class ShopItemPurchasedOrEquipped extends ProgressionEvent {
   List<Object?> get props => [companionId, itemId];
 }
 
+/// Equip an already owned complete look in a single save. This cannot buy gear.
+final class WardrobeSetEquipped extends ProgressionEvent {
+  const WardrobeSetEquipped({required this.companionId, required this.setKey});
+
+  final String companionId;
+  final String setKey;
+
+  @override
+  List<Object?> get props => [companionId, setKey];
+}
+
 final class CompanionSlotOverridden extends ProgressionEvent {
   const CompanionSlotOverridden({
     required this.companionId,

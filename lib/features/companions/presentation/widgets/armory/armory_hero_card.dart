@@ -1,7 +1,9 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../catalog/armory_labels.dart';
 import '../companion_figure.dart';
 
 class ArmoryHeroCard extends StatelessWidget {
@@ -70,7 +72,7 @@ class ArmoryHeroCard extends StatelessWidget {
                 ),
               ),
               Text(
-                spec.name,
+                context.l10n.heroLabel(spec),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
@@ -83,7 +85,10 @@ class ArmoryHeroCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                '+${spec.baseXpBonusPercent}% XP · +${spec.baseCoinBonusPercent}% Coins',
+                context.l10n.armoryBonus(
+                  spec.baseXpBonusPercent,
+                  spec.baseCoinBonusPercent,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -96,7 +101,7 @@ class ArmoryHeroCard extends StatelessWidget {
               const SizedBox(height: 7),
               SizedBox(
                 width: double.infinity,
-                height: 34,
+                height: 48,
                 child: FilledButton(
                   onPressed: isActive
                       ? null
@@ -119,10 +124,10 @@ class ArmoryHeroCard extends StatelessWidget {
                   ),
                   child: Text(
                     isActive
-                        ? 'Active'
+                        ? context.l10n.armoryActive
                         : isUnlocked
-                        ? 'Select'
-                        : '${spec.unlockCostCoins} coins',
+                        ? context.l10n.armoryChoose
+                        : context.l10n.armoryCost(spec.unlockCostCoins),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,

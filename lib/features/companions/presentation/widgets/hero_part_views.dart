@@ -13,6 +13,7 @@ class HeroSvgCrop extends StatefulWidget {
     super.key,
     required this.assetPaths,
     required this.cropRect,
+    this.fitInk = false,
     this.width,
     this.height,
     this.colorFilter,
@@ -20,6 +21,7 @@ class HeroSvgCrop extends StatefulWidget {
 
   final List<String> assetPaths;
   final Rect cropRect;
+  final bool fitInk;
   final double? width;
   final double? height;
   final ColorFilter? colorFilter;
@@ -68,7 +70,9 @@ class _HeroSvgCropState extends State<HeroSvgCrop> {
           painter: _MultiLayerCropPainter(
             paths: widget.assetPaths,
             parts: _parts,
-            cropRect: widget.cropRect,
+            cropRect: widget.fitInk && _parts.length == 1
+                ? HeroPartCache.inkBounds(_parts.values.single)
+                : widget.cropRect,
             colorFilter: widget.colorFilter,
           ),
         ),
@@ -117,7 +121,12 @@ class _MultiLayerCropPainter extends CustomPainter {
         HeroPartCache.drawLayer(canvas, svg, effective);
         canvas.restore();
       } else {
-        SvgPictureCache.paintInto(canvas, svg, bounds, colorFilter: colorFilter);
+        SvgPictureCache.paintInto(
+          canvas,
+          svg,
+          bounds,
+          colorFilter: colorFilter,
+        );
       }
     }
     canvas.restore();
@@ -155,6 +164,7 @@ class HeroGearIcon extends StatelessWidget {
     return HeroSvgCrop(
       assetPaths: [path],
       cropRect: HeroVisualCatalog.thumbRect(itemId),
+      fitInk: CompanionCatalog.setsByItem.containsKey(itemId),
       width: width ?? size,
       height: height ?? size,
       colorFilter: colorFilter,
