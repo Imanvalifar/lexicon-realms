@@ -1,3 +1,5 @@
+import 'passage.dart';
+import 'sanctuary_rails.dart';
 import 'scenery.dart';
 
 /// Independently composed portrait and landscape scenes.
@@ -12,6 +14,11 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(Traveler.owl, 24, 33, 58, 16, rise: 6, scale: .75, seconds: 8),
+      Passage(Traveler.moth, 7, 22, 16, 31, rise: 1, scale: .72, seconds: 6),
+      Passage(Traveler.koi, 48, 55, 80, 54, rise: 1, scale: .63, seconds: 10),
+    ],
   ),
   'adult/realms/saffron_wide': Scenery(
     [
@@ -22,6 +29,11 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(Traveler.bat, 15, 28, 39, 14, rise: 2, scale: .62),
+      Passage(Traveler.scholar, 30, 68, 73, 68, scale: .68, seconds: 22),
+      Passage(Traveler.moth, 76, 12, 92, 27, rise: 3, scale: .59, seconds: 4),
+    ],
   ),
   'adult/realms/skydock': Scenery(
     [
@@ -32,6 +44,20 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(
+        Traveler.balloon,
+        28,
+        12,
+        43,
+        17,
+        rise: 2,
+        scale: .61,
+        seconds: 13,
+      ),
+      Passage(Traveler.swift, 9, 38, 47, 41, rise: 7, scale: .78, seconds: 6),
+      Passage(Traveler.swift, 58, 39, 89, 33, rise: -4, scale: .66),
+    ],
   ),
   'adult/realms/skydock_wide': Scenery(
     [
@@ -41,6 +67,29 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(
+        Traveler.courier,
+        60,
+        42.4,
+        73,
+        42.4,
+        scale: .46,
+        seconds: 10,
+        foreground: dockPosts,
+      ),
+      Passage(Traveler.swift, 4, 27, 40, 10, rise: 3, scale: .7, seconds: 8),
+      Passage(
+        Traveler.balloon,
+        75,
+        17,
+        86,
+        25,
+        rise: 3,
+        scale: .54,
+        seconds: 12,
+      ),
+    ],
   ),
   'adult/realms/terrace': Scenery(
     [
@@ -53,6 +102,20 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(
+        Traveler.courier,
+        3,
+        44.2,
+        32,
+        45.2,
+        scale: .45,
+        seconds: 10,
+        foreground: terraceBalustrade,
+      ),
+      Passage(Traveler.gull, 19, 24, 58, 18, rise: 5, scale: .76, seconds: 8),
+      Passage(Traveler.gull, 28, 10, 50, 8, rise: 1, scale: .45, seconds: 9),
+    ],
   ),
   'adult/realms/terrace_wide': Scenery(
     [
@@ -64,6 +127,21 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(
+        Traveler.scholar,
+        6,
+        47.9,
+        37,
+        49.6,
+        rise: -.1,
+        scale: .4,
+        seconds: 14,
+        foreground: terraceGallery,
+      ),
+      Passage(Traveler.gull, 10, 29, 49, 15, rise: 5, scale: .63, seconds: 9),
+      Passage(Traveler.koi, 22, 62, 32, 60.6, rise: .2, scale: .6, seconds: 8),
+    ],
   ),
   'kid/realms/buttonberry': Scenery(
     [
@@ -75,6 +153,30 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(
+        Traveler.courier,
+        18,
+        47.3,
+        40,
+        47.2,
+        rise: 2.04,
+        scale: .54,
+        seconds: 9,
+        foreground: orchardRail,
+      ),
+      Passage(Traveler.bee, 65, 56, 88, 49, rise: 2, scale: .92, seconds: 5),
+      Passage(
+        Traveler.dragonfly,
+        10,
+        53,
+        43,
+        55,
+        rise: 3,
+        scale: .79,
+        seconds: 6,
+      ),
+    ],
   ),
   'kid/realms/buttonberry_wide': Scenery(
     [
@@ -85,6 +187,30 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(
+        Traveler.courier,
+        14,
+        50.1,
+        27,
+        49.7,
+        rise: 2.14,
+        scale: .5,
+        seconds: 9,
+        foreground: orchardPosts,
+      ),
+      Passage(Traveler.bee, 65, 53, 88, 49, rise: 4, scale: .85),
+      Passage(
+        Traveler.hummingbird,
+        32,
+        37,
+        42,
+        17,
+        rise: 1,
+        scale: .79,
+        seconds: 5,
+      ),
+    ],
   ),
   'kid/realms/firefly': Scenery(
     [
@@ -97,6 +223,11 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(Traveler.moth, 32, 37, 49, 27, rise: 3, scale: .95, seconds: 5),
+      Passage(Traveler.owl, 39, 18, 65, 11, rise: 5, scale: .67, seconds: 8),
+      Passage(Traveler.dragonfly, 12, 46, 32, 44, rise: 3, scale: .76),
+    ],
   ),
   'kid/realms/firefly_wide': Scenery(
     [
@@ -108,6 +239,11 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(Traveler.moth, 62, 45, 74, 49, rise: 4, scale: .84),
+      Passage(Traveler.owl, 11, 29, 29, 23, rise: 7, scale: .71),
+      Passage(Traveler.koi, 18, 54, 36, 55, rise: .3, scale: .56, seconds: 6),
+    ],
   ),
   'kid/realms/snowbell': Scenery(
     [
@@ -119,6 +255,19 @@ const sanctuaryProfiles = <String, Scenery>{
     aspect: 2 / 3,
     focusX: .62,
     focusY: .24,
+    passages: [
+      Passage(
+        Traveler.climber,
+        14,
+        47.6,
+        47,
+        45.6,
+        rise: 2.88,
+        scale: .61,
+        seconds: 12,
+      ),
+      Passage(Traveler.owl, 18, 16, 56, 10, rise: 4, scale: .62),
+    ],
   ),
   'kid/realms/snowbell_wide': Scenery(
     [
@@ -129,5 +278,20 @@ const sanctuaryProfiles = <String, Scenery>{
     ],
     aspect: 3 / 2,
     focusY: .32,
+    passages: [
+      Passage(
+        Traveler.climber,
+        29,
+        56.7,
+        46.5,
+        54.5,
+        rise: 3,
+        scale: .56,
+        seconds: 10,
+        foreground: snowyRail,
+      ),
+      Passage(Traveler.gull, 4, 26, 38, 18, rise: 6, scale: .72),
+      Passage(Traveler.gull, 26, 8, 52, 15, rise: 3, scale: .53, seconds: 9),
+    ],
   ),
 };

@@ -394,7 +394,6 @@ class _JourneyTabState extends State<JourneyTab> {
                       selected: backdrop,
                       world: palette.mode,
                       maps: bundle?.maps ?? const [],
-                      recommended: recommended?.mapId,
                     ),
                   ),
                 );

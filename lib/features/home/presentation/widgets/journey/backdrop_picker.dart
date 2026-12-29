@@ -15,11 +15,9 @@ class BackdropPicker extends StatelessWidget {
     required this.world,
     required this.selected,
     required this.maps,
-    required this.recommended,
   });
   final WorldMode world;
   final String selected;
-  final String? recommended;
   final List<TreasureMap> maps;
 
   String _label(SanctuaryArt scene, AppLocalizations l10n) => switch (scene) {
@@ -35,18 +33,14 @@ class BackdropPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scenes = SanctuaryArt.forWorld(world);
-    final cards = <({String id, String label, String image})>[
+    final cards = <({String id, String label, String? image})>[
       for (final scene in scenes)
         (
           id: scene.id,
           label: _label(scene, l10n),
           image: scene.art(true).source,
         ),
-      (
-        id: SanctuaryArt.followJourney,
-        label: l10n.homeFollow,
-        image: RealmArt.path(recommended, children: world.isChildren),
-      ),
+      (id: SanctuaryArt.followJourney, label: l10n.homeFollow, image: null),
       for (final map in maps)
         if (RealmArt.islands.containsKey(map.id))
           (
@@ -101,17 +95,20 @@ class BackdropPicker extends StatelessWidget {
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          Image(
-                            image: AvifAsset(
-                              card.image,
-                              thumbnailWidth:
-                                  View.of(context).devicePixelRatio > 1.5
-                                  ? 352
-                                  : 176,
-                            ),
-                            fit: BoxFit.cover,
-                            excludeFromSemantics: true,
-                          ),
+                          if (card.image case final String path)
+                            Image(
+                              image: AvifAsset(
+                                path,
+                                thumbnailWidth:
+                                    View.of(context).devicePixelRatio > 1.5
+                                    ? 352
+                                    : 176,
+                              ),
+                              fit: BoxFit.cover,
+                              excludeFromSemantics: true,
+                            )
+                          else
+                            const _JourneyCompass(),
                           const DecoratedBox(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -167,6 +164,79 @@ class BackdropPicker extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The automatic choice has its own compass so the gallery never repeats
+/// one of the island paintings.
+class _JourneyCompass extends StatelessWidget {
+  const _JourneyCompass();
+
+  @override
+  Widget build(BuildContext context) {
+    final light = context.worldPalette.mode.isChildren;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          radius: .85,
+          center: const Alignment(0, -.18),
+          colors: light
+              ? const [Color(0xff39bdad), Color(0xff1b6286)]
+              : const [Color(0xff40609c), Color(0xff231447)],
+        ),
+      ),
+      child: const FractionallySizedBox(
+        alignment: Alignment(0, -.5),
+        heightFactor: .64,
+        child: FittedBox(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox(width: 106, height: 58),
+              Icon(Icons.wb_sunny_outlined, size: 55, color: Color(0xffffcb64)),
+              Icon(Icons.circle, size: 41, color: Color(0xff313a72)),
+              Icon(Icons.explore_rounded, size: 39, color: Color(0xffffecc7)),
+              Positioned(
+                left: 10,
+                top: 13,
+                child: Icon(
+                  Icons.auto_awesome,
+                  size: 13,
+                  color: Color(0xffffcb64),
+                ),
+              ),
+              Positioned(
+                right: 10,
+                bottom: 16,
+                child: Icon(
+                  Icons.auto_awesome,
+                  size: 17,
+                  color: Color(0xffffecc7),
+                ),
+              ),
+              Positioned(
+                right: 7,
+                top: 8,
+                child: Icon(
+                  Icons.star_rounded,
+                  size: 7,
+                  color: Color(0xffffcb64),
+                ),
+              ),
+              Positioned(
+                left: 2,
+                bottom: 11,
+                child: Icon(
+                  Icons.star_rounded,
+                  size: 8,
+                  color: Color(0xffffecc7),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

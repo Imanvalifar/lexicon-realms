@@ -82,3 +82,11 @@ The six original Home settings each have two separately composed ImageGen painti
 Each world offers three of these settings, its 22 island views and one option that follows the current journey. The two selections persist independently. Existing saves start on the terrace or at Buttonberry. A picker tile uses a small still thumbnail. Only the selected background runs a live scene. The foreground character and the controls stay outside the backdrop painter.
 
 See [SanctuaryArt](../lib/core/environment/sanctuary_art.dart), the [profiles](../lib/core/environment/sanctuary_profiles.dart) and the [Home interaction test](../test/widget/responsive_sanctuary_test.dart). The test checks the bounds and hit targets of the active character and actions at 12 viewport sizes, including 844 × 390, in English and Persian.
+
+## Wildlife and passersby
+
+All 188 paintings have at least one passage. The 216 paths use 18 original articulated designs drawn in Dart. They include migratory swifts, gulls, owls, hummingbirds, bats, bees, moths, dragonflies, koi, reef fish, mice, rabbits, crabs, planes, balloons, couriers, climbers and scholars. Each path specifies its own endpoints, height, scale and pace in the original picture. The clock is shared with the existing atmosphere layer. The stride follows the distance walked, and wings, legs and fins have separate joints. Characters turn on their route and keep their opaque centers.
+
+The map paths stay on one side of the route and outside the 160-pixel join. On wider maps each endpoint stays attached to its bank. [Foreground polygons](../lib/core/environment/sanctuary_rails.dart) clip only the traveler under bridge rails, banners and dock posts. The base artwork, foreground texture and original hedgehog clip are independent. Thumbnails skip the visitors. Reduced motion keeps the still illustration, and lower quality reduces fine details.
+
+[Traveler tests](../test/widget/traveler_test.dart) check coverage, separation between nearby paths, bank bounds, intersecting foregrounds, reversals, silhouettes and the five quality settings. For an art change, inspect the start, middle and end of each path on its full picture and the cropped view. Check that feet land on a walkable surface and aquatic life stays in the water.

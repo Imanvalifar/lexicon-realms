@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'environment_art.dart';
 import 'scenery.dart';
+import 'traveler_renderer.dart';
 
 const _tau = 2 * math.pi;
 
@@ -24,7 +25,8 @@ class _Sprite {
 /// The base image, UI and gameplay never enter this painter. All paths and
 /// radial falloffs are reused. Only small moving shapes are composited.
 class SceneryRenderer {
-  SceneryRenderer(this.profile, {this.preview = false, int seed = 0}) {
+  SceneryRenderer(this.profile, {this.preview = false, int seed = 0})
+    : _visitors = TravelerRenderer(profile.passages, seed) {
     final random = math.Random(9167 + seed);
     for (final field in profile.fields) {
       for (var i = 0; i < field.count; i++) {
@@ -34,6 +36,7 @@ class SceneryRenderer {
     }
   }
 
+  final TravelerRenderer _visitors;
   final Scenery profile;
   final bool preview;
   final _sprites = <_Sprite>[];
@@ -94,6 +97,16 @@ class SceneryRenderer {
         : (size.shortestSide / 415).clamp(preview ? .32 : .65, 1.65).toDouble();
     canvas.save();
     canvas.clipRect(Offset.zero & size);
+    if (!preview && profile.passages.isNotEmpty) {
+      _visitors.paint(
+        canvas,
+        Rect.fromLTWH(dx, dy, w, h),
+        size,
+        span,
+        seconds,
+        density,
+      );
+    }
     for (final s in _sprites) {
       final f = s.field;
       // Preserve lone landmark emitters. Fade optional particles by index
