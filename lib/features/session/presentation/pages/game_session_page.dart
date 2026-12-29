@@ -9,7 +9,6 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
-import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/games/boss_battle/game/boss_battle_game.dart';
 import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
@@ -20,19 +19,19 @@ import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/games/shared/tile_trace.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_event.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
+import 'package:lexicon_realms/features/session/presentation/models/session_viewport.dart';
 import 'package:lexicon_realms/features/session/presentation/pages/session_result_page.dart';
-import 'package:lexicon_realms/features/session/presentation/widgets/session_hud_widgets.dart';
+import 'package:lexicon_realms/features/session/presentation/widgets/session_hud.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/boss_health_header.dart';
-import '../widgets/compact_session_card.dart';
 import '../widgets/session_pause_dialog.dart';
 
 /// Hosts the live playfield and reserves safe space for the session HUD.
@@ -170,7 +169,8 @@ class _GameSessionPageState extends State<GameSessionPage>
     // Only a true background event should pause. `inactive` fires on rotation
     // and transient system UI. Hidden browser tabs also pause. We open
     // the dialog so the player always has a way to resume.
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
       if (!_pauseDialogOpen &&
           (_sessionBloc.state.phase == SessionPhase.playing ||
               _sessionBloc.state.phase == SessionPhase.feedback)) {
@@ -274,7 +274,8 @@ class _GameSessionPageState extends State<GameSessionPage>
 
     if (phase != SessionPhase.playing) return KeyEventResult.ignored;
 
-    if (event is KeyDownEvent && (_prism.currentState?.handleKey(event) ?? false)) {
+    if (event is KeyDownEvent &&
+        (_prism.currentState?.handleKey(event) ?? false)) {
       return KeyEventResult.handled;
     }
 
@@ -320,11 +321,68 @@ class _GameSessionPageState extends State<GameSessionPage>
     });
   }
 
+  Widget _buildPlayfield({
+    required BuildContext context,
+    required GameMode mode,
+    required double topClearance,
+    required PlayerProfile playerProfile,
+  }) => switch (mode) {
+    GameMode.orchardRush => OrchardBoard(
+      key: _orchard,
+      sessionBloc: _sessionBloc,
+      audio: sl<AudioService>(),
+      speech: _speechService,
+      topClearance: topClearance,
+      hintTrigger: _hintTrigger,
+      playerProfile: playerProfile,
+    ),
+    GameMode.prismPutt => PrismPuttBoard(
+      key: _prism,
+      sessionBloc: _sessionBloc,
+      audioService: sl<AudioService>(),
+      speechService: _speechService,
+      topClearance: topClearance,
+      hintTrigger: _hintTrigger,
+      playerProfile: playerProfile,
+    ),
+    GameMode.treasureQuest => TreasureQuestBoard(
+      sessionBloc: _sessionBloc,
+      audioService: sl<AudioService>(),
+      speechService: _speechService,
+      worldMode: context.read<SettingsCubit>().state.worldMode,
+      topClearance: topClearance,
+      hintTrigger: _hintTrigger,
+      playerProfile: playerProfile,
+    ),
+    GameMode.spellForge ||
+    GameMode.runeBridge ||
+    GameMode.bossBattle => _buildFlamePlayfield(),
+  };
+
+  Widget _buildFlamePlayfield() {
+    final game = _game;
+    if (game == null) return const SizedBox.shrink();
+    return TileTrace(
+      key: ValueKey(game),
+      layout: _layout!,
+      currentRound: () {
+        final state = _sessionBloc.state;
+        return state.phase == SessionPhase.playing ? state.currentIndex : null;
+      },
+      hit: (start, end) {
+        _spellForge?.trace(start, end);
+        _runeBridge?.trace(start, end);
+      },
+      child: GameWidget<FlameGame>(game: game),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final config = _sessionBloc.state.config;
     final mode = config.mode;
-    _runeBridge?.sceneryEnabled = !MediaQuery.disableAnimationsOf(context) &&
+    _runeBridge?.sceneryEnabled =
+        !MediaQuery.disableAnimationsOf(context) &&
         !MediaQuery.accessibleNavigationOf(context) &&
         (ModalRoute.isCurrentOf(context) ?? true);
     final persianEnabled = context
@@ -346,127 +404,60 @@ class _GameSessionPageState extends State<GameSessionPage>
           backgroundColor: AppColors.bgDeep,
           body: LayoutBuilder(
             builder: (context, constraints) {
-              final safePadding = MediaQuery.paddingOf(context);
-              final viewport = constraints.biggest;
-              final isPortrait = viewport.height > viewport.width;
-              final compact = viewport.shortestSide < 600;
-              final short = !isPortrait && viewport.height < 500;
-              final topBarH = short ? 48.0 : (compact ? 66.0 : 74.0);
-              final bossBarH = mode == GameMode.bossBattle
-                  ? (short ? 36.0 : (compact ? 48.0 : 56.0))
-                  : 0.0;
-              final promptCardH = short ? 78.0 : (compact && !isPortrait ? 104.0 : 132.0);
-              const promptPad = 12.0;
-              final portraitInstrH = (isPortrait && mode != GameMode.bossBattle)
-                  ? 32.0
-                  : 0.0;
-              final hudTopDp =
-                  safePadding.top +
-                  topBarH +
-                  bossBarH +
-                  promptCardH +
-                  promptPad +
-                  portraitInstrH;
-
-              final layout = GameLayout.fromViewport(
-                viewport,
-                hudTopDp: hudTopDp,
-                bottomSafeDp: safePadding.bottom + (isPortrait || short ? 0 : 30),
-                horizontalSafeDp: safePadding.left > safePadding.right
-                    ? safePadding.left : safePadding.right,
+              final viewport = SessionViewport.fromSize(
+                constraints.biggest,
+                MediaQuery.paddingOf(context),
+                mode,
               );
-              final current = _layout;
-              final usesFlame = mode == GameMode.spellForge ||
-                  mode == GameMode.runeBridge || mode == GameMode.bossBattle;
-              if (usesFlame && (current == null ||
-                  (current.width - layout.width).abs() > 0.5 ||
-                  (current.height - layout.height).abs() > 0.5 ||
-                  (current.hudBottomY - layout.hudBottomY).abs() > 1.0 ||
-                  (current.bottomInset - layout.bottomInset).abs() > 1.0 ||
-                  (current.padX - layout.padX).abs() > 1.0)) {
+              final layout = viewport.playfield;
+              final usesFlame = switch (mode) {
+                GameMode.spellForge ||
+                GameMode.runeBridge ||
+                GameMode.bossBattle => true,
+                GameMode.orchardRush ||
+                GameMode.prismPutt ||
+                GameMode.treasureQuest => false,
+              };
+              if (usesFlame && viewport.needsNewPlayfield(_layout)) {
                 _scheduleGameBuild(layout, context.l10n);
               }
-              final cardMaxWidth = layout.isPortrait
-                  ? double.infinity
-                  : (mode == GameMode.bossBattle ? 660.0 : 900.0);
 
               return Stack(
                 children: [
                   if (usesFlame)
                     Positioned.fill(
-                      child: BlocSelector<GameSessionBloc, GameSessionState, bool>(
-                        bloc: _sessionBloc,
-                        selector: (state) => state.phase != SessionPhase.paused,
-                        builder: (context, enabled) {
-                          final kids = context.worldPalette.mode.isChildren;
-                          return RealmScene(
-                            enabled: enabled,
-                            children: kids,
-                            location: config.stageId,
-                            fallback: switch (mode) {
-                              GameMode.spellForge => 'forge',
-                              GameMode.bossBattle => 'academy',
-                              _ => 'grove',
+                      child:
+                          BlocSelector<GameSessionBloc, GameSessionState, bool>(
+                            bloc: _sessionBloc,
+                            selector: (state) =>
+                                state.phase != SessionPhase.paused,
+                            builder: (context, enabled) {
+                              final kids = context.worldPalette.mode.isChildren;
+                              return RealmScene(
+                                enabled: enabled,
+                                children: kids,
+                                location: config.stageId,
+                                fallback: switch (mode) {
+                                  GameMode.spellForge => 'forge',
+                                  GameMode.bossBattle => 'academy',
+                                  _ => 'grove',
+                                },
+                                shade: kids
+                                    ? const Color(0x33100F29)
+                                    : const Color(0x73100F29),
+                              );
                             },
-                            shade: kids
-                                ? const Color(0x33100F29)
-                                : const Color(0x73100F29),
-                          );
-                        },
-                      ),
+                          ),
                     ),
                   // The Flame world is full-bleed: it fills the whole window,
                   // including the status bar, navigation bar and cutout areas.
                   Positioned.fill(
-                    child: mode == GameMode.orchardRush
-                        ? OrchardBoard(
-                            key: _orchard,
-                            sessionBloc: _sessionBloc,
-                            audio: sl<AudioService>(),
-                            speech: _speechService,
-                            topClearance: hudTopDp,
-                            hintTrigger: _hintTrigger,
-                            playerProfile: playerProfile,
-                          )
-                        : mode == GameMode.prismPutt
-                        ? PrismPuttBoard(
-                            key: _prism,
-                            sessionBloc: _sessionBloc,
-                            audioService: sl<AudioService>(),
-                            speechService: _speechService,
-                            topClearance: hudTopDp,
-                            hintTrigger: _hintTrigger,
-                            playerProfile: playerProfile,
-                          )
-                        : mode == GameMode.treasureQuest
-                        ? TreasureQuestBoard(
-                            sessionBloc: _sessionBloc,
-                            audioService: sl<AudioService>(),
-                            speechService: _speechService,
-                            worldMode: context
-                                .read<SettingsCubit>()
-                                .state
-                                .worldMode,
-                            topClearance: hudTopDp,
-                            hintTrigger: _hintTrigger,
-                            playerProfile: playerProfile,
-                          )
-                        : (_game != null
-                              ? TileTrace(
-                                  key: ValueKey(_game),
-                                  layout: _layout!,
-                                  currentRound: () {
-                                    final state = _sessionBloc.state;
-                                    return state.phase == SessionPhase.playing
-                                        ? state.currentIndex : null;
-                                  },
-                                  hit: (a, b) {
-                                    _spellForge?.trace(a, b);
-                                    _runeBridge?.trace(a, b);
-                                  },
-                                  child: GameWidget<FlameGame>(game: _game!),
-                                )
-                              : const SizedBox.shrink()),
+                    child: _buildPlayfield(
+                      context: context,
+                      mode: mode,
+                      topClearance: viewport.topClearance,
+                      playerProfile: playerProfile,
+                    ),
                   ),
                   // HUD overlays stay inside the safe area.
                   SafeArea(
@@ -479,214 +470,24 @@ class _GameSessionPageState extends State<GameSessionPage>
                           _goToResult(state);
                         }
                       },
-                      builder: (context, state) {
-                        final challenge = state.currentChallenge;
-                        final isFeedback =
-                            state.phase == SessionPhase.feedback &&
-                            challenge != null;
-                        final cardHeight = short ? promptCardH : layout.isPortrait
-                            ? (isFeedback ? 168.0 : 132.0)
-                            : (compact
-                                  ? (isFeedback ? 118.0 : 104.0)
-                                  : (isFeedback ? 142.0 : 132.0));
-                        final sessionTitle = context.l10n.sessionTitle(
-                          config.stageId,
-                          config.title,
-                          isSrsReview: config.isSrsReview,
-                        );
-                        final title =
-                            config.bossName != null &&
-                                mode != GameMode.bossBattle
-                            ? '$sessionTitle ${context.l10n.bossChallengeSuffix}'
-                            : sessionTitle;
-
-                        return Stack(
-                          children: [
-                            Column(
-                              children: [
-                                // Top HUD bar (full width, responsive internally)
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: compact ? 8 : 18,
-                                    vertical: short ? 1 : 8,
-                                  ),
-                                  child: SizedBox(
-                                    height: short ? 46 : (compact ? 50 : 58),
-                                    child: SessionTopBar(
-                                      state: state,
-                                      mode: mode,
-                                      compact: compact || viewport.width < 820,
-                                      title: title,
-                                      onPause: _openPauseDialog,
-                                      playerProfile: playerProfile,
-                                    ),
-                                  ),
-                                ),
-                                // Boss HP bar for Boss Battle
-                                if (mode == GameMode.bossBattle) ...[
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: compact ? 14 : 36,
-                                      vertical: short ? 0 : 4,
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        if (layout.isLandscape)
-                                          Text(
-                                            CompanionCatalog.byId(
-                                              playerProfile
-                                                  .activeCompanionIdFor(
-                                                    context.worldPalette.mode,
-                                                  ),
-                                            ).name,
-                                            style: TextStyle(
-                                              fontFamily: 'Fredoka',
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: compact ? 13 : 17,
-                                              color: AppColors.accent
-                                                  .withValues(alpha: 0.9),
-                                              letterSpacing: 1.2,
-                                            ),
-                                          ),
-                                        const SizedBox(width: 8),
-                                        Expanded(
-                                          child: BossHealthHeader(
-                                            state: state,
-                                            playerLevel: playerProfile.level,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                                // Prompt or Feedback card
-                                if (challenge != null &&
-                                    state.phase != SessionPhase.countdown)
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: compact ? 12 : 24,
-                                      vertical: 6,
-                                    ),
-                                    child: Center(
-                                      child: ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxWidth: cardMaxWidth,
-                                        ),
-                                        child: SizedBox(
-                                          height: cardHeight,
-                                          child: CompactSessionCard(
-                                            compact: short,
-                                            child: isFeedback
-                                              ? FeedbackCard(
-                                                  state: state,
-                                                  persianEnabled:
-                                                      persianEnabled,
-                                                  compact: compact,
-                                                  speechService: _speechService,
-                                                )
-                                              : PromptCard(
-                                                  challenge: challenge,
-                                                  mode: mode,
-                                                  persianEnabled:
-                                                      persianEnabled,
-                                                  compact: compact,
-                                                  onHint: _useHint,
-                                                  speechService: _speechService,
-                                                  onBackspace:
-                                                      mode ==
-                                                          GameMode.spellForge
-                                                      ? () => _spellForge
-                                                            ?.backspace()
-                                                      : null,
-                                                  onClear:
-                                                      mode ==
-                                                          GameMode.runeBridge
-                                                      ? () => _runeBridge
-                                                            ?.clearAllPlaced()
-                                                      : null,
-                                                ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                // Portrait: instruction sits under the prompt
-                                // card, clear of the interactive playfield.
-                                if (layout.isPortrait &&
-                                    state.phase == SessionPhase.playing &&
-                                    mode != GameMode.bossBattle)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 24,
-                                      vertical: 2,
-                                    ),
-                                    child: IgnorePointer(
-                                      child: Text(
-                                        context.l10n.modeInstruction(mode),
-                                        maxLines: 2,
-                                        textAlign: TextAlign.center,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'Nunito',
-                                          fontSize: compact ? 11 : 13,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white.withValues(
-                                            alpha: 0.55,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                const Spacer(),
-                                // Landscape: subtle instruction strip at bottom
-                                if (!layout.isPortrait &&
-                                    state.phase == SessionPhase.playing &&
-                                    !short && mode != GameMode.bossBattle)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 20,
-                                      vertical: 6,
-                                    ),
-                                    child: IgnorePointer(
-                                      child: Text(
-                                        context.l10n.modeInstruction(mode),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          fontFamily: 'Nunito',
-                                          fontSize: compact ? 11 : 13,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.white.withValues(
-                                            alpha: 0.5,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            // Countdown overlay
-                            if (state.phase == SessionPhase.countdown ||
-                                state.phase == SessionPhase.loading)
-                              Positioned.fill(
-                                child: state.phase == SessionPhase.countdown
-                                    ? CountdownOverlay(
-                                        mode: mode,
-                                        onCompleted: () => _sessionBloc.add(
-                                          const CountdownCompleted(),
-                                        ),
-                                      )
-                                    : const ColoredBox(
-                                        color: AppColors.bgDeep,
-                                        child: Center(
-                                          child: CircularProgressIndicator(),
-                                        ),
-                                      ),
-                              ),
-                          ],
-                        );
-                      },
+                      builder: (context, state) => SessionHud(
+                        config: config,
+                        state: state,
+                        viewport: viewport,
+                        playerProfile: playerProfile,
+                        persianEnabled: persianEnabled,
+                        speechService: _speechService,
+                        onPause: _openPauseDialog,
+                        onHint: _useHint,
+                        onCountdownCompleted: () =>
+                            _sessionBloc.add(const CountdownCompleted()),
+                        onBackspace: mode == GameMode.spellForge
+                            ? () => _spellForge?.backspace()
+                            : null,
+                        onClear: mode == GameMode.runeBridge
+                            ? () => _runeBridge?.clearAllPlaced()
+                            : null,
+                      ),
                     ),
                   ),
                 ],
