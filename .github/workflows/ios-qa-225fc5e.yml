@@ -1,0 +1,89 @@
+name: Private iOS QA IPA
+on:
+  push:
+    branches: [qa/ios-ipa-225fc5e]
+    paths: ['.github/workflows/ios-qa-225fc5e.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-qa-225fc5e
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Flutter
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Restore dependencies
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          flutter config --no-analytics
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+      - name: Compile physical iOS release without signing
+        run: flutter build ios --release --no-codesign --no-pub
+      - name: Package and verify device IPA
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          test -d "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")
+          lipo -archs "$app/$exe" | grep -qw arm64
+          xcrun vtool -show-build "$app/$exe"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Info.plist"
+          mkdir -p "$RUNNER_TEMP/ios-package/Payload" "$RUNNER_TEMP/ios-encrypted"
+          ditto "$app" "$RUNNER_TEMP/ios-package/Payload/Runner.app"
+          cd "$RUNNER_TEMP/ios-package"
+          zip -qry Lexicon-Realms-iOS-225fc5e-unsigned.ipa Payload
+          unzip -tq Lexicon-Realms-iOS-225fc5e-unsigned.ipa
+          shasum -a 256 Lexicon-Realms-iOS-225fc5e-unsigned.ipa > "$RUNNER_TEMP/ios-encrypted/sha256.txt"
+          # The repository is public; upload encrypted bytes only. No signing material is used.
+          cat > qa-public-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUAd8Nckw5OzROwsmgh28G8prmLzwwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjTGV4aWNvbiBSZWFsbXMgb25lLXRpbWUgUUEgYXJ0aWZh
+          Y3QwHhcNMjYxMjI5MTQzMDEwWhcNMjcwMTA1MTQzMDEwWjAuMSwwKgYDVQQDDCNM
+          ZXhpY29uIFJlYWxtcyBvbmUtdGltZSBRQSBhcnRpZmFjdDCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBALuCMwFmzAr44KGuLjPpuKQs2YMEbsZ92rb0w/4i
+          f7dKvOopCig01MzjpWUlHEd/rLkiUE5CO/yt9yBkJBLBNM9G9/QM5Wsbc/EfBLir
+          3KKZc51Mfmkvudu887rLe9gyiXvyrMbCe6VL/fs4jC+LMJjLF8wmBN042dLOgiSL
+          qGOIA0AomC2Ezyx3MeOy8JEfnGFdI4JGq3w5Jiz+I015YzoxGDm/K+dD6M1+Fw2b
+          bCJibZ2+MHnyc+8iszKAdoSZpQPpgoza+syFeu56YNdrwwhThH5btlPE88QzsIdJ
+          RlXz5g8l5nYdqj1mN2QqMrSJ5cixUROokAHAxMrB1Vqc0yaTI8PcZma5uWsQb1Wd
+          gQZd3SRGMPTsax924CbpL/dt7/ByE6W0qQ3C/SMHEUnz2zBfQ3bfZg3l3DmiEjg4
+          xmAFG2Q0e357nC8G2jMMBGjX4hJW4UY7DXpua3CDUe5YX1l2Xglf+1onmtrlRDHw
+          nhfNlQn3ffpny5o8Ur3FK7wHiQIDAQABo1MwUTAdBgNVHQ4EFgQUIR/PruKFWq/R
+          QQlZO78SGHNOamIwHwYDVR0jBBgwFoAUIR/PruKFWq/RQQlZO78SGHNOamIwDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAbLBSrnwfi4kEzUn70Rmf
+          PDIS1C+ivPwKr+cXm72l2rfcRGFPgqKdezI7ICENWNHGgTtQvfeV7kxwvt11083M
+          wEQCvSGI8vztbb79YwZ1wJIVe3Jz7DDgtd3AIY9zVSgwSHYjYyWlendSSBQI2AZ4
+          h5j7jyvV2AK5cw5YKXwkaBHA/i1FF+vTMpCS+GZTzFLfmp5/Xrnir4efwmzrdW3V
+          LKfKb7up9bBrywLxXauc2Z7h/IPmCS6ijfOxvb54P6Un/kXV4YLSwCsnmJpL11FO
+          6giNXmaLqN8sO9nK12WS3LNJZMYnq5Xyml0en2TAeyTFSEASfq0xdM98/QVN5q+9
+          6yUNZCCuZrphnsVS0KtmDwNqE36QUc9k5KeDVv5yW6C4bX8ucuEeXaID/1mjl+Hb
+          AmkqN+vw/t9wujHolLrxpWlHqf9gcD/6qXcc7vk7PSe/vEby0ZYkLm7/Lv8hQz4t
+          hqJSZu9OD41ZdFlsvMndVP4aq4522PZ7pL8SWcBg8MSo
+          -----END CERTIFICATE-----
+          CERT
+          openssl smime -encrypt -binary -aes256 -in Lexicon-Realms-iOS-225fc5e-unsigned.ipa -outform DER -out "$RUNNER_TEMP/ios-encrypted/Lexicon-Realms-iOS-225fc5e-unsigned.ipa.enc" qa-public-cert.pem
+          test -s "$RUNNER_TEMP/ios-encrypted/Lexicon-Realms-iOS-225fc5e-unsigned.ipa.enc"
+      - name: Upload encrypted private QA artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lexicon-realms-ios-225fc5e-encrypted
+          path: ${{ runner.temp }}/ios-encrypted/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
