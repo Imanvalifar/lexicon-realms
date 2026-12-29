@@ -4,6 +4,8 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_art
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'wardrobe_artwork.g.dart';
+
 export '../../domain/entities/hero_layer_spec.dart';
 export '../../domain/services/companion_artwork.dart' show kImagesRoot;
 
@@ -131,7 +133,9 @@ abstract final class HeroVisualCatalog {
   };
 
   static String? itemAssetPath(String itemId) {
-    final stem = _itemStems[itemId];
+    final stem =
+        _itemStems[itemId] ??
+        (CompanionCatalog.setsByItem.containsKey(itemId) ? itemId : null);
     return stem == null ? null : assetForStem(stem);
   }
 
@@ -147,72 +151,89 @@ abstract final class HeroVisualCatalog {
   ) {
     final canonicalId = CompanionCatalog.resolveId(companionId);
     final world = CompanionCatalog.byId(canonicalId).worldMode;
+    final ids = <CompanionItemSlot, String>{};
+    final parts = <CompanionItemSlot, String>{};
+    for (final slot in CompanionItemSlot.values) {
+      final id = equipped[slot.storageKey];
+      if (id == null) continue;
+      final item = CompanionCatalog.itemById(id);
+      if (item == null || item.worldMode != world || item.slot != slot) {
+        continue;
+      }
+      final path = itemAssetPath(id);
+      if (path == null) continue;
+      ids[slot] = id;
+      parts[slot] = path;
+    }
+    final accents = {
+      for (final entry in parts.entries)
+        entry.value: ?wardrobeAccents[ids[entry.key]],
+    };
+    final back = ids[CompanionItemSlot.cloakOrAura];
+    final wings =
+        wardrobeWings.contains(back) || back == 'armory_celestial_wings';
+    final tool = parts[CompanionItemSlot.weaponOrToy];
+    final outfit = parts[CompanionItemSlot.outfit];
     if (world.isChildren) {
       final species = canonicalId.substring('animal_'.length);
-      String? part(CompanionItemSlot slot) {
-        final id = equipped[slot.storageKey];
-        if (id == null) return null;
-        final item = CompanionCatalog.itemById(id);
-        if (item == null || item.worldMode != world || item.slot != slot) {
-          return null;
-        }
-        return itemAssetPath(id);
-      }
-
       return HeroLayerSpec(
-        backPath: part(CompanionItemSlot.cloakOrAura),
+        backPath: parts[CompanionItemSlot.cloakOrAura],
         weaponPath: null,
-        toyPath: part(CompanionItemSlot.weaponOrToy),
+        toyPath: tool,
         bodyPath: assetForStem('pet_body_$species'),
-        costumePath: part(CompanionItemSlot.outfit),
-        offhandPath: part(CompanionItemSlot.shieldOrBadge),
+        costumePath: outfit,
+        offhandPath: parts[CompanionItemSlot.shieldOrBadge],
         headPath: assetForStem('pet_face_$species'),
         eyesPath: petEyes(species),
-        hatPath: part(CompanionItemSlot.headgear),
+        hatPath: parts[CompanionItemSlot.headgear],
+        isWings: wings,
+        accents: accents,
       );
     }
     final headKey = _headKeyById[canonicalId] ?? 'aldric';
-
-    String? fromItem(String? itemId) {
-      if (itemId == null || itemId == 'none') return null;
-      if (CompanionCatalog.itemById(itemId)?.worldMode != world) return null;
-      return itemAssetPath(itemId);
-    }
-
-    final defaultWeapon = defaultWeaponAsset(canonicalId);
-    final weaponRaw = equipped[CompanionItemSlot.weaponOrToy.storageKey];
-    final weaponPath = weaponRaw == null || weaponRaw == 'none'
-        ? defaultWeapon
-        : (fromItem(weaponRaw) ?? defaultWeapon);
-
-    final outfitRaw = equipped[CompanionItemSlot.outfit.storageKey];
-    final bodyPath =
-        (outfitRaw == null ? null : fromItem(outfitRaw)) ??
-        assetForStem(_defaultBody[canonicalId] ?? 'outfit_rags_knight');
-
-    final offhandPath = fromItem(
-      equipped[CompanionItemSlot.shieldOrBadge.storageKey],
-    );
-    final hatPath = fromItem(equipped[CompanionItemSlot.headgear.storageKey]);
-    final backPath = fromItem(
-      equipped[CompanionItemSlot.cloakOrAura.storageKey],
-    );
-
+    final offhand = ids[CompanionItemSlot.shieldOrBadge];
     return HeroLayerSpec(
-      backPath: backPath,
-      weaponPath: weaponPath,
-      bodyPath: bodyPath,
-      offhandPath: offhandPath,
+      backPath: parts[CompanionItemSlot.cloakOrAura],
+      weaponPath: tool ?? defaultWeaponAsset(canonicalId),
+      bodyPath:
+          outfit ??
+          assetForStem(_defaultBody[canonicalId] ?? 'outfit_rags_knight'),
+      offhandPath: parts[CompanionItemSlot.shieldOrBadge],
       headPath: assetForStem('head_$headKey'),
       eyesPath: assetForStem('eyes_$headKey'),
-      hatPath: hatPath,
-      isHalo: backPath != null && backPath.endsWith('aura_halo.svg'),
-      isWings: backPath != null && backPath.endsWith('wings_celestial.svg'),
+      hatPath: parts[CompanionItemSlot.headgear],
+      isHalo: back == 'aura_arcane_halo',
+      isWings: wings,
+      floatingOffhand:
+          offhand == 'armory_arcane_tome' || offhand == 'offhand_mana_orb',
+      accents: accents,
     );
   }
 
   /// Padded bounds for the illustrated gear, including glints and plumes.
   static Rect thumbRect(String itemId) {
+    if (CompanionCatalog.setsByItem.containsKey(itemId)) {
+      final item = CompanionCatalog.itemById(itemId)!;
+      final child = item.worldMode.isChildren;
+      return switch (item.slot) {
+        CompanionItemSlot.weaponOrToy =>
+          child
+              ? const Rect.fromLTWH(221, 171, 137, 195)
+              : const Rect.fromLTWH(188, 4, 172, 395),
+        CompanionItemSlot.shieldOrBadge => const Rect.fromLTWH(
+          1,
+          166,
+          167,
+          214,
+        ),
+        CompanionItemSlot.cloakOrAura => const Rect.fromLTWH(0, 14, 360, 401),
+        CompanionItemSlot.headgear => const Rect.fromLTWH(35, 0, 290, 128),
+        CompanionItemSlot.outfit =>
+          child
+              ? const Rect.fromLTWH(52, 182, 256, 193)
+              : const Rect.fromLTWH(47, 138, 266, 286),
+      };
+    }
     final stem = _itemStems[itemId] ?? '';
     if (stem.startsWith('outfit_')) {
       return const Rect.fromLTWH(54, 136, 244, 284);

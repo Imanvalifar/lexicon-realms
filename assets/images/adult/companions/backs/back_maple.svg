@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Crane Feathers</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b27277"/><stop offset="0.5" stop-color="#903340"/><stop offset="1" stop-color="#5d293c"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#792e3e"/><stop offset="1" stop-color="#3e2540"/></linearGradient></defs>
+<g transform="translate(115 205) rotate(-41)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(116 247) rotate(-49)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#silver)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(129 278) rotate(-54)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(133 313) rotate(-53)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(115 205) rotate(-41)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(116 247) rotate(-49)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#silver)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(129 278) rotate(-54)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(133 313) rotate(-53)">
+<path d="M0 0 Q-39 -46 0 -134 Q24 -85 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-3 -127 L-11 -98 L8 -73 L4 -105Z" fill="url(#lining)"/>
+<path d="M-5 -16 L-3 -91" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Birdhouse</title>
+<defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93b1c7"/><stop offset="0.5" stop-color="#5389bc"/><stop offset="1" stop-color="#445b82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff0c1"/><stop offset="0.5" stop-color="#ffd156"/><stop offset="1" stop-color="#987e4c"/></linearGradient></defs>
+<g transform="translate(79 276)">
+<rect x="-33" y="-24" width="66" height="72" rx="6" fill="url(#wood)" stroke="#5d3850" stroke-width="4"/>
+<path d="M-23 33 L-23 -7 M24 -8 L24 35" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M-46 -18 L1 -52 L46 -18 L39 -6 L0 -34 L-39 -5Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="0" cy="5" rx="18" ry="18" fill="#242140" stroke="#fff5d9" stroke-width="3"/>
+<rect x="-17" y="27" width="34" height="8" rx="4" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="2" cy="11" rx="12" ry="11" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="-1" cy="7" rx="2" ry="2" fill="#302039"/>
+<path d="M-4 11 L-16 12 L-7 17Z" fill="#fa796d" stroke="#5d3850" stroke-width="1.8"/>
+</g>
+</svg>

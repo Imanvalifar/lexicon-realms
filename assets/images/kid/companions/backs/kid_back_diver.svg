@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Flying Fins</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72afe0"/><stop offset="0.5" stop-color="#328bd7"/><stop offset="1" stop-color="#315283"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78d4c7"/><stop offset="0.5" stop-color="#28c1bc"/><stop offset="1" stop-color="#2c7a82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdbc8"/><stop offset="0.5" stop-color="#ff8d6d"/><stop offset="1" stop-color="#985a58"/></linearGradient></defs>
+<path d="M131 212 C74 209 65 149 19 158 Q40 172 22 193 Q45 217 25 234 Q65 274 136 245Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M33 171 Q64 209 115 223 M34 200 Q59 236 105 233 M40 229 L87 245" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M141 307 Q62 277 28 349 Q58 336 69 359 Q85 329 103 362Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M58 333 L106 316 L78 340" fill="none" stroke="#78fcf6" stroke-width="4"/>
+<ellipse cx="50" cy="185" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="50" cy="185" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="48.38" cy="182.75" rx="2.34" ry="1.35" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M131 212 C74 209 65 149 19 158 Q40 172 22 193 Q45 217 25 234 Q65 274 136 245Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M33 171 Q64 209 115 223 M34 200 Q59 236 105 233 M40 229 L87 245" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M141 307 Q62 277 28 349 Q58 336 69 359 Q85 329 103 362Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M58 333 L106 316 L78 340" fill="none" stroke="#78fcf6" stroke-width="4"/>
+<ellipse cx="50" cy="185" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="50" cy="185" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="48.38" cy="182.75" rx="2.34" ry="1.35" fill="#fffff3"/>
+</g>
+</svg>

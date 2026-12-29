@@ -2,10 +2,13 @@ import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../entities/companion.dart';
+import '../entities/wardrobe_set.dart';
+import 'wardrobe_sets.g.dart';
 
 abstract final class CompanionCatalog {
   static const String defaultAdultId = 'knight_aldric';
   static const String defaultChildId = 'animal_bear';
+
   /// Every character is free. Only outfits and gear are purchasable.
   static const Set<String> starters = {
     'knight_aldric',
@@ -158,7 +161,8 @@ abstract final class CompanionCatalog {
       worldMode: WorldMode.children,
       name: 'Lumi',
       title: 'Bedtime Reader',
-      lore: 'Lumi reads the moon a story every night before the stars come out.',
+      lore:
+          'Lumi reads the moon a story every night before the stars come out.',
       primaryColor: Color(0xFF9863D0),
       secondaryColor: Color(0xFFF7CDED),
       unlockCostCoins: 0,
@@ -227,7 +231,19 @@ abstract final class CompanionCatalog {
     ),
   ];
 
-  static const List<CompanionShopItem> allItems = [
+  static final List<CompanionShopItem> allItems = List.unmodifiable([
+    ..._legacyItems,
+    for (final set in wardrobeSets) ...set.pieces,
+  ]);
+
+  static final _index = {for (final item in allItems) item.id: item};
+
+  static final Map<String, WardrobeSet> setsByItem = Map.unmodifiable({
+    for (final set in wardrobeSets)
+      for (final id in set.equipment.values) id: set,
+  });
+
+  static const List<CompanionShopItem> _legacyItems = [
     // ─── Adult Weapons ──────────────────────────────────────────────
     CompanionShopItem(
       id: 'armory_sunfire_blade',
@@ -1134,9 +1150,8 @@ abstract final class CompanionCatalog {
       .where((hero) => hero.worldMode == mode)
       .toList(growable: false);
 
-  static List<CompanionShopItem> itemsFor(WorldMode mode) => allItems
-      .where((item) => item.worldMode == mode)
-      .toList(growable: false);
+  static List<CompanionShopItem> itemsFor(WorldMode mode) =>
+      allItems.where((item) => item.worldMode == mode).toList(growable: false);
 
   static String wardrobeFor(String id) =>
       byId(id).worldMode.isChildren ? defaultChildId : defaultAdultId;
@@ -1146,10 +1161,5 @@ abstract final class CompanionCatalog {
     return allCompanions.firstWhere((c) => c.id == resolved);
   }
 
-  static CompanionShopItem? itemById(String id) {
-    for (final item in allItems) {
-      if (item.id == id) return item;
-    }
-    return null;
-  }
+  static CompanionShopItem? itemById(String id) => _index[id];
 }

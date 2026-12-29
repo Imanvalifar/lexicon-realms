@@ -2932,4 +2932,184 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openArmory => 'Customize Hero';
+
+  @override
+  String get lookHart => 'Keeper of the Glen';
+
+  @override
+  String get lookWeaponHart => 'Briar Lance';
+
+  @override
+  String get lookOutfitHart => 'Oakleaf Mail';
+
+  @override
+  String get lookHatHart => 'Stag Antlers';
+
+  @override
+  String get lookOffhandHart => 'Heartwood Guard';
+
+  @override
+  String get lookBackHart => 'Fern Mantle';
+
+  @override
+  String get lookGarnet => 'Banquet Marshal';
+
+  @override
+  String get lookWeaponGarnet => 'Garnet Rapier';
+
+  @override
+  String get lookOutfitGarnet => 'Feast Doublet';
+
+  @override
+  String get lookHatGarnet => 'Pomegranate Wreath';
+
+  @override
+  String get lookOffhandGarnet => 'Gilded Platter';
+
+  @override
+  String get lookBackGarnet => 'Silk Banners';
+
+  @override
+  String get lookOrchid => 'Orchid Alchemist';
+
+  @override
+  String get lookWeaponOrchid => 'Bloom Scepter';
+
+  @override
+  String get lookOutfitOrchid => 'Vine Wrap';
+
+  @override
+  String get lookHatOrchid => 'Orchid Turban';
+
+  @override
+  String get lookOffhandOrchid => 'Dew Flask';
+
+  @override
+  String get lookBackOrchid => 'Jewel Beetle Wings';
+
+  @override
+  String get lookTriton => 'Reef Sovereign';
+
+  @override
+  String get lookWeaponTriton => 'Tidal Trident';
+
+  @override
+  String get lookOutfitTriton => 'Pearl Scale Coat';
+
+  @override
+  String get lookHatTriton => 'Coral Diadem';
+
+  @override
+  String get lookOffhandTriton => 'Opal Shell';
+
+  @override
+  String get lookBackTriton => 'Manta Fins';
+
+  @override
+  String get lookMaple => 'Lantern Watch';
+
+  @override
+  String get lookWeaponMaple => 'Beacon Glaive';
+
+  @override
+  String get lookOutfitMaple => 'Maple Haori';
+
+  @override
+  String get lookHatMaple => 'Festival Fox Mask';
+
+  @override
+  String get lookOffhandMaple => 'Autumn Fan';
+
+  @override
+  String get lookBackMaple => 'Crane Feathers';
+
+  @override
+  String get lookDaisy => 'Daisy Gardener';
+
+  @override
+  String get lookKidToyDaisy => 'Sprout Spade';
+
+  @override
+  String get lookKidOutfitDaisy => 'Garden Dungarees';
+
+  @override
+  String get lookKidHatDaisy => 'Straw Bonnet';
+
+  @override
+  String get lookKidPocketDaisy => 'Watering Can';
+
+  @override
+  String get lookKidBackDaisy => 'Clover Wings';
+
+  @override
+  String get lookSundae => 'Sundae Chef';
+
+  @override
+  String get lookKidToySundae => 'Ribbon Whisk';
+
+  @override
+  String get lookKidOutfitSundae => 'Icing Apron';
+
+  @override
+  String get lookKidHatSundae => 'Meringue Toque';
+
+  @override
+  String get lookKidPocketSundae => 'Cherry Cupcake';
+
+  @override
+  String get lookKidBackSundae => 'Wafer Hearts';
+
+  @override
+  String get lookPuddle => 'Puddle Jumper';
+
+  @override
+  String get lookKidToyPuddle => 'Breezy Pinwheel';
+
+  @override
+  String get lookKidOutfitPuddle => 'Rain Slicker';
+
+  @override
+  String get lookKidHatPuddle => 'Froggy Hat';
+
+  @override
+  String get lookKidPocketPuddle => 'Bath Duck';
+
+  @override
+  String get lookKidBackPuddle => 'Rainbow Arch';
+
+  @override
+  String get lookDiver => 'Bubble Diver';
+
+  @override
+  String get lookKidToyDiver => 'Bubble Wand';
+
+  @override
+  String get lookKidOutfitDiver => 'Dive Suit';
+
+  @override
+  String get lookKidHatDiver => 'Splash Goggles';
+
+  @override
+  String get lookKidPocketDiver => 'Goldfish Bowl';
+
+  @override
+  String get lookKidBackDiver => 'Flying Fins';
+
+  @override
+  String get lookNest => 'Little Homesteader';
+
+  @override
+  String get lookKidToyNest => 'Patchwork Kite';
+
+  @override
+  String get lookKidOutfitNest => 'Gingham Pinafore';
+
+  @override
+  String get lookKidHatNest => 'Chimney Cap';
+
+  @override
+  String get lookKidPocketNest => 'Birdhouse';
+
+  @override
+  String get lookKidBackNest => 'Quilt Cape';
 }

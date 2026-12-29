@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Chimney Cap</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e09e80"/><stop offset="0.5" stop-color="#d2724c"/><stop offset="1" stop-color="#7c4742"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93b1c7"/><stop offset="0.5" stop-color="#5389bc"/><stop offset="1" stop-color="#445b82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff0c1"/><stop offset="0.5" stop-color="#ffd156"/><stop offset="1" stop-color="#987e4c"/></linearGradient></defs>
+<rect x="202" y="19" width="28" height="46" rx="4" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="198" y="16" width="36" height="11" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M94 78 L180 14 L265 78 L254 92 L180 70 L107 93Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M118 72 L180 27 L241 72 M144 64 L180 41 L214 64" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(180 67) scale(1.14 1.14)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</svg>

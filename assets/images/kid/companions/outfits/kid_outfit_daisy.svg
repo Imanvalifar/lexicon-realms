@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Garden Dungarees</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dc1a7"/><stop offset="0.5" stop-color="#2ca585"/><stop offset="1" stop-color="#2e5f5d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c874"/><stop offset="0.5" stop-color="#f3ae39"/><stop offset="1" stop-color="#9d7039"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fed7ca"/><stop offset="0.5" stop-color="#fd8274"/><stop offset="1" stop-color="#97545c"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d8573"/><stop offset="1" stop-color="#264151"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 321 Q180 379 260 321 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M119 220 L141 212 L151 252 L209 252 L222 213 L242 220 L254 292 L257 339 Q184 372 102 338 L112 276Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="136" cy="251" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="136" cy="251" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="134.38" cy="248.75" rx="2.34" ry="1.35" fill="#fffff3"/>
+<path d="M127 222 L138 242 M130 266 L121 304 M115 324 L129 332" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="136" cy="251" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="136" cy="251" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="134.38" cy="248.75" rx="2.34" ry="1.35" fill="#fffff3"/>
+<path d="M127 222 L138 242 M130 266 L121 304 M115 324 L129 332" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<path d="M146 278 L214 278 L209 325 Q180 339 151 325Z" fill="url(#lining)" stroke="#fff5d9" stroke-width="2.5"/>
+<g transform="translate(180 301) scale(1.35 1.35)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(51.43)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(102.86)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(154.29)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(205.71)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(257.14)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(308.57)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

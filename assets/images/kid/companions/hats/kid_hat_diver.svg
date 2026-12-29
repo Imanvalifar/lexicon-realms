@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Splash Goggles</title>
+<defs><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72afe0"/><stop offset="0.5" stop-color="#328bd7"/><stop offset="1" stop-color="#315283"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78d4c7"/><stop offset="0.5" stop-color="#28c1bc"/><stop offset="1" stop-color="#2c7a82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdbc8"/><stop offset="0.5" stop-color="#ff8d6d"/><stop offset="1" stop-color="#985a58"/></linearGradient></defs>
+<rect x="83" y="59" width="43" height="25" rx="8" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="143" cy="64" rx="40" ry="30" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="143" cy="64" rx="31" ry="22" fill="url(#silver)" stroke="#242140" stroke-width="2"/>
+<path d="M123 65 L135 50 M139 68 L149 55" fill="none" stroke="#fffff3" stroke-width="5"/>
+<g transform="translate(360 0) scale(-1 1)">
+<rect x="83" y="59" width="43" height="25" rx="8" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="143" cy="64" rx="40" ry="30" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="143" cy="64" rx="31" ry="22" fill="url(#silver)" stroke="#242140" stroke-width="2"/>
+<path d="M123 65 L135 50 M139 68 L149 55" fill="none" stroke="#fffff3" stroke-width="5"/>
+</g>
+<path d="M237 56 L255 42 L254 15 L271 15 L271 49 L246 74Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="249" y="11" width="26" height="13" rx="5" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<rect x="170" y="56" width="20" height="13" rx="5" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</svg>

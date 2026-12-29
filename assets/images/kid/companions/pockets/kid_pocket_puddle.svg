@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Bath Duck</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fac86f"/><stop offset="0.5" stop-color="#f8b033"/><stop offset="1" stop-color="#8e6436"/></linearGradient></defs>
+<g transform="translate(79 281) scale(1.1 1.1)">
+<path d="M-39 -1 Q-10 18 6 3 Q24 -5 38 -22 Q53 21 13 36 Q-27 43 -39 15Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="-13" cy="-15" rx="28" ry="28" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="-21" cy="-19" rx="5" ry="5" fill="#302039"/>
+<ellipse cx="-23" cy="-21" rx="2" ry="2" fill="#fffff3"/>
+<ellipse cx="-40" cy="-8" rx="13" ry="6" fill="#fa796d" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-10" cy="-9" rx="7" ry="4" fill="#fa796d"/>
+<path d="M-5 10 Q8 -4 33 1 Q14 33 -3 22Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2.7"/>
+</g>
+</svg>

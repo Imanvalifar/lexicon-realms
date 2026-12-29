@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Patchwork Kite</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e09e80"/><stop offset="0.5" stop-color="#d2724c"/><stop offset="1" stop-color="#7c4742"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93b1c7"/><stop offset="0.5" stop-color="#5389bc"/><stop offset="1" stop-color="#445b82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff0c1"/><stop offset="0.5" stop-color="#ffd156"/><stop offset="1" stop-color="#987e4c"/></linearGradient></defs>
+<g transform="translate(297 267) rotate(13) scale(0.94 0.94)">
+<path d="M0 -56 L40 -9 L0 51 L-40 -9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M0 -51 L0 -9 L-35 -9Z M0 -9 L35 -9 L0 45Z" fill="url(#velvet)"/>
+<path d="M0 -54 L0 49 M-40 -9 L40 -9" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<g transform="translate(0 -8) scale(0.85 0.85)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<path d="M0 50 Q24 65 4 83 L13 93" fill="none" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(13 65) scale(0.44 0.44)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+<g transform="translate(6 83) scale(0.34 0.34)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+</svg>

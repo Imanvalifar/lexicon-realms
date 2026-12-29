@@ -103,7 +103,7 @@ void main() {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);
     final items = CompanionCatalog.itemsFor(WorldMode.children);
     expect(animals.where((pet) => pet.unlockCostCoins == 0), hasLength(8));
-    expect(items.map((item) => item.id).toSet(), hasLength(20));
+    expect(items.map((item) => item.id).toSet(), hasLength(45));
     expect(items.map((item) => item.slot).toSet(), hasLength(5));
     final sets = <String>{};
     void checkPaths(Iterable<String> paths) {
@@ -150,7 +150,7 @@ void main() {
 
   test('Every recruit can wear each shop item in its designated slot', () {
     final items = CompanionCatalog.itemsFor(WorldMode.adult);
-    expect(items.map((item) => item.id).toSet(), hasLength(52));
+    expect(items.map((item) => item.id).toSet(), hasLength(77));
     for (final hero in CompanionCatalog.companionsFor(WorldMode.adult)) {
       for (final item in items) {
         final layers = HeroVisualCatalog.resolveLayers(hero.id, {

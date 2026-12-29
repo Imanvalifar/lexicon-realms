@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rain Slicker</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fac86f"/><stop offset="0.5" stop-color="#f8b033"/><stop offset="1" stop-color="#8e6436"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76bcd2"/><stop offset="0.5" stop-color="#269ace"/><stop offset="1" stop-color="#2a648c"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M95 339 Q180 364 265 339 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M114 283 L151 277 L157 313 L116 318Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M119 292 L147 287" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M114 283 L151 277 L157 313 L116 318Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M119 292 L147 287" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<rect x="169" y="220" width="22" height="125" rx="6" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="180" cy="248" rx="5" ry="5" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="180" cy="275" rx="5" ry="5" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="180" cy="302" rx="5" ry="5" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="180" cy="329" rx="5" ry="5" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<path d="M106 332 Q180 350 254 332" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+</svg>

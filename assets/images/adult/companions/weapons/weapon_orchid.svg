@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Bloom Scepter</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea29b"/><stop offset="0.5" stop-color="#167874"/><stop offset="1" stop-color="#244955"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48cd0"/><stop offset="0.5" stop-color="#ba4fcb"/><stop offset="1" stop-color="#7d3a8b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdc4"/><stop offset="0.5" stop-color="#d6fa61"/><stop offset="1" stop-color="#829451"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(14)">
+<rect x="-6" y="-146" width="12" height="250" rx="5" fill="url(#wood)" stroke="#302039" stroke-width="4"/>
+<path d="M-2 -141 L-2 -34" fill="none" stroke="#fff5d9" stroke-width="2" opacity="0.67"/>
+<rect x="-9" y="-33" width="18" height="60" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-8 -23 L8 -31 M-8 -13 L9 -21 M-8 18 L7 11 M-6 26 L9 20" fill="none" stroke="#ffd86e" stroke-width="2"/>
+<rect x="-11" y="22" width="22" height="8" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="104" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="104" rx="6.9" ry="6.9" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.8" cy="101.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+<path d="M0 -115 Q-41 -113 -38 -171 Q-32 -185 -11 -174 L-10 -163 Q-38 -158 -24 -141 L0 -152Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<g transform="scale(-1 1)">
+<path d="M0 -115 Q-41 -113 -38 -171 Q-32 -185 -11 -174 L-10 -163 Q-38 -158 -24 -141 L0 -152Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+</g>
+<g transform="translate(0 -98) rotate(234) scale(1.35 1.35)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(0 -162) scale(2.29 2.29)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#trim)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+<path d="M0 -176 L4.85 -167.67 L14.27 -165.64 L7.85 -158.45 L8.82 -148.86 L0 -152.75 L-8.82 -148.86 L-7.85 -158.45 L-14.27 -165.64 L-4.85 -167.67Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

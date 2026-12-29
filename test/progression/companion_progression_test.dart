@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
@@ -33,40 +34,107 @@ void main() {
     domainService: const ProgressionDomainService(),
   );
 
-  test('Two wardrobes survive restart and reject cross-world purchases', () async {
-    final repo = _MemoryProgressionRepo();
-    final bloc = makeBloc(repo);
-    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Pals');
-    bloc
-      ..add(const ProgressionStarted())
-      ..add(const CompanionSelected('knight_lyra'))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'knight_lyra', itemId: 'armory_sunfire_blade',
-      ))
-      ..add(const CompanionSelected('animal_fox'))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'animal_fox', itemId: 'kid_toy_honey',
-      ))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'animal_fox', itemId: 'weapon_frost_axe',
-      ))
-      ..add(const CompanionSlotOverridden(
-        companionId: 'animal_fox',
-        slotKey: 'weaponOrToy',
-        itemId: 'armory_sunfire_blade',
-      ))
-      ..add(const PlayerNameChanged('Pals'));
-    await done;
-    final restored = PlayerProfileModel.fromJson(
-        PlayerProfileModel.fromEntity(repo.stored).toJson());
-    expect(restored.activeCompanionIdFor(WorldMode.children), 'animal_fox');
-    expect(restored.activeCompanionIdFor(WorldMode.adult), 'knight_lyra');
-    expect(restored.coins, 1000 - 140 - 210);
-    expect(restored.equippedItemsFor('animal_bear')['weaponOrToy'], 'kid_toy_honey');
-    expect(restored.equippedItemsFor('knight_lyra')['weaponOrToy'], 'armory_sunfire_blade');
-    expect(restored.ownedShopItemIds, isNot(contains('weapon_frost_axe')));
-    await bloc.close();
+  test('Each complete look charges once, restores bonuses and fits its whole roster', () async {
+    for (final set in wardrobeSets) {
+      final repo = _MemoryProgressionRepo();
+      final cost = set.pieces.fold(0, (sum, item) => sum + item.costCoins);
+      final blank = PlayerProfile.initial().copyWith(coins: cost);
+      repo.stored = blank;
+      final hero = blank.activeCompanionIdFor(set.world);
+      final bloc = makeBloc(repo);
+      final done = bloc.stream.firstWhere((s) => s.profile.name == 'Saved');
+      bloc.add(const ProgressionStarted());
+      for (final item in set.pieces) {
+        // Buy and equip, put away, then equip it again with no second charge.
+        for (var tap = 0; tap < 3; tap++) {
+          bloc.add(
+            ShopItemPurchasedOrEquipped(companionId: hero, itemId: item.id),
+          );
+        }
+      }
+      bloc.add(const PlayerNameChanged('Saved'));
+      await done;
+      await bloc.close();
+      final saved = PlayerProfileModel.fromJson(
+        PlayerProfileModel.fromEntity(repo.stored).toJson(),
+      );
+      expect(saved.coins, 0);
+      expect(saved.ownedShopItemIds, containsAll(set.equipment.values));
+      for (final recruit in CompanionCatalog.companionsFor(set.world)) {
+        expect(saved.equippedItemsFor(recruit.id), set.equipment);
+      }
+      expect(
+        saved.totalXpBonusPercent(set.world),
+        set.pieces.fold(
+          blank.totalXpBonusPercent(set.world),
+          (sum, item) => sum + item.xpBonusPercent,
+        ),
+      );
+      expect(
+        saved.totalCoinBonusPercent(set.world),
+        set.pieces.fold(
+          blank.totalCoinBonusPercent(set.world),
+          (sum, item) => sum + item.coinBonusPercent,
+        ),
+      );
+    }
   });
+
+  test(
+    'Two wardrobes survive restart and reject cross-world purchases',
+    () async {
+      final repo = _MemoryProgressionRepo();
+      final bloc = makeBloc(repo);
+      final done = bloc.stream.firstWhere((s) => s.profile.name == 'Pals');
+      bloc
+        ..add(const ProgressionStarted())
+        ..add(const CompanionSelected('knight_lyra'))
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'knight_lyra',
+            itemId: 'armory_sunfire_blade',
+          ),
+        )
+        ..add(const CompanionSelected('animal_fox'))
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'animal_fox',
+            itemId: 'kid_toy_honey',
+          ),
+        )
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'animal_fox',
+            itemId: 'weapon_frost_axe',
+          ),
+        )
+        ..add(
+          const CompanionSlotOverridden(
+            companionId: 'animal_fox',
+            slotKey: 'weaponOrToy',
+            itemId: 'armory_sunfire_blade',
+          ),
+        )
+        ..add(const PlayerNameChanged('Pals'));
+      await done;
+      final restored = PlayerProfileModel.fromJson(
+        PlayerProfileModel.fromEntity(repo.stored).toJson(),
+      );
+      expect(restored.activeCompanionIdFor(WorldMode.children), 'animal_fox');
+      expect(restored.activeCompanionIdFor(WorldMode.adult), 'knight_lyra');
+      expect(restored.coins, 1000 - 140 - 210);
+      expect(
+        restored.equippedItemsFor('animal_bear')['weaponOrToy'],
+        'kid_toy_honey',
+      );
+      expect(
+        restored.equippedItemsFor('knight_lyra')['weaponOrToy'],
+        'armory_sunfire_blade',
+      );
+      expect(restored.ownedShopItemIds, isNot(contains('weapon_frost_axe')));
+      await bloc.close();
+    },
+  );
 
   test('Old mirrored hero saves keep their gear in the adult wardrobe', () {
     final profile = PlayerProfileModel.fromJson({
@@ -81,7 +149,10 @@ void main() {
     expect(profile.activeCompanionIdFor(WorldMode.children), 'animal_bear');
     expect(profile.equippedItemsFor('animal_bear'), isEmpty);
     expect(profile.ownedShopItemIds, contains('kid_toy_picnic'));
-    expect(profile.equippedItemsFor('knight_lyra')['weaponOrToy'], 'armory_sunfire_blade');
+    expect(
+      profile.equippedItemsFor('knight_lyra')['weaponOrToy'],
+      'armory_sunfire_blade',
+    );
   });
 
   test('Every hero is free to select and never charges coins', () async {
@@ -99,57 +170,74 @@ void main() {
     await bloc.close();
   });
 
-  test('Concurrent taps preserve gear, charge once for gear and survive reload', () async {
-    final repo = _MemoryProgressionRepo();
-    final bloc = makeBloc(repo);
-    final done = bloc.stream.firstWhere((s) => s.profile.name == 'Moon');
-    bloc
-      ..add(const ProgressionStarted())
-      ..add(const CompanionSelected('ranger_sylva'))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'ranger_sylva',
-        itemId: 'hat_frost',
-      ))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'ranger_sylva',
-        itemId: 'hat_frost',
-      ))
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'ranger_sylva',
-        itemId: 'hat_frost',
-      ))
-      ..add(const CompanionSelected('smith_azra'))
-      ..add(const PlayerNameChanged('Moon'));
-    await done;
-    final json = PlayerProfileModel.fromEntity(repo.stored).toJson();
-    final restored = PlayerProfileModel.fromJson(json);
-    // The last free hero selection wins; buying the same gear twice only
-    // charges once and keeps it equipped.
-    expect(restored.activeAdultCompanionId, 'smith_azra');
-    expect(restored.coins, 1000 - 380);
-    expect(restored.equippedItemsFor('smith_azra')['headgear'], 'hat_frost');
-    expect(restored.unlockedCompanionIds, containsAll(<String>[
-      'ranger_sylva',
-      'smith_azra',
-    ]));
-    await bloc.close();
-  });
+  test(
+    'Concurrent taps preserve gear, charge once for gear and survive reload',
+    () async {
+      final repo = _MemoryProgressionRepo();
+      final bloc = makeBloc(repo);
+      final done = bloc.stream.firstWhere((s) => s.profile.name == 'Moon');
+      bloc
+        ..add(const ProgressionStarted())
+        ..add(const CompanionSelected('ranger_sylva'))
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'ranger_sylva',
+            itemId: 'hat_frost',
+          ),
+        )
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'ranger_sylva',
+            itemId: 'hat_frost',
+          ),
+        )
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'ranger_sylva',
+            itemId: 'hat_frost',
+          ),
+        )
+        ..add(const CompanionSelected('smith_azra'))
+        ..add(const PlayerNameChanged('Moon'));
+      await done;
+      final json = PlayerProfileModel.fromEntity(repo.stored).toJson();
+      final restored = PlayerProfileModel.fromJson(json);
+      // The last free hero selection wins; buying the same gear twice only
+      // charges once and keeps it equipped.
+      expect(restored.activeAdultCompanionId, 'smith_azra');
+      expect(restored.coins, 1000 - 380);
+      expect(restored.equippedItemsFor('smith_azra')['headgear'], 'hat_frost');
+      expect(
+        restored.unlockedCompanionIds,
+        containsAll(<String>['ranger_sylva', 'smith_azra']),
+      );
+      await bloc.close();
+    },
+  );
 
-  test('Failed gear purchases leave the previous balance and wardrobe intact', () async {
-    final repo = _MemoryProgressionRepo()..failWrites = true;
-    final bloc = makeBloc(repo);
-    final failed = bloc.stream.firstWhere((s) => s.saveFailures == 1);
-    bloc
-      ..add(const ProgressionStarted())
-      ..add(const ShopItemPurchasedOrEquipped(
-        companionId: 'knight_aldric',
-        itemId: 'armory_sunfire_blade',
-      ));
-    final state = await failed;
-    expect(state.profile.coins, 1000);
-    expect(state.profile.ownedShopItemIds, isNot(contains('armory_sunfire_blade')));
-    await bloc.close();
-  });
+  test(
+    'Failed gear purchases leave the previous balance and wardrobe intact',
+    () async {
+      final repo = _MemoryProgressionRepo()..failWrites = true;
+      final bloc = makeBloc(repo);
+      final failed = bloc.stream.firstWhere((s) => s.saveFailures == 1);
+      bloc
+        ..add(const ProgressionStarted())
+        ..add(
+          const ShopItemPurchasedOrEquipped(
+            companionId: 'knight_aldric',
+            itemId: 'armory_sunfire_blade',
+          ),
+        );
+      final state = await failed;
+      expect(state.profile.coins, 1000);
+      expect(
+        state.profile.ownedShopItemIds,
+        isNot(contains('armory_sunfire_blade')),
+      );
+      await bloc.close();
+    },
+  );
 
   test('Daily word carries surplus XP forward only once per day', () async {
     final repo = _MemoryProgressionRepo();

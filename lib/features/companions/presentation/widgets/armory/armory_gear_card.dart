@@ -1,8 +1,10 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../catalog/hero_visual_catalog.dart';
+import '../../catalog/wardrobe_artwork.g.dart';
 import '../companion_figure.dart';
 import '../hero_part_views.dart';
 
@@ -85,7 +87,7 @@ class ArmoryGearCard extends StatelessWidget {
                 ),
               ),
               Text(
-                item.name,
+                wardrobeName(context.l10n, item.id) ?? item.name,
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,

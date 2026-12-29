@@ -55,7 +55,6 @@ void main() {
   });
 
   testWidgets('Heroes and every gear icon render cleanly', (tester) async {
-    tester.view.physicalSize = const Size(1500, 1650);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -66,6 +65,10 @@ void main() {
         .map((i) => i.id)
         .toList();
 
+    tester.view.physicalSize = Size(
+      1500,
+      230.0 + 200 * (gearIds.length / 8).ceil(),
+    );
     await tester.runAsync(() async {
       await tester.pumpWidget(
         MaterialApp(

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Manta Fins</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#689ccc"/><stop offset="0.5" stop-color="#246fbb"/><stop offset="1" stop-color="#2a4576"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cd5be"/><stop offset="0.5" stop-color="#16c2ae"/><stop offset="1" stop-color="#217b7b"/></linearGradient></defs>
+<path d="M178 233 Q99 202 21 143 Q16 225 72 225 L24 250 Q24 326 151 347 L115 313Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M87 216 Q41 201 31 165 L128 229 L39 261 Q68 316 124 328 L76 268 L142 241Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M46 173 L77 204 M50 188 L76 209 M51 266 L71 268 L82 297" fill="none" stroke="#78fcf6" stroke-width="3"/>
+<ellipse cx="37" cy="192" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="44" cy="202" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="52" cy="210" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="37" cy="279" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="45" cy="292" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="54" cy="303" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M178 233 Q99 202 21 143 Q16 225 72 225 L24 250 Q24 326 151 347 L115 313Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M87 216 Q41 201 31 165 L128 229 L39 261 Q68 316 124 328 L76 268 L142 241Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M46 173 L77 204 M50 188 L76 209 M51 266 L71 268 L82 297" fill="none" stroke="#78fcf6" stroke-width="3"/>
+<ellipse cx="37" cy="192" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="44" cy="202" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="52" cy="210" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="37" cy="279" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="45" cy="292" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="54" cy="303" rx="4" ry="4" fill="#fff5d9" stroke="#302039" stroke-width="1.25"/>
+</g>
+</svg>

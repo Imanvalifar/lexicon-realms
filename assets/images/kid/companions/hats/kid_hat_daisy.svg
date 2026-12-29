@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Straw Bonnet</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dc1a7"/><stop offset="0.5" stop-color="#2ca585"/><stop offset="1" stop-color="#2e5f5d"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fed7ca"/><stop offset="0.5" stop-color="#fd8274"/><stop offset="1" stop-color="#97545c"/></linearGradient></defs>
+<path d="M118 74 Q117 12 176 13 Q240 8 242 73Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M131 46 Q174 25 224 41 M144 28 L149 40 M194 28 L194 35" fill="none" stroke="#b66c36" stroke-width="2"/>
+<path d="M120 49 Q176 36 238 46 L241 66 L118 71Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(222 66) rotate(48) scale(0.92 0.92)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(217 58) scale(1.53 1.53)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(51.43)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(102.86)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(154.29)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(205.71)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(257.14)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(308.57)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="#fff5d9" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

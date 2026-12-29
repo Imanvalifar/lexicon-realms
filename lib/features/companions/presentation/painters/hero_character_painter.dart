@@ -8,6 +8,7 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
+import 'gear_painter.dart';
 
 /// In-memory synchronous lookup for already-decoded [ParsedSvg] layers so
 /// 60fps [CustomPainter] ticks never perform async work or rebuild widgets.
@@ -30,35 +31,40 @@ class HeroPartCache {
 
   static Future<void> _prepareTexture(ParsedSvg svg) async {
     if (_textures.containsKey(svg) || svg.paths.isEmpty) return;
-    await _pending.putIfAbsent(svg, () async {
-      Rect? bounds;
-      for (final part in svg.paths) {
-        final rect = part.path.getBounds().inflate(part.strokeWidth + 2);
-        bounds = bounds == null ? rect : bounds.expandToInclude(rect);
-      }
-      final box = bounds!;
-      final origin = Offset(box.left.floorToDouble(), box.top.floorToDouble());
-      final width = (box.right - origin.dx).ceil();
-      final height = (box.bottom - origin.dy).ceil();
-      if (width <= 0 || height <= 0 || width * height > 360 * 460) return;
-      final recorder = ui.PictureRecorder();
-      final canvas = Canvas(recorder)..translate(-origin.dx, -origin.dy);
-      SvgPictureCache.paintInto(canvas, svg, svg.viewBox);
-      final picture = recorder.endRecording();
-      try {
-        final image = await picture.toImage(width, height);
-        if (_textures.length >= _pictureLimit) {
-          _textures.remove(_textures.keys.first)?.$1.dispose();
-        }
-        _textures[svg] = (image, origin);
-      } catch (error) {
-        debugPrint('Keeping vector rig layer: $error');
-      } finally {
-        picture.dispose();
-      }
-    }).whenComplete(() {
-      _pending.remove(svg);
-    });
+    await _pending
+        .putIfAbsent(svg, () async {
+          Rect? bounds;
+          for (final part in svg.paths) {
+            final rect = part.path.getBounds().inflate(part.strokeWidth + 2);
+            bounds = bounds == null ? rect : bounds.expandToInclude(rect);
+          }
+          final box = bounds!;
+          final origin = Offset(
+            box.left.floorToDouble(),
+            box.top.floorToDouble(),
+          );
+          final width = (box.right - origin.dx).ceil();
+          final height = (box.bottom - origin.dy).ceil();
+          if (width <= 0 || height <= 0 || width * height > 360 * 460) return;
+          final recorder = ui.PictureRecorder();
+          final canvas = Canvas(recorder)..translate(-origin.dx, -origin.dy);
+          SvgPictureCache.paintInto(canvas, svg, svg.viewBox);
+          final picture = recorder.endRecording();
+          try {
+            final image = await picture.toImage(width, height);
+            if (_textures.length >= _pictureLimit) {
+              _textures.remove(_textures.keys.first)?.$1.dispose();
+            }
+            _textures[svg] = (image, origin);
+          } catch (error) {
+            debugPrint('Keeping vector rig layer: $error');
+          } finally {
+            picture.dispose();
+          }
+        })
+        .whenComplete(() {
+          _pending.remove(svg);
+        });
   }
 
   /// Called in the character's original coordinate space, after rig transforms.
@@ -129,6 +135,8 @@ class HeroCharacterPainter extends CustomPainter {
     this.reactionKind = HeroReaction.flourish,
     this.gaze = Offset.zero,
     this.showPedestal = true,
+    this.quality = 1,
+    this.reserveReactionSpace = false,
     this.clock,
     this.reaction,
     super.repaint,
@@ -137,6 +145,8 @@ class HeroCharacterPainter extends CustomPainter {
   final Map<String, ParsedSvg> parts;
   final HeroLayerSpec layer;
   final double timeSec;
+  final double quality;
+  final bool reserveReactionSpace;
   final Stopwatch? clock;
   final Animation<double>? reaction;
   final int level;
@@ -156,8 +166,8 @@ class HeroCharacterPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final s = math.min(
-      size.width / _vbSize.width,
-      size.height / _vbSize.height,
+      size.width / (_vbSize.width + (reserveReactionSpace ? 48 : 0)),
+      size.height / (_vbSize.height + (reserveReactionSpace ? 46 : 0)),
     );
     final ox = (size.width - _vbSize.width * s) / 2;
     final oy = size.height - _vbSize.height * s;
@@ -171,7 +181,9 @@ class HeroCharacterPainter extends CustomPainter {
     final rp = (reaction?.value ?? reactionProgress).clamp(0.0, 1.0).toDouble();
     final active = rp > 0 && rp < 1;
     final pulse = active ? math.sin(math.pi * rp) : 0.0;
-    final hop = reactionKind == HeroReaction.hop ? pulse * 34 * s : pulse * 10 * s;
+    final hop = reactionKind == HeroReaction.hop
+        ? pulse * 34 * s
+        : pulse * 10 * s;
 
     final elapsed = clock?.elapsedMicroseconds;
     final t = elapsed == null ? timeSec : elapsed / 1e6;
@@ -390,7 +402,12 @@ class HeroCharacterPainter extends CustomPainter {
       final costume = layer.costumePath;
       if (costume != null) {
         _paintPart(
-          canvas, costume, fitRect, s, ox, oy,
+          canvas,
+          costume,
+          fitRect,
+          s,
+          ox,
+          oy,
           pivot: const Offset(180, 396),
           scaleY: 1 + breath * 0.011,
           dy: breath * 1.5,
@@ -400,7 +417,12 @@ class HeroCharacterPainter extends CustomPainter {
       if (toy != null) {
         // A plush toy bobs gently in front of the paw.
         _paintPart(
-          canvas, toy, fitRect, s, ox, oy,
+          canvas,
+          toy,
+          fitRect,
+          s,
+          ox,
+          oy,
           pivot: const Offset(282, 280),
           angle: math.sin(t * 1.6) * 0.06,
           dy: breath * 2 - pulse * 8,
@@ -410,7 +432,7 @@ class HeroCharacterPainter extends CustomPainter {
       // ── 5. Offhand (shield / grimoire / orb / lantern) ───────────────
       final offPath = layer.offhandPath;
       if (offPath != null) {
-        final floats = offPath.contains('tome') || offPath.contains('orb');
+        final floats = layer.floatingOffhand;
         final offBob = floats
             ? math.sin(t * 2.2) * 5.0
             : math.sin(t * 2.5 + 1) * 2.0;
@@ -454,10 +476,7 @@ class HeroCharacterPainter extends CustomPainter {
       const headPivot = Offset(180, 190);
       final headDy = breath * 2.0 + math.sin(t * 1.3) * 0.8;
 
-      void paintOnHead(
-        String path, {
-        Offset localShift = Offset.zero,
-      }) {
+      void paintOnHead(String path, {Offset localShift = Offset.zero}) {
         _paintPart(
           canvas,
           path,
@@ -585,6 +604,13 @@ class HeroCharacterPainter extends CustomPainter {
     canvas.translate(fitRect.left, fitRect.top);
     canvas.scale(s);
     HeroPartCache.drawLayer(canvas, svg, s);
+    final accent = layer.accents[path];
+    if (accent != null) {
+      final seconds = clock == null
+          ? timeSec
+          : clock!.elapsedMicroseconds / 1e6;
+      GearPainter.paint(canvas, accent, seconds, quality);
+    }
     canvas.restore();
   }
 
@@ -669,7 +695,9 @@ class HeroCharacterPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant HeroCharacterPainter old) {
-    return old.timeSec != timeSec ||
+    return old.quality != quality ||
+        old.reserveReactionSpace != reserveReactionSpace ||
+        old.timeSec != timeSec ||
         old.clock != clock ||
         old.reaction != reaction ||
         old.parts.length != parts.length ||

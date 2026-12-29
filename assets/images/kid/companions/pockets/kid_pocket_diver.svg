@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Goldfish Bowl</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72afe0"/><stop offset="0.5" stop-color="#328bd7"/><stop offset="1" stop-color="#315283"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78d4c7"/><stop offset="0.5" stop-color="#28c1bc"/><stop offset="1" stop-color="#2c7a82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdbc8"/><stop offset="0.5" stop-color="#ff8d6d"/><stop offset="1" stop-color="#985a58"/></linearGradient></defs>
+<g transform="translate(79 278)">
+<ellipse cx="0" cy="0" rx="46" ry="46" fill="url(#silver)" stroke="#5d3850" stroke-width="4"/>
+<path d="M-40 -3 Q-15 -20 2 -9 Q13 -4 40 -12 C51 48 -35 61 -40 -3Z" fill="url(#trim)" stroke="#25725a" stroke-width="2"/>
+<rect x="-33" y="-43" width="66" height="11" rx="4" fill="url(#silver)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="0" cy="43" rx="27" ry="5" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-37 -2 Q-38 12 -30 19" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M8 6 L26 -5 L24 20Z" fill="url(#bright)" stroke="#5d3850" stroke-width="2.4"/>
+<ellipse cx="-2" cy="8" rx="18" ry="13" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-9" cy="7" rx="3" ry="3" fill="#302039"/>
+<g transform="translate(13 33) rotate(28) scale(0.45 0.45)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+</g>
+</svg>

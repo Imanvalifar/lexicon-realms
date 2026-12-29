@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Dew Flask</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea29b"/><stop offset="0.5" stop-color="#167874"/><stop offset="1" stop-color="#244955"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdc4"/><stop offset="0.5" stop-color="#d6fa61"/><stop offset="1" stop-color="#829451"/></linearGradient></defs>
+<g transform="translate(86 289) rotate(8) scale(1.05 1.05)">
+<rect x="-15" y="-66" width="30" height="23" rx="4" fill="url(#wood)" stroke="#302039" stroke-width="4"/>
+<path d="M-13 -51 L-14 -30 C-79 11 -25 58 10 46 Q60 40 39 -8 L13 -30 L13 -51Z" fill="url(#silver)" stroke="#302039" stroke-width="4"/>
+<path d="M-30 0 C-18 -22 14 2 30 -11 Q58 34 4 39 Q-38 37 -30 0Z" fill="url(#bright)" stroke="#25725a" stroke-width="3"/>
+<path d="M-27 -9 Q-24 -16 -18 -17 M-31 12 L-26 20" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-21" y="-53" width="42" height="10" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<g transform="translate(11 -38) rotate(117) scale(0.89 0.89)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<ellipse cx="9" cy="-40" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="9" cy="-40" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="7.38" cy="-42.25" rx="2.34" ry="1.35" fill="#fffff3"/>
+</g>
+</svg>

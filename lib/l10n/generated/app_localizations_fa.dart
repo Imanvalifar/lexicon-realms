@@ -2927,4 +2927,184 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get openArmory => 'شخصی‌سازی قهرمان';
+
+  @override
+  String get lookHart => 'نگهبان بیشه';
+
+  @override
+  String get lookWeaponHart => 'نیزهٔ خار';
+
+  @override
+  String get lookOutfitHart => 'زره برگ بلوط';
+
+  @override
+  String get lookHatHart => 'شاخ گوزن';
+
+  @override
+  String get lookOffhandHart => 'سپر چوبی';
+
+  @override
+  String get lookBackHart => 'شنل سرخس';
+
+  @override
+  String get lookGarnet => 'سالار ضیافت';
+
+  @override
+  String get lookWeaponGarnet => 'شمشیر یاقوت';
+
+  @override
+  String get lookOutfitGarnet => 'نیم‌تنهٔ ضیافت';
+
+  @override
+  String get lookHatGarnet => 'تاج انار';
+
+  @override
+  String get lookOffhandGarnet => 'سینی زرین';
+
+  @override
+  String get lookBackGarnet => 'درفش‌های ابریشمی';
+
+  @override
+  String get lookOrchid => 'کیمیاگر ارکیده';
+
+  @override
+  String get lookWeaponOrchid => 'عصای شکوفه';
+
+  @override
+  String get lookOutfitOrchid => 'ردای پیچک';
+
+  @override
+  String get lookHatOrchid => 'دستار ارکیده';
+
+  @override
+  String get lookOffhandOrchid => 'شیشهٔ شبنم';
+
+  @override
+  String get lookBackOrchid => 'بال‌های سوسک جواهری';
+
+  @override
+  String get lookTriton => 'فرمانروای آبسنگ';
+
+  @override
+  String get lookWeaponTriton => 'نیزهٔ سه‌شاخ';
+
+  @override
+  String get lookOutfitTriton => 'زره مروارید';
+
+  @override
+  String get lookHatTriton => 'تاج مرجانی';
+
+  @override
+  String get lookOffhandTriton => 'صدف اوپال';
+
+  @override
+  String get lookBackTriton => 'باله‌های سفره‌ماهی';
+
+  @override
+  String get lookMaple => 'پاسبان فانوس';
+
+  @override
+  String get lookWeaponMaple => 'تیغهٔ فانوس';
+
+  @override
+  String get lookOutfitMaple => 'ردای افرا';
+
+  @override
+  String get lookHatMaple => 'نقاب روباه';
+
+  @override
+  String get lookOffhandMaple => 'بادبزن پاییزی';
+
+  @override
+  String get lookBackMaple => 'پرهای درنا';
+
+  @override
+  String get lookDaisy => 'باغبان مینا';
+
+  @override
+  String get lookKidToyDaisy => 'بیلچهٔ جوانه';
+
+  @override
+  String get lookKidOutfitDaisy => 'سرهمی باغبانی';
+
+  @override
+  String get lookKidHatDaisy => 'کلاه حصیری';
+
+  @override
+  String get lookKidPocketDaisy => 'آبپاش';
+
+  @override
+  String get lookKidBackDaisy => 'بال‌های شبدر';
+
+  @override
+  String get lookSundae => 'آشپز بستنی';
+
+  @override
+  String get lookKidToySundae => 'همزن روبانی';
+
+  @override
+  String get lookKidOutfitSundae => 'پیش‌بند خامه‌ای';
+
+  @override
+  String get lookKidHatSundae => 'کلاه مرنگ';
+
+  @override
+  String get lookKidPocketSundae => 'کیک گیلاسی';
+
+  @override
+  String get lookKidBackSundae => 'قلب‌های ویفری';
+
+  @override
+  String get lookPuddle => 'بازی زیر باران';
+
+  @override
+  String get lookKidToyPuddle => 'فرفرهٔ بادی';
+
+  @override
+  String get lookKidOutfitPuddle => 'بارانی';
+
+  @override
+  String get lookKidHatPuddle => 'کلاه قورباغه‌ای';
+
+  @override
+  String get lookKidPocketPuddle => 'اردک حمام';
+
+  @override
+  String get lookKidBackPuddle => 'کمان رنگین';
+
+  @override
+  String get lookDiver => 'غواص حباب‌ها';
+
+  @override
+  String get lookKidToyDiver => 'حباب‌ساز';
+
+  @override
+  String get lookKidOutfitDiver => 'لباس غواصی';
+
+  @override
+  String get lookKidHatDiver => 'عینک شنا';
+
+  @override
+  String get lookKidPocketDiver => 'تنگ ماهی';
+
+  @override
+  String get lookKidBackDiver => 'باله‌های پرنده';
+
+  @override
+  String get lookNest => 'خانه‌دار کوچک';
+
+  @override
+  String get lookKidToyNest => 'بادبادک چهل‌تکه';
+
+  @override
+  String get lookKidOutfitNest => 'پیراهن چهارخانه';
+
+  @override
+  String get lookKidHatNest => 'کلاه دودکشی';
+
+  @override
+  String get lookKidPocketNest => 'لانهٔ پرنده';
+
+  @override
+  String get lookKidBackNest => 'شنل لحافی';
 }

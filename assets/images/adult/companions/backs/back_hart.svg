@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Fern Mantle</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#69ac83"/><stop offset="0.5" stop-color="#258750"/><stop offset="1" stop-color="#2b5044"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5ac72"/><stop offset="0.5" stop-color="#d68135"/><stop offset="1" stop-color="#8d5637"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#e7f9c0"/><stop offset="0.5" stop-color="#b5eb53"/><stop offset="1" stop-color="#718c4a"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#286e4a"/><stop offset="1" stop-color="#243944"/></linearGradient></defs>
+<path d="M145 194 Q79 177 58 250 L23 322 L48 311 L24 365 L91 346 L63 383 L156 343 L178 202Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M126 193 Q38 213 14 164 L27 224 L45 218 L40 248 L74 236Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(106 214) rotate(-60) scale(2.9 2.9)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(84 227) rotate(-16) scale(2.32 2.32)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#bright)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(101 255) rotate(-100) scale(2.4 2.4)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(131 320) rotate(235) scale(2.8 2.8)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<path d="M42 355 Q72 325 95 290 M84 368 L114 340" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M145 194 Q79 177 58 250 L23 322 L48 311 L24 365 L91 346 L63 383 L156 343 L178 202Z" fill="url(#lining)" stroke="#302039" stroke-width="5"/>
+<path d="M126 193 Q38 213 14 164 L27 224 L45 218 L40 248 L74 236Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(106 214) rotate(-60) scale(2.9 2.9)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(84 227) rotate(-16) scale(2.32 2.32)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#bright)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(101 255) rotate(-100) scale(2.4 2.4)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(131 320) rotate(235) scale(2.8 2.8)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<path d="M42 355 Q72 325 95 290 M84 368 L114 340" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+</svg>

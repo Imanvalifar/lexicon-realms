@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'gear_motion.dart';
+
 /// Resolved SVG layer paths for a humanoid companion on the shared 360x460 rig.
 @immutable
 class HeroLayerSpec {
@@ -13,6 +15,8 @@ class HeroLayerSpec {
     this.toyPath,
     this.offhandPath,
     this.hatPath,
+    this.accents = const {},
+    this.floatingOffhand = false,
     this.isHalo = false,
     this.isWings = false,
     this.enableBlink = true,
@@ -29,6 +33,8 @@ class HeroLayerSpec {
   bool get isAnimal => headPath.contains('/pet_face_');
   final String? offhandPath;
   final String? hatPath;
+  final bool floatingOffhand;
+  final Map<String, GearAccent> accents;
   final bool isHalo;
   final bool isWings;
   final bool enableBlink;

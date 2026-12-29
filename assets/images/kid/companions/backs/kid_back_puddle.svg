@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rainbow Arch</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76bcd2"/><stop offset="0.5" stop-color="#269ace"/><stop offset="1" stop-color="#2a648c"/></linearGradient></defs>
+<path d="M40 279 C34 103 322 103 320 279" fill="none" stroke="#5d3850" stroke-width="49"/>
+<path d="M40 279 C34 103 322 103 320 279" fill="none" stroke="#fa796d" stroke-width="43"/>
+<path d="M40 279 C34 103 322 103 320 279" fill="none" stroke="#ffd86e" stroke-width="31"/>
+<path d="M40 279 C34 103 322 103 320 279" fill="none" stroke="#72d971" stroke-width="19"/>
+<path d="M40 279 C34 103 322 103 320 279" fill="none" stroke="#64c3fb" stroke-width="8"/>
+<path d="M23 267 Q5 247 22 232 Q15 208 46 212 Q73 181 98 235 Q135 282 23 267Z" fill="#fff5d9" stroke="#5d3850" stroke-width="3"/>
+<path d="M46 299 L53.24 311.03 L66.92 314.2 L57.72 324.81 L58.93 338.8 L46 333.32 L33.07 338.8 L34.28 324.81 L25.08 314.2 L38.76 311.03Z" fill="url(#trim)" stroke="#302039" stroke-width="2"/>
+<path d="M66 342 L68.83 349.17 L76 352 L68.83 354.83 L66 362 L63.17 354.83 L56 352 L63.17 349.17Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M23 267 Q5 247 22 232 Q15 208 46 212 Q73 181 98 235 Q135 282 23 267Z" fill="#fff5d9" stroke="#5d3850" stroke-width="3"/>
+<path d="M46 299 L53.24 311.03 L66.92 314.2 L57.72 324.81 L58.93 338.8 L46 333.32 L33.07 338.8 L34.28 324.81 L25.08 314.2 L38.76 311.03Z" fill="url(#trim)" stroke="#302039" stroke-width="2"/>
+<path d="M66 342 L68.83 349.17 L76 352 L68.83 354.83 L66 362 L63.17 354.83 L56 352 L63.17 349.17Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

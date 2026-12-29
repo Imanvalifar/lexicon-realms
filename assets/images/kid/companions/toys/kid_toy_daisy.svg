@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Sprout Spade</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dc1a7"/><stop offset="0.5" stop-color="#2ca585"/><stop offset="1" stop-color="#2e5f5d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c874"/><stop offset="0.5" stop-color="#f3ae39"/><stop offset="1" stop-color="#9d7039"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fed7ca"/><stop offset="0.5" stop-color="#fd8274"/><stop offset="1" stop-color="#97545c"/></linearGradient></defs>
+<g transform="translate(282 281) rotate(15)">
+<rect x="-6" y="-48" width="12" height="90" rx="5" fill="url(#wood)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-2 -38 L-2 32" fill="none" stroke="#fff5d9" stroke-width="2"/>
+<rect x="-8" y="28" width="16" height="12" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="translate(298 258) rotate(15) scale(1.11 1.11)">
+<path d="M-6 9 Q-30 2 -27 -28 Q0 -47 27 -28 Q30 2 6 9Z" fill="url(#silver)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-18 -23 Q0 -34 18 -23 Q18 -10 0 0 Q-18 -10 -18 -23Z" fill="url(#velvet)" stroke="#25725a" stroke-width="2"/>
+<g transform="translate(0 -10) rotate(-37) scale(0.47 0.47)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#bright)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(0 -10) rotate(39) scale(0.42 0.42)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#trim)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+</g>
+<g transform="translate(286 290) scale(0.82 0.82)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#porcelain)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#porcelain)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#porcelain)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#porcelain)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#porcelain)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

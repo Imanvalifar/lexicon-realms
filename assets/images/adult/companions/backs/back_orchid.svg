@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Jewel Beetle Wings</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea29b"/><stop offset="0.5" stop-color="#167874"/><stop offset="1" stop-color="#244955"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48cd0"/><stop offset="0.5" stop-color="#ba4fcb"/><stop offset="1" stop-color="#7d3a8b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f2fdc4"/><stop offset="0.5" stop-color="#d6fa61"/><stop offset="1" stop-color="#829451"/></linearGradient></defs>
+<path d="M148 191 Q105 60 34 95 Q15 214 114 240 L50 307 Q37 356 128 327 L174 240Z" fill="url(#bright)" stroke="#302039" stroke-width="5"/>
+<path d="M146 209 Q74 99 40 113 Q32 211 146 209Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M41 100 L82 177 L145 214 M48 146 L78 171 L70 129 M67 315 L138 264" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M126 206 Q-3 185 22 326 Q101 314 149 217Z" fill="url(#trim)" stroke="#302039" stroke-width="5"/>
+<path d="M36 297 Q41 225 103 226Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="45" cy="273" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="45" cy="273" rx="9.66" ry="9.66" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="42.48" cy="269.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<ellipse cx="37" cy="228" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="48" cy="218" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="61" cy="211" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="73" cy="207" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M148 191 Q105 60 34 95 Q15 214 114 240 L50 307 Q37 356 128 327 L174 240Z" fill="url(#bright)" stroke="#302039" stroke-width="5"/>
+<path d="M146 209 Q74 99 40 113 Q32 211 146 209Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M41 100 L82 177 L145 214 M48 146 L78 171 L70 129 M67 315 L138 264" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M126 206 Q-3 185 22 326 Q101 314 149 217Z" fill="url(#trim)" stroke="#302039" stroke-width="5"/>
+<path d="M36 297 Q41 225 103 226Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="45" cy="273" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="45" cy="273" rx="9.66" ry="9.66" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="42.48" cy="269.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<ellipse cx="37" cy="228" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="48" cy="218" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="61" cy="211" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="73" cy="207" rx="3" ry="3" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Watering Can</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dc1a7"/><stop offset="0.5" stop-color="#2ca585"/><stop offset="1" stop-color="#2e5f5d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c874"/><stop offset="0.5" stop-color="#f3ae39"/><stop offset="1" stop-color="#9d7039"/></linearGradient></defs>
+<g transform="translate(81 282)">
+<path d="M-26 -8 C-22 -66 33 -59 31 -13" fill="none" stroke="#302039" stroke-width="13"/>
+<path d="M-26 -8 C-22 -66 33 -59 31 -13" fill="none" stroke="#ffd86e" stroke-width="7"/>
+<path d="M-25 23 L-58 -16 L-50 -23 L-20 -2Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(-56 -20) rotate(42)">
+<ellipse cx="0" cy="0" rx="7" ry="16" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<rect x="-32" y="-18" width="70" height="56" rx="12" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-37" y="-22" width="79" height="10" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(2 13)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+</svg>

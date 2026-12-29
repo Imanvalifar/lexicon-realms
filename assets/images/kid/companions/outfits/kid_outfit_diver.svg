@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Dive Suit</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72afe0"/><stop offset="0.5" stop-color="#328bd7"/><stop offset="1" stop-color="#315283"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78d4c7"/><stop offset="0.5" stop-color="#28c1bc"/><stop offset="1" stop-color="#2c7a82"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdbc8"/><stop offset="0.5" stop-color="#ff8d6d"/><stop offset="1" stop-color="#985a58"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3271b1"/><stop offset="1" stop-color="#273a64"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M103 312 Q114 345 180 348 Q249 345 257 312 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#lining)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M121 228 Q174 262 150 338 L124 329 Q107 295 121 228Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M126 257 L123 288 L137 309" fill="none" stroke="#78fcf6" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M121 228 Q174 262 150 338 L124 329 Q107 295 121 228Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M126 257 L123 288 L137 309" fill="none" stroke="#78fcf6" stroke-width="4"/>
+</g>
+<path d="M180 232 L180 340" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<rect x="111" y="293" width="138" height="27" rx="8" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="130" y="292" width="16" height="30" rx="3" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<rect x="130" y="292" width="16" height="30" rx="3" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<ellipse cx="180" cy="307" rx="18" ry="18" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="180" cy="307" rx="12.42" ry="12.42" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="176.76" cy="302.5" rx="4.68" ry="2.7" fill="#fffff3"/>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+</svg>
