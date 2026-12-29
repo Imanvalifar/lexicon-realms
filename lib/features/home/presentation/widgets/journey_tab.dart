@@ -3,11 +3,8 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
-import 'package:lexicon_realms/core/widgets/juicy_button.dart';
-import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
@@ -15,7 +12,6 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
-import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -26,10 +22,11 @@ import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'journey/customize_hero_button.dart';
 import 'journey/hero_bonus_rack.dart';
 import 'journey/hero_sanctuary_scene.dart';
 import 'journey/responsive_sanctuary.dart';
+import 'journey/sanctuary_controls.dart';
+import 'journey/sanctuary_header.dart';
 
 /// Character-first Home Sanctuary. The live, customizable hero owns the page;
 /// level, gear, XP bonuses, due reviews and next quest sync around them.
@@ -43,13 +40,28 @@ class JourneyTab extends StatefulWidget {
 class _JourneyTabState extends State<JourneyTab> {
   static const Map<String, List<String>> _classLines = {
     'animal_bear': ['I packed a word picnic!', 'Another word together?'],
-    'animal_fox': ['Can you find a leaf shaped like a letter?', 'Another word together?'],
+    'animal_fox': [
+      'Can you find a leaf shaped like a letter?',
+      'Another word together?',
+    ],
     'animal_owl': ['Whoo is ready for a story?', 'Another word together?'],
     'animal_bunny': ['Hop along with me!', 'Another word together?'],
-    'animal_panda': ['Which letter should we bake today?', 'Another word together?'],
-    'animal_lion': ['My little roar sounds like a giggle!', 'Another word together?'],
-    'animal_elephant': ['Let us make a bubble rainbow!', 'Another word together?'],
-    'animal_kitten': ['That cloud looks like a cupcake!', 'Another word together?'],
+    'animal_panda': [
+      'Which letter should we bake today?',
+      'Another word together?',
+    ],
+    'animal_lion': [
+      'My little roar sounds like a giggle!',
+      'Another word together?',
+    ],
+    'animal_elephant': [
+      'Let us make a bubble rainbow!',
+      'Another word together?',
+    ],
+    'animal_kitten': [
+      'That cloud looks like a cupcake!',
+      'Another word together?',
+    ],
     'knight_aldric': [
       'New words make my sword shine!',
       'Stand tall! We can do this.',
@@ -144,7 +156,12 @@ class _JourneyTabState extends State<JourneyTab> {
     }
   }
 
-  void _onHeroTap(String companionId, int dueCount, int streakDays, HeroReaction kind) {
+  void _onHeroTap(
+    String companionId,
+    int dueCount,
+    int streakDays,
+    HeroReaction kind,
+  ) {
     if (sl.isRegistered<AudioService>()) {
       sl<AudioService>().playSfx(
         kind == HeroReaction.cast ? SoundEffect.spellCast : SoundEffect.pop,
@@ -203,468 +220,185 @@ class _JourneyTabState extends State<JourneyTab> {
         ),
         SafeArea(
           child: ResponsiveSanctuary(
-            child: Column(
-              children: [
-                // Slim floating player & currency HUD (no bulky AppBar)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 8, 0),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 7,
+            header: SanctuaryHeader(
+              profile: profile,
+              onStore: () => showStorePage(context),
+              onSettings: () => openAppSettingsDrawer(context),
+            ),
+            stage: SanctuaryStage(
+              figure: (figSize) => CompanionFigure(
+                key: const ValueKey('active_home_hero'),
+                companionId: spec.id,
+                level: compLevel,
+                equippedItems: equipped,
+                size: figSize,
+                animate: true,
+                interactive: true,
+                onCharacterTap: (_, kind) =>
+                    _onHeroTap(spec.id, dueCount, profile.streakDays, kind),
+              ),
+
+              bonuses: HeroBonusRack(
+                palette: palette,
+                level: compLevel,
+                tierTitle: tierTitle,
+                xpBonus: xpBonus,
+                coinBonus: coinBonus,
+              ),
+
+              message: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: _speechOpen && _speechLine != null
+                    ? Center(
+                        key: const ValueKey('speech'),
+                        child: GestureDetector(
+                          onTap: () => _speak(_speechLine!),
+                          child: Container(
+                            constraints: const BoxConstraints(maxWidth: 310),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 9,
+                            ),
+                            decoration: BoxDecoration(
+                              color: palette.isDark
+                                  ? const Color(0xFF1B2444)
+                                        .withValues(alpha: 0.96)
+                                  : Colors.white.withValues(alpha: 0.97),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: palette.primary,
+                                width: 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: palette.primary.withValues(
+                                    alpha: 0.28,
+                                  ),
+                                  blurRadius: 22,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    _speechLine!,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.25,
+                                      color: palette.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 7),
+                                Icon(
+                                  Icons.volume_up_rounded,
+                                  size: 18,
+                                  color: palette.primary,
+                                ),
+                              ],
+                            ),
                           ),
-                          decoration: BoxDecoration(
-                            color: (palette.isDark ? Colors.black : Colors.white)
-                                .withValues(alpha: palette.isDark ? 0.55 : 0.86),
+                        ),
+                      )
+                    : dueCount > 0
+                    ? Center(
+                        key: const ValueKey('review'),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () => showSrsModePicker(context),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: palette.borderSubtle),
+                            child: _GlassPill(
+                              palette: palette,
+                              accent: const Color(0xFF38BDF8),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.bolt_rounded,
+                                    size: 15,
+                                    color: Color(0xFF38BDF8),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '$dueCount words to review',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w900,
+                                      color: palette.isDark
+                                          ? const Color(0xFF7DD3FC)
+                                          : const Color(0xFF0369A1),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
+                        ),
+                      )
+                    : _hintDismissed
+                    ? const SizedBox.shrink(key: ValueKey('empty'))
+                    : Center(
+                        key: const ValueKey('hint'),
+                        child: _GlassPill(
+                          palette: palette,
+                          accent: palette.primary,
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Container(
-                                width: 32,
-                                height: 32,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [palette.accent, palette.primary],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                  ),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  '${profile.level}',
-                                  style: const TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 17,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 9),
-                              Flexible(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      context.l10n.rankTitle(profile.level),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontFamily: 'Fredoka',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: palette.textPrimary,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
-                                      child: SizedBox(
-                                        width: 88,
-                                        height: 5,
-                                        child: LinearProgressIndicator(
-                                          value: profile.levelProgress,
-                                          backgroundColor: palette.borderSubtle,
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                palette.primary,
-                                              ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: (palette.isDark ? Colors.black : Colors.white)
-                              .withValues(alpha: palette.isDark ? 0.55 : 0.86),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: palette.borderSubtle),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SvgAsset(
-                              GameArt.of(context).icon(GameIcon.coin),
-                              width: 22,
-                              height: 22,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              '${profile.coins}',
-                              style: TextStyle(
-                                fontFamily: 'Fredoka',
-                                fontWeight: FontWeight.w700,
-                                color: palette.gold,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: context.l10n.storeOpen,
-                        onPressed: () => showStorePage(context),
-                        icon: Icon(
-                          Icons.shopping_bag_outlined,
-                          color: palette.gold,
-                          size: 25,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: context.l10n.settings,
-                        onPressed: () => openAppSettingsDrawer(context),
-                        icon: Icon(
-                          Icons.settings_rounded,
-                          color: palette.textSecondary,
-                          size: 25,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      const ProfileAvatarButton(),
-                    ],
-                  ),
-                ),
-
-                // The hero stage dominates the home screen
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final figSize = (constraints.maxHeight * 0.98).clamp(
-                        190.0,
-                        600.0,
-                      );
-                      return Stack(
-                        children: [
-                          Positioned.fill(
-                            top: 46,
-                            bottom: 16,
-                            child: Center(
-                              child: CompanionFigure(
-                                key: const ValueKey('active_home_hero'),
-                                companionId: spec.id,
-                                level: compLevel,
-                                equippedItems: equipped,
-                                size: figSize,
-                                animate: true,
-                                interactive: true,
-                                onCharacterTap: (_, kind) => _onHeroTap(
-                                  spec.id,
-                                  dueCount,
-                                  profile.streakDays,
-                                  kind,
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          // Vertical XP & coin bonus rack on the hero's left,
-                          // vertically aligned with the character stage.
-                          Positioned(
-                            left: 10,
-                            top: 0,
-                            bottom: 0,
-                            child: Center(
-                              child: IgnorePointer(
-                                child: HeroBonusRack(
-                                  palette: palette,
-                                  level: compLevel,
-                                  tierTitle: tierTitle,
-                                  xpBonus: xpBonus,
-                                  coinBonus: coinBonus,
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          // Single top-of-stage slot: speech > review > tap hint.
-                          // After the first tap the hint disappears for good.
-                          Positioned(
-                            top: 0,
-                            left: 14,
-                            right: 14,
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 200),
-                              child: _speechOpen && _speechLine != null
-                                  ? Center(
-                                      key: const ValueKey('speech'),
-                                      child: GestureDetector(
-                                        onTap: () => _speak(_speechLine!),
-                                        child: Container(
-                                          constraints: const BoxConstraints(
-                                            maxWidth: 310,
-                                          ),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 14,
-                                            vertical: 9,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: palette.isDark
-                                                ? const Color(0xFF1B2444)
-                                                      .withValues(alpha: 0.96)
-                                                : Colors.white.withValues(
-                                                    alpha: 0.97,
-                                                  ),
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                            border: Border.all(
-                                              color: palette.primary,
-                                              width: 2,
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: palette.primary.withValues(
-                                                  alpha: 0.28,
-                                                ),
-                                                blurRadius: 22,
-                                                offset: const Offset(0, 8),
-                                              ),
-                                            ],
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                  _speechLine!,
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                    fontFamily: 'Nunito',
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w800,
-                                                    height: 1.25,
-                                                    color: palette.textPrimary,
-                                                  ),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 7),
-                                              Icon(
-                                                Icons.volume_up_rounded,
-                                                size: 18,
-                                                color: palette.primary,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  : dueCount > 0
-                                  ? Center(
-                                      key: const ValueKey('review'),
-                                      child: Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          onTap: () => showSrsModePicker(context),
-                                          borderRadius: BorderRadius.circular(20),
-                                          child: _GlassPill(
-                                            palette: palette,
-                                            accent: const Color(0xFF38BDF8),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                const Icon(
-                                                  Icons.bolt_rounded,
-                                                  size: 15,
-                                                  color: Color(0xFF38BDF8),
-                                                ),
-                                                const SizedBox(width: 4),
-                                                Text(
-                                                  '$dueCount words to review',
-                                                  style: TextStyle(
-                                                    fontFamily: 'Nunito',
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w900,
-                                                    color: palette.isDark
-                                                        ? const Color(0xFF7DD3FC)
-                                                        : const Color(0xFF0369A1),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  : _hintDismissed
-                                  ? const SizedBox.shrink(key: ValueKey('empty'))
-                                  : Center(
-                                      key: const ValueKey('hint'),
-                                      child: _GlassPill(
-                                        palette: palette,
-                                        accent: palette.primary,
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              Icons.touch_app_rounded,
-                                              size: 13,
-                                              color: palette.primary,
-                                            ),
-                                            const SizedBox(width: 5),
-                                            Text(
-                                              palette.mode.isChildren ? 'Tap your buddy to talk' : 'Tap your hero to talk',
-                                              style: TextStyle(
-                                                fontFamily: 'Nunito',
-                                                fontSize: 11.5,
-                                                fontWeight: FontWeight.w800,
-                                                color: palette.textSecondary,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-
-                // Character identity, bond bonuses & portrait selector (no dashboard cards)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 560),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  profile.name,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontSize: 29,
-                                    fontWeight: FontWeight.w700,
-                                    color: palette.textPrimary,
-                                    shadows: [
-                                      Shadow(
-                                        color: Colors.black.withValues(
-                                          alpha: palette.isDark ? 0.45 : 0.0,
-                                        ),
-                                        blurRadius: 10,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            spec.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Nunito',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: palette.textSecondary,
-                            ),
-                          ),
-                          if (canUpgrade) ...[
-                            const SizedBox(height: 8),
-                            InkWell(
-                              onTap: () {
-                                context.read<ProgressionBloc>().add(
-                                  CompanionUpgraded(spec.id),
-                                );
-                                _showSpeech(
-                                  'Level up! I feel stronger already!',
-                                  speakAloud: false,
-                                );
-                                if (sl.isRegistered<AudioService>()) {
-                                  sl<AudioService>().playSfx(
-                                    SoundEffect.levelUp,
-                                  );
-                                }
-                              },
-                              borderRadius: BorderRadius.circular(14),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      Color(0xFFF59E0B),
-                                      Color(0xFFD97706),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Text(
-                                  'Upgrade · $upgradeCost',
-                                  style: const TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 10),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: JuicyButton(
-                                  label: context.l10n.continueAdventure,
-                                  subtitle: continueSubtitle,
-                                  icon: Icons.play_arrow_rounded,
-                                  width: double.infinity,
-                                  height: 62,
-                                  fontSize: 19,
-                                  color: palette.success,
-                                  shadowColor: const Color(0xFF047857),
-                                  enabled: recommended != null,
-                                  onPressed: recommended == null
-                                      ? null
-                                      : () => launchStage(context, recommended),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              CustomizeHeroButton(
+                              Icon(
+                                Icons.touch_app_rounded,
+                                size: 13,
                                 color: palette.primary,
-                                onTap: () => showCompanionArmorySheet(context),
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                palette.mode.isChildren
+                                    ? 'Tap your buddy to talk'
+                                    : 'Tap your hero to talk',
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: palette.textSecondary,
+                                ),
                               ),
                             ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
+            ),
+            controls: SanctuaryControls(
+              name: profile.name,
+              title: spec.title,
+              upgradeCost: upgradeCost,
+              subtitle: continueSubtitle,
+              onCustomize: () => showCompanionArmorySheet(context),
+              onPlay: recommended == null
+                  ? null
+                  : () => launchStage(context, recommended),
+              onUpgrade: !canUpgrade
+                  ? null
+                  : () {
+                      context.read<ProgressionBloc>().add(
+                        CompanionUpgraded(spec.id),
+                      );
+                      _showSpeech(
+                        'Level up! I feel stronger already!',
+                        speakAloud: false,
+                      );
+                      if (sl.isRegistered<AudioService>()) {
+                        sl<AudioService>().playSfx(SoundEffect.levelUp);
+                      }
+                    },
             ),
           ),
         ),
@@ -694,7 +428,7 @@ class _GlassPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: accent.withValues(alpha: 0.38)),
       ),
-      child: child,
+      child: FittedBox(fit: BoxFit.scaleDown, child: child),
     );
   }
 }
