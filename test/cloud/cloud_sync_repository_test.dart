@@ -134,7 +134,42 @@ Future<TestEnv> buildEnv({
   );
 }
 
+class _CreditDuringSync extends FakeLocalSyncSource {
+  bool credited = false;
+
+  @override
+  Future<Map<String, dynamic>> read(CloudDoc doc) async {
+    final snapshot = await super.read(doc);
+    if (doc == CloudDoc.profile && !credited) {
+      credited = true;
+      seed(doc, {...snapshot, 'coins': 650});
+    }
+    return snapshot;
+  }
+}
+
 void main() {
+  test('a wallet-only change counts as progress before the first lesson', () async {
+    final env = await buildEnv();
+    final initial = await env.local.read(CloudDoc.profile);
+    env.local.seed(CloudDoc.profile, {...initial, 'gems': 55});
+    expect((await env.sync.hasLocalProgress()).dataOrNull, isTrue);
+    expect((await env.sync.sync(env.session)).dataOrNull!.uploaded, [CloudDoc.profile]);
+  });
+
+  test('a cloud download cannot overwrite a credit made during sync', () async {
+    final env = await buildEnv(local: _CreditDuringSync());
+    env.server.seedDocument(
+      env.userId,
+      CloudDoc.profile,
+      profilePayload(name: 'Cloud'),
+      version: 1,
+    );
+    final result = await env.sync.sync(env.session);
+    expect(result.isSuccess, isFalse);
+    expect(env.local.documents[CloudDoc.profile]!['coins'], 650);
+  });
+
   test('uploads guest progress on first sync and skips empty documents',
       () async {
     final env = await buildEnv();

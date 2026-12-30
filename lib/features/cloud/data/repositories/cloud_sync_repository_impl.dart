@@ -205,7 +205,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
 
       if (known == null) {
         if (!localHasProgress) {
-          await _applyRemote(userId, doc, remote, downloaded);
+          await _applyRemote(userId, doc, remote, downloaded, localPayload);
           return;
         }
         if (remoteHash == localHash) {
@@ -218,7 +218,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
           return;
         }
         if (policy == FirstSyncPolicy.preferRemote) {
-          await _applyRemote(userId, doc, remote, downloaded);
+          await _applyRemote(userId, doc, remote, downloaded, localPayload);
           return;
         }
         if (policy == FirstSyncPolicy.preferLocal) {
@@ -299,7 +299,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
       }
 
       if (!localChanged && remoteChanged) {
-        await _applyRemote(userId, doc, remote, downloaded);
+        await _applyRemote(userId, doc, remote, downloaded, localPayload);
         return;
       }
 
@@ -337,7 +337,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
     final mergedPayload = _merger.merge(doc, localPayload, remote.payload);
     final mergedHash = _hash(mergedPayload);
     if (mergedHash == _hash(remote.payload)) {
-      await _applyRemote(userId, doc, remote, downloaded);
+      await _applyRemote(userId, doc, remote, downloaded, localPayload);
       return true;
     }
     final updated = await _api.updateDocument(
@@ -350,7 +350,7 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
       clientId: clientId,
     );
     if (updated == null) return false;
-    await _local.write(doc, mergedPayload);
+    await _writeIfCurrent(doc, localPayload, mergedPayload);
     await _stateStore.saveDocState(
       userId,
       doc,
@@ -397,13 +397,27 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
     }
   }
 
+  // A wallet credit can land while a cloud request is in flight. Do not
+  // replace a newer save with the response to an older request.
+  Future<void> _writeIfCurrent(
+    CloudDoc doc,
+    Map<String, dynamic> before,
+    Map<String, dynamic> after,
+  ) async {
+    if (doc == CloudDoc.profile && _hash(await _local.read(doc)) != _hash(before)) {
+      throw const CloudSyncFailure('Profile changed during sync', code: 'conflict');
+    }
+    await _local.write(doc, after);
+  }
+
   Future<void> _applyRemote(
     String userId,
     CloudDoc doc,
     CloudDocument remote,
     List<CloudDoc> downloaded,
+    Map<String, dynamic> localPayload,
   ) async {
-    await _local.write(doc, remote.payload);
+    await _writeIfCurrent(doc, localPayload, remote.payload);
     await _stateStore.saveDocState(
       userId,
       doc,
@@ -418,7 +432,10 @@ final class CloudSyncRepositoryImpl implements CloudSyncRepository {
       case CloudDoc.profile:
         try {
           final profile = PlayerProfileModel.fromJson(payload);
-          return profile.name != PlayerProfile.defaultName ||
+          final initial = PlayerProfile.initial();
+          return profile.coins != initial.coins ||
+              profile.gems != initial.gems ||
+              profile.name != PlayerProfile.defaultName ||
               profile.totalXp > 0 ||
               profile.level > 1 ||
               profile.totalStagesCompleted > 0 ||
