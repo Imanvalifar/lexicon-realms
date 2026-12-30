@@ -21,7 +21,11 @@ for attempt in {1..12}; do
   for path in "${files[@]}"; do
     remaining=$((deadline - SECONDS))
     if (( remaining <= 0 )); then exit 1; fi
-    url="$base/$path?run=$GITHUB_RUN_ID&attempt=$GITHUB_RUN_ATTEMPT&probe=$attempt"
+    # Pages serves the sealed index at the canonical homepage. Cloudflare
+    # redirects /index.html to /; compare / directly rather than accepting redirects.
+    route="$path"
+    if [[ "$path" == index.html ]]; then route=""; fi
+    url="$base/$route?run=$GITHUB_RUN_ID&attempt=$GITHUB_RUN_ATTEMPT&probe=$attempt"
     if status=$(curl --fail --silent --show-error --compressed --connect-timeout 10 \
         --max-time "$((remaining < 60 ? remaining : 60))" -H 'Cache-Control: no-cache' \
         --output "$tmp" --write-out '%{http_code}' "$url") &&
