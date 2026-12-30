@@ -155,7 +155,11 @@ class BillingCubit extends Cubit<BillingState> {
         ),
       ),
     );
-    if (result.isSuccess && !state.isBusy) await loadOffers();
+    if (result.failureOrNull is BillingUnavailableFailure) {
+      await initialize(force: true, keepNotice: true);
+    } else if (result.isSuccess && !state.isBusy) {
+      await loadOffers();
+    }
   }
 
   Future<void> redeem(String code) async {

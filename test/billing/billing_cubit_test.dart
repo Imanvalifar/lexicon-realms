@@ -125,4 +125,19 @@ void main() {
     expect(env.platform.callLog.where((c) => c == 'connect').length, 2);
     await cubit.close();
   });
+
+  test('reconnects once when restore loses its Bazaar connection', () async {
+    final env = build();
+    final cubit = await started(env.repository);
+    env.platform.restoreFailure = const BillingUnavailableFailure(
+      'Disconnected',
+    );
+    await cubit.restore();
+    expect(cubit.state.notice, BillingNotice.error);
+    expect(
+      env.platform.callLog.where((call) => call == 'connect'),
+      hasLength(2),
+    );
+    await cubit.close();
+  });
 }

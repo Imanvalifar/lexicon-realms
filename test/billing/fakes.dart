@@ -44,6 +44,7 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
   bool consumeFails;
   bool echoPayload = true;
   BillingFailure? purchaseFailure;
+  BillingFailure? restoreFailure;
 
   final List<String> callLog = [];
   final List<BillingPurchase> consumedTokens = [];
@@ -71,7 +72,9 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
 
   @override
   Future<Result<List<BillingPurchase>>> getPurchases() async =>
-      Success(ownedPurchases);
+      restoreFailure == null
+      ? Success(ownedPurchases)
+      : ErrorResult(restoreFailure!);
 
   @override
   Future<Result<BillingPurchase>> purchase({
