@@ -3,11 +3,9 @@ import functools
 import gzip
 import http.server
 import json
-import re
 import shutil
 import sys
 import threading
-import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -22,6 +20,9 @@ def body(path):
     if path.suffix in ('.js', '.wasm', '.json', '.html', '.ttf', '.svg'):
         return gzip.compress(data, 6), True
     return data, False
+
+
+wire = []
 
 
 class Site(http.server.SimpleHTTPRequestHandler):
@@ -44,6 +45,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'max-age=600')
         self.end_headers()
         self.wfile.write(data)
+        wire.append([str(path.relative_to(root)), len(data)])
 
 
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Site, directory=root))
@@ -57,6 +59,7 @@ for name in ['main.dart.js', 'vocab_seed.js', 'sfx_bundle.js', 'canvaskit/canvas
 def test(browser, slow):
     label = root.name + ('-2mbps' if slow else '-local')
     ctx = browser.new_context(viewport=dict(width=390, height=844), locale='en-US')
+    wire.clear()
     page = ctx.new_page()
     page.set_default_timeout(12000)
     cdp = ctx.new_cdp_session(page)
@@ -78,7 +81,9 @@ def test(browser, slow):
           worker:!!navigator.serviceWorker.controller,
           entries:['navigation','resource'].flatMap(type=>performance.getEntriesByType(type)).map(e=>
           [e.name.replace(location.origin,''), Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize,e.encodedBodySize])})""")
+        data['network'] = list(wire)
         (out / f'{label}-{key}.json').write_text(json.dumps(data,indent=2))
+        data['served'] = sum(row[1] for row in data.pop('network'))
         entries = data.pop('entries')
         print(label,key,data,'transfer',sum(row[3] for row in entries))
         if key in ['cold','warm','end']:
@@ -93,15 +98,17 @@ def test(browser, slow):
           let b=e.getBoundingClientRect();return [e.role||e.getAttribute('role'),e.getAttribute('aria-label')||e.innerText?.slice(0,55),Math.round(b.x+b.width/2),Math.round(b.y+b.height/2)]}).filter(a=>a[1]).slice(-36)"""))
 
     def click(text):
-        target = page.get_by_text(text,exact=True).or_(page.locator('flt-semantics[aria-label*="' + text + '"]')).last
-        for _ in range(5):
-            if target.count():
-                box = target.bounding_box()
-                if box and 65 < box['y']+box['height']/2 < 830:
-                    print('click',text,box)
-                    page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
-                    page.wait_for_timeout(850)
-                    return
+        for _ in range(7):
+            point = page.locator('flt-semantics').evaluate_all("""(els,text)=>els.map(e=>{
+              let b=e.getBoundingClientRect();
+              return [e.ariaLabel||e.innerText||e.title||'',b.x+b.width/2,b.y+b.height/2];
+            }).filter(([s,x,y])=>s.includes(text)&&x>0&&x<innerWidth&&y>(text==='English'?0:60)&&y<innerHeight-4)
+              .sort((a,b)=>a[0].length-b[0].length)[0]""", text)
+            if point:
+                print('click',text,point)
+                page.mouse.click(point[1],point[2])
+                page.wait_for_timeout(950)
+                return
             page.mouse.move(190,640)
             page.mouse.wheel(0,350)
             page.wait_for_timeout(500)
@@ -111,8 +118,9 @@ def test(browser, slow):
     try:
         page.goto(url,wait_until='commit')
         if slow:
-            page.wait_for_timeout(30500)
-            snap('30s')
+            page.wait_for_function('window.frameTime>0||performance.now()>30500', timeout=45000)
+            if not page.evaluate('!!window.frameTime'):
+                snap('30s')
         page.wait_for_function('window.frameTime>0',timeout=95000)
         report('cold')
         page.wait_for_selector('#boot-splash',state='detached')
@@ -136,18 +144,21 @@ def test(browser, slow):
         page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Wildpaw|Pawprint|Word Garden/i.test(e.innerText+' '+e.ariaLabel))""",timeout=60000)
         report('quest-ready')
         click('Continue Adventure')
-        page.wait_for_timeout(1100)
+        page.wait_for_timeout(2100)
         describe()
         report('activity')
         snap('activity')
+        assert not page.get_by_text('Continue Adventure').count()
     finally:
         snap('last')
         report('end')
+        wire.clear()
         page.reload(wait_until='commit')
         page.wait_for_function('window.frameTime>0',timeout=90000)
         report('warm')
         page.wait_for_timeout(1500)
         snap('warm')
+        report('warm-settled')
         ctx.close()
 
 
