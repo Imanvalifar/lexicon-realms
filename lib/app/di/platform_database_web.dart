@@ -37,7 +37,9 @@ Future<DatabaseConnection> _connect() async {
       final result = await WasmDatabase.open(
         databaseName: 'lexicon_realms',
         sqlite3Uri: Uri.base.resolve(_assetUrl('sqlite3.wasm'.toJS).toDart),
-        driftWorkerUri: Uri.base.resolve(_assetUrl('drift_worker.js'.toJS).toDart),
+        driftWorkerUri: Uri.base.resolve(
+          _assetUrl('drift_worker.js'.toJS).toDart,
+        ),
         initializeDatabase: _loadSeedDatabaseBytes,
       );
       return result.resolvedExecutor;

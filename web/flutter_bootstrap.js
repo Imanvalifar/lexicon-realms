@@ -7,17 +7,34 @@
   const hashes = /* release hashes */ {};
   const url = path => hashes[path] ? path + '?v=' + encodeURIComponent(hashes[path]) : path;
   const requests = new Map();
+  const failed = new Set();
+
+  // Install only on staged, versioned builds. Never wait for registration.
+  if (hashes['main.dart.js'] && 'serviceWorker' in navigator) {
+    window.addEventListener('flutter-first-frame', () => {
+      navigator.serviceWorker.register('offline.js').catch(error =>
+        console.warn('Offline reload unavailable', error));
+    }, {once: true});
+  }
 
   // Keep the script transport. Some download managers intercept raw gzip
   // and WAV requests. SRI also rejects a stale or truncated HTTP 200.
   function load(path) {
     if (requests.has(path)) return requests.get(path);
     const script = document.createElement('script');
-    script.src = url(path);
+    const src = new URL(url(path), document.baseURI);
+    if (failed.has(path)) src.searchParams.set('retry', Date.now());
+    script.src = src.href;
     if (hashes[path]) script.integrity = 'sha256-' + hashes[path];
     const request = new Promise((resolve, reject) => {
-      script.onload = resolve;
-      script.onerror = () => reject(new Error('Failed to load ' + path));
+      script.onload = () => {
+        failed.delete(path);
+        resolve();
+      };
+      script.onerror = () => {
+        failed.add(path);
+        reject(new Error('Failed to load ' + path));
+      };
       document.head.append(script);
     }).finally(() => {
       requests.delete(path);
@@ -65,7 +82,7 @@
   }
   const config = {
     canvasKitBaseUrl: 'canvaskit/',
-    fontFallbackBaseUrl: new URL('assets/fonts/fallback/', document.baseURI).href
+    fontFallbackBaseUrl: new URL('fonts/', document.baseURI).href
   };
   _flutter.loader.load({
     config,

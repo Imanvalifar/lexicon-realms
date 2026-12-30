@@ -31,3 +31,11 @@ Open Actions → Flutter release checks → the successful development candidate
 A failed verification stops the release. For rollback, the owner reviews/approves the specific prior successful deployment in Cloudflare's deployment history; avoid rebuilding an older commit blindly, and verify afterward. Never weaken the approval rule to force a deploy.
 
 If the workflow's build-only first-frame test cannot run (e.g. transient HTTPS provisioning), retain the candidate and rerun the failed job after DNS/HTTPS is healthy. For a changed candidate or full rebuild, start a fresh run and review the new artifact; do not approve against an old screenshot.
+
+## Web startup and offline checks
+
+Use `python3 tool/build_web_release.py` and serve `web_release/` over HTTPS or loopback. Flutter chooses a local Chromium or universal CanvasKit runtime. The builder versions the boot files, database worker, SQLite and lazy scripts using their content hashes. Script integrity verifies the seed and audio before execution. Drift decides whether the browser database needs an initial seed. Retry keeps that request pending so a failed download cannot initialize an empty dictionary.
+
+The Flutter 3.50.4 generated worker unregisters itself. The staged site registers `offline.js` after the first frame instead. It uses normal fetch and only tries the exact static URL in the browser HTTP cache on network failure. It does not precache the dictionary or intercept release manifests or API traffic. Offline reload therefore depends on previously visited assets still being cached. Clearing site data removes local progress. Test a new guest, a returning guest with only the HTTP cache cleared, an interrupted seed, and a warm offline reload before approving.
+
+Flutter bundles Roboto locally. Additional on-demand web fallbacks under `web/fonts/` use SIL OFL Noto Color Emoji v39 and Noto Sans Symbols 2 v25 (Fontsource packages 5.2.12 and 5.3.1). They are subset to symbols from the app and compact vocabulary. Keep the adjacent licenses. On Flutter or content upgrades, check the engine's `font_fallback_data.dart` paths and exercise both languages, the game board and the console for missing glyphs.

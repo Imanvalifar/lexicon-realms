@@ -108,6 +108,7 @@
       let firstFrame = false;
       function failed() {
         if (firstFrame) return;
+        clearTimeout(timer);
         retry.hidden = false;
         status.textContent = label('Check your connection and try again.', 'اتصال اینترنت را بررسی کن و دوباره تلاش کن.');
       }
@@ -141,6 +142,7 @@
       function database(state) {
         clearTimeout(databaseTimer);
         recovery.hidden = true;
+        performance.mark('lexicon-database-' + state);
         if (state === 'ready') return;
         if (state === 'failed') {
           recover(label('Could not open offline vocabulary.', 'واژه‌نامهٔ آفلاین باز نشد.'), reload);

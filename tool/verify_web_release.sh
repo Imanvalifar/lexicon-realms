@@ -6,7 +6,7 @@ case "$1" in
   dev|app) base="https://$1.lexiconrealms.ir" ;;
   *) echo "Expected dev or app" >&2; exit 2 ;;
 esac
-files=(release.json sha256sums.txt index.html main.dart.js flutter_bootstrap.js
+files=(release.json sha256sums.txt index.html main.dart.js flutter_bootstrap.js offline.js
        sqlite3.wasm drift_worker.js canvaskit/canvaskit.wasm canvaskit/chromium/canvaskit.wasm vocab_seed.js sfx_bundle.js)
 for path in "${files[@]}"; do
   test -s "release/$path"
