@@ -94,6 +94,11 @@ void main() {
       },
     );
     expect(malformed.visibleEquipmentFor(hero), isEmpty);
+    final reloaded = PlayerProfileModel.fromJson(
+      PlayerProfileModel.fromEntity(malformed).toJson(),
+    );
+    expect(reloaded.visibleEquipmentFor(hero), isEmpty);
+    expect(reloaded.equippedItemsFor(hero)['headgear'], 'weapon_frost');
     expect(
       LayeredCharacterRig.hero(malformed).layer.allPaths,
       HeroVisualCatalog.resolveLayers(hero, const {}).allPaths,

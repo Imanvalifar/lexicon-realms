@@ -1,7 +1,7 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
-import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../catalog/armory_labels.dart';

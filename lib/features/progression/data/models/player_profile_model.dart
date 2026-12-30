@@ -164,7 +164,10 @@ class PlayerProfileModel extends PlayerProfile {
         final key = CompanionCatalog.currentItemId(entry.value);
         final item = CompanionCatalog.itemById(key);
         if (item != null && item.worldMode == CompanionCatalog.byId(id).worldMode) {
-          result[item.slot.storageKey] = key;
+          // Only retired IDs move between slots during migration. Preserve a
+          // misplaced current entry as-is so the renderer can reject it.
+          final slot = key == entry.value ? entry.key : item.slot.storageKey;
+          result[slot] = key;
         }
       }
       return result;
