@@ -4823,6 +4823,990 @@ abstract class AppLocalizations {
   /// **'Phone confirmed. SMS alerts are enabled.'**
   String get cloudPhoneVerifiedNotice;
 
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Books & Stories'**
+  String get libraryTitle;
+
+  /// No description provided for @librarySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search titles and authors'**
+  String get librarySearch;
+
+  /// No description provided for @libraryOtherEditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Other editions'**
+  String get libraryOtherEditions;
+
+  /// No description provided for @libraryCatalogOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog only. This edition has no verified text and audio pair available here.'**
+  String get libraryCatalogOnly;
+
+  /// No description provided for @librarySearchOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Search online'**
+  String get librarySearchOnline;
+
+  /// No description provided for @libraryNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching titles'**
+  String get libraryNoResults;
+
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another title or author.'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get libraryRefresh;
+
+  /// No description provided for @libraryBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get libraryBooks;
+
+  /// No description provided for @libraryContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get libraryContinue;
+
+  /// No description provided for @libraryLastRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity · Reading'**
+  String get libraryLastRead;
+
+  /// No description provided for @libraryLastListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity · Listening'**
+  String get libraryLastListen;
+
+  /// No description provided for @librarySetupUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech settings are unavailable. Open Text-to-speech in device settings.'**
+  String get librarySetupUnavailable;
+
+  /// No description provided for @librarySpeechSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech settings'**
+  String get librarySpeechSettings;
+
+  /// No description provided for @libraryInstallVoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Install voices'**
+  String get libraryInstallVoices;
+
+  /// No description provided for @libraryVoiceOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice controls'**
+  String get libraryVoiceOptions;
+
+  /// No description provided for @libraryPacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration pauses'**
+  String get libraryPacing;
+
+  /// No description provided for @libraryFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured books'**
+  String get libraryFeatured;
+
+  /// No description provided for @librarySpotlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Story spotlight'**
+  String get librarySpotlight;
+
+  /// No description provided for @libraryRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for you'**
+  String get libraryRecommended;
+
+  /// No description provided for @libraryCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get libraryCollections;
+
+  /// No description provided for @libraryCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get libraryCategories;
+
+  /// No description provided for @libraryDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get libraryDownloads;
+
+  /// No description provided for @libraryRecordings.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobooks'**
+  String get libraryRecordings;
+
+  /// No description provided for @libraryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All titles'**
+  String get libraryAll;
+
+  /// No description provided for @libraryExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get libraryExplore;
+
+  /// No description provided for @libraryViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get libraryViewAll;
+
+  /// No description provided for @libraryIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included offline'**
+  String get libraryIncluded;
+
+  /// No description provided for @librarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get librarySaved;
+
+  /// No description provided for @libraryOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get libraryOnline;
+
+  /// No description provided for @libraryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get libraryText;
+
+  /// No description provided for @libraryRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded narration'**
+  String get libraryRecording;
+
+  /// No description provided for @libraryPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get libraryPrevious;
+
+  /// No description provided for @libraryNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get libraryNext;
+
+  /// No description provided for @libraryOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get libraryOpen;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library is waiting'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to load titles. Saved editions can be read offline.'**
+  String get libraryEmptyHint;
+
+  /// No description provided for @libraryNoDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloads yet'**
+  String get libraryNoDownloads;
+
+  /// No description provided for @libraryNoDownloadsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a title and download its text or audio to keep it here.'**
+  String get libraryNoDownloadsHint;
+
+  /// No description provided for @libraryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some online titles couldn’t be refreshed. Saved books are still available.'**
+  String get libraryUnavailable;
+
+  /// No description provided for @libraryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up titles…'**
+  String get libraryLoading;
+
+  /// No description provided for @libraryStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t access local storage. Check available space and retry.'**
+  String get libraryStorageError;
+
+  /// No description provided for @libraryAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this edition'**
+  String get libraryAbout;
+
+  /// No description provided for @libraryCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Rights & licenses'**
+  String get libraryCredits;
+
+  /// No description provided for @libraryDownloadPersian.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Persian edition'**
+  String get libraryDownloadPersian;
+
+  /// No description provided for @libraryTranslationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the matching Persian edition. English is still available.'**
+  String get libraryTranslationFailed;
+
+  /// No description provided for @libraryNoTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'This edition has no paired translation. Tap English words for Persian meanings.'**
+  String get libraryNoTranslation;
+
+  /// No description provided for @libraryTranslatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {name}'**
+  String libraryTranslatedBy(String name);
+
+  /// No description provided for @libraryIllustratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrated by {name}'**
+  String libraryIllustratedBy(String name);
+
+  /// No description provided for @libraryNarratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read by {name}'**
+  String libraryNarratedBy(String name);
+
+  /// No description provided for @librarySections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get librarySections;
+
+  /// No description provided for @librarySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Section {number}'**
+  String librarySection(int number);
+
+  /// No description provided for @libraryChapterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String libraryChapterCount(int count);
+
+  /// No description provided for @libraryReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get libraryReading;
+
+  /// No description provided for @libraryListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get libraryListening;
+
+  /// No description provided for @libraryDownloadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading or listening saves the text on this device.'**
+  String get libraryDownloadNote;
+
+  /// No description provided for @libraryRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this download?'**
+  String get libraryRemoveTitle;
+
+  /// No description provided for @libraryRemoveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all downloads'**
+  String get libraryRemoveAll;
+
+  /// No description provided for @libraryRemoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only downloaded text and audio will be removed. Your vocabulary, bookmarks and progress will stay.'**
+  String get libraryRemoveHint;
+
+  /// No description provided for @libraryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get libraryRemove;
+
+  /// No description provided for @libraryCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get libraryCancel;
+
+  /// No description provided for @libraryCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download cancelled'**
+  String get libraryCancelled;
+
+  /// No description provided for @libraryCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get libraryCancelling;
+
+  /// No description provided for @librarySavedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to vocabulary'**
+  String get librarySavedWord;
+
+  /// No description provided for @librarySaveWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to vocabulary'**
+  String get librarySaveWord;
+
+  /// No description provided for @librarySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Voices & reading'**
+  String get librarySettings;
+
+  /// No description provided for @librarySettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading style, text size and narration'**
+  String get librarySettingsHint;
+
+  /// No description provided for @libraryStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading style'**
+  String get libraryStyle;
+
+  /// No description provided for @libraryMatchWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Match my world'**
+  String get libraryMatchWorld;
+
+  /// No description provided for @libraryKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get libraryKids;
+
+  /// No description provided for @libraryTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Teen'**
+  String get libraryTeen;
+
+  /// No description provided for @libraryClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get libraryClassic;
+
+  /// No description provided for @libraryLineHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Line spacing'**
+  String get libraryLineHeight;
+
+  /// No description provided for @libraryHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight new words'**
+  String get libraryHighlight;
+
+  /// No description provided for @libraryReadingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading language'**
+  String get libraryReadingMode;
+
+  /// No description provided for @libraryEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get libraryEnglish;
+
+  /// No description provided for @libraryPersian.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian'**
+  String get libraryPersian;
+
+  /// No description provided for @libraryBilingual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bilingual'**
+  String get libraryBilingual;
+
+  /// No description provided for @libraryNarration.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration'**
+  String get libraryNarration;
+
+  /// No description provided for @libraryVoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Device voices'**
+  String get libraryVoices;
+
+  /// No description provided for @librarySystemVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get librarySystemVoice;
+
+  /// No description provided for @libraryPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get libraryPreview;
+
+  /// No description provided for @libraryRefreshVoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh voices'**
+  String get libraryRefreshVoices;
+
+  /// No description provided for @libraryVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an installed voice and accent for each language.'**
+  String get libraryVoiceHint;
+
+  /// No description provided for @libraryVoiceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No compatible voice found. Check the installed voices in settings.'**
+  String get libraryVoiceMissing;
+
+  /// No description provided for @libraryVoiceRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved voice is no longer available. Choose another voice.'**
+  String get libraryVoiceRemoved;
+
+  /// No description provided for @libraryVoiceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech couldn’t start. Check your voice settings and connection.'**
+  String get libraryVoiceFailed;
+
+  /// No description provided for @libraryDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on pronunciation in Settings to use device voices.'**
+  String get libraryDisabled;
+
+  /// No description provided for @voicePacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline voice packs'**
+  String get voicePacks;
+
+  /// No description provided for @voicePackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional English and Persian voices. Download once to listen offline. Data charges may apply.'**
+  String get voicePackHint;
+
+  /// No description provided for @voicePauseDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause download'**
+  String get voicePauseDownload;
+
+  /// No description provided for @voiceDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard partial download'**
+  String get voiceDiscard;
+
+  /// No description provided for @voiceOnDisk.
+  ///
+  /// In en, this message translates to:
+  /// **'on disk'**
+  String get voiceOnDisk;
+
+  /// No description provided for @voicePackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice pack could not be verified. Check the files and retry.'**
+  String get voicePackFailed;
+
+  /// No description provided for @voiceResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume installation'**
+  String get voiceResume;
+
+  /// No description provided for @voiceInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install voice pack'**
+  String get voiceInstall;
+
+  /// No description provided for @voiceCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration cache'**
+  String get voiceCache;
+
+  /// No description provided for @voiceClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear generated audio'**
+  String get voiceClear;
+
+  /// No description provided for @voiceCacheOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get voiceCacheOff;
+
+  /// No description provided for @voiceAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get voiceAuto;
+
+  /// No description provided for @voiceNarrators.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrators'**
+  String get voiceNarrators;
+
+  /// No description provided for @librarySampleEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the small blue box.'**
+  String get librarySampleEn;
+
+  /// No description provided for @librarySampleFa.
+  ///
+  /// In en, this message translates to:
+  /// **'جعبهٔ آبیِ کوچک را باز کن.'**
+  String get librarySampleFa;
+
+  /// No description provided for @libraryPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get libraryPitch;
+
+  /// No description provided for @libraryGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause between languages'**
+  String get libraryGap;
+
+  /// No description provided for @libraryDualVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'English, then Persian'**
+  String get libraryDualVoice;
+
+  /// No description provided for @libraryPersianFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian, then English'**
+  String get libraryPersianFirst;
+
+  /// No description provided for @libraryVoiceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Bilingual narration'**
+  String get libraryVoiceOrder;
+
+  /// No description provided for @librarySentenceGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause between sentences'**
+  String get librarySentenceGap;
+
+  /// No description provided for @libraryEnglishUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'English audio is currently unavailable'**
+  String get libraryEnglishUnavailable;
+
+  /// No description provided for @libraryPersianUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian audio is currently unavailable'**
+  String get libraryPersianUnavailable;
+
+  /// No description provided for @libraryPairUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The sentences in this section don’t match one to one. Playing English only.'**
+  String get libraryPairUnavailable;
+
+  /// No description provided for @libraryRepeatPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this section'**
+  String get libraryRepeatPart;
+
+  /// No description provided for @libraryRepeatSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this sentence'**
+  String get libraryRepeatSentence;
+
+  /// No description provided for @libraryOfflineVoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Only installed offline voices are shown. Language support depends on your speech engine.'**
+  String get libraryOfflineVoices;
+
+  /// No description provided for @libraryGapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In bilingual mode, play each sentence and its translation in the chosen order.'**
+  String get libraryGapHint;
+
+  /// No description provided for @libraryPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get libraryPlayer;
+
+  /// No description provided for @libraryPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get libraryPlay;
+
+  /// No description provided for @libraryPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get libraryPause;
+
+  /// No description provided for @libraryExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full player'**
+  String get libraryExpand;
+
+  /// No description provided for @libraryCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize player'**
+  String get libraryCollapse;
+
+  /// No description provided for @libraryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get libraryClose;
+
+  /// No description provided for @libraryRewind.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 15 seconds'**
+  String get libraryRewind;
+
+  /// No description provided for @libraryForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 15 seconds'**
+  String get libraryForward;
+
+  /// No description provided for @libraryNextSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Next sentence'**
+  String get libraryNextSentence;
+
+  /// No description provided for @libraryPreviousSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous sentence'**
+  String get libraryPreviousSentence;
+
+  /// No description provided for @librarySeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback position'**
+  String get librarySeek;
+
+  /// No description provided for @librarySentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence {number}'**
+  String librarySentence(int number);
+
+  /// No description provided for @libraryBuffering.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering…'**
+  String get libraryBuffering;
+
+  /// No description provided for @libraryPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing audio…'**
+  String get libraryPreparing;
+
+  /// No description provided for @libraryFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get libraryFinished;
+
+  /// No description provided for @libraryWellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Great reading!'**
+  String get libraryWellDone;
+
+  /// No description provided for @libraryTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get libraryTimer;
+
+  /// No description provided for @libraryEndPart.
+  ///
+  /// In en, this message translates to:
+  /// **'End of this section or chapter'**
+  String get libraryEndPart;
+
+  /// No description provided for @libraryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String libraryMinutes(int count);
+
+  /// No description provided for @libraryStopTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off timer'**
+  String get libraryStopTimer;
+
+  /// No description provided for @libraryBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get libraryBookmarks;
+
+  /// No description provided for @libraryNewBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bookmark'**
+  String get libraryNewBookmark;
+
+  /// No description provided for @libraryBookmarkAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark added'**
+  String get libraryBookmarkAdded;
+
+  /// No description provided for @libraryNoBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks for this title yet.'**
+  String get libraryNoBookmarks;
+
+  /// No description provided for @libraryDeleteBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get libraryDeleteBookmark;
+
+  /// No description provided for @libraryWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a word for its meaning and pronunciation.'**
+  String get libraryWordHint;
+
+  /// No description provided for @libraryFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow narration'**
+  String get libraryFollow;
+
+  /// No description provided for @libraryUnavailableItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this edition. Refresh the library or download it again.'**
+  String get libraryUnavailableItem;
+
+  /// No description provided for @libraryDownloadText.
+  ///
+  /// In en, this message translates to:
+  /// **'Download text'**
+  String get libraryDownloadText;
+
+  /// No description provided for @libraryReadAlong.
+  ///
+  /// In en, this message translates to:
+  /// **'Read along'**
+  String get libraryReadAlong;
+
+  /// No description provided for @libraryAudioError.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording is unavailable or doesn’t match this text. Try a device voice.'**
+  String get libraryAudioError;
+
+  /// No description provided for @libraryOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening lines'**
+  String get libraryOpening;
+
+  /// No description provided for @libraryToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the beginning'**
+  String get libraryToStart;
+
+  /// No description provided for @libraryRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove the files. Try again.'**
+  String get libraryRemoveFailed;
+
+  /// No description provided for @libraryPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get libraryPaused;
+
+  /// No description provided for @libraryNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get libraryNature;
+
+  /// No description provided for @libraryEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday English'**
+  String get libraryEveryday;
+
+  /// No description provided for @libraryLives.
+  ///
+  /// In en, this message translates to:
+  /// **'Life stories'**
+  String get libraryLives;
+
+  /// No description provided for @libraryFolktales.
+  ///
+  /// In en, this message translates to:
+  /// **'Folktales'**
+  String get libraryFolktales;
+
+  /// No description provided for @libraryIllustrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture books'**
+  String get libraryIllustrated;
+
+  /// No description provided for @libraryLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number}'**
+  String libraryLevel(int number);
+
+  /// No description provided for @libraryEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'The narration uses the original section recordings with non-speech margins trimmed for this edition. Text and illustrations are displayed in a new layout.'**
+  String get libraryEdited;
+
+  /// No description provided for @libraryLayoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and illustrations are displayed in a new layout.'**
+  String get libraryLayoutNote;
+
+  /// No description provided for @libraryVoiceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Device narration'**
+  String get libraryVoiceOnly;
+
+  /// No description provided for @libraryFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish reading'**
+  String get libraryFinish;
+
+  /// No description provided for @libraryOfflineAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio saved'**
+  String get libraryOfflineAudio;
+
+  /// No description provided for @libraryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get libraryMore;
+
+  /// No description provided for @libraryLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get libraryLess;
+
   /// No description provided for @onboardingStepOf.
   ///
   /// In en, this message translates to:

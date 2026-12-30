@@ -79,7 +79,7 @@ final class StoryMarkdownParser {
     }
     flushSection();
 
-    final licenseRaw = meta['license'] ?? 'CC BY';
+    final licenseRaw = meta['license'] ?? '';
     final license = StoryLicense.parse(licenseRaw, provider: provider);
     final uid = '${provider.wireName}:$sourceId';
     final sections = <StorySection>[];

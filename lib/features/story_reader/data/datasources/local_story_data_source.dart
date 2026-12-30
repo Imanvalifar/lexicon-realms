@@ -169,7 +169,9 @@ final class LocalStoryDataSource {
     await ensureTables();
     final rows = await _db
         .customSelect(
-          'SELECT * FROM reader_stories ORDER BY bundled DESC, updated_at DESC',
+          'SELECT s.*, COUNT(t.id) AS sections, COALESCE(SUM(length(CAST(t.text AS BLOB))),0) AS bytes '
+          'FROM reader_stories s LEFT JOIN reader_sections t ON s.uid=t.story_uid '
+          'GROUP BY s.uid ORDER BY s.bundled DESC, s.updated_at DESC',
         )
         .get();
     return [for (final r in rows) _summaryFromRow(r)];
@@ -298,7 +300,8 @@ final class LocalStoryDataSource {
       sourceUrl: r.read<String>('source_url'),
       markdownUrl: r.read<String>('markdown_url'),
       bundled: r.read<int>('bundled') == 1,
-      sectionCount: sectionCount ?? 0,
+      sectionCount: sectionCount ?? r.read<int>('sections'),
+      textBytes: r.data['bytes'] as int? ?? 0,
       sectionAudioBundled: r.read<int>('audio_bundled') == 1,
       audioDownloaded: r.read<int>('audio_downloaded') == 1,
     );

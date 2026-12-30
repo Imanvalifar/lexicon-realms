@@ -22,6 +22,7 @@ abstract final class AppTheme {
     final textTheme = base.textTheme
         .apply(
           fontFamily: bodyFont,
+          fontFamilyFallback: const ['Vazirmatn'],
           bodyColor: palette.textPrimary,
           displayColor: palette.textPrimary,
         )

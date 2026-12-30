@@ -83,6 +83,9 @@ class BookLocalDataSource {
     await _db.customStatement(
       'CREATE INDEX IF NOT EXISTS idx_book_chapters_order ON book_chapters(book_uid, chapter_number)',
     );
+    await _db.customStatement(
+      'CREATE TABLE IF NOT EXISTS book_descriptions (uid TEXT PRIMARY KEY, description TEXT, subjects TEXT NOT NULL)',
+    );
     _initialized.add(_db);
   }
 
@@ -140,6 +143,12 @@ class BookLocalDataSource {
     final now = DateTime.now().millisecondsSinceEpoch;
     await _db.transaction(() async {
       for (final b in books) {
+        if (b.description != null || b.subjects.isNotEmpty) {
+          await _db.customStatement(
+            'INSERT OR REPLACE INTO book_descriptions VALUES(?,?,?)',
+            [b.uid, b.description, jsonEncode(b.subjects)],
+          );
+        }
         await _db.customStatement(
           'INSERT INTO books (uid, gutenberg_id, librivox_id, title, authors_json, reader, '
           'recording_url, source_text_url, cover_url, copyright_status, attribution, license_status, '
@@ -168,7 +177,10 @@ class BookLocalDataSource {
               for (final a
                   in (b.gutenbergBook?.authors ??
                       b.librivoxBook?.authors ??
-                      const <BookAuthor>[]))
+                      [
+                        if (b.legal.author.trim().isNotEmpty)
+                          BookAuthor(name: b.legal.author),
+                      ]))
                 BookAuthorJson(a).toSimpleJson(),
             ]),
             b.librivoxBook?.readerLine ?? '',
@@ -267,6 +279,8 @@ class BookLocalDataSource {
           localAudioPath: r.readNullable<String>('local_audio_path'),
           downloadedBytes: r.read<int>('downloaded_bytes'),
           playbackPositionMs: r.read<int>('playback_position_ms'),
+          textTitle: r.readNullable<String>('text_title'),
+          textBytes: r.read<int>('text_bytes'),
         ),
     ];
   }
@@ -285,6 +299,9 @@ class BookLocalDataSource {
       gutenbergId: r.readNullable<String>('gutenberg_id'),
       librivoxId: r.readNullable<String>('librivox_id'),
       score: r.read<double>('match_score'),
+      description: r.readNullable<String>('description'),
+      subjects: (jsonDecode(r.readNullable<String>('subjects') ?? '[]') as List)
+          .cast<String>(),
       matchReasons: (json.decode(
         r.read<String>('match_reasons_json'),
       ) as List<dynamic>).map((e) => e.toString()).toList(),
@@ -317,45 +334,66 @@ class BookLocalDataSource {
     );
   }
 
+  static const _books =
+      'SELECT b.*,d.description,d.subjects FROM books b LEFT JOIN book_descriptions d ON b.uid=d.uid';
+  // Do not read text and token blobs to display the shelf.
+  static const _chapters =
+      'SELECT book_uid,chapter_uid,chapter_number,title,audio_url,duration_seconds,readers_json,'
+      'local_audio_path,downloaded_bytes,playback_position_ms,text_title,'
+      'COALESCE(length(CAST(text_content AS BLOB)),0) AS text_bytes FROM book_chapters';
+
   Future<List<MatchedBook>> listBooks({bool downloadedOnly = false}) async {
     await ensureTables();
-    final bookRows = await _db
-        .customSelect(
-          downloadedOnly
-              ? 'SELECT * FROM books WHERE text_downloaded = 1 ORDER BY updated_at DESC'
-              : 'SELECT * FROM books ORDER BY updated_at DESC',
-        )
+    final rows = await _db
+        .customSelect('$_books ORDER BY b.updated_at DESC')
         .get();
-    final out = <MatchedBook>[];
-    for (final br in bookRows) {
-      final uid = br.read<String>('uid');
-      final chRows = await _db
-          .customSelect(
-            'SELECT * FROM book_chapters WHERE book_uid = ? ORDER BY chapter_number ASC',
-            variables: [Variable<String>(uid)],
-          )
-          .get();
-      out.add(_readBook(br, _readChapters(br, chRows)));
+    final chapters = await _db
+        .customSelect('$_chapters ORDER BY chapter_number')
+        .get();
+    final byBook = <String, List<QueryRow>>{};
+    for (final row in chapters) {
+      (byBook[row.read<String>('book_uid')] ??= []).add(row);
     }
-    return out;
+    return rows
+        .map(
+          (row) => _readBook(
+            row,
+            _readChapters(row, byBook[row.read<String>('uid')] ?? []),
+          ),
+        )
+        .where((book) => !downloadedOnly || book.downloaded)
+        .toList();
   }
 
   Future<MatchedBook?> getBook(String uid) async {
     await ensureTables();
     final rows = await _db
         .customSelect(
-          'SELECT * FROM books WHERE uid = ?',
+          '$_books WHERE b.uid = ?',
           variables: [Variable<String>(uid)],
         )
         .get();
     if (rows.isEmpty) return null;
     final chRows = await _db
         .customSelect(
-          'SELECT * FROM book_chapters WHERE book_uid = ? ORDER BY chapter_number ASC',
+          '$_chapters WHERE book_uid = ? ORDER BY chapter_number ASC',
           variables: [Variable<String>(uid)],
         )
         .get();
     return _readBook(rows.first, _readChapters(rows.first, chRows));
+  }
+
+  /// Skip chapters that are large, already tokenized or not stored locally.
+  Future<bool> needsPreparation(String uid, int number) async {
+    await ensureTables();
+    final row = await _db
+        .customSelect(
+          'SELECT 1 FROM book_chapters WHERE book_uid=? AND chapter_number=? '
+          'AND tokens_json IS NULL AND length(CAST(text_content AS BLOB)) BETWEEN 1 AND 16384',
+          variables: [Variable(uid), Variable(number)],
+        )
+        .getSingleOrNull();
+    return row != null;
   }
 
   Future<String?> getChapterText(String bookUid, int chapterNumber) async {
@@ -439,15 +477,17 @@ class BookLocalDataSource {
     required String bookUid,
     required int chapterNumber,
     required String tokensJson,
+    required String expectedText,
   }) async {
     await ensureTables();
     await _db.customStatement(
-      'UPDATE book_chapters SET tokens_json = ?, updated_at = ? WHERE book_uid = ? AND chapter_number = ?',
+      'UPDATE book_chapters SET tokens_json = ?, updated_at = ? WHERE book_uid = ? AND chapter_number = ? AND text_content = ?',
       [
         tokensJson,
         DateTime.now().millisecondsSinceEpoch,
         bookUid,
         chapterNumber,
+        expectedText,
       ],
     );
   }
@@ -489,6 +529,29 @@ class BookLocalDataSource {
     );
   }
 
+  Future<void> storeText(
+    String uid,
+    List<BookTextSection> sections,
+    String format, {
+    void Function()? check,
+  }) async {
+    await ensureTables();
+    await _db.transaction(() async {
+      for (final (index, section) in sections.indexed) {
+        check?.call();
+        await ensureChapterRow(uid, index + 1);
+        await updateChapterText(
+          bookUid: uid,
+          chapterNumber: index + 1,
+          textTitle: section.title,
+          textContent: section.text,
+        );
+      }
+      check?.call();
+      await markBookTextDownloaded(uid, format);
+    });
+  }
+
   Future<void> markBookTextDownloaded(String uid, String format) async {
     await ensureTables();
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -499,6 +562,10 @@ class BookLocalDataSource {
   }
 
   Future<void> deleteBook(String uid) async {
+    await ensureTables();
+    await _db.customStatement('DELETE FROM book_descriptions WHERE uid=?', [
+      uid,
+    ]);
     await ensureTables();
     final rows = await _db
         .customSelect(

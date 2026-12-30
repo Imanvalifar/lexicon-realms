@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
+import 'package:lexicon_realms/features/library/presentation/player_navigation.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -31,6 +32,7 @@ class LexiconRealmsApp extends StatefulWidget {
 }
 
 class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
+  final _playerNavigation = PlayerNavigation();
   late final SettingsCubit _settingsCubit;
   late final ProgressionBloc _progressionBloc;
   late final CurriculumCubit _curriculumCubit;
@@ -46,6 +48,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   void initState() {
     super.initState();
     _settingsCubit = sl<SettingsCubit>();
+    _playerNavigation.connect(_settingsCubit);
     _progressionBloc = sl<ProgressionBloc>()..add(const ProgressionStarted());
     _curriculumCubit = sl<CurriculumCubit>()..load();
     _srsCubit = sl<SrsCubit>()..load();
@@ -79,6 +82,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
 
   @override
   void dispose() {
+    _playerNavigation.dispose();
     _rewardSubscription?.cancel();
     _cloudLocalSubscription?.cancel();
     _progressionSubscription?.cancel();
@@ -99,6 +103,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
       child: BlocBuilder<SettingsCubit, AppSettings>(
         builder: (context, settings) {
           return MaterialApp(
+            navigatorObservers: [_playerNavigation],
             title: AppConstants.appName,
             builder: (_, child) => EnvironmentSettings(
               quality: settings.environmentQuality,

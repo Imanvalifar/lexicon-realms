@@ -27,7 +27,7 @@ class GutendexClient {
   }) async {
     final url =
         nextUrl ??
-        '${baseUrl}books/?search=${Uri.encodeComponent(query)}&languages=$language';
+        '${baseUrl}books/?search=${Uri.encodeComponent(query)}&languages=$language&copyright=false';
     final resp = await _getWithOneRetry(url);
     final decoded = json.decode(resp.body) as Map<String, dynamic>;
     final results = (decoded['results'] as List<dynamic>? ?? const [])
@@ -107,6 +107,7 @@ class GutendexClient {
           ? BookLicenseStatus.verifiedPublicDomain
           : BookLicenseStatus.unverifiedNeedsCheck,
       downloadCount: (m['download_count'] as num?)?.toInt(),
+      description: (m['summaries'] as List?)?.whereType<String>().firstOrNull,
     );
   }
 }
@@ -124,6 +125,11 @@ class GutenbergOpdsClient {
   final http.Client _client;
   final String baseUrl;
 
+  static const _headers = {
+    'Accept': 'application/atom+xml',
+    'User-Agent':
+        'LexiconRealms/1.0 (+https://github.com/Imanvalifar/lexicon-realms)',
+  };
   static final RegExp _bookIdPattern = RegExp(r'/ebooks/(\d+)\.opds');
 
   Future<CatalogPage<GutenbergBook>> search(
@@ -134,7 +140,7 @@ class GutenbergOpdsClient {
         ? (nextUrl.startsWith('http') ? nextUrl : '$baseUrl$nextUrl')
         : '$baseUrl/ebooks/search.opds/?query=${Uri.encodeComponent(query)}';
     final resp = await _client
-        .get(Uri.parse(url), headers: const {'Accept': 'application/atom+xml'})
+        .get(Uri.parse(url), headers: _headers)
         .timeout(const Duration(seconds: 25));
     if (resp.statusCode != 200) {
       throw HttpException('Gutenberg OPDS HTTP ${resp.statusCode}');
@@ -158,6 +164,14 @@ class GutenbergOpdsClient {
           if (a.findElements('name').isNotEmpty)
             BookAuthor(name: a.findElements('name').first.innerText.trim()),
       ];
+      final byline = entry
+          .findElements('content')
+          .firstOrNull
+          ?.innerText
+          .trim();
+      if (authors.isEmpty && byline != null && byline.isNotEmpty) {
+        authors.add(BookAuthor(name: byline));
+      }
       books.add(
         GutenbergBook(
           id: idMatch.group(1)!,
@@ -166,8 +180,8 @@ class GutenbergOpdsClient {
           languages: const ['en'],
           subjects: const [],
           sourceProvider: 'Project Gutenberg OPDS (official catalog)',
-          copyright: false,
-          licenseStatus: BookLicenseStatus.sourceDeclaredPublicDomain,
+          copyright: null,
+          licenseStatus: BookLicenseStatus.unverifiedNeedsCheck,
         ),
       );
     }
@@ -189,7 +203,7 @@ class GutenbergOpdsClient {
   /// Fetches acquisition links (EPUB / HTML / TXT / cover) for one OPDS book.
   Future<GutenbergBook> getBookFormats(String id) async {
     final resp = await _client
-        .get(Uri.parse('$baseUrl/ebooks/$id.opds'))
+        .get(Uri.parse('$baseUrl/ebooks/$id.opds'), headers: _headers)
         .timeout(const Duration(seconds: 25));
     if (resp.statusCode != 200) {
       throw HttpException('Gutenberg OPDS book HTTP ${resp.statusCode}');
@@ -229,12 +243,12 @@ class GutenbergOpdsClient {
       languages: const ['en'],
       subjects: const [],
       sourceProvider: 'Project Gutenberg OPDS (official catalog)',
-      copyright: false,
+      copyright: null,
       epubUrl: epub,
       htmlUrl: html,
       textUrl: txt ?? '$baseUrl/ebooks/$id.txt.utf-8',
       coverUrl: cover,
-      licenseStatus: BookLicenseStatus.sourceDeclaredPublicDomain,
+      licenseStatus: BookLicenseStatus.unverifiedNeedsCheck,
     );
   }
 }

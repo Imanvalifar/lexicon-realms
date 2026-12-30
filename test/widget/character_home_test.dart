@@ -44,7 +44,7 @@ void main() {
         'player_profile_v1': jsonEncode({'coins': 2000}),
       });
 
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
       final db = AppDatabase.memory();
       addTearDown(db.close);
       await initServiceLocator(databaseOverride: db);
@@ -317,7 +317,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
     },
   );
 
@@ -346,7 +346,7 @@ void main() {
         }),
       });
 
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
       final db = AppDatabase.memory();
       addTearDown(db.close);
       await initServiceLocator(databaseOverride: db);
@@ -384,7 +384,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
     },
   );
 }

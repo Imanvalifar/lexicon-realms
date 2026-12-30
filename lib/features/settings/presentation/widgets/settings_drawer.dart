@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/billing/presentation/pages/store_page.dart';
+import 'package:lexicon_realms/features/library/presentation/pages/reader_settings_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/parental_gate_dialog.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -159,6 +160,17 @@ class SettingsDrawer extends StatelessWidget {
                     subtitle: context.l10n.pronunciationTtsSub,
                     value: settings.ttsEnabled,
                     onChanged: (_) => settingsCubit.toggleTts(),
+                  ),
+                  SettingsTile(
+                    icon: Icons.headphones_rounded,
+                    iconColor: palette.gold,
+                    title: context.l10n.librarySettings,
+                    subtitle: context.l10n.librarySettingsHint,
+                    onTap: () {
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      showReaderSettings(navigator.context);
+                    },
                   ),
                   SettingSwitch(
                     icon: Icons.translate_rounded,

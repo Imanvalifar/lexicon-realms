@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
+import 'package:lexicon_realms/features/library/domain/reviewed_edition.dart';
 
 import '../helpers/test_fixtures.dart';
 
@@ -100,6 +101,33 @@ void main() {
       }
     }
     expect(realmProfiles.keys.toSet(), scenes);
+    // Catalog illustrations are reachable through reviewed edition metadata.
+    // A publisher may intentionally reuse an image on multiple pages, but
+    // those pages must resolve to one identical bundled file, not duplicates.
+    final editions = ReviewedEdition.parse(
+      File('assets/data/reading_editions.json').readAsStringSync(),
+    );
+    final readingArt = <String>{
+      for (final edition in editions.values)
+        for (
+          var page = 1;
+          page <= (edition.children ? edition.summary.sectionCount + 1 : 1);
+          page++
+        )
+          edition.illustration(page),
+    };
+    for (final path in readingArt) {
+      expect(path, startsWith('assets/images/library/'));
+      expect(File(path).existsSync(), isTrue, reason: path);
+      final data = String.fromCharCodes(File(path).readAsBytesSync());
+      expect(
+        contents[data],
+        isNull,
+        reason: 'Identical art at $path and ${contents[data]}',
+      );
+      contents[data] = path;
+    }
+    paths.addAll(readingArt);
     final bundled = Directory('assets/images')
         .listSync(recursive: true)
         .whereType<File>()

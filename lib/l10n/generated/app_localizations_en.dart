@@ -2559,6 +2559,540 @@ class AppLocalizationsEn extends AppLocalizations {
       'Phone confirmed. SMS alerts are enabled.';
 
   @override
+  String get libraryTitle => 'Books & Stories';
+
+  @override
+  String get librarySearch => 'Search titles and authors';
+
+  @override
+  String get libraryOtherEditions => 'Other editions';
+
+  @override
+  String get libraryCatalogOnly =>
+      'Catalog only. This edition has no verified text and audio pair available here.';
+
+  @override
+  String get librarySearchOnline => 'Search online';
+
+  @override
+  String get libraryNoResults => 'No matching titles';
+
+  @override
+  String get librarySearchHint => 'Try another title or author.';
+
+  @override
+  String get libraryRefresh => 'Refresh catalog';
+
+  @override
+  String get libraryBooks => 'Books';
+
+  @override
+  String get libraryContinue => 'Continue';
+
+  @override
+  String get libraryLastRead => 'Last activity · Reading';
+
+  @override
+  String get libraryLastListen => 'Last activity · Listening';
+
+  @override
+  String get librarySetupUnavailable =>
+      'Speech settings are unavailable. Open Text-to-speech in device settings.';
+
+  @override
+  String get librarySpeechSettings => 'Speech settings';
+
+  @override
+  String get libraryInstallVoices => 'Install voices';
+
+  @override
+  String get libraryVoiceOptions => 'Voice controls';
+
+  @override
+  String get libraryPacing => 'Narration pauses';
+
+  @override
+  String get libraryFeatured => 'Featured books';
+
+  @override
+  String get librarySpotlight => 'Story spotlight';
+
+  @override
+  String get libraryRecommended => 'Recommended for you';
+
+  @override
+  String get libraryCollections => 'Collections';
+
+  @override
+  String get libraryCategories => 'Categories';
+
+  @override
+  String get libraryDownloads => 'Downloads';
+
+  @override
+  String get libraryRecordings => 'Audiobooks';
+
+  @override
+  String get libraryAll => 'All titles';
+
+  @override
+  String get libraryExplore => 'Explore';
+
+  @override
+  String get libraryViewAll => 'See all';
+
+  @override
+  String get libraryIncluded => 'Included offline';
+
+  @override
+  String get librarySaved => 'On this device';
+
+  @override
+  String get libraryOnline => 'Online';
+
+  @override
+  String get libraryText => 'Text';
+
+  @override
+  String get libraryRecording => 'Recorded narration';
+
+  @override
+  String get libraryPrevious => 'Previous';
+
+  @override
+  String get libraryNext => 'Next';
+
+  @override
+  String get libraryOpen => 'View details';
+
+  @override
+  String get libraryEmpty => 'Your library is waiting';
+
+  @override
+  String get libraryEmptyHint =>
+      'Connect to load titles. Saved editions can be read offline.';
+
+  @override
+  String get libraryNoDownloads => 'No downloads yet';
+
+  @override
+  String get libraryNoDownloadsHint =>
+      'Open a title and download its text or audio to keep it here.';
+
+  @override
+  String get libraryUnavailable =>
+      'Some online titles couldn’t be refreshed. Saved books are still available.';
+
+  @override
+  String get libraryLoading => 'Looking up titles…';
+
+  @override
+  String get libraryStorageError =>
+      'Couldn’t access local storage. Check available space and retry.';
+
+  @override
+  String get libraryAbout => 'About this edition';
+
+  @override
+  String get libraryCredits => 'Rights & licenses';
+
+  @override
+  String get libraryDownloadPersian => 'Download Persian edition';
+
+  @override
+  String get libraryTranslationFailed =>
+      'Couldn’t load the matching Persian edition. English is still available.';
+
+  @override
+  String get libraryNoTranslation =>
+      'This edition has no paired translation. Tap English words for Persian meanings.';
+
+  @override
+  String libraryTranslatedBy(String name) {
+    return 'Translated by $name';
+  }
+
+  @override
+  String libraryIllustratedBy(String name) {
+    return 'Illustrated by $name';
+  }
+
+  @override
+  String libraryNarratedBy(String name) {
+    return 'Read by $name';
+  }
+
+  @override
+  String get librarySections => 'Sections';
+
+  @override
+  String librarySection(int number) {
+    return 'Section $number';
+  }
+
+  @override
+  String libraryChapterCount(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String get libraryReading => 'Reading';
+
+  @override
+  String get libraryListening => 'Listening';
+
+  @override
+  String get libraryDownloadNote =>
+      'Reading or listening saves the text on this device.';
+
+  @override
+  String get libraryRemoveTitle => 'Remove this download?';
+
+  @override
+  String get libraryRemoveAll => 'Remove all downloads';
+
+  @override
+  String get libraryRemoveHint =>
+      'Only downloaded text and audio will be removed. Your vocabulary, bookmarks and progress will stay.';
+
+  @override
+  String get libraryRemove => 'Remove';
+
+  @override
+  String get libraryCancel => 'Cancel';
+
+  @override
+  String get libraryCancelled => 'Download cancelled';
+
+  @override
+  String get libraryCancelling => 'Cancelling…';
+
+  @override
+  String get librarySavedWord => 'Saved to vocabulary';
+
+  @override
+  String get librarySaveWord => 'Save to vocabulary';
+
+  @override
+  String get librarySettings => 'Voices & reading';
+
+  @override
+  String get librarySettingsHint => 'Reading style, text size and narration';
+
+  @override
+  String get libraryStyle => 'Reading style';
+
+  @override
+  String get libraryMatchWorld => 'Match my world';
+
+  @override
+  String get libraryKids => 'Kids';
+
+  @override
+  String get libraryTeen => 'Teen';
+
+  @override
+  String get libraryClassic => 'Classic';
+
+  @override
+  String get libraryLineHeight => 'Line spacing';
+
+  @override
+  String get libraryHighlight => 'Highlight new words';
+
+  @override
+  String get libraryReadingMode => 'Reading language';
+
+  @override
+  String get libraryEnglish => 'English';
+
+  @override
+  String get libraryPersian => 'Persian';
+
+  @override
+  String get libraryBilingual => 'Bilingual';
+
+  @override
+  String get libraryNarration => 'Narration';
+
+  @override
+  String get libraryVoices => 'Device voices';
+
+  @override
+  String get librarySystemVoice => 'System default';
+
+  @override
+  String get libraryPreview => 'Preview';
+
+  @override
+  String get libraryRefreshVoices => 'Refresh voices';
+
+  @override
+  String get libraryVoiceHint =>
+      'Choose an installed voice and accent for each language.';
+
+  @override
+  String get libraryVoiceMissing =>
+      'No compatible voice found. Check the installed voices in settings.';
+
+  @override
+  String get libraryVoiceRemoved =>
+      'Your saved voice is no longer available. Choose another voice.';
+
+  @override
+  String get libraryVoiceFailed =>
+      'Speech couldn’t start. Check your voice settings and connection.';
+
+  @override
+  String get libraryDisabled =>
+      'Turn on pronunciation in Settings to use device voices.';
+
+  @override
+  String get voicePacks => 'Offline voice packs';
+
+  @override
+  String get voicePackHint =>
+      'Optional English and Persian voices. Download once to listen offline. Data charges may apply.';
+
+  @override
+  String get voicePauseDownload => 'Pause download';
+
+  @override
+  String get voiceDiscard => 'Discard partial download';
+
+  @override
+  String get voiceOnDisk => 'on disk';
+
+  @override
+  String get voicePackFailed =>
+      'The voice pack could not be verified. Check the files and retry.';
+
+  @override
+  String get voiceResume => 'Resume installation';
+
+  @override
+  String get voiceInstall => 'Install voice pack';
+
+  @override
+  String get voiceCache => 'Narration cache';
+
+  @override
+  String get voiceClear => 'Clear generated audio';
+
+  @override
+  String get voiceCacheOff => 'Off';
+
+  @override
+  String get voiceAuto => 'Automatic';
+
+  @override
+  String get voiceNarrators => 'Narrators';
+
+  @override
+  String get librarySampleEn => 'Open the small blue box.';
+
+  @override
+  String get librarySampleFa => 'جعبهٔ آبیِ کوچک را باز کن.';
+
+  @override
+  String get libraryPitch => 'Pitch';
+
+  @override
+  String get libraryGap => 'Pause between languages';
+
+  @override
+  String get libraryDualVoice => 'English, then Persian';
+
+  @override
+  String get libraryPersianFirst => 'Persian, then English';
+
+  @override
+  String get libraryVoiceOrder => 'Bilingual narration';
+
+  @override
+  String get librarySentenceGap => 'Pause between sentences';
+
+  @override
+  String get libraryEnglishUnavailable =>
+      'English audio is currently unavailable';
+
+  @override
+  String get libraryPersianUnavailable =>
+      'Persian audio is currently unavailable';
+
+  @override
+  String get libraryPairUnavailable =>
+      'The sentences in this section don’t match one to one. Playing English only.';
+
+  @override
+  String get libraryRepeatPart => 'Repeat this section';
+
+  @override
+  String get libraryRepeatSentence => 'Repeat this sentence';
+
+  @override
+  String get libraryOfflineVoices =>
+      'Only installed offline voices are shown. Language support depends on your speech engine.';
+
+  @override
+  String get libraryGapHint =>
+      'In bilingual mode, play each sentence and its translation in the chosen order.';
+
+  @override
+  String get libraryPlayer => 'Now playing';
+
+  @override
+  String get libraryPlay => 'Play';
+
+  @override
+  String get libraryPause => 'Pause';
+
+  @override
+  String get libraryExpand => 'Open full player';
+
+  @override
+  String get libraryCollapse => 'Minimize player';
+
+  @override
+  String get libraryClose => 'Close';
+
+  @override
+  String get libraryRewind => 'Back 15 seconds';
+
+  @override
+  String get libraryForward => 'Forward 15 seconds';
+
+  @override
+  String get libraryNextSentence => 'Next sentence';
+
+  @override
+  String get libraryPreviousSentence => 'Previous sentence';
+
+  @override
+  String get librarySeek => 'Playback position';
+
+  @override
+  String librarySentence(int number) {
+    return 'Sentence $number';
+  }
+
+  @override
+  String get libraryBuffering => 'Buffering…';
+
+  @override
+  String get libraryPreparing => 'Preparing audio…';
+
+  @override
+  String get libraryFinished => 'Finished';
+
+  @override
+  String get libraryWellDone => 'Great reading!';
+
+  @override
+  String get libraryTimer => 'Sleep timer';
+
+  @override
+  String get libraryEndPart => 'End of this section or chapter';
+
+  @override
+  String libraryMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get libraryStopTimer => 'Turn off timer';
+
+  @override
+  String get libraryBookmarks => 'Bookmarks';
+
+  @override
+  String get libraryNewBookmark => 'Add bookmark';
+
+  @override
+  String get libraryBookmarkAdded => 'Bookmark added';
+
+  @override
+  String get libraryNoBookmarks => 'No bookmarks for this title yet.';
+
+  @override
+  String get libraryDeleteBookmark => 'Remove bookmark';
+
+  @override
+  String get libraryWordHint => 'Tap a word for its meaning and pronunciation.';
+
+  @override
+  String get libraryFollow => 'Follow narration';
+
+  @override
+  String get libraryUnavailableItem =>
+      'Couldn’t open this edition. Refresh the library or download it again.';
+
+  @override
+  String get libraryDownloadText => 'Download text';
+
+  @override
+  String get libraryReadAlong => 'Read along';
+
+  @override
+  String get libraryAudioError =>
+      'The recording is unavailable or doesn’t match this text. Try a device voice.';
+
+  @override
+  String get libraryOpening => 'Opening lines';
+
+  @override
+  String get libraryToStart => 'Back to the beginning';
+
+  @override
+  String get libraryRemoveFailed => 'Couldn’t remove the files. Try again.';
+
+  @override
+  String get libraryPaused => 'Paused';
+
+  @override
+  String get libraryNature => 'Nature';
+
+  @override
+  String get libraryEveryday => 'Everyday English';
+
+  @override
+  String get libraryLives => 'Life stories';
+
+  @override
+  String get libraryFolktales => 'Folktales';
+
+  @override
+  String get libraryIllustrated => 'Picture books';
+
+  @override
+  String libraryLevel(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String get libraryEdited =>
+      'The narration uses the original section recordings with non-speech margins trimmed for this edition. Text and illustrations are displayed in a new layout.';
+
+  @override
+  String get libraryLayoutNote =>
+      'Text and illustrations are displayed in a new layout.';
+
+  @override
+  String get libraryVoiceOnly => 'Device narration';
+
+  @override
+  String get libraryFinish => 'Finish reading';
+
+  @override
+  String get libraryOfflineAudio => 'Audio saved';
+
+  @override
+  String get libraryMore => 'Show more';
+
+  @override
+  String get libraryLess => 'Show less';
+
+  @override
   String onboardingStepOf(int current, int total) {
     return 'Step $current of $total';
   }

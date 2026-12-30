@@ -80,6 +80,7 @@ class GutenbergBook {
     this.coverUrl,
     this.licenseStatus = BookLicenseStatus.unverifiedNeedsCheck,
     this.downloadCount,
+    this.description,
   });
 
   /// Project Gutenberg eBook ID (e.g. "11"), always separate from LibriVox ID.
@@ -98,6 +99,7 @@ class GutenbergBook {
   final String? coverUrl;
   final BookLicenseStatus licenseStatus;
   final int? downloadCount;
+  final String? description;
 
   String get authorLine => authors.map((a) => a.displayName).join(', ');
   String get gutenbergUrl => 'https://www.gutenberg.org/ebooks/$id';
@@ -126,6 +128,8 @@ class LibriVoxChapter {
     this.localAudioPath,
     this.downloadedBytes = 0,
     this.playbackPositionMs = 0,
+    this.textTitle,
+    this.textBytes = 0,
   });
 
   final String id;
@@ -138,6 +142,9 @@ class LibriVoxChapter {
   final String? localAudioPath;
   final int downloadedBytes;
   final int playbackPositionMs;
+  final String? textTitle;
+  final int textBytes;
+  bool get hasText => textBytes > 0;
 
   bool get isDownloaded => localAudioPath != null && localAudioPath!.isNotEmpty;
 
@@ -159,6 +166,8 @@ class LibriVoxChapter {
       localAudioPath: localAudioPath ?? this.localAudioPath,
       downloadedBytes: downloadedBytes ?? this.downloadedBytes,
       playbackPositionMs: playbackPositionMs ?? this.playbackPositionMs,
+      textTitle: textTitle,
+      textBytes: textBytes,
     );
   }
 }
@@ -281,6 +290,8 @@ class MatchedBook {
     this.textDownloaded = false,
     this.textFormat,
     this.downloadedAt,
+    this.description,
+    this.subjects = const [],
   });
 
   final String uid;
@@ -298,6 +309,11 @@ class MatchedBook {
   final bool textDownloaded;
   final String? textFormat;
   final DateTime? downloadedAt;
+  final String? description;
+  final List<String> subjects;
+  bool get downloaded => textDownloaded || chapters.any((c) => c.isDownloaded);
+  int get storedBytes =>
+      chapters.fold<int>(0, (n, c) => n + c.textBytes + c.downloadedBytes);
 
   String get title =>
       gutenbergBook?.title ?? librivoxBook?.title ?? legal.originalTitle;

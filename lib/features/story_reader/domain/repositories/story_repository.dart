@@ -1,3 +1,4 @@
+import '../../../library/domain/download_control.dart';
 import '../entities/story_models.dart';
 
 /// Provider-agnostic contract for offline and online story content.
@@ -23,6 +24,7 @@ abstract interface class StoryRepository {
   Future<StorySummary> downloadStory(
     String uid, {
     void Function(double progress)? onProgress,
+    DownloadControl? control,
   });
 
   /// Downloads section narration MP3s for offline playback, validating that

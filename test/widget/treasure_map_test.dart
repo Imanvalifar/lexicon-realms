@@ -49,7 +49,7 @@ Future<void> _bootToMapTab(
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
 
-  await sl.reset();
+  await tester.runAsync(() => sl.reset());
   await initServiceLocator(databaseOverride: AppDatabase.memory());
 
   await tester.runAsync(() async {

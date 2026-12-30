@@ -1,316 +1,608 @@
 import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/features/books/domain/entities/book_models.dart';
-import 'package:lexicon_realms/features/books/domain/repositories/book_repository.dart';
-import 'package:lexicon_realms/features/books/presentation/pages/book_library_page.dart';
-import 'package:lexicon_realms/features/books/presentation/pages/book_reader_page.dart';
-import 'package:lexicon_realms/features/story_reader/domain/entities/story_models.dart';
-import 'package:lexicon_realms/features/story_reader/domain/repositories/story_repository.dart';
-import 'package:lexicon_realms/features/story_reader/presentation/pages/story_library_page.dart';
-import 'package:lexicon_realms/features/story_reader/presentation/pages/story_reader_page.dart';
+import 'package:lexicon_realms/features/library/domain/library_item.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/download_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/pages/reader_settings_page.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/catalog_results.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/continue_carousel.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/shelf_sections.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/transfer_panel.dart';
+import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'library/library_book_card.dart';
-import 'library/library_story_card.dart';
-
-enum _LibraryFilter { all, stories, books, offline }
-
-/// Unified Reading Library tab merging Illustrated Stories and Classic Books.
-class LibraryTab extends StatefulWidget {
-  const LibraryTab({super.key});
-
-  @override
-  State<LibraryTab> createState() => _LibraryTabState();
+enum ShelfFilter {
+  explore,
+  audio,
+  downloads,
+  books,
+  stories,
+  all,
+  recommended,
+  continuing,
+  genre,
 }
 
-class _LibraryTabState extends State<LibraryTab> {
-  late final StoryRepository _storyRepo = sl<StoryRepository>();
-  late final BookRepository _bookRepo = sl<BookRepository>();
-  final TextEditingController _searchCtrl = TextEditingController();
-
-  _LibraryFilter _filter = _LibraryFilter.all;
-  String _query = '';
-  List<StorySummary> _stories = const [];
-  Set<String> _downloadedStoryUids = const {};
-  List<MatchedBook> _books = const [];
-  bool _loading = true;
-  final Set<String> _busyIds = {};
-  final Map<String, double> _progress = {};
+class LibraryTab extends StatelessWidget {
+  const LibraryTab({
+    super.key,
+    this.active = true,
+    this.initialFilter = ShelfFilter.explore,
+  });
+  final bool active;
+  final ShelfFilter initialFilter;
 
   @override
-  void initState() {
-    super.initState();
-    unawaited(_loadAll());
+  Widget build(BuildContext context) =>
+      ReadingTheme(child: _Shelf(active, initialFilter));
+}
+
+class _Shelf extends StatefulWidget {
+  const _Shelf(this.active, this.initial);
+  final bool active;
+  final ShelfFilter initial;
+  @override
+  State<_Shelf> createState() => _ShelfState();
+}
+
+class _ShelfState extends State<_Shelf> {
+  final _search = TextEditingController();
+  final _scroll = ScrollController();
+  final _cubit = sl<LibraryCubit>();
+  late ShelfFilter _filter = widget.initial;
+  String _genre = '';
+  (bool, bool)? _loaded;
+  bool _searching = false;
+  bool _waiting = false;
+
+  CatalogPolicy get _policy => CatalogPolicy(
+    children: !context.worldPalette.mode.isAdult,
+    usPublicDomain:
+        const String.fromEnvironment('LEXICON_CATALOG_REGION') == 'US',
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scheduleLoad();
+  }
+
+  @override
+  void didUpdateWidget(_Shelf oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !oldWidget.active) _scheduleLoad(revisit: true);
+  }
+
+  void _scheduleLoad({bool revisit = false}) {
+    if (!widget.active) return;
+    final policy = _policy;
+    final key = (policy.children, policy.usPublicDomain);
+    if (key == _loaded && !revisit) return;
+    if (key != _loaded) {
+      _filter = widget.initial;
+      _genre = '';
+      _searching = false;
+      _search.clear();
+      _waiting = true;
+    }
+    _loaded = key;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _loaded != key) return;
+      unawaited(_cubit.load(policy));
+      if (_waiting) setState(() => _waiting = false);
+    });
   }
 
   @override
   void dispose() {
-    _searchCtrl.dispose();
+    _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _loadAll() async {
-    setState(() => _loading = true);
-    try {
-      final downloadedStories = await _storyRepo.getOfflineStories();
-      final downloadedBooks = await _bookRepo.getDownloadedBooks();
-      List<StorySummary> catalog = const [];
-      try {
-        catalog = await _storyRepo.getCatalog();
-      } catch (_) {}
-
-      final mergedStories = <String, StorySummary>{
-        for (final s in catalog) s.uid: s,
-        for (final s in downloadedStories) s.uid: s,
-      };
-      if (mounted) {
-        setState(() {
-          _stories = mergedStories.values.toList();
-          _downloadedStoryUids = {for (final s in downloadedStories) s.uid};
-          _books = downloadedBooks;
-          _loading = false;
-        });
-      }
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  Future<void> _searchBooksOnline() async {
-    final q = _searchCtrl.text.trim();
-    if (q.isEmpty) return;
-    setState(() => _loading = true);
-    try {
-      final found = await _bookRepo.search(q);
-      final downloaded = await _bookRepo.getDownloadedBooks();
-      final merged = <String, MatchedBook>{
-        for (final b in downloaded) b.uid: b,
-        for (final b in found) b.uid: b,
-      };
-      if (mounted) {
-        setState(() {
-          _books = merged.values.toList();
-          _loading = false;
-        });
-      }
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  Future<void> _downloadStory(StorySummary story) async {
+  void _select(ShelfFilter filter, {String genre = ''}) {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
     setState(() {
-      _busyIds.add(story.uid);
-      _progress[story.uid] = 0;
+      _filter = filter;
+      _genre = genre;
+      _searching = false;
+      _search.clear();
     });
-    try {
-      await _storyRepo.downloadStory(
-        story.uid,
-        onProgress: (p) {
-          if (mounted) setState(() => _progress[story.uid] = p);
-        },
-      );
-      await _loadAll();
-    } finally {
-      if (mounted) setState(() => _busyIds.remove(story.uid));
-    }
+    _cubit.filter('');
   }
 
-  Future<void> _downloadBook(MatchedBook book) async {
-    setState(() {
-      _busyIds.add(book.uid);
-      _progress[book.uid] = 0;
-    });
-    try {
-      await _bookRepo.downloadBookText(
-        book.uid,
-        onProgress: (p) {
-          if (mounted) setState(() => _progress[book.uid] = p);
-        },
-      );
-      await _loadAll();
-    } finally {
-      if (mounted) setState(() => _busyIds.remove(book.uid));
-    }
-  }
+  Future<void> _refresh() => _search.text.trim().isEmpty
+      ? _cubit.load(_policy, refresh: true)
+      : _cubit.search(_search.text, retry: true);
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final q = _query.trim().toLowerCase();
-
-    final stories = _stories.where((s) {
-      if (_filter == _LibraryFilter.books) return false;
-      if (_filter == _LibraryFilter.offline && !_downloadedStoryUids.contains(s.uid)) return false;
-      if (q.isEmpty) return true;
-      return s.title.toLowerCase().contains(q) || s.author.toLowerCase().contains(q);
-    }).toList();
-
-    final books = _books.where((b) {
-      if (_filter == _LibraryFilter.stories) return false;
-      if (_filter == _LibraryFilter.offline && !b.textDownloaded) return false;
-      if (q.isEmpty) return true;
-      return b.title.toLowerCase().contains(q) || b.authorLine.toLowerCase().contains(q);
-    }).toList();
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _searchCtrl,
-                      onChanged: (v) => setState(() => _query = v),
-                      onSubmitted: (_) => _searchBooksOnline(),
-                      decoration: InputDecoration(
-                        hintText: 'Search stories & classic books...',
-                        prefixIcon: Icon(Icons.search_rounded, color: palette.accent),
-                        filled: true,
-                        fillColor: palette.bgSurface,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: palette.borderSubtle),
-                        ),
+    if (_loaded == null) return const SizedBox.shrink();
+    return ColoredBox(
+      color: context.paper,
+      child: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1100),
+            child: BlocBuilder<LibraryCubit, LibraryState>(
+              bloc: _cubit,
+              builder: (context, state) =>
+                  BlocSelector<
+                    DownloadCubit,
+                    Map<String, Transfer>,
+                    Set<String>
+                  >(
+                    bloc: sl<DownloadCubit>(),
+                    selector: (entries) => entries.values
+                        .where((t) => t.busy || t.retryable)
+                        .map((t) => t.item.uid)
+                        .toSet(),
+                    builder: (context, transfers) => LayoutBuilder(
+                      builder: (context, constraints) => _list(
+                        context,
+                        state,
+                        transfers,
+                        constraints.maxWidth,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  IconButton.filledTonal(
-                    tooltip: 'Story Catalog',
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const StoryLibraryPage()),
-                    ),
-                    icon: const Icon(Icons.auto_stories_rounded),
-                  ),
-                  const SizedBox(width: 6),
-                  IconButton.filledTonal(
-                    tooltip: 'Classic Book Catalog',
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const BookLibraryPage()),
-                    ),
-                    icon: const Icon(Icons.library_books_rounded),
-                  ),
-                ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context, LibraryState state) {
+    final l = context.l10n;
+    final large = MediaQuery.sizeOf(context).width > 660;
+    final tabs = <ShelfFilter, String>{
+      ShelfFilter.explore: l.libraryExplore,
+      if (state.items.any((it) => it.canRecord) || _filter == ShelfFilter.audio)
+        ShelfFilter.audio: l.libraryRecordings,
+      ShelfFilter.downloads: l.libraryDownloads,
+    };
+    final selected = tabs.keys.toList().indexOf(_filter);
+    final title = Row(
+      children: [
+        if (widget.initial != ShelfFilter.explore)
+          BackButton(color: context.ink),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              l.libraryTitle,
+              style: context.heading(large ? 25 : 20),
+            ),
+          ),
+        ),
+        if (large)
+          IconButton(
+            tooltip: l.libraryRefresh,
+            onPressed: state.loading ? null : _refresh,
+            color: context.ink,
+            icon: const Icon(Icons.refresh_rounded),
+          ),
+        IconButton(
+          tooltip: _searching ? l.libraryClose : l.librarySearch,
+          color: context.ink,
+          icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
+          onPressed: () {
+            if (_searching) {
+              _select(ShelfFilter.explore);
+            } else {
+              if (_scroll.hasClients) _scroll.jumpTo(0);
+              setState(() => _searching = true);
+            }
+          },
+        ),
+        IconButton(
+          tooltip: l.librarySettings,
+          color: context.ink,
+          icon: const Icon(Icons.tune_rounded),
+          onPressed: () => showReaderSettings(context),
+        ),
+        if (widget.initial == ShelfFilter.explore)
+          IconButton(
+            tooltip: l.settings,
+            color: context.muted,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => openAppSettingsDrawer(context),
+          ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        title,
+        if (_searching)
+          TextField(
+            controller: _search,
+            autofocus: true,
+            textInputAction: TextInputAction.search,
+            onChanged: _cubit.filter,
+            onSubmitted: _cubit.search,
+            style: context.bodyCopy(16, context.ink),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: context.panel,
+              hintText: l.librarySearch,
+              hintStyle: context.bodyCopy(15),
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(18),
               ),
-              const SizedBox(height: 10),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _FilterPill(
-                      label: 'All',
-                      selected: _filter == _LibraryFilter.all,
-                      onTap: () => setState(() => _filter = _LibraryFilter.all),
-                    ),
-                    const SizedBox(width: 8),
-                    _FilterPill(
-                      label: 'Stories (${_stories.length})',
-                      selected: _filter == _LibraryFilter.stories,
-                      onTap: () => setState(() => _filter = _LibraryFilter.stories),
-                    ),
-                    const SizedBox(width: 8),
-                    _FilterPill(
-                      label: 'Books (${_books.length})',
-                      selected: _filter == _LibraryFilter.books,
-                      onTap: () => setState(() => _filter = _LibraryFilter.books),
-                    ),
-                    const SizedBox(width: 8),
-                    _FilterPill(
-                      label: 'Offline',
-                      selected: _filter == _LibraryFilter.offline,
-                      onTap: () => setState(() => _filter = _LibraryFilter.offline),
-                    ),
+              suffixIcon: IconButton(
+                tooltip: l.librarySearchOnline,
+                onPressed: () => _cubit.search(_search.text),
+                icon: Icon(Icons.search, color: context.accent),
+              ),
+            ),
+          )
+        else
+          LayoutBuilder(
+            builder: (context, box) {
+              final scrollable =
+                  box.maxWidth < MediaQuery.textScalerOf(context).scale(354) ||
+                  large;
+              return DefaultTabController(
+                key: ValueKey((tabs.length, selected)),
+                length: tabs.length,
+                initialIndex: selected < 0 ? 0 : selected,
+                animationDuration: context.motion,
+                child: TabBar(
+                  onTap: (index) => _select(tabs.keys.elementAt(index)),
+                  isScrollable: scrollable,
+                  tabAlignment: scrollable
+                      ? TabAlignment.start
+                      : TabAlignment.fill,
+                  dividerColor: context.muted.withValues(alpha: .18),
+                  indicatorColor: context.accent,
+                  indicatorSize: TabBarIndicatorSize.label,
+                  labelPadding: EdgeInsets.symmetric(
+                    horizontal: scrollable ? 12 : 2,
+                  ),
+                  labelColor: context.accent,
+                  unselectedLabelColor: context.muted,
+                  labelStyle: context.bodyCopy(
+                    14,
+                    context.accent,
+                    FontWeight.w900,
+                  ),
+                  unselectedLabelStyle: context.bodyCopy(14),
+                  tabs: [
+                    for (final text in tabs.values)
+                      Tab(height: context.target, child: Text(text)),
                   ],
+                ),
+              );
+            },
+          ),
+        const SizedBox(height: 12),
+        if (state.loading || _waiting)
+          LinearProgressIndicator(
+            color: context.accent,
+            minHeight: 2,
+            semanticsLabel: l.libraryLoading,
+          ),
+        if (state.storageFailed || state.offline)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.storageFailed
+                      ? l.libraryStorageError
+                      : l.libraryUnavailable,
+                  style: context.bodyCopy(14),
+                ),
+              ),
+              TextButton(
+                onPressed: _refresh,
+                child: Text(
+                  l.retry,
+                  style: context.bodyCopy(14, context.accent),
                 ),
               ),
             ],
           ),
-        ),
-        Expanded(
-          child: _loading
-              ? const Center(child: CircularProgressIndicator())
-              : (stories.isEmpty && books.isEmpty)
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.menu_book_rounded, size: 52, color: palette.textMuted),
-                            const SizedBox(height: 10),
-                            Text(
-                              'No stories or books match yet. Search above or open a catalog!',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: palette.textSecondary),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : RefreshIndicator(
-                      onRefresh: _loadAll,
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-                        children: [
-                          for (final s in stories)
-                            LibraryStoryCard(
-                              story: s,
-                              isDownloaded: _downloadedStoryUids.contains(s.uid),
-                              isBusy: _busyIds.contains(s.uid),
-                              progress: _progress[s.uid],
-                              onOpen: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => StoryReaderPage(storyUid: s.uid),
-                                ),
-                              ),
-                              onDownload: () => _downloadStory(s),
-                            ),
-                          for (final b in books)
-                            LibraryBookCard(
-                              book: b,
-                              isBusy: _busyIds.contains(b.uid),
-                              progress: _progress[b.uid],
-                              onOpen: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => BookReaderPage(bookUid: b.uid),
-                                ),
-                              ),
-                              onDownload: () => _downloadBook(b),
-                            ),
-                        ],
-                      ),
-                    ),
-        ),
       ],
     );
   }
-}
 
-class _FilterPill extends StatelessWidget {
-  const _FilterPill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  Widget _list(
+    BuildContext context,
+    LibraryState state,
+    Set<String> transfers,
+    double width,
+  ) {
+    final l = context.l10n;
+    final items = _waiting ? <LibraryItem>[] : state.items;
+    final recordings = items.where((e) => e.canRecord).toList();
+    final saved = items.where((e) => e.downloaded).toList();
+    final books = items.where((e) => e.book != null).toList();
+    final stories = items.where((e) => e.story != null).toList();
+    final continuing = state.continuing;
+    final featured = <String>{};
+    bool unused(LibraryItem item) => !featured.contains(item.canonical);
+    final exploring =
+        _filter == ShelfFilter.explore && !_searching && items.isNotEmpty;
+    final rows = <Widget>[_header(context, state)];
+    void rail(String title, List<LibraryItem> candidates, ShelfFilter filter) {
+      final entries = candidates.where(unused).toList();
+      if (entries.isEmpty) return;
+      // Reserve only covers shown on this screen. All titles remain searchable.
+      final gap =
+          MediaQuery.sizeOf(context).width >= 840 &&
+              MediaQuery.textScalerOf(context).scale(16) < 24
+          ? 72
+          : 36;
+      final count = ShelfSection.capacity(context, width - gap);
+      featured.addAll(entries.take(count).map((e) => e.canonical));
+      rows.add(
+        ShelfSection(
+          title: title,
+          items: entries,
+          showAll: () => _select(filter),
+        ),
+      );
+    }
 
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    return ChoiceChip(
-      label: Text(label),
-      selected: selected,
-      selectedColor: palette.primary.withValues(alpha: 0.25),
-      onSelected: (_) => onTap(),
+    if (exploring) {
+      if (continuing.isNotEmpty) {
+        featured.addAll(continuing.map((e) => e.canonical));
+        rows.add(
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(l.libraryContinue, style: context.heading(18)),
+                ),
+              ),
+              if (continuing.length > 1)
+                TextButton(
+                  onPressed: () => _select(ShelfFilter.continuing),
+                  child: Text(
+                    l.libraryViewAll,
+                    style: context.bodyCopy(14, context.accent),
+                  ),
+                ),
+            ],
+          ),
+        );
+        rows.add(ContinueCarousel(continuing, state));
+      }
+      final candidates = items.where(unused);
+      final introduction = state.history.isEmpty
+          ? candidates.where((item) => item.included).firstOrNull
+          : null;
+      final first = introduction ?? candidates.firstOrNull;
+      if (first != null) {
+        featured.add(first.canonical);
+        rows.add(Spotlight(first));
+      }
+      rail(l.libraryRecommended, state.recommended, ShelfFilter.recommended);
+      rail(l.libraryFeatured, books, ShelfFilter.books);
+      rail(l.libraryRecordings, recordings, ShelfFilter.audio);
+      final genres = items
+          .map((e) => e.genre)
+          .where((g) => g.isNotEmpty)
+          .toSet();
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 25, bottom: 10),
+          child: Text(l.libraryCollections, style: context.heading(20)),
+        ),
+      );
+      rows.add(
+        Wrap(
+          spacing: 7,
+          children: [
+            if (stories.isNotEmpty)
+              ReadingChoice(
+                l.storiesTitle,
+                icon: Icons.auto_stories_outlined,
+                selected: false,
+                onTap: () => _select(ShelfFilter.stories),
+              ),
+            if (books.isNotEmpty)
+              ReadingChoice(
+                l.libraryBooks,
+                icon: Icons.collections_bookmark_outlined,
+                selected: false,
+                onTap: () => _select(ShelfFilter.books),
+              ),
+            ReadingChoice(
+              l.libraryAll,
+              icon: Icons.library_books_outlined,
+              selected: false,
+              onTap: () => _select(ShelfFilter.all),
+            ),
+          ],
+        ),
+      );
+      if (genres.isNotEmpty) {
+        rows.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 20, bottom: 8),
+            child: Text(l.libraryCategories, style: context.heading(20)),
+          ),
+        );
+        rows.add(
+          Wrap(
+            spacing: 7,
+            children: [
+              for (final genre in genres.take(10))
+                ReadingChoice(
+                  context.labelFor(genre),
+                  selected: false,
+                  onTap: () => _select(ShelfFilter.genre, genre: genre),
+                ),
+            ],
+          ),
+        );
+      }
+    }
+    final (name, pool) = switch (_filter) {
+      ShelfFilter.continuing => (l.libraryContinue, continuing),
+      ShelfFilter.recommended => (l.libraryRecommended, state.recommended),
+      ShelfFilter.audio => (l.libraryRecordings, recordings),
+      ShelfFilter.books => (l.libraryBooks, books),
+      ShelfFilter.stories => (l.storiesTitle, stories),
+      ShelfFilter.downloads => (
+        l.libraryDownloads,
+        items.where((e) => e.downloaded || transfers.contains(e.uid)).toList(),
+      ),
+      ShelfFilter.genre => (
+        context.labelFor(_genre),
+        items.where((e) => e.genre == _genre).toList(),
+      ),
+      _ => (l.libraryAll, items),
+    };
+    final visible = _searching
+        ? items.where((e) => e.matches(state.query)).toList()
+        : exploring
+        ? pool.where(unused).toList()
+        : pool;
+    final downloads = !_searching && _filter == ShelfFilter.downloads;
+    final showCatalog = _searching && state.records.isNotEmpty;
+    if (!showCatalog &&
+        !exploring &&
+        visible.isEmpty &&
+        !state.loading &&
+        !_waiting) {
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 55),
+          child: Column(
+            children: [
+              Icon(
+                _searching
+                    ? Icons.search_off_rounded
+                    : downloads
+                    ? Icons.download_for_offline_outlined
+                    : Icons.local_library_outlined,
+                color: context.accent,
+                size: 48,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                _searching
+                    ? l.libraryNoResults
+                    : downloads
+                    ? l.libraryNoDownloads
+                    : l.libraryEmpty,
+                textAlign: TextAlign.center,
+                style: context.heading(21),
+              ),
+              const SizedBox(height: 9),
+              Text(
+                _searching
+                    ? l.librarySearchHint
+                    : downloads
+                    ? l.libraryNoDownloadsHint
+                    : l.libraryEmptyHint,
+                textAlign: TextAlign.center,
+                style: context.bodyCopy(),
+              ),
+              const SizedBox(height: 20),
+              if (downloads)
+                ReadingButton(
+                  l.libraryExplore,
+                  Icons.auto_stories_rounded,
+                  onPressed: () => _select(ShelfFilter.explore),
+                )
+              else
+                ReadingButton(
+                  _searching ? l.librarySearchOnline : l.libraryRefresh,
+                  Icons.refresh_rounded,
+                  onPressed: _refresh,
+                ),
+            ],
+          ),
+        ),
+      );
+    } else if (visible.isNotEmpty) {
+      rows.add(
+        Padding(
+          padding: EdgeInsets.only(top: exploring ? 26 : 8, bottom: 8),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                '${_searching
+                    ? l.libraryAll
+                    : exploring
+                    ? l.libraryExplore
+                    : name}  ·  ${visible.length}',
+                style: context.heading(20),
+              ),
+              if (downloads && saved.length > 1)
+                TextButton(
+                  onPressed: () => removeDownloads(context, saved),
+                  child: Text(
+                    l.libraryRemoveAll,
+                    style: context.bodyCopy(14, context.accent),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    final columns =
+        MediaQuery.sizeOf(context).width >= 840 &&
+            MediaQuery.textScalerOf(context).scale(16) < 24
+        ? 2
+        : 1;
+    return RefreshIndicator(
+      onRefresh: _refresh,
+      child: ListView.builder(
+        controller: _scroll,
+        physics: const AlwaysScrollableScrollPhysics(),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          columns == 1 ? 18 : 36,
+          4,
+          columns == 1 ? 18 : 36,
+          34,
+        ),
+        itemCount:
+            rows.length +
+            (visible.length / columns).ceil() +
+            (showCatalog ? 1 : 0),
+        itemBuilder: (context, i) {
+          if (i < rows.length) return rows[i];
+          final start = (i - rows.length) * columns;
+          if (start >= visible.length) return CatalogResults(state.records);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var n = 0; n < columns; n++) ...[
+                if (n > 0) const SizedBox(width: 32),
+                Expanded(
+                  child: start + n >= visible.length
+                      ? const SizedBox.shrink()
+                      : EditionRow(
+                          visible[start + n],
+                          resume: state,
+                          transfer:
+                              downloads ||
+                              transfers.contains(visible[start + n].uid),
+                        ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }

@@ -1,3 +1,4 @@
+import '../../../library/domain/download_control.dart';
 import '../../../story_reader/domain/entities/story_models.dart';
 import '../entities/book_models.dart';
 
@@ -9,6 +10,8 @@ abstract interface class BookRepository {
     bool useCache = true,
   });
 
+  Future<List<MatchedBook>> discover({bool refresh = false});
+
   Future<List<MatchedBook>> getDownloadedBooks();
 
   Future<MatchedBook?> getBook(String uid);
@@ -17,6 +20,7 @@ abstract interface class BookRepository {
   Future<MatchedBook> downloadBookText(
     String uid, {
     void Function(double progress)? onProgress,
+    DownloadControl? control,
   });
 
   /// Lazily tokenizes and Openjam-lemma-maps one chapter, caching tokens in SQLite.
@@ -27,6 +31,7 @@ abstract interface class BookRepository {
     String uid,
     int chapterNumber, {
     void Function(double progress)? onProgress,
+    DownloadControl? control,
   });
 
   Future<void> savePlaybackPosition(

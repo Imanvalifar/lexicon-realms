@@ -1201,6 +1201,226 @@
   "authErrorInvalidPhone": "Enter a valid Iranian mobile number (09xxxxxxxxx).",
   "cloudPhoneCodeSentNotice": "SMS code sent. Enter it to activate SMS alerts.",
   "cloudPhoneVerifiedNotice": "Phone confirmed. SMS alerts are enabled.",
+  "libraryTitle": "Books & Stories",
+  "librarySearch": "Search titles and authors",
+  "libraryOtherEditions": "Other editions",
+  "libraryCatalogOnly": "Catalog only. This edition has no verified text and audio pair available here.",
+  "librarySearchOnline": "Search online",
+  "libraryNoResults": "No matching titles",
+  "librarySearchHint": "Try another title or author.",
+  "libraryRefresh": "Refresh catalog",
+  "libraryBooks": "Books",
+  "libraryContinue": "Continue",
+  "libraryLastRead": "Last activity · Reading",
+  "libraryLastListen": "Last activity · Listening",
+  "librarySetupUnavailable": "Speech settings are unavailable. Open Text-to-speech in device settings.",
+  "librarySpeechSettings": "Speech settings",
+  "libraryInstallVoices": "Install voices",
+  "libraryVoiceOptions": "Voice controls",
+  "libraryPacing": "Narration pauses",
+  "libraryFeatured": "Featured books",
+  "librarySpotlight": "Story spotlight",
+  "libraryRecommended": "Recommended for you",
+  "libraryCollections": "Collections",
+  "libraryCategories": "Categories",
+  "libraryDownloads": "Downloads",
+  "libraryRecordings": "Audiobooks",
+  "libraryAll": "All titles",
+  "libraryExplore": "Explore",
+  "libraryViewAll": "See all",
+  "libraryIncluded": "Included offline",
+  "librarySaved": "On this device",
+  "libraryOnline": "Online",
+  "libraryText": "Text",
+  "libraryRecording": "Recorded narration",
+  "libraryPrevious": "Previous",
+  "libraryNext": "Next",
+  "libraryOpen": "View details",
+  "libraryEmpty": "Your library is waiting",
+  "libraryEmptyHint": "Connect to load titles. Saved editions can be read offline.",
+  "libraryNoDownloads": "No downloads yet",
+  "libraryNoDownloadsHint": "Open a title and download its text or audio to keep it here.",
+  "libraryUnavailable": "Some online titles couldn’t be refreshed. Saved books are still available.",
+  "libraryLoading": "Looking up titles…",
+  "libraryStorageError": "Couldn’t access local storage. Check available space and retry.",
+  "libraryAbout": "About this edition",
+  "libraryCredits": "Rights & licenses",
+  "libraryDownloadPersian": "Download Persian edition",
+  "libraryTranslationFailed": "Couldn’t load the matching Persian edition. English is still available.",
+  "libraryNoTranslation": "This edition has no paired translation. Tap English words for Persian meanings.",
+  "libraryTranslatedBy": "Translated by {name}",
+  "@libraryTranslatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryIllustratedBy": "Illustrated by {name}",
+  "@libraryIllustratedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNarratedBy": "Read by {name}",
+  "@libraryNarratedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySections": "Sections",
+  "librarySection": "Section {number}",
+  "@librarySection": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryChapterCount": "{count} chapters",
+  "@libraryChapterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryReading": "Reading",
+  "libraryListening": "Listening",
+  "libraryDownloadNote": "Reading or listening saves the text on this device.",
+  "libraryRemoveTitle": "Remove this download?",
+  "libraryRemoveAll": "Remove all downloads",
+  "libraryRemoveHint": "Only downloaded text and audio will be removed. Your vocabulary, bookmarks and progress will stay.",
+  "libraryRemove": "Remove",
+  "libraryCancel": "Cancel",
+  "libraryCancelled": "Download cancelled",
+  "libraryCancelling": "Cancelling…",
+  "librarySavedWord": "Saved to vocabulary",
+  "librarySaveWord": "Save to vocabulary",
+  "librarySettings": "Voices & reading",
+  "librarySettingsHint": "Reading style, text size and narration",
+  "libraryStyle": "Reading style",
+  "libraryMatchWorld": "Match my world",
+  "libraryKids": "Kids",
+  "libraryTeen": "Teen",
+  "libraryClassic": "Classic",
+  "libraryLineHeight": "Line spacing",
+  "libraryHighlight": "Highlight new words",
+  "libraryReadingMode": "Reading language",
+  "libraryEnglish": "English",
+  "libraryPersian": "Persian",
+  "libraryBilingual": "Bilingual",
+  "libraryNarration": "Narration",
+  "libraryVoices": "Device voices",
+  "librarySystemVoice": "System default",
+  "libraryPreview": "Preview",
+  "libraryRefreshVoices": "Refresh voices",
+  "libraryVoiceHint": "Choose an installed voice and accent for each language.",
+  "libraryVoiceMissing": "No compatible voice found. Check the installed voices in settings.",
+  "libraryVoiceRemoved": "Your saved voice is no longer available. Choose another voice.",
+  "libraryVoiceFailed": "Speech couldn’t start. Check your voice settings and connection.",
+  "libraryDisabled": "Turn on pronunciation in Settings to use device voices.",
+  "voicePacks": "Offline voice packs",
+  "voicePackHint": "Optional English and Persian voices. Download once to listen offline. Data charges may apply.",
+  "voicePauseDownload": "Pause download",
+  "voiceDiscard": "Discard partial download",
+  "voiceOnDisk": "on disk",
+  "voicePackFailed": "The voice pack could not be verified. Check the files and retry.",
+  "voiceResume": "Resume installation",
+  "voiceInstall": "Install voice pack",
+  "voiceCache": "Narration cache",
+  "voiceClear": "Clear generated audio",
+  "voiceCacheOff": "Off",
+  "voiceAuto": "Automatic",
+  "voiceNarrators": "Narrators",
+  "librarySampleEn": "Open the small blue box.",
+  "librarySampleFa": "جعبهٔ آبیِ کوچک را باز کن.",
+  "libraryPitch": "Pitch",
+  "libraryGap": "Pause between languages",
+  "libraryDualVoice": "English, then Persian",
+  "libraryPersianFirst": "Persian, then English",
+  "libraryVoiceOrder": "Bilingual narration",
+  "librarySentenceGap": "Pause between sentences",
+  "libraryEnglishUnavailable": "English audio is currently unavailable",
+  "libraryPersianUnavailable": "Persian audio is currently unavailable",
+  "libraryPairUnavailable": "The sentences in this section don’t match one to one. Playing English only.",
+  "libraryRepeatPart": "Repeat this section",
+  "libraryRepeatSentence": "Repeat this sentence",
+  "libraryOfflineVoices": "Only installed offline voices are shown. Language support depends on your speech engine.",
+  "libraryGapHint": "In bilingual mode, play each sentence and its translation in the chosen order.",
+  "libraryPlayer": "Now playing",
+  "libraryPlay": "Play",
+  "libraryPause": "Pause",
+  "libraryExpand": "Open full player",
+  "libraryCollapse": "Minimize player",
+  "libraryClose": "Close",
+  "libraryRewind": "Back 15 seconds",
+  "libraryForward": "Forward 15 seconds",
+  "libraryNextSentence": "Next sentence",
+  "libraryPreviousSentence": "Previous sentence",
+  "librarySeek": "Playback position",
+  "librarySentence": "Sentence {number}",
+  "@librarySentence": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryBuffering": "Buffering…",
+  "libraryPreparing": "Preparing audio…",
+  "libraryFinished": "Finished",
+  "libraryWellDone": "Great reading!",
+  "libraryTimer": "Sleep timer",
+  "libraryEndPart": "End of this section or chapter",
+  "libraryMinutes": "{count} min",
+  "@libraryMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryStopTimer": "Turn off timer",
+  "libraryBookmarks": "Bookmarks",
+  "libraryNewBookmark": "Add bookmark",
+  "libraryBookmarkAdded": "Bookmark added",
+  "libraryNoBookmarks": "No bookmarks for this title yet.",
+  "libraryDeleteBookmark": "Remove bookmark",
+  "libraryWordHint": "Tap a word for its meaning and pronunciation.",
+  "libraryFollow": "Follow narration",
+  "libraryUnavailableItem": "Couldn’t open this edition. Refresh the library or download it again.",
+  "libraryDownloadText": "Download text",
+  "libraryReadAlong": "Read along",
+  "libraryAudioError": "The recording is unavailable or doesn’t match this text. Try a device voice.",
+  "libraryOpening": "Opening lines",
+  "libraryToStart": "Back to the beginning",
+  "libraryRemoveFailed": "Couldn’t remove the files. Try again.",
+  "libraryPaused": "Paused",
+  "libraryNature": "Nature",
+  "libraryEveryday": "Everyday English",
+  "libraryLives": "Life stories",
+  "libraryFolktales": "Folktales",
+  "libraryIllustrated": "Picture books",
+  "libraryLevel": "Level {number}",
+  "@libraryLevel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryEdited": "The narration uses the original section recordings with non-speech margins trimmed for this edition. Text and illustrations are displayed in a new layout.",
+  "libraryLayoutNote": "Text and illustrations are displayed in a new layout.",
+  "libraryVoiceOnly": "Device narration",
+  "libraryFinish": "Finish reading",
+  "libraryOfflineAudio": "Audio saved",
+  "libraryMore": "Show more",
+  "libraryLess": "Show less",
   "onboardingStepOf": "Step {current} of {total}",
   "@onboardingStepOf": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "onboardingStepLanguage": "Language",

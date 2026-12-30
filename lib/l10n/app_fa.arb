@@ -1126,6 +1126,226 @@
   "authErrorInvalidPhone": "شماره موبایل ایران معتبر وارد کنید (۰۹xxxxxxxxx).",
   "cloudPhoneCodeSentNotice": "کد پیامکی ارسال شد. برای فعال‌سازی پیامک، آن را وارد کنید.",
   "cloudPhoneVerifiedNotice": "شماره تأیید شد. پیامک ورود فعال است.",
+  "libraryTitle": "کتاب‌ها و داستان‌ها",
+  "librarySearch": "جست‌وجوی عنوان یا نویسنده",
+  "libraryOtherEditions": "نسخه‌های دیگر",
+  "libraryCatalogOnly": "فقط اطلاعات کتاب موجود است. متن و صدای هماهنگ این نسخه در دسترس نیست.",
+  "librarySearchOnline": "جست‌وجوی آنلاین",
+  "libraryNoResults": "عنوانی پیدا نشد",
+  "librarySearchHint": "عنوان یا نویسندهٔ دیگری را جست‌وجو کنید.",
+  "libraryRefresh": "به‌روزرسانی فهرست",
+  "libraryBooks": "کتاب‌ها",
+  "libraryContinue": "ادامه",
+  "libraryLastRead": "آخرین فعالیت · مطالعه",
+  "libraryLastListen": "آخرین فعالیت · شنیدن",
+  "librarySetupUnavailable": "تنظیمات گفتار باز نشد. در تنظیمات دستگاه «تبدیل متن به گفتار» را جست‌وجو کنید.",
+  "librarySpeechSettings": "تنظیمات گفتار",
+  "libraryInstallVoices": "نصب صدا",
+  "libraryVoiceOptions": "تنظیم صدا",
+  "libraryPacing": "مکث‌های روایت",
+  "libraryFeatured": "کتاب‌های برگزیده",
+  "librarySpotlight": "داستان برگزیده",
+  "libraryRecommended": "پیشنهادهایی برای شما",
+  "libraryCollections": "مجموعه‌ها",
+  "libraryCategories": "دسته‌بندی‌ها",
+  "libraryDownloads": "دانلودها",
+  "libraryRecordings": "کتاب‌های صوتی",
+  "libraryAll": "همهٔ عنوان‌ها",
+  "libraryExplore": "کشف",
+  "libraryViewAll": "مشاهدهٔ همه",
+  "libraryIncluded": "در دسترس آفلاین",
+  "librarySaved": "روی این دستگاه",
+  "libraryOnline": "آنلاین",
+  "libraryText": "متن",
+  "libraryRecording": "روایت ضبط‌شده",
+  "libraryPrevious": "قبلی",
+  "libraryNext": "بعدی",
+  "libraryOpen": "مشاهدهٔ جزئیات",
+  "libraryEmpty": "کتابخانهٔ شما آماده است",
+  "libraryEmptyHint": "برای دریافت فهرست به اینترنت وصل شوید. نسخه‌های ذخیره‌شده آفلاین هم خوانده می‌شوند.",
+  "libraryNoDownloads": "هنوز دانلودی ندارید",
+  "libraryNoDownloadsHint": "عنوانی را باز کنید و متن یا صدای آن را برای استفادهٔ آفلاین دانلود کنید.",
+  "libraryUnavailable": "برخی از عنوان‌ها به‌روز نشدند. کتاب‌های ذخیره‌شده در دسترس‌اند.",
+  "libraryLoading": "در حال دریافت عنوان‌ها…",
+  "libraryStorageError": "دسترسی به حافظه ممکن نشد. فضای خالی را بررسی و دوباره تلاش کنید.",
+  "libraryAbout": "دربارهٔ این نسخه",
+  "libraryCredits": "حقوق و مجوزها",
+  "libraryDownloadPersian": "دانلود نسخهٔ فارسی",
+  "libraryTranslationFailed": "دریافت نسخهٔ فارسی مطابق با متن ممکن نشد. نسخهٔ انگلیسی در دسترس است.",
+  "libraryNoTranslation": "این نسخه ترجمهٔ موازی ندارد. برای دیدن معنی فارسی، واژه‌های انگلیسی را لمس کنید.",
+  "libraryTranslatedBy": "ترجمهٔ {name}",
+  "@libraryTranslatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryIllustratedBy": "تصویرگری از {name}",
+  "@libraryIllustratedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNarratedBy": "با صدای {name}",
+  "@libraryNarratedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySections": "بخش‌ها",
+  "librarySection": "بخش {number}",
+  "@librarySection": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryChapterCount": "{count} فصل",
+  "@libraryChapterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryReading": "مطالعه",
+  "libraryListening": "شنیدن",
+  "libraryDownloadNote": "با شروع مطالعه یا شنیدن، متن روی دستگاه ذخیره می‌شود.",
+  "libraryRemoveTitle": "این دانلود حذف شود؟",
+  "libraryRemoveAll": "حذف همهٔ دانلودها",
+  "libraryRemoveHint": "متن و صدا از دستگاه حذف می‌شوند. واژه‌ها، نشانک‌ها و پیشرفت شما حفظ می‌شوند.",
+  "libraryRemove": "حذف",
+  "libraryCancel": "لغو",
+  "libraryCancelled": "دانلود لغو شد",
+  "libraryCancelling": "در حال لغو…",
+  "librarySavedWord": "در واژه‌نامه ذخیره شد",
+  "librarySaveWord": "ذخیره در واژه‌نامه",
+  "librarySettings": "صدا و مطالعه",
+  "librarySettingsHint": "سبک مطالعه، اندازهٔ متن و روایت",
+  "libraryStyle": "سبک مطالعه",
+  "libraryMatchWorld": "هماهنگ با دنیای من",
+  "libraryKids": "کودک",
+  "libraryTeen": "نوجوان",
+  "libraryClassic": "کلاسیک",
+  "libraryLineHeight": "فاصلهٔ خطوط",
+  "libraryHighlight": "برجسته‌سازی واژه‌های جدید",
+  "libraryReadingMode": "زبان مطالعه",
+  "libraryEnglish": "انگلیسی",
+  "libraryPersian": "فارسی",
+  "libraryBilingual": "دوزبانه",
+  "libraryNarration": "روایت",
+  "libraryVoices": "صداهای دستگاه",
+  "librarySystemVoice": "پیش‌فرض دستگاه",
+  "libraryPreview": "پیش‌نمایش",
+  "libraryRefreshVoices": "به‌روزرسانی صداها",
+  "libraryVoiceHint": "برای هر زبان یک صدا و لهجه از میان گزینه‌های نصب‌شده انتخاب کنید.",
+  "libraryVoiceMissing": "صدای سازگار پیدا نشد. صداهای نصب‌شده را در تنظیمات بررسی کنید.",
+  "libraryVoiceRemoved": "صدای انتخابی دیگر در دسترس نیست. صدای دیگری انتخاب کنید.",
+  "libraryVoiceFailed": "پخش صدا شروع نشد. اتصال اینترنت و تنظیمات صدا را بررسی کنید.",
+  "libraryDisabled": "برای استفاده از صدای دستگاه، تلفظ را در تنظیمات روشن کنید.",
+  "voicePacks": "بسته‌های صدای آفلاین",
+  "voicePackHint": "صداهای اختیاری انگلیسی و فارسی را یک بار دانلود کنید و آفلاین گوش دهید. ممکن است هزینهٔ اینترنت داشته باشد.",
+  "voicePauseDownload": "مکث دانلود",
+  "voiceDiscard": "حذف دانلود ناتمام",
+  "voiceOnDisk": "روی دستگاه",
+  "voicePackFailed": "بستهٔ صدا تأیید نشد. فایل‌ها را بررسی و دوباره امتحان کنید.",
+  "voiceResume": "ادامهٔ نصب",
+  "voiceInstall": "نصب بستهٔ صدا",
+  "voiceCache": "حافظهٔ موقت روایت",
+  "voiceClear": "پاک کردن صدای تولیدشده",
+  "voiceCacheOff": "خاموش",
+  "voiceAuto": "خودکار",
+  "voiceNarrators": "راوی‌ها",
+  "librarySampleEn": "Open the small blue box.",
+  "librarySampleFa": "جعبهٔ آبیِ کوچک را باز کن.",
+  "libraryPitch": "زیر و بمی",
+  "libraryGap": "مکث بین دو زبان",
+  "libraryDualVoice": "انگلیسی، سپس فارسی",
+  "libraryPersianFirst": "فارسی، سپس انگلیسی",
+  "libraryVoiceOrder": "خوانش دوزبانه",
+  "librarySentenceGap": "مکث بین جمله‌ها",
+  "libraryEnglishUnavailable": "در حال حاضر امکان پخش انگلیسی وجود ندارد",
+  "libraryPersianUnavailable": "در حال حاضر امکان پخش فارسی وجود ندارد",
+  "libraryPairUnavailable": "جمله‌های این بخش تطابق یک‌به‌یک ندارند. فقط انگلیسی پخش می‌شود.",
+  "libraryRepeatPart": "تکرار این بخش",
+  "libraryRepeatSentence": "تکرار این جمله",
+  "libraryOfflineVoices": "فقط صداهای آفلاین نصب‌شده نمایش داده می‌شوند. زبان‌های موجود به موتور گفتار دستگاه بستگی دارند.",
+  "libraryGapHint": "در حالت دوزبانه، هر جمله و ترجمهٔ آن به ترتیب انتخابی پخش می‌شوند.",
+  "libraryPlayer": "در حال پخش",
+  "libraryPlay": "پخش",
+  "libraryPause": "مکث",
+  "libraryExpand": "نمایش پخش‌کننده",
+  "libraryCollapse": "کوچک کردن پخش‌کننده",
+  "libraryClose": "بستن",
+  "libraryRewind": "۱۵ ثانیه عقب",
+  "libraryForward": "۱۵ ثانیه جلو",
+  "libraryNextSentence": "جملهٔ بعدی",
+  "libraryPreviousSentence": "جملهٔ قبلی",
+  "librarySeek": "موقعیت پخش",
+  "librarySentence": "جملهٔ {number}",
+  "@librarySentence": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryBuffering": "در حال بارگیری…",
+  "libraryPreparing": "در حال آماده‌سازی صدا…",
+  "libraryFinished": "پایان",
+  "libraryWellDone": "آفرین، عالی خواندی!",
+  "libraryTimer": "زمان‌سنج خواب",
+  "libraryEndPart": "پایان این بخش یا فصل",
+  "libraryMinutes": "{count} دقیقه",
+  "@libraryMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryStopTimer": "خاموش کردن زمان‌سنج",
+  "libraryBookmarks": "نشانک‌ها",
+  "libraryNewBookmark": "افزودن نشانک",
+  "libraryBookmarkAdded": "نشانک ذخیره شد",
+  "libraryNoBookmarks": "این عنوان هنوز نشانکی ندارد.",
+  "libraryDeleteBookmark": "حذف نشانک",
+  "libraryWordHint": "برای دیدن معنی و شنیدن تلفظ، واژه را لمس کنید.",
+  "libraryFollow": "دنبال کردن روایت",
+  "libraryUnavailableItem": "این نسخه باز نشد. کتابخانه را به‌روز یا دوباره دانلود کنید.",
+  "libraryDownloadText": "دانلود متن",
+  "libraryReadAlong": "همراه صدا بخوانید",
+  "libraryAudioError": "صدای ضبط‌شده موجود نیست یا با این متن هم‌خوانی ندارد. صدای دستگاه را امتحان کنید.",
+  "libraryOpening": "آغاز داستان",
+  "libraryToStart": "بازگشت به آغاز",
+  "libraryRemoveFailed": "حذف فایل‌ها انجام نشد. دوباره تلاش کنید.",
+  "libraryPaused": "متوقف شد",
+  "libraryNature": "طبیعت",
+  "libraryEveryday": "انگلیسی روزمره",
+  "libraryLives": "داستان‌های زندگی",
+  "libraryFolktales": "قصه‌های عامیانه",
+  "libraryIllustrated": "کتاب‌های مصور",
+  "libraryLevel": "سطح {number}",
+  "@libraryLevel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryEdited": "برای هماهنگی صدا با متن، سکوت‌های حاشیه‌ای فایل‌های اصلی کوتاه شده است. متن و تصویرها در صفحه‌آرایی تازه نمایش داده می‌شوند.",
+  "libraryLayoutNote": "متن و تصویرها در صفحه‌آرایی تازه نمایش داده می‌شوند.",
+  "libraryVoiceOnly": "روایت با صدای دستگاه",
+  "libraryFinish": "پایان مطالعه",
+  "libraryOfflineAudio": "صدا ذخیره شد",
+  "libraryMore": "نمایش بیشتر",
+  "libraryLess": "نمایش کمتر",
   "onboardingStepOf": "گام {current} از {total}",
   "@onboardingStepOf": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "onboardingStepLanguage": "زبان",

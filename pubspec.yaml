@@ -18,6 +18,7 @@ dependencies:
       ref: bb97b27fd9d74c41b45175d57d2b3752787d7698
   intl: ^0.20.2
   crypto: ^3.0.6
+  ffi: ^2.2.0
   cupertino_icons: ^2.0.0
   material_ui: ^1.14.0
   flame: ^1.38.2
@@ -25,6 +26,8 @@ dependencies:
   equatable: ^3.0.0
   get_it: ^9.3.0
   audioplayers: ^6.8.1
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
   archive: ^4.0.0
   xml: ^7.4.0
   flutter_tts: ^4.2.5
@@ -49,6 +52,8 @@ hooks:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Exercise the installed mobile channel adapter in Linux widget tests.
+  audio_service_platform_interface: ^0.1.3
   flutter_lints: ^6.0.0
   bloc_test: ^10.0.2
   mocktail: ^1.0.5
@@ -63,6 +68,12 @@ flutter:
     - shaders/environment.frag
 
   assets:
+    - assets/fonts/literata-OFL.txt
+    - assets/fonts/vazirmatn-OFL.txt
+    - assets/data/reading_editions.json
+    - assets/data/speech_notices.txt
+    - assets/library/global_storybooks_0087/
+    - assets/images/library/
     - assets/environment/masks/
     - assets/environment/layers/
     - assets/environment/ground/
@@ -109,6 +120,12 @@ flutter:
     - assets/images/kid/maps/
 
   fonts:
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata.ttf
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn.ttf
     - family: Fredoka
       fonts:
         - asset: assets/fonts/Fredoka.ttf

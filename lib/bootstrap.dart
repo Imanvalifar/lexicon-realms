@@ -6,22 +6,25 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/utils/app_logger.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/media_session.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/services/vocabulary_sync.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> bootstrap() async {
+Future<void> bootstrap({SpeechInstaller? installSpeech}) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   Bloc.observer = const AppBlocObserver();
-  await initServiceLocator();
+  await initServiceLocator(installSpeech: installSpeech);
 
   // Render the first frame immediately: TTS engine binding and audio player
   // pool creation can take several seconds on MIUI/Android and must never
   // block `runApp` (the old black screen on cold start). Both warm up in the
   // background; `SpeechService.speak` also lazily awaits init on demand.
   runApp(const LexiconRealmsApp());
+  unawaited(sl<LibraryMediaSession>().connect(sl<PlaybackCubit>()));
 
   final audio = sl<AudioService>();
   final settings = sl<SettingsCubit>();

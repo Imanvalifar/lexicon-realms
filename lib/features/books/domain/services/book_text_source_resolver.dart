@@ -1,15 +1,32 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 /// Mirror-aware candidate builder for Project Gutenberg book text downloads.
 ///
 /// Project Gutenberg's canonical domain (`www.gutenberg.org`) is subject to
-/// ISP-level TLS interception on some networks. PG LAF's official mirror
-/// (`gutenberg.pglaf.org`) serves the identical `/cache/epub/<id>/...` files
-/// over valid HTTPS. We race canonical and mirror URLs concurrently so a
-/// blocked or slow host never stalls a download.
+/// access restrictions. Downloads use only the Foundation mirror or
+/// an operator-approved HTTPS mirror supporting the same paths on web.
 final class BookTextSourceResolver {
   const BookTextSourceResolver();
 
   /// Official PG LAF (Project Gutenberg Literary Archive Foundation) mirror.
   static const String pglafOrigin = 'https://gutenberg.pglaf.org';
+
+  static const _webMirror = String.fromEnvironment('LEXICON_GUTENBERG_MIRROR');
+  static bool get available => !kIsWeb || _validMirror;
+  static bool get _validMirror {
+    final uri = Uri.tryParse(_webMirror);
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        uri.userInfo.isEmpty &&
+        !uri.hasQuery &&
+        !uri.hasFragment &&
+        uri.origin == _webMirror &&
+        uri.host != 'www.gutenberg.org';
+  }
+
+  static String downloadUrl(String url) =>
+      kIsWeb && _validMirror ? url.replaceFirst(pglafOrigin, _webMirror) : url;
 
   /// Canonical Project Gutenberg host.
   static const String canonicalOrigin = 'https://www.gutenberg.org';

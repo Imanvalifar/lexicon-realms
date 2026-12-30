@@ -104,6 +104,29 @@ void main() {
       contains('Alice was beginning'),
     );
 
+    expect(await local.needsPreparation(withAuthors.uid, 1), isTrue);
+    expect(await local.needsPreparation(withAuthors.uid, 2), isFalse);
+    await local.updateChapterTokens(
+      bookUid: withAuthors.uid,
+      chapterNumber: 1,
+      tokensJson: '[]',
+      expectedText: 'older edition',
+    );
+    expect(await local.getChapterTokensJson(withAuthors.uid, 1), isNull);
+    await local.updateChapterTokens(
+      bookUid: withAuthors.uid,
+      chapterNumber: 1,
+      tokensJson: '[]',
+      expectedText: (await local.getChapterText(withAuthors.uid, 1))!,
+    );
+    expect(await local.needsPreparation(withAuthors.uid, 1), isFalse);
+    await local.updateChapterText(
+      bookUid: withAuthors.uid,
+      chapterNumber: 1,
+      textContent: 'x' * 16385,
+    );
+    expect(await local.needsPreparation(withAuthors.uid, 1), isFalse);
+
     await local.cacheApiResponse(
       'search:alice',
       provider: 'LibriVox',

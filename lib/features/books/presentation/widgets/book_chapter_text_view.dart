@@ -1,8 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_state.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reader_tools.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../story_reader/domain/entities/story_models.dart';
-import '../../../story_reader/presentation/theme/story_reader_theme.dart';
 import '../../../story_reader/presentation/widgets/word_detail_sheet.dart';
 import '../cubit/book_reader_cubit.dart';
 import '../cubit/book_reader_state.dart';
@@ -15,7 +19,8 @@ import '../cubit/book_reader_state.dart';
 /// `RichText` and resolve taps with `TextPainter.getPositionForOffset` +
 /// binary search over precomputed token offsets (O(log n) per tap).
 class BookChapterTextView extends StatefulWidget {
-  const BookChapterTextView({super.key, required this.cubit});
+  const BookChapterTextView({super.key, required this.cubit, this.uid});
+  final String? uid;
 
   final BookReaderCubit cubit;
 
@@ -24,6 +29,19 @@ class BookChapterTextView extends StatefulWidget {
 }
 
 class _BookChapterTextViewState extends State<BookChapterTextView> {
+  TextPainter? _painter;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cachedSpanTree = null;
+  }
+
+  @override
+  void dispose() {
+    _painter?.dispose();
+    super.dispose();
+  }
+
   int _cachedChapterVersion = -1;
   List<StoryToken> _cachedTokens = const [];
   List<int> _tokenStarts = const [];
@@ -41,10 +59,6 @@ class _BookChapterTextViewState extends State<BookChapterTextView> {
         identical(_cachedTokens, tokens)) {
       return;
     }
-    final theme =
-        Theme.of(context).extension<StoryReaderTheme>() ??
-        const StoryReaderTheme.defaults();
-
     final spans = <InlineSpan>[];
     final starts = List<int>.filled(tokens.length, 0, growable: false);
     final sentenceBuf = <int, StringBuffer>{};
@@ -60,7 +74,10 @@ class _BookChapterTextViewState extends State<BookChapterTextView> {
       }
       final status = widget.cubit.statusFor(t.lemmaId);
       spans.add(
-        TextSpan(text: t.text, style: baseStyle.merge(theme.styleFor(status))),
+        TextSpan(
+          text: t.text,
+          style: baseStyle.merge(wordStyle(context, status)),
+        ),
       );
     }
 
@@ -125,9 +142,6 @@ class _BookChapterTextViewState extends State<BookChapterTextView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme =
-        Theme.of(context).extension<StoryReaderTheme>() ??
-        const StoryReaderTheme.defaults();
     return BlocBuilder<BookReaderCubit, BookReaderState>(
       bloc: widget.cubit,
       buildWhen: (p, n) =>
@@ -141,13 +155,7 @@ class _BookChapterTextViewState extends State<BookChapterTextView> {
             child: Text('No text available for this chapter.'),
           );
         }
-        final baseStyle = TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: theme.baseFontSize,
-          fontWeight: FontWeight.w500,
-          height: 1.55,
-          color: theme.knownColor,
-        );
+        final baseStyle = context.prose();
         _ensureSpanCache(tokens, state.chapterVersion, baseStyle);
         final spanTree = _cachedSpanTree!;
 
@@ -160,21 +168,73 @@ class _BookChapterTextViewState extends State<BookChapterTextView> {
                 final maxWidth = constraints.maxWidth.isFinite
                     ? constraints.maxWidth
                     : double.infinity;
-                final painter = TextPainter(
+                _painter?.dispose();
+                final painter = _painter = TextPainter(
                   text: spanTree,
                   textAlign: TextAlign.left,
                   textDirection: TextDirection.ltr,
                   textScaler: MediaQuery.textScalerOf(context),
                   locale: Localizations.localeOf(context),
                 )..layout(maxWidth: maxWidth);
+                final text = RichText(
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.left,
+                  textScaler: MediaQuery.textScalerOf(context),
+                  text: spanTree,
+                );
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTapUp: (d) => _handleTapUp(d, painter),
-                  child: RichText(
-                    textDirection: TextDirection.ltr,
-                    textAlign: TextAlign.left,
-                    text: spanTree,
-                  ),
+                  child: widget.uid == null
+                      ? text
+                      : BlocBuilder<PlaybackCubit, PlaybackState>(
+                          bloc: sl<PlaybackCubit>(),
+                          buildWhen: (before, after) {
+                            (Object?, String?)? highlight(PlaybackState s) =>
+                                s.uid == widget.uid &&
+                                    s.playing &&
+                                    s.part?.number == state.chapterNumber
+                                ? (s.utterance, s.tokenId)
+                                : null;
+                            return highlight(before) != highlight(after);
+                          },
+                          builder: (context, s) {
+                            final phrase = s.utterance;
+                            if (s.uid != widget.uid ||
+                                !s.playing ||
+                                s.part?.number != state.chapterNumber ||
+                                phrase == null) {
+                              return text;
+                            }
+                            final token = phrase.tokens
+                                .where((t) => t.id == s.tokenId)
+                                .firstOrNull;
+                            final start = token?.startChar ?? phrase.start;
+                            final end =
+                                token?.endChar ??
+                                (phrase.start + phrase.text.length);
+                            final boxes = painter.getBoxesForSelection(
+                              TextSelection(
+                                baseOffset: start,
+                                extentOffset: end,
+                              ),
+                            );
+                            return Stack(
+                              children: [
+                                for (final box in boxes)
+                                  Positioned.fromRect(
+                                    rect: box.toRect(),
+                                    child: ColoredBox(
+                                      color: context.accent.withValues(
+                                        alpha: token == null ? .2 : .4,
+                                      ),
+                                    ),
+                                  ),
+                                text,
+                              ],
+                            );
+                          },
+                        ),
                 );
               },
             ),

@@ -5,6 +5,7 @@ import '../../domain/entities/story_models.dart';
 /// the same interactive word detail sheet backed by the single persisted
 /// `StoryKnowledgeStore`.
 abstract interface class WordKnowledgeActions {
+  Future<void> pronounce(String word);
   ReaderWordStatus statusFor(String? lemmaId);
   Future<void> markLemmaStatus({
     required String lemmaId,

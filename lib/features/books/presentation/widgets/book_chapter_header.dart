@@ -1,70 +1,59 @@
-import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/features/library/domain/library_item.dart';
+import 'package:lexicon_realms/features/library/domain/reader_preferences.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../domain/entities/book_models.dart';
 
 class BookChapterHeader extends StatelessWidget {
   const BookChapterHeader({
     super.key,
-    required this.book,
+    required this.item,
     required this.chapterNumber,
-    required this.l10n,
+    required this.onChanged,
   });
-
-  final MatchedBook book;
+  final LibraryItem item;
   final int chapterNumber;
-  final AppLocalizations l10n;
-
+  final ValueChanged<int> onChanged;
   @override
   Widget build(BuildContext context) {
-    final ch = book.chapters
-        .where((c) => c.number == chapterNumber)
-        .firstOrNull;
+    final chapters = item.chapters;
+    final l = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.booksChapterLabel(chapterNumber),
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
+            item.title,
+            style: context.heading(23),
+            textDirection: TextDirection.ltr,
           ),
-          if (ch != null && ch.title.isNotEmpty)
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                ch.title,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: AppColors.textSecondary,
+          DropdownButton<int>(
+            isExpanded: true,
+            itemHeight: null,
+            value: chapterNumber,
+            dropdownColor: context.panel,
+            style: context.bodyCopy(16, context.accent),
+            items: [
+              for (final ch in chapters)
+                DropdownMenuItem(
+                  value: ch.number,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(ch.textTitle ?? l.booksChapterLabel(ch.number)),
+                  ),
                 ),
-              ),
-            ),
-          if (ch?.readerLine.isNotEmpty ?? false)
-            Text(
-              '${l10n.booksReader}: ${ch!.readerLine}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-            ),
-          if (book.editionWarning != null) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.gold.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '${l10n.booksEditionWarning}: ${book.editionWarning}',
-                style: const TextStyle(fontSize: 11.5, color: AppColors.gold),
-              ),
-            ),
-          ],
+            ],
+            onChanged: (v) {
+              if (v != null) onChanged(v);
+            },
+          ),
+          Text(
+            context.reader.language == ReadingMode.english
+                ? l.libraryWordHint
+                : l.libraryNoTranslation,
+            style: context.bodyCopy(14),
+          ),
         ],
       ),
     );

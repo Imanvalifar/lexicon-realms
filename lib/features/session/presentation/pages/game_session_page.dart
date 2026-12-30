@@ -192,6 +192,8 @@ class _GameSessionPageState extends State<GameSessionPage>
     if (!alreadyPaused) _sessionBloc.add(const PauseRequested());
     unawaited(_speechService.stop());
 
+    final audio = sl<AudioService>();
+    unawaited(audio.blockMusic(MusicBlock.gamePaused, blocked: true));
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -204,7 +206,8 @@ class _GameSessionPageState extends State<GameSessionPage>
           onExit: () => _exitAndClose(dialogContext),
         );
       },
-    ).then((_) {
+    ).whenComplete(() {
+      unawaited(audio.blockMusic(MusicBlock.gamePaused, blocked: false));
       if (!mounted) return;
       if (_pauseDialogOpen) {
         setState(() => _pauseDialogOpen = false);
