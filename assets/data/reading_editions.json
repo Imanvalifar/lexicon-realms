@@ -191,7 +191,10 @@
         }
       ],
       "sectionsHash": "00db5fe3610eb99f01d8632883458d574c6b4083a1ba5968bd25fd592fc70f53",
-      "opening": "It is sunny."
+      "opening": "It is sunny.",
+      "illustrationAliases": {
+        "2": 1
+      }
     },
     {
       "provider": "lida",
@@ -216,7 +219,10 @@
         "translator": "Sam Saf"
       },
       "sectionsHash": "59997150b6e6e61f305e10c587799ac3b19f48c7b3778bf709c8ed2166eda01f",
-      "opening": "I am talking."
+      "opening": "I am talking.",
+      "illustrationAliases": {
+        "10": 1
+      }
     },
     {
       "provider": "lida",
@@ -266,7 +272,10 @@
         "translator": "Sam Saf"
       },
       "sectionsHash": "3824f271575949f13106b404328640a1a6ca336cd44e4111f6ebc0a294b51007",
-      "opening": "I can cook."
+      "opening": "I can cook.",
+      "illustrationAliases": {
+        "2": 1
+      }
     },
     {
       "provider": "lida",
@@ -291,7 +300,10 @@
         "translator": "Sam Saf"
       },
       "sectionsHash": "ccf1b955245833332a3491743b2f289c72490b7ff48816fdc12b4758c59ac76d",
-      "opening": "He is eating pizza."
+      "opening": "He is eating pizza.",
+      "illustrationAliases": {
+        "2": 1
+      }
     },
     {
       "provider": "lida",
@@ -925,7 +937,10 @@
       ],
       "original": "https://africanstorybook.org/reader.php?id=10547",
       "sectionsHash": "2930276762dc803f68b8aade8338b3fd53eccf5004d77457ada73ec232a89858",
-      "opening": "I like to read."
+      "opening": "I like to read.",
+      "illustrationAliases": {
+        "2": 1
+      }
     },
     {
       "provider": "global_storybooks",
@@ -1317,7 +1332,10 @@
       ],
       "original": "https://africanstorybook.org/reader.php?id=9671",
       "sectionsHash": "96ba9c980ebf5bd05b73be4e88f9348a26f34cdcfca9a27486d4508424f2ee42",
-      "opening": "One elephant is going to drink water."
+      "opening": "One elephant is going to drink water.",
+      "illustrationAliases": {
+        "8": 1
+      }
     },
     {
       "provider": "global_storybooks",
@@ -1583,7 +1601,10 @@
       },
       "original": "https://africanstorybook.org/reader.php?id=13545",
       "sectionsHash": "fc0dfc1e857652f5dae248eadcd71e4b7fe297fc52c8d58ff9f5345dc9feaaac",
-      "opening": "This is Khalai."
+      "opening": "This is Khalai.",
+      "illustrationAliases": {
+        "9": 1
+      }
     },
     {
       "provider": "global_storybooks",
@@ -1609,7 +1630,10 @@
       },
       "original": "https://africanstorybook.org/reader.php?id=918",
       "sectionsHash": "c79018673a27fa74a7018a56a22cd10dbb5216a88ed1dafa4c22d6e83b8e4f6b",
-      "opening": "His hoe was too short."
+      "opening": "His hoe was too short.",
+      "illustrationAliases": {
+        "2": 1
+      }
     },
     {
       "provider": "global_storybooks",
@@ -1638,7 +1662,10 @@
       },
       "original": "https://africanstorybook.org/reader.php?id=9984",
       "sectionsHash": "4a8a980b1a82bb48e0c4815b502992f9a3ca22435d521934f4bf11ee339d5f13",
-      "opening": "My little brother sleeps very late."
+      "opening": "My little brother sleeps very late.",
+      "illustrationAliases": {
+        "3": 1
+      }
     },
     {
       "provider": "global_storybooks",

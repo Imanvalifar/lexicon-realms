@@ -38,7 +38,7 @@ void main() {
       }),
       'player_profile_v1': jsonEncode({'name': 'Aria'}),
     });
-    await sl.reset();
+    await tester.runAsync(() => sl.reset());
     await initServiceLocator(databaseOverride: AppDatabase.memory());
     await tester.runAsync(() async {
       await tester.pumpWidget(const LexiconRealmsApp());
@@ -113,7 +113,7 @@ void main() {
             reason: '$name action must stay horizontally on screen',
           );
           await tester.pumpWidget(const SizedBox.shrink());
-          await sl.reset();
+          await tester.runAsync(() => sl.reset());
         }
       },
     );

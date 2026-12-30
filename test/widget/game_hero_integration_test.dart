@@ -65,7 +65,7 @@ void main() {
         }),
       });
 
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
       await initServiceLocator(databaseOverride: AppDatabase.memory());
       // Use the fast on-disk curriculum bundle so tests do not wait for the
       // 20k-word seed DB extraction (the app installs that at first launch).
@@ -252,7 +252,7 @@ void main() {
         }
       }
 
-      await sl.reset();
+      await tester.runAsync(() => sl.reset());
     },
   );
 }

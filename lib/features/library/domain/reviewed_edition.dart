@@ -110,6 +110,7 @@ class ReviewedEdition {
     this.sectionDigest = '',
     this.originalSource,
     this.included = false,
+    this.illustrationAliases = const {},
     required this.clips,
     this.persian,
   });
@@ -123,11 +124,16 @@ class ReviewedEdition {
   final String sectionDigest;
   final String? originalSource;
   final bool included;
+  // Identical publisher illustrations may serve several pages of one edition.
+  final Map<int, int> illustrationAliases;
   String get assetDirectory =>
       'assets/library/${summary.provider.wireName}_${summary.sourceId}';
   String illustration(int page) {
     final prefix = summary.provider == StoryProvider.lida ? 'lida' : 'sbc';
-    final number = (children ? page : 1).toString().padLeft(2, '0');
+    final requested = children ? page : 1;
+    final number = (illustrationAliases[requested] ?? requested)
+        .toString()
+        .padLeft(2, '0');
     return 'assets/images/library/${prefix}_${summary.sourceId}_$number.jpg';
   }
 
@@ -203,6 +209,11 @@ class ReviewedEdition {
         english: en,
         persian: fa,
         included: nativeAssets && row['included'] == true,
+        illustrationAliases: {
+          for (final entry
+              in ((row['illustrationAliases'] as Map?) ?? {}).entries)
+            int.parse(entry.key as String): entry.value as int,
+        },
         children: row['children'] == true,
         genre: row['genre'] as String,
         opening: row['opening'] as String? ?? '',
