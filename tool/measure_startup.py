@@ -5,6 +5,7 @@ import http.server
 import json
 import shutil
 import sys
+import tempfile
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -85,7 +86,16 @@ def test(browser, slow):
         cdp.send('Emulation.setCPUThrottlingRate', dict(rate=2))
     page.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now(),{once:true});
       performance.setResourceTimingBufferSize(2000);""")
-    page.on('pageerror', lambda e: print('pageerror', str(e)[:250]))
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)[:250]))
+    page.on('response', lambda r: errors.append((r.status,r.url[:135])) if r.status>=400 else None)
+    page.on('request',lambda r:print('External URL',r.url[:110]) if r.url.startswith('https:') else None)
+    page.add_init_script("""window.played=[];
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args){
+        this.addEventListener('playing',()=>window.played.push(this.currentSrc.split(':')[0]),{once:true});
+        return play.apply(this,args)
+      }""")
     page.on('console', lambda m: print(m.type, m.text[:180]) if m.type in ('error','warning') else None)
     page.on('requestfailed', lambda r: print('failed',r.url[:135],r.failure))
 
@@ -167,6 +177,8 @@ def test(browser, slow):
           .filter(e=>{let b=e.getBoundingClientRect();return b.top>215&&b.bottom<849&&b.width>100&&b.width<240&&b.height<95&&(e.ariaLabel||e.innerText)})
           .map(e=>e.ariaLabel||e.innerText)'''
         page.wait_for_function('()=>('+buttons+')().length>=2',timeout=20000)
+        page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Hint/.test(e.innerText+' '+e.ariaLabel))""",timeout=18000)
+        print('Audio events',page.evaluate('played'))
         report('activity')
         snap('activity')
         assert not page.get_by_text('Continue Adventure').count()
@@ -177,7 +189,11 @@ def test(browser, slow):
         snap('playing')
         describe()
         print('next buttons',page.evaluate(buttons))
-        assert answers != page.evaluate(buttons)
+        page.wait_for_function('before=>JSON.stringify(('+buttons+')())!==JSON.stringify(before)',arg=answers,timeout=9000)
+        print('Game input changed answer set')
+        print('Soft errors',errors)
+        if original == candidate:
+            assert not errors,errors
         if original == candidate:
             assert len([n for n,_ in wire if n=='vocab_seed.js'])==1
             assert len([n for n,_ in wire if n=='sfx_bundle.js'])==1
@@ -193,6 +209,16 @@ def test(browser, slow):
         report('warm-settled')
         if original == candidate:
             assert not page.evaluate("""performance.getEntriesByType('resource').some(e=>/vocab_seed|sfx_bundle/.test(e.name))""")
+            if not slow:
+                page.wait_for_function('!!navigator.serviceWorker.controller')
+                ctx.set_offline(True)
+                page.reload(wait_until='commit')
+                page.wait_for_function('window.frameTime>0',timeout=22000)
+                semantics()
+                page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Wildpaw/.test(e.innerText+' '+e.ariaLabel))""",timeout=15000)
+                snap('offline-home')
+                print('Warm offline reload with working guest and quest')
+                ctx.set_offline(False)
         if original != candidate and candidate.exists() and not slow:
             profile = page.evaluate('localStorage.getItem("flutter.player_profile_v1")')
             assert profile
@@ -219,12 +245,17 @@ def test(browser, slow):
 
 def recover(browser):
     use(candidate)
-    ctx = browser.new_context(viewport=dict(width=1170,height=810),locale='fa-IR')
+    profile_dir=tempfile.TemporaryDirectory()
+    def restart():
+        ctx=pw.chromium.launch_persistent_context(profile_dir.name,executable_path=chrome,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],viewport=dict(width=1170,height=810),locale='fa-IR')
+        ctx.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now());
+            delete window.SharedWorker;
+            delete window.DecompressionStream;""")
+        return ctx
+    ctx=restart()
     page = ctx.new_page()
     page.set_default_timeout(34000)
-    page.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now());
-        delete window.SharedWorker;
-        delete window.DecompressionStream;""")
+
     page.on('pageerror',lambda e: print('recovery error',str(e)[:200]))
     page.on('requestfailed',lambda r: print('recovery request',r.url[:110],r.failure))
     failed = {'vocab_seed.js':2,'sfx_bundle.js':1}
@@ -258,9 +289,13 @@ def recover(browser):
         assert len([n for n,_ in wire if n=='sfx_bundle.js'])==1
         print('IndexedDB',page.evaluate('indexedDB.databases()'))
         assert page.evaluate("indexedDB.databases().then(d=>d.some(x=>x.name.includes('lexicon_realms')))")
+        ctx.close()
         wire.clear()
+        ctx=restart()
+        page=ctx.new_page()
+        page.set_default_timeout(34000)
         ctx.new_cdp_session(page).send('Network.clearBrowserCache')
-        page.reload(wait_until='commit')
+        page.goto(url,wait_until='commit')
         campaign()
         assert not any(n in ['vocab_seed.js','sfx_bundle.js'] for n,_ in wire)
         print('No SharedWorker or native decompressor: cold HTTP cache with prior IndexedDB stayed seed-free')
@@ -314,5 +349,21 @@ with sync_playwright() as pw:
             print(check.__name__,error)
             failures.append(error)
     browser.close()
+    use(candidate)
+    for engine in ['firefox','webkit']:
+        try:
+            browser = getattr(pw,engine).launch(headless=engine!='firefox',timeout=20000)
+            print(engine,browser.version)
+            page = browser.new_page(viewport=dict(width=1366,height=850),locale='fa-IR')
+            page.on('pageerror',lambda e: print(engine,'error',str(e)[:200]))
+            page.add_init_script("addEventListener('flutter-first-frame',()=>window.frameTime=performance.now())")
+            page.goto(url,wait_until='commit')
+            page.wait_for_function('window.frameTime>0',timeout=30000)
+            page.wait_for_function("""()=>performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json'))""",timeout=35000)
+            print(engine,'rendered frame',page.evaluate('window.frameTime'),'and curriculum loaded')
+            page.screenshot(path=out / (engine+'-rtl.png'))
+            browser.close()
+        except Exception as error:
+            print(engine,'unverified',str(error)[:350])
     if failures:
         raise failures[0]
