@@ -90,7 +90,7 @@ class BackdropPicker extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                const GuideButton(GuideId.scenery),
+                GuideButton(GuideId.scenery, ready: curriculum != null),
                 Flexible(
                   child: Text(
                     l10n.armoryCost(profile.coins),

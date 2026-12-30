@@ -11,10 +11,12 @@ class SanctuaryHeader extends StatelessWidget {
   const SanctuaryHeader({
     super.key,
     required this.profile,
+    required this.guideReady,
     required this.onStore,
     required this.onSettings,
   });
   final PlayerProfile profile;
+  final bool guideReady;
   final VoidCallback onStore, onSettings;
 
   @override
@@ -145,7 +147,7 @@ class SanctuaryHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              const GuideButton(GuideId.journey),
+              GuideButton(GuideId.journey, ready: guideReady),
               Container(
                 decoration: panel,
                 padding: EdgeInsets.symmetric(

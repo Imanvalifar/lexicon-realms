@@ -3,7 +3,11 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/error/failures.dart';
+import 'package:lexicon_realms/core/result/result.dart';
+import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
 import 'package:lexicon_realms/features/games/orchard_rush/presentation/orchard_board.dart';
 import 'package:lexicon_realms/features/guides/domain/guide.dart';
@@ -17,9 +21,60 @@ import 'package:lexicon_realms/features/settings/presentation/widgets/settings_l
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/test_fixtures.dart';
 import 'app_driver.dart';
 
+class _DelayedCurriculum implements LoadCurriculumUseCase {
+  var response = Completer<Result<CurriculumBundle>>();
+
+  @override
+  Future<Result<CurriculumBundle>> call() => response.future;
+}
+
 void main() {
+  testWidgets(
+    'Early Home defers the offer through database loading and retry',
+    (t) async {
+      final d = GuideDriver(t, false);
+      final curriculum = _DelayedCurriculum();
+      await d.start(
+        configure: () async {
+          await sl.unregister<LoadCurriculumUseCase>();
+          sl.registerSingleton<LoadCurriculumUseCase>(curriculum);
+        },
+      );
+      final c = GuideScope.maybeOf(d.context)!.guides;
+      final l = d.context.l10n;
+      await d.frames(22);
+      expect(find.text(l.loadingAdventure), findsOneWidget);
+      expect(d.key('guide-journey'), findsNothing);
+      expect(c.state.records, isEmpty);
+
+      curriculum.response.complete(
+        const ErrorResult(DataLoadFailure('Offline')),
+      );
+      await d.settle();
+      expect(find.text(l.errorFailedCurriculum), findsOneWidget);
+      curriculum.response = Completer<Result<CurriculumBundle>>();
+      await d.tap(find.text(l.retry));
+      await d.frames(12);
+      expect(d.home, findsOneWidget);
+      expect(d.key('guide-journey'), findsNothing);
+      expect(c.state.records, isEmpty);
+
+      curriculum.response.complete(Success(loadBundleFromDisk()));
+      await d.settle();
+      await d.frames(10);
+      expect(find.text(l.loadingAdventure), findsNothing);
+      expect(d.key('guide-journey').hitTestable(), findsOneWidget);
+      expect(c.state.offer?.id, GuideId.journey);
+      expect(c.state.record(GuideId.journey), unopened);
+      await d.tap(d.key('offer-journey'));
+      expect(c.state.run?.id, GuideId.journey);
+      await d.tap(d.key('guide-skip'));
+    },
+  );
+
   testWidgets(
     'Interruption before scoring, skip, paused practice and real result',
     (t) async {
