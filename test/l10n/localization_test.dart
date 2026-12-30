@@ -90,6 +90,8 @@ void main() {
         'lantern_opera',
         'amber_basin',
         'jade_highlands',
+        'moonfen_crossing',
+        'kitewind_bluffs',
       ];
       final stageIds = [
         for (final mapId in mapIds) for (var i = 1; i <= 10; i++) '${mapId}_$i',
@@ -113,6 +115,10 @@ void main() {
         'Meilin',
         'Pip',
         'Boba',
+        'Ripple',
+        'Tufty',
+        'Neyra',
+        'Avel',
       ]) {
         expect(fa.bossName(name), isNot(name));
       }
@@ -121,6 +127,8 @@ void main() {
         'Maestro of the Twin Masks',
         'Curator of Lost Ages',
         'Keeper of the Spring Harvest',
+        'Ferrywoman of Songs',
+        'Master of Tailwinds',
       ]) {
         expect(fa.bossTitle(name), isNot(name));
       }

@@ -34,9 +34,12 @@ enum Ground {
   rainstone,
   stagewood,
   strata,
-  tea;
+  tea,
+  fen,
+  breeze;
 
-  bool get isWater => this == sea || this == lagoon || this == sapphire;
+  bool get isWater =>
+      this == sea || this == lagoon || this == sapphire || this == fen;
 }
 
 enum Biome {

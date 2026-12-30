@@ -36,18 +36,27 @@ class _HeroSvgCropState extends State<HeroSvgCrop> {
   @override
   void initState() {
     super.initState();
-    _parts = HeroPartCache.peek(widget.assetPaths);
-    if (_parts.length < widget.assetPaths.length) _load();
+    _resolveParts();
   }
 
   @override
   void didUpdateWidget(covariant HeroSvgCrop oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.assetPaths.join('|') != widget.assetPaths.join('|')) {
-      final cached = HeroPartCache.peek(widget.assetPaths);
-      setState(() => _parts = cached);
-      if (cached.length < widget.assetPaths.length) _load();
+      _resolveParts();
     }
+  }
+
+  void _resolveParts() {
+    final cached = HeroPartCache.peek(widget.assetPaths);
+    if (widget.assetPaths.every(cached.containsKey)) {
+      _parts = cached;
+      return;
+    }
+    // Several pets share eyes. Reserve the crop while a new face loads so
+    // a cold preview cannot show just the eyes or a previously worn hat.
+    _parts = const {};
+    _load();
   }
 
   Future<void> _load() async {

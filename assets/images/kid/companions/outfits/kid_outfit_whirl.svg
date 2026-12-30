@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Aviator Suit</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9995ce"/><stop offset="0.5" stop-color="#6b66bd"/><stop offset="1" stop-color="#4c4177"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08584"/><stop offset="0.5" stop-color="#e74452"/><stop offset="1" stop-color="#963447"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf3f3"/><stop offset="0.5" stop-color="#64dbf2"/><stop offset="1" stop-color="#46849e"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 321 Q111 349 180 346 Q252 349 260 321 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M180 246 V347" fill="none" stroke="#5d3850" stroke-width="8"/>
+<path d="M180 246 V347" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<rect x="113" y="282" width="55" height="42" rx="8" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M113 282 L168 282 L151 299 H127Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="141" cy="292" rx="5" ry="5" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<rect x="113" y="282" width="55" height="42" rx="8" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M113 282 L168 282 L151 299 H127Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="141" cy="292" rx="5" ry="5" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<path d="M0 -39 L3.06 -30.21 L12.36 -30.02 L4.95 -24.39 L7.64 -15.48 L0 -20.8 L-7.64 -15.48 L-4.95 -24.39 L-12.36 -30.02 L-3.06 -30.21Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(180 244) scale(0.85 0.85)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

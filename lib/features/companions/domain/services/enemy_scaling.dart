@@ -84,6 +84,8 @@ class EnemyScaling {
         'lantern_opera_10' => ('kitten', 'Peaches', 'ribbon'),
         'amber_basin_10' => ('bear', 'Pip', 'hatch'),
         'jade_highlands_10' => ('panda', 'Boba', 'macaron'),
+        'moonfen_crossing_10' => ('otter', 'Ripple', 'lotus'),
+        'kitewind_bluffs_10' => ('lamb', 'Tufty', 'whirl'),
         _ => switch (stats.tier) {
           1 => ('bunny', 'Clover', 'picnic'),
           2 => ('kitten', 'Peaches', 'ocean'),
@@ -138,6 +140,8 @@ class EnemyScaling {
       'lantern_opera_10' => ('harp', 'Miranel', 0xFFBB405D, 0xFFFFCA45),
       'amber_basin_10' => ('relic', 'Talas', 0xFF116F76, 0xFFFFBB38),
       'jade_highlands_10' => ('sencha', 'Meilin', 0xFF186956, 0xFFFFB996),
+      'moonfen_crossing_10' => ('lullaby', 'Neyra', 0xFF2A396C, 0xFF54EFD0),
+      'kitewind_bluffs_10' => ('kestrel', 'Avel', 0xFFC53531, 0xFFFFCC4B),
       _ => null,
     };
     if (look == null) return stats;

@@ -72,6 +72,7 @@ const courtyards = <String, Courtyard>{
   // fountain, the gap between the lions and the stone lip above the sea.
   'academy': Courtyard(.423, .835, .916, .91, .46),
   'amberhall': Courtyard(.454, .75, .893, .96, -.38),
+  'mangrove': Courtyard(.529, .766, .898, .99, -.26),
   'archive': Courtyard(.462, .832, .904, .91, .37),
   'banquet': Courtyard(.553, .818, .91, .94, .55),
   'clockport': Courtyard(.457, .785, .89, .96, -.24),
@@ -94,6 +95,7 @@ const courtyards = <String, Courtyard>{
   'silkshore': Courtyard(.512, .752, .873, .98, .32),
   'stormglass': Courtyard(.543, .79, .898, .96, .53),
   'teahouse': Courtyard(.537, .785, .912, .965, -.52),
+  'skylark': Courtyard(.521, .759, .899, .965, .46),
   'trial': Courtyard(.557, .811, .909, .89, -.62),
   'village': Courtyard(.44, .834, .922, .92, .38),
 
@@ -113,6 +115,8 @@ const courtyards = <String, Courtyard>{
   'penny': Courtyard(.432, .75, .868, 1.01, -.42),
   'nestling': Courtyard(.557, .713, .852, .98, .35),
   'picniccup': Courtyard(.495, .692, .827, .96, -.37),
+  'marsh': Courtyard(.465, .718, .865, .99, -.41),
+  'whorl': Courtyard(.524, .698, .839, .975, .45),
   'puppetshow': Courtyard(.57, .741, .855, .99, .48),
   'puzzles': Courtyard(.439, .758, .862, .95, .51),
   'rainreef': Courtyard(.497, .772, .883, .938, .15),

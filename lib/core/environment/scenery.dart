@@ -71,6 +71,97 @@ const _frost = Field(Effect.flurry, 20, 0, 0, 100, 87);
 
 /// Landscape profiles follow the physical proportions of the source paintings.
 const realmProfiles = <String, Scenery>{
+  'mangrove': Scenery(
+    [
+      Field(Effect.lantern, 1, 14, 39, 0, 0),
+      Field(Effect.magic, 7, 2, 19, 43, 34),
+      Field(Effect.ripple, 4, 52, 54, 27, 11),
+      Field(Effect.glint, 6, 64, 56, 14, 7),
+    ],
+    aspect: 756 / 500,
+    focusX: .42,
+    passages: [
+      Passage(
+        Traveler.firefly,
+        9,
+        44,
+        30,
+        23,
+        rise: 8,
+        scale: 1.21,
+        seconds: 7,
+      ),
+      Passage(Traveler.owl, 56, 26, 83, 36, rise: 8, scale: .89, seconds: 9),
+    ],
+  ),
+  'skylark': Scenery(
+    [
+      Field(Effect.cloud, 3, 0, 11, 21, 17),
+      Field(Effect.cloud, 3, 44, 21, 16, 12),
+      Field(Effect.pollen, 6, 74, 51, 22, 35),
+      Field(Effect.petal, 4, 1, 53, 26, 39),
+    ],
+    aspect: 756 / 500,
+    focusX: .62,
+    passages: [
+      Passage(Traveler.gull, 11, 38, 55, 31, rise: 4, scale: .79, seconds: 9),
+      Passage(
+        Traveler.monarch,
+        70,
+        71,
+        87,
+        58,
+        rise: 5,
+        scale: .94,
+        seconds: 6,
+      ),
+    ],
+  ),
+  'marsh': Scenery(
+    [
+      Field(Effect.lantern, 1, 70, 32, 0, 0),
+      Field(Effect.magic, 5, 22, 7, 36, 23),
+      Field(Effect.ripple, 6, 27, 42, 21, 15),
+      Field(Effect.petal, 5, 77, 7, 21, 55),
+    ],
+    aspect: 756 / 500,
+    focusX: .59,
+    passages: [
+      Passage(
+        Traveler.dragonfly,
+        23,
+        40,
+        45,
+        53,
+        rise: 7,
+        scale: .9,
+        seconds: 4,
+      ),
+      Passage(
+        Traveler.firefly,
+        48,
+        21,
+        65,
+        37,
+        rise: 4,
+        scale: 1.27,
+        seconds: 6,
+      ),
+    ],
+  ),
+  'whorl': Scenery(
+    [
+      Field(Effect.cloud, 3, 37, 12, 27, 17),
+      Field(Effect.pollen, 7, 7, 52, 34, 33),
+      Field(Effect.glint, 3, 69, 16, 12, 14),
+    ],
+    aspect: 756 / 500,
+    focusX: .39,
+    passages: [
+      Passage(Traveler.kite, 34, 26, 56, 15, rise: 5, scale: 1.17, seconds: 9),
+      Passage(Traveler.bee, 68, 62, 89, 53, rise: 6, scale: 1.15, seconds: 4),
+    ],
+  ),
   'amberhall': Scenery(
     [
       Field(Effect.cascade, 5, 34, 40, 3, 9),
@@ -808,6 +899,78 @@ const daySky = Scenery([
 ]);
 
 const adultPanels = <String, Scenery>{
+  'moonroot': Scenery(
+    [
+      Field(Effect.lantern, 1, 27, 25, 0, 0),
+      Field(Effect.magic, 6, 4, 37, 32, 28),
+      Field(Effect.ripple, 4, 72, 27, 24, 42),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.firefly, 8, 57, 26, 32, rise: 3, scale: 1.4, seconds: 7),
+    ],
+  ),
+  'heron': Scenery(
+    [
+      Field(Effect.cascade, 8, 78, 45, 2, 17),
+      Field(Effect.ripple, 5, 68, 60, 16, 9),
+      Field(Effect.petal, 4, 75, 11, 17, 38),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.koi, 9, 33, 26, 60, rise: 3, scale: 1.1, seconds: 9),
+    ],
+  ),
+  'goldprow': Scenery(
+    [
+      Field(Effect.glint, 4, 4, 27, 14, 32),
+      Field(Effect.lantern, 1, 14, 47, 0, 0),
+      Field(Effect.ripple, 3, 3, 70, 24, 10),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.firefly,
+        71,
+        57,
+        90,
+        24,
+        rise: 4,
+        scale: 1.36,
+        seconds: 8,
+      ),
+    ],
+  ),
+  'haycart': Scenery(
+    [
+      Field(Effect.leaf, 7, 44, 12, 54, 63),
+      Field(Effect.pollen, 6, 58, 34, 32, 19),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.mouse, 7, 60, 27, 72, rise: 1, scale: 1.18, seconds: 5),
+    ],
+  ),
+  'windrose': Scenery(
+    [
+      Field(Effect.pollen, 9, 60, 43, 33, 39),
+      Field(Effect.petal, 4, 84, 40, 13, 36),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.kite, 13, 27, 27, 19, rise: 3, scale: 1.24, seconds: 8),
+    ],
+  ),
+  'kestrel': Scenery(
+    [
+      Field(Effect.glint, 7, 0, 24, 28, 22),
+      Field(Effect.leaf, 4, 80, 6, 17, 59),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.swift, 74, 56, 91, 28, rise: 5, scale: 1.17, seconds: 6),
+    ],
+  ),
   'frill': Scenery(
     [
       Field(Effect.sand, 8, 2, 2, 91, 75),
@@ -1782,6 +1945,94 @@ const adultPanels = <String, Scenery>{
 };
 
 const kidPanels = <String, Scenery>{
+  'moonroot': Scenery(
+    [
+      Field(Effect.ripple, 6, 31, 74, 63, 6),
+      Field(Effect.glint, 4, 63, 34, 19, 12),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.dragonfly,
+        11,
+        37,
+        26,
+        51,
+        rise: 5,
+        scale: 1.17,
+        seconds: 4,
+      ),
+    ],
+  ),
+  'heron': Scenery(
+    [
+      Field(Effect.leaf, 4, 66, 9, 28, 53),
+      Field(Effect.lantern, 1, 93, 44, 0, 0),
+      Field(Effect.magic, 4, 65, 44, 11, 9),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.firefly,
+        73,
+        62,
+        88,
+        40,
+        rise: 4,
+        scale: 1.48,
+        seconds: 5,
+      ),
+    ],
+  ),
+  'goldprow': Scenery(
+    [
+      Field(Effect.bubble, 7, 4, 22, 25, 15),
+      Field(Effect.ripple, 4, 53, 66, 36, 12),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.koi, 71, 69, 88, 77, rise: 2, scale: 1.27, seconds: 6),
+    ],
+  ),
+  'haycart': Scenery(
+    [
+      Field(Effect.cloud, 3, 69, 13, 23, 28),
+      Field(Effect.glint, 6, 7, 49, 23, 20),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.kite, 83, 41, 91, 29, rise: 6, scale: 1.41, seconds: 7),
+    ],
+  ),
+  'windrose': Scenery(
+    [
+      Field(Effect.petal, 6, 58, 27, 35, 53),
+      Field(Effect.glint, 4, 73, 19, 22, 22),
+    ],
+    panel: true,
+    passages: [
+      Passage(Traveler.bee, 72, 61, 91, 41, rise: 6, scale: 1.21, seconds: 5),
+    ],
+  ),
+  'kestrel': Scenery(
+    [
+      Field(Effect.cloud, 4, 63, 17, 34, 27),
+      Field(Effect.pollen, 6, 77, 49, 21, 22),
+    ],
+    panel: true,
+    passages: [
+      Passage(
+        Traveler.paperPlane,
+        73,
+        51,
+        91,
+        63,
+        rise: 9,
+        scale: 1.2,
+        seconds: 5,
+      ),
+    ],
+  ),
   'frill': Scenery(
     [
       Field(Effect.bubble, 9, 47, 19, 23, 32),

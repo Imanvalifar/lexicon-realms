@@ -51,7 +51,7 @@ void main() {
           }
         }
       }
-      expect(keys, hasLength(64));
+      expect(keys, hasLength(68));
       expect(courtyards.keys.toSet(), keys);
     },
   );

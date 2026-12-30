@@ -9850,6 +9850,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Picnic Treats'**
   String get lookKidBackMacaron;
+
+  /// No description provided for @mapMoonfenCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonfen Crossing'**
+  String get mapMoonfenCrossing;
+
+  /// No description provided for @mapMoonfenCrossingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry a lost lullaby across the water to the moon tree'**
+  String get mapMoonfenCrossingSub;
+
+  /// No description provided for @bossMoonfenCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Neyra'**
+  String get bossMoonfenCrossing;
+
+  /// No description provided for @bossTitleMoonfenCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ferrywoman of Songs'**
+  String get bossTitleMoonfenCrossing;
+
+  /// No description provided for @stageMoonfenCrossing1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Silent Boat'**
+  String get stageMoonfenCrossing1;
+
+  /// No description provided for @stageMoonfenCrossing2.
+  ///
+  /// In en, this message translates to:
+  /// **'A Song Beneath the Reeds'**
+  String get stageMoonfenCrossing2;
+
+  /// No description provided for @stageMoonfenCrossing3.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lantern Code'**
+  String get stageMoonfenCrossing3;
+
+  /// No description provided for @stageMoonfenCrossing4.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the Wisteria'**
+  String get stageMoonfenCrossing4;
+
+  /// No description provided for @stageMoonfenCrossing5.
+  ///
+  /// In en, this message translates to:
+  /// **'An Echo in the Arch'**
+  String get stageMoonfenCrossing5;
+
+  /// No description provided for @stageMoonfenCrossing6.
+  ///
+  /// In en, this message translates to:
+  /// **'The Heron’s Reply'**
+  String get stageMoonfenCrossing6;
+
+  /// No description provided for @stageMoonfenCrossing7.
+  ///
+  /// In en, this message translates to:
+  /// **'A Trail of Fireflies'**
+  String get stageMoonfenCrossing7;
+
+  /// No description provided for @stageMoonfenCrossing8.
+  ///
+  /// In en, this message translates to:
+  /// **'Through the Tangled Roots'**
+  String get stageMoonfenCrossing8;
+
+  /// No description provided for @stageMoonfenCrossing9.
+  ///
+  /// In en, this message translates to:
+  /// **'The Missing Note'**
+  String get stageMoonfenCrossing9;
+
+  /// No description provided for @stageMoonfenCrossing10.
+  ///
+  /// In en, this message translates to:
+  /// **'Lullaby for the Moon'**
+  String get stageMoonfenCrossing10;
+
+  /// No description provided for @mapKitewindBluffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitewind Bluffs'**
+  String get mapKitewindBluffs;
+
+  /// No description provided for @mapKitewindBluffsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a runaway kite to the harvest fair above the cliffs'**
+  String get mapKitewindBluffsSub;
+
+  /// No description provided for @bossKitewindBluffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Avel'**
+  String get bossKitewindBluffs;
+
+  /// No description provided for @bossTitleKitewindBluffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Master of Tailwinds'**
+  String get bossTitleKitewindBluffs;
+
+  /// No description provided for @stageKitewindBluffs1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Broken Spool'**
+  String get stageKitewindBluffs1;
+
+  /// No description provided for @stageKitewindBluffs2.
+  ///
+  /// In en, this message translates to:
+  /// **'A Red Wing Rises'**
+  String get stageKitewindBluffs2;
+
+  /// No description provided for @stageKitewindBluffs3.
+  ///
+  /// In en, this message translates to:
+  /// **'Ribbons in the Wheat'**
+  String get stageKitewindBluffs3;
+
+  /// No description provided for @stageKitewindBluffs4.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond the Stone Wall'**
+  String get stageKitewindBluffs4;
+
+  /// No description provided for @stageKitewindBluffs5.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Turning Sails'**
+  String get stageKitewindBluffs5;
+
+  /// No description provided for @stageKitewindBluffs6.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind Through the Mill'**
+  String get stageKitewindBluffs6;
+
+  /// No description provided for @stageKitewindBluffs7.
+  ///
+  /// In en, this message translates to:
+  /// **'A Basket of Apples'**
+  String get stageKitewindBluffs7;
+
+  /// No description provided for @stageKitewindBluffs8.
+  ///
+  /// In en, this message translates to:
+  /// **'The Cart at Rest'**
+  String get stageKitewindBluffs8;
+
+  /// No description provided for @stageKitewindBluffs9.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught in the Oak'**
+  String get stageKitewindBluffs9;
+
+  /// No description provided for @stageKitewindBluffs10.
+  ///
+  /// In en, this message translates to:
+  /// **'The Harvest Fair'**
+  String get stageKitewindBluffs10;
+
+  /// No description provided for @bossBuddyOtter.
+  ///
+  /// In en, this message translates to:
+  /// **'Ripple'**
+  String get bossBuddyOtter;
+
+  /// No description provided for @bossBuddyLamb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tufty'**
+  String get bossBuddyLamb;
+
+  /// No description provided for @lookLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon Ferrykeeper'**
+  String get lookLullaby;
+
+  /// No description provided for @lookWeaponLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Crescent Oar'**
+  String get lookWeaponLullaby;
+
+  /// No description provided for @lookOutfitLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Ripple Robes'**
+  String get lookOutfitLullaby;
+
+  /// No description provided for @lookHatLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Heron Diadem'**
+  String get lookHatLullaby;
+
+  /// No description provided for @lookOffhandLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'River Lyre'**
+  String get lookOffhandLullaby;
+
+  /// No description provided for @lookBackLullaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Mist Veil'**
+  String get lookBackLullaby;
+
+  /// No description provided for @lookKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kite Marshal'**
+  String get lookKestrel;
+
+  /// No description provided for @lookWeaponKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Falcon Standard'**
+  String get lookWeaponKestrel;
+
+  /// No description provided for @lookOutfitKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest Jacket'**
+  String get lookOutfitKestrel;
+
+  /// No description provided for @lookHatKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind Rider Cap'**
+  String get lookHatKestrel;
+
+  /// No description provided for @lookOffhandKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brass Reel'**
+  String get lookOffhandKestrel;
+
+  /// No description provided for @lookBackKestrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarlet Pinions'**
+  String get lookBackKestrel;
+
+  /// No description provided for @lookLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pond Player'**
+  String get lookLotus;
+
+  /// No description provided for @lookKidToyLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Lily Banjo'**
+  String get lookKidToyLotus;
+
+  /// No description provided for @lookKidOutfitLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Lotus Smock'**
+  String get lookKidOutfitLotus;
+
+  /// No description provided for @lookKidHatLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Frog Cap'**
+  String get lookKidHatLotus;
+
+  /// No description provided for @lookKidPocketLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Rubber Duckling'**
+  String get lookKidPocketLotus;
+
+  /// No description provided for @lookKidBackLotus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cattail Pack'**
+  String get lookKidBackLotus;
+
+  /// No description provided for @lookWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Scout'**
+  String get lookWhirl;
+
+  /// No description provided for @lookKidToyWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Whirligig'**
+  String get lookKidToyWhirl;
+
+  /// No description provided for @lookKidOutfitWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Aviator Suit'**
+  String get lookKidOutfitWhirl;
+
+  /// No description provided for @lookKidHatWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Goggle Beanie'**
+  String get lookKidHatWhirl;
+
+  /// No description provided for @lookKidPocketWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Toy Biplane'**
+  String get lookKidPocketWhirl;
+
+  /// No description provided for @lookKidBackWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Wings'**
+  String get lookKidBackWhirl;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ripple</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3927c"/><stop offset="0.5" stop-color="#a86146"/><stop offset="1" stop-color="#683f3f"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdba3"/><stop offset="0.5" stop-color="#f9cb84"/><stop offset="1" stop-color="#a18063"/></linearGradient></defs>
+<ellipse cx="76" cy="90" rx="33" ry="33" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="76" cy="90" rx="21" ry="21" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="76" cy="90" rx="33" ry="33" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="76" cy="90" rx="21" ry="21" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<path d="M66 108 C70 9 261 0 290 99 C342 176 274 225 180 225 C79 225 26 178 66 108Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="5"/>
+<path d="M70 151 Q78 105 116 105 Q153 100 180 132 Q205 98 244 105 Q280 109 290 151 Q297 225 180 221 Q58 219 70 151Z" fill="url(#trim)"/>
+<ellipse cx="158" cy="174" rx="32" ry="22" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2.2"/>
+<path d="M139 168 L78 159 M141 174 L73 177 M142 180 L93 193" fill="none" stroke="#fff5d9" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="158" cy="174" rx="32" ry="22" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2.2"/>
+<path d="M139 168 L78 159 M141 174 L73 177 M142 180 L93 193" fill="none" stroke="#fff5d9" stroke-width="3.6"/>
+</g>
+<path d="M161 153 Q180 144 199 153 Q204 170 180 172 Q156 170 161 153Z" fill="#302039"/>
+<ellipse cx="174" cy="155" rx="7" ry="2" fill="#fffff3"/>
+<path d="M180 169 V177 M166 180 Q177 186 180 177 Q186 186 194 180" fill="none" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="105" cy="159" rx="11" ry="5" fill="#fa796d" opacity="0.75"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="105" cy="159" rx="11" ry="5" fill="#fa796d" opacity="0.75"/>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Tufty</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedca"/><stop offset="0.5" stop-color="#f8be86"/><stop offset="1" stop-color="#cb7964"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf5e3"/><stop offset="0.5" stop-color="#fbf0dc"/><stop offset="1" stop-color="#8f8286"/></linearGradient></defs>
+<path d="M109 314 L169 318 L156 399 Q124 412 96 397Z" fill="url(#skin)" stroke="#5d3850" stroke-width="4"/>
+<path d="M99 377 Q120 368 157 380 L160 400 Q131 419 94 403Z" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<path d="M123 392 L125 408" fill="none" stroke="#5d3850" stroke-width="3"/>
+<path d="M142 209 Q81 200 53 273 Q44 315 91 303 L140 253Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="75" cy="288" rx="23" ry="20" fill="url(#shadow)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M109 314 L169 318 L156 399 Q124 412 96 397Z" fill="url(#skin)" stroke="#5d3850" stroke-width="4"/>
+<path d="M99 377 Q120 368 157 380 L160 400 Q131 419 94 403Z" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<path d="M123 392 L125 408" fill="none" stroke="#5d3850" stroke-width="3"/>
+<path d="M142 209 Q81 200 53 273 Q44 315 91 303 L140 253Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="75" cy="288" rx="23" ry="20" fill="url(#shadow)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<ellipse cx="180" cy="276" rx="87" ry="85" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="180" cy="281" rx="62" ry="68" fill="url(#porcelain)"/>
+<path d="M89 297 Q77 339 110 341 Q111 372 150 358 Q158 372 180 363 L180 314Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M89 297 Q77 339 110 341 Q111 372 150 358 Q158 372 180 363 L180 314Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+</g>
+</svg>

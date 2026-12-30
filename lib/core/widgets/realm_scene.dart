@@ -37,6 +37,8 @@ abstract final class RealmArt {
     'lantern_opera': (adult: 'footlights', kid: 'puppetshow'),
     'amber_basin': (adult: 'amberhall', kid: 'nestling'),
     'jade_highlands': (adult: 'teahouse', kid: 'picniccup'),
+    'moonfen_crossing': (adult: 'mangrove', kid: 'marsh'),
+    'kitewind_bluffs': (adult: 'skylark', kid: 'whorl'),
   };
 
   static String path(

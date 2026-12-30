@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Scarlet Pinions</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2706f"/><stop offset="0.5" stop-color="#be3033"/><stop offset="1" stop-color="#732836"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7291a3"/><stop offset="0.5" stop-color="#1f5683"/><stop offset="1" stop-color="#263e62"/></linearGradient></defs>
+<g transform="translate(114 245) rotate(-22) scale(1.08 1.08)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="translate(118 275) rotate(-26) scale(1.03 1.03)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="translate(116 305) rotate(-29) scale(0.96 0.96)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<path d="M105 253 Q116 328 55 382 Q80 373 106 351 L105 378 L149 296Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M121 287 L100 341 L77 364" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(114 245) rotate(-22) scale(1.08 1.08)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="translate(118 275) rotate(-26) scale(1.03 1.03)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="translate(116 305) rotate(-29) scale(0.96 0.96)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<path d="M105 253 Q116 328 55 382 Q80 373 106 351 L105 378 L149 296Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M121 287 L100 341 L77 364" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+</svg>

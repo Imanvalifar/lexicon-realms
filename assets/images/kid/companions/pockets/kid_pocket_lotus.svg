@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rubber Duckling</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a5bb"/><stop offset="0.5" stop-color="#ef76aa"/><stop offset="1" stop-color="#9b5078"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff4bc"/><stop offset="0.5" stop-color="#ffdc46"/><stop offset="1" stop-color="#988443"/></linearGradient></defs>
+<path d="M39 278 Q79 255 114 282 Q130 281 128 267 Q143 317 76 319 Q21 319 39 278Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="66" cy="258" rx="33" ry="33" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M53 265 Q13 252 21 269 Q31 282 52 273Z" fill="#ff963f" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="58" cy="253" rx="6" ry="6" fill="#302039"/>
+<ellipse cx="56" cy="251" rx="2.7" ry="2.7" fill="#fffff3"/>
+<ellipse cx="68" cy="264" rx="8" ry="4" fill="url(#trim)"/>
+<path d="M67 290 Q84 279 106 291 Q80 314 67 290Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.5"/>
+<g transform="translate(88 240) scale(0.62 0.62)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="scale(-1 1)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+</g>
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+<ellipse cx="0" cy="7" rx="8" ry="8" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+</svg>

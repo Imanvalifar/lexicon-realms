@@ -234,6 +234,24 @@
       "subtitle": "Carry the first tea of spring to the mountain pavilion",
       "theme": "tea",
       "emoji": "🍵"
+    },
+    {
+      "id": "moonfen_crossing",
+      "order": 27,
+      "category": "Communication",
+      "name": "Moonfen Crossing",
+      "subtitle": "Carry a lost lullaby across the water to the moon tree",
+      "theme": "fen",
+      "emoji": "🪷"
+    },
+    {
+      "id": "kitewind_bluffs",
+      "order": 28,
+      "category": "Growth & Skills",
+      "name": "Kitewind Bluffs",
+      "subtitle": "Follow a runaway kite to the harvest fair above the cliffs",
+      "theme": "breeze",
+      "emoji": "🪁"
     }
   ],
   "stages": [
@@ -5532,6 +5550,466 @@
       "rewardXp": 975,
       "bossName": "Meilin",
       "bossTitle": "Keeper of the Spring Harvest"
+    },
+    {
+      "id": "moonfen_crossing_1",
+      "mapId": "moonfen_crossing",
+      "index": 1,
+      "title": "The Silent Boat",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 258,
+      "rewardXp": 510,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_2",
+      "mapId": "moonfen_crossing",
+      "index": 2,
+      "title": "A Song Beneath the Reeds",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 278,
+      "rewardXp": 550,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_3",
+      "mapId": "moonfen_crossing",
+      "index": 3,
+      "title": "The Lantern Code",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 298,
+      "rewardXp": 590,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_4",
+      "mapId": "moonfen_crossing",
+      "index": 4,
+      "title": "Under the Wisteria",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 318,
+      "rewardXp": 630,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_5",
+      "mapId": "moonfen_crossing",
+      "index": 5,
+      "title": "An Echo in the Arch",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 338,
+      "rewardXp": 670,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_6",
+      "mapId": "moonfen_crossing",
+      "index": 6,
+      "title": "The Heron’s Reply",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 358,
+      "rewardXp": 710,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_7",
+      "mapId": "moonfen_crossing",
+      "index": 7,
+      "title": "A Trail of Fireflies",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 378,
+      "rewardXp": 750,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_8",
+      "mapId": "moonfen_crossing",
+      "index": 8,
+      "title": "Through the Tangled Roots",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 398,
+      "rewardXp": 790,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_9",
+      "mapId": "moonfen_crossing",
+      "index": 9,
+      "title": "The Missing Note",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 418,
+      "rewardXp": 830,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "moonfen_crossing_10",
+      "mapId": "moonfen_crossing",
+      "index": 10,
+      "title": "Lullaby for the Moon",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Communication",
+        "Emotions & Mind",
+        "Society",
+        "Character"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 498,
+      "rewardXp": 990,
+      "bossName": "Neyra",
+      "bossTitle": "Ferrywoman of Songs"
+    },
+    {
+      "id": "kitewind_bluffs_1",
+      "mapId": "kitewind_bluffs",
+      "index": 1,
+      "title": "The Broken Spool",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 266,
+      "rewardXp": 525,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_2",
+      "mapId": "kitewind_bluffs",
+      "index": 2,
+      "title": "A Red Wing Rises",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 286,
+      "rewardXp": 565,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_3",
+      "mapId": "kitewind_bluffs",
+      "index": 3,
+      "title": "Ribbons in the Wheat",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 306,
+      "rewardXp": 605,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_4",
+      "mapId": "kitewind_bluffs",
+      "index": 4,
+      "title": "Beyond the Stone Wall",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 326,
+      "rewardXp": 645,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_5",
+      "mapId": "kitewind_bluffs",
+      "index": 5,
+      "title": "Four Turning Sails",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 346,
+      "rewardXp": 685,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_6",
+      "mapId": "kitewind_bluffs",
+      "index": 6,
+      "title": "Wind Through the Mill",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 366,
+      "rewardXp": 725,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_7",
+      "mapId": "kitewind_bluffs",
+      "index": 7,
+      "title": "A Basket of Apples",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 386,
+      "rewardXp": 765,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_8",
+      "mapId": "kitewind_bluffs",
+      "index": 8,
+      "title": "The Cart at Rest",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 406,
+      "rewardXp": 805,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_9",
+      "mapId": "kitewind_bluffs",
+      "index": 9,
+      "title": "Caught in the Oak",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 426,
+      "rewardXp": 845,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "kitewind_bluffs_10",
+      "mapId": "kitewind_bluffs",
+      "index": 10,
+      "title": "The Harvest Fair",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Growth & Skills",
+        "Daily Actions",
+        "Environment",
+        "Colors & Adjectives"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 506,
+      "rewardXp": 1005,
+      "bossName": "Avel",
+      "bossTitle": "Master of Tailwinds"
     }
   ]
 }

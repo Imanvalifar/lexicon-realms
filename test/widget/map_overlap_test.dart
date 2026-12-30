@@ -26,6 +26,14 @@ void main() {
             final image = await AvifAsset(above.source).decodeImage();
             try {
               final pixels = (await image.toByteData())!;
+              // A lossy alpha encoder can bleed the first antialiased row
+              // into the solid bank even when the visible cut looks correct.
+              final edge = PanelSpace.step.toInt() * image.width * 4;
+              for (var a = 3; a < edge; a += 4) {
+                if (pixels.getUint8(a) != 255) {
+                  fail('${above.key} lost opacity at pixel ${a ~/ 4}');
+                }
+              }
               var partial = 0;
               for (var y = PanelSpace.step.toInt(); y < image.height; y++) {
                 expect(
@@ -72,6 +80,34 @@ void main() {
         Rect.fromLTRB(352, 40, 384, 77), // rock face
         Rect.fromLTRB(394, 39, 431, 98), // waterfall
       ],
+    ),
+    (
+      GameArt.adult,
+      'heron',
+      'goldprow',
+      false,
+      const [Rect.fromLTRB(56, 92, 88, 116)], // Gilded prow
+    ),
+    (
+      GameArt.adult,
+      'haycart',
+      'windrose',
+      true,
+      const [Rect.fromLTRB(423, 88, 457, 143)], // Windmill sail
+    ),
+    (
+      GameArt.kid,
+      'moonroot',
+      'heron',
+      true,
+      const [Rect.fromLTRB(357, 26, 415, 91)], // Willow bough
+    ),
+    (
+      GameArt.kid,
+      'windrose',
+      'kestrel',
+      false,
+      const [Rect.fromLTRB(54, 86, 144, 123)], // Windsock
     ),
     (
       GameArt.adult,

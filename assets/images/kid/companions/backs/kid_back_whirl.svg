@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Cloud Wings</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08584"/><stop offset="0.5" stop-color="#e74452"/><stop offset="1" stop-color="#963447"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf3f3"/><stop offset="0.5" stop-color="#64dbf2"/><stop offset="1" stop-color="#46849e"/></linearGradient></defs>
+<path d="M130 220 Q48 191 58 356 L38 335 L25 361 Q13 130 123 166Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M130 209 Q52 159 35 328 Q17 131 122 175Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M130 220 Q48 191 58 356 L38 335 L25 361 Q13 130 123 166Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M130 209 Q52 159 35 328 Q17 131 122 175Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.3"/>
+</g>
+<g transform="translate(79 185) rotate(-17) scale(1.08 1.08)">
+<path d="M-39 15 C-65 11 -58 -22 -34 -17 Q-7 -58 16 -22 Q47 -35 43 -8 C65 -1 49 26 32 20 Q8 35 -14 19 Q-30 30 -39 15Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-25 -12 Q-15 -28 0 -23" fill="none" stroke="#fffff3" stroke-width="4"/>
+</g>
+<path d="M53 213 L56.06 221.79 L65.36 221.98 L57.95 227.61 L60.64 236.52 L53 231.2 L45.36 236.52 L48.05 227.61 L40.64 221.98 L49.94 221.79Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(79 185) rotate(-17) scale(1.08 1.08)">
+<path d="M-39 15 C-65 11 -58 -22 -34 -17 Q-7 -58 16 -22 Q47 -35 43 -8 C65 -1 49 26 32 20 Q8 35 -14 19 Q-30 30 -39 15Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-25 -12 Q-15 -28 0 -23" fill="none" stroke="#fffff3" stroke-width="4"/>
+</g>
+<path d="M53 213 L56.06 221.79 L65.36 221.98 L57.95 227.61 L60.64 236.52 L53 231.2 L45.36 236.52 L48.05 227.61 L40.64 221.98 L49.94 221.79Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>
