@@ -298,7 +298,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
             previewingBorder: hero.primaryColor,
             palette: palette,
             level: profile.companionLevel(spec.id),
-            equipped: profile.equippedItemsFor(spec.id),
+            profile: profile,
             canBuy: profile.coins >= spec.unlockCostCoins,
             onPreview: () {
               _top();
@@ -342,7 +342,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
               (!_ownedOnly || profile.ownedShopItemIds.contains(item.id)),
         )
         .toList(growable: false);
-    final current = profile.equippedItemsFor(active)[slot.storageKey];
+    final current = profile.visibleEquipmentFor(active)[slot.storageKey];
     final l = context.l10n;
     final hide = mode.isChildren
         ? null

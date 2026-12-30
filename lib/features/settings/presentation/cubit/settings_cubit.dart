@@ -337,10 +337,10 @@ class SettingsCubit extends Cubit<AppSettings> {
   }
 
   /// Picks the mother tongue on step 1. Persian is the only fully available
-  /// native language today, and it also becomes the interface language.
+  /// native language today. The interface locale is selected separately.
   Future<void> selectNativeLanguage(String code) async {
     if (code != OnboardingLanguageCatalog.defaultNativeCode) return;
-    final next = state.copyWith(nativeLanguageCode: code, localeCode: code);
+    final next = state.copyWith(nativeLanguageCode: code);
     emit(next);
     await _persist();
   }
@@ -362,6 +362,45 @@ class SettingsCubit extends Cubit<AppSettings> {
     await _persist();
   }
 
+  // Keep unconfirmed edits out of the synced settings and player profile.
+  static const _draftKey = 'onboarding_draft_v1';
+
+  ({String? name, String? adult, String? child})? get onboardingDraft {
+    final raw = _storage.readString(_draftKey);
+    if (raw == null || state.hasCompletedOnboarding) return null;
+    try {
+      final draft = jsonDecode(raw);
+      if (draft is! Map<String, dynamic>) return null;
+      String? read(String key) =>
+          draft[key] is String ? draft[key] as String : null;
+      return (
+        name: read('name'),
+        adult: read('adult'),
+        child: read('children'),
+      );
+    } on FormatException {
+      return null;
+    }
+  }
+
+  bool canChooseFirstHero(String id) {
+    if (state.hasCompletedOnboarding ||
+        state.onboardingStep != OnboardingStage.account.savedStep) {
+      return false;
+    }
+    final draft = onboardingDraft;
+    return (state.worldMode.isAdult ? draft?.adult : draft?.child) == id;
+  }
+
+  Future<void> saveOnboardingDraft({
+    String? name,
+    String? adult,
+    String? child,
+  }) => _storage.writeString(
+    _draftKey,
+    jsonEncode({'name': name, 'adult': adult, 'children': child}),
+  );
+
   Future<void> completeOnboarding() async {
     final next = state.copyWith(
       hasCompletedOnboarding: true,
@@ -369,8 +408,12 @@ class SettingsCubit extends Cubit<AppSettings> {
       hasCompletedPlacement: true,
       onboardingStep: OnboardingStage.completedStep,
     );
-    emit(next);
-    await _persist();
+    await _storage.writeString(
+      AppConstants.kSettingsKey,
+      jsonEncode(next.toJson()),
+    );
+    if (!isClosed) emit(next);
+    await _storage.remove(_draftKey);
   }
 
   Future<void> setDarkMode(bool dark) async {

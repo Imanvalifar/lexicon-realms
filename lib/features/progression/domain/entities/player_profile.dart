@@ -132,6 +132,27 @@ class PlayerProfile extends Equatable {
   Map<String, String> equippedItemsFor(String companionId) =>
       equippedItemsByCompanion[CompanionCatalog.wardrobeFor(companionId)] ?? const {};
 
+  /// Only render owned items in their proper slot. The original map stays
+  /// intact for legacy saves, sync and progression. "none" is an explicit
+  /// empty slot, distinct from resetting it to the starter default.
+  Map<String, String> visibleEquipmentFor(String companionId) {
+    final world = CompanionCatalog.byId(companionId).worldMode;
+    final equipped = equippedItemsFor(companionId);
+    final visible = <String, String>{};
+    for (final slot in CompanionItemSlot.values) {
+      final id = equipped[slot.storageKey];
+      if (id == null) continue;
+      final item = CompanionCatalog.itemById(id);
+      if (id == 'none' ||
+          (ownedShopItemIds.contains(id) &&
+              item?.worldMode == world &&
+              item?.slot == slot)) {
+        visible[slot.storageKey] = id;
+      }
+    }
+    return visible;
+  }
+
   int totalXpBonusPercent(WorldMode mode) {
     final spec = CompanionCatalog.byId(activeCompanionIdFor(mode));
     var total = CompanionSpec.xpBonusPercent(

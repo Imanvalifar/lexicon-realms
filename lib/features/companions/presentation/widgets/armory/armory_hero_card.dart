@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +17,7 @@ class ArmoryHeroCard extends StatelessWidget {
     required this.previewingBorder,
     required this.palette,
     required this.level,
-    required this.equipped,
+    required this.profile,
     required this.canBuy,
     required this.onPreview,
     required this.onAction,
@@ -29,7 +30,7 @@ class ArmoryHeroCard extends StatelessWidget {
   final Color previewingBorder;
   final WorldPalette palette;
   final int level;
-  final Map<String, String> equipped;
+  final PlayerProfile profile;
   final bool canBuy;
   final VoidCallback onPreview;
   final VoidCallback onAction;
@@ -64,7 +65,7 @@ class ArmoryHeroCard extends StatelessWidget {
                     child: CompanionFigure(
                       companionId: spec.id,
                       level: level,
-                      equippedItems: equipped,
+                      profile: profile,
                       size: 118,
                       animate: false,
                     ),

@@ -122,7 +122,7 @@ class SessionTopBar extends StatelessWidget {
                     companionId: heroId,
                     size: compact ? 34 : 40,
                     equippedItems:
-                        playerProfile?.equippedItemsFor(heroId) ?? const {},
+                        playerProfile?.visibleEquipmentFor(heroId) ?? const {},
                   ),
                   if (!tiny) SizedBox(width: compact ? 5 : 8),
                   if (!tiny)

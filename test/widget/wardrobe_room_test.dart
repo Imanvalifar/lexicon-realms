@@ -226,7 +226,7 @@ void main() {
         MediaQuery(
           data: const MediaQueryData(disableAnimations: true),
           child: Center(
-            child: CompanionFigure(
+            child: CompanionFigure.preview(
               companionId: 'knight_aldric',
               level: 1,
               interactive: true,

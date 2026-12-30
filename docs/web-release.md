@@ -1,0 +1,27 @@
+# Web release pipeline
+
+- Development (test-only): https://dev.lexiconrealms.ir (GitHub Pages).
+- Production: https://app.lexiconrealms.ir (existing Cloudflare Pages project `lexicon-realms`).
+- No production credentials are available to the development job. No paid plan is needed.
+
+## Release flow
+
+The existing Flutter release checks run on pull requests and main. Only a successful main run can deploy. The workflow builds the release once, saves a SHA-256-checked archive and a per-file manifest, and publishes the same site directory to development. It compares critical live files byte-for-byte, verifies the commit, opens the actual Flutter app in Chrome, records first-frame time and saves a screenshot. Full guest onboarding/gameplay and slow-network testing should also be checked before approval; an initial first frame is not proof every feature works.
+
+The owner reviews the candidate at the development URL and the GitHub Actions run. Dev is for isolated guest QA only: do not use production accounts, make payments, or exercise real customer data. Guest storage is separate by origin; a separate cloud test backend is outside this setup. Do not advertise the development URL as the live service.
+
+## Required repository settings
+
+1. Settings → Pages: Source **GitHub Actions**, custom domain `dev.lexiconrealms.ir`; enforce HTTPS once certificate issuance completes. DNS CNAME `dev` points to `imanvalifar.github.io`. Do not change the app CNAME, mail records, or nameservers.
+2. Settings → Environments → `github-pages`: restrict deployments to main. No Cloudflare credentials or production secrets.
+3. Settings → Environments → `production`: required reviewer **Imanvalifar** only, administrators cannot bypass protection, selected branch `main` only, no tags. Self-review is permitted so the sole owner can approve a run initiated by their push.
+4. Production environment only: `CLOUDFLARE_PAGES_API_TOKEN` secret with the minimum account-level Pages Edit permission necessary to deploy the existing project; no DNS, billing, other-account or admin scope. Add `CLOUDFLARE_ACCOUNT_ID` as a production environment variable. Never put this token in repository-level secrets, dev, code, artifact or logs. Cloudflare Pages tokens are account-scoped, so rotate/revoke when no longer needed.
+5. The repository Actions variable `WEB_PRODUCTION_ENABLED` stays unset or false until the protected environment and secret are verified. Enable once after setup, not as a substitute for the per-release approval.
+
+## Approve or reject
+
+Open Actions → Flutter release checks → the successful development candidate → Review deployments → production. Inspect the linked stage app and commit SHA. The owner selects Approve and deploy for that exact run; rejecting, canceling, or leaving it pending does not publish. New main commits supersede pending older runs. The production job rechecks the current main SHA and exact live dev manifest after approval, downloads and verifies the archived bytes, deploys to Cloudflare without rebuilding, and verifies the production bytes. If a candidate becomes stale or staging differs, it fails closed.
+
+A failed verification stops the release. For rollback, the owner reviews/approves the specific prior successful deployment in Cloudflare's deployment history; avoid rebuilding an older commit blindly, and verify afterward. Never weaken the approval rule to force a deploy.
+
+If the workflow's build-only first-frame test cannot run (e.g. transient HTTPS provisioning), retain the candidate and rerun the failed job after DNS/HTTPS is healthy. For a changed candidate or full rebuild, start a fresh run and review the new artifact; do not approve against an old screenshot.

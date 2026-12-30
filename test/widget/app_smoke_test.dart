@@ -39,8 +39,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(OnboardingPage), findsOneWidget);
-      expect(find.text('زبان‌هایت را انتخاب کن'), findsOneWidget);
-      expect(find.text('به‌زودی'), findsWidgets);
+      expect(find.text('با بازی انگلیسی یاد بگیر'), findsOneWidget);
 
       // Step 1 — Persian → English is preselected by default, so Continue is
       // ready immediately and the flow opens in Persian RTL.
@@ -48,14 +47,18 @@ void main() {
       expect(defaultSettings.localeCode, 'fa');
       expect(defaultSettings.nativeLanguageCode, 'fa');
       expect(defaultSettings.learningLanguageCode, 'en');
-      expect(
-        find.byKey(const ValueKey('onboarding-native-fa')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('onboarding-learning-en')),
-        findsOneWidget,
-      );
+      for (final (role, code) in [('native', 'fa'), ('learning', 'en')]) {
+        await tester.tap(find.byKey(ValueKey('onboarding-$role-picker')));
+        await pumpFrames(5);
+        expect(find.text('به‌زودی'), findsWidgets);
+        final choices = tester.widgetList<ListTile>(find.byType(ListTile));
+        expect(
+          choices.where((tile) => tile.enabled).single.key,
+          ValueKey('onboarding-$role-$code'),
+        );
+        await tester.tap(find.byKey(ValueKey('onboarding-$role-$code')));
+        await pumpFrames(5);
+      }
       await tester.ensureVisible(
         find.byKey(const ValueKey('onboarding-continue')),
       );
@@ -117,6 +120,18 @@ void main() {
         find.byKey(const ValueKey('onboarding-account-skip')),
       );
       await tester.tap(find.byKey(const ValueKey('onboarding-account-skip')));
+      // The bloc was booted in runAsync. Let the real profile write finish
+      // before advancing the app gate's animation in the test clock.
+      for (
+        var i = 0;
+        i < 30 && !sl<SettingsCubit>().state.hasCompletedOnboarding;
+        i++
+      ) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+      }
       await pumpFrames(10);
 
       final settings = sl<SettingsCubit>().state;

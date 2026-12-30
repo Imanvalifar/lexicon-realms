@@ -49,6 +49,13 @@ void main() {
       await cubit.setOnboardingStep(2);
       expect(cubit.state.onboardingStep, 2);
 
+      await cubit.saveOnboardingDraft(
+        name: 'سارا',
+        adult: 'warden_eira',
+        child: 'animal_owl',
+      );
+      expect(cubit.state.toJson().values, isNot(contains('سارا')));
+
       final reloaded = SettingsCubit(
         storage: storage,
         audioService: audio,
@@ -62,7 +69,16 @@ void main() {
       expect(reloaded.state.onboardingStep, 2);
       expect(reloaded.state.hasCompletedOnboarding, isFalse);
 
+      expect(reloaded.onboardingDraft?.name, 'سارا');
+      expect(reloaded.onboardingDraft?.adult, 'warden_eira');
+      expect(reloaded.onboardingDraft?.child, 'animal_owl');
+      expect(reloaded.canChooseFirstHero('animal_owl'), isFalse);
+      await reloaded.setOnboardingStep(4);
+      expect(reloaded.canChooseFirstHero('animal_owl'), isTrue);
+      expect(reloaded.canChooseFirstHero('warden_eira'), isFalse);
       await reloaded.completeOnboarding();
+      expect(reloaded.canChooseFirstHero('animal_owl'), isFalse);
+      expect(storage.readString('onboarding_draft_v1'), isNull);
       expect(reloaded.state.hasCompletedOnboarding, isTrue);
       expect(reloaded.state.hasSelectedWorld, isTrue);
       expect(reloaded.state.hasCompletedPlacement, isTrue);

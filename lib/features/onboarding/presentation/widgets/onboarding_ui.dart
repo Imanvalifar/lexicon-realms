@@ -1,336 +1,190 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Direction-aware "next" icon: forward points left in Persian RTL layouts.
-IconData onboardingForwardIcon(BuildContext context) =>
-    Directionality.of(context) == TextDirection.rtl
-    ? Icons.arrow_back_rounded
-    : Icons.arrow_forward_rounded;
+const journeyWidth = 940.0;
 
-/// Consistent heading block used at the top of every onboarding step.
-class OnboardingStepIntro extends StatelessWidget {
-  const OnboardingStepIntro({
-    super.key,
-    required this.eyebrow,
-    required this.title,
-    required this.subtitle,
-    this.icon = Icons.auto_awesome_rounded,
-    this.center = false,
-  });
+extension JourneyTheme on BuildContext {
+  bool get reduceMotion =>
+      MediaQuery.disableAnimationsOf(this) ||
+      MediaQuery.accessibleNavigationOf(this);
+  Color get emphasis => worldPalette.isDark ? worldPalette.accent : actionColor;
+  Color get actionColor => worldPalette.mode.isChildren
+      ? const Color(0xff066c60)
+      : worldPalette.primaryDark;
+  TextTheme get type => Theme.of(this).textTheme;
+}
 
-  final String eyebrow;
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final bool center;
+class StepTitle extends StatelessWidget {
+  const StepTitle(this.title, this.subtitle, {super.key});
+  final String title, subtitle;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final compact = MediaQuery.sizeOf(context).width < 620;
+    final wide = MediaQuery.sizeOf(context).width >= 700;
     return Column(
-      crossAxisAlignment: center
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
       children: [
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 9 : 11,
-            vertical: compact ? 4 : 6,
+        Semantics(
+          header: true,
+          liveRegion: true,
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: wide
+                ? context.type.headlineLarge
+                : context.type.headlineMedium,
           ),
-          decoration: BoxDecoration(
-            color: palette.primary.withValues(
-              alpha: palette.isDark ? 0.2 : 0.12,
+        ),
+        const SizedBox(height: 6),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 580),
+          child: Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: context.type.bodyLarge?.copyWith(
+              color: context.worldPalette.textSecondary,
             ),
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: palette.primary.withValues(alpha: 0.32)),
+          ),
+        ),
+        SizedBox(height: wide ? 26 : 18),
+      ],
+    );
+  }
+}
+
+/// Let long translations and text scaling grow the action vertically.
+class JourneyAction extends StatelessWidget {
+  const JourneyAction({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon = Icons.arrow_forward_rounded,
+  });
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) {
+    final p = context.worldPalette;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 400),
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(54),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            backgroundColor: context.actionColor,
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: p.bgElevated,
+            disabledForegroundColor: p.textMuted,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(p.mode.isChildren ? 28 : 16),
+            ),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: compact ? 12 : 14, color: palette.accent),
-              const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  eyebrow,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: compact ? 10.5 : 12,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.3,
-                    color: palette.isDark ? palette.accent : palette.primary,
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 17,
                   ),
                 ),
               ),
+              const SizedBox(width: 10),
+              Icon(icon, size: 22),
             ],
           ),
         ),
-        SizedBox(height: compact ? 9 : 14),
-        Text(
-          title,
-          textAlign: center ? TextAlign.center : TextAlign.start,
-          style: TextStyle(
-            fontFamily: 'Fredoka',
-            fontSize: compact ? 25 : 36,
-            fontWeight: FontWeight.w700,
-            height: 1.12,
-            color: palette.textPrimary,
-          ),
-        ),
-        SizedBox(height: compact ? 6 : 10),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 700),
-          child: Text(
-            subtitle,
-            textAlign: center ? TextAlign.center : TextAlign.start,
-            style: TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: compact ? 13 : 15.5,
-              fontWeight: FontWeight.w600,
-              height: compact ? 1.42 : 1.5,
-              color: palette.textSecondary,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Frosted-looking surface without a BackdropFilter, so it stays cheap on web.
-class OnboardingPanel extends StatelessWidget {
-  const OnboardingPanel({
-    super.key,
-    required this.child,
-    this.padding = const EdgeInsets.all(20),
-    this.radius = 26,
-    this.borderColor,
-    this.gradient,
-    this.backgroundColor,
-  });
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-  final double radius;
-  final Color? borderColor;
-  final Gradient? gradient;
-  final Color? backgroundColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: gradient != null
-            ? null
-            : (backgroundColor ??
-                  palette.cardSurface.withValues(
-                    alpha: palette.isDark ? 0.74 : 0.9,
-                  )),
-        gradient: gradient,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: borderColor ?? palette.borderSubtle,
-          width: 1.3,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: palette.isDark
-                ? Colors.black.withValues(alpha: 0.28)
-                : const Color(0xFF0F172A).withValues(alpha: 0.07),
-            blurRadius: 26,
-            offset: const Offset(0, 12),
-          ),
-        ],
       ),
-      child: child,
     );
   }
 }
 
-class OnboardingHint extends StatelessWidget {
-  const OnboardingHint({
-    super.key,
-    required this.text,
-    this.icon = Icons.info_outline_rounded,
-    this.color,
-    this.center = true,
-    this.fontSize = 12.5,
-  });
-
-  final String text;
-  final IconData icon;
-  final Color? color;
-  final bool center;
-  final double fontSize;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final tint = color ?? palette.textMuted;
-    return Row(
-      mainAxisAlignment: center
-          ? MainAxisAlignment.center
-          : MainAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: fontSize + 2, color: tint),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(
-            text,
-            textAlign: center ? TextAlign.center : TextAlign.start,
-            style: TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: fontSize,
-              fontWeight: FontWeight.w700,
-              height: 1.35,
-              color: tint,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Small rounded label used for "Free", "Ready", step hints, etc.
-class OnboardingTag extends StatelessWidget {
-  const OnboardingTag({
-    super.key,
-    required this.label,
-    required this.color,
-    this.icon,
-    this.filled = false,
-    this.textColor,
-    this.dense = false,
-  });
-
+class JourneyLink extends StatelessWidget {
+  const JourneyLink({super.key, required this.label, required this.onPressed});
   final String label;
-  final Color color;
-  final IconData? icon;
-  final bool filled;
-  final Color? textColor;
-  final bool dense;
-
+  final VoidCallback onPressed;
   @override
-  Widget build(BuildContext context) {
-    final fg = textColor ?? (filled ? Colors.white : color);
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: dense ? 7 : 9,
-        vertical: dense ? 2.5 : 4,
-      ),
-      decoration: BoxDecoration(
-        color: filled ? color : color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(
-          color: filled ? color : color.withValues(alpha: 0.34),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: dense ? 10.5 : 12, color: fg),
-            SizedBox(width: dense ? 3 : 4),
-          ],
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: dense ? 9.5 : 10.5,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.2,
-                color: fg,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => TextButton(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(
+      minimumSize: const Size(48, 50),
+      foregroundColor: context.emphasis,
+      textStyle: context.type.titleMedium,
+    ),
+    child: Text(label, textAlign: TextAlign.center),
+  );
 }
 
-/// Shared bottom action row: optional hint on the start side and the primary
-/// "Continue" button on the end side (full width on phones).
-class OnboardingContinueBar extends StatelessWidget {
-  const OnboardingContinueBar({
+/// A single still of the real world, with the same cached image as the map.
+class JourneyScene extends StatelessWidget {
+  const JourneyScene({
     super.key,
-    required this.ready,
-    required this.hint,
-    required this.label,
-    required this.onPressed,
-    this.icon,
-    this.width = 300,
-    this.buttonKey,
+    required this.location,
+    this.children,
+    this.height = 180,
+    this.child,
   });
-
-  final bool ready;
-  final String hint;
-  final String label;
-  final VoidCallback? onPressed;
-  final IconData? icon;
-  final double width;
-  final Key? buttonKey;
-
+  final String location;
+  final bool? children;
+  final double height;
+  final Widget? child;
   @override
-  Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 560;
-        final button = JuicyButton(
-          key: buttonKey,
-          label: label,
-          icon: icon ?? onboardingForwardIcon(context),
-          width: compact ? double.infinity : width,
-          height: compact ? 50 : 56,
-          fontSize: compact ? 15.5 : 17,
-          color: palette.primary,
-          shadowColor: palette.primaryDark,
-          enabled: ready && onPressed != null,
-          onPressed: onPressed,
-        );
-        if (compact) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!ready) ...[
-                OnboardingHint(
-                  text: hint,
-                  icon: Icons.lock_clock_rounded,
-                  color: palette.textMuted,
-                ),
-                const SizedBox(height: 10),
-              ],
-              button,
-            ],
-          );
-        }
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: RealmScene(
+          location: location,
+          children: children,
+          enabled: false,
+          shade: child == null ? Colors.transparent : const Color(0x26130d32),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
+
+/// The story illustration sits beside the copy on wide screens.
+class JourneyChapter extends StatelessWidget {
+  const JourneyChapter({
+    super.key,
+    required this.location,
+    required this.content,
+  });
+  final String location;
+  final Widget content;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, b) {
+      final wide = b.maxWidth >= 740;
+      final scene = JourneyScene(
+        location: location,
+        height: wide ? 420 : b.maxWidth.clamp(250, 460) * .44,
+      );
+      if (wide) {
         return Row(
           children: [
-            Expanded(
-              child: ready
-                  ? const SizedBox.shrink()
-                  : OnboardingHint(
-                      text: hint,
-                      icon: Icons.lock_clock_rounded,
-                      color: palette.textMuted,
-                      center: false,
-                    ),
-            ),
-            button,
+            Expanded(child: scene),
+            const SizedBox(width: 44),
+            Expanded(child: content),
           ],
         );
-      },
-    );
-  }
+      }
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Column(children: [scene, const SizedBox(height: 22), content]),
+        ),
+      );
+    },
+  );
 }

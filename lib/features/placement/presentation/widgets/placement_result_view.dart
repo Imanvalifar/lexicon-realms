@@ -1,8 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/widgets/glass_card.dart';
-import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_ui.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
@@ -26,9 +25,23 @@ class PlacementResultView extends StatefulWidget {
 }
 
 class _PlacementResultViewState extends State<PlacementResultView> {
-  bool _markedPrevious = false;
+  bool _finishing = false;
 
   Future<void> _finish({required bool markPreviousKnown}) async {
+    if (_finishing) return;
+    setState(() => _finishing = true);
+    try {
+      await _save(markPreviousKnown);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _finishing = false);
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.onboardingSaveError)));
+    }
+  }
+
+  Future<void> _save(bool markPreviousKnown) async {
     final prevLevels = PlacementExamBuilder.previousLevelsFor(
       widget.placedLevel,
     );
@@ -40,7 +53,6 @@ class _PlacementResultViewState extends State<PlacementResultView> {
           .map((w) => w.id)
           .toList();
       await context.read<SrsCubit>().markWordsMastered(prevIds);
-      setState(() => _markedPrevious = true);
     }
     if (!mounted) return;
     await context.read<SettingsCubit>().completePlacement(widget.placedLevel);
@@ -64,131 +76,55 @@ class _PlacementResultViewState extends State<PlacementResultView> {
         .where((w) => prevLevels.contains(w.level))
         .length;
 
-    return Center(
+    return PopScope(
+      canPop: !_finishing,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 540),
-          child: GlassCard(
-            borderColor: palette.gold.withValues(alpha: 0.5),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 88,
-                  height: 88,
-                  decoration: BoxDecoration(
-                    gradient: palette.heroCardGradient,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    widget.placedLevel,
-                    style: const TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontSize: 34,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.placementResultTitle(widget.placedLevel),
-                  style: TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.placementResultScore(
-                    widget.correctCount,
-                    widget.totalCount,
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: palette.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                if (prevLevels.isNotEmpty) ...[
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: palette.bgElevated,
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          l10n.placementPreviousTitle(prevLevels.join(', ')),
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: palette.accent,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          l10n.placementPreviousBody(
-                            prevWordCount,
-                            prevLevels.join(' & '),
-                            widget.placedLevel,
-                          ),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 13,
-                            color: palette.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  JuicyButton(
-                    label: _markedPrevious
-                        ? l10n.placementMarkedKnown
-                        : l10n.placementMarkKnown(prevLevels.join('/')),
-                    icon: Icons.done_all_rounded,
-                    width: double.infinity,
-                    height: 54,
-                    color: palette.success,
-                    shadowColor: const Color(0xFF047857),
-                    onPressed: () => _finish(markPreviousKnown: true),
-                  ),
-                  const SizedBox(height: 10),
-                  TextButton(
-                    onPressed: () => _finish(markPreviousKnown: false),
-                    child: Text(
-                      l10n.placementKeepPrevious(prevLevels.join('/')),
-                      style: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontWeight: FontWeight.w800,
-                        color: palette.textSecondary,
-                      ),
-                    ),
-                  ),
-                ] else ...[
-                  JuicyButton(
-                    label: l10n.placementStartA1,
-                    icon: Icons.play_arrow_rounded,
-                    width: double.infinity,
-                    height: 54,
-                    color: palette.primary,
-                    shadowColor: palette.primaryDark,
-                    onPressed: () => _finish(markPreviousKnown: false),
-                  ),
-                ],
-              ],
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const JourneyScene(location: 'summit_of_trials', height: 150),
+            const SizedBox(height: 22),
+            StepTitle(
+              l10n.placementResultTitle(widget.placedLevel),
+              l10n.placementResultScore(widget.correctCount, widget.totalCount),
             ),
-          ),
+            if (prevLevels.isNotEmpty) ...[
+              Text(
+                l10n.placementPreviousTitle(prevLevels.join(', ')),
+                style: context.type.titleMedium,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.placementPreviousBody(
+                  prevWordCount,
+                  prevLevels.join(' & '),
+                  widget.placedLevel,
+                ),
+                style: context.type.bodyLarge?.copyWith(
+                  color: palette.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+            if (_finishing)
+              LinearProgressIndicator(semanticsLabel: l10n.loadingAdventure)
+            else if (prevLevels.isNotEmpty) ...[
+              JourneyAction(
+                label: l10n.placementMarkKnown(prevLevels.join('/')),
+                icon: Icons.done_all_rounded,
+                onPressed: () => _finish(markPreviousKnown: true),
+              ),
+              JourneyLink(
+                label: l10n.placementKeepPrevious(prevLevels.join('/')),
+                onPressed: () => _finish(markPreviousKnown: false),
+              ),
+            ] else
+              JourneyAction(
+                label: l10n.placementStartA1,
+                onPressed: () => _finish(markPreviousKnown: false),
+              ),
+          ],
         ),
       ),
     );

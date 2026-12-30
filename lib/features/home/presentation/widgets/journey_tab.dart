@@ -196,7 +196,6 @@ class _JourneyTabState extends State<JourneyTab> {
     final compId = profile.activeCompanionIdFor(palette.mode);
     final spec = CompanionCatalog.byId(compId);
     final compLevel = profile.companionLevel(compId);
-    final equipped = profile.equippedItemsFor(compId);
     final tierTitle = CompanionSpec.tierTitle(compLevel, palette.mode);
 
     const policy = StageUnlockPolicy();
@@ -243,7 +242,7 @@ class _JourneyTabState extends State<JourneyTab> {
             key: const ValueKey('active_home_hero'),
             companionId: spec.id,
             level: compLevel,
-            equippedItems: equipped,
+            profile: profile,
             size: figSize,
             animate: true,
             interactive: true,
