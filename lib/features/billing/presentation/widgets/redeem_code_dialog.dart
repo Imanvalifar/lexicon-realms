@@ -177,6 +177,8 @@ String noticeText(BuildContext context, BillingState state) {
     BillingNotice.redeemInvalid => l10n.storeRedeemInvalid,
     BillingNotice.redeemExpired => l10n.storeRedeemExpired,
     BillingNotice.redeemUsed => l10n.storeRedeemUsed,
-    BillingNotice.error => state.errorDetail ?? l10n.storeFailure,
+    BillingNotice.error => l10n.storeFailure,
+    BillingNotice.canceled => l10n.storeCanceled,
+    BillingNotice.checked => l10n.storeChecked,
   };
 }

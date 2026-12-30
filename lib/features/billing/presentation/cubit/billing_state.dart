@@ -7,6 +7,8 @@ enum BillingStatus { initial, loading, ready, unavailable, failure }
 enum BillingNotice {
   none,
   purchaseSuccess,
+  canceled,
+  checked,
   restoreComplete,
   redeemSuccess,
   redeemInvalid,
@@ -30,7 +32,10 @@ class BillingState extends Equatable {
     this.isRedeeming = false,
     this.isRestoring = false,
     this.notice = BillingNotice.none,
-    this.errorDetail,
+    this.pending = false,
+    this.canLaunch = false,
+    this.canDismiss = false,
+    this.plans = const [],
   });
 
   final BillingStatus status;
@@ -40,7 +45,10 @@ class BillingState extends Equatable {
   final bool isRedeeming;
   final bool isRestoring;
   final BillingNotice notice;
-  final String? errorDetail;
+  final bool pending;
+  final bool canLaunch;
+  final bool canDismiss;
+  final List<Entitlement> plans;
 
   bool get isBusy =>
       busyProductId != null ||
@@ -57,31 +65,41 @@ class BillingState extends Equatable {
     bool? isRedeeming,
     bool? isRestoring,
     BillingNotice? notice,
-    String? errorDetail,
+    bool? pending,
+    bool? canLaunch,
+    bool? canDismiss,
+    List<Entitlement>? plans,
     bool clearNotice = false,
   }) {
     return BillingState(
       status: status ?? this.status,
       offers: offers ?? this.offers,
       entitlementIds: entitlementIds ?? this.entitlementIds,
-      busyProductId:
-          clearBusyProduct ? null : busyProductId ?? this.busyProductId,
+      busyProductId: clearBusyProduct
+          ? null
+          : busyProductId ?? this.busyProductId,
       isRedeeming: isRedeeming ?? this.isRedeeming,
       isRestoring: isRestoring ?? this.isRestoring,
       notice: clearNotice ? BillingNotice.none : notice ?? this.notice,
-      errorDetail: clearNotice ? null : errorDetail ?? this.errorDetail,
+      pending: pending ?? this.pending,
+      canLaunch: canLaunch ?? this.canLaunch,
+      canDismiss: canDismiss ?? this.canDismiss,
+      plans: plans ?? this.plans,
     );
   }
 
   @override
   List<Object?> get props => [
-        status,
-        offers,
-        entitlementIds,
-        busyProductId,
-        isRedeeming,
-        isRestoring,
-        notice,
-        errorDetail,
-      ];
+    status,
+    offers,
+    entitlementIds,
+    busyProductId,
+    isRedeeming,
+    isRestoring,
+    notice,
+    pending,
+    canLaunch,
+    canDismiss,
+    plans,
+  ];
 }

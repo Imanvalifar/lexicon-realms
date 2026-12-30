@@ -37,6 +37,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   late final CurriculumCubit _curriculumCubit;
   late final SrsCubit _srsCubit;
   late final BillingCubit _billingCubit;
+  late final AppLifecycleListener _billingLifecycle;
   late final CloudCubit _cloudCubit;
   StreamSubscription<void>? _cloudLocalSubscription;
   StreamSubscription<ProgressionState>? _progressionSubscription;
@@ -51,6 +52,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _curriculumCubit = sl<CurriculumCubit>()..load();
     _srsCubit = sl<SrsCubit>()..load();
     _billingCubit = sl<BillingCubit>();
+    _billingLifecycle = AppLifecycleListener(onResume: _billingCubit.resume);
     unawaited(_billingCubit.initialize());
     _cloudCubit = sl<CloudCubit>();
     _cloudLocalSubscription = _cloudCubit.localDataChanged.listen((_) {
@@ -73,6 +75,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
 
   @override
   void dispose() {
+    _billingLifecycle.dispose();
     _playerNavigation.dispose();
     _cloudLocalSubscription?.cancel();
     _progressionSubscription?.cancel();

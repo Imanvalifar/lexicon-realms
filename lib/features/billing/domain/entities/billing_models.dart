@@ -2,7 +2,11 @@ import 'package:equatable/equatable.dart';
 
 enum BillingProductType { nonConsumable, consumable, subscription }
 
-enum BillingSource { cafeBazaar, redeemCode }
+enum BillingSource { cafeBazaar, redeemCode, sibApp }
+
+enum StoreProvider { none, cafeBazaar, sibApp }
+
+enum CheckoutState { credited, pending }
 
 enum BillingPurchaseState { purchased, refunded, canceled }
 
@@ -12,6 +16,9 @@ class BillingProduct extends Equatable {
     required this.title,
     required this.description,
     required this.type,
+    this.titleFa,
+    this.months = 0,
+    this.quote,
     this.entitlementId,
     this.rewardCoins = 0,
     this.rewardGems = 0,
@@ -19,6 +26,9 @@ class BillingProduct extends Equatable {
 
   final String id;
   final String title;
+  final String? titleFa;
+  final int months;
+  final String? quote;
   final String description;
   final BillingProductType type;
   final String? entitlementId;
@@ -29,14 +39,17 @@ class BillingProduct extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        description,
-        type,
-        entitlementId,
-        rewardCoins,
-        rewardGems,
-      ];
+    id,
+    title,
+    description,
+    titleFa,
+    months,
+    quote,
+    type,
+    entitlementId,
+    rewardCoins,
+    rewardGems,
+  ];
 }
 
 class SkuPriceInfo extends Equatable {
@@ -102,17 +115,17 @@ class BillingPurchase extends Equatable {
 
   @override
   List<Object?> get props => [
-        orderId,
-        productId,
-        purchaseToken,
-        payload,
-        packageName,
-        purchaseTime,
-        purchaseState,
-        originalJson,
-        dataSignature,
-        source,
-      ];
+    orderId,
+    productId,
+    purchaseToken,
+    payload,
+    packageName,
+    purchaseTime,
+    purchaseState,
+    originalJson,
+    dataSignature,
+    source,
+  ];
 }
 
 class Entitlement extends Equatable {
@@ -121,23 +134,33 @@ class Entitlement extends Equatable {
     required this.grantedAt,
     required this.source,
     this.purchaseToken,
+    this.expiresAt,
+    this.product,
+    this.nonRenewing = false,
   });
 
   final String id;
   final DateTime grantedAt;
   final BillingSource source;
   final String? purchaseToken;
+  final DateTime? expiresAt;
+  final BillingProduct? product;
+  final bool nonRenewing;
 
   @override
-  List<Object?> get props => [id, grantedAt, source, purchaseToken];
+  List<Object?> get props => [
+    id,
+    grantedAt,
+    source,
+    purchaseToken,
+    expiresAt,
+    product,
+    nonRenewing,
+  ];
 }
 
 class BillingReward extends Equatable {
-  const BillingReward({
-    this.coins = 0,
-    this.gems = 0,
-    this.entitlementId,
-  });
+  const BillingReward({this.coins = 0, this.gems = 0, this.entitlementId});
 
   final int coins;
   final int gems;

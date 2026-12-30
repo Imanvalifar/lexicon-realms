@@ -65,8 +65,9 @@ void main() {
           store: store,
           credit: (key, coins, gems) async {
             final applied = await progress.creditPurchase(key, coins, gems);
-            if (inject && fault == 'ack')
+            if (inject && fault == 'ack') {
               throw StateError('lost acknowledgement');
+            }
             return applied;
           },
           isSupportedPlatform: true,

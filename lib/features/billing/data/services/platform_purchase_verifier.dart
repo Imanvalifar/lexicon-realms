@@ -17,11 +17,13 @@ final class PlatformPurchaseVerifier implements PurchaseVerifier {
 
   @override
   Future<bool> verify(BillingPurchase purchase) async {
-    if (purchase.source != BillingSource.cafeBazaar || !purchase.isPurchased)
+    if (purchase.source != BillingSource.cafeBazaar || !purchase.isPurchased) {
       return false;
+    }
     if (purchase.packageName != _expectedPackageName) return false;
-    if (purchase.purchaseToken.isEmpty || purchase.orderId.isEmpty)
+    if (purchase.purchaseToken.isEmpty || purchase.orderId.isEmpty) {
       return false;
+    }
     if (purchase.originalJson.isEmpty || purchase.dataSignature.isEmpty) {
       return false;
     }
@@ -35,8 +37,9 @@ final class PlatformPurchaseVerifier implements PurchaseVerifier {
     }
     if (parsed['purchaseState'] != 0 ||
         parsed['orderId'] != purchase.orderId ||
-        (parsed['developerPayload'] ?? '') != purchase.payload)
+        (parsed['developerPayload'] ?? '') != purchase.payload) {
       return false;
+    }
     if (parsed['productId'] != purchase.productId) return false;
     if (parsed['packageName'] != _expectedPackageName) return false;
     if (parsed['purchaseToken'] != purchase.purchaseToken) return false;
