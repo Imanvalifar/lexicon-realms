@@ -4636,4 +4636,168 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackMacaron => 'خوراکی‌های پیک‌نیک';
+
+  @override
+  String get mapMoonfenCrossing => 'گذرگاه مرداب مهتاب';
+
+  @override
+  String get mapMoonfenCrossingSub =>
+      'لالایی گمشده را از میان مرداب به درخت ماه برسان';
+
+  @override
+  String get bossMoonfenCrossing => 'نیرا';
+
+  @override
+  String get bossTitleMoonfenCrossing => 'قایقران آوازها';
+
+  @override
+  String get stageMoonfenCrossing1 => 'قایق خاموش';
+
+  @override
+  String get stageMoonfenCrossing2 => 'آوازی میان نی‌ها';
+
+  @override
+  String get stageMoonfenCrossing3 => 'رمز فانوس';
+
+  @override
+  String get stageMoonfenCrossing4 => 'زیر پیچ گلیسین';
+
+  @override
+  String get stageMoonfenCrossing5 => 'پژواکی در طاق';
+
+  @override
+  String get stageMoonfenCrossing6 => 'پاسخ حواصیل';
+
+  @override
+  String get stageMoonfenCrossing7 => 'رد کرم‌های شب‌تاب';
+
+  @override
+  String get stageMoonfenCrossing8 => 'از میان ریشه‌های درهم';
+
+  @override
+  String get stageMoonfenCrossing9 => 'نت گمشده';
+
+  @override
+  String get stageMoonfenCrossing10 => 'لالایی برای ماه';
+
+  @override
+  String get mapKitewindBluffs => 'پرتگاه بادبادک‌ها';
+
+  @override
+  String get mapKitewindBluffsSub =>
+      'بادبادک رهاشده را تا جشن برداشت بالای صخره‌ها دنبال کن';
+
+  @override
+  String get bossKitewindBluffs => 'آوِل';
+
+  @override
+  String get bossTitleKitewindBluffs => 'استاد بادهای موافق';
+
+  @override
+  String get stageKitewindBluffs1 => 'قرقرهٔ شکسته';
+
+  @override
+  String get stageKitewindBluffs2 => 'اوج گرفتن بال سرخ';
+
+  @override
+  String get stageKitewindBluffs3 => 'روبان‌ها در گندمزار';
+
+  @override
+  String get stageKitewindBluffs4 => 'آن سوی دیوار سنگی';
+
+  @override
+  String get stageKitewindBluffs5 => 'چهار پرهٔ چرخان';
+
+  @override
+  String get stageKitewindBluffs6 => 'باد در آسیاب';
+
+  @override
+  String get stageKitewindBluffs7 => 'سبدی پر از سیب';
+
+  @override
+  String get stageKitewindBluffs8 => 'گاری کنار راه';
+
+  @override
+  String get stageKitewindBluffs9 => 'گرفتار در بلوط';
+
+  @override
+  String get stageKitewindBluffs10 => 'جشن برداشت';
+
+  @override
+  String get bossBuddyOtter => 'ریپل';
+
+  @override
+  String get bossBuddyLamb => 'تافتی';
+
+  @override
+  String get lookLullaby => 'قایقران ماه';
+
+  @override
+  String get lookWeaponLullaby => 'پاروی هلالی';
+
+  @override
+  String get lookOutfitLullaby => 'ردای موج';
+
+  @override
+  String get lookHatLullaby => 'تاج حواصیل';
+
+  @override
+  String get lookOffhandLullaby => 'چنگ رودخانه';
+
+  @override
+  String get lookBackLullaby => 'تور مه';
+
+  @override
+  String get lookKestrel => 'سالار بادبادک‌ها';
+
+  @override
+  String get lookWeaponKestrel => 'درفش شاهین';
+
+  @override
+  String get lookOutfitKestrel => 'کت برداشت';
+
+  @override
+  String get lookHatKestrel => 'کلاه بادسوار';
+
+  @override
+  String get lookOffhandKestrel => 'قرقرهٔ برنجی';
+
+  @override
+  String get lookBackKestrel => 'بال‌های سرخ';
+
+  @override
+  String get lookLotus => 'نوازندهٔ برکه';
+
+  @override
+  String get lookKidToyLotus => 'بانجوی نیلوفر';
+
+  @override
+  String get lookKidOutfitLotus => 'پیراهن نیلوفر';
+
+  @override
+  String get lookKidHatLotus => 'کلاه قورباغه';
+
+  @override
+  String get lookKidPocketLotus => 'جوجه‌اردک پلاستیکی';
+
+  @override
+  String get lookKidBackLotus => 'کولهٔ نی‌زار';
+
+  @override
+  String get lookWhirl => 'پیشاهنگ ابرها';
+
+  @override
+  String get lookKidToyWhirl => 'فرفره';
+
+  @override
+  String get lookKidOutfitWhirl => 'لباس خلبانی';
+
+  @override
+  String get lookKidHatWhirl => 'کلاه عینک‌دار';
+
+  @override
+  String get lookKidPocketWhirl => 'هواپیمای اسباب‌بازی';
+
+  @override
+  String get lookKidBackWhirl => 'بال‌های ابری';
 }

@@ -8,6 +8,7 @@ part 'flying_travelers.dart';
 part 'walking_travelers.dart';
 part 'small_travelers.dart';
 part 'garden_travelers.dart';
+part 'riverside_travelers.dart';
 part 'water_and_wind.dart';
 
 const _ink = Color(0xff2e233c);
@@ -148,6 +149,10 @@ class TravelerRenderer {
           // Lock stride to distance travelled, including the slowdown at a turn.
           final steps = progress * travel / (scale * 17);
           _walk(canvas, path.actor, t, facing, steps, velocity.abs(), detail);
+        case Traveler.firefly:
+          _firefly(canvas, t, facing, detail);
+        case Traveler.kite:
+          _kite(canvas, t, velocity, detail);
         case Traveler.monarch:
           _monarch(canvas, t, facing, detail);
         case Traveler.skink:

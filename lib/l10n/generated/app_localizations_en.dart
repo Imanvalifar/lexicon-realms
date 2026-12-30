@@ -4641,4 +4641,168 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackMacaron => 'Picnic Treats';
+
+  @override
+  String get mapMoonfenCrossing => 'Moonfen Crossing';
+
+  @override
+  String get mapMoonfenCrossingSub =>
+      'Carry a lost lullaby across the water to the moon tree';
+
+  @override
+  String get bossMoonfenCrossing => 'Neyra';
+
+  @override
+  String get bossTitleMoonfenCrossing => 'Ferrywoman of Songs';
+
+  @override
+  String get stageMoonfenCrossing1 => 'The Silent Boat';
+
+  @override
+  String get stageMoonfenCrossing2 => 'A Song Beneath the Reeds';
+
+  @override
+  String get stageMoonfenCrossing3 => 'The Lantern Code';
+
+  @override
+  String get stageMoonfenCrossing4 => 'Under the Wisteria';
+
+  @override
+  String get stageMoonfenCrossing5 => 'An Echo in the Arch';
+
+  @override
+  String get stageMoonfenCrossing6 => 'The Heron’s Reply';
+
+  @override
+  String get stageMoonfenCrossing7 => 'A Trail of Fireflies';
+
+  @override
+  String get stageMoonfenCrossing8 => 'Through the Tangled Roots';
+
+  @override
+  String get stageMoonfenCrossing9 => 'The Missing Note';
+
+  @override
+  String get stageMoonfenCrossing10 => 'Lullaby for the Moon';
+
+  @override
+  String get mapKitewindBluffs => 'Kitewind Bluffs';
+
+  @override
+  String get mapKitewindBluffsSub =>
+      'Follow a runaway kite to the harvest fair above the cliffs';
+
+  @override
+  String get bossKitewindBluffs => 'Avel';
+
+  @override
+  String get bossTitleKitewindBluffs => 'Master of Tailwinds';
+
+  @override
+  String get stageKitewindBluffs1 => 'The Broken Spool';
+
+  @override
+  String get stageKitewindBluffs2 => 'A Red Wing Rises';
+
+  @override
+  String get stageKitewindBluffs3 => 'Ribbons in the Wheat';
+
+  @override
+  String get stageKitewindBluffs4 => 'Beyond the Stone Wall';
+
+  @override
+  String get stageKitewindBluffs5 => 'Four Turning Sails';
+
+  @override
+  String get stageKitewindBluffs6 => 'Wind Through the Mill';
+
+  @override
+  String get stageKitewindBluffs7 => 'A Basket of Apples';
+
+  @override
+  String get stageKitewindBluffs8 => 'The Cart at Rest';
+
+  @override
+  String get stageKitewindBluffs9 => 'Caught in the Oak';
+
+  @override
+  String get stageKitewindBluffs10 => 'The Harvest Fair';
+
+  @override
+  String get bossBuddyOtter => 'Ripple';
+
+  @override
+  String get bossBuddyLamb => 'Tufty';
+
+  @override
+  String get lookLullaby => 'Moon Ferrykeeper';
+
+  @override
+  String get lookWeaponLullaby => 'Crescent Oar';
+
+  @override
+  String get lookOutfitLullaby => 'Ripple Robes';
+
+  @override
+  String get lookHatLullaby => 'Heron Diadem';
+
+  @override
+  String get lookOffhandLullaby => 'River Lyre';
+
+  @override
+  String get lookBackLullaby => 'Mist Veil';
+
+  @override
+  String get lookKestrel => 'Kite Marshal';
+
+  @override
+  String get lookWeaponKestrel => 'Falcon Standard';
+
+  @override
+  String get lookOutfitKestrel => 'Harvest Jacket';
+
+  @override
+  String get lookHatKestrel => 'Wind Rider Cap';
+
+  @override
+  String get lookOffhandKestrel => 'Brass Reel';
+
+  @override
+  String get lookBackKestrel => 'Scarlet Pinions';
+
+  @override
+  String get lookLotus => 'Pond Player';
+
+  @override
+  String get lookKidToyLotus => 'Lily Banjo';
+
+  @override
+  String get lookKidOutfitLotus => 'Lotus Smock';
+
+  @override
+  String get lookKidHatLotus => 'Frog Cap';
+
+  @override
+  String get lookKidPocketLotus => 'Rubber Duckling';
+
+  @override
+  String get lookKidBackLotus => 'Cattail Pack';
+
+  @override
+  String get lookWhirl => 'Cloud Scout';
+
+  @override
+  String get lookKidToyWhirl => 'Whirligig';
+
+  @override
+  String get lookKidOutfitWhirl => 'Aviator Suit';
+
+  @override
+  String get lookKidHatWhirl => 'Goggle Beanie';
+
+  @override
+  String get lookKidPocketWhirl => 'Toy Biplane';
+
+  @override
+  String get lookKidBackWhirl => 'Cloud Wings';
 }

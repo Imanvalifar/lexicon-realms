@@ -43,9 +43,9 @@ void main() {
         expect(File(banks.single).existsSync(), isTrue, reason: banks.single);
       }
     }
-    expect(routes, hasLength(26));
-    expect(paths, hasLength(156));
-    expect(clearings, hasLength(52));
+    expect(routes, hasLength(28));
+    expect(paths, hasLength(168));
+    expect(clearings, hasLength(56));
     for (final path in paths) {
       expect(path, endsWith('.avif'));
       expect(
@@ -66,7 +66,7 @@ void main() {
         }
       }
     }
-    expect(paths, hasLength(162));
+    expect(paths, hasLength(174));
     var totalBytes = 0;
     for (final path in paths) {
       final file = File(path);

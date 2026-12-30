@@ -553,3 +553,46 @@ KID.extend(
         ),
     ]
 )
+
+ADULT.extend(
+    [
+        Design(
+            "lullaby",
+            "moonfen_crossing",
+            3,
+            "303b87 138a92 76fbd0",
+            "Moon Ferrykeeper|Crescent Oar|Ripple Robes|Heron Diadem|River Lyre|Mist Veil",
+            "قایقران ماه|پاروی هلالی|ردای موج|تاج حواصیل|چنگ رودخانه|تور مه",
+        ),
+        Design(
+            "kestrel",
+            "kitewind_bluffs",
+            3,
+            "be3033 1f5683 ffbc39",
+            "Kite Marshal|Falcon Standard|Harvest Jacket|Wind Rider Cap|Brass Reel|Scarlet Pinions",
+            "سالار بادبادک‌ها|درفش شاهین|کت برداشت|کلاه بادسوار|قرقرهٔ برنجی|بال‌های سرخ",
+            True,
+        ),
+    ]
+)
+KID.extend(
+    [
+        Design(
+            "lotus",
+            "moonfen_crossing",
+            2,
+            "2eaf81 ef76aa ffdc46",
+            "Pond Player|Lily Banjo|Lotus Smock|Frog Cap|Rubber Duckling|Cattail Pack",
+            "نوازندهٔ برکه|بانجوی نیلوفر|پیراهن نیلوفر|کلاه قورباغه|جوجه‌اردک پلاستیکی|کولهٔ نی‌زار",
+        ),
+        Design(
+            "whirl",
+            "kitewind_bluffs",
+            2,
+            "6b66bd e74452 64dbf2",
+            "Cloud Scout|Whirligig|Aviator Suit|Goggle Beanie|Toy Biplane|Cloud Wings",
+            "پیشاهنگ ابرها|فرفره|لباس خلبانی|کلاه عینک‌دار|هواپیمای اسباب‌بازی|بال‌های ابری",
+            True,
+        ),
+    ]
+)

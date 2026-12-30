@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Toy Biplane</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08584"/><stop offset="0.5" stop-color="#e74452"/><stop offset="1" stop-color="#963447"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf3f3"/><stop offset="0.5" stop-color="#64dbf2"/><stop offset="1" stop-color="#46849e"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d559d"/><stop offset="1" stop-color="#35325e"/></linearGradient></defs>
+<rect x="107" y="244" width="16" height="45" rx="8" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="90" cy="274" rx="28" ry="15" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<rect x="57" y="253" width="6" height="41" rx="2" fill="url(#wood)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(152 0) scale(-1 1)">
+<rect x="57" y="253" width="6" height="41" rx="2" fill="url(#wood)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M27 272 Q46 248 78 258 L130 272 L126 287 L52 296 Q23 290 27 272Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="36" y="239" width="79" height="14" rx="7" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<rect x="40" y="290" width="66" height="14" rx="7" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="58" cy="307" rx="11" ry="11" fill="url(#lining)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="58" cy="307" rx="5" ry="5" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<path d="M80 263 L82.82 271.12 L91.41 271.29 L84.57 276.48 L87.05 284.71 L80 279.8 L72.95 284.71 L75.43 276.48 L68.59 271.29 L77.18 271.12Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="34" cy="275" rx="14" ry="14" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="34" cy="275" rx="6" ry="6" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="34" cy="275" rx="4.14" ry="4.14" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="32.92" cy="273.5" rx="1.56" ry="0.9" fill="#fffff3"/>
+</svg>

@@ -28,6 +28,8 @@ enum MapArtStyle {
   pageant,
   strata,
   tea,
+  fen,
+  breeze,
 }
 
 /// Complete hand-tuned colour story for one category treasure map.
@@ -532,6 +534,59 @@ abstract final class TreasureMapThemes {
     deskBottom: Color(0xFF0C2836),
   );
 
+  static const _fen = TreasureMapTheme(
+    style: MapArtStyle.fen,
+    portraitTrail: (
+      adult: [0.51, 0.68, 0.44, 0.61, 0.345, 0.399, 0.462, 0.422, 0.653, 0.5],
+      kid: [
+        0.591,
+        0.51,
+        0.385,
+        0.476,
+        0.328,
+        0.357,
+        0.319,
+        0.415,
+        0.367,
+        0.451,
+      ],
+    ),
+    paperTop: Color(0xFFEBF8E1),
+    paperBottom: Color(0xFFA1DBC4),
+    ink: Color(0xFF123B43),
+    inkSoft: Color(0xFF166066),
+    sea: Color(0xFF148D95),
+    seaDeep: Color(0xFF072D42),
+    land: Color(0xFF18765D),
+    landLight: Color(0xFF69C58D),
+    sand: Color(0xFFF9CD91),
+    accent: Color(0xFFFFB449),
+    accentDark: Color(0xFFB74D34),
+    deskTop: Color(0xFF1E5254),
+    deskBottom: Color(0xFF0A1F35),
+  );
+
+  static const _breeze = TreasureMapTheme(
+    style: MapArtStyle.breeze,
+    portraitTrail: (
+      adult: [0.48, 0.68, 0.51, 0.314, 0.407, 0.298, 0.477, 0.373, 0.32, 0.276],
+      kid: [0.69, 0.596, 0.533, 0.398, 0.298, 0.48, 0.35, 0.57, 0.699, 0.62],
+    ),
+    paperTop: Color(0xFFFFF5CE),
+    paperBottom: Color(0xFFF6BF7F),
+    ink: Color(0xFF512C30),
+    inkSoft: Color(0xFF864733),
+    sea: Color(0xFF48BDCC),
+    seaDeep: Color(0xFF225A87),
+    land: Color(0xFFDF9A43),
+    landLight: Color(0xFFF7CB62),
+    sand: Color(0xFFFFF5AE),
+    accent: Color(0xFFF9514D),
+    accentDark: Color(0xFF9B283C),
+    deskTop: Color(0xFF804041),
+    deskBottom: Color(0xFF462139),
+  );
+
   static const Map<String, TreasureMapTheme> byKey = {
     'jungle': _jungle,
     'feast': _feast,
@@ -559,6 +614,8 @@ abstract final class TreasureMapThemes {
     'pageant': _pageant,
     'strata': _strata,
     'tea': _tea,
+    'fen': _fen,
+    'breeze': _breeze,
   };
 
   static TreasureMapTheme resolve(String key) => byKey[key] ?? _jungle;

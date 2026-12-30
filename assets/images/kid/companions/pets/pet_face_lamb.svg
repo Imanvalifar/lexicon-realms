@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Tufty</title>
+<defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedca"/><stop offset="0.5" stop-color="#f8be86"/><stop offset="1" stop-color="#cb7964"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcf5e3"/><stop offset="0.5" stop-color="#fbf0dc"/><stop offset="1" stop-color="#8f8286"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c3aa"/><stop offset="0.5" stop-color="#f4a68f"/><stop offset="1" stop-color="#9e6b69"/></linearGradient></defs>
+<path d="M85 77 C37 45 0 125 39 143 Q73 164 94 119Z" fill="url(#skin)" stroke="#5d3850" stroke-width="4"/>
+<path d="M70 93 Q24 94 33 130 Q58 146 70 93Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M85 77 C37 45 0 125 39 143 Q73 164 94 119Z" fill="url(#skin)" stroke="#5d3850" stroke-width="4"/>
+<path d="M70 93 Q24 94 33 130 Q58 146 70 93Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<path d="M91 61 Q105 19 142 33 Q168 1 210 29 Q252 18 265 61 Q303 51 299 100 C331 139 308 167 290 176 Q288 218 235 213 Q211 243 176 221 Q129 242 107 209 Q68 213 68 175 Q21 146 62 108 Q47 66 91 61Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="180" cy="143" rx="92" ry="74" fill="url(#skin)" stroke="#5d3850" stroke-width="3.6"/>
+<path d="M80 110 Q75 52 131 61 Q176 21 221 57 Q280 56 279 107 Q259 119 240 105 Q216 119 194 104 Q171 125 147 105 Q130 116 119 105 Q93 123 80 110Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.3"/>
+<path d="M166 159 Q180 152 194 159 Q180 186 166 159Z" fill="#5d3850"/>
+<path d="M180 169 V176 M163 177 Q173 185 180 176 Q189 185 197 176" fill="none" stroke="#5d3850" stroke-width="3.2"/>
+<ellipse cx="105" cy="159" rx="11" ry="5" fill="#fa796d" opacity="0.75"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="105" cy="159" rx="11" ry="5" fill="#fa796d" opacity="0.75"/>
+</g>
+</svg>

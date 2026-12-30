@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Cattail Pack</title>
+<defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc8a4"/><stop offset="0.5" stop-color="#2eaf81"/><stop offset="1" stop-color="#2f635b"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a5bb"/><stop offset="0.5" stop-color="#ef76aa"/><stop offset="1" stop-color="#9b5078"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff4bc"/><stop offset="0.5" stop-color="#ffdc46"/><stop offset="1" stop-color="#988443"/></linearGradient></defs>
+<rect x="60" y="218" width="235" height="119" rx="26" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M93 301 L49 173 M79 269 L38 225" fill="none" stroke="#266755" stroke-width="8"/>
+<g transform="translate(48 166) rotate(-18)">
+<rect x="-11" y="-32" width="22" height="64" rx="11" fill="url(#wood)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-4 -24 V-9" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(37 209) rotate(-27)">
+<rect x="-11" y="-26" width="22" height="52" rx="11" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<path d="M86 316 Q36 316 18 247 Q52 274 53 289 L52 253 Q91 268 108 319Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<g transform="translate(65 322) scale(1.21 1.21)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="scale(-1 1)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+</g>
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+<ellipse cx="0" cy="7" rx="8" ry="8" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M93 301 L49 173 M79 269 L38 225" fill="none" stroke="#266755" stroke-width="8"/>
+<g transform="translate(48 166) rotate(-18)">
+<rect x="-11" y="-32" width="22" height="64" rx="11" fill="url(#wood)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-4 -24 V-9" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<g transform="translate(37 209) rotate(-27)">
+<rect x="-11" y="-26" width="22" height="52" rx="11" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<path d="M86 316 Q36 316 18 247 Q52 274 53 289 L52 253 Q91 268 108 319Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<g transform="translate(65 322) scale(1.21 1.21)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="scale(-1 1)">
+<g transform="rotate(-67)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<g transform="rotate(-36)">
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+</g>
+<path d="M0 9 Q-20 2 0 -29 Q20 2 0 9Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M0 1 V-16" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+<ellipse cx="0" cy="7" rx="8" ry="8" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+</g>
+</svg>

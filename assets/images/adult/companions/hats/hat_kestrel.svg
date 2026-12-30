@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Wind Rider Cap</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2706f"/><stop offset="0.5" stop-color="#be3033"/><stop offset="1" stop-color="#732836"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffeab7"/><stop offset="0.5" stop-color="#ffbc39"/><stop offset="1" stop-color="#98733c"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2c34"/><stop offset="1" stop-color="#49253d"/></linearGradient></defs>
+<path d="M85 75 L118 28 Q148 13 257 54 L268 88 L151 91Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(129 77) rotate(-14) scale(0.67 0.67)">
+<path d="M0 0 L-19 -8 L-36 -42 L-22 -38 L-47 -67 L-50 -114 Q-18 -95 0 -56Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-45 -104 L-7 -47 L-34 -57 L-10 -32 L-4 -12 L-42 -70Z" fill="url(#gold)" stroke="#302039" stroke-width="2.6"/>
+<path d="M-34 -79 L-13 -43" fill="none" stroke="#fff5d9" stroke-width="2.5"/>
+</g>
+<path d="M95 77 Q181 50 265 77 L258 98 Q181 80 102 98Z" fill="url(#lining)" stroke="#302039" stroke-width="4.3"/>
+<path d="M104 79 Q178 59 256 79" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+<path d="M180 48 L185.88 57.81 L196.97 55.03 L194.19 66.12 L204 72 L194.19 77.88 L196.97 88.97 L185.88 86.19 L180 96 L174.12 86.19 L163.03 88.97 L165.81 77.88 L156 72 L165.81 66.12 L163.03 55.03 L174.12 57.81Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="180" cy="72" rx="12" ry="12" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="180" cy="72" rx="8.28" ry="8.28" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="177.84" cy="69" rx="3.12" ry="1.8" fill="#fffff3"/>
+<path d="M183 90 Q241 71 275 92 Q240 102 183 90Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</svg>

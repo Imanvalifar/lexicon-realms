@@ -63,7 +63,11 @@ void main() {
         (240, 'amber_basin', 25),
         (249, 'amber_basin', 25),
         (250, 'jade_highlands', 26),
-        (260, 'jade_highlands', 26),
+        (259, 'jade_highlands', 26),
+        (260, 'moonfen_crossing', 27),
+        (269, 'moonfen_crossing', 27),
+        (270, 'kitewind_bluffs', 28),
+        (280, 'kitewind_bluffs', 28),
       ]) {
         final player = PlayerProfile.initial().copyWith(
           stageRecords: {
@@ -83,6 +87,8 @@ void main() {
           expect(access.canUse('lantern_opera'), completed >= 230);
           expect(access.canUse('amber_basin'), completed >= 240);
           expect(access.canUse('jade_highlands'), completed >= 250);
+          expect(access.canUse('moonfen_crossing'), completed >= 260);
+          expect(access.canUse('kitewind_bluffs'), completed >= 270);
         }
         final route = policy.stagesForMap(active, bundle.stages);
         expect(
@@ -162,7 +168,7 @@ void main() {
           }
         }
       }
-      expect(seen, hasLength(52));
+      expect(seen, hasLength(56));
       expect(RealmArt.resolve('future_isle_5', fallback: 'forge'), 'forge');
       expect(
         RealmArt.resolve(null, children: true, fallback: 'forge'),
@@ -176,7 +182,7 @@ void main() {
   );
 
   test(
-    'All eight expedition bosses keep player scaling and load their gear',
+    'All ten expedition bosses keep player scaling and load their gear',
     () {
       final heads = <String>{};
       final friends = <String>{};
@@ -207,7 +213,7 @@ void main() {
           expect(File(path).existsSync(), isTrue, reason: path);
         }
       }
-      expect(heads, hasLength(8));
+      expect(heads, hasLength(10));
     },
   );
 
@@ -215,7 +221,7 @@ void main() {
     final animals = CompanionCatalog.companionsFor(WorldMode.children);
     final items = CompanionCatalog.itemsFor(WorldMode.children);
     expect(animals, hasLength(8));
-    expect(items.map((item) => item.id).toSet(), hasLength(165));
+    expect(items.map((item) => item.id).toSet(), hasLength(175));
     expect(items.map((item) => item.slot).toSet(), hasLength(5));
     final sets = <String>{};
     void checkPaths(Iterable<String> paths) {
@@ -262,7 +268,7 @@ void main() {
 
   test('Every recruit can wear each shop item in its designated slot', () {
     final items = CompanionCatalog.itemsFor(WorldMode.adult);
-    expect(items.map((item) => item.id).toSet(), hasLength(197));
+    expect(items.map((item) => item.id).toSet(), hasLength(207));
     for (final hero in CompanionCatalog.companionsFor(WorldMode.adult)) {
       for (final item in items) {
         final layers = HeroVisualCatalog.resolveLayers(hero.id, {
