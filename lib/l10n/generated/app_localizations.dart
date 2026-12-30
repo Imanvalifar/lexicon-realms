@@ -4163,6 +4163,156 @@ abstract class AppLocalizations {
   /// **'Trace a trail to the right chest. Pick up jewels on the way.'**
   String get modeTreasureQuestInstruction;
 
+  /// No description provided for @storeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning is free. Purchases are optional.'**
+  String get storeFree;
+
+  /// No description provided for @storeDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are unavailable in this version. You can still use a gift code.'**
+  String get storeDisabled;
+
+  /// No description provided for @storeSibDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'SibApp purchases aren’t available yet. Gift codes still work.'**
+  String get storeSibDisabled;
+
+  /// No description provided for @storeSibMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Open or install SibApp to buy. You can still restore purchases.'**
+  String get storeSibMissing;
+
+  /// No description provided for @storeSibNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SibApp handles payment. Manage renewals and cancellations in SibApp. Overlapping plans don’t add extra time.'**
+  String get storeSibNote;
+
+  /// No description provided for @storeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items are available right now.'**
+  String get storeEmpty;
+
+  /// No description provided for @storePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment verification is pending. Check again before buying another item.'**
+  String get storePending;
+
+  /// No description provided for @storeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get storeCheck;
+
+  /// No description provided for @storeDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get storeDismiss;
+
+  /// No description provided for @storeDismissNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing this message won’t cancel a payment. You can restore later.'**
+  String get storeDismissNote;
+
+  /// No description provided for @storeChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase history checked.'**
+  String get storeChecked;
+
+  /// No description provided for @storeCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout closed.'**
+  String get storeCanceled;
+
+  /// No description provided for @storeConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with SibApp'**
+  String get storeConsent;
+
+  /// No description provided for @storeConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy or restore, the billing service needs to verify your phone number and check your SibApp purchases for this app. You can keep learning without sharing a number.'**
+  String get storeConsentBody;
+
+  /// No description provided for @storeConsentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get storeConsentContinue;
+
+  /// No description provided for @storeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get storeCancel;
+
+  /// No description provided for @storeLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Premium'**
+  String get storeLifetime;
+
+  /// No description provided for @storeTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for {months} months'**
+  String storeTerm(Object months);
+
+  /// No description provided for @storeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for one month'**
+  String get storeMonth;
+
+  /// No description provided for @storeCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} coins'**
+  String storeCoins(Object count);
+
+  /// No description provided for @storeGems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} gems'**
+  String storeGems(Object count);
+
+  /// No description provided for @storeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Access until {date}'**
+  String storeUntil(Object date);
+
+  /// No description provided for @storeNonRenewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal off'**
+  String get storeNonRenewing;
+
+  /// No description provided for @storeCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Last verified access is shown while offline. Reconnect within 24 hours to refresh it.'**
+  String get storeCache;
+
+  /// No description provided for @storeVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t check purchases. Check your connection and try again.'**
+  String get storeVerifyFailed;
+
   /// No description provided for @storeTitle.
   ///
   /// In en, this message translates to:

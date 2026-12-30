@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:lexicon_realms/core/error/failures.dart';
 import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
@@ -42,6 +44,7 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
   bool consumeFails;
   bool echoPayload = true;
   BillingFailure? purchaseFailure;
+  BillingFailure? restoreFailure;
 
   final List<String> callLog = [];
   final List<BillingPurchase> consumedTokens = [];
@@ -69,7 +72,9 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
 
   @override
   Future<Result<List<BillingPurchase>>> getPurchases() async =>
-      Success(ownedPurchases);
+      restoreFailure == null
+      ? Success(ownedPurchases)
+      : ErrorResult(restoreFailure!);
 
   @override
   Future<Result<BillingPurchase>> purchase({
@@ -81,7 +86,9 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
     if (failure != null) return ErrorResult(failure);
     final result = nextPurchase;
     if (result == null) {
-      return const ErrorResult(BillingPlatformFailure('No purchase configured'));
+      return const ErrorResult(
+        BillingPlatformFailure('No purchase configured'),
+      );
     }
     return Success(
       BillingPurchase(
@@ -92,7 +99,12 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
         packageName: result.packageName,
         purchaseTime: result.purchaseTime,
         purchaseState: result.purchaseState,
-        originalJson: result.originalJson,
+        originalJson: echoPayload
+            ? jsonEncode({
+                ...jsonDecode(result.originalJson) as Map<String, dynamic>,
+                'developerPayload': payload,
+              })
+            : result.originalJson,
         dataSignature: result.dataSignature,
       ),
     );
@@ -118,20 +130,19 @@ final class FakeBillingPlatform implements BillingPlatformDataSource {
   Future<Result<bool>> verifySignature({
     required String signedData,
     required String signature,
-  }) async =>
-      Success(signatureValid);
+  }) async => Success(signatureValid);
 
   static BillingPurchase _emptyPurchase(String token) => BillingPurchase(
-        orderId: 'order',
-        productId: 'unknown',
-        purchaseToken: token,
-        payload: '',
-        packageName: 'com.lexiconrealms.lexicon_realms',
-        purchaseTime: 0,
-        purchaseState: BillingPurchaseState.purchased,
-        originalJson: '{}',
-        dataSignature: 'sig',
-      );
+    orderId: 'order',
+    productId: 'unknown',
+    purchaseToken: token,
+    payload: '',
+    packageName: 'com.lexiconrealms.lexicon_realms',
+    purchaseTime: 0,
+    purchaseState: BillingPurchaseState.purchased,
+    originalJson: '{}',
+    dataSignature: 'sig',
+  );
 }
 
 BillingPurchase makePurchase({

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 
@@ -124,12 +126,14 @@ final class DailyWordStudied extends ProgressionEvent {
   List<Object?> get props => [wordId, dateKey];
 }
 
-final class ProgressionCurrencyGranted extends ProgressionEvent {
-  const ProgressionCurrencyGranted({required this.coins, required this.gems});
+final class PurchaseCreditRequested extends ProgressionEvent {
+  PurchaseCreditRequested(this.transaction, this.coins, this.gems);
 
+  final String transaction;
   final int coins;
   final int gems;
+  final completion = Completer<bool>();
 
   @override
-  List<Object?> get props => [coins, gems];
+  List<Object?> get props => [transaction, coins, gems];
 }

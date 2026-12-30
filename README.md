@@ -255,14 +255,7 @@ dart run tool/verify_openjam_live.dart  # live-check /v1/meta, /v1/bulk/manifest
 
 ## In-App Billing
 
-Provider-agnostic billing built on Clean Architecture. The app depends only on domain contracts, so switching payment providers later requires replacing an adapter rather than rewriting UI or gameplay.
-
-| Layer | Component | Responsibility |
-| --- | --- | --- |
-| Domain | `BillingRepository`, `PurchaseVerifier`, `RedeemCodeCodec`, `BillingCatalog` | Provider-neutral contracts, SKU catalog, entitlements |
-| Data | `CafeBazaarMethodChannelDataSource`, `PlatformPurchaseVerifier`, `HmacRedeemCodeCodec`, `EntitlementStore` | Platform bridge, `SHA1withRSA` verification, HMAC gift codes, idempotent persistence |
-| Native | `CafeBazaarBillingPlugin` (Kotlin) | Thin `MethodChannel` wrapper over official `Poolakey 2.3.0` (CafeBazaar IAB v3) |
-| Presentation | `BillingCubit`, `StorePage`, `RedeemCodeDialog` | Store UI, restore, gift-code activation |
+The app stays free. Android uses CafeBazaar by default. The optional SibApp iOS integration remains disabled until its authenticated service, merchant configuration and private tests are complete. Other distributions keep offline play, existing local access and gift codes. See [SibApp activation and billing architecture](docs/sibapp-billing.md) for the provider selection, server contract, subscription rules, recovery limits and tests.
 
 ### CafeBazaar panel setup
 
@@ -288,11 +281,8 @@ Codes are single-use per device (tracked by code ID in `EntitlementStore`) and s
 
 ### Security and migration notes
 
-- `EntitlementStore` records an installation ID, processed purchase tokens, used code IDs, and pending consumables. Consumables are persisted before consumption so a crash between Bazaar consumption and local reward granting is recovered on the next launch without double-granting. Writes roll back in memory if persistence fails, and malformed fields are ignored individually.
-- Recovery distinguishes "already consumed" from "still owned" by re-querying Bazaar ownership when a consume call fails, so a crash in the consume/commit window never strands a reward.
-- If Bazaar disconnects during a purchase or restore, `BillingCubit` reconnects once and keeps the error notice visible; the store page disables Buy/Restore until billing is ready while gift-code activation stays available offline.
-- On-device RSA checks are the practical limit of an offline-first app. CafeBazaar's security guidance recommends moving verification to a server using `https://pardakht.cafebazaar.ir/devapi/v2/api/validate/<package>/inapp/<product_id>/purchases/<purchase_token>/` (OAuth 2.0). To migrate, replace `PurchaseVerifier` with an HTTP implementation; no domain or UI code changes are required.
-- To add Myket or Google Play, implement `BillingPlatformDataSource` and `PurchaseVerifier` for that store and switch the DI registrations in `service_locator.dart`.
+- The mobile wallet commits the profile and a provider-scoped receipt fingerprint together in SQLite before consumption. Pending Bazaar receipts are reverified on restore. Existing processed IDs and gifts survive migration.
+- Bazaar signatures are checked on device. SibApp requires server-side ownership and state checks. The store disables checkout when unavailable or unpriced and keeps gift redemption independent.
 
 ## Cloud Account & Sync (optional, Arianet BaaS)
 

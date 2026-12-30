@@ -18,7 +18,8 @@ void main() {
     EntitlementStore store,
     BillingRepositoryImpl repository,
     InMemoryStorage storage,
-  }) build({
+  })
+  build({
     bool available = true,
     bool signatureValid = true,
     bool consumeFails = false,
@@ -39,6 +40,7 @@ void main() {
       ),
       redeemCodec: HmacRedeemCodeCodec(BillingConfig.redeemCodeKey),
       store: store,
+      credit: (id, coins, gems) async => true,
       isSupportedPlatform: true,
     );
     return (
@@ -57,53 +59,72 @@ void main() {
     expect(env.platform.callLog, isEmpty);
   });
 
-  test('non-consumable purchase grants entitlement once and is idempotent',
-      () async {
-    final env = build();
-    await env.repository.initialize();
-    final rewards = <BillingReward>[];
-    env.repository.rewards.listen(rewards.add);
+  test(
+    'non-consumable purchase grants entitlement once and is idempotent',
+    () async {
+      final env = build();
+      await env.repository.initialize();
+      final rewards = <BillingReward>[];
+      env.repository.rewards.listen(rewards.add);
 
-    final purchase = makePurchase();
-    env.platform.nextPurchase = purchase;
-    final product = BillingCatalog.products.first;
+      final purchase = makePurchase();
+      env.platform.nextPurchase = purchase;
+      final product = BillingCatalog.products.first;
 
-    final first = await env.repository.purchase(product, payload: purchase.payload);
-    expect(first.isSuccess, isTrue);
-    expect(env.repository.hasEntitlement(BillingCatalog.premiumEntitlement), isTrue);
-    expect(env.platform.callLog.contains('consume:token-1'), isFalse);
-    expect(rewards.length, 1);
-    expect(rewards.first.entitlementId, BillingCatalog.premiumEntitlement);
+      final first = await env.repository.purchase(
+        product,
+        payload: purchase.payload,
+      );
+      expect(first.isSuccess, isTrue);
+      expect(
+        env.repository.hasEntitlement(BillingCatalog.premiumEntitlement),
+        isTrue,
+      );
+      expect(env.platform.callLog.contains('consume:token-1'), isFalse);
+      expect(rewards.length, 1);
+      expect(rewards.first.entitlementId, BillingCatalog.premiumEntitlement);
 
-    final second = await env.repository.purchase(product, payload: purchase.payload);
-    expect(second.isSuccess, isTrue);
-    expect(rewards.length, 1);
-    await Future<void>.delayed(Duration.zero);
-    await env.repository.dispose();
-  });
+      final second = await env.repository.purchase(
+        product,
+        payload: purchase.payload,
+      );
+      expect(second.isSuccess, isTrue);
+      expect(rewards.length, 1);
+      await Future<void>.delayed(Duration.zero);
+      await env.repository.dispose();
+    },
+  );
 
-  test('consumable purchase consumes before rewarding and protects replay',
-      () async {
-    final env = build();
-    await env.repository.initialize();
-    final events = <String>[];
-    env.repository.rewards.listen((_) => events.add('reward'));
-    env.platform.onConsume = (_) => events.add('consume');
+  test(
+    'consumable purchase consumes before notifying and protects replay',
+    () async {
+      final env = build();
+      await env.repository.initialize();
+      final events = <String>[];
+      env.repository.rewards.listen((_) => events.add('reward'));
+      env.platform.onConsume = (_) => events.add('consume');
 
-    final product = BillingCatalog.productForSku('gem_pack_50')!;
-    final purchase = makePurchase(productId: product.id, token: 'gem-token');
-    env.platform.nextPurchase = purchase;
+      final product = BillingCatalog.productForSku('gem_pack_50')!;
+      final purchase = makePurchase(productId: product.id, token: 'gem-token');
+      env.platform.nextPurchase = purchase;
 
-    final result = await env.repository.purchase(product, payload: purchase.payload);
-    expect(result.isSuccess, isTrue);
-    await Future<void>.delayed(Duration.zero);
-    expect(events, ['consume', 'reward']);
+      final result = await env.repository.purchase(
+        product,
+        payload: purchase.payload,
+      );
+      expect(result.isSuccess, isTrue);
+      await Future<void>.delayed(Duration.zero);
+      expect(events, ['consume', 'reward']);
 
-    final repeated = await env.repository.purchase(product, payload: purchase.payload);
-    expect(repeated.isSuccess, isTrue);
-    expect(events, ['consume', 'reward']);
-    await env.repository.dispose();
-  });
+      final repeated = await env.repository.purchase(
+        product,
+        payload: purchase.payload,
+      );
+      expect(repeated.isSuccess, isTrue);
+      expect(events, ['consume', 'reward']);
+      await env.repository.dispose();
+    },
+  );
 
   test('rejects payload mismatch and invalid signature', () async {
     final env = build();
@@ -113,9 +134,15 @@ void main() {
     env.platform.nextPurchase = purchase;
     final product = BillingCatalog.products.first;
 
-    final mismatch = await env.repository.purchase(product, payload: 'different');
+    final mismatch = await env.repository.purchase(
+      product,
+      payload: 'different',
+    );
     expect(mismatch.failureOrNull, isA<BillingVerificationFailure>());
-    expect(env.repository.hasEntitlement(BillingCatalog.premiumEntitlement), isFalse);
+    expect(
+      env.repository.hasEntitlement(BillingCatalog.premiumEntitlement),
+      isFalse,
+    );
 
     final badSignatureEnv = build(signatureValid: false);
     await badSignatureEnv.repository.initialize();
@@ -138,7 +165,10 @@ void main() {
     env.platform.nextPurchase = purchase;
     env.platform.ownedPurchases = [purchase];
 
-    final failed = await env.repository.purchase(product, payload: purchase.payload);
+    final failed = await env.repository.purchase(
+      product,
+      payload: purchase.payload,
+    );
     expect(failed.failureOrNull, isA<BillingPlatformFailure>());
     expect(env.store.pendingConsumables().length, 1);
 
@@ -146,6 +176,7 @@ void main() {
     final rewards = <BillingReward>[];
     env.repository.rewards.listen(rewards.add);
     final restored = await env.repository.restorePurchases();
+    await Future<void>.delayed(Duration.zero);
     expect(restored.isSuccess, isTrue);
     expect(env.store.pendingConsumables(), isEmpty);
     expect(rewards.length, 1);
@@ -166,7 +197,10 @@ void main() {
 
     final first = await env.repository.redeemCode(code);
     expect(first.isSuccess, isTrue);
-    expect(env.repository.hasEntitlement(BillingCatalog.premiumEntitlement), isTrue);
+    expect(
+      env.repository.hasEntitlement(BillingCatalog.premiumEntitlement),
+      isTrue,
+    );
 
     final reused = await env.repository.redeemCode(code);
     expect(reused.failureOrNull, isA<BillingRedeemFailure>());
@@ -185,7 +219,10 @@ void main() {
     env.platform.nextPurchase = purchase;
     env.platform.ownedPurchases = [purchase];
 
-    final failed = await env.repository.purchase(product, payload: purchase.payload);
+    final failed = await env.repository.purchase(
+      product,
+      payload: purchase.payload,
+    );
     expect(failed.isSuccess, isFalse);
     expect(env.store.pendingConsumables().length, 1);
 
@@ -233,26 +270,28 @@ void main() {
     await env.repository.dispose();
   });
 
-  test('redeeming another code for an owned entitlement does not re-reward',
-      () async {
-    final env = build();
-    final codec = HmacRedeemCodeCodec(BillingConfig.redeemCodeKey);
-    String codeFor(String id) => codec.encode(
-          RedeemCodePayload(
-            codeId: id,
-            entitlementId: BillingCatalog.premiumEntitlement,
-            version: 1,
-          ),
-        );
-    final rewards = <BillingReward>[];
-    env.repository.rewards.listen(rewards.add);
+  test(
+    'redeeming another code for an owned entitlement does not re-reward',
+    () async {
+      final env = build();
+      final codec = HmacRedeemCodeCodec(BillingConfig.redeemCodeKey);
+      String codeFor(String id) => codec.encode(
+        RedeemCodePayload(
+          codeId: id,
+          entitlementId: BillingCatalog.premiumEntitlement,
+          version: 1,
+        ),
+      );
+      final rewards = <BillingReward>[];
+      env.repository.rewards.listen(rewards.add);
 
-    expect((await env.repository.redeemCode(codeFor('A'))).isSuccess, isTrue);
-    expect((await env.repository.redeemCode(codeFor('B'))).isSuccess, isTrue);
-    await Future<void>.delayed(Duration.zero);
+      expect((await env.repository.redeemCode(codeFor('A'))).isSuccess, isTrue);
+      expect((await env.repository.redeemCode(codeFor('B'))).isSuccess, isTrue);
+      await Future<void>.delayed(Duration.zero);
 
-    expect(rewards.length, 1);
-    expect(env.store.isCodeUsed('A'), isTrue);
-    expect(env.store.isCodeUsed('B'), isTrue);
-  });
+      expect(rewards.length, 1);
+      expect(env.store.isCodeUsed('A'), isTrue);
+      expect(env.store.isCodeUsed('B'), isTrue);
+    },
+  );
 }

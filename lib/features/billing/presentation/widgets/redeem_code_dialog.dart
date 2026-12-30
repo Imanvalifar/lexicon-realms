@@ -76,21 +76,24 @@ class _RedeemCodeDialogState extends State<RedeemCodeDialog> {
         );
       },
       child: AlertDialog(
+        scrollable: true,
         backgroundColor: palette.bgSurface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
         title: Row(
           children: [
             Icon(Icons.card_giftcard_rounded, color: palette.gold),
             const SizedBox(width: 10),
-            Text(
-              l10n.storeRedeemCode,
-              style: const TextStyle(
-                fontFamily: 'Fredoka',
-                fontWeight: FontWeight.w700,
+            Expanded(
+              child: Text(
+                l10n.storeRedeemCode,
+                style: const TextStyle(
+                  fontFamily: 'Fredoka',
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-            const Spacer(),
             IconButton(
+              tooltip: l10n.done,
               onPressed: () => Navigator.of(context).pop(),
               icon: Icon(Icons.close_rounded, color: palette.textSecondary),
             ),
@@ -177,6 +180,8 @@ String noticeText(BuildContext context, BillingState state) {
     BillingNotice.redeemInvalid => l10n.storeRedeemInvalid,
     BillingNotice.redeemExpired => l10n.storeRedeemExpired,
     BillingNotice.redeemUsed => l10n.storeRedeemUsed,
-    BillingNotice.error => state.errorDetail ?? l10n.storeFailure,
+    BillingNotice.error => l10n.storeFailure,
+    BillingNotice.canceled => l10n.storeCanceled,
+    BillingNotice.checked => l10n.storeChecked,
   };
 }

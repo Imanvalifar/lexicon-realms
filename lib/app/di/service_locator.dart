@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:get_it/get_it.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
@@ -9,11 +10,17 @@ import 'package:lexicon_realms/core/services/tts/voice_provider.dart';
 import 'package:lexicon_realms/core/services/tts/voice_router.dart';
 import 'package:lexicon_realms/core/services/tts/voice_storage.dart';
 import 'package:lexicon_realms/features/billing/data/config/billing_config.dart';
+import 'package:lexicon_realms/features/billing/data/config/store_distribution.dart';
+import 'package:lexicon_realms/features/billing/data/datasources/billing_backend.dart';
 import 'package:lexicon_realms/features/billing/data/datasources/billing_platform_datasource.dart';
+import 'package:lexicon_realms/features/billing/data/datasources/sibapp_launcher.dart';
 import 'package:lexicon_realms/features/billing/data/repositories/billing_repository_impl.dart';
+import 'package:lexicon_realms/features/billing/data/repositories/local_billing_repository.dart';
+import 'package:lexicon_realms/features/billing/data/repositories/sibapp_repository.dart';
 import 'package:lexicon_realms/features/billing/data/services/entitlement_store.dart';
 import 'package:lexicon_realms/features/billing/data/services/hmac_redeem_code_codec.dart';
 import 'package:lexicon_realms/features/billing/data/services/platform_purchase_verifier.dart';
+import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
 import 'package:lexicon_realms/features/billing/domain/repositories/billing_repository.dart';
 import 'package:lexicon_realms/features/billing/domain/services/purchase_verifier.dart';
 import 'package:lexicon_realms/features/billing/domain/services/redeem_code_codec.dart';
@@ -56,6 +63,7 @@ import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubi
 import 'package:lexicon_realms/features/library/presentation/cubit/reader_preferences_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/media_session.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/progression_repository_impl.dart';
+import 'package:lexicon_realms/features/progression/data/repositories/wallet_storage.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
@@ -114,7 +122,19 @@ Future<void> initServiceLocator({
   final speech = installSpeech != null
       ? installSpeech(database.database)
       : await platformSpeech(database.database);
-  _registerCore(preferences, speech);
+  final legacy = SharedPreferencesStorageService(preferences);
+  final mobile =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  final storage = mobile
+      ? await WalletStorage.open(
+          legacy,
+          database.database,
+          EntitlementStore.storageKey,
+        )
+      : legacy;
+  _registerCore(storage, speech);
   _registerVocabulary(database);
   _registerCurriculum();
   _registerSrs();
@@ -147,16 +167,14 @@ Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {
   return loadStoryLemmaResolver;
 }
 
-void _registerCore(SharedPreferences sharedPreferences, OfflineSpeech? speech) {
+void _registerCore(StorageService storage, OfflineSpeech? speech) {
   if (speech != null) {
     sl.registerSingleton<VoiceStorage>(
       speech.storage,
       dispose: (s) => s.dispose(),
     );
   }
-  sl.registerSingleton<StorageService>(
-    SharedPreferencesStorageService(sharedPreferences),
-  );
+  sl.registerSingleton<StorageService>(storage);
   sl.registerLazySingleton<AudioService>(
     () => AudioplayersAudioService(),
     dispose: (audio) => audio.dispose(),
@@ -255,9 +273,14 @@ void _registerProgression() {
     () => const ProgressionDomainService(),
   );
   sl.registerLazySingleton<StageUnlockPolicy>(() => const StageUnlockPolicy());
-  sl.registerFactory<ProgressionBloc>(
-    () => ProgressionBloc(repository: sl(), domainService: sl()),
-  );
+  sl.registerLazySingleton<ProgressionBloc>(() {
+    final storage = sl<StorageService>();
+    return ProgressionBloc(
+      repository: sl(),
+      domainService: sl(),
+      commitCredit: storage is WalletStorage ? storage.commitCredit : null,
+    );
+  });
 }
 
 void _registerSettings() {
@@ -324,29 +347,65 @@ void _registerStoryReader(
 }
 
 void _registerBilling() {
-  sl.registerLazySingleton<BillingPlatformDataSource>(
-    () => CafeBazaarMethodChannelDataSource(),
-  );
-  sl.registerLazySingleton<PurchaseVerifier>(
-    () => PlatformPurchaseVerifier(
-      platform: sl(),
-      expectedPackageName: BillingConfig.packageName,
-    ),
+  final provider = providerFor(
+    defaultTargetPlatform,
+    web: kIsWeb,
+    distribution: const String.fromEnvironment('BILLING_DISTRIBUTION'),
   );
   sl.registerLazySingleton<RedeemCodeCodec>(
     () => HmacRedeemCodeCodec(BillingConfig.redeemCodeKey),
   );
   sl.registerLazySingleton<EntitlementStore>(() => EntitlementStore(sl()));
-  sl.registerLazySingleton<BillingRepository>(
-    () => BillingRepositoryImpl(
-      platform: sl(),
-      verifier: sl(),
-      redeemCodec: sl(),
+  if (provider == StoreProvider.cafeBazaar) {
+    sl.registerLazySingleton<BillingPlatformDataSource>(
+      () => CafeBazaarMethodChannelDataSource(),
+    );
+    sl.registerLazySingleton<PurchaseVerifier>(
+      () => PlatformPurchaseVerifier(
+        platform: sl(),
+        expectedPackageName: BillingConfig.packageName,
+      ),
+    );
+  } else if (provider == StoreProvider.sibApp &&
+      sl.isRegistered<BillingBackend>()) {
+    sl.registerLazySingleton<SibAppLauncher>(
+      () => SibAppLauncher(),
+      dispose: (l) => l.dispose(),
+    );
+  }
+  sl.registerLazySingleton<BillingRepository>(() {
+    if (provider == StoreProvider.cafeBazaar) {
+      return BillingRepositoryImpl(
+        platform: sl(),
+        verifier: sl(),
+        redeemCodec: sl(),
+        store: sl(),
+        credit: sl<ProgressionBloc>().creditPurchase,
+        isSupportedPlatform: true,
+      );
+    }
+    // No backend is registered in production. A distribution flag alone
+    // must never enable payments or prompt a free user for a phone number.
+    if (provider == StoreProvider.sibApp && sl.isRegistered<SibAppLauncher>()) {
+      return SibAppRepository(
+        store: sl(),
+        redeemCodec: sl(),
+        backend: sl(),
+        launcher: sl<SibAppLauncher>(),
+        cache: const SecureBillingCache(),
+        credit: sl<ProgressionBloc>().creditPurchase,
+      );
+    }
+    return LocalBillingRepository(
       store: sl(),
-      isSupportedPlatform: !kIsWeb,
-    ),
+      redeemCodec: sl(),
+      provider: provider,
+    );
+  }, dispose: (repository) => repository.dispose());
+  sl.registerLazySingleton<BillingCubit>(
+    () => BillingCubit(repository: sl()),
+    dispose: (cubit) => cubit.close(),
   );
-  sl.registerLazySingleton<BillingCubit>(() => BillingCubit(repository: sl()));
 }
 
 void _registerCloud() {

@@ -2188,6 +2188,98 @@ class AppLocalizationsFa extends AppLocalizations {
       'مسیر صندوق درست را بکش و در راه گوهر جمع کن.';
 
   @override
+  String get storeFree => 'یادگیری رایگان است. خریدها اختیاری‌اند.';
+
+  @override
+  String get storeDisabled =>
+      'در این نسخه امکان خرید نیست. همچنان می‌توانید از کد هدیه استفاده کنید.';
+
+  @override
+  String get storeSibDisabled =>
+      'خرید از سیب‌اپ هنوز در دسترس نیست. می‌توانید از کد هدیه استفاده کنید.';
+
+  @override
+  String get storeSibMissing =>
+      'برای خرید، سیب‌اپ را نصب یا باز کنید. بازیابی خریدها همچنان ممکن است.';
+
+  @override
+  String get storeSibNote =>
+      'پرداخت، مدیریت تمدید و لغو اشتراک در سیب‌اپ انجام می‌شود. زمان اشتراک‌های هم‌زمان با هم جمع نمی‌شود.';
+
+  @override
+  String get storeEmpty => 'در حال حاضر محصولی برای خرید موجود نیست.';
+
+  @override
+  String get storePending =>
+      'تأیید پرداخت در انتظار است. پیش از خرید بعدی دوباره بررسی کنید.';
+
+  @override
+  String get storeCheck => 'بررسی دوباره';
+
+  @override
+  String get storeDismiss => 'پایان انتظار';
+
+  @override
+  String get storeDismissNote =>
+      'بستن این پیام پرداخت را لغو نمی‌کند. بعداً می‌توانید خریدها را بازیابی کنید.';
+
+  @override
+  String get storeChecked => 'سوابق خرید بررسی شد.';
+
+  @override
+  String get storeCanceled => 'پنجرهٔ خرید بسته شد.';
+
+  @override
+  String get storeConsent => 'تأیید خرید سیب‌اپ';
+
+  @override
+  String get storeConsentBody =>
+      'برای خرید یا بازیابی، سرویس پرداخت باید شمارهٔ تلفن شما را تأیید و سوابق خرید همین برنامه را در سیب‌اپ بررسی کند. بدون ارائهٔ شماره هم می‌توانید به یادگیری ادامه دهید.';
+
+  @override
+  String get storeConsentContinue => 'ادامه';
+
+  @override
+  String get storeCancel => 'انصراف';
+
+  @override
+  String get storeLifetime => 'پریمیوم دائمی';
+
+  @override
+  String storeTerm(Object months) {
+    return 'پریمیوم برای $months ماه';
+  }
+
+  @override
+  String get storeMonth => 'پریمیوم برای یک ماه';
+
+  @override
+  String storeCoins(Object count) {
+    return '$count سکه';
+  }
+
+  @override
+  String storeGems(Object count) {
+    return '$count الماس';
+  }
+
+  @override
+  String storeUntil(Object date) {
+    return 'دسترسی تا $date';
+  }
+
+  @override
+  String get storeNonRenewing => 'تمدید غیرفعال است';
+
+  @override
+  String get storeCache =>
+      'در حالت آفلاین آخرین دسترسی تأییدشده نمایش داده می‌شود. برای به‌روزرسانی تا ۲۴ ساعت آینده به اینترنت وصل شوید.';
+
+  @override
+  String get storeVerifyFailed =>
+      'بررسی خریدها ممکن نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';
+
+  @override
   String get storeTitle => 'فروشگاه قلمرو';
 
   @override

@@ -4,6 +4,7 @@ abstract final class BillingCatalog {
   static const String packageName = 'com.lexiconrealms.lexicon_realms';
 
   static const String premiumEntitlement = 'premium_lifetime';
+  static const String subscriptionEntitlement = 'premium_subscription';
 
   static const List<BillingProduct> products = [
     BillingProduct(

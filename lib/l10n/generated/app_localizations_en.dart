@@ -2195,6 +2195,98 @@ class AppLocalizationsEn extends AppLocalizations {
       'Trace a trail to the right chest. Pick up jewels on the way.';
 
   @override
+  String get storeFree => 'Learning is free. Purchases are optional.';
+
+  @override
+  String get storeDisabled =>
+      'Purchases are unavailable in this version. You can still use a gift code.';
+
+  @override
+  String get storeSibDisabled =>
+      'SibApp purchases aren’t available yet. Gift codes still work.';
+
+  @override
+  String get storeSibMissing =>
+      'Open or install SibApp to buy. You can still restore purchases.';
+
+  @override
+  String get storeSibNote =>
+      'SibApp handles payment. Manage renewals and cancellations in SibApp. Overlapping plans don’t add extra time.';
+
+  @override
+  String get storeEmpty => 'No items are available right now.';
+
+  @override
+  String get storePending =>
+      'Payment verification is pending. Check again before buying another item.';
+
+  @override
+  String get storeCheck => 'Check again';
+
+  @override
+  String get storeDismiss => 'Stop waiting';
+
+  @override
+  String get storeDismissNote =>
+      'Closing this message won’t cancel a payment. You can restore later.';
+
+  @override
+  String get storeChecked => 'Purchase history checked.';
+
+  @override
+  String get storeCanceled => 'Checkout closed.';
+
+  @override
+  String get storeConsent => 'Verify with SibApp';
+
+  @override
+  String get storeConsentBody =>
+      'To buy or restore, the billing service needs to verify your phone number and check your SibApp purchases for this app. You can keep learning without sharing a number.';
+
+  @override
+  String get storeConsentContinue => 'Continue';
+
+  @override
+  String get storeCancel => 'Cancel';
+
+  @override
+  String get storeLifetime => 'Lifetime Premium';
+
+  @override
+  String storeTerm(Object months) {
+    return 'Premium for $months months';
+  }
+
+  @override
+  String get storeMonth => 'Premium for one month';
+
+  @override
+  String storeCoins(Object count) {
+    return '$count coins';
+  }
+
+  @override
+  String storeGems(Object count) {
+    return '$count gems';
+  }
+
+  @override
+  String storeUntil(Object date) {
+    return 'Access until $date';
+  }
+
+  @override
+  String get storeNonRenewing => 'Renewal off';
+
+  @override
+  String get storeCache =>
+      'Last verified access is shown while offline. Reconnect within 24 hours to refresh it.';
+
+  @override
+  String get storeVerifyFailed =>
+      'Couldn’t check purchases. Check your connection and try again.';
+
+  @override
   String get storeTitle => 'Realm Store';
 
   @override
