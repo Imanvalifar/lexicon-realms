@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Mushroom Cap</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c881a1"/><stop offset="0.5" stop-color="#af497c"/><stop offset="1" stop-color="#6c3358"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff7cd"/><stop offset="0.5" stop-color="#ffe77c"/><stop offset="1" stop-color="#988a60"/></linearGradient></defs>
+<path d="M85 69 Q103 14 177 13 Q257 13 276 73 Q274 95 245 79 Q170 59 105 83 Q80 88 85 69Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="122" cy="54" rx="12" ry="13" fill="url(#porcelain)"/>
+<ellipse cx="144" cy="34" rx="8" ry="8" fill="url(#porcelain)"/>
+<ellipse cx="159" cy="57" rx="7" ry="7" fill="url(#porcelain)"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="122" cy="54" rx="12" ry="13" fill="url(#porcelain)"/>
+<ellipse cx="144" cy="34" rx="8" ry="8" fill="url(#porcelain)"/>
+<ellipse cx="159" cy="57" rx="7" ry="7" fill="url(#porcelain)"/>
+</g>
+<ellipse cx="195" cy="36" rx="15" ry="15" fill="url(#porcelain)"/>
+<path d="M100 81 Q175 50 260 80 L252 96 Q180 77 111 98Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.5"/>
+<g transform="translate(231 71) scale(1.24 1.24)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(60)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(120)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(240)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(300)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

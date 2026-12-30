@@ -9,10 +9,12 @@ import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets
 import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/customize_hero_button.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/journey/hero_sanctuary_scene.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,6 +29,12 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(844, 390);
       addTearDown(tester.view.reset);
+      final premium = world.isAdult
+          ? SanctuaryBackdrop.skydock
+          : SanctuaryBackdrop.snowbell;
+      final premiumLook = wardrobeSets.singleWhere(
+        (s) => s.setting == premium.id,
+      );
       SharedPreferences.setMockInitialValues({
         'app_settings_v1': jsonEncode({
           'sfxEnabled': false,
@@ -41,6 +49,7 @@ void main() {
         }),
         'player_profile_v1': jsonEncode({
           'coins': 2000,
+          'ownedShopItemIds': premiumLook.equipment.values.toList(),
           'stageRecords': {
             'wildpaw_isle_1': {'stageId': 'wildpaw_isle_1', 'stars': 1},
           },
@@ -151,6 +160,38 @@ void main() {
       await tap(find.byKey(const Key('equip-look')));
       expect(bloc.state.profile.coins, coins);
       expect(bloc.state.profile.equippedItemsFor(hero), look.equipment);
+      await tester.binding.handlePopRoute();
+      await frames();
+
+      // Owning the whole costume must never confer its paid Home backdrop.
+      final premiumCard = find.byKey(ValueKey('look-${premiumLook.key}'));
+      await tester.scrollUntilVisible(
+        premiumCard,
+        230,
+        scrollable: find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tap(premiumCard);
+      expect(fitting(), premiumLook.equipment);
+      final scenery = tester.widget<IconButton>(
+        find.byKey(const Key('apply-scenery')),
+      );
+      expect(scenery.onPressed, isNull);
+      expect(
+        scenery.tooltip,
+        tester.element(preview).l10n.armoryUnlockHomeScene,
+      );
+      await tap(find.byKey(const Key('equip-look')));
+      expect(bloc.state.profile.coins, coins);
+      expect(
+        bloc.state.profile.ownedShopItemIds,
+        isNot(contains(premium.ownershipKey)),
+      );
+      expect(bloc.state.profile.equippedItemsFor(hero), premiumLook.equipment);
       for (var i = 0; i < 2; i++) {
         await tester.binding.handlePopRoute();
         await frames();

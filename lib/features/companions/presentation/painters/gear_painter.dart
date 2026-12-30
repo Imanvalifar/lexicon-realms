@@ -53,6 +53,33 @@ abstract final class GearPainter {
     c.save();
     c.translate(accent.x, accent.y);
     switch (accent.kind) {
+      case GearMove.propeller:
+        c.rotate(3.4 * t);
+        for (var i = 0; i < 3; i++) {
+          c.drawOval(
+            Rect.fromCenter(
+              center: Offset(0, -r * .51),
+              width: r * .51,
+              height: r,
+            ),
+            _fill..color = _gold,
+          );
+          c.rotate(2 * math.pi / 3);
+        }
+        _dot(c, 0, 0, r * .28, _ink);
+        _dot(c, 0, 0, r * .18, _ice);
+      case GearMove.current:
+        // The arcs rotate around the glass core in the staff’s local frame.
+        c.rotate(t * .42);
+        for (var i = 0; i < (detail ? 3 : 2); i++) {
+          final start = Offset.fromDirection(-.55, r);
+          final bend = Offset.fromDirection(.09 * math.sin(6 * t + i), r * .78);
+          final end = Offset.fromDirection(.53, r);
+          c.drawLine(start, bend, _stroke(_ice, 3));
+          c.drawLine(bend, end, _stroke(_white, 2.6));
+          _dot(c, start.dx, start.dy, 3, _gold);
+          c.rotate(2 * math.pi / (detail ? 3 : 2));
+        }
       case GearMove.needle:
         c.rotate(.49 + .73 * math.sin(1.65 * t) + .15 * math.sin(4 * t));
         for (final color in const [_rose, _ice]) {

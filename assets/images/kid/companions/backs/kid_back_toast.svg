@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Dragonlet Wings</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77c6bf"/><stop offset="0.5" stop-color="#3aada8"/><stop offset="1" stop-color="#35626d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdad85"/><stop offset="0.5" stop-color="#fc8354"/><stop offset="1" stop-color="#a25748"/></linearGradient></defs>
+<path d="M120 269 Q68 142 23 149 Q41 174 12 210 Q33 220 11 270 Q66 264 104 317 L128 271Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M114 253 Q47 195 35 163 Q50 210 26 209 Q68 236 81 266 Q38 239 21 260 Q76 264 107 301Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M46 216 L48.82 224.12 L57.41 224.29 L50.57 229.48 L53.05 237.71 L46 232.8 L38.95 237.71 L41.43 229.48 L34.59 224.29 L43.18 224.12Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 269 Q68 142 23 149 Q41 174 12 210 Q33 220 11 270 Q66 264 104 317 L128 271Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M114 253 Q47 195 35 163 Q50 210 26 209 Q68 236 81 266 Q38 239 21 260 Q76 264 107 301Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M46 216 L48.82 224.12 L57.41 224.29 L50.57 229.48 L53.05 237.71 L46 232.8 L38.95 237.71 L41.43 229.48 L34.59 224.29 L43.18 224.12Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

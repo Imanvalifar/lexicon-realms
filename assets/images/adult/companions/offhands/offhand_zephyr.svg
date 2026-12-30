@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Wind Chart</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e69075"/><stop offset="0.5" stop-color="#d8553a"/><stop offset="1" stop-color="#8e3e3a"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf9f2"/><stop offset="0.5" stop-color="#64ebef"/><stop offset="1" stop-color="#468c9d"/></linearGradient></defs>
+<path d="M22 242 L65 230 L100 243 L141 230 L135 312 L98 331 L62 316 L26 331Z" fill="url(#porcelain)" stroke="#302039" stroke-width="4.2"/>
+<path d="M65 230 L100 243 L98 331 L62 316Z" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<path d="M38 293 Q77 216 123 278 M34 307 Q68 246 112 302" fill="none" stroke="#9a4a29" stroke-width="2.5"/>
+<path d="M80 239 L83.82 266.77 L106.16 249.84 L89.23 272.18 L117 276 L89.23 279.82 L106.16 302.16 L83.82 285.23 L80 313 L76.18 285.23 L53.84 302.16 L70.77 279.82 L43 276 L70.77 272.18 L53.84 249.84 L76.18 266.77Z" fill="url(#trim)" stroke="#302039" stroke-width="2.5"/>
+<ellipse cx="80" cy="276" rx="12" ry="12" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="80" cy="276" rx="8.28" ry="8.28" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="77.84" cy="273" rx="3.12" ry="1.8" fill="#fffff3"/>
+</svg>

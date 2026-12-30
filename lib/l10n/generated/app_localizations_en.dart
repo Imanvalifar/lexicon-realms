@@ -3959,6 +3959,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get armoryCurrentScene => 'Current Home scene';
 
   @override
+  String get armoryUnlockHomeScene => 'Unlock this scenery from Home';
+
+  @override
   String get armoryUseScene => 'Use as Home scenery';
 
   @override
@@ -4228,4 +4231,256 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stageLanternOpera10 => 'Duet at Daybreak';
+
+  @override
+  String get lookCaldera => 'Phoenix Sentinel';
+
+  @override
+  String get lookWeaponCaldera => 'Magma Glaive';
+
+  @override
+  String get lookOutfitCaldera => 'Tempered Mail';
+
+  @override
+  String get lookHatCaldera => 'Firebird Crest';
+
+  @override
+  String get lookOffhandCaldera => 'Crucible Shield';
+
+  @override
+  String get lookBackCaldera => 'Ember Pinions';
+
+  @override
+  String get lookFolio => 'Keeper of Ink';
+
+  @override
+  String get lookWeaponFolio => 'Cloud Brush';
+
+  @override
+  String get lookOutfitFolio => 'Script Robe';
+
+  @override
+  String get lookHatFolio => 'Paper Crane Cap';
+
+  @override
+  String get lookOffhandFolio => 'Jade Inkwell';
+
+  @override
+  String get lookBackFolio => 'Scroll Case';
+
+  @override
+  String get lookVolt => 'Storm Surveyor';
+
+  @override
+  String get lookWeaponVolt => 'Arc Rod';
+
+  @override
+  String get lookOutfitVolt => 'Squall Plate';
+
+  @override
+  String get lookHatVolt => 'Vane Helm';
+
+  @override
+  String get lookOffhandVolt => 'Pressure Gauge';
+
+  @override
+  String get lookBackVolt => 'Storm Kites';
+
+  @override
+  String get lookEncore => 'First Conductor';
+
+  @override
+  String get lookWeaponEncore => 'Ivory Baton';
+
+  @override
+  String get lookOutfitEncore => 'Overture Coat';
+
+  @override
+  String get lookHatEncore => 'Gilded Comb';
+
+  @override
+  String get lookOffhandEncore => 'Festival Fan';
+
+  @override
+  String get lookBackEncore => 'Curtain Tails';
+
+  @override
+  String get lookWisteria => 'Wisteria Warden';
+
+  @override
+  String get lookWeaponWisteria => 'Blossom Crook';
+
+  @override
+  String get lookOutfitWisteria => 'Petal Robe';
+
+  @override
+  String get lookHatWisteria => 'Garden Coronet';
+
+  @override
+  String get lookOffhandWisteria => 'Wisteria Guard';
+
+  @override
+  String get lookBackWisteria => 'Cascading Vines';
+
+  @override
+  String get lookAzure => 'Mosaic Artisan';
+
+  @override
+  String get lookWeaponAzure => 'Rose Scepter';
+
+  @override
+  String get lookOutfitAzure => 'Tiled Kaftan';
+
+  @override
+  String get lookHatAzure => 'Turquoise Turban';
+
+  @override
+  String get lookOffhandAzure => 'Rosewater Ewer';
+
+  @override
+  String get lookBackAzure => 'Mosaic Pennants';
+
+  @override
+  String get lookZephyr => 'Cloud Navigator';
+
+  @override
+  String get lookWeaponZephyr => 'Brass Spyglass';
+
+  @override
+  String get lookOutfitZephyr => 'Flight Jacket';
+
+  @override
+  String get lookHatZephyr => 'Aviator Goggles';
+
+  @override
+  String get lookOffhandZephyr => 'Wind Chart';
+
+  @override
+  String get lookBackZephyr => 'Twin Propellers';
+
+  @override
+  String get lookToast => 'Little Hatchling';
+
+  @override
+  String get lookKidToyToast => 'Toasty Marshmallow';
+
+  @override
+  String get lookKidOutfitToast => 'Dragon Romper';
+
+  @override
+  String get lookKidHatToast => 'Tiny Horn Hood';
+
+  @override
+  String get lookKidPocketToast => 'Hatching Egg';
+
+  @override
+  String get lookKidBackToast => 'Dragonlet Wings';
+
+  @override
+  String get lookBookmark => 'Library Helper';
+
+  @override
+  String get lookKidToyBookmark => 'Happy Pencil';
+
+  @override
+  String get lookKidOutfitBookmark => 'Notebook Vest';
+
+  @override
+  String get lookKidHatBookmark => 'Pencil Cap';
+
+  @override
+  String get lookKidPocketBookmark => 'Owl Diary';
+
+  @override
+  String get lookKidBackBookmark => 'School Satchel';
+
+  @override
+  String get lookShower => 'Duck Parade';
+
+  @override
+  String get lookKidToyShower => 'Heart Umbrella';
+
+  @override
+  String get lookKidOutfitShower => 'Duck Poncho';
+
+  @override
+  String get lookKidHatShower => 'Duckling Hat';
+
+  @override
+  String get lookKidPocketShower => 'Flower Boot';
+
+  @override
+  String get lookKidBackShower => 'Cloud Mobile';
+
+  @override
+  String get lookMarquee => 'Puppet Parade';
+
+  @override
+  String get lookKidToyMarquee => 'Fox Hand Puppet';
+
+  @override
+  String get lookKidOutfitMarquee => 'Harlequin Suit';
+
+  @override
+  String get lookKidHatMarquee => 'Jingle Cap';
+
+  @override
+  String get lookKidPocketMarquee => 'Music Box';
+
+  @override
+  String get lookKidBackMarquee => 'Pocket Theater';
+
+  @override
+  String get lookShortbread => 'Berry Baker';
+
+  @override
+  String get lookKidToyShortbread => 'Smiling Tart';
+
+  @override
+  String get lookKidOutfitShortbread => 'Berry Apron';
+
+  @override
+  String get lookKidHatShortbread => 'Strawberry Bonnet';
+
+  @override
+  String get lookKidPocketShortbread => 'Harvest Basket';
+
+  @override
+  String get lookKidBackShortbread => 'Orchard Wings';
+
+  @override
+  String get lookGlowcap => 'Twilight Scout';
+
+  @override
+  String get lookKidToyGlowcap => 'Firefly Lantern';
+
+  @override
+  String get lookKidOutfitGlowcap => 'Woodland Tunic';
+
+  @override
+  String get lookKidHatGlowcap => 'Mushroom Cap';
+
+  @override
+  String get lookKidPocketGlowcap => 'Little Toadstool';
+
+  @override
+  String get lookKidBackGlowcap => 'Glow Wings';
+
+  @override
+  String get lookWhistle => 'Snowbell Express';
+
+  @override
+  String get lookKidToyWhistle => 'Toy Locomotive';
+
+  @override
+  String get lookKidOutfitWhistle => 'Railway Jacket';
+
+  @override
+  String get lookKidHatWhistle => 'Conductor Cap';
+
+  @override
+  String get lookKidPocketWhistle => 'Station Watch';
+
+  @override
+  String get lookKidBackWhistle => 'Rolling Luggage';
 }

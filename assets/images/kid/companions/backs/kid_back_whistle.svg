@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rolling Luggage</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee897a"/><stop offset="0.5" stop-color="#e44943"/><stop offset="1" stop-color="#95373f"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#d5f4ee"/><stop offset="0.5" stop-color="#7bdee3"/><stop offset="1" stop-color="#528596"/></linearGradient></defs>
+<path d="M114 220 L57 164 L47 168 L64 210 L23 222 L16 308 Q42 340 114 310Z" fill="url(#leather)" stroke="#5d3850" stroke-width="4"/>
+<rect x="8" y="224" width="78" height="85" rx="11" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="13" y="261" width="65" height="17" rx="4" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M44 249 L50.03 259.7 L62.07 262.13 L53.76 271.17 L55.17 283.37 L44 278.26 L32.83 283.37 L34.24 271.17 L25.93 262.13 L37.97 259.7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="25" cy="324" rx="12" ry="12" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="25" cy="324" rx="5" ry="5" fill="url(#silver)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M114 220 L57 164 L47 168 L64 210 L23 222 L16 308 Q42 340 114 310Z" fill="url(#leather)" stroke="#5d3850" stroke-width="4"/>
+<rect x="8" y="224" width="78" height="85" rx="11" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<rect x="13" y="261" width="65" height="17" rx="4" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M44 249 L50.03 259.7 L62.07 262.13 L53.76 271.17 L55.17 283.37 L44 278.26 L32.83 283.37 L34.24 271.17 L25.93 262.13 L37.97 259.7Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="25" cy="324" rx="12" ry="12" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="25" cy="324" rx="5" ry="5" fill="url(#silver)" stroke="#5d3850" stroke-width="3"/>
+</g>
+</svg>

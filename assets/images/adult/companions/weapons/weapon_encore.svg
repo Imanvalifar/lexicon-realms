@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ivory Baton</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed947a"/><stop offset="0.5" stop-color="#e35b43"/><stop offset="1" stop-color="#94413f"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffebc2"/><stop offset="0.5" stop-color="#ffc15b"/><stop offset="1" stop-color="#98764e"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(17)">
+<path d="M-10 -12 Q-6 -136 -2 -207 H2 Q5 -155 10 -12Z" fill="url(#porcelain)" stroke="#302039" stroke-width="3.6"/>
+<rect x="-12" y="-19" width="24" height="69" rx="8" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="48" rx="11" ry="11" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="48" rx="7.59" ry="7.59" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.98" cy="45.25" rx="2.86" ry="1.65" fill="#fffff3"/>
+<rect x="-22" y="-41" width="44" height="22" rx="8" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -213 L5.69 -195.69 L23 -190 L5.69 -184.31 L0 -167 L-5.69 -184.31 L-23 -190 L-5.69 -195.69Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

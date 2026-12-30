@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Little Toadstool</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c881a1"/><stop offset="0.5" stop-color="#af497c"/><stop offset="1" stop-color="#6c3358"/></linearGradient></defs>
+<g transform="translate(74 276) scale(1.19 1.19)">
+<path d="M-12 -6 Q-32 42 0 37 Q32 41 13 -6Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.3"/>
+<g transform="translate(0 17) scale(0.72 0.72)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<path d="M-43 -6 Q-35 -43 0 -40 Q37 -42 44 -6 C47 15 28 5 0 3 Q-48 11 -43 -6Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="-22" cy="-11" rx="7" ry="7" fill="url(#porcelain)"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-22" cy="-11" rx="7" ry="7" fill="url(#porcelain)"/>
+</g>
+<ellipse cx="2" cy="-26" rx="10" ry="10" fill="url(#porcelain)"/>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Gilded Comb</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6785"/><stop offset="0.5" stop-color="#6c2353"/><stop offset="1" stop-color="#4c2145"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed947a"/><stop offset="0.5" stop-color="#e35b43"/><stop offset="1" stop-color="#94413f"/></linearGradient></defs>
+<path d="M123 72 C89 68 69 38 70 17 Q86 35 112 40 L102 17 Q127 33 143 70 Z" fill="url(#gold)" stroke="#302039" stroke-width="3.8"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M123 72 C89 68 69 38 70 17 Q86 35 112 40 L102 17 Q127 33 143 70 Z" fill="url(#gold)" stroke="#302039" stroke-width="3.8"/>
+</g>
+<path d="M110 76 Q135 28 180 16 Q231 30 250 76Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M95 77 Q181 50 265 77 L258 98 Q181 80 102 98Z" fill="url(#trim)" stroke="#302039" stroke-width="4.3"/>
+<path d="M104 79 Q178 59 256 79" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<g transform="translate(360 0) scale(-1 1)">
+<ellipse cx="116" cy="85" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="130" cy="82" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+<ellipse cx="144" cy="80" rx="2.6" ry="2.6" fill="#ffd86e" stroke="#302039" stroke-width="1.25"/>
+</g>
+<g transform="translate(180 76) scale(0.64 0.64)">
+<g transform="rotate(-78)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<g transform="rotate(-52)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<g transform="rotate(-26)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+<g transform="rotate(26)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<g transform="rotate(52)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<g transform="rotate(78)">
+<path d="M0 0 L-15 -61 Q0 -78 15 -61Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -4 L0 -58" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M0 -57 L1.91 -52.91 L6 -51 L1.91 -49.09 L0 -45 L-1.91 -49.09 L-6 -51 L-1.91 -52.91Z" fill="url(#gold)" stroke="#302039" stroke-width="1.4"/>
+</g>
+<ellipse cx="0" cy="0" rx="12" ry="12" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

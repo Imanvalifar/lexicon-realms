@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Station Watch</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient></defs>
+<g transform="translate(78 279) scale(1.18 1.18)">
+<ellipse cx="0" cy="0" rx="40" ry="40" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="31" ry="31" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+<g transform="rotate(30)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(60)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(90)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(120)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(150)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(210)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(240)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(270)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(300)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(330)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+</g>
+<ellipse cx="78" cy="279" rx="3" ry="3" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<rect x="64" y="218" width="28" height="16" rx="6" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(78 279)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+<g transform="rotate(30)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(60)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(90)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(150)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(210)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(270)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+<g transform="rotate(330)">
+<path d="M0 -34 V-29" fill="#5d3850" stroke="#5d3850" stroke-width="2.6"/>
+</g>
+</g>
+</svg>

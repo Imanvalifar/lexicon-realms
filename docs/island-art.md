@@ -105,6 +105,8 @@ The map paths stay on one side of the route and outside the 160-pixel join. On w
 
 ## Expedition wardrobe
 
+Each island and each original Home setting has a matching outfit for its world. The 54 outfits include 270 fitted pieces with 108 animated accents. For example, the Storm Surveyor carries a rod with rotating electrical arcs and the airship pilot wears a working propeller. Trying on or equipping a costume never unlocks its scenery. Players can apply a backdrop in the fitting room once they have reached the island or have access to the Home scene.
+
 The illustrations in [tool/wardrobe](../tool/wardrobe/) are original vector drawings for this project. Each design has a setting, a palette, five independent pieces, English and Persian names, and motion anchors in the existing 360 × 460 rig. Shared drawing tools keep hand placement and soles consistent across the human silhouettes. Animal costumes layer over the original bodies, with the toys in front of the paws. Paint order keeps the eyes and faces clear. The rig switches to a new set only when all layers are ready.
 
 The [catalog](../lib/features/companions/domain/services/companion_catalog.dart) combines existing equipment with the new pieces. A look has no purchase or bonus of its own. Its items follow the established five slots and price bands. The two inventories, hero selection and currency remain separate concerns. The [motion painter](../lib/features/companions/presentation/painters/gear_painter.dart) runs inside each host transform on the companion's existing clock. For example, the pinwheel spins at the end of its own moving handle and the tiny moth follows the orchid. Reduced motion keeps the fitted pose and tap callbacks.

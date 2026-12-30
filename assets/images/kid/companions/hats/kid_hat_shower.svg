@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Duckling Hat</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffae8e"/><stop offset="0.5" stop-color="#ff8462"/><stop offset="1" stop-color="#a45850"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#d0f5f1"/><stop offset="0.5" stop-color="#6be0ed"/><stop offset="1" stop-color="#4a869c"/></linearGradient></defs>
+<path d="M105 74 Q101 27 174 21 Q249 17 257 74Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(182 49) scale(0.84 0.84)">
+<ellipse cx="0" cy="9" rx="44" ry="29" fill="url(#gold)" stroke="#5d3850" stroke-width="3.8"/>
+<path d="M-27 7 Q-48 3 -49 -15 Q-66 8 -38 23Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="14" cy="-21" rx="27" ry="27" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="22" cy="-25" rx="5" ry="5" fill="#302039"/>
+<ellipse cx="21" cy="-27" rx="2" ry="2" fill="#fffff3"/>
+<ellipse cx="14" cy="-14" rx="7" ry="4" fill="#fa796d"/>
+<path d="M35 -21 Q53 -21 51 -15 Q42 -9 33 -12Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-29 1 Q9 -5 17 19 Q-8 37 -29 1Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-10 10 L1 16" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<g transform="translate(116 72) scale(0.46 0.46)">
+<path d="M0 -31 Q35 4 15 19 Q0 31 -16 18 Q-33 4 0 -31Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-12 8 Q-15 0 -9 -6" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(116 72) scale(0.46 0.46)">
+<path d="M0 -31 Q35 4 15 19 Q0 31 -16 18 Q-33 4 0 -31Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-12 8 Q-15 0 -9 -6" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+</g>
+</svg>

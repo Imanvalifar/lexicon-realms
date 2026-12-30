@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ember Pinions</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#916d90"/><stop offset="0.5" stop-color="#5f2c64"/><stop offset="1" stop-color="#46264d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f18974"/><stop offset="0.5" stop-color="#e84a39"/><stop offset="1" stop-color="#973839"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#feecbd"/><stop offset="0.5" stop-color="#fdc34b"/><stop offset="1" stop-color="#977746"/></linearGradient></defs>
+<g transform="translate(109 229) rotate(-32) scale(1.1 1.1)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(108 233) rotate(-57) scale(0.92 0.92)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(93 220) rotate(-147) scale(0.94 0.94)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(119 220) rotate(-162) scale(1.16 1.16)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<ellipse cx="82" cy="223" rx="24" ry="24" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="82" cy="223" rx="16.56" ry="16.56" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="77.68" cy="217" rx="6.24" ry="3.6" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<g transform="translate(109 229) rotate(-32) scale(1.1 1.1)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(108 233) rotate(-57) scale(0.92 0.92)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(93 220) rotate(-147) scale(0.94 0.94)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<g transform="translate(119 220) rotate(-162) scale(1.16 1.16)">
+<path d="M-5 0 Q-54 -50 -17 -103 L-15 -78 Q-8 -122 11 -139 Q35 -95 16 -68 L36 -91 Q36 -21 -5 0Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M-1 -7 L-15 -66 L-1 -50 L9 -108 L10 -43 L22 -54Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<ellipse cx="82" cy="223" rx="24" ry="24" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="82" cy="223" rx="16.56" ry="16.56" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="77.68" cy="217" rx="6.24" ry="3.6" fill="#fffff3"/>
+</g>
+</svg>

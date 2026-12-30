@@ -48,6 +48,7 @@ void main() {
           expect(rig.accents.keys.every(rig.allPaths.contains), isTrue);
         }
       }
+      expect(settings, isEmpty, reason: "Missing looks for $mode");
     }
     expect(seen.length, wardrobeSets.length * 5);
     expect(

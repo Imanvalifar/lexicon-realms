@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pressure Gauge</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdfaf3"/><stop offset="0.5" stop-color="#64eff3"/><stop offset="1" stop-color="#468e9f"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#282f54"/><stop offset="1" stop-color="#242647"/></linearGradient></defs>
+<g transform="translate(83 280) scale(1.48 1.48)">
+<ellipse cx="0" cy="0" rx="40" ry="40" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="31" ry="31" fill="url(#lining)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+<g transform="rotate(22.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(45)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(67.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(90)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(112.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(135)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(157.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(180)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(202.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(225)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(247.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(270)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(292.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(315)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+<g transform="rotate(337.5)">
+<ellipse cx="0" cy="-35" rx="1.9" ry="1.9" fill="#fff5d9"/>
+</g>
+</g>
+<ellipse cx="83" cy="280" rx="40" ry="40" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<g transform="translate(83 280)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+<g transform="rotate(45)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(90)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(135)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(180)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(225)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(270)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+<g transform="rotate(315)">
+<path d="M-3 -38 H3 L0 -24Z" fill="#242140"/>
+</g>
+</g>
+<ellipse cx="83" cy="280" rx="19" ry="19" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+<rect x="69" y="213" width="13" height="15" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<g transform="translate(166 0) scale(-1 1)">
+<rect x="69" y="213" width="13" height="15" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Toasty Marshmallow</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient></defs>
+<g transform="translate(298 264) rotate(12)">
+<rect x="-8" y="6" width="16" height="75" rx="8" fill="url(#wood)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-32" y="-34" width="64" height="64" rx="19" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<rect x="-30" y="-33" width="61" height="17" rx="10" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<g transform="scale(1.08 1.08)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<path d="M-20 -25 L-12 -22 M4 -27 L17 -25" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+</svg>

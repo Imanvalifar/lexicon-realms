@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Brass Spyglass</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#698aab"/><stop offset="0.5" stop-color="#25568b"/><stop offset="1" stop-color="#2b3960"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf9f2"/><stop offset="0.5" stop-color="#64ebef"/><stop offset="1" stop-color="#468c9d"/></linearGradient></defs>
+<g transform="translate(265 273) rotate(17)">
+<rect x="-12" y="-87" width="24" height="148" rx="6" fill="url(#wood)" stroke="#302039" stroke-width="3"/>
+<rect x="-17" y="-144" width="34" height="79" rx="5" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<rect x="-21" y="-176" width="42" height="57" rx="6" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<rect x="-26" y="-181" width="52" height="15" rx="7" fill="url(#leather)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="-179" rx="22" ry="7" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-12 -157 V-130 M-9 -112 V-92" fill="none" stroke="#fffff3" stroke-width="4"/>
+<rect x="-16" y="-58" width="32" height="13" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<rect x="-14" y="45" width="28" height="18" rx="6" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+</g>
+</svg>

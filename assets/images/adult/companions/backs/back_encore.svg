@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Curtain Tails</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6785"/><stop offset="0.5" stop-color="#6c2353"/><stop offset="1" stop-color="#4c2145"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed947a"/><stop offset="0.5" stop-color="#e35b43"/><stop offset="1" stop-color="#94413f"/></linearGradient></defs>
+<path d="M138 180 C22 101 6 247 42 292 Q45 339 10 356 Q84 374 129 321Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M75 184 Q24 207 52 281 Q93 290 105 268 Q59 238 75 184Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M40 231 Q39 259 62 286 L32 345 M54 226 L76 281 L57 345" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(70 279) scale(0.73 0.73)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+<path d="M41 327 L44.39 335.61 L53 339 L44.39 342.39 L41 351 L37.61 342.39 L29 339 L37.61 335.61Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M138 180 C22 101 6 247 42 292 Q45 339 10 356 Q84 374 129 321Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M75 184 Q24 207 52 281 Q93 290 105 268 Q59 238 75 184Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M40 231 Q39 259 62 286 L32 345 M54 226 L76 281 L57 345" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(70 279) scale(0.73 0.73)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+<path d="M41 327 L44.39 335.61 L53 339 L44.39 342.39 L41 351 L37.61 342.39 L29 339 L37.61 335.61Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

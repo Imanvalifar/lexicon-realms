@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Hatching Egg</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77c6bf"/><stop offset="0.5" stop-color="#3aada8"/><stop offset="1" stop-color="#35626d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdad85"/><stop offset="0.5" stop-color="#fc8354"/><stop offset="1" stop-color="#a25748"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fef2c5"/><stop offset="0.5" stop-color="#fbd563"/><stop offset="1" stop-color="#968053"/></linearGradient></defs>
+<g transform="translate(78 269) rotate(-14)">
+<ellipse cx="0" cy="0" rx="39" ry="47" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M-40 -6 L-21 6 L-5 -7 L9 6 L27 -10 L41 -3 Q37 50 0 50 Q-37 47 -40 -6Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.6"/>
+<g transform="translate(0 -19)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<g transform="translate(-16 21) scale(0.57 0.57)">
+<ellipse cx="0" cy="0" rx="14" ry="14" fill="url(#trim)" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="none" stroke="#fff5d9" stroke-width="1.6"/>
+<path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#5d3850" stroke-width="3"/>
+</g>
+<ellipse cx="16" cy="33" rx="6" ry="6" fill="url(#velvet)" stroke="#5d3850" stroke-width="2"/>
+</g>
+</svg>

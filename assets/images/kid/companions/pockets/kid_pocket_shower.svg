@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Flower Boot</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffae8e"/><stop offset="0.5" stop-color="#ff8462"/><stop offset="1" stop-color="#a45850"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#d0f5f1"/><stop offset="0.5" stop-color="#6be0ed"/><stop offset="1" stop-color="#4a869c"/></linearGradient></defs>
+<path d="M43 222 L106 235 L88 289 Q135 290 124 322 L32 314Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<path d="M34 308 L127 313 Q132 330 114 331 L31 322Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<rect x="36" y="223" width="77" height="20" rx="8" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(70 266)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<g transform="translate(101 302) scale(0.88 0.88)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

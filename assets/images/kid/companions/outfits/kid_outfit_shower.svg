@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Duck Poncho</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#71b5d3"/><stop offset="0.5" stop-color="#3194c5"/><stop offset="1" stop-color="#30577b"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffae8e"/><stop offset="0.5" stop-color="#ff8462"/><stop offset="1" stop-color="#a45850"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#d0f5f1"/><stop offset="0.5" stop-color="#6be0ed"/><stop offset="1" stop-color="#4a869c"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 310 Q101 336 147 329 Q180 354 213 329 Q259 336 260 310 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M111 281 L148 276 L147 318 L112 310 Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.8"/>
+<g transform="translate(129 298) scale(0.42 0.42)">
+<path d="M0 -31 Q35 4 15 19 Q0 31 -16 18 Q-33 4 0 -31Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-12 8 Q-15 0 -9 -6" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M111 281 L148 276 L147 318 L112 310 Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.8"/>
+<g transform="translate(129 298) scale(0.42 0.42)">
+<path d="M0 -31 Q35 4 15 19 Q0 31 -16 18 Q-33 4 0 -31Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-12 8 Q-15 0 -9 -6" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<g transform="translate(0 4) scale(0.51 0.51)">
+<ellipse cx="0" cy="9" rx="44" ry="29" fill="url(#gold)" stroke="#5d3850" stroke-width="3.8"/>
+<path d="M-27 7 Q-48 3 -49 -15 Q-66 8 -38 23Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="14" cy="-21" rx="27" ry="27" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="22" cy="-25" rx="5" ry="5" fill="#302039"/>
+<ellipse cx="21" cy="-27" rx="2" ry="2" fill="#fffff3"/>
+<ellipse cx="14" cy="-14" rx="7" ry="4" fill="#fa796d"/>
+<path d="M35 -21 Q53 -21 51 -15 Q42 -9 33 -12Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2"/>
+<path d="M-29 1 Q9 -5 17 19 Q-8 37 -29 1Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-10 10 L1 16" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+</g>
+</svg>

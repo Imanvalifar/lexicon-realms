@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Harlequin Suit</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9f7fc8"/><stop offset="0.5" stop-color="#7446b5"/><stop offset="1" stop-color="#503273"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f79f86"/><stop offset="0.5" stop-color="#f26c56"/><stop offset="1" stop-color="#9d4b49"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#c4f2e5"/><stop offset="0.5" stop-color="#46d7c6"/><stop offset="1" stop-color="#368187"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 320 Q128 356 154 330 Q180 353 206 330 Q232 357 260 320 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M125 245 l15 23 -15 23 -15 -23Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M152 245 l15 23 -15 23 -15 -23Z" fill="url(#bright)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M180 245 l15 23 -15 23 -15 -23Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M208 245 l15 23 -15 23 -15 -23Z" fill="url(#bright)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M235 245 l15 23 -15 23 -15 -23Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.5"/>
+<path d="M136 300 L139.11 307.89 L147 311 L139.11 314.11 L136 322 L132.89 314.11 L125 311 L132.89 307.89Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M136 300 L139.11 307.89 L147 311 L139.11 314.11 L136 322 L132.89 314.11 L125 311 L132.89 307.89Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</g>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<g transform="translate(180 288)">
+<g transform="translate(0 11) scale(0.87 0.87)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+</svg>

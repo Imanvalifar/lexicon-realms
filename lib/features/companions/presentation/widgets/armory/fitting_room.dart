@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -65,6 +66,9 @@ class _FittingRoomState extends State<FittingRoom> {
           profile,
           widget.curriculum,
         ).canUse(look.setting);
+    final isSanctuary =
+        look != null &&
+        SanctuaryBackdrop.values.any((scene) => scene.id == look.setting);
     final equipment = profile.equippedItemsFor(hero);
     final fitting = _full
         ? look!.equipment
@@ -120,7 +124,9 @@ class _FittingRoomState extends State<FittingRoom> {
                 return IconButton.filled(
                   key: const Key('apply-scenery'),
                   tooltip: !canUseScenery
-                      ? l.homeReachIsland
+                      ? (isSanctuary
+                            ? l.armoryUnlockHomeScene
+                            : l.homeReachIsland)
                       : selected
                       ? l.armoryCurrentScene
                       : l.armoryUseScene,

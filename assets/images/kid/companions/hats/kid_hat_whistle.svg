@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Conductor Cap</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#668ba8"/><stop offset="0.5" stop-color="#215786"/><stop offset="1" stop-color="#293a5d"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee897a"/><stop offset="0.5" stop-color="#e44943"/><stop offset="1" stop-color="#95373f"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#d5f4ee"/><stop offset="0.5" stop-color="#7bdee3"/><stop offset="1" stop-color="#528596"/></linearGradient></defs>
+<path d="M102 71 Q85 27 113 22 Q186 9 248 26 Q272 32 257 79Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M135 22 L145 68 M147 21 L157 64" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M135 22 L145 68 M147 21 L157 64" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(183 57) scale(0.65 0.65)">
+<rect x="-45" y="-26" width="42" height="56" rx="4" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-48" y="-37" width="48" height="12" rx="4" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-37" y="-18" width="23" height="25" rx="5" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<rect x="15" y="-29" width="16" height="25" rx="3" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<rect x="9" y="-29" width="28" height="9" rx="3" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-4" y="-10" width="46" height="36" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<rect x="32" y="-13" width="12" height="43" rx="5" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<rect x="-50" y="17" width="103" height="15" rx="4" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-30" cy="30" rx="14" ry="14" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-30" cy="30" rx="6" ry="6" fill="url(#silver)" stroke="#5d3850" stroke-width="2"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-30" cy="30" rx="14" ry="14" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="-30" cy="30" rx="6" ry="6" fill="url(#silver)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<path d="M-30 30 L30 30" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+</svg>

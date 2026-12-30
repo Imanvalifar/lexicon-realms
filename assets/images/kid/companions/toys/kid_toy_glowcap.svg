@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Firefly Lantern</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff7cd"/><stop offset="0.5" stop-color="#ffe77c"/><stop offset="1" stop-color="#988a60"/></linearGradient></defs>
+<g transform="translate(288 276) rotate(8)">
+<path d="M-24 -21 Q0 -73 24 -21" fill="none" stroke="#5d3850" stroke-width="4"/>
+<rect x="-34" y="-26" width="68" height="77" rx="17" fill="url(#bright)" stroke="#5d3850" stroke-width="3.5"/>
+<rect x="-33" y="-37" width="66" height="16" rx="6" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-25 -12 V35" fill="none" stroke="#fff5d9" stroke-width="3"/>
+<g transform="scale(-1 1)">
+<path d="M-25 -12 V35" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+<rect x="-31" y="43" width="62" height="13" rx="6" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+</g>
+</svg>

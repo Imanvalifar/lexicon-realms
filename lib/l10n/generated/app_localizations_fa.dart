@@ -3954,6 +3954,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get armoryCurrentScene => 'منظرهٔ فعلی خانه';
 
   @override
+  String get armoryUnlockHomeScene => 'این منظره را از صفحهٔ اصلی باز کنید';
+
+  @override
   String get armoryUseScene => 'انتخاب برای منظرهٔ خانه';
 
   @override
@@ -4224,4 +4227,256 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get stageLanternOpera10 => 'دوخوانی در سپیده‌دم';
+
+  @override
+  String get lookCaldera => 'نگهبان ققنوس';
+
+  @override
+  String get lookWeaponCaldera => 'نیزهٔ گدازه';
+
+  @override
+  String get lookOutfitCaldera => 'زره آبدیده';
+
+  @override
+  String get lookHatCaldera => 'تاج پرندهٔ آتشین';
+
+  @override
+  String get lookOffhandCaldera => 'سپر بوتهٔ ذوب';
+
+  @override
+  String get lookBackCaldera => 'شاه‌پرهای اخگر';
+
+  @override
+  String get lookFolio => 'نگهبان مرکب';
+
+  @override
+  String get lookWeaponFolio => 'قلم‌موی ابر';
+
+  @override
+  String get lookOutfitFolio => 'ردای خوشنویس';
+
+  @override
+  String get lookHatFolio => 'کلاه درنای کاغذی';
+
+  @override
+  String get lookOffhandFolio => 'دوات یشمی';
+
+  @override
+  String get lookBackFolio => 'جای طومار';
+
+  @override
+  String get lookVolt => 'دیده‌بان توفان';
+
+  @override
+  String get lookWeaponVolt => 'عصای آذرخش';
+
+  @override
+  String get lookOutfitVolt => 'زره تندباد';
+
+  @override
+  String get lookHatVolt => 'کلاه‌خود بادنما';
+
+  @override
+  String get lookOffhandVolt => 'فشارسنج';
+
+  @override
+  String get lookBackVolt => 'بادبادک‌های توفان';
+
+  @override
+  String get lookEncore => 'رهبر ارکستر';
+
+  @override
+  String get lookWeaponEncore => 'چوب رهبری عاجی';
+
+  @override
+  String get lookOutfitEncore => 'کت پیش‌درآمد';
+
+  @override
+  String get lookHatEncore => 'شانهٔ زرین';
+
+  @override
+  String get lookOffhandEncore => 'بادبزن جشن';
+
+  @override
+  String get lookBackEncore => 'دنباله‌های مخملی';
+
+  @override
+  String get lookWisteria => 'نگهبان پیچ گلیسین';
+
+  @override
+  String get lookWeaponWisteria => 'عصای شکوفه';
+
+  @override
+  String get lookOutfitWisteria => 'ردای گلبرگ';
+
+  @override
+  String get lookHatWisteria => 'نیم‌تاج باغ';
+
+  @override
+  String get lookOffhandWisteria => 'سپر گلیسین';
+
+  @override
+  String get lookBackWisteria => 'شاخه‌های آویزان';
+
+  @override
+  String get lookAzure => 'استاد کاشی‌کار';
+
+  @override
+  String get lookWeaponAzure => 'عصای گل سرخ';
+
+  @override
+  String get lookOutfitAzure => 'قبای کاشی‌نقش';
+
+  @override
+  String get lookHatAzure => 'دستار فیروزه‌ای';
+
+  @override
+  String get lookOffhandAzure => 'گلاب‌پاش';
+
+  @override
+  String get lookBackAzure => 'درفش‌های کاشی‌نقش';
+
+  @override
+  String get lookZephyr => 'ناوبر ابرها';
+
+  @override
+  String get lookWeaponZephyr => 'دوربین برنجی';
+
+  @override
+  String get lookOutfitZephyr => 'کت پرواز';
+
+  @override
+  String get lookHatZephyr => 'عینک خلبانی';
+
+  @override
+  String get lookOffhandZephyr => 'نقشهٔ بادها';
+
+  @override
+  String get lookBackZephyr => 'ملخ‌های دوقلو';
+
+  @override
+  String get lookToast => 'اژدهای کوچولو';
+
+  @override
+  String get lookKidToyToast => 'مارشمالوی برشته';
+
+  @override
+  String get lookKidOutfitToast => 'سرهمی اژدها';
+
+  @override
+  String get lookKidHatToast => 'کلاه شاخ‌کوچولو';
+
+  @override
+  String get lookKidPocketToast => 'تخم اژدها';
+
+  @override
+  String get lookKidBackToast => 'بال‌های بچه‌اژدها';
+
+  @override
+  String get lookBookmark => 'کتابدار کوچک';
+
+  @override
+  String get lookKidToyBookmark => 'مداد خندان';
+
+  @override
+  String get lookKidOutfitBookmark => 'جلیقهٔ دفترچه‌ای';
+
+  @override
+  String get lookKidHatBookmark => 'کلاه مدادی';
+
+  @override
+  String get lookKidPocketBookmark => 'دفتر جغد';
+
+  @override
+  String get lookKidBackBookmark => 'کیف مدرسه';
+
+  @override
+  String get lookShower => 'رژهٔ اردک‌ها';
+
+  @override
+  String get lookKidToyShower => 'چتر قلبی';
+
+  @override
+  String get lookKidOutfitShower => 'شنل باران اردکی';
+
+  @override
+  String get lookKidHatShower => 'کلاه جوجه‌اردک';
+
+  @override
+  String get lookKidPocketShower => 'چکمهٔ گل‌دار';
+
+  @override
+  String get lookKidBackShower => 'آویز ابر';
+
+  @override
+  String get lookMarquee => 'جشن عروسک‌ها';
+
+  @override
+  String get lookKidToyMarquee => 'عروسک دستی روباه';
+
+  @override
+  String get lookKidOutfitMarquee => 'لباس لوزی‌دوزی';
+
+  @override
+  String get lookKidHatMarquee => 'کلاه زنگوله‌دار';
+
+  @override
+  String get lookKidPocketMarquee => 'جعبهٔ موسیقی';
+
+  @override
+  String get lookKidBackMarquee => 'نمایشخانهٔ جیبی';
+
+  @override
+  String get lookShortbread => 'شیرینی‌پز توتی';
+
+  @override
+  String get lookKidToyShortbread => 'تارت خندان';
+
+  @override
+  String get lookKidOutfitShortbread => 'پیش‌بند توتی';
+
+  @override
+  String get lookKidHatShortbread => 'کلاه توت‌فرنگی';
+
+  @override
+  String get lookKidPocketShortbread => 'سبد میوه';
+
+  @override
+  String get lookKidBackShortbread => 'بال‌های باغ';
+
+  @override
+  String get lookGlowcap => 'پیشاهنگ غروب';
+
+  @override
+  String get lookKidToyGlowcap => 'فانوس کرم شب‌تاب';
+
+  @override
+  String get lookKidOutfitGlowcap => 'پیراهن جنگلی';
+
+  @override
+  String get lookKidHatGlowcap => 'کلاه قارچی';
+
+  @override
+  String get lookKidPocketGlowcap => 'قارچ کوچولو';
+
+  @override
+  String get lookKidBackGlowcap => 'بال‌های درخشان';
+
+  @override
+  String get lookWhistle => 'قطار برفی';
+
+  @override
+  String get lookKidToyWhistle => 'لوکوموتیو اسباب‌بازی';
+
+  @override
+  String get lookKidOutfitWhistle => 'کت راه‌آهن';
+
+  @override
+  String get lookKidHatWhistle => 'کلاه رئیس قطار';
+
+  @override
+  String get lookKidPocketWhistle => 'ساعت ایستگاه';
+
+  @override
+  String get lookKidBackWhistle => 'چمدان چرخ‌دار';
 }

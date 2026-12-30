@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Storm Kites</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#69738b"/><stop offset="0.5" stop-color="#25345c"/><stop offset="1" stop-color="#2b2949"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea9be"/><stop offset="0.5" stop-color="#337dae"/><stop offset="1" stop-color="#32547b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdfaf3"/><stop offset="0.5" stop-color="#64eff3"/><stop offset="1" stop-color="#468e9f"/></linearGradient></defs>
+<path d="M98 194 L38 106 L13 210 L52 286 L22 329 L67 354 L133 266Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M38 106 L13 210 L77 196Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M17 214 L78 202 L52 282Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M36 114 L66 301 L43 332" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<ellipse cx="34" cy="335" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="34" cy="335" rx="9.66" ry="9.66" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="31.48" cy="331.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<g transform="translate(53 194) scale(0.78 0.78)">
+<path d="M-2 -28 H18 L4 -4 H15 L-14 29 L-6 4 H-19Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M2 -22 H9 L-4 0" fill="none" stroke="#fffff3" stroke-width="3"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M98 194 L38 106 L13 210 L52 286 L22 329 L67 354 L133 266Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M38 106 L13 210 L77 196Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M17 214 L78 202 L52 282Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M36 114 L66 301 L43 332" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<ellipse cx="34" cy="335" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="34" cy="335" rx="9.66" ry="9.66" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="31.48" cy="331.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<g transform="translate(53 194) scale(0.78 0.78)">
+<path d="M-2 -28 H18 L4 -4 H15 L-14 29 L-6 4 H-19Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M2 -22 H9 L-4 0" fill="none" stroke="#fffff3" stroke-width="3"/>
+</g>
+</g>
+</svg>

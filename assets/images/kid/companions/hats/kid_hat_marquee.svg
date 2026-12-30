@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Jingle Cap</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9f7fc8"/><stop offset="0.5" stop-color="#7446b5"/><stop offset="1" stop-color="#503273"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f79f86"/><stop offset="0.5" stop-color="#f26c56"/><stop offset="1" stop-color="#9d4b49"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#c4f2e5"/><stop offset="0.5" stop-color="#46d7c6"/><stop offset="1" stop-color="#368187"/></linearGradient></defs>
+<path d="M181 67 Q139 5 100 48 Q133 -9 177 27 L191 42Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="102" cy="48" rx="9" ry="9" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M181 67 Q139 5 100 48 Q133 -9 177 27 L191 42Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="102" cy="48" rx="9" ry="9" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+</g>
+<path d="M155 69 Q134 9 194 8 Q164 26 203 67Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="195" cy="12" rx="10" ry="10" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M91 84 Q104 54 181 58 Q248 56 269 84 Q263 102 228 93 Q176 83 128 94 Q103 99 91 84Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M105 82 Q143 58 218 71" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<path d="M180 40 L188.56 56.22 L206.63 59.35 L193.85 72.5 L196.46 90.65 L180 82.56 L163.54 90.65 L166.15 72.5 L153.37 59.35 L171.44 56.22Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(180 68) scale(0.57 0.57)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

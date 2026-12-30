@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Music Box</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf74"/><stop offset="0.5" stop-color="#b06140"/><stop offset="1" stop-color="#713031"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9f7fc8"/><stop offset="0.5" stop-color="#7446b5"/><stop offset="1" stop-color="#503273"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f79f86"/><stop offset="0.5" stop-color="#f26c56"/><stop offset="1" stop-color="#9d4b49"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#c4f2e5"/><stop offset="0.5" stop-color="#46d7c6"/><stop offset="1" stop-color="#368187"/></linearGradient></defs>
+<rect x="37" y="233" width="85" height="72" rx="11" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<rect x="42" y="242" width="75" height="53" rx="7" fill="url(#velvet)" stroke="#5d3850" stroke-width="2"/>
+<path d="M80 244 L87.3 256.95 L101.87 259.89 L91.81 270.84 L93.52 285.61 L80 279.42 L66.48 285.61 L68.19 270.84 L58.13 259.89 L72.7 256.95Z" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(80 265) scale(0.63 0.63)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<rect x="31" y="249" width="15" height="38" rx="5" fill="url(#wood)" stroke="#5d3850" stroke-width="3"/>
+<rect x="115" y="249" width="15" height="38" rx="5" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+</svg>

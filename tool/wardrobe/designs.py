@@ -385,3 +385,130 @@ KID.extend(
         ),
     ]
 )
+
+ADULT.extend(
+    [
+        Design(
+            "caldera",
+            "wyrmfire_forge",
+            3,
+            "5f2c64 e84a39 fdc34b",
+            "Phoenix Sentinel|Magma Glaive|Tempered Mail|Firebird Crest|Crucible Shield|Ember Pinions",
+            "نگهبان ققنوس|نیزهٔ گدازه|زره آبدیده|تاج پرندهٔ آتشین|سپر بوتهٔ ذوب|شاه‌پرهای اخگر",
+            True,
+        ),
+        Design(
+            "folio",
+            "celestial_archive",
+            2,
+            "196667 a53b4e f29f40",
+            "Keeper of Ink|Cloud Brush|Script Robe|Paper Crane Cap|Jade Inkwell|Scroll Case",
+            "نگهبان مرکب|قلم‌موی ابر|ردای خوشنویس|کلاه درنای کاغذی|دوات یشمی|جای طومار",
+        ),
+        Design(
+            "volt",
+            "stormglass_reach",
+            3,
+            "25345c 337dae 64eff3",
+            "Storm Surveyor|Arc Rod|Squall Plate|Vane Helm|Pressure Gauge|Storm Kites",
+            "دیده‌بان توفان|عصای آذرخش|زره تندباد|کلاه‌خود بادنما|فشارسنج|بادبادک‌های توفان",
+            True,
+        ),
+        Design(
+            "encore",
+            "lantern_opera",
+            2,
+            "6c2353 e35b43 ffc15b",
+            "First Conductor|Ivory Baton|Overture Coat|Gilded Comb|Festival Fan|Curtain Tails",
+            "رهبر ارکستر|چوب رهبری عاجی|کت پیش‌درآمد|شانهٔ زرین|بادبزن جشن|دنباله‌های مخملی",
+        ),
+        Design(
+            "wisteria",
+            "terrace",
+            1,
+            "524386 b35eba ffaecf",
+            "Wisteria Warden|Blossom Crook|Petal Robe|Garden Coronet|Wisteria Guard|Cascading Vines",
+            "نگهبان پیچ گلیسین|عصای شکوفه|ردای گلبرگ|نیم‌تاج باغ|سپر گلیسین|شاخه‌های آویزان",
+        ),
+        Design(
+            "azure",
+            "saffron",
+            2,
+            "13578d e65d49 38e1da",
+            "Mosaic Artisan|Rose Scepter|Tiled Kaftan|Turquoise Turban|Rosewater Ewer|Mosaic Pennants",
+            "استاد کاشی‌کار|عصای گل سرخ|قبای کاشی‌نقش|دستار فیروزه‌ای|گلاب‌پاش|درفش‌های کاشی‌نقش",
+        ),
+        Design(
+            "zephyr",
+            "skydock",
+            3,
+            "25568b d8553a 64ebef",
+            "Cloud Navigator|Brass Spyglass|Flight Jacket|Aviator Goggles|Wind Chart|Twin Propellers",
+            "ناوبر ابرها|دوربین برنجی|کت پرواز|عینک خلبانی|نقشهٔ بادها|ملخ‌های دوقلو",
+            True,
+        ),
+    ]
+)
+KID.extend(
+    [
+        Design(
+            "toast",
+            "wyrmfire_forge",
+            1,
+            "3aada8 fc8354 fbd563",
+            "Little Hatchling|Toasty Marshmallow|Dragon Romper|Tiny Horn Hood|Hatching Egg|Dragonlet Wings",
+            "اژدهای کوچولو|مارشمالوی برشته|سرهمی اژدها|کلاه شاخ‌کوچولو|تخم اژدها|بال‌های بچه‌اژدها",
+            True,
+        ),
+        Design(
+            "bookmark",
+            "celestial_archive",
+            0,
+            "3879ac ffad43 e96480",
+            "Library Helper|Happy Pencil|Notebook Vest|Pencil Cap|Owl Diary|School Satchel",
+            "کتابدار کوچک|مداد خندان|جلیقهٔ دفترچه‌ای|کلاه مدادی|دفتر جغد|کیف مدرسه",
+        ),
+        Design(
+            "shower",
+            "stormglass_reach",
+            1,
+            "3194c5 ff8462 6be0ed",
+            "Duck Parade|Heart Umbrella|Duck Poncho|Duckling Hat|Flower Boot|Cloud Mobile",
+            "رژهٔ اردک‌ها|چتر قلبی|شنل باران اردکی|کلاه جوجه‌اردک|چکمهٔ گل‌دار|آویز ابر",
+        ),
+        Design(
+            "marquee",
+            "lantern_opera",
+            2,
+            "7446b5 f26c56 46d7c6",
+            "Puppet Parade|Fox Hand Puppet|Harlequin Suit|Jingle Cap|Music Box|Pocket Theater",
+            "جشن عروسک‌ها|عروسک دستی روباه|لباس لوزی‌دوزی|کلاه زنگوله‌دار|جعبهٔ موسیقی|نمایشخانهٔ جیبی",
+        ),
+        Design(
+            "shortbread",
+            "buttonberry",
+            0,
+            "db4662 79be66 ffb147",
+            "Berry Baker|Smiling Tart|Berry Apron|Strawberry Bonnet|Harvest Basket|Orchard Wings",
+            "شیرینی‌پز توتی|تارت خندان|پیش‌بند توتی|کلاه توت‌فرنگی|سبد میوه|بال‌های باغ",
+            True,
+        ),
+        Design(
+            "glowcap",
+            "firefly",
+            1,
+            "af497c 397ba1 ffe77c",
+            "Twilight Scout|Firefly Lantern|Woodland Tunic|Mushroom Cap|Little Toadstool|Glow Wings",
+            "پیشاهنگ غروب|فانوس کرم شب‌تاب|پیراهن جنگلی|کلاه قارچی|قارچ کوچولو|بال‌های درخشان",
+            True,
+        ),
+        Design(
+            "whistle",
+            "snowbell",
+            2,
+            "215786 e44943 7bdee3",
+            "Snowbell Express|Toy Locomotive|Railway Jacket|Conductor Cap|Station Watch|Rolling Luggage",
+            "قطار برفی|لوکوموتیو اسباب‌بازی|کت راه‌آهن|کلاه رئیس قطار|ساعت ایستگاه|چمدان چرخ‌دار",
+        ),
+    ]
+)

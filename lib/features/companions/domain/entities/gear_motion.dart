@@ -18,6 +18,8 @@ enum GearMove {
   rays,
   snow,
   constellation,
+  current,
+  propeller,
 }
 
 class GearAccent {

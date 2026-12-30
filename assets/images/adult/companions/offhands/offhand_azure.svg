@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rosewater Ewer</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c8bad"/><stop offset="0.5" stop-color="#13578d"/><stop offset="1" stop-color="#223a60"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef957e"/><stop offset="0.5" stop-color="#e65d49"/><stop offset="1" stop-color="#964242"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#bff5eb"/><stop offset="0.5" stop-color="#38e1da"/><stop offset="1" stop-color="#2f8792"/></linearGradient></defs>
+<path d="M109 261 C149 232 153 295 104 299 L106 285 Q139 279 126 264 L108 273Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M70 277 Q37 275 33 242 L12 234 Q21 288 62 305Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M55 323 Q31 280 69 263 L68 238 H100 L99 262 Q143 279 110 323Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<rect x="54" y="316" width="63" height="13" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<rect x="58" y="231" width="53" height="15" rx="6" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<g transform="translate(85 289) scale(0.63 0.63)">
+<path d="M0 -42 L12.54 -30.27 L29.7 -29.7 L30.27 -12.54 L42 -0 L30.27 12.54 L29.7 29.7 L12.54 30.27 L0 42 L-12.54 30.27 L-29.7 29.7 L-30.27 12.54 L-42 0 L-30.27 -12.54 L-29.7 -29.7 L-12.54 -30.27Z" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M0 -35 L9.78 -23.61 L24.75 -24.75 L23.61 -9.78 L35 -0 L23.61 9.78 L24.75 24.75 L9.78 23.61 L0 35 L-9.78 23.61 L-24.75 24.75 L-23.61 9.78 L-35 0 L-23.61 -9.78 L-24.75 -24.75 L-9.78 -23.61Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+<g transform="rotate(45)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(90)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(135)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(225)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(270)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<g transform="rotate(315)">
+<path d="M0 -30 L6 -12 L0 0 L-6 -12Z" fill="url(#velvet)" stroke="#302039" stroke-width="1.7"/>
+</g>
+<ellipse cx="0" cy="0" rx="11" ry="11" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="7.59" ry="7.59" fill="url(#trim)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.98" cy="-2.75" rx="2.86" ry="1.65" fill="#fffff3"/>
+</g>
+<ellipse cx="84" cy="224" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="84" cy="224" rx="6.9" ry="6.9" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="82.2" cy="221.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+</svg>
