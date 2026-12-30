@@ -39,8 +39,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(OnboardingPage), findsOneWidget);
-      expect(find.text('زبان‌هایت را انتخاب کن'), findsOneWidget);
-      expect(find.text('به‌زودی'), findsWidgets);
+      expect(find.text('با بازی انگلیسی یاد بگیر'), findsOneWidget);
 
       // Step 1 — Persian → English is preselected by default, so Continue is
       // ready immediately and the flow opens in Persian RTL.
@@ -48,14 +47,18 @@ void main() {
       expect(defaultSettings.localeCode, 'fa');
       expect(defaultSettings.nativeLanguageCode, 'fa');
       expect(defaultSettings.learningLanguageCode, 'en');
-      expect(
-        find.byKey(const ValueKey('onboarding-native-fa')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('onboarding-learning-en')),
-        findsOneWidget,
-      );
+      for (final (role, code) in [('native', 'fa'), ('learning', 'en')]) {
+        await tester.tap(find.byKey(ValueKey('onboarding-$role-picker')));
+        await pumpFrames(5);
+        expect(find.text('به‌زودی'), findsWidgets);
+        final choices = tester.widgetList<ListTile>(find.byType(ListTile));
+        expect(
+          choices.where((tile) => tile.enabled).single.key,
+          ValueKey('onboarding-$role-$code'),
+        );
+        await tester.tap(find.byKey(ValueKey('onboarding-$role-$code')));
+        await pumpFrames(5);
+      }
       await tester.ensureVisible(
         find.byKey(const ValueKey('onboarding-continue')),
       );

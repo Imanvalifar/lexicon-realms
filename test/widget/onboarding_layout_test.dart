@@ -39,7 +39,9 @@ void main() {
       'player_profile_v1': jsonEncode({'name': 'Aria'}),
     });
     await tester.runAsync(() => sl.reset());
-    await initServiceLocator(databaseOverride: AppDatabase.memory());
+    final database = AppDatabase.memory();
+    addTearDown(database.close);
+    await initServiceLocator(databaseOverride: database);
     await tester.runAsync(() async {
       await tester.pumpWidget(const LexiconRealmsApp());
       await Future<void>.delayed(const Duration(milliseconds: 700));
@@ -65,7 +67,7 @@ void main() {
     ('desktop', Size(1440, 900)),
   ]) {
     testWidgets(
-      '${entry.$1} onboarding fits without vertical scrolling on every step',
+      '${entry.$1} onboarding keeps every primary action reachable',
       (tester) async {
         for (final (step, name, actionKey) in steps) {
           await bootAtStep(
@@ -85,18 +87,15 @@ void main() {
             findsOneWidget,
             reason: '$name on ${entry.$1}',
           );
-          // Normal viewports fit-to-screen instead of mounting a scroll view.
-          expect(
-            find.descendant(
-              of: find.byType(OnboardingPage),
-              matching: find.byType(SingleChildScrollView),
-            ),
-            findsNothing,
-            reason: '$name should not need a scroll view on ${entry.$1}',
-          );
           final action = find.byKey(ValueKey(actionKey));
           expect(action, findsOneWidget, reason: '$name action on ${entry.$1}');
+          // Keep the text readable even when the content needs to scroll.
+          await tester.ensureVisible(action);
+          await tester.pump();
           final rect = tester.getRect(action);
+          expect(rect.top, greaterThanOrEqualTo(0));
+          expect(rect.height, greaterThanOrEqualTo(48));
+          expect(action.hitTestable(), findsOneWidget);
           expect(
             rect.bottom,
             lessThanOrEqualTo(entry.$2.height),

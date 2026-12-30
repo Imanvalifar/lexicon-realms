@@ -278,6 +278,7 @@ void _registerProgression() {
     return ProgressionBloc(
       repository: sl(),
       domainService: sl(),
+      canChooseFirstHero: (id) => sl<SettingsCubit>().canChooseFirstHero(id),
       commitCredit: storage is WalletStorage ? storage.commitCredit : null,
     );
   });

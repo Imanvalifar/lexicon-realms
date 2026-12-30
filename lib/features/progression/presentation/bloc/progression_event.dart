@@ -38,6 +38,19 @@ final class PlayerNameChanged extends ProgressionEvent {
   List<Object?> get props => [name];
 }
 
+/// The one free selection made when first launch finishes. Opening a
+/// preview, navigating back or cancelling authentication cannot recruit.
+final class FirstHeroChosen extends ProgressionEvent {
+  FirstHeroChosen(this.companionId, this.name);
+
+  final String companionId;
+  final String name;
+  final completion = Completer<bool>();
+
+  @override
+  List<Object?> get props => [companionId, name];
+}
+
 final class CompanionSelected extends ProgressionEvent {
   const CompanionSelected(this.companionId);
 

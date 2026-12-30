@@ -3201,6 +3201,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingStepAccount => 'حساب';
 
   @override
+  String get onboardingSaveError => 'انتخاب‌هایت ذخیره نشد. دوباره تلاش کن.';
+
+  @override
   String get onboardingBack => 'بازگشت';
 
   @override
@@ -3219,11 +3222,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingLanguageEyebrow => 'به سفر خوش آمدی';
 
   @override
-  String get onboardingLanguageTitle => 'زبان‌هایت را انتخاب کن';
+  String get onboardingLanguageTitle => 'با بازی انگلیسی یاد بگیر';
 
   @override
   String get onboardingLanguageSubtitle =>
-      'زبانی که با آن فکر می‌کنی و زبانی که می‌خواهی یاد بگیری را انتخاب کن. هر درس را بر اساس تو می‌چینیم.';
+      'دوره‌ات را انتخاب کن. در هر مأموریت واژه‌های تازه یاد می‌گیری.';
 
   @override
   String get onboardingNativeLabel => 'زبان مادری من';
@@ -3243,7 +3246,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onboardingLanguageMoreSoon =>
-      'زبان‌های بیشتری در راه‌اند. هر زبان فقط وقتی اضافه می‌شود که دوره کامل داشته باشد، نه یک ترجمه سطحی.';
+      'دورهٔ آموزش انگلیسی به فارسی آفلاین هم کار می‌کند. دوره‌های دیگر به‌زودی می‌رسند.';
 
   @override
   String get onboardingSelectBothHint => 'برای ادامه هر دو زبان را انتخاب کن';
@@ -3256,17 +3259,17 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onboardingWorldSubtitle =>
-      'سفر انگلیسی یکی است، اما حال‌وهوای آن دو دنیای کاملاً متفاوت است. دنیایی را انتخاب کن که هر روز دلت بخواهد به آن برگردی.';
+      'درس‌های انگلیسی در هر دو دنیا یکی است. هر وقت خواستی در تنظیمات دنیا را عوض کن.';
 
   @override
-  String get onboardingWorldAdultTag => 'برای بزرگسالان و نوجوانان';
+  String get onboardingWorldAdultTag => 'نوجوانان و بزرگسالان';
 
   @override
   String get onboardingWorldAdultTitle => 'دژ شوالیه‌ها';
 
   @override
   String get onboardingWorldAdultDescription =>
-      'قلمرویی شیک و حماسی از تالارهای سنگ‌سیاه، کتابخانه‌های جادویی و نبردهای واژگانی تاکتیکی. قهرمانت را بساز، از شوالیه‌ای ساده تا فرمانروای افسانه‌ای رشد کن و انگلیسی را با ماجراجویی‌های هدفمند و هیجان‌انگیز یاد بگیر.';
+      'در نبرد واژه‌ها پیروز شو و برای قهرمانت تجهیزات بگیر.';
 
   @override
   String get onboardingWorldAdultFeature1 => 'پیشرفت نقش‌آفرینی تاکتیکی';
@@ -3278,14 +3281,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingWorldAdultFeature3 => 'داستان‌های مصور حماسی';
 
   @override
-  String get onboardingWorldChildTag => 'برای کودکان و کاوشگران کوچک';
+  String get onboardingWorldChildTag => 'کودکان';
 
   @override
   String get onboardingWorldChildTitle => 'پادشاهی حیوانات';
 
   @override
   String get onboardingWorldChildDescription =>
-      'چمنزاری روشن و داستانی پر از حیوانات مهربان، بازی‌های شاد و درس‌های ملایم. هر واژه تازه یک ماجراجویی است با یک دوست بامزه که همراه تو رشد می‌کند.';
+      'با دوست کوچولویت کلمه‌بازی کن و برایش لباس بگیر.';
 
   @override
   String get onboardingWorldChildFeature1 => 'بازی‌های آموزشی شاد';
@@ -3313,23 +3316,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingHeroEyebrow => 'افسانه تو از اینجا شروع می‌شود';
 
   @override
-  String get onboardingHeroTitle => 'نام قهرمانت را انتخاب کن';
+  String get onboardingHeroTitle => 'همراهت را انتخاب کن';
 
   @override
   String get onboardingHeroSubtitle =>
-      'یک نام و یک همراه برای سفر انتخاب کن. همه شخصیت‌ها رایگان‌اند — سکه‌ها را بعداً فقط برای لباس‌ها و تجهیزات خرج می‌کنی.';
+      'از بین هشت همراه، یکی را رایگان انتخاب کن و برایش اسم بگذار.';
 
   @override
-  String get onboardingNameLabel => 'نام قهرمان';
+  String get onboardingNameLabel => 'نام';
 
   @override
-  String get onboardingNameHint => 'نامی که دوست داری بنویس';
+  String get onboardingNameHint => '۲ تا ۲۰ نویسه';
 
   @override
   String get onboardingNameIdea => 'یه ایده بده';
 
   @override
-  String get onboardingNameError => 'حداقل ۲ حرف وارد کن';
+  String get onboardingNameError => 'نام باید بین ۲ تا ۲۰ نویسه باشد.';
 
   @override
   String get onboardingChooseCharacter => 'شخصیتت را انتخاب کن';
@@ -3353,11 +3356,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingPlacementEyebrow => 'متناسب با سطح تو';
 
   @override
-  String get onboardingPlacementTitle => 'سطح انگلیسی‌ات را بسنج';
+  String get onboardingPlacementTitle => 'سطح شروع را پیدا کن';
 
   @override
   String get onboardingPlacementSubtitle =>
-      'در یک آزمون سریع ۱۰ سؤالی شرکت کن. سطحت را می‌سنجیم و مسیر واژگانت را از همان‌جا تنظیم می‌کنیم.';
+      'با پاسخ به حداکثر ۱۰ سؤال، سطح انگلیسی‌ات را از A1 تا C1 پیدا کن. حدود ۳ دقیقه وقت می‌برد.';
 
   @override
   String get onboardingPlacementBullet1 => '۱۰ سؤال تطبیقی از A1 تا C1';
@@ -3372,11 +3375,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingPlacementStart => 'شروع آزمون تعیین سطح';
 
   @override
-  String get onboardingPlacementSkip => 'فعلاً رد کن — از A1 شروع کن';
+  String get onboardingPlacementSkip => 'رد کردن و شروع از A1';
 
   @override
   String get onboardingPlacementSkipNote =>
-      'رد کردن کاملاً اشکالی ندارد. هر زمان بخواهی می‌توانی از تنظیمات دوباره آزمون بدهی.';
+      'در تنظیمات می‌توانی دوباره آزمون بدهی.';
 
   @override
   String get onboardingPlacementDoneTitle => 'سطح تو آماده است';
@@ -3397,7 +3400,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onboardingAccountSubtitle =>
-      'یک حساب رایگان بساز تا قهرمان، زنجیره و پیشرفتت روی همه دستگاه‌ها امن بماند. حساب نداری؟ اشکالی ندارد — اول می‌توانی به‌عنوان مهمان کاوش کنی.';
+      'برای هماهنگی پیشرفتت بین دستگاه‌ها وارد شو یا آفلاین به‌عنوان مهمان بازی کن.';
 
   @override
   String get onboardingAccountBenefit1Title => 'پشتیبان ابری';
@@ -3424,14 +3427,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingAccountCreate => 'ساخت حساب رایگان';
 
   @override
-  String get onboardingAccountSignIn => 'از قبل حساب دارم';
+  String get onboardingAccountSignIn => 'ورود به حساب';
 
   @override
-  String get onboardingAccountSkip => 'ادامه بدون حساب';
+  String get onboardingAccountSkip => 'بازی به‌عنوان مهمان';
 
   @override
   String get onboardingAccountGuestNote =>
-      'هر زمان بخواهی می‌توانی بعداً از پروفایلت وارد شوی.';
+      'پیشرفت مهمان روی همین دستگاه ذخیره می‌شود. بعداً می‌توانی از نمایه‌ات وارد شوی.';
 
   @override
   String get placementExamTitle => 'آزمون تعیین سطح';
