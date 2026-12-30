@@ -125,7 +125,7 @@ jobs:
           python3 -c 'import json,os; assert json.load(open("release/release.json"))["commit"] == os.environ["GITHUB_SHA"]'
       - name: Install browser smoke-test driver
         run: python3 -m pip install --disable-pip-version-check playwright==1.62.0
-      - name: Open real web application and verify its first frame
+      - name: Verify the real first frame and cold and warm vocabulary startup
         shell: bash
         run: |
           python3 - <<'PY'
@@ -147,12 +147,24 @@ jobs:
                   raise RuntimeError("Staging entry point failed")
               page.wait_for_function("window.__releaseFirstFrame > 0", timeout=120000)
               page.locator("flt-glass-pane, flutter-view, flt-scene-host").first.wait_for(state="attached", timeout=30000)
+              page.locator("#boot-splash").wait_for(state="detached", timeout=10000)
               page.screenshot(path="web-dev-first-frame.png", animations="disabled")
+              elapsed = page.evaluate("window.__releaseFirstFrame")
+              # A frame no longer implies that the first SQLite query succeeded.
+              ready = "performance.getEntriesByName('lexicon-database-ready').length > 0"
+              page.wait_for_function(ready, timeout=120000)
+              if page.evaluate("performance.getEntriesByName('lexicon-database-seed').length") != 1:
+                  raise RuntimeError("Cold launch must initialize the bundled dictionary once")
+              page.reload(wait_until="domcontentloaded", timeout=120000)
+              page.wait_for_function("window.__releaseFirstFrame > 0", timeout=120000)
+              page.wait_for_function(ready, timeout=120000)
+              if page.evaluate("performance.getEntriesByName('lexicon-database-seed').length"):
+                  raise RuntimeError("Reload must reuse the persisted dictionary")
+              warm = page.evaluate("window.__releaseFirstFrame")
               if errors:
                   raise RuntimeError("Uncaught startup error(s): " + "; ".join(errors))
-              elapsed = page.evaluate("window.__releaseFirstFrame")
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-                  summary.write(f"\nDev first frame (CI runner/mobile viewport): {elapsed:.0f} ms.\n")
+                  summary.write(f"\nDev first frame (CI runner/mobile viewport): {elapsed:.0f} ms cold, {warm:.0f} ms warm.\n")
               browser.close()
           PY
       - name: Save actual staging screenshot
@@ -199,11 +211,11 @@ jobs:
           mkdir release
           tar -xzf candidate/web-release.tar.gz -C release
           (cd release && sha256sum -c sha256sums.txt --quiet)
-          curl --fail --silent --show-error --compressed --retry 3 -H 'Cache-Control: no-cache' \
-            "https://dev.lexiconrealms.ir/release.json?run=$GITHUB_RUN_ID" -o staged-release.json
+          curl --fail --silent --show-error --compressed --retry 3 --connect-timeout 10 --max-time 30 --retry-max-time 75 -H 'Cache-Control: no-cache' \
+            "https://dev.lexiconrealms.ir/release.json?run=$GITHUB_RUN_ID&preflight=$GITHUB_RUN_ATTEMPT" -o staged-release.json
           cmp release/release.json staged-release.json
-          curl --fail --silent --show-error --compressed --retry 3 -H 'Cache-Control: no-cache' \
-            "https://dev.lexiconrealms.ir/sha256sums.txt?run=$GITHUB_RUN_ID" -o staged-checksums.txt
+          curl --fail --silent --show-error --compressed --retry 3 --connect-timeout 10 --max-time 30 --retry-max-time 75 -H 'Cache-Control: no-cache' \
+            "https://dev.lexiconrealms.ir/sha256sums.txt?run=$GITHUB_RUN_ID&preflight=$GITHUB_RUN_ATTEMPT" -o staged-checksums.txt
           cmp release/sha256sums.txt staged-checksums.txt
           test "$(git ls-remote https://github.com/Imanvalifar/lexicon-realms.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - name: Deploy previously verified artifact (no rebuild)
