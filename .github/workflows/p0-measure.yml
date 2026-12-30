@@ -7,9 +7,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  baseline:
+  candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -26,11 +26,29 @@ jobs:
           tar xzf web-release.tar.gz -C baseline
           (cd baseline && sha256sum -c sha256sums.txt --quiet)
           grep -F '00cdc7be538f62dd44858539f23cca429ee00a9d' baseline/release.json
+      - name: Pinned release build and focused checks
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter config --no-analytics
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          dart format lib/app/di/platform_database_web.dart lib/core/services/{audio_service,sfx_data*}.dart
+          git diff -- lib
+          flutter analyze --no-fatal-infos
+          python3 tool/build_web_release.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: startup-check-build
+          path: web_release/
+          if-no-files-found: error
+      - name: Measure browser entry
+        run: |
           python3 -m pip install -q playwright==1.62.0
-          python3 -u tool/measure_startup.py baseline
+          python3 -u tool/measure_startup.py web_release
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: baseline-web-measurements
+          name: startup-measurements
           path: measurements/
           if-no-files-found: error
