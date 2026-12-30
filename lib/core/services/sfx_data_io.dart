@@ -1,1 +1,3 @@
-List<int>? getBundledSfxBytes(String fileName) => null;
+import 'dart:typed_data';
+
+Future<Uint8List?> getBundledSfxBytes(String fileName) async => null;

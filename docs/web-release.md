@@ -10,6 +10,12 @@ The existing Flutter release checks run on pull requests and main. Only a succes
 
 The owner reviews the candidate at the development URL and the GitHub Actions run. Dev is for isolated guest QA only: do not use production accounts, make payments, or exercise real customer data. Guest storage is separate by origin; a separate cloud test backend is outside this setup. Do not advertise the development URL as the live service.
 
+## Edge propagation
+
+After each publish, both sites must return HTTP 200 and exactly match the locally verified files in a single pass. The check covers release metadata, the checksum list, HTML, Flutter bootstrap and application, the database worker, SQLite and CanvasKit WASM, vocabulary and sound scripts. A stale HTTP 200 triggers the same bounded retry as a network error. Each pass uses a fresh run/attempt/probe query and requests revalidation over HTTPS. Delays start at two seconds and double up to 30 seconds. At most 12 passes fit within the four-minute deadline, with a 60-second limit per transfer. Run `bash tool/test_verify_web_release.sh` for the offline regression.
+
+A failed post-publish check can mean the deployment already happened. Compare the live files with the exact archived candidate before considering another deployment. Never redeploy an older release just to turn a historical job green. Before promotion the live staging manifest and checksum list must still match, and main is checked again after those requests.
+
 ## Required repository settings
 
 1. Settings → Pages: Source **GitHub Actions**, custom domain `dev.lexiconrealms.ir`; enforce HTTPS once certificate issuance completes. DNS CNAME `dev` points to `imanvalifar.github.io`. Do not change the app CNAME, mail records, or nameservers.
@@ -25,3 +31,11 @@ Open Actions → Flutter release checks → the successful development candidate
 A failed verification stops the release. For rollback, the owner reviews/approves the specific prior successful deployment in Cloudflare's deployment history; avoid rebuilding an older commit blindly, and verify afterward. Never weaken the approval rule to force a deploy.
 
 If the workflow's build-only first-frame test cannot run (e.g. transient HTTPS provisioning), retain the candidate and rerun the failed job after DNS/HTTPS is healthy. For a changed candidate or full rebuild, start a fresh run and review the new artifact; do not approve against an old screenshot.
+
+## Web startup and offline checks
+
+Use `python3 tool/build_web_release.py` and serve `web_release/` over HTTPS or loopback. Flutter chooses a local Chromium or universal CanvasKit runtime. The builder versions the boot files, database worker, SQLite and lazy scripts using their content hashes. Script integrity verifies the seed and audio before execution. Drift decides whether the browser database needs an initial seed. Retry keeps that request pending so a failed download cannot initialize an empty dictionary.
+
+The Flutter 3.50.4 generated worker unregisters itself. The staged site registers `offline.js` after the first frame instead. It uses normal fetch and only tries the exact static URL in the browser HTTP cache on network failure. It does not precache the dictionary or intercept release manifests or API traffic. Offline reload therefore depends on previously visited assets still being cached. Clearing site data removes local progress. Test a new guest, a returning guest with only the HTTP cache cleared, an interrupted seed, and a warm offline reload before approving.
+
+Flutter bundles Roboto locally. Additional on-demand web fallbacks under `web/fonts/` use SIL OFL Noto Color Emoji v39 and Noto Sans Symbols 2 v25 (Fontsource packages 5.2.12 and 5.3.1). They are subset to symbols from the app and compact vocabulary. Keep the adjacent licenses. On Flutter or content upgrades, check the engine's `font_fallback_data.dart` paths and exercise both languages, the game board and the console for missing glyphs.

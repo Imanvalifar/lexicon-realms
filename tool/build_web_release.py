@@ -11,14 +11,45 @@ Run: python tool/build_web_release.py
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
 import os
+from pathlib import Path
 import shutil
 import subprocess
 import sys
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_WEB = os.path.join(ROOT, 'build', 'web')
 RELEASE_DIR = os.path.join(ROOT, 'web_release')
+
+
+def version_startup_files(site: Path) -> None:
+    def digest(name: str) -> str:
+        value = hashlib.sha256((site / name).read_bytes()).digest()
+        return base64.b64encode(value).decode('ascii')
+
+    names = ('main.dart.js', 'vocab_seed.js', 'sfx_bundle.js', 'drift_worker.js', 'sqlite3.wasm')
+    hashes = {name: digest(name) for name in names}
+    bootstrap = site / 'flutter_bootstrap.js'
+    source = bootstrap.read_text(encoding='utf8')
+    marker = '/* release hashes */ {}'
+    if source.count(marker) != 1:
+        raise SystemExit('Missing startup asset hash marker')
+    bootstrap.write_text(source.replace(marker, json.dumps(hashes)), encoding='utf8')
+
+    # Match the preload and real script URL, and invalidate cached bootstrap
+    # whenever the main app or any of its lazy resources changes.
+    index = site / 'index.html'
+    html = index.read_text(encoding='utf8')
+    for name in ('main.dart.js', 'flutter_bootstrap.js'):
+        path = name + '?v=' + quote(digest(name), safe='')
+        if html.count(f'"{name}"') != 1:
+            raise SystemExit(f'Expected one reference to {name} in index.html')
+        html = html.replace(f'"{name}"', f'"{path}"')
+    index.write_text(html, encoding='utf8')
 
 
 def main() -> None:
@@ -41,21 +72,23 @@ def main() -> None:
     if os.path.isfile(full_seed_copy):
         os.remove(full_seed_copy)
 
-    # web/flutter_bootstrap.js selects the universal CanvasKit runtime.
-    # Omit the alternate engines and debug symbols from this JS release.
-    runtime = os.path.join(RELEASE_DIR, 'canvaskit')
-    keep = {'canvaskit.js', 'canvaskit.wasm'}
-    if not keep.issubset(os.listdir(runtime)):
-        raise SystemExit('Missing offline CanvasKit runtime')
-    for entry in os.scandir(runtime):
-        if entry.is_dir():
-            shutil.rmtree(entry.path)
-        elif entry.name not in keep:
-            os.remove(entry.path)
+    # Flutter selects Chromium only when the necessary browser APIs exist.
+    # Retain both local variants and omit unrelated engines/debug symbols.
+    site = Path(RELEASE_DIR)
+    runtime = site / 'canvaskit'
+    for folder in (runtime, runtime / 'chromium'):
+        for name in ('canvaskit.js', 'canvaskit.wasm'):
+            if not (folder / name).is_file():
+                raise SystemExit(f'Missing local renderer: {folder / name}')
+        for entry in folder.iterdir():
+            if entry == runtime / 'chromium':
+                continue
+            if entry.is_dir():
+                shutil.rmtree(entry)
+            elif entry.name not in ('canvaskit.js', 'canvaskit.wasm'):
+                entry.unlink()
 
-    web_seed = os.path.join(RELEASE_DIR, 'vocab_seed.js')
-    if not os.path.isfile(web_seed):
-        raise SystemExit('Compact web seed script missing from web_release')
+    version_startup_files(site)
 
     total = sum(
         os.path.getsize(os.path.join(dp, f))
