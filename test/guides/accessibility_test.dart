@@ -59,6 +59,8 @@ void main() {
     await d.frames();
     await d.tap(find.byTooltip(l.settings));
     await d.frames(10);
+    expect(find.byTooltip(l.guideDismissTip), findsOneWidget);
+    expect(l.guideDismissTip, isNot(l.libraryClose));
     await d.tap(d.key('guide-hide-tip'));
     expect(guides.state.record(GuideId.settings), unopened);
     await d.tap(find.text(l.guideCenter));

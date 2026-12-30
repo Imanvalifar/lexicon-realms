@@ -10775,6 +10775,12 @@ abstract class AppLocalizations {
   /// **'Show me'**
   String get guideOpen;
 
+  /// No description provided for @guideDismissTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss this tip'**
+  String get guideDismissTip;
+
   /// No description provided for @guideSkip.
   ///
   /// In en, this message translates to:

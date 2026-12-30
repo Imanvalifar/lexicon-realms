@@ -5654,6 +5654,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get guideOpen => 'نشانم بده';
 
   @override
+  String get guideDismissTip => 'بستن این نکته';
+
+  @override
   String get guideSkip => 'رد کردن راهنما';
 
   @override

@@ -5659,6 +5659,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideOpen => 'Show me';
 
   @override
+  String get guideDismissTip => 'Dismiss this tip';
+
+  @override
   String get guideSkip => 'Skip guide';
 
   @override

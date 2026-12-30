@@ -229,8 +229,7 @@ class _GuideButtonState extends State<GuideButton> with WidgetsBindingObserver {
                       ),
                       IconButton(
                         key: const Key('guide-hide-tip'),
-                        tooltip: MaterialLocalizations.of(context)
-                            .closeButtonTooltip,
+                        tooltip: l.guideDismissTip,
                         onPressed: () => c.withdraw(this),
                         icon: const Icon(Icons.close_rounded, size: 19),
                       ),
