@@ -39,30 +39,36 @@ void main() {
     domainService: const ProgressionDomainService(),
   );
 
-  test('Exactly the first choice is free for all 16 starter identities', () async {
-    for (final hero in CompanionCatalog.allCompanions) {
-      final repo = _MemoryProgressionRepo();
-      final before = repo.stored;
-      final bloc = ProgressionBloc(
-        repository: repo,
-        domainService: const ProgressionDomainService(),
-        canChooseFirstHero: (id) => id == hero.id,
-      );
-      final choose = FirstHeroChosen(hero.id, ' Aria ');
-      bloc
-        ..add(const ProgressionStarted())
-        ..add(choose);
-      expect(await choose.completion.future, isTrue);
-      await bloc.close();
-      expect(repo.writes, 1);
-      expect(repo.stored, before.copyWith(
-        name: 'Aria',
-        unlockedCompanionIds: {...before.unlockedCompanionIds, hero.id},
-        activeAdultCompanionId: hero.worldMode.isAdult ? hero.id : null,
-        activeChildCompanionId: hero.worldMode.isChildren ? hero.id : null,
-      ));
-    }
-  });
+  test(
+    'Exactly the first choice is free for all 16 starter identities',
+    () async {
+      for (final hero in CompanionCatalog.allCompanions) {
+        final repo = _MemoryProgressionRepo();
+        final before = repo.stored;
+        final bloc = ProgressionBloc(
+          repository: repo,
+          domainService: const ProgressionDomainService(),
+          canChooseFirstHero: (id) => id == hero.id,
+        );
+        final choose = FirstHeroChosen(hero.id, ' Aria ');
+        bloc
+          ..add(const ProgressionStarted())
+          ..add(choose);
+        expect(await choose.completion.future, isTrue);
+        await bloc.close();
+        expect(repo.writes, 1);
+        expect(
+          repo.stored,
+          before.copyWith(
+            name: 'Aria',
+            unlockedCompanionIds: {...before.unlockedCompanionIds, hero.id},
+            activeAdultCompanionId: hero.worldMode.isAdult ? hero.id : null,
+            activeChildCompanionId: hero.worldMode.isChildren ? hero.id : null,
+          ),
+        );
+      }
+    },
+  );
 
   test('A closed onboarding gate or failed save grants nothing', () async {
     for (final allowed in [false, true]) {
@@ -91,19 +97,29 @@ void main() {
     const item = 'outfit_frost';
     const toggle = ShopItemPurchasedOrEquipped(companionId: hero, itemId: item);
     final cost = CompanionCatalog.itemById(item)!.costCoins;
-    final paid = bloc.stream.firstWhere((s) => s.profile.ownedShopItemIds.contains(item));
+    final paid = bloc.stream.firstWhere(
+      (s) => s.profile.ownedShopItemIds.contains(item),
+    );
     bloc
       ..add(const ProgressionStarted())
       ..add(toggle);
     final saved = (await paid).profile;
     expect(saved.coins, 1000 - cost);
-    expect(LayeredCharacterRig.hero(saved).layer.bodyPath, endsWith('/outfit_frost.svg'));
-    final removed = bloc.stream.firstWhere((s) => s.profile.equippedItemsFor(hero).isEmpty);
+    expect(
+      LayeredCharacterRig.hero(saved).layer.bodyPath,
+      endsWith('/outfit_frost.svg'),
+    );
+    final removed = bloc.stream.firstWhere(
+      (s) => s.profile.equippedItemsFor(hero).isEmpty,
+    );
     bloc.add(toggle);
     final plain = (await removed).profile;
     expect(plain.ownedShopItemIds, contains(item));
     expect(plain.coins, saved.coins);
-    expect(LayeredCharacterRig.hero(plain).layer.bodyPath, endsWith('/outfit_rags_knight.svg'));
+    expect(
+      LayeredCharacterRig.hero(plain).layer.bodyPath,
+      endsWith('/outfit_rags_knight.svg'),
+    );
     await bloc.close();
   });
 

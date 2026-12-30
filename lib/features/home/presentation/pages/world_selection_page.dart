@@ -296,7 +296,12 @@ class _WorldCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                CompanionFigure(companionId: companionId, level: HeroVisualCatalog.starterLevel, size: 138, animate: false),
+                CompanionFigure(
+                  companionId: companionId,
+                  level: HeroVisualCatalog.starterLevel,
+                  size: 138,
+                  animate: false,
+                ),
                 const SizedBox(height: 12),
                 Text(
                   title,

@@ -145,6 +145,18 @@ void main() {
       await tester.pump();
       await tester.tap(guest);
       await tester.tap(guest);
+      // The bloc was booted in runAsync. Let the real profile write finish
+      // before advancing the app gate's animation in the test clock.
+      for (
+        var i = 0;
+        i < 30 && !sl<SettingsCubit>().state.hasCompletedOnboarding;
+        i++
+      ) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+      }
       await pumpFrames(tester, 12);
       final profile = progression.state.profile;
       expect(profile.name, 'Mina');
