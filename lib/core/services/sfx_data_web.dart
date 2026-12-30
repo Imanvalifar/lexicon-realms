@@ -2,15 +2,10 @@ import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
-@JS('window.__getLexiconSfxB64')
-external JSString? getLexiconSfxB64(JSString name);
+@JS('lexiconStartup.sound')
+external JSPromise<JSString?> _sound(JSString name);
 
-List<int>? getBundledSfxBytes(String fileName) {
-  try {
-    final b64 = getLexiconSfxB64(fileName.toJS)?.toDart;
-    if (b64 == null) return null;
-    return Uint8List.fromList(base64Decode(b64));
-  } catch (_) {
-    return null;
-  }
+Future<Uint8List?> getBundledSfxBytes(String fileName) async {
+  final b64 = (await _sound(fileName.toJS).toDart)?.toDart;
+  return b64 == null ? null : base64Decode(b64);
 }

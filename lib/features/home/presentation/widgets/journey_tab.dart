@@ -437,7 +437,9 @@ class _JourneyTabState extends State<JourneyTab> {
           name: profile.name,
           title: context.l10n.heroRole(spec),
           upgradeCost: upgradeCost,
-          subtitle: continueSubtitle,
+          subtitle: bundle == null
+              ? context.l10n.loadingAdventure
+              : continueSubtitle,
           onCustomize: () => showCompanionArmorySheet(context),
           onPlay: recommended == null
               ? null
