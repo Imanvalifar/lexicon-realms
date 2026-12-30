@@ -360,7 +360,14 @@ class _ReaderSettingsState extends State<ReaderSettingsPage>
                     );
                   },
                 ),
-                GuideTarget(GuideId.voices, 0, child: title(l.voiceNarrators)),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GuideTarget(
+                    GuideId.voices,
+                    0,
+                    child: title(l.voiceNarrators),
+                  ),
+                ),
                 if (!sl<SettingsCubit>().state.ttsEnabled)
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,

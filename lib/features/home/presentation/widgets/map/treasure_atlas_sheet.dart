@@ -148,23 +148,18 @@ class _TreasureAtlasSheet extends StatelessWidget {
                   );
                   final stars = policy.starsForMap(map, stages, profile);
                   final isActive = map.id == activeMapId;
-                  return GuideTarget.when(
-                    isActive,
-                    GuideId.atlas,
-                    0,
-                    child: _AtlasTile(
-                      map: map,
-                      theme: theme,
-                      unlocked: unlocked,
-                      completed: completed,
-                      isActive: isActive,
-                      donePlaces: done,
-                      totalPlaces: mapStages.length,
-                      stars: stars,
-                      onTap: unlocked
-                          ? () => Navigator.of(context).pop(map.id)
-                          : null,
-                    ),
+                  return _AtlasTile(
+                    map: map,
+                    theme: theme,
+                    unlocked: unlocked,
+                    completed: completed,
+                    isActive: isActive,
+                    donePlaces: done,
+                    totalPlaces: mapStages.length,
+                    stars: stars,
+                    onTap: unlocked
+                        ? () => Navigator.of(context).pop(map.id)
+                        : null,
                   );
                 },
               ),
@@ -230,19 +225,26 @@ class _AtlasTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                SizedBox(
-                  width: 64,
-                  height: 56,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: RealmScene(
-                      location: map.id,
-                      thumbnail: true,
-                      shade: unlocked ? Colors.transparent : Colors.black54,
-                      child: unlocked ? null : const Icon(
-                        Icons.lock_rounded,
-                        color: Colors.white,
-                        size: 21,
+                GuideTarget.when(
+                  isActive,
+                  GuideId.atlas,
+                  0,
+                  child: SizedBox(
+                    width: 64,
+                    height: 56,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: RealmScene(
+                        location: map.id,
+                        thumbnail: true,
+                        shade: unlocked ? Colors.transparent : Colors.black54,
+                        child: unlocked
+                            ? null
+                            : const Icon(
+                                Icons.lock_rounded,
+                                color: Colors.white,
+                                size: 21,
+                              ),
                       ),
                     ),
                   ),

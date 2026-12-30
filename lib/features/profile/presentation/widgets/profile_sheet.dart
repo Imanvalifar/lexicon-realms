@@ -182,23 +182,15 @@ class _ProfileSheetState extends State<ProfileSheet> {
                       const SizedBox(height: 12),
                       const CloudAccountSection(),
                       const SizedBox(height: 12),
-                      GuideTarget(
-                        GuideId.profile,
-                        0,
-                        child: _NameField(
-                          controller: _nameController,
-                          onCommit: () {
-                            _commitName();
-                            FocusScope.of(context).unfocus();
-                          },
-                        ),
+                      _NameField(
+                        controller: _nameController,
+                        onCommit: () {
+                          _commitName();
+                          FocusScope.of(context).unfocus();
+                        },
                       ),
                       const SizedBox(height: 12),
-                      const GuideTarget(
-                        GuideId.profile,
-                        1,
-                        child: _HeroPicker(),
-                      ),
+                      const _HeroPicker(),
                     ],
                   ),
                 ),
@@ -324,9 +316,13 @@ class _NameField extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide.none,
             ),
-            suffixIcon: IconButton(
-              icon: Icon(Icons.check_rounded, color: palette.success),
-              onPressed: onCommit,
+            suffixIcon: GuideTarget(
+              GuideId.profile,
+              0,
+              child: IconButton(
+                icon: Icon(Icons.check_rounded, color: palette.success),
+                onPressed: onCommit,
+              ),
             ),
           ),
           onSubmitted: (_) => onCommit(),
@@ -389,15 +385,21 @@ class _HeroPicker extends StatelessWidget {
                 children: [
                   for (final hero in CompanionCatalog.companionsFor(palette.mode))
                     if (owned.contains(hero.id))
-                      SizedBox(
-                        width: (constraints.maxWidth - 10) / 2,
-                        child: _HeroOption(
-                          label: hero.name,
-                          subtitle: hero.title,
-                          companionId: hero.id,
-                          selected: selected == hero.id,
-                          accent: hero.primaryColor,
-                          onTap: () => progression.add(CompanionSelected(hero.id)),
+                      GuideTarget.when(
+                        selected == hero.id,
+                        GuideId.profile,
+                        1,
+                        child: SizedBox(
+                          width: (constraints.maxWidth - 10) / 2,
+                          child: _HeroOption(
+                            label: hero.name,
+                            subtitle: hero.title,
+                            companionId: hero.id,
+                            selected: selected == hero.id,
+                            accent: hero.primaryColor,
+                            onTap: () =>
+                                progression.add(CompanionSelected(hero.id)),
+                          ),
                         ),
                       ),
                 ],

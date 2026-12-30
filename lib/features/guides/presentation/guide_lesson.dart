@@ -205,15 +205,19 @@ class _GuideLessonState extends State<GuideLesson> {
             _anchor = null;
             _measure(run, scope!.targets, size);
           }
-          final target = _anchor;
+          final position = GuidePosition(
+            _anchor,
+            edges,
+            largeText: largeText,
+          ).fitted(size);
           return Material(
             type: MaterialType.transparency,
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CustomPaint(painter: _Spotlight(target, p.gold)),
+                CustomPaint(painter: _Spotlight(position.target, p.gold)),
                 CustomSingleChildLayout(
-                  delegate: GuidePosition(target, edges, largeText: largeText),
+                  delegate: position,
                   child: GuideCard(
                     key: ValueKey(run.step),
                     run: run,
@@ -278,6 +282,14 @@ class GuidePosition extends SingleChildLayoutDelegate {
   final EdgeInsets edges;
   final bool tip;
   final bool largeText;
+  // When the target takes up the whole safe area, use the same readable
+  // fallback as a missing anchor. Never draw a ring behind the card.
+  GuidePosition fitted(Size size) {
+    final rect = target;
+    if (rect == null || !_area(size).overlaps(rect)) return this;
+    return GuidePosition(null, edges, largeText: largeText);
+  }
+
   Rect _area(Size size) {
     final safe = edges.deflateRect(Offset.zero & size);
     final bounds = safe.deflate(math.min(12, safe.shortestSide * .05));

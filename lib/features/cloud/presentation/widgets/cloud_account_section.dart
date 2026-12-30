@@ -32,12 +32,16 @@ class CloudAccountSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  state.isAuthenticated
-                      ? Icons.cloud_done_rounded
-                      : Icons.cloud_outlined,
-                  color: palette.accent,
-                  size: 22,
+                GuideTarget(
+                  GuideId.account,
+                  0,
+                  child: Icon(
+                    state.isAuthenticated
+                        ? Icons.cloud_done_rounded
+                        : Icons.cloud_outlined,
+                    color: palette.accent,
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -62,13 +66,9 @@ class CloudAccountSection extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             if (state.isAuthenticated)
-              GuideTarget(
-                GuideId.account,
-                1,
-                child: _SignedInBody(state: state, cubit: cubit),
-              )
+              _SignedInBody(state: state, cubit: cubit)
             else
-              const GuideTarget(GuideId.account, 0, child: _GuestBody()),
+              const _GuestBody(),
             if (showNotice) ...[
               const SizedBox(height: 10),
               Text(
@@ -208,13 +208,17 @@ class _SignedInBody extends StatelessWidget {
               ),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(
-                statusText,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: statusColor,
+              child: GuideTarget(
+                GuideId.account,
+                1,
+                child: Text(
+                  statusText,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: statusColor,
+                  ),
                 ),
               ),
             ),

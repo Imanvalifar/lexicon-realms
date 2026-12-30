@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_card.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_lesson.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart'
@@ -146,8 +148,39 @@ class GuideDriver {
   }
 
   Future<void> shot(String name, {String? locale}) async {
+    if (captureDir.isNotEmpty) await settle(275);
+    final card = find.byType(GuideCard);
+    if (card.evaluate().isNotEmpty) {
+      final layout = find.ancestor(
+        of: card,
+        matching: find.byWidgetPredicate(
+          (w) => w is CustomSingleChildLayout && w.delegate is GuidePosition,
+        ),
+      );
+      final position =
+          tester.widget<CustomSingleChildLayout>(layout).delegate
+              as GuidePosition;
+      final target = position.target;
+      if (const {
+        'scenery',
+        'account',
+        'profile',
+        'atlas',
+        'review',
+        'trophies',
+        'voices',
+      }.contains(name)) {
+        expect(target, isNotNull, reason: 'Missing spotlight in $name');
+      }
+      if (target != null) {
+        expect(
+          tester.getRect(card).overlaps(target.inflate(6)),
+          isFalse,
+          reason: 'Covered spotlight in $name',
+        );
+      }
+    }
     if (captureDir.isEmpty) return;
-    await settle(275);
     final box =
         boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     await tester.runAsync(() async {

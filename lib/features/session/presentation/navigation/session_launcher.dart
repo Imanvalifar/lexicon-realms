@@ -85,21 +85,21 @@ Future<void> showSrsModePicker(BuildContext context) async {
                   const GuideButton(GuideId.review),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: GuideTarget(
-                      GuideId.review,
-                      0,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            sheetContext.l10n.smartReviewDojo,
-                            style: const TextStyle(
-                              fontFamily: 'Fredoka',
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                            ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          sheetContext.l10n.smartReviewDojo,
+                          style: const TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
                           ),
-                          Text(
+                        ),
+                        GuideTarget(
+                          GuideId.review,
+                          0,
+                          child: Text(
                             dueCount > 0
                                 ? sheetContext.l10n.dueWordsToday(dueCount)
                                 : sheetContext.l10n.noDueCardsWarmup,
@@ -109,8 +109,8 @@ Future<void> showSrsModePicker(BuildContext context) async {
                               fontSize: 14,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

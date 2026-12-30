@@ -118,15 +118,16 @@ class TrophiesTab extends StatelessWidget {
             final cols = constraints.maxWidth >= 900 ? 4 : 2;
             const gap = 12.0;
             final w = (constraints.maxWidth - gap * (cols - 1)) / cols;
-            return GuideTarget(
-              GuideId.trophies,
-              0,
-              child: Wrap(
-                spacing: gap,
-                runSpacing: gap,
-                children: [
-                  for (final s in stats)
-                    SizedBox(
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final s in stats)
+                  GuideTarget.when(
+                    s.$3 == Icons.star_rounded,
+                    GuideId.trophies,
+                    0,
+                    child: SizedBox(
                       width: w,
                       child: GlassCard(
                         padding: const EdgeInsets.all(14),
@@ -164,22 +165,25 @@ class TrophiesTab extends StatelessWidget {
                         ),
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             );
           },
         ),
         const SizedBox(height: 20),
-        GuideTarget(
-          GuideId.trophies,
-          1,
-          child: Text(
-            context.l10n.achievements,
-            style: TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: palette.textPrimary,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: GuideTarget(
+            GuideId.trophies,
+            1,
+            child: Text(
+              context.l10n.achievements,
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: palette.textPrimary,
+              ),
             ),
           ),
         ),
