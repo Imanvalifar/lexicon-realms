@@ -34,7 +34,15 @@ class GuideState {
 /// progress. Interrupting a replay never resurrects a dismissed first visit.
 class GuideCubit extends Cubit<GuideState> {
   GuideCubit(this.repository, this.scope)
-    : super(GuideState(repository.read(scope)));
+    : super(GuideState(repository.read(scope))) {
+    // Presence of an unopened entry means the invitation was already shown.
+    // Keep it separate from starting, skipping or completing the lesson.
+    _shown.addAll(
+      state.records.keys.where(
+        (id) => state.record(id).status == GuideStatus.notStarted,
+      ),
+    );
+  }
   static String scopeFor(String? account, WorldMode world) {
     final user = account == null
         ? 'guest'
@@ -85,7 +93,13 @@ class GuideCubit extends Cubit<GuideState> {
       if (state.record(next.id).status.finished || !_shown.add(next.id)) {
         continue;
       }
-      _publish(offer: next);
+      if (state.records.containsKey(next.id)) {
+        _publish(offer: next);
+      } else {
+        final records = {...state.records, next.id: unopened};
+        _publish(offer: next, records: records);
+        _write(() => repository.save(scope, records));
+      }
       _timer = Timer(const Duration(seconds: 5), () => withdraw(next.owner));
       return;
     }

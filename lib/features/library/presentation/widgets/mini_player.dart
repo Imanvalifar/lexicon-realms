@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,48 +75,53 @@ class LibraryMiniPlayer extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Semantics(
-                            label: l.libraryExpand,
-                            button: true,
-                            child: InkWell(
-                              onTap: () => showPlayer(context),
-                              child: Padding(
-                                padding: const EdgeInsetsDirectional.fromSTEB(
-                                  15,
-                                  9,
-                                  5,
-                                  9,
-                                ),
-                                child: Row(
-                                  children: [
-                                    EditionCover(item, width: 37),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            item.title,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            textDirection: TextDirection.ltr,
-                                            style: context.bodyCopy(
-                                              15,
-                                              context.ink,
-                                              FontWeight.w900,
+                          child: GuideTarget(
+                            GuideId.mini,
+                            0,
+                            child: Semantics(
+                              label: l.libraryExpand,
+                              button: true,
+                              child: InkWell(
+                                onTap: () => showPlayer(context),
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    15,
+                                    9,
+                                    5,
+                                    9,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      EditionCover(item, width: 37),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              item.title,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              textDirection: TextDirection.ltr,
+                                              style: context.bodyCopy(
+                                                15,
+                                                context.ink,
+                                                FontWeight.w900,
+                                              ),
                                             ),
-                                          ),
-                                          _PositionLabel(player, state),
-                                        ],
+                                            _PositionLabel(player, state),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
+                        const GuideButton(GuideId.mini),
                         IconButton(
                           tooltip: playing ? l.libraryPause : l.libraryPlay,
                           onPressed: player.toggle,

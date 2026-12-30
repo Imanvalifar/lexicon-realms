@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,6 +36,7 @@ class DetailsPage extends StatelessWidget {
         appBar: ReadingBar(
           story != null ? l.storiesTitle : l.libraryBooks,
           actions: [
+            const GuideButton(GuideId.details),
             IconButton(
               tooltip: l.libraryBookmarks,
               onPressed: () => showBookmarks(context, current),
@@ -95,7 +97,11 @@ class DetailsPage extends StatelessWidget {
                           const SizedBox(height: 22),
                           Text(l.libraryDownloads, style: context.heading(19)),
                           const SizedBox(height: 12),
-                          TransferPanel(current),
+                          GuideTarget(
+                            GuideId.details,
+                            1,
+                            child: TransferPanel(current),
+                          ),
                         ],
                         if (count > 0) ...[
                           const SizedBox(height: 26),
@@ -208,23 +214,27 @@ class _TitleInfo extends StatelessWidget {
         BlocSelector<DownloadCubit, Map<String, Transfer>, bool>(
           bloc: sl<DownloadCubit>(),
           selector: (entries) => entries[item.uid]?.busy == true,
-          builder: (context, busy) => Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            alignment: wide ? WrapAlignment.start : WrapAlignment.center,
-            children: [
-              ReadingButton(
-                l.storyOpenReader,
-                Icons.auto_stories_rounded,
-                primary: true,
-                onPressed: busy ? null : () => readItem(context, item),
-              ),
-              ReadingButton(
-                l.listen,
-                Icons.headphones_rounded,
-                onPressed: busy ? null : () => listenItem(context, item),
-              ),
-            ],
+          builder: (context, busy) => GuideTarget(
+            GuideId.details,
+            0,
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              alignment: wide ? WrapAlignment.start : WrapAlignment.center,
+              children: [
+                ReadingButton(
+                  l.storyOpenReader,
+                  Icons.auto_stories_rounded,
+                  primary: true,
+                  onPressed: busy ? null : () => readItem(context, item),
+                ),
+                ReadingButton(
+                  l.listen,
+                  Icons.headphones_rounded,
+                  onPressed: busy ? null : () => listenItem(context, item),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 10),

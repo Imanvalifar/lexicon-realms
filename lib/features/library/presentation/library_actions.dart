@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -230,45 +231,76 @@ Future<void> showBookmarks(
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
             children: [
-              Text(labels.libraryBookmarks, style: context.heading(21)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      labels.libraryBookmarks,
+                      style: context.heading(21),
+                    ),
+                  ),
+                  const GuideButton(GuideId.bookmarks),
+                ],
+              ),
               const SizedBox(height: 16),
               if (entries.isEmpty)
-                Text(labels.libraryNoBookmarks, style: context.bodyCopy()),
+                GuideTarget(
+                  GuideId.bookmarks,
+                  0,
+                  child: Text(
+                    labels.libraryNoBookmarks,
+                    style: context.bodyCopy(),
+                  ),
+                ),
               for (final entry in entries)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    entry.activity == Activity.read
-                        ? Icons.auto_stories_outlined
-                        : Icons.headphones_rounded,
-                    color: context.accent,
+                GuideTarget.when(
+                  entry == entries.first,
+                  GuideId.bookmarks,
+                  0,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      entry.activity == Activity.read
+                          ? Icons.auto_stories_outlined
+                          : Icons.headphones_rounded,
+                      color: context.accent,
+                    ),
+                    title: Text(
+                      context.partLabel(item, entry.part),
+                      style: context.bodyCopy(16, context.ink),
+                    ),
+                    subtitle: Text(
+                      entry.activity == Activity.read
+                          ? '${labels.libraryReading} · ${(item.fraction(entry) * 100).round()}%'
+                          : entry.mode == NarrationMode.recording
+                          ? clockLabel(entry.milliseconds)
+                          : labels.librarySentence(entry.sentence + 1),
+                      style: context.bodyCopy(14),
+                    ),
+                    trailing: GuideTarget.when(
+                      entry == entries.first,
+                      GuideId.bookmarks,
+                      1,
+                      child: IconButton(
+                        tooltip: labels.libraryDeleteBookmark,
+                        color: context.muted,
+                        icon: const Icon(Icons.delete_outline_rounded),
+                        onPressed: () async {
+                          try {
+                            await store.removeBookmark(entry.bookmarkId!);
+                            if (ctx.mounted) {
+                              update(() => entries.remove(entry));
+                            }
+                          } catch (_) {
+                            if (ctx.mounted) {
+                              ctx.notice(labels.libraryStorageError);
+                            }
+                          }
+                        },
+                      ),
+                    ),
+                    onTap: () => Navigator.pop(ctx, entry),
                   ),
-                  title: Text(
-                    context.partLabel(item, entry.part),
-                    style: context.bodyCopy(16, context.ink),
-                  ),
-                  subtitle: Text(
-                    entry.activity == Activity.read
-                        ? '${labels.libraryReading} · ${(item.fraction(entry) * 100).round()}%'
-                        : entry.mode == NarrationMode.recording
-                        ? clockLabel(entry.milliseconds)
-                        : labels.librarySentence(entry.sentence + 1),
-                    style: context.bodyCopy(14),
-                  ),
-                  trailing: IconButton(
-                    tooltip: labels.libraryDeleteBookmark,
-                    color: context.muted,
-                    icon: const Icon(Icons.delete_outline_rounded),
-                    onPressed: () async {
-                      try {
-                        await store.removeBookmark(entry.bookmarkId!);
-                        if (ctx.mounted) update(() => entries.remove(entry));
-                      } catch (_) {
-                        if (ctx.mounted) ctx.notice(labels.libraryStorageError);
-                      }
-                    },
-                  ),
-                  onTap: () => Navigator.pop(ctx, entry),
                 ),
             ],
           ),

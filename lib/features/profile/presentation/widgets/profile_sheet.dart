@@ -3,6 +3,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_account_section.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -154,6 +155,7 @@ class _ProfileSheetState extends State<ProfileSheet> {
                         ),
                       ),
                     ),
+                    const GuideButton(GuideId.profile),
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
                       icon: Icon(
@@ -180,15 +182,23 @@ class _ProfileSheetState extends State<ProfileSheet> {
                       const SizedBox(height: 12),
                       const CloudAccountSection(),
                       const SizedBox(height: 12),
-                      _NameField(
-                        controller: _nameController,
-                        onCommit: () {
-                          _commitName();
-                          FocusScope.of(context).unfocus();
-                        },
+                      GuideTarget(
+                        GuideId.profile,
+                        0,
+                        child: _NameField(
+                          controller: _nameController,
+                          onCommit: () {
+                            _commitName();
+                            FocusScope.of(context).unfocus();
+                          },
+                        ),
                       ),
                       const SizedBox(height: 12),
-                      const _HeroPicker(),
+                      const GuideTarget(
+                        GuideId.profile,
+                        1,
+                        child: _HeroPicker(),
+                      ),
                     ],
                   ),
                 ),

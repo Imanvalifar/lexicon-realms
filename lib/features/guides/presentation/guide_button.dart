@@ -120,6 +120,7 @@ class _GuideButtonState extends State<GuideButton> with WidgetsBindingObserver {
         final route = ModalRoute.of(context);
         if (route != null &&
             (!route.isCurrent || route.animation?.isCompleted == false)) {
+          if (route.isCurrent) _schedule();
           return;
         }
         if ((Scaffold.maybeOf(context)?.isEndDrawerOpen ?? false) &&

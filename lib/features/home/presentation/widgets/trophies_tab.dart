@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -22,14 +23,54 @@ class TrophiesTab extends StatelessWidget {
 
     final l10n = context.l10n;
     final stats = [
-      (l10n.stagesWon, '${profile.totalStagesCompleted}', Icons.map_rounded, palette.primary),
-      (l10n.perfectRuns, '${profile.perfectStages}', Icons.diamond_rounded, palette.accent),
-      (l10n.bossesSlain, '${profile.bossesDefeated}', Icons.workspace_premium_rounded, palette.gold),
-      (l10n.totalStars, '${profile.totalStars}', Icons.star_rounded, palette.gold),
-      (l10n.bestCombo, '${profile.bestCombo}x', Icons.bolt_rounded, palette.primary),
-      (l10n.accuracy, '${(profile.accuracy * 100).round()}%', Icons.track_changes_rounded, palette.success),
-      (l10n.wordsSeen, '${profile.encounteredWordIds.length}', Icons.menu_book_rounded, palette.accent),
-      (l10n.longestStreak, '${profile.longestStreak}d', Icons.local_fire_department_rounded, palette.danger),
+      (
+        l10n.stagesWon,
+        '${profile.totalStagesCompleted}',
+        Icons.map_rounded,
+        palette.primary,
+      ),
+      (
+        l10n.perfectRuns,
+        '${profile.perfectStages}',
+        Icons.diamond_rounded,
+        palette.accent,
+      ),
+      (
+        l10n.bossesSlain,
+        '${profile.bossesDefeated}',
+        Icons.workspace_premium_rounded,
+        palette.gold,
+      ),
+      (
+        l10n.totalStars,
+        '${profile.totalStars}',
+        Icons.star_rounded,
+        palette.gold,
+      ),
+      (
+        l10n.bestCombo,
+        '${profile.bestCombo}x',
+        Icons.bolt_rounded,
+        palette.primary,
+      ),
+      (
+        l10n.accuracy,
+        '${(profile.accuracy * 100).round()}%',
+        Icons.track_changes_rounded,
+        palette.success,
+      ),
+      (
+        l10n.wordsSeen,
+        '${profile.encounteredWordIds.length}',
+        Icons.menu_book_rounded,
+        palette.accent,
+      ),
+      (
+        l10n.longestStreak,
+        '${profile.longestStreak}d',
+        Icons.local_fire_department_rounded,
+        palette.danger,
+      ),
     ];
 
     return ListView(
@@ -40,11 +81,8 @@ class TrophiesTab extends StatelessWidget {
           gradient: palette.heroCardGradient,
           child: Row(
             children: [
-              SvgAsset(
-                GameArt.of(context).trophyGold,
-                width: 56,
-                height: 64,
-              ),
+              const GuideButton(GuideId.trophies),
+              SvgAsset(GameArt.of(context).trophyGold, width: 56, height: 64),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -80,61 +118,69 @@ class TrophiesTab extends StatelessWidget {
             final cols = constraints.maxWidth >= 900 ? 4 : 2;
             const gap = 12.0;
             final w = (constraints.maxWidth - gap * (cols - 1)) / cols;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (final s in stats)
-                  SizedBox(
-                    width: w,
-                    child: GlassCard(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          Icon(s.$3, color: s.$4, size: 26),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  s.$2,
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontSize: 21,
-                                    fontWeight: FontWeight.w700,
-                                    color: s.$4,
+            return GuideTarget(
+              GuideId.trophies,
+              0,
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final s in stats)
+                    SizedBox(
+                      width: w,
+                      child: GlassCard(
+                        padding: const EdgeInsets.all(14),
+                        child: Row(
+                          children: [
+                            Icon(s.$3, color: s.$4, size: 26),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    s.$2,
+                                    style: TextStyle(
+                                      fontFamily: 'Fredoka',
+                                      fontSize: 21,
+                                      fontWeight: FontWeight.w700,
+                                      color: s.$4,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  s.$1,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Nunito',
-                                    fontSize: 12,
-                                    color: palette.textSecondary,
+                                  Text(
+                                    s.$1,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 12,
+                                      color: palette.textSecondary,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             );
           },
         ),
         const SizedBox(height: 20),
-        Text(
-          context.l10n.achievements,
-          style: TextStyle(
-            fontFamily: 'Fredoka',
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: palette.textPrimary,
+        GuideTarget(
+          GuideId.trophies,
+          1,
+          child: Text(
+            context.l10n.achievements,
+            style: TextStyle(
+              fontFamily: 'Fredoka',
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: palette.textPrimary,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -151,8 +197,12 @@ class TrophiesTab extends StatelessWidget {
                   SizedBox(
                     width: w,
                     child: _TrophyPedestalCard(
-                      title: context.l10n.achievementTitle(achievements[i].achievement.id),
-                      description: context.l10n.achievementDescription(achievements[i].achievement.id),
+                      title: context.l10n.achievementTitle(
+                        achievements[i].achievement.id,
+                      ),
+                      description: context.l10n.achievementDescription(
+                        achievements[i].achievement.id,
+                      ),
                       rewardCoins: achievements[i].achievement.rewardCoins,
                       progress: achievements[i].current,
                       target: achievements[i].achievement.target,
@@ -194,7 +244,9 @@ class _TrophyPedestalCard extends StatelessWidget {
     final ratio = target <= 0 ? 0.0 : (progress / target).clamp(0.0, 1.0);
 
     return GlassCard(
-      borderColor: isUnlocked ? palette.gold.withValues(alpha: 0.55) : palette.borderSubtle,
+      borderColor: isUnlocked
+          ? palette.gold.withValues(alpha: 0.55)
+          : palette.borderSubtle,
       child: Row(
         children: [
           RepaintBoundary(
@@ -229,7 +281,9 @@ class _TrophyPedestalCard extends StatelessWidget {
                           fontFamily: 'Fredoka',
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
-                          color: isUnlocked ? palette.gold : palette.textPrimary,
+                          color: isUnlocked
+                              ? palette.gold
+                              : palette.textPrimary,
                         ),
                       ),
                     ),
@@ -244,7 +298,11 @@ class _TrophyPedestalCard extends StatelessWidget {
                             color: palette.gold,
                           ),
                         ),
-                        SvgAsset(GameArt.of(context).coin, width: 16, height: 16),
+                        SvgAsset(
+                          GameArt.of(context).coin,
+                          width: 16,
+                          height: 16,
+                        ),
                       ],
                     ),
                   ],

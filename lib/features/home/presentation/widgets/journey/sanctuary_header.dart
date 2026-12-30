@@ -1,6 +1,7 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -36,30 +37,34 @@ class SanctuaryHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 5, 8, 3),
       child: LayoutBuilder(
         builder: (context, box) {
-          final compact = box.maxWidth < 362;
-          final level = Tooltip(
-            message: rank,
-            child: Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [palette.accent, palette.primary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+          final compact = box.maxWidth < 410;
+          final level = GuideTarget(
+            GuideId.journey,
+            0,
+            child: Tooltip(
+              message: rank,
+              child: Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    colors: [palette.accent, palette.primary],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                 ),
-              ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  '${profile.level}',
-                  style: const TextStyle(
-                    fontFamily: 'Fredoka',
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '${profile.level}',
+                    style: const TextStyle(
+                      fontFamily: 'Fredoka',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -72,21 +77,26 @@ class SanctuaryHeader extends StatelessWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: Container(
                     decoration: panel,
-                    padding: const EdgeInsets.all(5),
+                    padding: EdgeInsets.all(box.maxWidth < 335 ? 2 : 5),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (compact)
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              level,
-                              CircularProgressIndicator(
-                                value: profile.levelProgress,
-                                strokeWidth: 2,
-                                color: palette.gold,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  level,
+                                  CircularProgressIndicator(
+                                    value: profile.levelProgress,
+                                    strokeWidth: 2,
+                                    color: palette.gold,
+                                  ),
+                                ],
                               ),
-                            ],
+                            ),
                           )
                         else ...[
                           level,
@@ -135,10 +145,13 @@ class SanctuaryHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 5),
+              const GuideButton(GuideId.journey),
               Container(
                 decoration: panel,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                padding: EdgeInsets.symmetric(
+                  horizontal: box.maxWidth < 335 ? 3 : 8,
+                  vertical: 8,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -151,7 +164,7 @@ class SanctuaryHeader extends StatelessWidget {
                     ConstrainedBox(
                       constraints: BoxConstraints(
                         maxWidth: compact
-                            ? (box.maxWidth - 248).clamp(25, 54)
+                            ? (box.maxWidth - 296).clamp(25, 54)
                             : 66,
                       ),
                       child: FittedBox(

@@ -7,6 +7,7 @@ import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dar
 import 'package:lexicon_realms/features/cloud/presentation/widgets/change_password_dialog.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_messages.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/phone_verification_dialog.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,13 +53,22 @@ class CloudAccountSection extends StatelessWidget {
                     ),
                   ),
                 ),
+                GuideButton(
+                  GuideId.account,
+                  ready: !state.isBusy,
+                  automatic: false,
+                ),
               ],
             ),
             const SizedBox(height: 8),
             if (state.isAuthenticated)
-              _SignedInBody(state: state, cubit: cubit)
+              GuideTarget(
+                GuideId.account,
+                1,
+                child: _SignedInBody(state: state, cubit: cubit),
+              )
             else
-              const _GuestBody(),
+              const GuideTarget(GuideId.account, 0, child: _GuestBody()),
             if (showNotice) ...[
               const SizedBox(height: 10),
               Text(

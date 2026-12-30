@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
@@ -251,12 +252,16 @@ class _JourneyTabState extends State<JourneyTab> {
           ),
         ),
 
-        bonuses: HeroBonusRack(
-          palette: palette,
-          level: compLevel,
-          tierTitle: context.l10n.heroTier(tierTitle),
-          xpBonus: xpBonus,
-          coinBonus: coinBonus,
+        bonuses: GuideTarget(
+          GuideId.journey,
+          2,
+          child: HeroBonusRack(
+            palette: palette,
+            level: compLevel,
+            tierTitle: context.l10n.heroTier(tierTitle),
+            xpBonus: xpBonus,
+            coinBonus: coinBonus,
+          ),
         ),
 
         message: AnimatedSwitcher(

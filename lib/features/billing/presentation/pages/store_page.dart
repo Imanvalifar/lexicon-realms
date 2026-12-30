@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/billing/domain/services/billing_catalog.
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_state.dart';
 import 'package:lexicon_realms/features/billing/presentation/widgets/redeem_code_dialog.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -105,6 +106,7 @@ class StorePage extends StatelessWidget {
               ),
             ),
             actions: [
+              GuideButton(GuideId.store, ready: !state.isBusy),
               IconButton(
                 tooltip: l10n.done,
                 onPressed: () => Navigator.of(context).pop(),
@@ -116,12 +118,16 @@ class StorePage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
               children: [
-                Text(
-                  l10n.storeFree,
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontWeight: FontWeight.w700,
-                    color: palette.textSecondary,
+                GuideTarget(
+                  GuideId.store,
+                  0,
+                  child: Text(
+                    l10n.storeFree,
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontWeight: FontWeight.w700,
+                      color: palette.textSecondary,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -164,11 +170,15 @@ class StorePage extends StatelessWidget {
                   ),
                 if (state.pending) ...[
                   const SizedBox(height: 10),
-                  Semantics(
-                    liveRegion: true,
-                    child: _StatusBanner(
-                      message: l10n.storePending,
-                      color: palette.textPrimary,
+                  GuideTarget(
+                    GuideId.store,
+                    1,
+                    child: Semantics(
+                      liveRegion: true,
+                      child: _StatusBanner(
+                        message: l10n.storePending,
+                        color: palette.textPrimary,
+                      ),
                     ),
                   ),
                   if (state.canDismiss)

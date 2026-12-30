@@ -2,6 +2,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -90,7 +91,7 @@ class _TreasureAtlasSheet extends StatelessWidget {
                       size: 24,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const GuideButton(GuideId.atlas),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,18 +148,23 @@ class _TreasureAtlasSheet extends StatelessWidget {
                   );
                   final stars = policy.starsForMap(map, stages, profile);
                   final isActive = map.id == activeMapId;
-                  return _AtlasTile(
-                    map: map,
-                    theme: theme,
-                    unlocked: unlocked,
-                    completed: completed,
-                    isActive: isActive,
-                    donePlaces: done,
-                    totalPlaces: mapStages.length,
-                    stars: stars,
-                    onTap: unlocked
-                        ? () => Navigator.of(context).pop(map.id)
-                        : null,
+                  return GuideTarget.when(
+                    isActive,
+                    GuideId.atlas,
+                    0,
+                    child: _AtlasTile(
+                      map: map,
+                      theme: theme,
+                      unlocked: unlocked,
+                      completed: completed,
+                      isActive: isActive,
+                      donePlaces: done,
+                      totalPlaces: mapStages.length,
+                      stars: stars,
+                      onTap: unlocked
+                          ? () => Navigator.of(context).pop(map.id)
+                          : null,
+                    ),
                   );
                 },
               ),

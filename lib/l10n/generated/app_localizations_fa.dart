@@ -5787,10 +5787,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get guideControls => 'دکمه‌های پاسخ';
 
   @override
-  String get guideGameTip =>
-      'یک دور تمرین کن. هر وقت آماده بودی بازی اصلی را شروع کن.';
-
-  @override
   String get guideKidTry => 'بیا امتحان کنیم!';
 
   @override
@@ -5818,7 +5814,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get guideJourney2 =>
-      'عدد کنار پیکان‌ها هزینهٔ ارتقاست. اول دکمهٔ لباس را بزن و پاداش وسایل را مقایسه کن.';
+      'کنار پیکان‌های ارتقا، هزینه را به سکه ببین. با دکمهٔ لباس اول وسایل را مقایسه کن.';
 
   @override
   String get guideJourney3 =>
@@ -5884,7 +5880,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get guideArmory2 =>
-      'در بخش ست‌ها پنج تکه را با هم امتحان کن. در هر دسته، وسایلی را که داری فیلتر کن تا آن‌ها را بپوشی یا برداری.';
+      'در بخش ست‌ها یک دست لباس را امتحان کن. برای ترکیب تکه‌های مختلف، یکی از بخش‌های وسایل را باز کن.';
 
   @override
   String get guideFittingTitle => 'اتاق پرو';
@@ -5939,7 +5935,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get guideResult1 =>
-      'دقت و پاداش‌هایت را ببین. برای یکی از هدف‌های روزانه، امروز پنج واژهٔ متفاوت تمرین کن.';
+      'دقت و پاداش‌هایت را ببین. برای بهتر کردن رکوردت می‌توانی مرحله را دوباره بازی کنی.';
 
   @override
   String get guideResult2 =>
@@ -6013,11 +6009,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get guidePlayer2 =>
-      'وقتی هر دو متن و صدا آماده‌اند، ترتیب را انتخاب کن. اول انگلیسی و بعد فارسی را امتحان کن.';
+      'از منوی روایت، صدا را عوض کن. وقتی هر دو زبان آماده‌اند، اول انگلیسی و بعد فارسی را امتحان کن.';
 
   @override
   String get guidePlayer3 =>
-      'پخش‌کننده را کوچک کن تا هنگام گشتن هم بشنوی. بستن پخش، صدا و نوار را متوقف می‌کند.';
+      'برای شنیدن هنگام جست‌وجو، پخش‌کننده را کوچک کن. توقف آن را می‌بندد و همراه‌خوانی متن را باز می‌کند.';
 
   @override
   String get guideMiniTitle => 'شنیدن در پس‌زمینه';
@@ -6123,6 +6119,45 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get guideTreasure1 =>
       'برای گرفتن گوهر از خانه‌های کناری بگذر و از سنگ‌ها دوری کن. مسیر اختیاری است. صندوقی که باز می‌کنی پاسخ توست.';
+
+  @override
+  String get guideJourneyBonus =>
+      'همراهت جداگانه سطح می‌گیرد. این دو درصد، امتیاز تجربه و سکهٔ اضافه‌ای را که می‌گیری نشان می‌دهند.';
+
+  @override
+  String get guideGearTitle => 'ترکیب لباس‌ها';
+
+  @override
+  String get guideGear1 =>
+      'فقط وسایل خودت را نشان بده. یکی را بپوش یا آن را بردار تا آن بخش به حالت اولیه برگردد.';
+
+  @override
+  String get guideGearKid =>
+      'وسایل خودت را پیدا کن. یکی را تن دوستت کن و بعد آن را بردار تا ظاهرش عوض شود.';
+
+  @override
+  String get guideGear2 =>
+      'برای امتحان کردن، روی تصویر بزن. کدام دکمهٔ نمونه اجازه می‌دهد بدون خرج کردن سکه چیزی را امتحان کنی؟';
+
+  @override
+  String get guideGearCost =>
+      'قیمت یعنی خرید سکه خرج می‌کند. دکمهٔ امتحان را بزن. در این تمرین سکه‌ای خرج نشد.';
+
+  @override
+  String get guideGoals =>
+      'با انجام مأموریت روزانه خودکار سکه می‌گیری. یک هدف را انتخاب کن تا پیشرفت امروزت را ببینی.';
+
+  @override
+  String get guideBookmarks1 =>
+      'روی نشانه بزن تا به همان جا برگردی. کدام نماد تو را به صدای کتاب برمی‌گرداند؟';
+
+  @override
+  String get guideBookmarks2 =>
+      'با حذف، فقط همان نشانه پاک می‌شود. آخرین جای خواندن و شنیدن جداگانه ذخیره می‌شود.';
+
+  @override
+  String get guidePlayerOptions =>
+      'با زمان‌سنج خواب، پخش را در پایان بخش متوقف کن. اگر تنظیم سرعت داری آن را تغییر بده یا با تکرار، بخش را دوباره بشنو.';
 
   @override
   String get guideTreasure2 => 'صندوقی را باز کن که مخالف «hot» روی آن است.';

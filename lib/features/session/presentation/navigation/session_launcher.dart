@@ -4,6 +4,7 @@ import 'package:lexicon_realms/app/theme/mode_visuals.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/domain/services/game_mode_selector.dart';
 import 'package:lexicon_realms/features/session/presentation/pages/game_session_page.dart';
@@ -81,21 +82,35 @@ Future<void> showSrsModePicker(BuildContext context) async {
             children: [
               Row(
                 children: [
-                  const Text('🧠', style: TextStyle(fontSize: 32)),
+                  const GuideButton(GuideId.review),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          sheetContext.l10n.smartReviewDojo,
-                          style: const TextStyle(fontFamily: 'Fredoka', fontSize: 24, fontWeight: FontWeight.w700),
-                        ),
-                        Text(
-                          dueCount > 0 ? sheetContext.l10n.dueWordsToday(dueCount) : sheetContext.l10n.noDueCardsWarmup,
-                          style: const TextStyle(fontFamily: 'Nunito', color: AppColors.textSecondary, fontSize: 14),
-                        ),
-                      ],
+                    child: GuideTarget(
+                      GuideId.review,
+                      0,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            sheetContext.l10n.smartReviewDojo,
+                            style: const TextStyle(
+                              fontFamily: 'Fredoka',
+                              fontSize: 24,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            dueCount > 0
+                                ? sheetContext.l10n.dueWordsToday(dueCount)
+                                : sheetContext.l10n.noDueCardsWarmup,
+                            style: const TextStyle(
+                              fontFamily: 'Nunito',
+                              color: AppColors.textSecondary,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -104,21 +119,30 @@ Future<void> showSrsModePicker(BuildContext context) async {
               for (final mode in const [GameMode.orchardRush, GameMode.spellForge, GameMode.bossBattle])
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: JuicyButton(
-                    label: sheetContext.l10n.modeTaglineLine(
-                      sheetContext.l10n.modeLabel(mode),
-                      sheetContext.l10n.modeTagline(mode),
+                  child: GuideTarget.when(
+                    mode == GameMode.spellForge,
+                    GuideId.review,
+                    1,
+                    child: JuicyButton(
+                      label: sheetContext.l10n.modeTaglineLine(
+                        sheetContext.l10n.modeLabel(mode),
+                        sheetContext.l10n.modeTagline(mode),
+                      ),
+                      icon: mode.icon,
+                      width: double.infinity,
+                      height: 60,
+                      fontSize: 16,
+                      color: Color.lerp(
+                        AppColors.bgElevated,
+                        mode.accentColor,
+                        0.35,
+                      )!,
+                      shadowColor: AppColors.bgDeep,
+                      onPressed: () {
+                        Navigator.of(sheetContext).pop();
+                        launchSrsReview(context, mode);
+                      },
                     ),
-                    icon: mode.icon,
-                    width: double.infinity,
-                    height: 60,
-                    fontSize: 16,
-                    color: Color.lerp(AppColors.bgElevated, mode.accentColor, 0.35)!,
-                    shadowColor: AppColors.bgDeep,
-                    onPressed: () {
-                      Navigator.of(sheetContext).pop();
-                      launchSrsReview(context, mode);
-                    },
                   ),
                 ),
             ],

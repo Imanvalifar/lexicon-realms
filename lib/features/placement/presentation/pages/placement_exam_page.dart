@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_backdrop.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_ui.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
@@ -41,6 +42,10 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
       appBar: AppBar(
         backgroundColor: context.worldPalette.bgDeep,
         centerTitle: true,
+        actions: [
+          if (_results.length < (_questions?.length ?? 0))
+            const GuideButton(GuideId.placement),
+        ],
         title: Text(l.placementExamTitle, style: context.type.titleLarge),
       ),
       body: Stack(
@@ -130,15 +135,19 @@ class _PlacementExamPageState extends State<PlacementExamPage> {
             style: context.type.bodyLarge,
           ),
           const SizedBox(height: 8),
-          Semantics(
-            liveRegion: true,
-            header: true,
-            child: Text(
-              question.prompt,
-              textDirection: TextDirection.ltr,
-              textAlign: TextAlign.center,
-              style: context.type.displaySmall?.copyWith(
-                color: context.emphasis,
+          GuideTarget(
+            GuideId.placement,
+            0,
+            child: Semantics(
+              liveRegion: true,
+              header: true,
+              child: Text(
+                question.prompt,
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.center,
+                style: context.type.displaySmall?.copyWith(
+                  color: context.emphasis,
+                ),
               ),
             ),
           ),

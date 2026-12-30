@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/core/services/tts/voice_provider.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,12 +71,20 @@ class PlayerPage extends StatelessWidget {
           backgroundColor: context.paper,
           appBar: ReadingBar(
             l.libraryPlayer,
-            leading: IconButton(
-              tooltip: l.libraryCollapse,
-              icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 31),
-              onPressed: () => Navigator.pop(context),
+            leading: GuideTarget(
+              GuideId.player,
+              3,
+              child: IconButton(
+                tooltip: l.libraryCollapse,
+                icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 31),
+                onPressed: () => Navigator.pop(context),
+              ),
             ),
             actions: [
+              GuideButton(
+                GuideId.player,
+                ready: !state.busy && state.part != null,
+              ),
               IconButton(
                 tooltip: l.libraryBookmarks,
                 icon: const Icon(Icons.bookmarks_outlined),
@@ -158,7 +167,11 @@ class PlayerPage extends StatelessWidget {
                         ),
                         onPressed: () => _parts(context, state),
                       ),
-                      PlayerControls(state),
+                      GuideTarget(
+                        GuideId.player,
+                        0,
+                        child: PlayerControls(state),
+                      ),
                       _Options(state),
                       if (state.issue != null) _Issue(state),
                       if (state.status == PlayerStatus.complete)
@@ -425,26 +438,30 @@ class _Options extends StatelessWidget {
                 }
               }),
             ),
-          option(
-            alarm ?? (state.sleepAtEnd ? l.libraryEndPart : l.libraryTimer),
-            Icons.bedtime_outlined,
-            () async {
-              final value = await _pick<int>(context, l.libraryTimer, [
-                for (final n in [5, 10, 15, 30, 45, 60])
-                  (n, l.libraryMinutes(n)),
-                (0, l.libraryEndPart),
-                if (state.hasTimer) (-1, l.libraryStopTimer),
-              ]);
-              if (value == null || player.state.uid != state.uid) return;
-              if (value < 0) {
-                player.clearTimer();
-              } else if (value == 0) {
-                player.sleepAtEnd();
-              } else {
-                player.sleepAfter(Duration(minutes: value));
-              }
-            },
-            active: state.hasTimer,
+          GuideTarget(
+            GuideId.player,
+            2,
+            child: option(
+              alarm ?? (state.sleepAtEnd ? l.libraryEndPart : l.libraryTimer),
+              Icons.bedtime_outlined,
+              () async {
+                final value = await _pick<int>(context, l.libraryTimer, [
+                  for (final n in [5, 10, 15, 30, 45, 60])
+                    (n, l.libraryMinutes(n)),
+                  (0, l.libraryEndPart),
+                  if (state.hasTimer) (-1, l.libraryStopTimer),
+                ]);
+                if (value == null || player.state.uid != state.uid) return;
+                if (value < 0) {
+                  player.clearTimer();
+                } else if (value == 0) {
+                  player.sleepAtEnd();
+                } else {
+                  player.sleepAfter(Duration(minutes: value));
+                }
+              },
+              active: state.hasTimer,
+            ),
           ),
           IconButton(
             tooltip: l.libraryNewBookmark,
@@ -452,28 +469,32 @@ class _Options extends StatelessWidget {
             onPressed: () => addBookmark(context, player.checkpoint),
             icon: const Icon(Icons.bookmark_add_outlined),
           ),
-          option(
-            names[state.mode]!,
-            state.speaking
-                ? Icons.record_voice_over_rounded
-                : Icons.graphic_eq_rounded,
-            () async {
-              final choice = await _pick<NarrationMode>(
-                context,
-                l.libraryNarration,
-                [
-                  for (final entry in names.entries)
-                    if (state.part!.supports(entry.key))
-                      (entry.key, entry.value),
-                ],
-                selected: state.mode,
-              );
-              if (choice != null &&
-                  choice != state.mode &&
-                  player.state.uid == state.uid) {
-                await player.switchMode(choice);
-              }
-            },
+          GuideTarget(
+            GuideId.player,
+            1,
+            child: option(
+              names[state.mode]!,
+              state.speaking
+                  ? Icons.record_voice_over_rounded
+                  : Icons.graphic_eq_rounded,
+              () async {
+                final choice = await _pick<NarrationMode>(
+                  context,
+                  l.libraryNarration,
+                  [
+                    for (final entry in names.entries)
+                      if (state.part!.supports(entry.key))
+                        (entry.key, entry.value),
+                  ],
+                  selected: state.mode,
+                );
+                if (choice != null &&
+                    choice != state.mode &&
+                    player.state.uid == state.uid) {
+                  await player.switchMode(choice);
+                }
+              },
+            ),
           ),
         ],
       ),

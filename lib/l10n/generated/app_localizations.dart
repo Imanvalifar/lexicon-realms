@@ -11027,12 +11027,6 @@ abstract class AppLocalizations {
   /// **'Answer buttons'**
   String get guideControls;
 
-  /// No description provided for @guideGameTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Try one practice round. When you’re ready, start playing for real.'**
-  String get guideGameTip;
-
   /// No description provided for @guideKidTry.
   ///
   /// In en, this message translates to:
@@ -11084,7 +11078,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideJourney2.
   ///
   /// In en, this message translates to:
-  /// **'The arrows show the coin cost of an upgrade. Use the outfit button to preview gear and compare bonuses first.'**
+  /// **'Check the coin cost by the upgrade arrows. Open the outfit button to compare gear first.'**
   String get guideJourney2;
 
   /// No description provided for @guideJourney3.
@@ -11192,7 +11186,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideArmory2.
   ///
   /// In en, this message translates to:
-  /// **'Open Looks to try five pieces together. In a gear tab, filter to owned items to equip or remove them.'**
+  /// **'Open Looks to try a full set. Pick a gear tab to mix individual pieces.'**
   String get guideArmory2;
 
   /// No description provided for @guideFittingTitle.
@@ -11282,7 +11276,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideResult1.
   ///
   /// In en, this message translates to:
-  /// **'Check your accuracy and earned rewards. For a daily goal, try practising five different words today.'**
+  /// **'Check your accuracy and rewards. Replay a stage to improve your best score.'**
   String get guideResult1;
 
   /// No description provided for @guideResult2.
@@ -11402,13 +11396,13 @@ abstract class AppLocalizations {
   /// No description provided for @guidePlayer2.
   ///
   /// In en, this message translates to:
-  /// **'When both texts and voices are ready, choose the order. Try English first, then Persian.'**
+  /// **'Use the narration menu to switch tracks. With both languages available, try English first, then Persian.'**
   String get guidePlayer2;
 
   /// No description provided for @guidePlayer3.
   ///
   /// In en, this message translates to:
-  /// **'Minimise the player to keep listening while you browse. Dismiss stops playback and closes the bar.'**
+  /// **'Minimise to keep listening while you browse. Stop closes the player. Read along opens the text.'**
   String get guidePlayer3;
 
   /// No description provided for @guideMiniTitle.
@@ -11584,6 +11578,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trace a path through nearby squares for gems, avoiding rocks. The path is optional. The chest you open is your answer.'**
   String get guideTreasure1;
+
+  /// No description provided for @guideJourneyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion levels up separately. These two percentages show the extra XP and coins you can earn.'**
+  String get guideJourneyBonus;
+
+  /// No description provided for @guideGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix and match'**
+  String get guideGearTitle;
+
+  /// No description provided for @guideGear1.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter to owned pieces. Equip one, or take it off to restore the default for that slot.'**
+  String get guideGear1;
+
+  /// No description provided for @guideGearKid.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the things you own. Put one on, then take it off to change your buddy’s look.'**
+  String get guideGearKid;
+
+  /// No description provided for @guideGear2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a picture to preview. Which sample button lets you try a piece without spending coins?'**
+  String get guideGear2;
+
+  /// No description provided for @guideGearCost.
+  ///
+  /// In en, this message translates to:
+  /// **'A price means buying costs coins. Try the preview instead. No coins were spent here.'**
+  String get guideGearCost;
+
+  /// No description provided for @guideGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quests award coins automatically. Choose a goal to check today’s progress.'**
+  String get guideGoals;
+
+  /// No description provided for @guideBookmarks1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a saved place to return. Which symbol takes you back to the audio?'**
+  String get guideBookmarks1;
+
+  /// No description provided for @guideBookmarks2.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete removes just that bookmark. Your latest reading and listening positions are saved separately.'**
+  String get guideBookmarks2;
+
+  /// No description provided for @guidePlayerOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.'**
+  String get guidePlayerOptions;
 
   /// No description provided for @guideTreasure2.
   ///

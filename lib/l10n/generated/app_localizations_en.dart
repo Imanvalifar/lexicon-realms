@@ -5792,10 +5792,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideControls => 'Answer buttons';
 
   @override
-  String get guideGameTip =>
-      'Try one practice round. When you’re ready, start playing for real.';
-
-  @override
   String get guideKidTry => 'Let’s try!';
 
   @override
@@ -5823,7 +5819,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideJourney2 =>
-      'The arrows show the coin cost of an upgrade. Use the outfit button to preview gear and compare bonuses first.';
+      'Check the coin cost by the upgrade arrows. Open the outfit button to compare gear first.';
 
   @override
   String get guideJourney3 =>
@@ -5889,7 +5885,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideArmory2 =>
-      'Open Looks to try five pieces together. In a gear tab, filter to owned items to equip or remove them.';
+      'Open Looks to try a full set. Pick a gear tab to mix individual pieces.';
 
   @override
   String get guideFittingTitle => 'The fitting room';
@@ -5944,7 +5940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideResult1 =>
-      'Check your accuracy and earned rewards. For a daily goal, try practising five different words today.';
+      'Check your accuracy and rewards. Replay a stage to improve your best score.';
 
   @override
   String get guideResult2 =>
@@ -6018,11 +6014,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePlayer2 =>
-      'When both texts and voices are ready, choose the order. Try English first, then Persian.';
+      'Use the narration menu to switch tracks. With both languages available, try English first, then Persian.';
 
   @override
   String get guidePlayer3 =>
-      'Minimise the player to keep listening while you browse. Dismiss stops playback and closes the bar.';
+      'Minimise to keep listening while you browse. Stop closes the player. Read along opens the text.';
 
   @override
   String get guideMiniTitle => 'Keep listening';
@@ -6129,6 +6125,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideTreasure1 =>
       'Trace a path through nearby squares for gems, avoiding rocks. The path is optional. The chest you open is your answer.';
+
+  @override
+  String get guideJourneyBonus =>
+      'Your companion levels up separately. These two percentages show the extra XP and coins you can earn.';
+
+  @override
+  String get guideGearTitle => 'Mix and match';
+
+  @override
+  String get guideGear1 =>
+      'Filter to owned pieces. Equip one, or take it off to restore the default for that slot.';
+
+  @override
+  String get guideGearKid =>
+      'Find the things you own. Put one on, then take it off to change your buddy’s look.';
+
+  @override
+  String get guideGear2 =>
+      'Tap a picture to preview. Which sample button lets you try a piece without spending coins?';
+
+  @override
+  String get guideGearCost =>
+      'A price means buying costs coins. Try the preview instead. No coins were spent here.';
+
+  @override
+  String get guideGoals =>
+      'Daily quests award coins automatically. Choose a goal to check today’s progress.';
+
+  @override
+  String get guideBookmarks1 =>
+      'Tap a saved place to return. Which symbol takes you back to the audio?';
+
+  @override
+  String get guideBookmarks2 =>
+      'Delete removes just that bookmark. Your latest reading and listening positions are saved separately.';
+
+  @override
+  String get guidePlayerOptions =>
+      'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.';
 
   @override
   String get guideTreasure2 => 'Open the chest with the opposite of “hot”.';

@@ -9,6 +9,7 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -174,6 +175,7 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                 ),
                 ArmoryHeader(
                   title: p.mode.isChildren ? l.armoryBox : l.armoryTitle,
+                  guide: _tab.slot == null ? GuideId.armory : GuideId.gear,
                   coins: profile.coins,
                 ),
                 Expanded(
@@ -182,17 +184,21 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                       final split =
                           b.maxWidth >= 738 ||
                           (b.maxWidth >= 496 && b.maxHeight < 480);
-                      final stage = ArmoryStage(
-                        hero: hero,
-                        profile: profile,
-                        onChoose: () => _select(hero, profile),
-                        reaction: _reaction,
-                        vertical: split,
-                        onUpgrade: () => _send(
-                          CompanionUpgraded(active),
-                          SoundEffect.levelUp,
+                      final stage = GuideTarget(
+                        GuideId.armory,
+                        0,
+                        child: ArmoryStage(
+                          hero: hero,
+                          profile: profile,
+                          onChoose: () => _select(hero, profile),
+                          reaction: _reaction,
+                          vertical: split,
+                          onUpgrade: () => _send(
+                            CompanionUpgraded(active),
+                            SoundEffect.levelUp,
+                          ),
+                          onReact: () => _sfx(SoundEffect.pop),
                         ),
-                        onReact: () => _sfx(SoundEffect.pop),
                       );
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,10 +216,14 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
                           Expanded(
                             child: Column(
                               children: [
-                                ArmoryNavigation(
-                                  current: _tab,
-                                  onChange: _category,
-                                  short: b.maxHeight < 425,
+                                GuideTarget(
+                                  GuideId.armory,
+                                  1,
+                                  child: ArmoryNavigation(
+                                    current: _tab,
+                                    onChange: _category,
+                                    short: b.maxHeight < 425,
+                                  ),
                                 ),
                                 Expanded(
                                   child: CustomScrollView(
@@ -369,17 +379,24 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
       SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
-          child: Wrap(
-            spacing: 6,
-            children: [
-              reset(mode.isChildren ? l.armoryTakeOff : l.armoryDefault, null),
-              if (hide != null) reset(hide, 'none'),
-              FilterChip(
-                selected: _ownedOnly,
-                label: Text(_ownedOnly ? l.armoryShowAll : l.armoryOwnedOnly),
-                onSelected: (value) => setState(() => _ownedOnly = value),
-              ),
-            ],
+          child: GuideTarget(
+            GuideId.gear,
+            0,
+            child: Wrap(
+              spacing: 6,
+              children: [
+                reset(
+                  mode.isChildren ? l.armoryTakeOff : l.armoryDefault,
+                  null,
+                ),
+                if (hide != null) reset(hide, 'none'),
+                FilterChip(
+                  selected: _ownedOnly,
+                  label: Text(_ownedOnly ? l.armoryShowAll : l.armoryOwnedOnly),
+                  onSelected: (value) => setState(() => _ownedOnly = value),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -397,16 +414,21 @@ class _CompanionArmorySheetState extends State<_CompanionArmorySheet> {
       else
         grid(items.length, 244, (context, index) {
           final item = items[index];
-          return ArmoryGearCard(
-            key: ValueKey(item.id),
-            item: item,
-            isOwned: profile.ownedShopItemIds.contains(item.id),
-            isEquipped: current == item.id,
-            canAfford: profile.coins >= item.costCoins,
-            activeCompanionId: active,
-            companionLevel: profile.companionLevel(active),
-            onTry: () => _try(item),
-            onAction: () => _apply(item),
+          return GuideTarget.when(
+            index == 0,
+            GuideId.gear,
+            1,
+            child: ArmoryGearCard(
+              key: ValueKey(item.id),
+              item: item,
+              isOwned: profile.ownedShopItemIds.contains(item.id),
+              isEquipped: current == item.id,
+              canAfford: profile.coins >= item.costCoins,
+              activeCompanionId: active,
+              companionLevel: profile.companionLevel(active),
+              onTry: () => _try(item),
+              onAction: () => _apply(item),
+            ),
           );
         }),
     ];

@@ -5,6 +5,7 @@ import 'package:lexicon_realms/core/environment/sanctuary_art.dart';
 import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
@@ -86,144 +87,164 @@ class BackdropPicker extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-                Text(l10n.armoryCost(profile.coins)),
+                const GuideButton(GuideId.scenery),
+                Flexible(
+                  child: Text(
+                    l10n.armoryCost(profile.coins),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 const CloseButton(),
               ],
             ),
           ),
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(14, 4, 14, 18),
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 242,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 1.35,
-              ),
-              itemCount: cards.length,
-              itemBuilder: (context, i) {
-                final card = cards[i];
-                final current = currentId == card.id;
-                final available = access.canUse(card.id);
-                final scenery = card.backdrop;
-                final cost = scenery?.costCoins ?? 0;
-                final canBuy = scenery != null && profile.coins >= cost;
-                final status = available
-                    ? null
-                    : scenery == null
-                    ? (card.id == nextIslandId ? l10n.homeReachIsland : null)
-                    : canBuy
-                    ? l10n.armoryBuy(cost)
-                    : '${l10n.armoryCost(cost)} · ${l10n.armoryMissing(cost - profile.coins)}';
-                return Semantics(
-                  selected: current,
-                  button: true,
-                  child: Material(
-                    key: ValueKey('backdrop_${card.id}'),
-                    clipBehavior: Clip.antiAlias,
-                    color: palette.bgElevated,
-                    borderRadius: BorderRadius.circular(18),
-                    child: InkWell(
-                      onTap: available
-                          ? () => Navigator.of(context).pop(card.id)
-                          : canBuy
-                          ? () => context.read<ProgressionBloc>().add(
-                              SanctuaryBackdropPurchased(scenery),
-                            )
-                          : null,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Image(
-                            image: AvifAsset(
-                              card.image,
-                              thumbnailWidth:
-                                  View.of(context).devicePixelRatio > 1.5
-                                  ? 352
-                                  : 176,
-                            ),
-                            fit: BoxFit.cover,
-                            excludeFromSemantics: true,
-                          ),
-                          const DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [Colors.transparent, Color(0xd6090b21)],
-                                stops: [.34, 1],
+            child: GuideTarget(
+              GuideId.scenery,
+              0,
+              child: GridView.builder(
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 18),
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 242,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.35,
+                ),
+                itemCount: cards.length,
+                itemBuilder: (context, i) {
+                  final card = cards[i];
+                  final current = currentId == card.id;
+                  final available = access.canUse(card.id);
+                  final scenery = card.backdrop;
+                  final cost = scenery?.costCoins ?? 0;
+                  final canBuy = scenery != null && profile.coins >= cost;
+                  final status = available
+                      ? null
+                      : scenery == null
+                      ? (card.id == nextIslandId ? l10n.homeReachIsland : null)
+                      : canBuy
+                      ? l10n.armoryBuy(cost)
+                      : '${l10n.armoryCost(cost)} · ${l10n.armoryMissing(cost - profile.coins)}';
+                  return GuideTarget.when(
+                    !available,
+                    GuideId.scenery,
+                    1,
+                    child: Semantics(
+                      selected: current,
+                      button: true,
+                      child: Material(
+                        key: ValueKey('backdrop_${card.id}'),
+                        clipBehavior: Clip.antiAlias,
+                        color: palette.bgElevated,
+                        borderRadius: BorderRadius.circular(18),
+                        child: InkWell(
+                          onTap: available
+                              ? () => Navigator.of(context).pop(card.id)
+                              : canBuy
+                              ? () => context.read<ProgressionBloc>().add(
+                                  SanctuaryBackdropPurchased(scenery),
+                                )
+                              : null,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image(
+                                image: AvifAsset(
+                                  card.image,
+                                  thumbnailWidth:
+                                      View.of(context).devicePixelRatio > 1.5
+                                      ? 352
+                                      : 176,
+                                ),
+                                fit: BoxFit.cover,
+                                excludeFromSemantics: true,
                               ),
-                            ),
-                          ),
-                          if (current)
-                            PositionedDirectional(
-                              top: 6,
-                              end: 6,
-                              child: DecoratedBox(
+                              const DecoratedBox(
                                 decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: palette.success,
-                                ),
-                                child: const Padding(
-                                  padding: EdgeInsets.all(4),
-                                  child: Icon(
-                                    Icons.check_rounded,
-                                    size: 18,
-                                    color: Colors.white,
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.transparent,
+                                      Color(0xd6090b21),
+                                    ],
+                                    stops: [.34, 1],
                                   ),
                                 ),
                               ),
-                            ),
-                          if (!available)
-                            const PositionedDirectional(
-                              top: 6,
-                              end: 6,
-                              child: CircleAvatar(
-                                radius: 13,
-                                backgroundColor: Color(0xd6090b21),
-                                foregroundColor: Colors.white,
-                                child: Icon(Icons.lock_rounded, size: 16),
-                              ),
-                            ),
-                          Align(
-                            alignment: AlignmentDirectional.bottomStart,
-                            child: Padding(
-                              padding: const EdgeInsets.all(10),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    card.label,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      height: 1.15,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 14,
+                              if (current)
+                                PositionedDirectional(
+                                  top: 6,
+                                  end: 6,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: palette.success,
                                     ),
-                                  ),
-                                  if (status != null)
-                                    Text(
-                                      status,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(4),
+                                      child: Icon(
+                                        Icons.check_rounded,
+                                        size: 18,
                                         color: Colors.white,
-                                        fontSize: 12,
                                       ),
                                     ),
-                                ],
+                                  ),
+                                ),
+                              if (!available)
+                                const PositionedDirectional(
+                                  top: 6,
+                                  end: 6,
+                                  child: CircleAvatar(
+                                    radius: 13,
+                                    backgroundColor: Color(0xd6090b21),
+                                    foregroundColor: Colors.white,
+                                    child: Icon(Icons.lock_rounded, size: 16),
+                                  ),
+                                ),
+                              Align(
+                                alignment: AlignmentDirectional.bottomStart,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        card.label,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          height: 1.15,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      if (status != null)
+                                        Text(
+                                          status,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryStats {
@@ -67,12 +68,17 @@ class LexiconCategoryGrid extends StatelessWidget {
             for (var i = 0; i < categories.length; i++)
               SizedBox(
                 width: cardW,
-                child: _CategoryCard(
-                  stats: categories[i],
-                  icon: _iconFor(categories[i].name),
-                  color: _colorFor(i),
-                  palette: palette,
-                  onTap: () => onSelectCategory(categories[i].name),
+                child: GuideTarget.when(
+                  i == 0,
+                  GuideId.lexicon,
+                  1,
+                  child: _CategoryCard(
+                    stats: categories[i],
+                    icon: _iconFor(categories[i].name),
+                    color: _colorFor(i),
+                    palette: palette,
+                    onTap: () => onSelectCategory(categories[i].name),
+                  ),
                 ),
               ),
           ],

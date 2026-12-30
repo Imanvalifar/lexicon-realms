@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/library/domain/library_item.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/download_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit.dart';
@@ -182,6 +183,15 @@ class _ShelfState extends State<_Shelf> {
             ),
           ),
         ),
+        GuideButton(
+          _filter == ShelfFilter.downloads
+              ? GuideId.downloads
+              : GuideId.library,
+          ready:
+              widget.active &&
+              !_waiting &&
+              (!state.loading || state.items.isNotEmpty),
+        ),
         if (large)
           IconButton(
             tooltip: l.libraryRefresh,
@@ -189,18 +199,22 @@ class _ShelfState extends State<_Shelf> {
             color: context.ink,
             icon: const Icon(Icons.refresh_rounded),
           ),
-        IconButton(
-          tooltip: _searching ? l.libraryClose : l.librarySearch,
-          color: context.ink,
-          icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
-          onPressed: () {
-            if (_searching) {
-              _select(ShelfFilter.explore);
-            } else {
-              if (_scroll.hasClients) _scroll.jumpTo(0);
-              setState(() => _searching = true);
-            }
-          },
+        GuideTarget(
+          GuideId.library,
+          0,
+          child: IconButton(
+            tooltip: _searching ? l.libraryClose : l.librarySearch,
+            color: context.ink,
+            icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
+            onPressed: () {
+              if (_searching) {
+                _select(ShelfFilter.explore);
+              } else {
+                if (_scroll.hasClients) _scroll.jumpTo(0);
+                setState(() => _searching = true);
+              }
+            },
+          ),
         ),
         IconButton(
           tooltip: l.librarySettings,
@@ -256,30 +270,36 @@ class _ShelfState extends State<_Shelf> {
                 length: tabs.length,
                 initialIndex: selected < 0 ? 0 : selected,
                 animationDuration: context.motion,
-                child: TabBar(
-                  onTap: (index) => _select(tabs.keys.elementAt(index)),
-                  isScrollable: scrollable,
-                  tabAlignment: scrollable
-                      ? TabAlignment.start
-                      : TabAlignment.fill,
-                  dividerColor: context.muted.withValues(alpha: .18),
-                  indicatorColor: context.accent,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  labelPadding: EdgeInsets.symmetric(
-                    horizontal: scrollable ? 12 : 2,
+                child: GuideTarget(
+                  _filter == ShelfFilter.downloads
+                      ? GuideId.downloads
+                      : GuideId.library,
+                  _filter == ShelfFilter.downloads ? 0 : 1,
+                  child: TabBar(
+                    onTap: (index) => _select(tabs.keys.elementAt(index)),
+                    isScrollable: scrollable,
+                    tabAlignment: scrollable
+                        ? TabAlignment.start
+                        : TabAlignment.fill,
+                    dividerColor: context.muted.withValues(alpha: .18),
+                    indicatorColor: context.accent,
+                    indicatorSize: TabBarIndicatorSize.label,
+                    labelPadding: EdgeInsets.symmetric(
+                      horizontal: scrollable ? 12 : 2,
+                    ),
+                    labelColor: context.accent,
+                    unselectedLabelColor: context.muted,
+                    labelStyle: context.bodyCopy(
+                      14,
+                      context.accent,
+                      FontWeight.w900,
+                    ),
+                    unselectedLabelStyle: context.bodyCopy(14),
+                    tabs: [
+                      for (final text in tabs.values)
+                        Tab(height: context.target, child: Text(text)),
+                    ],
                   ),
-                  labelColor: context.accent,
-                  unselectedLabelColor: context.muted,
-                  labelStyle: context.bodyCopy(
-                    14,
-                    context.accent,
-                    FontWeight.w900,
-                  ),
-                  unselectedLabelStyle: context.bodyCopy(14),
-                  tabs: [
-                    for (final text in tabs.values)
-                      Tab(height: context.target, child: Text(text)),
-                  ],
                 ),
               );
             },

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/library/data/edition_store.dart';
 import 'package:lexicon_realms/features/library/domain/library_item.dart';
 import 'package:lexicon_realms/features/library/domain/reader_preferences.dart';
@@ -142,7 +143,7 @@ class _StoryReaderPageState extends State<StoryReaderPage> with ReadingCursor {
           (b.$1 + mark.scroll * b.$2).clamp(0, scroll.position.maxScrollExtent),
         );
       }
-      _ready = true;
+      setState(() => _ready = true);
       trackCursor();
     });
   }
@@ -159,7 +160,7 @@ class _StoryReaderPageState extends State<StoryReaderPage> with ReadingCursor {
     if (widget.initial != null) {
       restore(widget.initial!);
     } else {
-      _ready = true;
+      setState(() => _ready = true);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) trackCursor();
       });
@@ -212,7 +213,7 @@ class _StoryReaderPageState extends State<StoryReaderPage> with ReadingCursor {
       value: _cubit,
       child: Scaffold(
         backgroundColor: context.paper,
-        appBar: readerBar(onListen: _listen),
+        appBar: readerBar(ready: _ready, onListen: _listen),
         bottomNavigationBar: const LibraryMiniPlayer(),
         body: SafeArea(
           top: false,
@@ -292,15 +293,20 @@ class _StoryReaderPageState extends State<StoryReaderPage> with ReadingCursor {
                                 ),
                             ],
                             for (final (i, ts) in state.sections.indexed)
-                              StoryParagraphView(
-                                key: _sections[i],
-                                tokenized: ts,
-                                item: item,
-                                mode: mode,
-                                persian: _persian?.elementAtOrNull(i),
-                                onPlay: () => item == null
-                                    ? _cubit.playSection(i)
-                                    : _listen(part: i),
+                              GuideTarget.when(
+                                i == 0 && mode != ReadingMode.persian,
+                                GuideId.reader,
+                                0,
+                                child: StoryParagraphView(
+                                  key: _sections[i],
+                                  tokenized: ts,
+                                  item: item,
+                                  mode: mode,
+                                  persian: _persian?.elementAtOrNull(i),
+                                  onPlay: () => item == null
+                                      ? _cubit.playSection(i)
+                                      : _listen(part: i),
+                                ),
                               ),
                             if (item != null) StoryAttributionFooter(item),
                             if (item != null)

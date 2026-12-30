@@ -13,10 +13,10 @@ class LocalGuides implements GuideRepository {
 
   @override
   Map<GuideId, GuideRecord> read(String scope) {
-    final raw = _store.readString(_key(scope));
-    // Saves predating guides intentionally start with no entries.
-    if (raw == null || raw.isEmpty) return {};
     try {
+      final raw = _store.readString(_key(scope));
+      // Saves predating guides intentionally start with no entries.
+      if (raw == null || raw.isEmpty) return {};
       final doc = jsonDecode(raw);
       if (doc is! Map || (doc['schema'] != null && doc['schema'] != _schema)) {
         return {};
@@ -40,6 +40,9 @@ class LocalGuides implements GuideRepository {
         }
       }
       return records;
+    } on TypeError {
+      // An incompatible local value should never prevent the app starting.
+      return {};
     } on FormatException {
       return {};
     }

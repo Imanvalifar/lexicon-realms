@@ -5,6 +5,7 @@ import 'package:lexicon_realms/core/services/tts/system_voice_setup.dart';
 import 'package:lexicon_realms/core/services/tts/voice_provider.dart';
 import 'package:lexicon_realms/core/services/tts/voice_router.dart';
 import 'package:lexicon_realms/core/services/tts/voice_storage.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -314,6 +315,7 @@ class _ReaderSettingsState extends State<ReaderSettingsPage>
       appBar: ReadingBar(
         l.librarySettings,
         actions: [
+          GuideButton(GuideId.voices, ready: !loading),
           IconButton(
             tooltip: l.libraryRefreshVoices,
             onPressed: loading ? null : _refresh,
@@ -358,7 +360,7 @@ class _ReaderSettingsState extends State<ReaderSettingsPage>
                     );
                   },
                 ),
-                title(l.voiceNarrators),
+                GuideTarget(GuideId.voices, 0, child: title(l.voiceNarrators)),
                 if (!sl<SettingsCubit>().state.ttsEnabled)
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -398,26 +400,30 @@ class _ReaderSettingsState extends State<ReaderSettingsPage>
                           ),
                   ),
                 if (!loading && SystemVoiceSetup.supported) ...[
-                  Wrap(
-                    children: [
-                      if (available.length < VoiceLanguage.values.length)
+                  GuideTarget(
+                    GuideId.voices,
+                    1,
+                    child: Wrap(
+                      children: [
+                        if (available.length < VoiceLanguage.values.length)
+                          TextButton.icon(
+                            onPressed: () => _setup(install: true),
+                            icon: const Icon(Icons.download_outlined),
+                            label: Text(l.libraryInstallVoices),
+                            style: TextButton.styleFrom(
+                              foregroundColor: context.accent,
+                            ),
+                          ),
                         TextButton.icon(
-                          onPressed: () => _setup(install: true),
-                          icon: const Icon(Icons.download_outlined),
-                          label: Text(l.libraryInstallVoices),
+                          onPressed: () => _setup(install: false),
+                          icon: const Icon(Icons.settings_voice_outlined),
+                          label: Text(l.librarySpeechSettings),
                           style: TextButton.styleFrom(
                             foregroundColor: context.accent,
                           ),
                         ),
-                      TextButton.icon(
-                        onPressed: () => _setup(install: false),
-                        icon: const Icon(Icons.settings_voice_outlined),
-                        label: Text(l.librarySpeechSettings),
-                        style: TextButton.styleFrom(
-                          foregroundColor: context.accent,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
                 if (storage case final packs?)
@@ -465,15 +471,19 @@ class _ReaderSettingsState extends State<ReaderSettingsPage>
                         (v) => _save(p.copyWith(pauseMs: v.round())),
                         label: '${(p.pauseMs / 1000).toStringAsFixed(1)} s',
                       ),
-                    _slider(
-                      l.librarySentenceGap,
-                      p.sentencePauseMs.toDouble(),
-                      0,
-                      5000,
-                      50,
-                      (v) => _save(p.copyWith(sentencePauseMs: v.round())),
-                      label:
-                          '${(p.sentencePauseMs / 1000).toStringAsFixed(1)} s',
+                    GuideTarget(
+                      GuideId.voices,
+                      2,
+                      child: _slider(
+                        l.librarySentenceGap,
+                        p.sentencePauseMs.toDouble(),
+                        0,
+                        5000,
+                        50,
+                        (v) => _save(p.copyWith(sentencePauseMs: v.round())),
+                        label:
+                            '${(p.sentencePauseMs / 1000).toStringAsFixed(1)} s',
+                      ),
                     ),
                   ],
                 ),

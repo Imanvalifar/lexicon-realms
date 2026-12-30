@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -87,14 +88,18 @@ class SanctuaryControls extends StatelessWidget {
         Positioned.fromRect(rect: f.identity, child: _Identity(name, title)),
         Positioned.fromRect(
           rect: f.tools,
-          child: Flex(
-            direction: f.landscape ? Axis.horizontal : Axis.vertical,
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: f.landscape ? 12 : 10,
-            children: [
-              for (final action in actions)
-                SizedBox.square(dimension: size, child: action),
-            ],
+          child: GuideTarget(
+            GuideId.journey,
+            1,
+            child: Flex(
+              direction: f.landscape ? Axis.horizontal : Axis.vertical,
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: f.landscape ? 12 : 10,
+              children: [
+                for (final action in actions)
+                  SizedBox.square(dimension: size, child: action),
+              ],
+            ),
           ),
         ),
         Positioned.fromRect(
@@ -112,21 +117,25 @@ class SanctuaryControls extends StatelessWidget {
             ),
             child: MediaQuery.withClampedTextScaling(
               maxScaleFactor: maxScale,
-              child: JuicyButton(
-                label: l.continueAdventure,
-                subtitle: subtitle,
-                icon: compact ? null : Icons.play_arrow_rounded,
-                height: f.play.height,
-                width: f.play.width,
-                radius: 32,
-                fontSize: compact ? 14 : 18,
-                color: palette.isDark
-                    ? const Color(0xffffce63)
-                    : const Color(0xffffdf75),
-                textColor: const Color(0xff302039),
-                shadowColor: const Color(0xffa55d27),
-                enabled: onPlay != null,
-                onPressed: onPlay,
+              child: GuideTarget(
+                GuideId.journey,
+                3,
+                child: JuicyButton(
+                  label: l.continueAdventure,
+                  subtitle: subtitle,
+                  icon: compact ? null : Icons.play_arrow_rounded,
+                  height: f.play.height,
+                  width: f.play.width,
+                  radius: 32,
+                  fontSize: compact ? 14 : 18,
+                  color: palette.isDark
+                      ? const Color(0xffffce63)
+                      : const Color(0xffffdf75),
+                  textColor: const Color(0xff302039),
+                  shadowColor: const Color(0xffa55d27),
+                  enabled: onPlay != null,
+                  onPressed: onPlay,
+                ),
               ),
             ),
           ),

@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/audio_cache_service.dart';
@@ -362,16 +363,21 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
               ),
             ),
             const SizedBox(width: 8),
-            IconButton(
-              tooltip: l10n.listen,
-              style: IconButton.styleFrom(
-                backgroundColor: AppColors.accent.withValues(alpha: 0.2),
-              ),
-              onPressed: _playPronunciation,
-              icon: const Icon(
-                Icons.volume_up_rounded,
-                color: AppColors.accent,
-                size: 28,
+            const GuideButton(GuideId.word),
+            GuideTarget(
+              GuideId.word,
+              0,
+              child: IconButton(
+                tooltip: l10n.listen,
+                style: IconButton.styleFrom(
+                  backgroundColor: AppColors.accent.withValues(alpha: 0.2),
+                ),
+                onPressed: _playPronunciation,
+                icon: const Icon(
+                  Icons.volume_up_rounded,
+                  color: AppColors.accent,
+                  size: 28,
+                ),
               ),
             ),
           ],
@@ -706,20 +712,24 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.accent,
-                      side: const BorderSide(color: AppColors.accent),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: GuideTarget(
+                    GuideId.word,
+                    1,
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.accent,
+                        side: const BorderSide(color: AppColors.accent),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      onPressed: entry != null
+                          ? () => setState(() {
+                              _reviewMode = true;
+                              _revealed = false;
+                            })
+                          : () => _applyStatus(ReaderWordStatus.learning),
+                      icon: const Icon(Icons.school_rounded, size: 18),
+                      label: Text(l10n.storyLearnOrReview),
                     ),
-                    onPressed: entry != null
-                        ? () => setState(() {
-                            _reviewMode = true;
-                            _revealed = false;
-                          })
-                        : () => _applyStatus(ReaderWordStatus.learning),
-                    icon: const Icon(Icons.school_rounded, size: 18),
-                    label: Text(l10n.storyLearnOrReview),
                   ),
                 ),
                 const SizedBox(width: 8),

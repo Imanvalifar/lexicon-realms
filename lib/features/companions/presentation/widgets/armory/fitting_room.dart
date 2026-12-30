@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
@@ -166,6 +167,7 @@ class _FittingRoomState extends State<FittingRoom> {
       child: Column(
         children: [
           ArmoryHeader(
+            guide: GuideId.fitting,
             title: look == null
                 ? l.armoryPreview
                 : wardrobeName(l, look.key) ?? look.name,
@@ -226,97 +228,113 @@ class _FittingRoomState extends State<FittingRoom> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (look != null) ...[
-                  Row(
-                    children: [
-                      for (final full in [false, true])
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Semantics(
-                              selected: _full == full,
-                              child: TextButton(
-                                key: Key(full ? 'compare-all' : 'compare-one'),
-                                style: TextButton.styleFrom(
-                                  minimumSize: const Size(0, 48),
-                                  foregroundColor: p.textPrimary,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                  ),
-                                  backgroundColor: _full == full
-                                      ? p.primary.withValues(alpha: .24)
-                                      : p.bgElevated,
-                                ),
-                                onPressed: () => setState(() => _full = full),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    full ? l.armoryWhole : l.armoryPiece,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                ),
+                  GuideTarget(
+                    GuideId.fitting,
+                    0,
+                    child: Row(
+                      children: [
+                        for (final full in [false, true])
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 2,
                               ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 9),
-                  Row(
-                    children: [
-                      for (final item in _items)
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Semantics(
-                              button: true,
-                              label: l.pieceLabel(item),
-                              selected: item.id == _item.id,
-                              child: Material(
-                                color: p.bgElevated,
-                                borderRadius: BorderRadius.circular(12),
-                                child: InkWell(
-                                  key: ValueKey('pick-${item.id}'),
-                                  onTap: () => setState(() => _item = item),
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: Container(
-                                    height: 57,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: item.id == _item.id
-                                            ? p.primary
-                                            : p.borderSubtle,
-                                        width: item.id == _item.id ? 2.5 : 1,
+                              child: Semantics(
+                                selected: _full == full,
+                                child: TextButton(
+                                  key: Key(
+                                    full ? 'compare-all' : 'compare-one',
+                                  ),
+                                  style: TextButton.styleFrom(
+                                    minimumSize: const Size(0, 48),
+                                    foregroundColor: p.textPrimary,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                    ),
+                                    backgroundColor: _full == full
+                                        ? p.primary.withValues(alpha: .24)
+                                        : p.bgElevated,
+                                  ),
+                                  onPressed: () => setState(() => _full = full),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      full ? l.armoryWhole : l.armoryPiece,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
                                       ),
                                     ),
-                                    child: Stack(
-                                      fit: StackFit.expand,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(5),
-                                          child: HeroGearIcon(itemId: item.id),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  GuideTarget(
+                    GuideId.fitting,
+                    1,
+                    child: Row(
+                      children: [
+                        for (final item in _items)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 2,
+                              ),
+                              child: Semantics(
+                                button: true,
+                                label: l.pieceLabel(item),
+                                selected: item.id == _item.id,
+                                child: Material(
+                                  color: p.bgElevated,
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: InkWell(
+                                    key: ValueKey('pick-${item.id}'),
+                                    onTap: () => setState(() => _item = item),
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Container(
+                                      height: 57,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                          color: item.id == _item.id
+                                              ? p.primary
+                                              : p.borderSubtle,
+                                          width: item.id == _item.id ? 2.5 : 1,
                                         ),
-                                        if (owned.contains(item.id))
-                                          PositionedDirectional(
-                                            end: 0,
-                                            bottom: 0,
-                                            child: Icon(
-                                              Icons.check_circle,
-                                              size: 17,
-                                              color: p.success,
+                                      ),
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.all(5),
+                                            child: HeroGearIcon(
+                                              itemId: item.id,
                                             ),
                                           ),
-                                      ],
+                                          if (owned.contains(item.id))
+                                            PositionedDirectional(
+                                              end: 0,
+                                              bottom: 0,
+                                              child: Icon(
+                                                Icons.check_circle,
+                                                size: 17,
+                                                color: p.success,
+                                              ),
+                                            ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(

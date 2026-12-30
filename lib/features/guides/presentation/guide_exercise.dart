@@ -5,7 +5,10 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
+import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +39,15 @@ class _GuideExerciseState extends State<GuideExercise> {
     final l = context.l10n;
     final p = context.worldPalette;
     final kids = p.mode.isChildren;
+    final hat = kids ? 'kid_hat_jubilee' : 'hat_rosalie';
+    final goals = widget.exercise == Exercise.goals
+        ? const ProgressionDomainService().dailyQuestsFor(
+            context.select((ProgressionBloc b) => b.state.profile),
+          )
+        : null;
+    final goal = _choice == null ? null : goals?.elementAtOrNull(_choice!);
     Widget button(String text, int i, IconData icon) => OutlinedButton.icon(
+      key: ValueKey('guide-sample-$i'),
       style: OutlinedButton.styleFrom(
         foregroundColor: p.textPrimary,
         minimumSize: Size(48, kids ? 54 : 48),
@@ -56,6 +67,12 @@ class _GuideExerciseState extends State<GuideExercise> {
     final feedback = switch (widget.exercise) {
       Exercise.marker => _choice == 1 ? l.guideSuccess : l.guideLockReason,
       Exercise.hat => l.guideExample,
+      Exercise.gear => _choice == 1 ? l.guideSuccess : l.guideGearCost,
+      Exercise.goals =>
+        goal == null
+            ? ''
+            : '${l.questTitle(goal.id)} · ${goal.progress} / ${goal.target}',
+      Exercise.bookmark => _choice == 1 ? l.guideSuccess : l.guideRetry,
       Exercise.lookup => l.guideSun,
       Exercise.listen =>
         context.read<SettingsCubit>().state.ttsEnabled
@@ -69,6 +86,26 @@ class _GuideExerciseState extends State<GuideExercise> {
         button(l.guideLocked, 0, Icons.lock_rounded),
         button(l.guideUnlocked, 1, Icons.flag_rounded),
       ],
+      Exercise.gear => [
+        button(
+          l.armoryBuy(CompanionCatalog.itemById(hat)!.costCoins),
+          0,
+          Icons.toll_rounded,
+        ),
+        button(l.armoryTry, 1, Icons.visibility_rounded),
+      ],
+      Exercise.bookmark => [
+        button(l.libraryReading, 0, Icons.auto_stories_outlined),
+        button(l.libraryListening, 1, Icons.headphones_rounded),
+      ],
+      Exercise.goals => [
+        for (final (index, q) in goals!.indexed)
+          button(
+            l.questTitle(q.id),
+            index,
+            q.isCompleted ? Icons.task_alt : Icons.flag_outlined,
+          ),
+      ],
       Exercise.hat => [
         CompanionFigure.preview(
           companionId: kids ? 'animal_fox' : 'knight_lyra',
@@ -76,10 +113,7 @@ class _GuideExerciseState extends State<GuideExercise> {
           size: 104,
           animate: false,
           equippedItems: {
-            if (_choice == 1)
-              CompanionItemSlot.headgear.storageKey: kids
-                  ? 'kid_hat_jubilee'
-                  : 'hat_rosalie',
+            if (_choice == 1) CompanionItemSlot.headgear.storageKey: hat,
           },
         ),
         button(
@@ -110,6 +144,8 @@ class _GuideExerciseState extends State<GuideExercise> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (widget.exercise == Exercise.gear)
+          Text(l.guideExample, style: TextStyle(color: p.textSecondary)),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           alignment: WrapAlignment.center,

@@ -29,6 +29,24 @@ void main() {
     return c;
   }
 
+  test('a first look persists once without starting or skipping', () async {
+    final c = open()..offer(id, 1);
+    expect(c.state.offer?.id, id);
+    c.withdraw(1);
+    await c.flushed;
+    final restarted = open()..offer(id, 2);
+    expect(restarted.state.offer, isNull);
+    expect(restarted.state.record(id), unopened);
+    expect(restarted.begin(id, 2, 2), isTrue);
+    restarted.end(2, interrupted: true);
+    await restarted.flushed;
+    final resume = open()..offer(id, 3);
+    expect(resume.state.offer?.id, id);
+    expect(resume.state.record(id).status, GuideStatus.inProgress);
+    resume.reset();
+    await resume.flushed;
+    expect((open()..offer(id, 4)).state.offer?.id, id);
+  });
   test(
     'legacy profile, interruption, resume, back, skip and replay offline',
     () async {
@@ -138,6 +156,8 @@ void main() {
       expect(c.state.run?.step, 1);
       await c.flushed;
       await prefs.setString(key, '{');
+      expect(open().state.records, isEmpty);
+      await prefs.setBool(key, true);
       expect(open().state.records, isEmpty);
     },
   );

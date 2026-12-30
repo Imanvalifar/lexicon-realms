@@ -114,6 +114,15 @@ class GuideTarget extends StatefulWidget {
   final GuideId id;
   final int step;
   final Widget child;
+
+  /// Give a lazy collection one representative target without subscribing
+  /// every item to route, ticker and profile changes.
+  static Widget when(
+    bool enabled,
+    GuideId id,
+    int step, {
+    required Widget child,
+  }) => enabled ? GuideTarget(id, step, child: child) : child;
   @override
   State<GuideTarget> createState() => _GuideTargetState();
 }

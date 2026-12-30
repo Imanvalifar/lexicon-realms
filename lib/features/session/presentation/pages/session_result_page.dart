@@ -12,6 +12,7 @@ import 'package:lexicon_realms/core/widgets/glass_card.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
@@ -162,6 +163,10 @@ class _SessionResultPageState extends State<SessionResultPage> {
                               child: ListView(
                                 physics: const BouncingScrollPhysics(),
                                 children: [
+                                  const Align(
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: GuideButton(GuideId.result),
+                                  ),
                                   GlassCard(
                                     padding: compact
                                         ? const EdgeInsets.symmetric(
@@ -234,40 +239,44 @@ class _SessionResultPageState extends State<SessionResultPage> {
                                           }),
                                         ),
                                         SizedBox(height: compact ? 10 : 20),
-                                        Wrap(
-                                          spacing: 12,
-                                          runSpacing: 12,
-                                          alignment: WrapAlignment.center,
-                                          children: [
-                                            _StatPill(
-                                              label: context.l10n.score,
-                                              value: '${result.score}',
-                                              color: AppColors.gold,
-                                            ),
-                                            _StatPill(
-                                              label: context.l10n.accuracy,
-                                              value:
-                                                  '${(result.accuracy * 100).round()}%',
-                                              color: AppColors.accent,
-                                            ),
-                                            _StatPill(
-                                              label: context.l10n.bestCombo,
-                                              value: '${result.maxCombo}x',
-                                              color: AppColors.primary,
-                                            ),
-                                            _StatPill(
-                                              label: context.l10n.xpEarned,
-                                              value:
-                                                  '+${update?.xpGained ?? (result.isVictory ? result.config.rewardXp : result.config.rewardXp ~/ 3)}',
-                                              color: AppColors.success,
-                                            ),
-                                            _StatPill(
-                                              label: context.l10n.coins,
-                                              value:
-                                                  '+${update?.coinsGained ?? (result.isVictory ? result.config.rewardCoins : result.config.rewardCoins ~/ 2)}',
-                                              color: AppColors.gold,
-                                            ),
-                                          ],
+                                        GuideTarget(
+                                          GuideId.result,
+                                          0,
+                                          child: Wrap(
+                                            spacing: 12,
+                                            runSpacing: 12,
+                                            alignment: WrapAlignment.center,
+                                            children: [
+                                              _StatPill(
+                                                label: context.l10n.score,
+                                                value: '${result.score}',
+                                                color: AppColors.gold,
+                                              ),
+                                              _StatPill(
+                                                label: context.l10n.accuracy,
+                                                value:
+                                                    '${(result.accuracy * 100).round()}%',
+                                                color: AppColors.accent,
+                                              ),
+                                              _StatPill(
+                                                label: context.l10n.bestCombo,
+                                                value: '${result.maxCombo}x',
+                                                color: AppColors.primary,
+                                              ),
+                                              _StatPill(
+                                                label: context.l10n.xpEarned,
+                                                value:
+                                                    '+${update?.xpGained ?? (result.isVictory ? result.config.rewardXp : result.config.rewardXp ~/ 3)}',
+                                                color: AppColors.success,
+                                              ),
+                                              _StatPill(
+                                                label: context.l10n.coins,
+                                                value:
+                                                    '+${update?.coinsGained ?? (result.isVictory ? result.config.rewardCoins : result.config.rewardCoins ~/ 2)}',
+                                                color: AppColors.gold,
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                         if ((update?.levelsGained ?? 0) >
                                             0) ...[
@@ -316,26 +325,31 @@ class _SessionResultPageState extends State<SessionResultPage> {
                                                 .completedQuestTitles
                                                 .isNotEmpty) ...[
                                           const SizedBox(height: 10),
-                                          Wrap(
-                                            spacing: 8,
-                                            runSpacing: 8,
-                                            alignment: WrapAlignment.center,
-                                            children: [
-                                              for (final q
-                                                  in update
-                                                      .completedQuestTitles)
-                                                _BannerChip(
-                                                  color: AppColors.accent,
-                                                  icon: Icons.task_alt_rounded,
-                                                  text: context.l10n
-                                                      .questDoneBanner(
-                                                        context.l10n
-                                                            .questTitleByText(
-                                                              q,
-                                                            ),
-                                                      ),
-                                                ),
-                                            ],
+                                          GuideTarget(
+                                            GuideId.result,
+                                            1,
+                                            child: Wrap(
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              alignment: WrapAlignment.center,
+                                              children: [
+                                                for (final q
+                                                    in update
+                                                        .completedQuestTitles)
+                                                  _BannerChip(
+                                                    color: AppColors.accent,
+                                                    icon:
+                                                        Icons.task_alt_rounded,
+                                                    text: context.l10n
+                                                        .questDoneBanner(
+                                                          context.l10n
+                                                              .questTitleByText(
+                                                                q,
+                                                              ),
+                                                        ),
+                                                  ),
+                                              ],
+                                            ),
                                           ),
                                         ],
                                       ],
@@ -484,12 +498,16 @@ class _SessionResultPageState extends State<SessionResultPage> {
                                       Navigator.of(context)
                                           .popUntil((route) => route.isFirst),
                                 ),
-                                JuicyButton(
-                                  label: context.l10n.playAgain,
-                                  icon: Icons.replay_rounded,
-                                  color: AppColors.primary,
-                                  shadowColor: AppColors.primaryDark,
-                                  onPressed: _playAgain,
+                                GuideTarget(
+                                  GuideId.result,
+                                  2,
+                                  child: JuicyButton(
+                                    label: context.l10n.playAgain,
+                                    icon: Icons.replay_rounded,
+                                    color: AppColors.primary,
+                                    shadowColor: AppColors.primaryDark,
+                                    onPressed: _playAgain,
+                                  ),
                                 ),
                                 if (result.isVictory && nextStage != null)
                                   JuicyButton(
@@ -620,13 +638,15 @@ class _BannerChip extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: color),
           const SizedBox(width: 6),
-          Text(
-            text,
-            style: TextStyle(
-              fontFamily: 'Nunito',
-              fontWeight: FontWeight.w900,
-              fontSize: 14,
-              color: color,
+          Flexible(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontFamily: 'Nunito',
+                fontWeight: FontWeight.w900,
+                fontSize: 14,
+                color: color,
+              ),
             ),
           ),
         ],

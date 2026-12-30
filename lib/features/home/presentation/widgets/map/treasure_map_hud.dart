@@ -1,4 +1,5 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -35,35 +36,39 @@ class TreasureMapHud extends StatelessWidget {
         BoxShadow(color: Colors.black45, blurRadius: 5, offset: Offset(0, 3)),
       ],
     );
-    final atlas = DecoratedBox(
-      decoration: skin,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onAtlas,
-          borderRadius: BorderRadius.circular(26),
-          child: SizedBox(
-            height: 44,
-            width: 96,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.explore_rounded, size: 22, color: gold),
-                    const SizedBox(width: 6),
-                    Text(
-                      l10n.atlasShort,
-                      style: const TextStyle(
-                        fontFamily: 'Fredoka',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+    final atlas = GuideTarget(
+      GuideId.map,
+      1,
+      child: DecoratedBox(
+        decoration: skin,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onAtlas,
+            borderRadius: BorderRadius.circular(26),
+            child: SizedBox(
+              height: 44,
+              width: 96,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.explore_rounded, size: 22, color: gold),
+                      const SizedBox(width: 6),
+                      Text(
+                        l10n.atlasShort,
+                        style: const TextStyle(
+                          fontFamily: 'Fredoka',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -133,6 +138,7 @@ class TreasureMapHud extends StatelessWidget {
                   child: atlas,
                 ),
               ),
+              const GuideButton(GuideId.map),
               if (wide) Flexible(flex: 2, child: Center(child: title)),
               Expanded(
                 child: Align(

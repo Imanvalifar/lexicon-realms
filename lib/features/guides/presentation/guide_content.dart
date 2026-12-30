@@ -3,7 +3,17 @@ import 'package:lexicon_realms/l10n/l10n.dart';
 
 import '../domain/guide.dart';
 
-enum Exercise { marker, hat, listen, recall, lookup, pair }
+enum Exercise {
+  marker,
+  hat,
+  gear,
+  goals,
+  listen,
+  recall,
+  lookup,
+  pair,
+  bookmark,
+}
 
 class GuideStep {
   const GuideStep(this.text, [this.exercise]);
@@ -23,6 +33,7 @@ extension GuideContent on GuideId {
     GuideId.journey => Lesson(l.guideJourneyTitle, GameIcon.crown, [
       GuideStep(kids ? l.guideKidWelcome : l.guideJourney1),
       GuideStep(l.guideJourney2),
+      GuideStep(l.guideJourneyBonus),
       GuideStep(l.guideJourney3),
     ]),
     GuideId.profile => Lesson(
@@ -58,6 +69,14 @@ extension GuideContent on GuideId {
         GuideStep(l.guideArmory2),
       ],
     ),
+    GuideId.gear => Lesson(
+      l.guideGearTitle,
+      kids ? GameIcon.cape : GameIcon.helmet,
+      [
+        GuideStep(kids ? l.guideGearKid : l.guideGear1),
+        GuideStep(l.guideGear2, Exercise.gear),
+      ],
+    ),
     GuideId.fitting => Lesson(l.guideFittingTitle, GameIcon.cape, [
       GuideStep(l.guideFitting1, Exercise.hat),
       GuideStep(l.guideFitting2),
@@ -82,7 +101,11 @@ extension GuideContent on GuideId {
     GuideId.result => Lesson(
       l.guideResultTitle,
       kids ? GameIcon.star : GameIcon.crown,
-      [GuideStep(l.guideResult1), GuideStep(l.guideResult2)],
+      [
+        GuideStep(l.guideResult1),
+        GuideStep(l.guideGoals, Exercise.goals),
+        GuideStep(l.guideResult2),
+      ],
     ),
     GuideId.library => Lesson(l.guideLibraryTitle, GameIcon.chest, [
       GuideStep(l.guideLibrary1),
@@ -106,6 +129,14 @@ extension GuideContent on GuideId {
         GuideStep(l.guideReader3),
       ],
     ),
+    GuideId.bookmarks => Lesson(
+      l.libraryBookmarks,
+      kids ? GameIcon.star : GameIcon.chest,
+      [
+        GuideStep(l.guideBookmarks1, Exercise.bookmark),
+        GuideStep(l.guideBookmarks2),
+      ],
+    ),
     GuideId.word => Lesson(
       l.guideWordTitle,
       kids ? GameIcon.gem : GameIcon.chest,
@@ -114,6 +145,7 @@ extension GuideContent on GuideId {
     GuideId.player => Lesson(l.guidePlayerTitle, GameIcon.bolt, [
       GuideStep(l.guidePlayer1),
       GuideStep(l.guidePlayer2, Exercise.pair),
+      GuideStep(l.guidePlayerOptions),
       GuideStep(l.guidePlayer3),
     ]),
     GuideId.mini => Lesson(

@@ -8,6 +8,8 @@ import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dar
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
+import 'package:lexicon_realms/features/guides/domain/guide.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_host.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_exam_page.dart';
@@ -140,6 +142,10 @@ void main() {
       );
       await tap(tester, 'continue');
       await tap(tester, 'placement-skip');
+      expect(
+        GuideScope.maybeOf(tester.element(find.byType(OnboardingPage))),
+        isNull,
+      );
       final guest = control('account-skip');
       await tester.ensureVisible(guest);
       await tester.pump();
@@ -171,6 +177,11 @@ void main() {
       expect(settings.onboardingDraft, isNull);
       expect(settings.state.userCefrLevel, 'A1');
       expect(find.byType(RootShellPage), findsOneWidget);
+      final guides = GuideScope.maybeOf(
+        tester.element(find.byType(RootShellPage)),
+      )!.guides;
+      expect(guides.state.offer?.id, GuideId.journey);
+      expect(guides.state.record(GuideId.journey), unopened);
       await settings.reopenPlacement();
       await pumpFrames(tester, 8);
       expect(find.byType(PlacementIntroPage), findsOneWidget);
@@ -352,6 +363,7 @@ void main() {
 
       expect(find.byType(PlacementExamPage), findsOneWidget);
       expect(find.byType(PlacementOptionTile), findsWidgets);
+      expect(find.byKey(const ValueKey('guide-placement')), findsNothing);
 
       // The bundled question pool can be shorter than ten at some levels, so
       // answer until the result view replaces the options.
