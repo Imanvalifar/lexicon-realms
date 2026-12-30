@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -20,40 +19,12 @@ import 'package:lexicon_realms/features/library/presentation/pages/details_page.
 import 'package:lexicon_realms/features/library/presentation/pages/player_page.dart';
 import 'package:lexicon_realms/features/library/presentation/widgets/shelf_sections.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
-import 'package:lexicon_realms/features/story_reader/data/services/narration_player.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The real catalog and RecordingTransport supply the approved clip. No
-/// speaker or Android MediaSession is available in the Flutter test engine.
-class _Decoder extends Fake implements NarrationPlayer, ClipPlayback {
-  final positions = StreamController<Duration>.broadcast();
-  final clips = <(int, Duration)>[];
-  int get starts => clips.length;
-  @override
-  Stream<Duration> get onPosition => positions.stream;
-  @override
-  Stream<bool> get onPlaying => const Stream.empty();
-  @override
-  Stream<void> get onComplete => const Stream.empty();
-  @override
-  Future<void> playClip(Uint8List bytes, Duration position, double rate) async {
-    clips.add((bytes.length, position));
-  }
-
-  @override
-  Future<void> pause() async {}
-  @override
-  Future<void> resume() async {}
-  @override
-  Future<void> stop() async {}
-  @override
-  Future<void> seek(Duration position) async {}
-  @override
-  Future<void> dispose() => positions.close();
-}
+import 'test_clip_decoder.dart';
 
 void main() {
   testWidgets(
@@ -168,7 +139,7 @@ void main() {
               .toJson(),
         ),
       });
-      final decoder = _Decoder();
+      final decoder = TestClipDecoder();
       await t.runAsync(() async {
         await initServiceLocator(databaseOverride: AppDatabase.memory());
         await sl.unregister<PlaybackCubit>();

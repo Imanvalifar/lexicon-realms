@@ -10,6 +10,7 @@ import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/word_item.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
@@ -146,7 +147,11 @@ class _StagePreviewSheet extends StatelessWidget {
               const SizedBox(height: 14),
               _buildGameCard(context, l10n, ink, inkSoft, accent),
               const SizedBox(height: 14),
-              _buildMetaRow(l10n, ink, inkSoft),
+              GuideTarget(
+                GuideId.stage,
+                0,
+                child: _buildMetaRow(l10n, ink, inkSoft),
+              ),
               if (previewWords.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(
@@ -166,18 +171,22 @@ class _StagePreviewSheet extends StatelessWidget {
                   ),
               ],
               const SizedBox(height: 16),
-              JuicyButton(
-                label: l10n.playGame(l10n.modeLabel(stage.mode)),
-                icon: Icons.play_arrow_rounded,
-                width: double.infinity,
-                height: 56,
-                color: accent,
-                shadowColor: theme.accentDark,
-                textColor: onAccent,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  launchStage(context, stage);
-                },
+              GuideTarget(
+                GuideId.stage,
+                1,
+                child: JuicyButton(
+                  label: l10n.playGame(l10n.modeLabel(stage.mode)),
+                  icon: Icons.play_arrow_rounded,
+                  width: double.infinity,
+                  height: 56,
+                  color: accent,
+                  shadowColor: theme.accentDark,
+                  textColor: onAccent,
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    launchStage(context, stage);
+                  },
+                ),
               ),
             ],
           ),
@@ -193,6 +202,7 @@ class _StagePreviewSheet extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const GuideButton(GuideId.stage),
         Container(
           width: 46,
           height: 46,

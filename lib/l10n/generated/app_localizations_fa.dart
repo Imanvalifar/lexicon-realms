@@ -5646,4 +5646,533 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackCygnet => 'بال‌های کرکی';
+
+  @override
+  String get guideCenter => 'راهنما و تمرین';
+
+  @override
+  String get guideOpen => 'نشانم بده';
+
+  @override
+  String get guideDismissTip => 'بستن این نکته';
+
+  @override
+  String get guideSkip => 'رد کردن راهنما';
+
+  @override
+  String get guideNext => 'بعدی';
+
+  @override
+  String get guideBack => 'قبلی';
+
+  @override
+  String get guideDone => 'تمام';
+
+  @override
+  String get guideReplay => 'دوباره';
+
+  @override
+  String get guideResume => 'ادامه';
+
+  @override
+  String get guideReset => 'بازنشانی راهنماها';
+
+  @override
+  String get guideConfirm =>
+      'راهنماهای این دنیا از نو شروع شوند؟ سکه‌ها، پیشرفت، تنظیمات و دانلودهایت تغییر نمی‌کنند.';
+
+  @override
+  String get guideCancel => 'انصراف';
+
+  @override
+  String get guideNew => 'تازه';
+
+  @override
+  String get guideStarted => 'در حال انجام';
+
+  @override
+  String get guideSkipped => 'رد شده';
+
+  @override
+  String get guideCompleted => 'تمام شده';
+
+  @override
+  String get guidePlay => 'شروع بازی';
+
+  @override
+  String get guideTry => 'امتحان کن';
+
+  @override
+  String get guideAgain => 'دوباره امتحان کن';
+
+  @override
+  String get guideSafe => 'تمرین بدون زمان، امتیاز یا هزینه';
+
+  @override
+  String get guideSuccess => 'آفرین، انجامش دادی!';
+
+  @override
+  String get guideRetry => 'نزدیک بود! سرنخ را ببین و دوباره امتحان کن.';
+
+  @override
+  String get guideLocked => 'قفل';
+
+  @override
+  String get guideUnlocked => 'باز';
+
+  @override
+  String get guideLockReason => 'اول در مرحلهٔ قبلی یک ستاره بگیر.';
+
+  @override
+  String get guideSampleHat => 'کلاه را امتحان کن';
+
+  @override
+  String get guideSampleOff => 'بردار';
+
+  @override
+  String get guideReveal => 'نمایش معنی';
+
+  @override
+  String get guideForget => 'هنوز تمرین می‌کنم';
+
+  @override
+  String get guideRecall => 'بلد بودم';
+
+  @override
+  String get guideSoon => 'زودتر مرور کن تا واژه در ذهنت بماند.';
+
+  @override
+  String get guideLater => 'با فاصلهٔ بیشتر حافظه‌ات را امتحان کن.';
+
+  @override
+  String get guidePair => 'انگلیسی، بعد فارسی';
+
+  @override
+  String get guideReverse => 'فارسی، بعد انگلیسی';
+
+  @override
+  String get guidePairCorrect => 'اول «sun» و بعد «خورشید»';
+
+  @override
+  String get guideListen => 'تلفظ «sun»';
+
+  @override
+  String get guideMuted =>
+      'تلفظ خاموش است. می‌توانی آن را در تنظیمات روشن کنی.';
+
+  @override
+  String get guideSun => 'sun · خورشید';
+
+  @override
+  String get guideError => 'پیشرفت راهنما روی این دستگاه ذخیره نشد.';
+
+  @override
+  String get guideKidWelcome =>
+      'روی دوستت بزن تا به تو نکته‌ای بگوید! با بازی کردن سطح تو بالا می‌رود.';
+
+  @override
+  String get guideAdultStore =>
+      'یادگیری رایگان است. خریدهای فروشگاه اختیاری‌اند. پیش از انتخاب، قیمت و شرایط را بخوان.';
+
+  @override
+  String get guideKidArmory =>
+      'یکی از دوستانت را انتخاب کن. دوست تازه یا بالا بردن سطح سکه می‌خواهد. اول عدد را ببین!';
+
+  @override
+  String get guideKidBoss =>
+      'به دوستت کمک کن جمله را کامل کند. در بازی اصلی، روی ستارهٔ داخل حلقه بزن تا قدرت بگیری.';
+
+  @override
+  String get guideHint =>
+      'با گرفتن امتیاز تجربه، سطح تو بالاتر می‌رود. روی قطب‌نما بزن تا روش بازی و ارتقای قهرمانت را یاد بگیری.';
+
+  @override
+  String get guideControls => 'دکمه‌های پاسخ';
+
+  @override
+  String get guideKidTry => 'بیا امتحان کنیم!';
+
+  @override
+  String get guideIntro =>
+      'برای راهنمای هر صفحه روی قطب‌نما بزن. اینجا بدون خرج کردن سکه یا تغییر پیشرفت تمرین کن.';
+
+  @override
+  String get guidePlaces => 'آشنایی با برنامه';
+
+  @override
+  String get guideGames => 'تمرین بازی‌ها';
+
+  @override
+  String get guideExample => 'فقط تمرین';
+
+  @override
+  String get guideDoneOrSkip => 'رفتن به بازی';
+
+  @override
+  String get guideJourneyTitle => 'مسیر ماجراجویی';
+
+  @override
+  String get guideJourney1 =>
+      'برای شنیدن یک نکته روی قهرمانت بزن. با گرفتن امتیاز تجربه، سطح کنار سکه‌ها بالاتر می‌رود.';
+
+  @override
+  String get guideJourney2 =>
+      'کنار پیکان‌های ارتقا، هزینه را به سکه ببین. با دکمهٔ لباس اول وسایل را مقایسه کن.';
+
+  @override
+  String get guideJourney3 =>
+      '«ادامهٔ ماجراجویی» تو را به مرحلهٔ باز بعدی می‌برد. برای تکرار مرحله‌های قبلی، نقشه را باز کن.';
+
+  @override
+  String get guideProfileTitle => 'نمایهٔ من';
+
+  @override
+  String get guideProfile1 =>
+      'اینجا نامت را تغییر بده و تأیید کن. این نام با اطلاعات ورودت فرق دارد.';
+
+  @override
+  String get guideProfile2 =>
+      'یکی از شخصیت‌های آزادشده را انتخاب کن تا به خانه بیاید. وسایلت در همین دنیا می‌ماند.';
+
+  @override
+  String get guideSceneryTitle => 'منظرهٔ خانه';
+
+  @override
+  String get guideScenery1 =>
+      'یک منظرهٔ در دسترس برای خانه انتخاب کن. به هر جزیره که برسی، منظره‌اش هم اضافه می‌شود.';
+
+  @override
+  String get guideScenery2 =>
+      'اول قفل یا قیمت را نگاه کن. گرفتن لباس یک منظره، قفل آن منظره را باز نمی‌کند.';
+
+  @override
+  String get guideMapTitle => 'رد مسیر را بگیر';
+
+  @override
+  String get guideMap1 =>
+      'مسیر را دنبال کن و روی یک مرحلهٔ باز بزن تا چالش آن را ببینی. کدام مرحله باز است؟';
+
+  @override
+  String get guideMap2 =>
+      'با گرفتن یک ستاره در مرحلهٔ قبلی، مرحلهٔ بعد باز می‌شود. از اطلس به جزیره‌های قبلی برگرد.';
+
+  @override
+  String get guideAtlasTitle => 'اطلس جزیره‌ها';
+
+  @override
+  String get guideAtlas1 =>
+      'هر جزیرهٔ بازی را می‌توانی انتخاب کنی. در همهٔ مرحله‌های آن دست‌کم یک ستاره بگیر تا به جزیرهٔ بعدی برسی.';
+
+  @override
+  String get guideStageTitle => 'پیش از بازی';
+
+  @override
+  String get guideStage1 =>
+      'هدف و تعداد قلب‌ها را ببین. اگر واژه‌ای برای تمرین هست، پیش از شروع روی بلندگو بزن.';
+
+  @override
+  String get guideStage2 =>
+      'دکمهٔ بازی همین فعالیت را شروع می‌کند. بار اول می‌توانی بی‌خطر تمرین کنی. از منوی مکث دوباره تمرین کن.';
+
+  @override
+  String get guideArmoryTitle => 'هم‌تیمی‌ها و وسایل';
+
+  @override
+  String get guideArmory1 =>
+      'شخصیتی را که داری انتخاب کن. اگر قیمت دیدی، گرفتنش سکه می‌خواهد. ارتقا سطح همراهت را بالا می‌برد.';
+
+  @override
+  String get guideArmory2 =>
+      'در بخش ست‌ها یک دست لباس را امتحان کن. برای ترکیب تکه‌های مختلف، یکی از بخش‌های وسایل را باز کن.';
+
+  @override
+  String get guideFittingTitle => 'اتاق پرو';
+
+  @override
+  String get guideFitting1 =>
+      'بین یک تکه و ست کامل جابه‌جا شو. کلاه نمونه را اینجا امتحان کن. لباس اصلی‌ات تغییر نمی‌کند.';
+
+  @override
+  String get guideFitting2 =>
+      'برای دیدن پاداش و قیمت، یک تکه را انتخاب کن. خرید سکه مصرف می‌کند. هر پنج تکه را که داشتی، کل ست را بپوش.';
+
+  @override
+  String get guideLexiconTitle => 'واژه پیدا کن';
+
+  @override
+  String get guideLexicon1 =>
+      'واژه‌ای را جست‌وجو کن یا یک دسته را انتخاب کن. با سطح زبان یا وضعیت یادگیری، فهرست را کوتاه کن.';
+
+  @override
+  String get guideLexicon2 =>
+      'بلندگوی روی کارت، واژه را می‌خواند. اگر تلفظ روشن است، همین‌جا «sun» را گوش کن.';
+
+  @override
+  String get guideLexicon3 =>
+      'وقتی نوبت کارت‌ها برسد دکمهٔ مرور ظاهر می‌شود. هر بار که درست یادت بیاید، فاصله تا مرور بعدی بیشتر می‌شود.';
+
+  @override
+  String get guideReviewTitle => 'مرور هوشمند';
+
+  @override
+  String get guideReview1 =>
+      'معنی «sun» را به یاد بیاور، بعد جواب را ببین. این تمرین زمان مرور را تغییر نمی‌دهد.';
+
+  @override
+  String get guideReview2 =>
+      'یک بازی انتخاب کن تا اول واژه‌های موعدرسیده را مرور کنی. در املا خودت واژه را می‌سازی.';
+
+  @override
+  String get guideTrophiesTitle => 'پیشرفت من';
+
+  @override
+  String get guideTrophies1 =>
+      'ستاره‌ها و دقتت را ببین. برای بهتر کردن رکورد، یک مرحله را روی نقشه تکرار کن.';
+
+  @override
+  String get guideTrophies2 =>
+      'به بخش دستاوردها برو. شرط یکی از قفل‌ها را بخوان و امروز برایش تلاش کن.';
+
+  @override
+  String get guideResultTitle => 'از بازی یاد بگیر';
+
+  @override
+  String get guideResult1 =>
+      'دقت و پاداش‌هایت را ببین. برای بهتر کردن رکوردت می‌توانی مرحله را دوباره بازی کنی.';
+
+  @override
+  String get guideResult2 =>
+      'اشتباه‌ها را مرور کن و جواب‌ها را گوش بده. برای بهتر شدن دوباره بازی کن یا به مرحلهٔ باز بعدی برو.';
+
+  @override
+  String get guideLibraryTitle => 'کتاب بعدی تو';
+
+  @override
+  String get guideLibrary1 =>
+      'عنوان یا نام نویسنده را جست‌وجو کن. برای پیدا کردن کتاب تازه، مجموعه‌ها یا موضوع‌ها را ببین.';
+
+  @override
+  String get guideLibrary2 =>
+      'برای دیدن جزئیات روی جلد بزن. از «ادامه» به متن یا صدای قبلی برگرد. فایل‌های ذخیره‌شده در بخش دانلودهاست.';
+
+  @override
+  String get guideDownloadsTitle => 'آماده برای آفلاین';
+
+  @override
+  String get guideDownloads1 =>
+      'عنوان را باز کن و متن، ترجمه یا صدای موجود را بگیر. پیش از قطع اینترنت صبر کن تا دانلود تمام شود.';
+
+  @override
+  String get guideDownloads2 =>
+      'اینجا فایل‌های ذخیره‌شده را ببین. پاک کردنشان جا باز می‌کند، ولی برای استفاده باید دوباره آن‌ها را بگیری.';
+
+  @override
+  String get guideDetailsTitle => 'داخل کتاب';
+
+  @override
+  String get guideDetails1 =>
+      'با «خواندن» متن را باز کن. «شنیدن» از صدای ضبط‌شده یا صدای دستگاه استفاده می‌کند. می‌توانی از یک بخش مشخص شروع کنی.';
+
+  @override
+  String get guideDetails2 =>
+      'دانلودهای این نسخه را بررسی کن. فقط صداها و ترجمه‌های موجود را می‌توان ذخیره کرد.';
+
+  @override
+  String get guideReaderTitle => 'خواندن با راهنمای واژه‌ها';
+
+  @override
+  String get guideReader1 =>
+      'برای دیدن معنی، روی یک واژهٔ انگلیسی بزن. لازم نیست از صفحه بیرون بروی. واژهٔ زیر را امتحان کن.';
+
+  @override
+  String get guideReader2 =>
+      'کنار جمله‌ای که دوست داری نشانک بگذار. از فهرست نشانک‌ها به آن برگرد. «ادامه» هم جای تو را به یاد می‌سپارد.';
+
+  @override
+  String get guideReader3 =>
+      'با دکمهٔ هدفون گوش بده یا در تنظیمات خواندن اندازهٔ متن و زبان‌های موجود را انتخاب کن.';
+
+  @override
+  String get guideWordTitle => 'به خاطر سپردن واژه';
+
+  @override
+  String get guideWord1 =>
+      'واژه را گوش کن. اگر امکانش هست ذخیره‌اش کن، یا اگر معنی‌اش را می‌دانی «بلدم» را بزن.';
+
+  @override
+  String get guideWord2 =>
+      'در یادگیری یا مرور، اول سعی کن معنی را به یاد بیاوری. بعد معنی را ببین و به خودت امتیاز بده. امتحان کن.';
+
+  @override
+  String get guidePlayerTitle => 'گوش دادن به روش خودت';
+
+  @override
+  String get guidePlayer1 =>
+      'پخش و مکث را امتحان کن و بین بخش‌های موجود جابه‌جا شو. با نشانک، جای دلخواهت را نگه دار.';
+
+  @override
+  String get guidePlayer2 =>
+      'از منوی روایت، صدا را عوض کن. وقتی هر دو زبان آماده‌اند، اول انگلیسی و بعد فارسی را امتحان کن.';
+
+  @override
+  String get guidePlayer3 =>
+      'برای شنیدن هنگام جست‌وجو، پخش‌کننده را کوچک کن. توقف آن را می‌بندد و همراه‌خوانی متن را باز می‌کند.';
+
+  @override
+  String get guideMiniTitle => 'شنیدن در پس‌زمینه';
+
+  @override
+  String get guideMini1 =>
+      'روی عنوان بزن تا پخش‌کننده باز شود. برای توقف موقت مکث کن یا با بستن نوار، پخش را تمام کن.';
+
+  @override
+  String get guideVoicesTitle => 'خواندن و صداها';
+
+  @override
+  String get guideVoices1 =>
+      'انگلیسی یا فارسی را انتخاب کن و صداهای موجود را ببین. برای شنیدن نمونه، تلفظ را روشن کن.';
+
+  @override
+  String get guideVoices2 =>
+      'شاید دستگاه به صدای آن زبان نیاز داشته باشد. پیش از نصب، تنظیمات صدا را بررسی کن. بدون صدا هم می‌توانی بخوانی.';
+
+  @override
+  String get guideVoices3 =>
+      'اندازهٔ متن، مکث و سرعت را تنظیم کن. شنیدن دوزبانه به ترجمه و صدای هر دو زبان نیاز دارد.';
+
+  @override
+  String get guideSettingsTitle => 'تنظیمات دلخواه';
+
+  @override
+  String get guideSettings1 =>
+      'دنیا و رنگ روشن یا تیره را انتخاب کن. برای اجرای سبک‌تر، کیفیت منظره را کم کن. گزینهٔ کاهش حرکت دستگاه هم اثر دارد.';
+
+  @override
+  String get guideSettings2 =>
+      'زبان برنامه را اینجا عوض کن. راهنمای فارسی و تلفظ هرکدام کلید جداگانه دارند.';
+
+  @override
+  String get guideSettings3 =>
+      'از راهنماها هر آموزش را دوباره ببین. بازنشانی فقط راهنمای همین کاربر در همین دنیا را پاک می‌کند.';
+
+  @override
+  String get guidePlacementTitle => 'سطحت را پیدا کن';
+
+  @override
+  String get guidePlacement1 =>
+      'گزینه‌ای را بزن که درست به نظر می‌رسد. نتیجه به انتخاب سختی واژه‌ها کمک می‌کند. از تنظیمات دوباره تعیین سطح کن.';
+
+  @override
+  String get guideAccountTitle => 'نسخهٔ ابری';
+
+  @override
+  String get guideAccount1 =>
+      'به‌صورت مهمان و آفلاین هم می‌توانی یاد بگیری. برای همگام‌سازی پیشرفت، روی هر دستگاه با حساب خودت وارد شو.';
+
+  @override
+  String get guideAccount2 =>
+      'وقتی وارد شدی، پیش از عوض کردن دستگاه آخرین همگام‌سازی را ببین. اگر لازم بود آنلاین دوباره همگام کن.';
+
+  @override
+  String get guideStoreTitle => 'رایگان و اختیاری';
+
+  @override
+  String get guideStore1 =>
+      'یادگیری رایگان است. خریدهای فروشگاه اختیاری‌اند. اگر قیمتی دیدی، پیش از خرید آن را با یک بزرگ‌تر بررسی کن.';
+
+  @override
+  String get guideStore2 =>
+      'خرید در انتظار باید تأیید شود. پیش از تلاش دوباره وضعیتش را بررسی کن. راهنما هیچ خریدی انجام نمی‌دهد.';
+
+  @override
+  String get guideOrchard1 =>
+      'سرنخ را بخوان و روی میوهٔ درست بزن یا انگشتت را از روی آن بکش. برای نشانه‌گیری از حرکت آهسته کمک بگیر.';
+
+  @override
+  String get guideOrchard2 => 'روی میوه‌ای که «apple» نوشته بزن یا دست بکش.';
+
+  @override
+  String get guideForge1 =>
+      'واژه را از چپ به راست بساز. به‌ترتیب روی بلورها بزن یا انگشتت را رویشان بکش. پیش از پر شدن خانهٔ آخر می‌توانی حرفی را برداری.';
+
+  @override
+  String get guideForge2 => 'واژهٔ «cat» را با حروف C، A و T بساز.';
+
+  @override
+  String get guideBridge1 =>
+      'هر سنگ یک واژه است. فاعل را پیش از فعل بگذار تا پل ساخته شود. برای برداشتن واژهٔ چیده‌شده روی آن بزن.';
+
+  @override
+  String get guideBridge2 => 'به‌ترتیب جملهٔ «I like cats» را بساز.';
+
+  @override
+  String get guideBoss1 =>
+      'واژهٔ جاافتاده را انتخاب کن تا ضربه بزنی. در بازی اصلی، ستاره را داخل حلقه بگیر تا قدرت بیشتری بگیری.';
+
+  @override
+  String get guideBoss2 => 'برای «I ___ happy» فعل مناسب «I» را انتخاب کن.';
+
+  @override
+  String get guidePrism1 =>
+      'روی پاسخ بزن تا مسیر توپ تنظیم شود. مسیر را ببین و توپ را بفرست. می‌توانی برای هدف‌گیری بکشی و رها کنی.';
+
+  @override
+  String get guidePrism2 => '«blue»، رنگ آسمان را هدف بگیر و توپ را بفرست.';
+
+  @override
+  String get guideTreasure1 =>
+      'برای گرفتن گوهر از خانه‌های کناری بگذر و از سنگ‌ها دوری کن. مسیر اختیاری است. صندوقی که باز می‌کنی پاسخ توست.';
+
+  @override
+  String get guideJourneyBonus =>
+      'همراهت جداگانه سطح می‌گیرد. این دو درصد، امتیاز تجربه و سکهٔ اضافه‌ای را که می‌گیری نشان می‌دهند.';
+
+  @override
+  String get guideGearTitle => 'ترکیب لباس‌ها';
+
+  @override
+  String get guideGear1 =>
+      'فقط وسایل خودت را نشان بده. یکی را بپوش یا آن را بردار تا آن بخش به حالت اولیه برگردد.';
+
+  @override
+  String get guideGearKid =>
+      'وسایل خودت را پیدا کن. یکی را تن دوستت کن و بعد آن را بردار تا ظاهرش عوض شود.';
+
+  @override
+  String get guideGear2 =>
+      'برای امتحان کردن، روی تصویر بزن. کدام دکمهٔ نمونه اجازه می‌دهد بدون خرج کردن سکه چیزی را امتحان کنی؟';
+
+  @override
+  String get guideGearCost =>
+      'قیمت یعنی خرید سکه خرج می‌کند. دکمهٔ امتحان را بزن. در این تمرین سکه‌ای خرج نشد.';
+
+  @override
+  String get guideGoals =>
+      'با انجام مأموریت روزانه خودکار سکه می‌گیری. یک هدف را انتخاب کن تا پیشرفت امروزت را ببینی.';
+
+  @override
+  String get guideBookmarks1 =>
+      'روی نشانه بزن تا به همان جا برگردی. کدام نماد تو را به صدای کتاب برمی‌گرداند؟';
+
+  @override
+  String get guideBookmarks2 =>
+      'با حذف، فقط همان نشانه پاک می‌شود. آخرین جای خواندن و شنیدن جداگانه ذخیره می‌شود.';
+
+  @override
+  String get guidePlayerOptions =>
+      'با زمان‌سنج خواب، پخش را در پایان بخش متوقف کن. اگر تنظیم سرعت داری آن را تغییر بده یا با تکرار، بخش را دوباره بشنو.';
+
+  @override
+  String get guideSettingsOffline =>
+      'واژه‌نامه بدون اینترنت هم کار می‌کند. وقتی آنلاین شدی، در بخش داده‌های واژگان به‌روزرسانی را بررسی کن.';
+
+  @override
+  String get guideListeningNow =>
+      'برای شنیدن تلفظ، اول پخش کتاب صوتی را مکث کن. اینجا می‌توانی نمونه را بخوانی.';
+
+  @override
+  String get guideCoinAction => 'خرید با سکه';
+
+  @override
+  String get guideTreasure2 => 'صندوقی را باز کن که مخالف «hot» روی آن است.';
 }

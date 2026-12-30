@@ -1,6 +1,7 @@
 import 'package:lexicon_realms/app/theme/app_colors.dart';
 import 'package:lexicon_realms/core/widgets/juicy_button.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,6 +57,7 @@ class SessionPauseDialog extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                GuideButton(GuideId.game(mode), automatic: false),
                 Text(
                   l10n.modeInstruction(mode),
                   textAlign: TextAlign.center,

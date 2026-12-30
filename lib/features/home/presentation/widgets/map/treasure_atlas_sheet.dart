@@ -2,6 +2,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -90,7 +91,7 @@ class _TreasureAtlasSheet extends StatelessWidget {
                       size: 24,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const GuideButton(GuideId.atlas),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -224,19 +225,26 @@ class _AtlasTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                SizedBox(
-                  width: 64,
-                  height: 56,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: RealmScene(
-                      location: map.id,
-                      thumbnail: true,
-                      shade: unlocked ? Colors.transparent : Colors.black54,
-                      child: unlocked ? null : const Icon(
-                        Icons.lock_rounded,
-                        color: Colors.white,
-                        size: 21,
+                GuideTarget.when(
+                  isActive,
+                  GuideId.atlas,
+                  0,
+                  child: SizedBox(
+                    width: 64,
+                    height: 56,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: RealmScene(
+                        location: map.id,
+                        thumbnail: true,
+                        shade: unlocked ? Colors.transparent : Colors.black54,
+                        child: unlocked
+                            ? null
+                            : const Icon(
+                                Icons.lock_rounded,
+                                color: Colors.white,
+                                size: 21,
+                              ),
                       ),
                     ),
                   ),

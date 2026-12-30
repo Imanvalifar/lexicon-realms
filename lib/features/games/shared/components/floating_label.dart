@@ -45,6 +45,7 @@ class FloatingLabel extends PositionComponent {
         color: Colors.black.withValues(alpha: alpha * 0.65),
         fontSize: fontSize,
         fontFamily: 'Fredoka',
+        fontFamilyFallback: const ['NotoSansArabic'],
         fontWeight: FontWeight.w700,
       ),
     );
@@ -55,6 +56,7 @@ class FloatingLabel extends PositionComponent {
         color: c,
         fontSize: fontSize,
         fontFamily: 'Fredoka',
+        fontFamilyFallback: const ['NotoSansArabic'],
         fontWeight: FontWeight.w700,
       ),
     ).render(canvas, text, Vector2.zero(), anchor: Anchor.center);

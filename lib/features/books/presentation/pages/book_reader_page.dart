@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/library/domain/library_item.dart';
 import 'package:lexicon_realms/features/library/domain/reading_position.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
@@ -81,7 +82,7 @@ class _BookReaderPageState extends State<BookReaderPage> with ReadingCursor {
 
   void _change(int number, {double offset = 0}) {
     unawaited(flushCursor());
-    _ready = false;
+    setState(() => _ready = false);
     _pending = offset;
     unawaited(_cubit.selectChapter(number));
   }
@@ -92,7 +93,7 @@ class _BookReaderPageState extends State<BookReaderPage> with ReadingCursor {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !scroll.hasClients) return;
       scroll.jumpTo(scroll.position.maxScrollExtent * _pending);
-      _ready = true;
+      setState(() => _ready = true);
       trackCursor();
     });
   }
@@ -111,6 +112,7 @@ class _BookReaderPageState extends State<BookReaderPage> with ReadingCursor {
       backgroundColor: context.paper,
       bottomNavigationBar: const LibraryMiniPlayer(),
       appBar: readerBar(
+        ready: _ready,
         onListen: () {
           final item = currentItem;
           if (item == null) return;
@@ -151,26 +153,39 @@ class _BookReaderPageState extends State<BookReaderPage> with ReadingCursor {
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 780),
-                child: ListView(
+                // Calculate the exact chapter height before restoring a saved
+                // fraction and offering the guide. A lazy list can estimate
+                // the short footer as another chapter and jump to its end.
+                child: SingleChildScrollView(
                   controller: scroll,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 18,
                   ),
-                  children: [
-                    BookChapterHeader(
-                      item: item,
-                      chapterNumber: state.chapterNumber,
-                      onChanged: _change,
-                    ),
-                    BookChapterTextView(cubit: _cubit, uid: widget.bookUid),
-                    BookChapterAudioBar(
-                      item: item,
-                      index: index,
-                      onChanged: _change,
-                      onFinish: finish,
-                    ),
-                  ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      BookChapterHeader(
+                        item: item,
+                        chapterNumber: state.chapterNumber,
+                        onChanged: _change,
+                      ),
+                      GuideTarget(
+                        GuideId.reader,
+                        0,
+                        child: BookChapterTextView(
+                          cubit: _cubit,
+                          uid: widget.bookUid,
+                        ),
+                      ),
+                      BookChapterAudioBar(
+                        item: item,
+                        index: index,
+                        onChanged: _change,
+                        onFinish: finish,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );

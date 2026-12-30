@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
@@ -109,12 +110,16 @@ class _LexiconBookTabState extends State<LexiconBookTab> {
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
       physics: const BouncingScrollPhysics(),
       children: [
-        LexiconProgressHeader(
-          totalWords: allWords.length,
-          masteredCount: masteredCount,
-          learningCount: learningCount,
-          dueCount: srs.dueCount,
-          onReviewDue: () => showSrsModePicker(context),
+        GuideTarget(
+          GuideId.lexicon,
+          2,
+          child: LexiconProgressHeader(
+            totalWords: allWords.length,
+            masteredCount: masteredCount,
+            learningCount: learningCount,
+            dueCount: srs.dueCount,
+            onReviewDue: () => showSrsModePicker(context),
+          ),
         ),
         const SizedBox(height: 12),
         PreviousLevelsBanner(
@@ -123,28 +128,42 @@ class _LexiconBookTabState extends State<LexiconBookTab> {
           cards: srs.cards,
           onFilterLevel: (lv) => setState(() => _level = lv),
         ),
-        TextField(
-          controller: _searchController,
-          onChanged: (v) => setState(() => _query = v),
-          decoration: InputDecoration(
-            hintText: context.l10n.searchWords(allWords.length),
-            prefixIcon: Icon(Icons.search_rounded, color: palette.accent),
-            suffixIcon: _query.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear_rounded),
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _query = '');
-                    },
-                  )
-                : null,
-            filled: true,
-            fillColor: palette.bgSurface,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(18),
-              borderSide: BorderSide(color: palette.borderSubtle),
+        Row(
+          children: [
+            Expanded(
+              child: GuideTarget(
+                GuideId.lexicon,
+                0,
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: (v) => setState(() => _query = v),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.searchWords(allWords.length),
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      color: palette.accent,
+                    ),
+                    suffixIcon: _query.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: palette.bgSurface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: BorderSide(color: palette.borderSubtle),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
+            const GuideButton(GuideId.lexicon),
+          ],
         ),
         const SizedBox(height: 10),
         SingleChildScrollView(
@@ -229,10 +248,15 @@ class _LexiconBookTabState extends State<LexiconBookTab> {
           ),
           const SizedBox(height: 8),
           for (final w in filtered.take(150))
-            LexiconWordCard(
-              word: w,
-              card: srs.cards[w.id],
-              persianEnabled: persianEnabled,
+            GuideTarget.when(
+              w == filtered.first,
+              GuideId.lexicon,
+              1,
+              child: LexiconWordCard(
+                word: w,
+                card: srs.cards[w.id],
+                persianEnabled: persianEnabled,
+              ),
             ),
         ],
       ],

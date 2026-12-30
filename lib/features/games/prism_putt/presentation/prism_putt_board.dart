@@ -114,7 +114,7 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
     if (word.isNotEmpty) unawaited(widget.speechService.speak(word));
   }
 
-  void _assist(int index) {
+  void aimAt(int index) {
     if (!_playing || !_round!.ready) return;
     _cancelInput();
     setState(() => _round!.lineUp(index));
@@ -126,9 +126,9 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
     final key = event.logicalKey;
     final number = int.tryParse(event.character ?? '');
     if (number != null && number >= 1 && number <= _round!.course.lanes) {
-      _assist(number - 1);
+      aimAt(number - 1);
     } else if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space) {
-      _roll();
+      roll();
     } else {
       final left = key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowUp;
       final right = key == LogicalKeyboardKey.arrowRight || key == LogicalKeyboardKey.arrowDown;
@@ -168,10 +168,10 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
     final dragged = (_origin! - event.localPosition).distance >= 5;
     _cancelInput();
     _aim(event.localPosition);
-    if (dragged) _roll();
+    if (dragged) roll();
   }
 
-  void _roll() {
+  void roll() {
     if (!_playing || !_round!.launch()) return;
     _cancelInput();
     _previousDistance = 0;
@@ -312,14 +312,15 @@ class PrismPuttBoardState extends State<PrismPuttBoard>
                         aimed: r.ready && line != null && line.shot.pocket == i &&
                             (line.assisted || r.course.children),
                         rejected: r.rejected == i || (r.selected == i && !r.correct),
-                        onTap: _playing && r.ready && r.rejected != i ? () => _assist(i) : null,
+                        onTap: _playing && r.ready && r.rejected != i ? () => aimAt(i) : null,
                       ),
                     ),
                   Positioned.fromRect(
                     rect: view.panel,
                     child: _Controls(
                       round: r, wide: view.wide, profile: widget.playerProfile,
-                      roll: _roll,
+                      practice: widget.sessionBloc.isPractice,
+                      roll: roll,
                     ),
                   ),
                 ]);

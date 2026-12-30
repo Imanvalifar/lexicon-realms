@@ -276,6 +276,12 @@ class RuneBridgeGame extends FlameGame {
     _slotWidths.clear();
   }
 
+  void selectWord(int index) {
+    if (index >= 0 && index < _bankRunes.length) {
+      onRuneTapped(_bankRunes[index]);
+    }
+  }
+
   void onRuneTapped(WordRune rune) {
     if (!_active ||
         bridgeConfirmed ||
@@ -357,7 +363,9 @@ class RuneBridgeGame extends FlameGame {
       bridgeConfirmed = true;
       hero.isWalking = true;
       audioService.playSfx(SoundEffect.correct, volume: 0.95);
-      unawaited(speechService.speak(challenge.correctAnswer));
+      if (!sessionBloc.isPractice) {
+        unawaited(speechService.speak(challenge.correctAnswer));
+      }
       for (final c in _slotCenters) {
         particles.burst(
           c,
@@ -370,7 +378,11 @@ class RuneBridgeGame extends FlameGame {
       world.add(
         FloatingLabel(
           position: Vector2(size.x / 2, bridgeY - 80),
-          text: _l10n.floatPerfectBridge(sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0)),
+          text: sessionBloc.isPractice
+              ? _l10n.guideSuccess
+              : _l10n.floatPerfectBridge(
+                  sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0),
+                ),
           color: GamePalette.gold,
           fontSize: 34,
         ),

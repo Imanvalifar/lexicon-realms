@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -83,22 +84,34 @@ mixin ReadingCursor<T extends StatefulWidget> on State<T> {
     Navigator.maybePop(context);
   }
 
-  PreferredSizeWidget readerBar({required VoidCallback onListen}) {
+  PreferredSizeWidget readerBar({
+    required VoidCallback onListen,
+    required bool ready,
+  }) {
     final l = context.l10n;
     final item = currentItem;
     return ReadingBar(
       l.booksReader,
       actions: [
         if (item != null) ...[
-          IconButton(
-            tooltip: l.listen,
-            onPressed: onListen,
-            icon: const Icon(Icons.headphones_rounded),
+          GuideButton(GuideId.reader, ready: ready),
+          GuideTarget(
+            GuideId.reader,
+            2,
+            child: IconButton(
+              tooltip: l.listen,
+              onPressed: onListen,
+              icon: const Icon(Icons.headphones_rounded),
+            ),
           ),
-          IconButton(
-            tooltip: l.libraryNewBookmark,
-            onPressed: () => addBookmark(context, currentPosition()),
-            icon: const Icon(Icons.bookmark_add_outlined),
+          GuideTarget(
+            GuideId.reader,
+            1,
+            child: IconButton(
+              tooltip: l.libraryNewBookmark,
+              onPressed: () => addBookmark(context, currentPosition()),
+              icon: const Icon(Icons.bookmark_add_outlined),
+            ),
           ),
           IconButton(
             tooltip: l.libraryBookmarks,

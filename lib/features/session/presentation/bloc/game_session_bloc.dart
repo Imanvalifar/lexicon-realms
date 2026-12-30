@@ -62,6 +62,9 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     on<HintUsed>(_onHintUsed);
   }
 
+  /// Untimed training adapters do not run the scoring/feedback pipeline.
+  bool get isPractice => false;
+
   final ChallengeFactory _challengeFactory;
   final LoadCurriculumUseCase _loadCurriculum;
   final DifficultyStrategy _difficultyStrategy;
@@ -177,7 +180,8 @@ class GameSessionBloc extends Bloc<GameSessionEvent, GameSessionState> {
     final challenge = state.currentChallenge;
     if (challenge == null) return;
 
-    if (event.challengeIndex != null && event.challengeIndex != state.currentIndex) {
+    if (event.challengeIndex != null &&
+        event.challengeIndex != state.currentIndex) {
       return;
     }
     final isCorrect = event.isCorrect;

@@ -7,6 +7,7 @@ import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dar
 import 'package:lexicon_realms/features/cloud/presentation/widgets/change_password_dialog.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_messages.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/phone_verification_dialog.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,12 +32,16 @@ class CloudAccountSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  state.isAuthenticated
-                      ? Icons.cloud_done_rounded
-                      : Icons.cloud_outlined,
-                  color: palette.accent,
-                  size: 22,
+                GuideTarget(
+                  GuideId.account,
+                  0,
+                  child: Icon(
+                    state.isAuthenticated
+                        ? Icons.cloud_done_rounded
+                        : Icons.cloud_outlined,
+                    color: palette.accent,
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -51,6 +56,11 @@ class CloudAccountSection extends StatelessWidget {
                       color: palette.textPrimary,
                     ),
                   ),
+                ),
+                GuideButton(
+                  GuideId.account,
+                  ready: !state.isBusy,
+                  automatic: false,
                 ),
               ],
             ),
@@ -198,13 +208,17 @@ class _SignedInBody extends StatelessWidget {
               ),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(
-                statusText,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: statusColor,
+              child: GuideTarget(
+                GuideId.account,
+                1,
+                child: Text(
+                  statusText,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: statusColor,
+                  ),
                 ),
               ),
             ),

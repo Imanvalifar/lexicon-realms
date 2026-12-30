@@ -3,6 +3,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/cloud_account_section.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/hero_part_views.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -154,6 +155,7 @@ class _ProfileSheetState extends State<ProfileSheet> {
                         ),
                       ),
                     ),
+                    const GuideButton(GuideId.profile),
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
                       icon: Icon(
@@ -314,9 +316,13 @@ class _NameField extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide.none,
             ),
-            suffixIcon: IconButton(
-              icon: Icon(Icons.check_rounded, color: palette.success),
-              onPressed: onCommit,
+            suffixIcon: GuideTarget(
+              GuideId.profile,
+              0,
+              child: IconButton(
+                icon: Icon(Icons.check_rounded, color: palette.success),
+                onPressed: onCommit,
+              ),
             ),
           ),
           onSubmitted: (_) => onCommit(),
@@ -379,15 +385,21 @@ class _HeroPicker extends StatelessWidget {
                 children: [
                   for (final hero in CompanionCatalog.companionsFor(palette.mode))
                     if (owned.contains(hero.id))
-                      SizedBox(
-                        width: (constraints.maxWidth - 10) / 2,
-                        child: _HeroOption(
-                          label: hero.name,
-                          subtitle: hero.title,
-                          companionId: hero.id,
-                          selected: selected == hero.id,
-                          accent: hero.primaryColor,
-                          onTap: () => progression.add(CompanionSelected(hero.id)),
+                      GuideTarget.when(
+                        selected == hero.id,
+                        GuideId.profile,
+                        1,
+                        child: SizedBox(
+                          width: (constraints.maxWidth - 10) / 2,
+                          child: _HeroOption(
+                            label: hero.name,
+                            subtitle: hero.title,
+                            companionId: hero.id,
+                            selected: selected == hero.id,
+                            accent: hero.primaryColor,
+                            onTap: () =>
+                                progression.add(CompanionSelected(hero.id)),
+                          ),
                         ),
                       ),
                 ],

@@ -13,11 +13,13 @@ import 'package:lexicon_realms/features/companions/presentation/models/hero_reac
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_armory_sheet.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_event.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_state.dart';
 import 'package:lexicon_realms/features/session/presentation/navigation/session_launcher.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/settings_drawer.dart';
@@ -185,7 +187,8 @@ class _JourneyTabState extends State<JourneyTab> {
     final savedBackdrop = context.select(
       (SettingsCubit cubit) => cubit.state.backdropFor(palette.mode),
     );
-    final profile = context.watch<ProgressionBloc>().state.profile;
+    final progression = context.watch<ProgressionBloc>().state;
+    final profile = progression.profile;
     final dueCount = context.watch<SrsCubit>().state.dueCount;
     final bundle = context.watch<CurriculumCubit>().state.bundle;
     final backdropAccess = HomeBackdropAccess(palette.mode, profile, bundle);
@@ -228,6 +231,11 @@ class _JourneyTabState extends State<JourneyTab> {
         frame: frame,
         header: SanctuaryHeader(
           profile: profile,
+          // Home can paint before the web database opens. The last guide
+          // step needs the same playable stage as Continue Adventure.
+          guideReady:
+              recommended != null &&
+              progression.status == ProgressionStatus.ready,
           onStore: () => showStorePage(context),
           onSettings: () => openAppSettingsDrawer(context),
         ),
@@ -251,12 +259,16 @@ class _JourneyTabState extends State<JourneyTab> {
           ),
         ),
 
-        bonuses: HeroBonusRack(
-          palette: palette,
-          level: compLevel,
-          tierTitle: context.l10n.heroTier(tierTitle),
-          xpBonus: xpBonus,
-          coinBonus: coinBonus,
+        bonuses: GuideTarget(
+          GuideId.journey,
+          2,
+          child: HeroBonusRack(
+            palette: palette,
+            level: compLevel,
+            tierTitle: context.l10n.heroTier(tierTitle),
+            xpBonus: xpBonus,
+            coinBonus: coinBonus,
+          ),
         ),
 
         message: AnimatedSwitcher(

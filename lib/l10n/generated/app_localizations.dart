@@ -10762,6 +10762,912 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Downy Wings'**
   String get lookKidBackCygnet;
+
+  /// No description provided for @guideCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides & practice'**
+  String get guideCenter;
+
+  /// No description provided for @guideOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get guideOpen;
+
+  /// No description provided for @guideDismissTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss this tip'**
+  String get guideDismissTip;
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip guide'**
+  String get guideSkip;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guideBack;
+
+  /// No description provided for @guideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get guideDone;
+
+  /// No description provided for @guideReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get guideReplay;
+
+  /// No description provided for @guideResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get guideResume;
+
+  /// No description provided for @guideReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset guides'**
+  String get guideReset;
+
+  /// No description provided for @guideConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the guides again in this world? Your coins, progress, settings and downloads will stay as they are.'**
+  String get guideConfirm;
+
+  /// No description provided for @guideCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get guideCancel;
+
+  /// No description provided for @guideNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get guideNew;
+
+  /// No description provided for @guideStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get guideStarted;
+
+  /// No description provided for @guideSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get guideSkipped;
+
+  /// No description provided for @guideCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get guideCompleted;
+
+  /// No description provided for @guidePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play now'**
+  String get guidePlay;
+
+  /// No description provided for @guideTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get guideTry;
+
+  /// No description provided for @guideAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get guideAgain;
+
+  /// No description provided for @guideSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Untimed practice · No points or costs'**
+  String get guideSafe;
+
+  /// No description provided for @guideSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it!'**
+  String get guideSuccess;
+
+  /// No description provided for @guideRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Check the clue and try again.'**
+  String get guideRetry;
+
+  /// No description provided for @guideLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get guideLocked;
+
+  /// No description provided for @guideUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get guideUnlocked;
+
+  /// No description provided for @guideLockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn a star just before this place first.'**
+  String get guideLockReason;
+
+  /// No description provided for @guideSampleHat.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the hat'**
+  String get guideSampleHat;
+
+  /// No description provided for @guideSampleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it off'**
+  String get guideSampleOff;
+
+  /// No description provided for @guideReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Show meaning'**
+  String get guideReveal;
+
+  /// No description provided for @guideForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Still learning'**
+  String get guideForget;
+
+  /// No description provided for @guideRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get guideRecall;
+
+  /// No description provided for @guideSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sooner while the word is fresh.'**
+  String get guideSoon;
+
+  /// No description provided for @guideLater.
+  ///
+  /// In en, this message translates to:
+  /// **'A longer gap helps test your memory.'**
+  String get guideLater;
+
+  /// No description provided for @guidePair.
+  ///
+  /// In en, this message translates to:
+  /// **'English, then Persian'**
+  String get guidePair;
+
+  /// No description provided for @guideReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian, then English'**
+  String get guideReverse;
+
+  /// No description provided for @guidePairCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'First “sun”, then “خورشید”.'**
+  String get guidePairCorrect;
+
+  /// No description provided for @guideListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear “sun”'**
+  String get guideListen;
+
+  /// No description provided for @guideMuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation is off. You can enable it in Settings.'**
+  String get guideMuted;
+
+  /// No description provided for @guideSun.
+  ///
+  /// In en, this message translates to:
+  /// **'sun · خورشید'**
+  String get guideSun;
+
+  /// No description provided for @guideError.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide progress could not be saved on this device.'**
+  String get guideError;
+
+  /// No description provided for @guideKidWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your buddy for a tip! Watch your level grow as you play.'**
+  String get guideKidWelcome;
+
+  /// No description provided for @guideAdultStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning is free. Store extras are optional. Check the price and terms before choosing anything.'**
+  String get guideAdultStore;
+
+  /// No description provided for @guideKidArmory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a buddy you own. A new friend or a level up can cost coins. Check the number first!'**
+  String get guideKidArmory;
+
+  /// No description provided for @guideKidBoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Help your word buddy finish the sentence. In a live round, tap the star inside its ring for a boost.'**
+  String get guideKidBoss;
+
+  /// No description provided for @guideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level grows as you earn XP. Tap the compass to learn how to play and upgrade your hero.'**
+  String get guideHint;
+
+  /// No description provided for @guideControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer buttons'**
+  String get guideControls;
+
+  /// No description provided for @guideKidTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s try!'**
+  String get guideKidTry;
+
+  /// No description provided for @guideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the compass on a screen for a guided visit. Practise here without using coins or changing progress.'**
+  String get guideIntro;
+
+  /// No description provided for @guidePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the app'**
+  String get guidePlaces;
+
+  /// No description provided for @guideGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise the games'**
+  String get guideGames;
+
+  /// No description provided for @guideExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice only'**
+  String get guideExample;
+
+  /// No description provided for @guideDoneOrSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to game'**
+  String get guideDoneOrSkip;
+
+  /// No description provided for @guideJourneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get guideJourneyTitle;
+
+  /// No description provided for @guideJourney1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your hero for a tip. The level beside your coins grows as you earn XP.'**
+  String get guideJourney1;
+
+  /// No description provided for @guideJourney2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the coin cost by the upgrade arrows. Open the outfit button to compare gear first.'**
+  String get guideJourney2;
+
+  /// No description provided for @guideJourney3.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Adventure takes you to the next open stage. To replay an earlier one, open the map.'**
+  String get guideJourney3;
+
+  /// No description provided for @guideProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get guideProfileTitle;
+
+  /// No description provided for @guideProfile1.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your name here and confirm it. Your name is separate from your sign-in details.'**
+  String get guideProfile1;
+
+  /// No description provided for @guideProfile2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an unlocked character to bring them Home. Your equipment stays with this world.'**
+  String get guideProfile2;
+
+  /// No description provided for @guideSceneryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A view for Home'**
+  String get guideSceneryTitle;
+
+  /// No description provided for @guideScenery1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an available view for Home. Reaching an island adds its scenery to your choices.'**
+  String get guideScenery1;
+
+  /// No description provided for @guideScenery2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the lock or coin price first. A matching outfit does not unlock its background.'**
+  String get guideScenery2;
+
+  /// No description provided for @guideMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the trail'**
+  String get guideMapTitle;
+
+  /// No description provided for @guideMap1.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll along the path and tap an open place to see its challenge. Which marker can you visit?'**
+  String get guideMap1;
+
+  /// No description provided for @guideMap2.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn a star on the previous stage to open the next one. Use Atlas to revisit an island.'**
+  String get guideMap2;
+
+  /// No description provided for @guideAtlasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Island atlas'**
+  String get guideAtlasTitle;
+
+  /// No description provided for @guideAtlas1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any open island. Earn at least one star at every place on it to reach the next island.'**
+  String get guideAtlas1;
+
+  /// No description provided for @guideStageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you play'**
+  String get guideStageTitle;
+
+  /// No description provided for @guideStage1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the goal and your hearts. If there are study words, tap a speaker to hear one before you start.'**
+  String get guideStage1;
+
+  /// No description provided for @guideStage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Play starts the activity shown here. Each game offers a safe first try. Open Pause to practise it again.'**
+  String get guideStage2;
+
+  /// No description provided for @guideArmoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team and gear'**
+  String get guideArmoryTitle;
+
+  /// No description provided for @guideArmory1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a character you own. A price means recruiting costs coins. Upgrades raise your companion’s level.'**
+  String get guideArmory1;
+
+  /// No description provided for @guideArmory2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Looks to try a full set. Pick a gear tab to mix individual pieces.'**
+  String get guideArmory2;
+
+  /// No description provided for @guideFittingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The fitting room'**
+  String get guideFittingTitle;
+
+  /// No description provided for @guideFitting1.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between one piece and the full look. Try the sample hat here. Your real outfit stays put.'**
+  String get guideFitting1;
+
+  /// No description provided for @guideFitting2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a piece to check its bonus and price. Buying spends coins. Once you own all five, you can equip the set.'**
+  String get guideFitting2;
+
+  /// No description provided for @guideLexiconTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a word'**
+  String get guideLexiconTitle;
+
+  /// No description provided for @guideLexicon1.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a word or pick a category. Narrow your list by English level or learning status.'**
+  String get guideLexicon1;
+
+  /// No description provided for @guideLexicon2.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the speaker on a word card to hear it. Try hearing “sun” here if speech is on.'**
+  String get guideLexicon2;
+
+  /// No description provided for @guideLexicon3.
+  ///
+  /// In en, this message translates to:
+  /// **'Review appears when cards are due. Correct recalls space your next reviews farther apart.'**
+  String get guideLexicon3;
+
+  /// No description provided for @guideReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart review'**
+  String get guideReviewTitle;
+
+  /// No description provided for @guideReview1.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall “sun” before revealing it. Mark how you did here without changing your review schedule.'**
+  String get guideReview1;
+
+  /// No description provided for @guideReview2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a game to practise due words first. Spelling trains recall without answer choices.'**
+  String get guideReview2;
+
+  /// No description provided for @guideTrophiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your progress'**
+  String get guideTrophiesTitle;
+
+  /// No description provided for @guideTrophies1.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare your stars and accuracy. Replay a stage on the map to improve your best result.'**
+  String get guideTrophies1;
+
+  /// No description provided for @guideTrophies2.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll to the achievements. Read a locked goal and choose one to work toward today.'**
+  String get guideTrophies2;
+
+  /// No description provided for @guideResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from a round'**
+  String get guideResultTitle;
+
+  /// No description provided for @guideResult1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your accuracy and rewards. Replay a stage to improve your best score.'**
+  String get guideResult1;
+
+  /// No description provided for @guideResult2.
+  ///
+  /// In en, this message translates to:
+  /// **'Review any mistakes and listen to the answers. Play again to improve or move on when the next stage opens.'**
+  String get guideResult2;
+
+  /// No description provided for @guideLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next read'**
+  String get guideLibraryTitle;
+
+  /// No description provided for @guideLibrary1.
+  ///
+  /// In en, this message translates to:
+  /// **'Use search for a title or author. Browse the collections or genres to discover something new.'**
+  String get guideLibrary1;
+
+  /// No description provided for @guideLibrary2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a cover for details. Continue brings you back to a recent read or listen. Downloads lists saved files.'**
+  String get guideLibrary2;
+
+  /// No description provided for @guideDownloadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack for offline use'**
+  String get guideDownloadsTitle;
+
+  /// No description provided for @guideDownloads1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a title to save available text, translations or audio. Wait for the download to finish before going offline.'**
+  String get guideDownloads1;
+
+  /// No description provided for @guideDownloads2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what is saved here. Removing downloads frees space, but you will need to fetch those files again.'**
+  String get guideDownloads2;
+
+  /// No description provided for @guideDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside a title'**
+  String get guideDetailsTitle;
+
+  /// No description provided for @guideDetails1.
+  ///
+  /// In en, this message translates to:
+  /// **'Read opens the text. Listen uses a recording or a supported voice. Choose a part below to start there.'**
+  String get guideDetails1;
+
+  /// No description provided for @guideDetails2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the downloads for this edition. Only available tracks and translations can be saved.'**
+  String get guideDetails2;
+
+  /// No description provided for @guideReaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read with a word guide'**
+  String get guideReaderTitle;
+
+  /// No description provided for @guideReader1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an English word to explore its meaning without leaving the page. Try the word below.'**
+  String get guideReader1;
+
+  /// No description provided for @guideReader2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bookmark at a favourite line. Open the bookmark list to jump back. Continue also remembers your place.'**
+  String get guideReader2;
+
+  /// No description provided for @guideReader3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use headphones to listen or open reading settings to change text size and language where available.'**
+  String get guideReader3;
+
+  /// No description provided for @guideWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember a word'**
+  String get guideWordTitle;
+
+  /// No description provided for @guideWord1.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the word. Save it when available, or choose Known if you already understand it.'**
+  String get guideWord1;
+
+  /// No description provided for @guideWord2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Learn or Review, recall first. Reveal the meaning and rate yourself honestly. Try a sample.'**
+  String get guideWord2;
+
+  /// No description provided for @guidePlayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen your way'**
+  String get guidePlayerTitle;
+
+  /// No description provided for @guidePlayer1.
+  ///
+  /// In en, this message translates to:
+  /// **'Use play or pause and jump between available parts. The bookmark action saves a spot for later.'**
+  String get guidePlayer1;
+
+  /// No description provided for @guidePlayer2.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the narration menu to switch tracks. With both languages available, try English first, then Persian.'**
+  String get guidePlayer2;
+
+  /// No description provided for @guidePlayer3.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimise to keep listening while you browse. Stop closes the player. Read along opens the text.'**
+  String get guidePlayer3;
+
+  /// No description provided for @guideMiniTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep listening'**
+  String get guideMiniTitle;
+
+  /// No description provided for @guideMini1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the title to expand the player. Pause here to keep your place or close the bar to stop.'**
+  String get guideMini1;
+
+  /// No description provided for @guideVoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading and voices'**
+  String get guideVoicesTitle;
+
+  /// No description provided for @guideVoices1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose English or Persian to check the available voices. Preview one with speech enabled.'**
+  String get guideVoices1;
+
+  /// No description provided for @guideVoices2.
+  ///
+  /// In en, this message translates to:
+  /// **'A language may need a device voice. Check voice settings before installing anything. Text is still readable without sound.'**
+  String get guideVoices2;
+
+  /// No description provided for @guideVoices3.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust text size, pauses and speed to suit you. Paired listening needs a translation and both voices.'**
+  String get guideVoices3;
+
+  /// No description provided for @guideSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it comfortable'**
+  String get guideSettingsTitle;
+
+  /// No description provided for @guideSettings1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a world and light or dark colours. Lower scenery quality for a lighter workload. Device reduced motion also works.'**
+  String get guideSettings1;
+
+  /// No description provided for @guideSettings2.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the app language here. Persian hints and spoken pronunciation each have their own switch.'**
+  String get guideSettings2;
+
+  /// No description provided for @guideSettings3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Guides to replay a lesson. Reset clears guides only for this learner in this world.'**
+  String get guideSettings3;
+
+  /// No description provided for @guidePlacementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your level'**
+  String get guidePlacementTitle;
+
+  /// No description provided for @guidePlacement1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the answer that seems right. Your result helps match word difficulty. You can retake placement in Settings.'**
+  String get guidePlacement1;
+
+  /// No description provided for @guideAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a cloud copy'**
+  String get guideAccountTitle;
+
+  /// No description provided for @guideAccount1.
+  ///
+  /// In en, this message translates to:
+  /// **'You can learn offline as a guest. To sync progress, use your own account on each device.'**
+  String get guideAccount1;
+
+  /// No description provided for @guideAccount2.
+  ///
+  /// In en, this message translates to:
+  /// **'When signed in, check the last sync before changing devices. Sync again online if needed.'**
+  String get guideAccount2;
+
+  /// No description provided for @guideStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free and optional'**
+  String get guideStoreTitle;
+
+  /// No description provided for @guideStore1.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning is free. Store extras are optional. If a price appears, check it with a grown-up before buying.'**
+  String get guideStore1;
+
+  /// No description provided for @guideStore2.
+  ///
+  /// In en, this message translates to:
+  /// **'A pending purchase needs verification. Check its status before trying again. This guide never starts a purchase.'**
+  String get guideStore2;
+
+  /// No description provided for @guideOrchard1.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the clue and tap or swipe through the matching fruit. A slow option helps you aim.'**
+  String get guideOrchard1;
+
+  /// No description provided for @guideOrchard2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which fruit says “apple”? Tap or swipe it.'**
+  String get guideOrchard2;
+
+  /// No description provided for @guideForge1.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a word from left to right. Tap crystals or trace through them in order. Undo a letter before the last slot fills.'**
+  String get guideForge1;
+
+  /// No description provided for @guideForge2.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell “cat” with C, A, T.'**
+  String get guideForge2;
+
+  /// No description provided for @guideBridge1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each stone is a word. Put the subject before the verb to build a bridge. Tap a placed word to take it back.'**
+  String get guideBridge1;
+
+  /// No description provided for @guideBridge2.
+  ///
+  /// In en, this message translates to:
+  /// **'Build “I like cats” in order.'**
+  String get guideBridge2;
+
+  /// No description provided for @guideBoss1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the missing word to land a hit. In a live round, catch the star in its ring for an extra boost.'**
+  String get guideBoss1;
+
+  /// No description provided for @guideBoss2.
+  ///
+  /// In en, this message translates to:
+  /// **'I ___ happy. Choose the verb that goes with “I”.'**
+  String get guideBoss2;
+
+  /// No description provided for @guidePrism1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer to line up a shot. Check the path, then roll. You can also drag to aim and release.'**
+  String get guidePrism1;
+
+  /// No description provided for @guidePrism2.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim for “blue”, the colour of the sky. Roll the ball.'**
+  String get guidePrism2;
+
+  /// No description provided for @guideTreasure1.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace a path through nearby squares for gems, avoiding rocks. The path is optional. The chest you open is your answer.'**
+  String get guideTreasure1;
+
+  /// No description provided for @guideJourneyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion levels up separately. These two percentages show the extra XP and coins you can earn.'**
+  String get guideJourneyBonus;
+
+  /// No description provided for @guideGearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix and match'**
+  String get guideGearTitle;
+
+  /// No description provided for @guideGear1.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter to owned pieces. Equip one, or take it off to restore the default for that slot.'**
+  String get guideGear1;
+
+  /// No description provided for @guideGearKid.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the things you own. Put one on, then take it off to change your buddy’s look.'**
+  String get guideGearKid;
+
+  /// No description provided for @guideGear2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a picture to preview. Which sample button lets you try a piece without spending coins?'**
+  String get guideGear2;
+
+  /// No description provided for @guideGearCost.
+  ///
+  /// In en, this message translates to:
+  /// **'A price means buying costs coins. Try the preview instead. No coins were spent here.'**
+  String get guideGearCost;
+
+  /// No description provided for @guideGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quests award coins automatically. Choose a goal to check today’s progress.'**
+  String get guideGoals;
+
+  /// No description provided for @guideBookmarks1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a saved place to return. Which symbol takes you back to the audio?'**
+  String get guideBookmarks1;
+
+  /// No description provided for @guideBookmarks2.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete removes just that bookmark. Your latest reading and listening positions are saved separately.'**
+  String get guideBookmarks2;
+
+  /// No description provided for @guidePlayerOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.'**
+  String get guidePlayerOptions;
+
+  /// No description provided for @guideSettingsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dictionary works offline. In Vocabulary Data, check for an update when you’re online.'**
+  String get guideSettingsOffline;
+
+  /// No description provided for @guideListeningNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause your audiobook before trying pronunciation. You can keep reading the sample here.'**
+  String get guideListeningNow;
+
+  /// No description provided for @guideCoinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy with coins'**
+  String get guideCoinAction;
+
+  /// No description provided for @guideTreasure2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the chest with the opposite of “hot”.'**
+  String get guideTreasure2;
 }
 
 class _AppLocalizationsDelegate

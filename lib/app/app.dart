@@ -9,6 +9,8 @@ import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/domain/guide.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_host.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/library/presentation/player_navigation.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
@@ -100,7 +102,12 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
             title: AppConstants.appName,
             builder: (_, child) => EnvironmentSettings(
               quality: settings.environmentQuality,
-              child: child!,
+              child: GuideHost(
+                repository: sl<GuideRepository>(),
+                enabled: settings.hasCompletedOnboarding,
+                world: settings.worldMode,
+                child: child!,
+              ),
             ),
             debugShowCheckedModeBanner: false,
             theme: AppTheme.themeFor(

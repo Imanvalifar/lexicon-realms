@@ -5651,4 +5651,534 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackCygnet => 'Downy Wings';
+
+  @override
+  String get guideCenter => 'Guides & practice';
+
+  @override
+  String get guideOpen => 'Show me';
+
+  @override
+  String get guideDismissTip => 'Dismiss this tip';
+
+  @override
+  String get guideSkip => 'Skip guide';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideBack => 'Back';
+
+  @override
+  String get guideDone => 'Done';
+
+  @override
+  String get guideReplay => 'Replay';
+
+  @override
+  String get guideResume => 'Continue';
+
+  @override
+  String get guideReset => 'Reset guides';
+
+  @override
+  String get guideConfirm =>
+      'Start the guides again in this world? Your coins, progress, settings and downloads will stay as they are.';
+
+  @override
+  String get guideCancel => 'Cancel';
+
+  @override
+  String get guideNew => 'New';
+
+  @override
+  String get guideStarted => 'In progress';
+
+  @override
+  String get guideSkipped => 'Skipped';
+
+  @override
+  String get guideCompleted => 'Completed';
+
+  @override
+  String get guidePlay => 'Play now';
+
+  @override
+  String get guideTry => 'Try it';
+
+  @override
+  String get guideAgain => 'Try again';
+
+  @override
+  String get guideSafe => 'Untimed practice · No points or costs';
+
+  @override
+  String get guideSuccess => 'You did it!';
+
+  @override
+  String get guideRetry => 'Almost! Check the clue and try again.';
+
+  @override
+  String get guideLocked => 'Locked';
+
+  @override
+  String get guideUnlocked => 'Open';
+
+  @override
+  String get guideLockReason => 'Earn a star just before this place first.';
+
+  @override
+  String get guideSampleHat => 'Try the hat';
+
+  @override
+  String get guideSampleOff => 'Take it off';
+
+  @override
+  String get guideReveal => 'Show meaning';
+
+  @override
+  String get guideForget => 'Still learning';
+
+  @override
+  String get guideRecall => 'I knew it';
+
+  @override
+  String get guideSoon => 'Review sooner while the word is fresh.';
+
+  @override
+  String get guideLater => 'A longer gap helps test your memory.';
+
+  @override
+  String get guidePair => 'English, then Persian';
+
+  @override
+  String get guideReverse => 'Persian, then English';
+
+  @override
+  String get guidePairCorrect => 'First “sun”, then “خورشید”.';
+
+  @override
+  String get guideListen => 'Hear “sun”';
+
+  @override
+  String get guideMuted =>
+      'Pronunciation is off. You can enable it in Settings.';
+
+  @override
+  String get guideSun => 'sun · خورشید';
+
+  @override
+  String get guideError => 'Guide progress could not be saved on this device.';
+
+  @override
+  String get guideKidWelcome =>
+      'Tap your buddy for a tip! Watch your level grow as you play.';
+
+  @override
+  String get guideAdultStore =>
+      'Learning is free. Store extras are optional. Check the price and terms before choosing anything.';
+
+  @override
+  String get guideKidArmory =>
+      'Pick a buddy you own. A new friend or a level up can cost coins. Check the number first!';
+
+  @override
+  String get guideKidBoss =>
+      'Help your word buddy finish the sentence. In a live round, tap the star inside its ring for a boost.';
+
+  @override
+  String get guideHint =>
+      'Your level grows as you earn XP. Tap the compass to learn how to play and upgrade your hero.';
+
+  @override
+  String get guideControls => 'Answer buttons';
+
+  @override
+  String get guideKidTry => 'Let’s try!';
+
+  @override
+  String get guideIntro =>
+      'Tap the compass on a screen for a guided visit. Practise here without using coins or changing progress.';
+
+  @override
+  String get guidePlaces => 'Explore the app';
+
+  @override
+  String get guideGames => 'Practise the games';
+
+  @override
+  String get guideExample => 'Practice only';
+
+  @override
+  String get guideDoneOrSkip => 'Skip to game';
+
+  @override
+  String get guideJourneyTitle => 'Your journey';
+
+  @override
+  String get guideJourney1 =>
+      'Tap your hero for a tip. The level beside your coins grows as you earn XP.';
+
+  @override
+  String get guideJourney2 =>
+      'Check the coin cost by the upgrade arrows. Open the outfit button to compare gear first.';
+
+  @override
+  String get guideJourney3 =>
+      'Continue Adventure takes you to the next open stage. To replay an earlier one, open the map.';
+
+  @override
+  String get guideProfileTitle => 'Make it yours';
+
+  @override
+  String get guideProfile1 =>
+      'Edit your name here and confirm it. Your name is separate from your sign-in details.';
+
+  @override
+  String get guideProfile2 =>
+      'Pick an unlocked character to bring them Home. Your equipment stays with this world.';
+
+  @override
+  String get guideSceneryTitle => 'A view for Home';
+
+  @override
+  String get guideScenery1 =>
+      'Choose an available view for Home. Reaching an island adds its scenery to your choices.';
+
+  @override
+  String get guideScenery2 =>
+      'Check the lock or coin price first. A matching outfit does not unlock its background.';
+
+  @override
+  String get guideMapTitle => 'Follow the trail';
+
+  @override
+  String get guideMap1 =>
+      'Scroll along the path and tap an open place to see its challenge. Which marker can you visit?';
+
+  @override
+  String get guideMap2 =>
+      'Earn a star on the previous stage to open the next one. Use Atlas to revisit an island.';
+
+  @override
+  String get guideAtlasTitle => 'Island atlas';
+
+  @override
+  String get guideAtlas1 =>
+      'Choose any open island. Earn at least one star at every place on it to reach the next island.';
+
+  @override
+  String get guideStageTitle => 'Before you play';
+
+  @override
+  String get guideStage1 =>
+      'Check the goal and your hearts. If there are study words, tap a speaker to hear one before you start.';
+
+  @override
+  String get guideStage2 =>
+      'Play starts the activity shown here. Each game offers a safe first try. Open Pause to practise it again.';
+
+  @override
+  String get guideArmoryTitle => 'Your team and gear';
+
+  @override
+  String get guideArmory1 =>
+      'Pick a character you own. A price means recruiting costs coins. Upgrades raise your companion’s level.';
+
+  @override
+  String get guideArmory2 =>
+      'Open Looks to try a full set. Pick a gear tab to mix individual pieces.';
+
+  @override
+  String get guideFittingTitle => 'The fitting room';
+
+  @override
+  String get guideFitting1 =>
+      'Switch between one piece and the full look. Try the sample hat here. Your real outfit stays put.';
+
+  @override
+  String get guideFitting2 =>
+      'Select a piece to check its bonus and price. Buying spends coins. Once you own all five, you can equip the set.';
+
+  @override
+  String get guideLexiconTitle => 'Find a word';
+
+  @override
+  String get guideLexicon1 =>
+      'Search a word or pick a category. Narrow your list by English level or learning status.';
+
+  @override
+  String get guideLexicon2 =>
+      'Use the speaker on a word card to hear it. Try hearing “sun” here if speech is on.';
+
+  @override
+  String get guideLexicon3 =>
+      'Review appears when cards are due. Correct recalls space your next reviews farther apart.';
+
+  @override
+  String get guideReviewTitle => 'Smart review';
+
+  @override
+  String get guideReview1 =>
+      'Recall “sun” before revealing it. Mark how you did here without changing your review schedule.';
+
+  @override
+  String get guideReview2 =>
+      'Pick a game to practise due words first. Spelling trains recall without answer choices.';
+
+  @override
+  String get guideTrophiesTitle => 'Track your progress';
+
+  @override
+  String get guideTrophies1 =>
+      'Compare your stars and accuracy. Replay a stage on the map to improve your best result.';
+
+  @override
+  String get guideTrophies2 =>
+      'Scroll to the achievements. Read a locked goal and choose one to work toward today.';
+
+  @override
+  String get guideResultTitle => 'Learn from a round';
+
+  @override
+  String get guideResult1 =>
+      'Check your accuracy and rewards. Replay a stage to improve your best score.';
+
+  @override
+  String get guideResult2 =>
+      'Review any mistakes and listen to the answers. Play again to improve or move on when the next stage opens.';
+
+  @override
+  String get guideLibraryTitle => 'Find your next read';
+
+  @override
+  String get guideLibrary1 =>
+      'Use search for a title or author. Browse the collections or genres to discover something new.';
+
+  @override
+  String get guideLibrary2 =>
+      'Open a cover for details. Continue brings you back to a recent read or listen. Downloads lists saved files.';
+
+  @override
+  String get guideDownloadsTitle => 'Pack for offline use';
+
+  @override
+  String get guideDownloads1 =>
+      'Open a title to save available text, translations or audio. Wait for the download to finish before going offline.';
+
+  @override
+  String get guideDownloads2 =>
+      'Check what is saved here. Removing downloads frees space, but you will need to fetch those files again.';
+
+  @override
+  String get guideDetailsTitle => 'Inside a title';
+
+  @override
+  String get guideDetails1 =>
+      'Read opens the text. Listen uses a recording or a supported voice. Choose a part below to start there.';
+
+  @override
+  String get guideDetails2 =>
+      'Check the downloads for this edition. Only available tracks and translations can be saved.';
+
+  @override
+  String get guideReaderTitle => 'Read with a word guide';
+
+  @override
+  String get guideReader1 =>
+      'Tap an English word to explore its meaning without leaving the page. Try the word below.';
+
+  @override
+  String get guideReader2 =>
+      'Add a bookmark at a favourite line. Open the bookmark list to jump back. Continue also remembers your place.';
+
+  @override
+  String get guideReader3 =>
+      'Use headphones to listen or open reading settings to change text size and language where available.';
+
+  @override
+  String get guideWordTitle => 'Remember a word';
+
+  @override
+  String get guideWord1 =>
+      'Listen to the word. Save it when available, or choose Known if you already understand it.';
+
+  @override
+  String get guideWord2 =>
+      'In Learn or Review, recall first. Reveal the meaning and rate yourself honestly. Try a sample.';
+
+  @override
+  String get guidePlayerTitle => 'Listen your way';
+
+  @override
+  String get guidePlayer1 =>
+      'Use play or pause and jump between available parts. The bookmark action saves a spot for later.';
+
+  @override
+  String get guidePlayer2 =>
+      'Use the narration menu to switch tracks. With both languages available, try English first, then Persian.';
+
+  @override
+  String get guidePlayer3 =>
+      'Minimise to keep listening while you browse. Stop closes the player. Read along opens the text.';
+
+  @override
+  String get guideMiniTitle => 'Keep listening';
+
+  @override
+  String get guideMini1 =>
+      'Tap the title to expand the player. Pause here to keep your place or close the bar to stop.';
+
+  @override
+  String get guideVoicesTitle => 'Reading and voices';
+
+  @override
+  String get guideVoices1 =>
+      'Choose English or Persian to check the available voices. Preview one with speech enabled.';
+
+  @override
+  String get guideVoices2 =>
+      'A language may need a device voice. Check voice settings before installing anything. Text is still readable without sound.';
+
+  @override
+  String get guideVoices3 =>
+      'Adjust text size, pauses and speed to suit you. Paired listening needs a translation and both voices.';
+
+  @override
+  String get guideSettingsTitle => 'Make it comfortable';
+
+  @override
+  String get guideSettings1 =>
+      'Choose a world and light or dark colours. Lower scenery quality for a lighter workload. Device reduced motion also works.';
+
+  @override
+  String get guideSettings2 =>
+      'Change the app language here. Persian hints and spoken pronunciation each have their own switch.';
+
+  @override
+  String get guideSettings3 =>
+      'Use Guides to replay a lesson. Reset clears guides only for this learner in this world.';
+
+  @override
+  String get guidePlacementTitle => 'Find your level';
+
+  @override
+  String get guidePlacement1 =>
+      'Choose the answer that seems right. Your result helps match word difficulty. You can retake placement in Settings.';
+
+  @override
+  String get guideAccountTitle => 'Keep a cloud copy';
+
+  @override
+  String get guideAccount1 =>
+      'You can learn offline as a guest. To sync progress, use your own account on each device.';
+
+  @override
+  String get guideAccount2 =>
+      'When signed in, check the last sync before changing devices. Sync again online if needed.';
+
+  @override
+  String get guideStoreTitle => 'Free and optional';
+
+  @override
+  String get guideStore1 =>
+      'Learning is free. Store extras are optional. If a price appears, check it with a grown-up before buying.';
+
+  @override
+  String get guideStore2 =>
+      'A pending purchase needs verification. Check its status before trying again. This guide never starts a purchase.';
+
+  @override
+  String get guideOrchard1 =>
+      'Read the clue and tap or swipe through the matching fruit. A slow option helps you aim.';
+
+  @override
+  String get guideOrchard2 => 'Which fruit says “apple”? Tap or swipe it.';
+
+  @override
+  String get guideForge1 =>
+      'Build a word from left to right. Tap crystals or trace through them in order. Undo a letter before the last slot fills.';
+
+  @override
+  String get guideForge2 => 'Spell “cat” with C, A, T.';
+
+  @override
+  String get guideBridge1 =>
+      'Each stone is a word. Put the subject before the verb to build a bridge. Tap a placed word to take it back.';
+
+  @override
+  String get guideBridge2 => 'Build “I like cats” in order.';
+
+  @override
+  String get guideBoss1 =>
+      'Choose the missing word to land a hit. In a live round, catch the star in its ring for an extra boost.';
+
+  @override
+  String get guideBoss2 => 'I ___ happy. Choose the verb that goes with “I”.';
+
+  @override
+  String get guidePrism1 =>
+      'Tap an answer to line up a shot. Check the path, then roll. You can also drag to aim and release.';
+
+  @override
+  String get guidePrism2 =>
+      'Aim for “blue”, the colour of the sky. Roll the ball.';
+
+  @override
+  String get guideTreasure1 =>
+      'Trace a path through nearby squares for gems, avoiding rocks. The path is optional. The chest you open is your answer.';
+
+  @override
+  String get guideJourneyBonus =>
+      'Your companion levels up separately. These two percentages show the extra XP and coins you can earn.';
+
+  @override
+  String get guideGearTitle => 'Mix and match';
+
+  @override
+  String get guideGear1 =>
+      'Filter to owned pieces. Equip one, or take it off to restore the default for that slot.';
+
+  @override
+  String get guideGearKid =>
+      'Find the things you own. Put one on, then take it off to change your buddy’s look.';
+
+  @override
+  String get guideGear2 =>
+      'Tap a picture to preview. Which sample button lets you try a piece without spending coins?';
+
+  @override
+  String get guideGearCost =>
+      'A price means buying costs coins. Try the preview instead. No coins were spent here.';
+
+  @override
+  String get guideGoals =>
+      'Daily quests award coins automatically. Choose a goal to check today’s progress.';
+
+  @override
+  String get guideBookmarks1 =>
+      'Tap a saved place to return. Which symbol takes you back to the audio?';
+
+  @override
+  String get guideBookmarks2 =>
+      'Delete removes just that bookmark. Your latest reading and listening positions are saved separately.';
+
+  @override
+  String get guidePlayerOptions =>
+      'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.';
+
+  @override
+  String get guideSettingsOffline =>
+      'Your dictionary works offline. In Vocabulary Data, check for an update when you’re online.';
+
+  @override
+  String get guideListeningNow =>
+      'Pause your audiobook before trying pronunciation. You can keep reading the sample here.';
+
+  @override
+  String get guideCoinAction => 'Buy with coins';
+
+  @override
+  String get guideTreasure2 => 'Open the chest with the opposite of “hot”.';
 }

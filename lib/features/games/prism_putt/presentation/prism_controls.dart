@@ -75,12 +75,14 @@ class _Controls extends StatelessWidget {
     required this.round,
     required this.wide,
     required this.profile,
+    required this.practice,
     required this.roll,
   });
 
   final PrismRound round;
   final bool wide;
   final PlayerProfile profile;
+  final bool practice;
   final VoidCallback roll;
 
   @override
@@ -137,8 +139,11 @@ class _Controls extends StatelessWidget {
         style: const TextStyle(
           color: Color(0xFFFFE9AE), fontWeight: FontWeight.bold,
           fontFamily: 'Fredoka', fontSize: 14,
+          fontFamilyFallback: ['Vazirmatn'],
         ),
-        child: status.isNotEmpty
+        child: practice
+            ? Text(l10n.guideExample)
+            : status.isNotEmpty
             ? Text(status)
             : const Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.turn_sharp_right_rounded, color: Color(0xFFA0F6FF), size: 18),

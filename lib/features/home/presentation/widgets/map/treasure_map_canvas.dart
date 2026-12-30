@@ -7,6 +7,7 @@ import 'package:lexicon_realms/core/widgets/svg_asset.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/stage.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/treasure_map.dart';
 import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -190,15 +191,20 @@ class _TreasureMapCanvasState extends State<TreasureMapCanvas>
                     Positioned(
                       left: grounds[i].dx - StageMarker.width / 2,
                       top: grounds[i].dy - StageMarker.groundOffset,
-                      child: StageMarker(
-                        key: ValueKey('stage_marker_${widget.stages[i].id}'),
-                        stage: widget.stages[i],
-                        occupied: showHero && i == hero,
-                        state: widget.states[i],
-                        theme: widget.theme,
-                        onTap: widget.states[i].unlocked
-                            ? () => widget.onStageTap(widget.stages[i])
-                            : null,
+                      child: GuideTarget.when(
+                        i == hero,
+                        GuideId.map,
+                        0,
+                        child: StageMarker(
+                          key: ValueKey('stage_marker_${widget.stages[i].id}'),
+                          stage: widget.stages[i],
+                          occupied: showHero && i == hero,
+                          state: widget.states[i],
+                          theme: widget.theme,
+                          onTap: widget.states[i].unlocked
+                              ? () => widget.onStageTap(widget.stages[i])
+                              : null,
+                        ),
                       ),
                     ),
 

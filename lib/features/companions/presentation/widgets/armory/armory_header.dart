@@ -1,6 +1,7 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/constants/game_svg_assets.dart';
 import 'package:lexicon_realms/core/widgets/svg_asset.dart';
+import 'package:lexicon_realms/features/guides/presentation/guide_button.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,10 +11,12 @@ class ArmoryHeader extends StatelessWidget {
     required this.title,
     required this.coins,
     this.icon = GameIcon.chest,
+    this.guide = GuideId.armory,
   });
   final String title;
   final int coins;
   final GameIcon icon;
+  final GuideId guide;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +81,7 @@ class ArmoryHeader extends StatelessWidget {
               ),
             ),
           ),
+          GuideButton(guide),
           IconButton(
             tooltip: context.l10n.armoryClose,
             icon: Icon(Icons.close_rounded, color: palette.textPrimary),
