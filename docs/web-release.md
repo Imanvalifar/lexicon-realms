@@ -10,6 +10,12 @@ The existing Flutter release checks run on pull requests and main. Only a succes
 
 The owner reviews the candidate at the development URL and the GitHub Actions run. Dev is for isolated guest QA only: do not use production accounts, make payments, or exercise real customer data. Guest storage is separate by origin; a separate cloud test backend is outside this setup. Do not advertise the development URL as the live service.
 
+## Edge propagation
+
+After each publish, both sites must return HTTP 200 and exactly match the locally verified files in a single pass. The check covers release metadata, the checksum list, HTML, Flutter bootstrap and application, the database worker, SQLite and CanvasKit WASM, vocabulary and sound scripts. A stale HTTP 200 triggers the same bounded retry as a network error. Each pass uses a fresh run/attempt/probe query and requests revalidation over HTTPS. Delays start at two seconds and double up to 30 seconds. At most 12 passes fit within the four-minute deadline, with a 60-second limit per transfer. Run `bash tool/test_verify_web_release.sh` for the offline regression.
+
+A failed post-publish check can mean the deployment already happened. Compare the live files with the exact archived candidate before considering another deployment. Never redeploy an older release just to turn a historical job green. Before promotion the live staging manifest and checksum list must still match, and main is checked again after those requests.
+
 ## Required repository settings
 
 1. Settings → Pages: Source **GitHub Actions**, custom domain `dev.lexiconrealms.ir`; enforce HTTPS once certificate issuance completes. DNS CNAME `dev` points to `imanvalifar.github.io`. Do not change the app CNAME, mail records, or nameservers.
