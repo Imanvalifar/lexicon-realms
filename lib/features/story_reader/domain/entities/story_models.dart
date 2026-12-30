@@ -17,7 +17,7 @@ enum StoryProvider {
 
 /// Per-story Creative Commons license metadata, verified from source pages and
 /// official Markdown repositories. Bundling inside the APK is restricted to CC BY
-/// stories (non-commercial / share-alike works are only downloaded at runtime).
+/// stories. The commercial catalog also excludes non-commercial and share-alike downloads.
 final class StoryLicense {
   const StoryLicense({
     required this.code,
@@ -31,7 +31,10 @@ final class StoryLicense {
   final bool isNonCommercial;
   final bool shareAlike;
 
-  bool get canBundleInApk => !isNonCommercial && !shareAlike;
+  bool get canBundleInApk =>
+      !isNonCommercial &&
+      !shareAlike &&
+      (code == 'CC BY 4.0' || code == 'CC BY 3.0');
 
   String get label => code;
 
@@ -61,7 +64,7 @@ final class StoryLicense {
         .toUpperCase()
         .replaceAll(' ', '-');
     final isLida = provider == StoryProvider.lida;
-    if (cleaned.contains('BY-NC-SA') || cleaned.contains('BY-NC-SA')) {
+    if (cleaned.contains('BY-NC-SA')) {
       return StoryLicense(
         code: isLida ? 'CC BY-NC-SA 4.0' : 'CC BY-NC-SA 3.0',
         url: isLida
@@ -81,10 +84,20 @@ final class StoryLicense {
         shareAlike: false,
       );
     }
-    // Default to CC BY (versions verified on source pages: LIDA 4.0, SBC 3.0).
+    if (cleaned != 'CC-BY' &&
+        cleaned != 'CC-BY-4.0' &&
+        (isLida || cleaned != 'CC-BY-3.0')) {
+      return StoryLicense(
+        code: rawLicense.isEmpty ? 'Unverified' : rawLicense,
+        url: '',
+        isNonCommercial: false,
+        shareAlike: cleaned.contains('-SA'),
+      );
+    }
+    // The publisher's version is confirmed in the reviewed edition index.
     return StoryLicense(
-      code: isLida ? 'CC BY 4.0' : 'CC BY 3.0',
-      url: isLida
+      code: isLida || cleaned == 'CC-BY-4.0' ? 'CC BY 4.0' : 'CC BY 3.0',
+      url: isLida || cleaned == 'CC-BY-4.0'
           ? 'https://creativecommons.org/licenses/by/4.0/'
           : 'https://creativecommons.org/licenses/by/3.0/',
       isNonCommercial: false,
@@ -216,6 +229,7 @@ final class StorySummary {
     required this.sectionCount,
     this.sectionAudioBundled = false,
     this.audioDownloaded = false,
+    this.textBytes = 0,
   });
 
   final String uid;
@@ -233,6 +247,7 @@ final class StorySummary {
   final int sectionCount;
   final bool sectionAudioBundled;
   final bool audioDownloaded;
+  final int textBytes;
 
   /// Full attribution string for CC BY / CC BY-NC / CC BY-NC-SA compliance.
   String get attributionSummary {

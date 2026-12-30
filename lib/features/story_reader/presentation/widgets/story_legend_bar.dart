@@ -1,12 +1,12 @@
-import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reader_tools.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/story_reader_theme.dart';
+import '../../domain/entities/reader_word_status.dart';
 
 class StoryLegendBar extends StatelessWidget {
-  const StoryLegendBar({super.key, required this.theme});
-  final StoryReaderTheme theme;
+  const StoryLegendBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +20,7 @@ class StoryLegendBar extends StatelessWidget {
           decoration: BoxDecoration(color: c, shape: BoxShape.circle),
         ),
         const SizedBox(width: 5),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
-        ),
+        Text(label, style: context.bodyCopy(13)),
       ],
     );
     return Padding(
@@ -32,9 +29,15 @@ class StoryLegendBar extends StatelessWidget {
         spacing: 16,
         runSpacing: 4,
         children: [
-          item(theme.unknownColor, l10n.storyLegendUnknown),
-          item(theme.learningColor, l10n.storyLegendLearning),
-          item(theme.knownColor, l10n.storyLegendKnown),
+          item(
+            wordStyle(context, ReaderWordStatus.unknown).color ?? context.ink,
+            l10n.storyLegendUnknown,
+          ),
+          item(
+            wordStyle(context, ReaderWordStatus.learning).color ?? context.ink,
+            l10n.storyLegendLearning,
+          ),
+          item(context.ink, l10n.storyLegendKnown),
         ],
       ),
     );

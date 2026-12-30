@@ -1,0 +1,2034 @@
+{
+  "sources": {
+    "lida": {
+      "repo": "global-asp/lida-source",
+      "commit": "af4dc1b5b0a5b7425ed679e9f504f1da943d7dc1"
+    },
+    "global_storybooks": {
+      "repo": "global-asp/sbc-source",
+      "commit": "be28dab38ac55e8eb2185edb6631b11615d02185"
+    }
+  },
+  "editions": [
+    {
+      "provider": "lida",
+      "id": "0023",
+      "level": 1,
+      "children": true,
+      "genre": "nature",
+      "license": "CC BY 4.0",
+      "title": "The weather",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Tuva Akselsen Sandersen, Josefine Madsen",
+      "sections": 7,
+      "en": {
+        "file": "0023_the-weather.md",
+        "bytes": 263,
+        "sha256": "564ac82a00833af05a6ae633aeda93a57909c646ae78b537209b944c71e3c0ac"
+      },
+      "fa": {
+        "file": "0023_آب-و-هوا.md",
+        "bytes": 352,
+        "sha256": "8acf024849a7ae8317a8f4b974ac63b0e9bb28e4f8ea14253e38db618c542cfd",
+        "translator": "Sam Saf"
+      },
+      "narrator": "Pip Hardy",
+      "clips": [
+        {
+          "text": "632d8edb4a34c273d7fe95802b41bfbbfee88b934d0496ba76ec6760ac877e08",
+          "source": "35e6cfa771b23e0d83f53476ba28f2cb8fed0abefee13e251d57cb256a656079",
+          "bytes": 22602,
+          "fromByte": 5281,
+          "toByte": 15192,
+          "startMs": 601,
+          "endMs": 1437,
+          "duration": 836,
+          "cues": [
+            [
+              60,
+              240
+            ],
+            [
+              240,
+              360
+            ],
+            [
+              360,
+              780
+            ]
+          ]
+        },
+        {
+          "text": "03650e7f02ae49499f5b56c2020275cb8a8a9917f5d62dfa0a7d0e8ae7d8670c",
+          "source": "f517b216090d48892fb81c78d52e76c7ca3043032530e7e77025c5853067a235",
+          "bytes": 25098,
+          "fromByte": 7879,
+          "toByte": 20505,
+          "startMs": 653,
+          "endMs": 1750,
+          "duration": 1097,
+          "cues": [
+            [
+              60,
+              210
+            ],
+            [
+              210,
+              330
+            ],
+            [
+              330,
+              930
+            ]
+          ]
+        },
+        {
+          "text": "686e9dc0157a364f2fffba7c9e7001b8520f49eccdbb6313344de33918fbba3d",
+          "source": "7688ab2b38bda6cfe4dda23f05cca215adda7a264e51a6b898769ac75d0a3f55",
+          "bytes": 25825,
+          "fromByte": 7827,
+          "toByte": 20244,
+          "startMs": 653,
+          "endMs": 1750,
+          "duration": 1097,
+          "cues": [
+            [
+              90,
+              210
+            ],
+            [
+              210,
+              330
+            ],
+            [
+              330,
+              960
+            ]
+          ]
+        },
+        {
+          "text": "c3ac1ffe16df08b61093298d9628f4c5cddaa6f5288807c643adc79844c804d7",
+          "source": "254a259170ba3c7ed879d50081f08023d26338e288042fefac457c3acb32cfba",
+          "bytes": 25145,
+          "fromByte": 7149,
+          "toByte": 17846,
+          "startMs": 601,
+          "endMs": 1515,
+          "duration": 914,
+          "cues": [
+            [
+              60,
+              210
+            ],
+            [
+              210,
+              330
+            ],
+            [
+              330,
+              900
+            ]
+          ]
+        },
+        {
+          "text": "5aff246785c5663d9010ee5b057bd37db7603f6ff64c7ff895dd1995926f9738",
+          "source": "b2d1bde2f7439a0de974f69e9d5fd56f007ec30ee9024f90c27ad0fc504917e1",
+          "bytes": 26711,
+          "fromByte": 8193,
+          "toByte": 20975,
+          "startMs": 705,
+          "endMs": 1776,
+          "duration": 1071,
+          "cues": []
+        },
+        {
+          "text": "81a9f483ab45cd8f13ec591d5c313ecc453e848fd1398d5a905c351e50636631",
+          "source": "d9802db43a61a7a9d6443bc70c73b36f7c75a78907f8865cd03dddd3ae686604",
+          "bytes": 27339,
+          "fromByte": 8245,
+          "toByte": 20610,
+          "startMs": 705,
+          "endMs": 1776,
+          "duration": 1071,
+          "cues": [
+            [
+              60,
+              180
+            ],
+            [
+              180,
+              330
+            ],
+            [
+              330,
+              1050
+            ]
+          ]
+        },
+        {
+          "text": "266bd0ca9c399fdf41ae5cff610a206cd1f65395e4517002c841e269fee93e8c",
+          "source": "f41d7dfd8d8508f8a1f710950121ddc906c57e476b59a65fa146f0eebb51b89e",
+          "bytes": 23323,
+          "fromByte": 7410,
+          "toByte": 17428,
+          "startMs": 627,
+          "endMs": 1489,
+          "duration": 862,
+          "cues": [
+            [
+              90,
+              240
+            ],
+            [
+              240,
+              360
+            ],
+            [
+              360,
+              810
+            ]
+          ]
+        }
+      ],
+      "sectionsHash": "00db5fe3610eb99f01d8632883458d574c6b4083a1ba5968bd25fd592fc70f53",
+      "opening": "It is sunny."
+    },
+    {
+      "provider": "lida",
+      "id": "0022",
+      "level": 1,
+      "children": true,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "What are they doing?",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Frida Sofie Schønsberg",
+      "sections": 9,
+      "en": {
+        "file": "0022_what-are-they-doing.md",
+        "bytes": 329,
+        "sha256": "accd532da5dce8c8635386fd7365e519933cfef8e46f3284924c7a8cff0f13cf"
+      },
+      "fa": {
+        "file": "0022_اونها-چیکار-می-کنند؟.md",
+        "bytes": 536,
+        "sha256": "b6a20a36b5be48fc4a7426bd118842f05a4460b22cd5dfccab676f794b1af76a",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "59997150b6e6e61f305e10c587799ac3b19f48c7b3778bf709c8ed2166eda01f",
+      "opening": "I am talking."
+    },
+    {
+      "provider": "lida",
+      "id": "0019",
+      "level": 1,
+      "children": false,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "My family",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Vilius Aistis Vilimas",
+      "sections": 7,
+      "en": {
+        "file": "0019_my-family.md",
+        "bytes": 312,
+        "sha256": "6e05ed66c7d342454f687f94e9d862b44b9b7cff4553673201d42496174500ea"
+      },
+      "fa": {
+        "file": "0019_خانواده-من.md",
+        "bytes": 390,
+        "sha256": "bcd625ef5906daeeb885bda162ca47c00d2f4ed61547cbe9cd43afbecd3f9091",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "a336a32268849629f270eb902c02e37ae70e7b1509f67784ae689cae6d64722e",
+      "opening": "This is my family."
+    },
+    {
+      "provider": "lida",
+      "id": "0020",
+      "level": 1,
+      "children": true,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "I can do many things",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Selma Buer Hanstad",
+      "sections": 8,
+      "en": {
+        "file": "0020_i-can-do-many-things.md",
+        "bytes": 304,
+        "sha256": "a2903c5de798e2e3c3b55af8a606836f188d47270a15d2c4d5e6690e1d2b7ee8"
+      },
+      "fa": {
+        "file": "0020_من-کارهای-زیادی-میتونم-بکنم.md",
+        "bytes": 563,
+        "sha256": "eb24dc1daad8ea5633fe9f42258445e1d13d5c7b1ad524144af41201e44d936f",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "3824f271575949f13106b404328640a1a6ca336cd44e4111f6ebc0a294b51007",
+      "opening": "I can cook."
+    },
+    {
+      "provider": "lida",
+      "id": "0018",
+      "level": 1,
+      "children": true,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "Food",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Sara Sahar Haidari",
+      "sections": 7,
+      "en": {
+        "file": "0018_food.md",
+        "bytes": 383,
+        "sha256": "cbfda2f91f28b9234637cd53672128bcb2cee59e77759703fb035f1c4b2511e5"
+      },
+      "fa": {
+        "file": "0018_غذا.md",
+        "bytes": 578,
+        "sha256": "f686ff00bb97affbc296c14a7e1b359b32d67d2b411b539738fec1f389454d42",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "ccf1b955245833332a3491743b2f289c72490b7ff48816fdc12b4758c59ac76d",
+      "opening": "He is eating pizza."
+    },
+    {
+      "provider": "lida",
+      "id": "0024",
+      "level": 2,
+      "children": false,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "What sort of music do you like?",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Sara Rumen Krotev",
+      "sections": 7,
+      "en": {
+        "file": "0024_what-sort-of-music-do-you-like.md",
+        "bytes": 571,
+        "sha256": "b3c3dc234eaf482b3b572849a2520e39a30bfa5eec2763baf7f4175a54a2d53b"
+      },
+      "fa": {
+        "file": "0024_چه-نوع-موسیقی-دوست-داری؟.md",
+        "bytes": 949,
+        "sha256": "affe8039c7522729598c9a90a04a2ff2a5fe84b501d36fe3f761667a07400280",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "12fb17b57398c80e8b8e89ca89906124271a589c85b078d9461b9fd2a30b7969",
+      "opening": "Tulima loves music."
+    },
+    {
+      "provider": "lida",
+      "id": "0026",
+      "level": 2,
+      "children": false,
+      "genre": "nature",
+      "license": "CC BY 4.0",
+      "title": "Talking about the weather",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Ognjen Drageljević",
+      "sections": 6,
+      "en": {
+        "file": "0026_talking-about-the-weather.md",
+        "bytes": 663,
+        "sha256": "6421b7832606fbca5f0644d59bed1f1bca27a4419e5e84e39b4cadec1f8923b0"
+      },
+      "fa": {
+        "file": "0026_صحبت-در-مورد-آب-و-هوا.md",
+        "bytes": 985,
+        "sha256": "40068156ba412708678ed962dcdcfa5d604a8dc8bc5f1bcab3908602621e1eed",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "cd55a4f02f2884ea98f9ee251d2c833b6aef7b25d2c81f5028ffc51d42a1de35",
+      "opening": "\"The days are starting to get cold."
+    },
+    {
+      "provider": "lida",
+      "id": "0017",
+      "level": 2,
+      "children": false,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "Getting medicine",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Sara Rumen Krotev",
+      "sections": 10,
+      "en": {
+        "file": "0017_getting-medicine.md",
+        "bytes": 717,
+        "sha256": "387b4480ed379d714c70420e752ad6e1a15f5aaa4ce652b2ae4b41247607e021"
+      },
+      "fa": {
+        "file": "0017_گرفتن-دارو.md",
+        "bytes": 1066,
+        "sha256": "dff4e9a09d631f08f62408f4e7424fa2202a756d6915ac878a52ebb21dcc2c0c",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "cf5275d8b67024b5d4cc1b6bea057d715f083815ee0bf8ddbda8c872f03abb88",
+      "opening": "Tom has a toothache."
+    },
+    {
+      "provider": "lida",
+      "id": "0025",
+      "level": 3,
+      "children": false,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "Talking about family",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Billie Cejka Risnes",
+      "sections": 9,
+      "en": {
+        "file": "0025_talking-about-family.md",
+        "bytes": 706,
+        "sha256": "74f60a25d414c8962860c635f03507d913f56eda2c8454d5e3b46ba0187edb99"
+      },
+      "fa": {
+        "file": "0025_صحبت-کردن-در-باره-خانواده.md",
+        "bytes": 1067,
+        "sha256": "824884884c61966e86416fa29539a13f055735396769bd62758bc7877074c37d",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "cf4d0e5041ce72e430cde93a9fd25ba2ba1c7dd9d9fd0764d49ca45c79e8924d",
+      "opening": "\"Do you have any family?\""
+    },
+    {
+      "provider": "lida",
+      "id": "0021",
+      "level": 3,
+      "children": false,
+      "genre": "everyday",
+      "license": "CC BY 4.0",
+      "title": "Buying clothes",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Sara Sahar Haidari",
+      "sections": 7,
+      "en": {
+        "file": "0021_buying-clothes.md",
+        "bytes": 697,
+        "sha256": "d26e9774557cebcf0bddd2dec005df02384eefdfa1b50e114a6da5abedacd56b"
+      },
+      "fa": {
+        "file": "0021_خريد-لباس.md",
+        "bytes": 1067,
+        "sha256": "c1e98f45c3de9577f6e0520da33e45ae881c59e1621df3151eef4bf56646490f",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "39efa80bdc6ebc2bf60a1f7ae7a49374f52eac1b8b88ce85df7203926ff93286",
+      "opening": "Ali's shirt is old."
+    },
+    {
+      "provider": "lida",
+      "id": "0014",
+      "level": 4,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Malik's story",
+      "author": "LIDA Italia",
+      "illustrator": "Vilius Aistis Vilimas",
+      "sections": 9,
+      "en": {
+        "file": "0014_maliks-story.md",
+        "bytes": 1192,
+        "sha256": "bbef52d5952b0a564805e06867f2cf4721b27859b9411702e4b388f0c3e00381"
+      },
+      "fa": {
+        "file": "0014_داستان-مالک.md",
+        "bytes": 1940,
+        "sha256": "5f5a2020558d14c85bffcb53d5be92dd08edc7236c63b76d41ac0db125931460",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "9eb6b1ab65497fa1ab30199ae142804068bfd50f33b653b28b468abab0f5c3aa",
+      "opening": "My name is Malik and I am 39 years old."
+    },
+    {
+      "provider": "lida",
+      "id": "0027",
+      "level": 4,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Standing out for the right reason",
+      "author": "LIDA Portugal",
+      "illustrator": "Sunniva Høiby-Øiset",
+      "sections": 6,
+      "en": {
+        "file": "0027_standing-out-for-the-right-reason.md",
+        "bytes": 1274,
+        "sha256": "b33dc579179cfccd912287ba959aecacdf6af04d8457cabef1cd1ad6defc0aee"
+      },
+      "fa": {
+        "file": "0027_ایستادگی-و-مقاومت-برای-یک-علت-و-هدف-درست.md",
+        "bytes": 2091,
+        "sha256": "69045dc8d6a4e8d4c181438ee7278d7728e362215f5a06e5bfa329b4e0e949b7",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "86cbf8ce96775f371b5a04a9c6fdc28705e9cecba794c018d2d80d4718475839",
+      "opening": "Edson was born in Angola, just after the country became independent."
+    },
+    {
+      "provider": "lida",
+      "id": "0001",
+      "level": 4,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Finding a job",
+      "author": "Espen Stranger-Johannessen",
+      "illustrator": "Sunniva Høiby-Øiset",
+      "sections": 10,
+      "en": {
+        "file": "0001_finding-a-job.md",
+        "bytes": 1290,
+        "sha256": "17dc46387d7b059a559cf539b878df9a6dd5504f1712f3d0306f52aadc0fa7e8"
+      },
+      "fa": {
+        "file": "0001_کار-پیدا-کردن.md",
+        "bytes": 2236,
+        "sha256": "1a652cdc531159f31e7b1313d86f532e9eb4b6a152b468908417a615a952c757",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "b75114a484bc45ae1fe4ca537bed6abe34ca9819d0018c6a0ee4c5514816b9a6",
+      "opening": "Alisha needs to find a job because her family needs money for food and clothes."
+    },
+    {
+      "provider": "lida",
+      "id": "0016",
+      "level": 4,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Giving birth",
+      "author": "LIDA Norge",
+      "illustrator": "Sara Dorthea Johannesen",
+      "sections": 9,
+      "en": {
+        "file": "0016_giving-birth.md",
+        "bytes": 1918,
+        "sha256": "dfe07c326bce4995d83724c8a8831433208492288fb01d26ce3df0ce1fd687cc"
+      },
+      "fa": {
+        "file": "0016_زايمان.md",
+        "bytes": 3103,
+        "sha256": "419f3a9425032131cf5078eb9d179f9faeb46a86c21b6cab6aba5b858269240b",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "fa972d6c97dbaa0e6f9cfd254ce23594a5a9a18b8c5b937ac1b6bc1e239bc924",
+      "opening": "Selamawit is 29 years old."
+    },
+    {
+      "provider": "lida",
+      "id": "0028",
+      "level": 5,
+      "children": false,
+      "genre": "nature",
+      "license": "CC BY 4.0",
+      "title": "The sound of birds in the morning",
+      "author": "LIDA Portugal",
+      "illustrator": "Vilius Aistis Vilimas",
+      "sections": 7,
+      "en": {
+        "file": "0028_the-sound-of-birds-in-the-morning.md",
+        "bytes": 1797,
+        "sha256": "cc0faf924dcfeb312d3875e1112482aefc5d20eb475b8fd775bb89aa1638cdea"
+      },
+      "fa": {
+        "file": "0028_صدای-پرندگان-در-صبح.md",
+        "bytes": 2898,
+        "sha256": "2ebcb736729778e9b05f83da8dfc794502ed85ea776db30f517303be15e8d1af",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "a7972e747d592a04060945a69dc4c50e1c82881a1fbbf3bf14c8a39d792464e5",
+      "opening": "Yulia, her husband, and their little daughter lived in a small, quiet village in Ukraine."
+    },
+    {
+      "provider": "lida",
+      "id": "0015",
+      "level": 5,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Agostino's story",
+      "author": "LIDA Italia",
+      "illustrator": "Billie Cejka Risnes",
+      "sections": 8,
+      "en": {
+        "file": "0015_agostinos-story.md",
+        "bytes": 1724,
+        "sha256": "d42a2183eb7712a2cc3fcf8a33c7cab34595aeb2cd02d1b83b4e4eb904e669cf"
+      },
+      "fa": {
+        "file": "0015_داستان-آگوستینو.md",
+        "bytes": 3227,
+        "sha256": "316d071f11eeff88d947396eb74154ac3ee16dc72c4df2b01522c48ffacb405d",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "eeff9cd0e53dcbe48785c3d4c6dcff1d4883175cc8b90b82d3edc8e3f7af7aa3",
+      "opening": "My name is Agostino and I am 51 years old."
+    },
+    {
+      "provider": "lida",
+      "id": "0030",
+      "level": 5,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "An old man as a husband",
+      "author": "Aranya",
+      "illustrator": "Sunniva Høiby-Øiset",
+      "sections": 7,
+      "en": {
+        "file": "0030_an-old-man-as-a-husband.md",
+        "bytes": 1981,
+        "sha256": "af9e9e6591c5f39a52ec8279b72a416883aeeadda34af74d4df477e05d9f18df"
+      },
+      "fa": {
+        "file": "0030_پیرمردی-به-عنوان-شوهر.md",
+        "bytes": 3502,
+        "sha256": "a0d27237b0cdb7cc3de34b86c226024881489b910c5db4d3e131a5230e10a3fb",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "813bf04224edd5621027c22320b074b935d640b341a63fc46d54ef6d3fb92419",
+      "opening": "I thought Norwegian men were the best men in the world, but that is not true!"
+    },
+    {
+      "provider": "lida",
+      "id": "0029",
+      "level": 5,
+      "children": false,
+      "genre": "life",
+      "license": "CC BY 4.0",
+      "title": "Coming to Norway",
+      "author": "Aamiina",
+      "illustrator": "Julie Cornelia van Walsum",
+      "sections": 8,
+      "en": {
+        "file": "0029_coming-to-norway.md",
+        "bytes": 2253,
+        "sha256": "ee5b196d08c72102fef8bef6acd94fbed6577a20f523f5917b769469843d6489"
+      },
+      "fa": {
+        "file": "0029_اومدن-به-نروژ.md",
+        "bytes": 3632,
+        "sha256": "2d2b7a67883e5d74a9c4bba4c5b96d728f731aa30866889fc84969c554937627",
+        "translator": "Sam Saf"
+      },
+      "sectionsHash": "d219557a0b603cb36e4934207db3cbe01b92d4fe0cd35ea88839a959a06f7356",
+      "opening": "My two brothers and I came to Norway in December 2016."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0087",
+      "included": true,
+      "level": 1,
+      "children": true,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "I like to read!",
+      "author": "Letta Machoga",
+      "illustrator": "Wiehan de Jager",
+      "sections": 8,
+      "en": {
+        "file": "0087_i-like-to-read.md",
+        "bytes": 380,
+        "sha256": "841e2fb5dfce0ea030dd956be498a97a7d757e5aca189c5ff8930f65cf37ecd2"
+      },
+      "contributors": {
+        "translated by": "Letta Machoga"
+      },
+      "fa": {
+        "file": "0087_مَن-بِه-خواندَن-عَلاقِه-دارَم.md",
+        "bytes": 860,
+        "sha256": "46a6aaea18ebe444b6e3cc2b8784fd6496183550e7c1360f4ae4b550d581029b",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "narrator": "Darshan Soni",
+      "clips": [
+        {
+          "text": "de4059b2376682464ef30be95a51d5aa29e4683e70981e0d8531400598f13817",
+          "source": "f5d5288985c11b129ae3f8aa56dff41d0ee74a2c68ddba762aa5d3dce789769c",
+          "bytes": 26304,
+          "fromByte": 4896,
+          "toByte": 22944,
+          "startMs": 1128,
+          "endMs": 2544,
+          "duration": 1416,
+          "cues": [
+            [
+              150,
+              270
+            ],
+            [
+              270,
+              630
+            ],
+            [
+              630,
+              840
+            ],
+            [
+              840,
+              1230
+            ]
+          ]
+        },
+        {
+          "text": "07dd00c23b71264769750daf362d9c077fdbcf11790b4f6f976c5b096e0da613",
+          "source": "f70178798a248a0b98f75156dc9665e9ef20a444a2756a159e6b45b3f16a3b17",
+          "bytes": 21552,
+          "fromByte": 2496,
+          "toByte": 18960,
+          "startMs": 528,
+          "endMs": 1920,
+          "duration": 1392,
+          "cues": [
+            [
+              60,
+              240
+            ],
+            [
+              240,
+              450
+            ],
+            [
+              450,
+              510
+            ],
+            [
+              510,
+              870
+            ],
+            [
+              870,
+              1230
+            ]
+          ]
+        },
+        {
+          "text": "700693d59c73369541e746d9bdb277c961f4f88c0cecd157241d4451dd621f3b",
+          "source": "adc8718b4d1099965903e6c64cf810c9a1c16415560ac784ac921d9e6cd28460",
+          "bytes": 29712,
+          "fromByte": 1728,
+          "toByte": 25392,
+          "startMs": 336,
+          "endMs": 2112,
+          "duration": 1776,
+          "cues": [
+            [
+              90,
+              300
+            ],
+            [
+              300,
+              780
+            ],
+            [
+              780,
+              930
+            ],
+            [
+              930,
+              1590
+            ]
+          ]
+        },
+        {
+          "text": "07dd00c23b71264769750daf362d9c077fdbcf11790b4f6f976c5b096e0da613",
+          "source": "42a1e52651a90bd399e44a2452a530ffe5598957b849b516e475a872451cde5f",
+          "bytes": 24144,
+          "fromByte": 3456,
+          "toByte": 19344,
+          "startMs": 768,
+          "endMs": 2256,
+          "duration": 1488,
+          "cues": [
+            [
+              120,
+              300
+            ],
+            [
+              300,
+              510
+            ],
+            [
+              510,
+              630
+            ],
+            [
+              630,
+              960
+            ],
+            [
+              960,
+              1320
+            ]
+          ]
+        },
+        {
+          "text": "79173ae1418bc5c12c97451dcdfe7db82168450d4ea2b51738507c47b50e7659",
+          "source": "773335c1ef36336c9ccb81ceab7b51c22ec3939a41e5fb0fa4f6fc349732b797",
+          "bytes": 40896,
+          "fromByte": 3744,
+          "toByte": 36480,
+          "startMs": 840,
+          "endMs": 3240,
+          "duration": 2400,
+          "cues": [
+            [
+              60,
+              240
+            ],
+            [
+              240,
+              660
+            ],
+            [
+              660,
+              810
+            ],
+            [
+              810,
+              1500
+            ],
+            [
+              1650,
+              1830
+            ],
+            [
+              1830,
+              2280
+            ]
+          ]
+        },
+        {
+          "text": "07dd00c23b71264769750daf362d9c077fdbcf11790b4f6f976c5b096e0da613",
+          "source": "19b9ab7df84a542aef7cbc2f10295e7068a005f2e7931e687c2ccb64f713ab4e",
+          "bytes": 24960,
+          "fromByte": 3168,
+          "toByte": 19392,
+          "startMs": 696,
+          "endMs": 2136,
+          "duration": 1440,
+          "cues": [
+            [
+              60,
+              300
+            ],
+            [
+              300,
+              510
+            ],
+            [
+              510,
+              600
+            ],
+            [
+              600,
+              930
+            ],
+            [
+              930,
+              1290
+            ]
+          ]
+        },
+        {
+          "text": "445b6827b77c573125608507c8050e0f4fa38a46eec28d29d9f3f5c168de3fc2",
+          "source": "e1627dffa2ec61cdb3cddfbb2ad426f7b1df36d338d0fa1cfbcbcb8d0dc00a28",
+          "bytes": 48192,
+          "fromByte": 6816,
+          "toByte": 43872,
+          "startMs": 696,
+          "endMs": 3648,
+          "duration": 2952,
+          "cues": [
+            [
+              240,
+              480
+            ],
+            [
+              480,
+              1020
+            ],
+            [
+              1050,
+              1230
+            ],
+            [
+              1230,
+              1980
+            ],
+            [
+              2100,
+              2280
+            ],
+            [
+              2280,
+              2760
+            ]
+          ]
+        },
+        {
+          "text": "b647c2d6fb905ab1a8a1d998aff7b47e58026c15ee9db1672e8bec2a6661f1e1",
+          "source": "28ff299807296811e967cbef20abb482a5200fc1cf336ec90df39b506ce6cb87",
+          "bytes": 55920,
+          "fromByte": 3648,
+          "toByte": 48000,
+          "startMs": 816,
+          "endMs": 4440,
+          "duration": 3624,
+          "cues": [
+            [
+              60,
+              270
+            ],
+            [
+              270,
+              480
+            ],
+            [
+              480,
+              570
+            ],
+            [
+              570,
+              870
+            ],
+            [
+              870,
+              1170
+            ],
+            [
+              2070,
+              2250
+            ],
+            [
+              2250,
+              2460
+            ],
+            [
+              2460,
+              2790
+            ],
+            [
+              2790,
+              2970
+            ],
+            [
+              2970,
+              3624
+            ]
+          ]
+        }
+      ],
+      "original": "https://africanstorybook.org/reader.php?id=10547",
+      "sectionsHash": "2930276762dc803f68b8aade8338b3fd53eccf5004d77457ada73ec232a89858",
+      "opening": "I like to read."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0327",
+      "level": 1,
+      "children": true,
+      "genre": "nature",
+      "license": "CC BY 3.0",
+      "title": "Counting animals",
+      "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "illustrator": "Rob Owen",
+      "sections": 8,
+      "en": {
+        "file": "0327_counting-animals.md",
+        "bytes": 571,
+        "sha256": "b0538593457e44adb0c6b33a3e05c5062930f95c146226dadf250a1e97ca88bb"
+      },
+      "fa": {
+        "file": "0327_شُمارِشِ-حِیوانات.md",
+        "bytes": 951,
+        "sha256": "8beb41175511d1c08ca45a8981f1dd2e2729b08112833a2c1c5167152cc5e78a",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "narrator": "Darshan Soni",
+      "clips": [
+        {
+          "text": "c25937e7e643109bc1dd892b4cabc648a89c6645082f967c9d7e2528c8712896",
+          "source": "c3d2f0328b4afa6f9b0440122817be9dd7c5b99c411c80bb1c5d9bf30f8b7300",
+          "bytes": 39648,
+          "fromByte": 4128,
+          "toByte": 36960,
+          "startMs": 936,
+          "endMs": 3696,
+          "duration": 2760,
+          "cues": [
+            [
+              150,
+              540
+            ],
+            [
+              540,
+              1110
+            ],
+            [
+              1260,
+              1410
+            ],
+            [
+              1410,
+              1800
+            ],
+            [
+              1800,
+              1950
+            ],
+            [
+              1950,
+              2280
+            ],
+            [
+              2280,
+              2730
+            ]
+          ]
+        },
+        {
+          "text": "38471cf4115e97512e81025cce26d7cb7a180bb8cef1fe543fb5c206dc2e7bc6",
+          "source": "427590c31d5b16ee11eba422910faef2ecc36c79dd57253ca98f5a356d6577b0",
+          "bytes": 38280,
+          "fromByte": 4128,
+          "toByte": 36168,
+          "startMs": 936,
+          "endMs": 3768,
+          "duration": 2832,
+          "cues": []
+        },
+        {
+          "text": "eb257a855c7ccab991a4468a083b8823825e2f292a3ecccfb8a94f3d2c25ad6b",
+          "source": "6df9452a92c1e3275a8ce3f7769c0d29d491164e0aee5c64aeb775ffe0325293",
+          "bytes": 65880,
+          "fromByte": 3552,
+          "toByte": 63768,
+          "startMs": 792,
+          "endMs": 5808,
+          "duration": 5016,
+          "cues": [
+            [
+              120,
+              600
+            ],
+            [
+              630,
+              1380
+            ],
+            [
+              1530,
+              1710
+            ],
+            [
+              1710,
+              2070
+            ],
+            [
+              2070,
+              2580
+            ],
+            [
+              2880,
+              3090
+            ],
+            [
+              3090,
+              3570
+            ],
+            [
+              3570,
+              3960
+            ],
+            [
+              4020,
+              4200
+            ],
+            [
+              4200,
+              4500
+            ],
+            [
+              4500,
+              4950
+            ]
+          ]
+        },
+        {
+          "text": "09f30a616d957edeee5eea266751fc150e32f3c02155fa6b777e0e9829105be3",
+          "source": "75484c77df11528d59a500e18e71f52841aa8d9174e8a9f148e8fd843f168fc0",
+          "bytes": 55128,
+          "fromByte": 1056,
+          "toByte": 54360,
+          "startMs": 168,
+          "endMs": 4848,
+          "duration": 4680,
+          "cues": [
+            [
+              90,
+              540
+            ],
+            [
+              570,
+              1320
+            ],
+            [
+              1590,
+              1770
+            ],
+            [
+              1770,
+              2160
+            ],
+            [
+              2160,
+              2850
+            ],
+            [
+              3120,
+              3300
+            ],
+            [
+              3300,
+              3840
+            ],
+            [
+              3870,
+              4020
+            ],
+            [
+              4020,
+              4110
+            ],
+            [
+              4110,
+              4560
+            ]
+          ]
+        },
+        {
+          "text": "f07adb899f003adb7c2184c0e40df6f9013f5f4ed1cce5279e4396ce7ecdbe88",
+          "source": "cd2ff0ba10e0dcc671ed0d52d500b07669994891abcbedb32330e88bdac44f70",
+          "bytes": 40968,
+          "fromByte": 4056,
+          "toByte": 37128,
+          "startMs": 912,
+          "endMs": 3768,
+          "duration": 2856,
+          "cues": [
+            [
+              180,
+              690
+            ],
+            [
+              690,
+              1350
+            ],
+            [
+              1560,
+              1680
+            ],
+            [
+              1680,
+              2130
+            ],
+            [
+              2160,
+              2280
+            ],
+            [
+              2280,
+              2400
+            ],
+            [
+              2400,
+              2850
+            ]
+          ]
+        },
+        {
+          "text": "7af62b66b3a0683c7937e664af14c35ff3cfa2896ba02cab0f81936c0eb177fa",
+          "source": "e0ad4363ea0f29848a635c945710b8ec7406b0b8a44b9cdc36edb26037e7f864",
+          "bytes": 50304,
+          "fromByte": 3264,
+          "toByte": 47328,
+          "startMs": 720,
+          "endMs": 4656,
+          "duration": 3936,
+          "cues": [
+            [
+              180,
+              480
+            ],
+            [
+              510,
+              1020
+            ],
+            [
+              1260,
+              1440
+            ],
+            [
+              1440,
+              1770
+            ],
+            [
+              1770,
+              2220
+            ],
+            [
+              2490,
+              2640
+            ],
+            [
+              2640,
+              3210
+            ],
+            [
+              3240,
+              3360
+            ],
+            [
+              3360,
+              3480
+            ],
+            [
+              3480,
+              3930
+            ]
+          ]
+        },
+        {
+          "text": "77be69216df5c8484050d7426e9c6c98c4081f4b30a0d847aeee1686b0b49fae",
+          "source": "4941488d211ac31830fdeda117ed556eecd3f41f9d1a1d209a5b3d5ac26428fd",
+          "bytes": 73440,
+          "fromByte": 4032,
+          "toByte": 70272,
+          "startMs": 912,
+          "endMs": 8136,
+          "duration": 7224,
+          "cues": [
+            [
+              120,
+              480
+            ],
+            [
+              480,
+              900
+            ],
+            [
+              900,
+              1470
+            ],
+            [
+              2550,
+              2760
+            ],
+            [
+              2760,
+              3180
+            ],
+            [
+              3180,
+              3450
+            ],
+            [
+              3450,
+              3600
+            ],
+            [
+              3600,
+              4050
+            ],
+            [
+              5220,
+              5580
+            ],
+            [
+              5580,
+              5730
+            ],
+            [
+              5730,
+              6240
+            ],
+            [
+              6330,
+              6480
+            ],
+            [
+              6480,
+              6600
+            ],
+            [
+              6600,
+              7080
+            ]
+          ]
+        },
+        {
+          "text": "5e079a929a3b059f1dc202027f8b8ed9ccd373faee7a80f6b2daa0c6834bc3ef",
+          "source": "f7c9e9d277b4fb49b5e4eb331318333cc728ea8e2efeb81e73bf10aac23f116c",
+          "bytes": 46080,
+          "fromByte": 5472,
+          "toByte": 43008,
+          "startMs": 1272,
+          "endMs": 4776,
+          "duration": 3504,
+          "cues": [
+            [
+              180,
+              570
+            ],
+            [
+              600,
+              1200
+            ],
+            [
+              1410,
+              1590
+            ],
+            [
+              1590,
+              2010
+            ],
+            [
+              2010,
+              2460
+            ],
+            [
+              2580,
+              2850
+            ],
+            [
+              2850,
+              3000
+            ],
+            [
+              3000,
+              3450
+            ]
+          ]
+        }
+      ],
+      "original": "https://africanstorybook.org/reader.php?id=9671",
+      "sectionsHash": "96ba9c980ebf5bd05b73be4e88f9348a26f34cdcfca9a27486d4508424f2ee42",
+      "opening": "One elephant is going to drink water."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0302",
+      "level": 1,
+      "children": false,
+      "genre": "nature",
+      "license": "CC BY 3.0",
+      "title": "Fire",
+      "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+      "illustrator": "Rob Owen",
+      "sections": 8,
+      "en": {
+        "file": "0302_fire.md",
+        "bytes": 373,
+        "sha256": "8b2eab28d9ae11962f66cfd1fb42459d8b4f6e742ea398e5d96328e4f1ae6e12"
+      },
+      "contributors": {
+        "translated by": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano"
+      },
+      "fa": {
+        "file": "0302_آتَش.md",
+        "bytes": 479,
+        "sha256": "7ba6bf35a431fd0182c3495d5bcc5f3a5b8a9bf6ebcd44abd57c567e94d60d2c",
+        "translator": "Saeed Nazari"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=8565",
+      "sectionsHash": "eb4d19fbc3a3344a1b9619b10197c2540409ee10938df7f9250edf42585da2d9",
+      "opening": "Look, fire!"
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0156",
+      "level": 1,
+      "children": false,
+      "genre": "nature",
+      "license": "CC BY 3.0",
+      "title": "The hungry crocodile",
+      "author": "Christian G.",
+      "illustrator": "Wiehan de Jager",
+      "sections": 5,
+      "en": {
+        "file": "0156_the-hungry-crocodile.md",
+        "bytes": 337,
+        "sha256": "ce72a0b69846985b9f0818bee8b56a8fd792903ad6aa252cda1d8bdc109af0b6"
+      },
+      "fa": {
+        "file": "0156_کروکودیلِ-گُرُسنِه.md",
+        "bytes": 711,
+        "sha256": "569c89e7ff929b177dac8ba17a64137cdcce4b3423a96be17b53bda04873dc53",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=7043",
+      "sectionsHash": "fe4798beb4171b4bbd95657848075dd092354abf252542b9718d36ba20809d7c",
+      "opening": "Once there was a very hungry crocodile."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0008",
+      "level": 1,
+      "children": true,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "What are you doing?",
+      "author": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "sections": 8,
+      "en": {
+        "file": "0008_what-are-you-doing.md",
+        "bytes": 276,
+        "sha256": "188eeccc3f8f990fee46ba3f160366764b36d9293ef1406b93cc62df1eccbbc1"
+      },
+      "fa": {
+        "file": "0008_چه-کار-داری-می-کُنی؟.md",
+        "bytes": 521,
+        "sha256": "7842c40b047f6609060e0743390e9b7c1aa214fe152db902e2c47c99cd2e2f43",
+        "translator": "Saeed Nazari"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=7292",
+      "sectionsHash": "4a592f890bfd67bea9920180378e1467c22d407966283d0a00ea07c2eaad01f2",
+      "opening": "I am singing."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0111",
+      "level": 2,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "Why hippos have no hair",
+      "author": "Basilio Gimo, David Ker",
+      "illustrator": "Carol Liddiment",
+      "sections": 8,
+      "en": {
+        "file": "0111_why-hippos-have-no-hair.md",
+        "bytes": 1288,
+        "sha256": "9b45e8e999d4e441b3362e14059cc77eae9cc7e59b86542565b2d9585a5bc618"
+      },
+      "fa": {
+        "file": "0111_چِرا-کَرگَدَن-مو-نَداشت.md",
+        "bytes": 2682,
+        "sha256": "20f17816fbdcc0f104d402527d8995af64adf1b93ffbccf3b812a51e2f9be01f",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=6160",
+      "sectionsHash": "7929d2ad34e802316e9e19357c9c7df0bd2930460253d9474aadb4475a38195c",
+      "opening": "One day, Rabbit was walking by the riverside."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0337",
+      "level": 2,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Children of wax",
+      "author": "Southern African Folktale",
+      "illustrator": "Wiehan de Jager",
+      "sections": 11,
+      "en": {
+        "file": "0337_children-of-wax.md",
+        "bytes": 841,
+        "sha256": "805b0a167d90bcb25e47de2a6296d57c29b42904b02952c422d4c5327a08cfb0"
+      },
+      "fa": {
+        "file": "0337_بَچِه-هایِ-مومی.md",
+        "bytes": 1907,
+        "sha256": "a452af18691f4076511f8ecbb047821ab77ec3a278da97e7c45fbb4c4a63f743",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=2181",
+      "sectionsHash": "400c25d6412dc68b81fc859ad841f8d4646f956098d128d9369424c0de86ade8",
+      "opening": "Once upon a time,\nthere lived a happy\nfamily."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0210",
+      "level": 2,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Tingi and the cows",
+      "author": "Ingrid Schechter",
+      "illustrator": "Ingrid Schechter",
+      "sections": 11,
+      "en": {
+        "file": "0210_tingi-and-the-cows.md",
+        "bytes": 585,
+        "sha256": "059a53b8eafed084ca0339335f7c421ef64e17a068dde07545c9763ccf30a1e1"
+      },
+      "fa": {
+        "file": "0210_تینگی-وَ-گاوها.md",
+        "bytes": 1117,
+        "sha256": "9d1bbdb4588b65ada2a807247ddf237538bff55d591c9f2eebcfc99cc84e2c30",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=7441",
+      "sectionsHash": "53b104970c169cf744be184ca67fde0af9da1a83e5223813388fb098be031cf5",
+      "opening": "Tingi lived with his grandmother."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0296",
+      "level": 2,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Tom the banana seller",
+      "author": "Humphreys Odunga",
+      "illustrator": "Zablon Alex Nguku",
+      "sections": 12,
+      "en": {
+        "file": "0296_tom-the-banana-seller.md",
+        "bytes": 904,
+        "sha256": "62e91168e3ec0ecbc2e604baf73c33b1b69ee65848ae5199fc25c6bfcf71efa7"
+      },
+      "fa": {
+        "file": "0296_تام،-فُروشَندِه-یِ-موز.md",
+        "bytes": 1765,
+        "sha256": "3b09c771249ebeeb7feb1dd50177d1a3033bbaeefb8cb76da67d3df51c1b644b",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=13627",
+      "sectionsHash": "4484bc41cb5b105d9610e420fec78fbef0cfef7b47cec545abb56dd39e4bd9f9",
+      "opening": "Tom carries a tray of ripe bananas."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0027",
+      "level": 2,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Decision",
+      "author": "Ursula Nafula",
+      "illustrator": "Vusi Malindi",
+      "sections": 16,
+      "en": {
+        "file": "0027_decision.md",
+        "bytes": 1188,
+        "sha256": "a4d058ab621973c179804bef43ff84a75746d4f62c938a9f6be70d99c140b156"
+      },
+      "fa": {
+        "file": "0027_تَصمیم.md",
+        "bytes": 2714,
+        "sha256": "f604ee8c571babaa5125360acdfd86047ff930b7c5292ab7866568141ab86f42",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=13304",
+      "sectionsHash": "e59d70291d80fa682d8b6bfa0edffb4c25575b5cb3689b6f5b1668d54bc24cd8",
+      "opening": "My village had many problems."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0342",
+      "level": 2,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Punishment",
+      "author": "Adelheid Marie Bwire",
+      "illustrator": "Melany Pietersen",
+      "sections": 12,
+      "en": {
+        "file": "0342_punishment.md",
+        "bytes": 894,
+        "sha256": "09250e771c10a4dd548e9a99427e0a1835b1439e9241e679895abe26dc922d7b"
+      },
+      "contributors": {
+        "adaptation": "Adelheid Marie Bwire"
+      },
+      "fa": {
+        "file": "0342_تَنبیه.md",
+        "bytes": 1832,
+        "sha256": "29a99c76272ad3591366509e547d287681ad405f5564086d47c98914d60ec043",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=11989",
+      "sectionsHash": "2c4e164572bedbe42dbd90747a3721060e92b347ffb9a3ac29ab1aead66e3919",
+      "opening": "One day, mama got a lot of fruit."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0089",
+      "level": 2,
+      "children": true,
+      "genre": "nature",
+      "license": "CC BY 4.0",
+      "title": "Khalai talks to plants",
+      "author": "Ursula Nafula",
+      "illustrator": "Jesse Pietersen",
+      "sections": 8,
+      "en": {
+        "file": "0089_khalai-talks-to-plants.md",
+        "bytes": 1046,
+        "sha256": "e4b6404f0f2c52ab2caaf964aa6f866cf4cdd35d9036d019be5fc4cd776942a6"
+      },
+      "fa": {
+        "file": "0089_کالای-با-گیاهان-صُحبَت-می‌کُنَد.md",
+        "bytes": 2293,
+        "sha256": "8a385a43febf6f02bb9e5fb0e3b8c7dac3599192e914cdd1b6a783aea5a335d3",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=13545",
+      "sectionsHash": "fc0dfc1e857652f5dae248eadcd71e4b7fe297fc52c8d58ff9f5345dc9feaaac",
+      "opening": "This is Khalai."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0001",
+      "level": 2,
+      "children": true,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "A very tall man",
+      "author": "Cornelius Gulere",
+      "illustrator": "Catherine Groenewald",
+      "sections": 11,
+      "en": {
+        "file": "0001_a-very-tall-man.md",
+        "bytes": 531,
+        "sha256": "4fbf2cccbea358933c9960229d2fc509cdd26c6e483216be80c6b20afb2e869c"
+      },
+      "fa": {
+        "file": "0001_مَردِ-خِیلی-قَد-بُلَند.md",
+        "bytes": 1103,
+        "sha256": "4db86addba6a7d99b40bfb1d7401095a092efe064a934a2125d0aec82e08ab56",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=918",
+      "sectionsHash": "c79018673a27fa74a7018a56a22cd10dbb5216a88ed1dafa4c22d6e83b8e4f6b",
+      "opening": "His hoe was too short."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0095",
+      "level": 2,
+      "children": true,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Zama is great!",
+      "author": "Michael Oguttu",
+      "illustrator": "Vusi Malindi",
+      "sections": 12,
+      "en": {
+        "file": "0095_zama-is-great.md",
+        "bytes": 806,
+        "sha256": "b8258fbe933abf5521341f8c56b95800e889ef70356b5671819e591f4a94b9c6"
+      },
+      "contributors": {
+        "adaptation": "Nina Orange"
+      },
+      "fa": {
+        "file": "0095_زاما-دُختَری-بُزُرگ-وَعالی-اَست.md",
+        "bytes": 2119,
+        "sha256": "6b698f126d1ed7da5467cb652ce3e13ff6d0e119970a3e901fcea713e606a05d",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=9984",
+      "sectionsHash": "4a8a980b1a82bb48e0c4815b502992f9a3ca22435d521934f4bf11ee339d5f13",
+      "opening": "My little brother sleeps very late."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0004",
+      "level": 2,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "Goat, Dog, and Cow",
+      "author": "Fabian Wakholi",
+      "illustrator": "Marleen Visser, Ingrid Schechter",
+      "sections": 8,
+      "en": {
+        "file": "0004_goat-dog-and-cow.md",
+        "bytes": 912,
+        "sha256": "37a94dc6188d5d1f039e9f0fa0fe4cc3cdcc54c65163cbb92f2c1eeb5dcf3a52"
+      },
+      "fa": {
+        "file": "0004_بُزغاله،-سَگ-وَ-گاو.md",
+        "bytes": 1772,
+        "sha256": "a4ab6e5eb4040bdf969071308de3093c1d767084de21b8eb27e93b5b3ab5d0c0",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=6380",
+      "sectionsHash": "1dd2960eb3d7e1470644c192850ad718316983d7156a931e1907eea838b6ef7c",
+      "opening": "Goat, Dog, and Cow\nwere great friends."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0201",
+      "level": 3,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Donkey Child",
+      "author": "Lindiwe Matshikiza",
+      "illustrator": "Meghan Judge",
+      "sections": 20,
+      "en": {
+        "file": "0201_donkey-child.md",
+        "bytes": 2825,
+        "sha256": "62b21da246dfa854c324b2656fd362b1cbc922b05149de0b9cce95460d189dfe"
+      },
+      "fa": {
+        "file": "0201_کره-خر.md",
+        "bytes": 4710,
+        "sha256": "d38463654a949a8929ba8b0cc79847e9097c468a3dc115be105499d62337e991",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=15028",
+      "sectionsHash": "1a49156f3f30bce71ce41299e98278115a7a90eb9f1e2d7fba65c8686e842762",
+      "opening": "It was a little girl who first saw the mysterious shape in the distance."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0006",
+      "level": 3,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "Anansi and Wisdom",
+      "author": "Ghanaian folktale",
+      "illustrator": "Wiehan de Jager",
+      "sections": 6,
+      "en": {
+        "file": "0006_anansi-and-wisdom.md",
+        "bytes": 1541,
+        "sha256": "10443df452ac05b0efeeb038168d848e0496129efcf81bb3b173d847c05ba321"
+      },
+      "fa": {
+        "file": "0006_آنانسی-و-خرد.md",
+        "bytes": 2704,
+        "sha256": "7c81b137d754e878396e2103411ae57b4e603b32fc6c109b4c03ba86a006c6fb",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=1938",
+      "sectionsHash": "8de069d3a5f8c18c22654b961f16ad14777ecb6c98f6d7d353b6d74e847dddb8",
+      "opening": "Long long ago people didn't\nknow anything."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0110",
+      "level": 3,
+      "children": false,
+      "genre": "nature",
+      "license": "CC BY 4.0",
+      "title": "A Tiny Seed: The Story of Wangari Maathai",
+      "author": "Nicola Rijsdijk",
+      "illustrator": "Maya Marshak",
+      "sections": 12,
+      "en": {
+        "file": "0110_a-tiny-seed-the-story-of-wangari-maathai.md",
+        "bytes": 2419,
+        "sha256": "26380f8e67773cc1f493d0c2d84c8651e41e7281a6288966709d8e80694ba783"
+      },
+      "fa": {
+        "file": "0110_یک-دانه-ی-کوچک-داستان-وانگاری-ماتای.md",
+        "bytes": 4459,
+        "sha256": "0f30a527c3fb0fee5740ff428361cea57ce113fcb9268a19e8e3c056165d7451",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=9809",
+      "sectionsHash": "b62f9d4b635bae59d3d79430fbf727ac0dc5525d05ae92cbf5b7bf7a4a9b4838",
+      "opening": "In a village on the slopes of Mount Kenya in East Africa, a little girl worked in the…"
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0158",
+      "level": 3,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "Hen and Eagle",
+      "author": "Ann Nduku",
+      "illustrator": "Wiehan de Jager",
+      "sections": 10,
+      "en": {
+        "file": "0158_hen-and-eagle.md",
+        "bytes": 2198,
+        "sha256": "c387c6682322e33d0a4ca2e0c5fc75fa9c4d3dc583d132d71980115308e7bede"
+      },
+      "fa": {
+        "file": "0158_مرغ-و-عقاب.md",
+        "bytes": 3847,
+        "sha256": "8014f7dbd878b3f5c0a2daf0e5f9753251bd77217f203af5ea5e0c437583d699",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=2084",
+      "sectionsHash": "6a9f645bfc5967142c84ba742c44dee3e9f46f3f9386d391e4c197193ac312f8",
+      "opening": "Once upon a time, Hen and\nEagle were friends."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0324",
+      "level": 3,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "The day I left home for the city",
+      "author": "Lesley Koyi, Ursula Nafula",
+      "illustrator": "Brian Wambi",
+      "sections": 16,
+      "en": {
+        "file": "0324_the-day-i-left-home-for-the-city.md",
+        "bytes": 2536,
+        "sha256": "087cc98065e05f8a09a19afec3423c80206cb621e60f758a8170aeb3f6388982"
+      },
+      "fa": {
+        "file": "0324_روزی-که-من-خانه-را-به-قصد-شهر-ترک-کردم.md",
+        "bytes": 4688,
+        "sha256": "755625aab0e23d95ad00fb06e20f5065eb7c25a8e1f139ec86d13a62c5b999e6",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=15029",
+      "sectionsHash": "cb43e99c28da6f5fc3a1c0a5f57ce3c9d5a8a02bd1a2bc83051ef3ac9b9c91fc",
+      "opening": "The small bus stop in my village was busy with people and overloaded buses."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0141",
+      "level": 3,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "Chicken and Millipede",
+      "author": "Winny Asara",
+      "illustrator": "Magriet Brink",
+      "sections": 12,
+      "en": {
+        "file": "0141_chicken-and-millipede.md",
+        "bytes": 1792,
+        "sha256": "d0cff1f6dded6dae3e2ef6c7c73a4aeb9f1a15a825293b033b4d7cb7f796e738"
+      },
+      "fa": {
+        "file": "0141_خروس-و-هزارپا.md",
+        "bytes": 2829,
+        "sha256": "9c107bd7fe59987f4273cd9bb3fab270292c1ce8689ff35c37c37f5f214de88f",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=9094",
+      "sectionsHash": "4733f19936bd63efbed2ab10441346dfd2f87688c9a6e8621ad82f5a4374046a",
+      "opening": "Chicken and Millipede were friends."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0066",
+      "level": 3,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Nozibele and the three hairs",
+      "author": "Tessa Welch",
+      "illustrator": "Wiehan de Jager",
+      "sections": 13,
+      "en": {
+        "file": "0066_nozibele-and-the-three-hairs.md",
+        "bytes": 2169,
+        "sha256": "11b7199f8c469d4f164be575a6e96dca40d1a4c464538fe85eca5d51d6c1c2f2"
+      },
+      "fa": {
+        "file": "0066_نوزیبله-و-سه-تار-مو.md",
+        "bytes": 3648,
+        "sha256": "45163da86b51a19580b48cf6eba5dbdd76cb02df7853867f5425d015a09e1bba",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=1880",
+      "sectionsHash": "6a0d595218a731893f89ea0062d320f1578c938e9eb44c63e1faeb9b9c72e702",
+      "opening": "A long time ago, three girls went\nout to collect wood."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0315",
+      "level": 3,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Sakima's song",
+      "author": "Ursula Nafula",
+      "illustrator": "Peris Wachuka",
+      "sections": 18,
+      "en": {
+        "file": "0315_sakimas-song.md",
+        "bytes": 2667,
+        "sha256": "19f8c60e2f3ff4399cce4fb617ee0f9ad5c61b13a7c0331a0f9d011ddbca82c7"
+      },
+      "fa": {
+        "file": "0315_آواز-ساکیما.md",
+        "bytes": 4914,
+        "sha256": "61390b700130b5050f5d3d723d245eefef6a869c4bd68cabae9de355dbef3321",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=13244",
+      "sectionsHash": "b34c12a8bb4f032851c03e902139fffe4ea0dc1cb0e9445beb0dd8ff80f07f5c",
+      "opening": "Sakima lived with his parents and his four year old sister."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0291",
+      "level": 4,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "What Vusi's sister said",
+      "author": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "sections": 13,
+      "en": {
+        "file": "0291_what-vusis-sister-said.md",
+        "bytes": 2751,
+        "sha256": "c8426f9435eac1ba0f857f924805429666da755abfca6184689b3d9efb798d6c"
+      },
+      "fa": {
+        "file": "0291_خواهر-ووزی-چه-گفت؟.md",
+        "bytes": 4791,
+        "sha256": "99988376bc56e3b6fb8b459de253e88e779346b02e72de5574a270ff469f3abb",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=6895",
+      "sectionsHash": "c6214091c19dbdf4dcef011ed77bedef1fc311a60413445d956b640277d8c93f",
+      "opening": "Early one morning Vusi's granny\ncalled him, \"Vusi, please take this\negg to your parents."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0072",
+      "level": 4,
+      "children": false,
+      "genre": "folktales",
+      "license": "CC BY 3.0",
+      "title": "The Honeyguide's revenge",
+      "author": "Zulu folktale",
+      "illustrator": "Wiehan de Jager",
+      "sections": 11,
+      "en": {
+        "file": "0072_the-honeyguides-revenge.md",
+        "bytes": 4066,
+        "sha256": "39c45f28a597e105141400632149a8112f2f47caee64003e8473c811c7bc7ec3"
+      },
+      "fa": {
+        "file": "0072_انتقام-پرنده-ی-عسل-نما.md",
+        "bytes": 7178,
+        "sha256": "084b5e15b256bf5d4406d255903f58dc60eb630949e439a1a5c30957edd2e096",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=2099",
+      "sectionsHash": "d9be72ec4dfb439fc4df4e9eb32474375f7c6846770901ad22e83ef4314a0570",
+      "opening": "This is the story of Ngede, the Honeyguide, and a greedy young man named Gingile."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0294",
+      "level": 4,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Grandma's bananas",
+      "author": "Ursula Nafula",
+      "illustrator": "Catherine Groenewald",
+      "sections": 10,
+      "en": {
+        "file": "0294_grandmas-bananas.md",
+        "bytes": 3012,
+        "sha256": "934f4d98a3112def848096459e3033cbf9a299c2fd53823fc41e39062a991458"
+      },
+      "fa": {
+        "file": "0294_موزهای-مادربزرگ.md",
+        "bytes": 5402,
+        "sha256": "18be4674c1a5d832bc599289bd0908341a8dea72c584ccdacf4bdb3bd86a836b",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=2094",
+      "sectionsHash": "d79b84bbffcf7e064ddecdeec76068d51c1aededab336c026eb9cf4388ec7c3c",
+      "opening": "Grandma's garden was wonderful, full of sorghum, millet, and cassava."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0243",
+      "level": 4,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Holidays with grandmother",
+      "author": "Violet Otieno",
+      "illustrator": "Catherine Groenewald",
+      "sections": 20,
+      "en": {
+        "file": "0243_holidays-with-grandmother.md",
+        "bytes": 3450,
+        "sha256": "4dc22bddd286d4b57e0d1b1e74bfa66633f119c111be3f635425ac4c13087325"
+      },
+      "fa": {
+        "file": "0243_تعطیلات-با-مادربزرگ.md",
+        "bytes": 5827,
+        "sha256": "4f9ea0396a07ade71ba32e5762ef2f16b6148234f42e01d3919580dc81c7989a",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=12084",
+      "sectionsHash": "5363e9bb9ff52ab47b4f251507ead8f3e3a103f6a79e350cfa3d507e87c5dc81",
+      "opening": "Odongo and Apiyo lived in the city with their father."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0052",
+      "level": 5,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 3.0",
+      "title": "Simbegwire",
+      "author": "Rukia Nantale",
+      "illustrator": "Benjamin Mitchley",
+      "sections": 16,
+      "en": {
+        "file": "0052_simbegwire.md",
+        "bytes": 4994,
+        "sha256": "2ce46f86ba37d3be7faa34ca7d05a3a4db7d8048a4832397ae706dbb1610a7a1"
+      },
+      "fa": {
+        "file": "0052_سیمبگویره.md",
+        "bytes": 8400,
+        "sha256": "f196f25714df5bc912e6b87972e77a4d2ff90c420c82743b5e16f2879fd1b095",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=7068",
+      "sectionsHash": "1318ad859e1f7573e589c9f3a9fd6d0136fa6dbdcf3c697145f9066198ea4ed1",
+      "opening": "When Simbegwire's mother died,\nshe was very sad."
+    },
+    {
+      "provider": "global_storybooks",
+      "id": "0262",
+      "level": 5,
+      "children": false,
+      "genre": "illustrated",
+      "license": "CC BY 4.0",
+      "title": "Magozwe",
+      "author": "Lesley Koyi",
+      "illustrator": "Wiehan de Jager",
+      "sections": 16,
+      "en": {
+        "file": "0262_magozwe.md",
+        "bytes": 4610,
+        "sha256": "17cca581cb243f9aee884c7405434c7c0474c4b1a5f3fc435c9652d3e38fd1f6"
+      },
+      "fa": {
+        "file": "0262_ماگزوه.md",
+        "bytes": 8006,
+        "sha256": "2d70ee00b4a8f5b0dd44c3db69fed808ded82b95d3ef99a069f3e92093066299",
+        "translator": "Marzieh Mohammadian Haghighi"
+      },
+      "original": "https://africanstorybook.org/reader.php?id=13213",
+      "sectionsHash": "fc198d3025023bb2c5b125f7c45a1b5515c9d9ebf584da3032a308a09e6ece78",
+      "opening": "In the busy city of Nairobi, far away from a caring life at home, lived a group of…"
+    }
+  ]
+}

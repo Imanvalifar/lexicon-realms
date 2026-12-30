@@ -39,8 +39,10 @@ void main() {
       }),
       if (profile != null) 'player_profile_v1': jsonEncode(profile),
     });
-    await sl.reset();
-    await initServiceLocator(databaseOverride: AppDatabase.memory());
+    await tester.runAsync(() => sl.reset());
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+    await initServiceLocator(databaseOverride: db);
     if (useDiskCurriculum) {
       if (sl.isRegistered<LoadCurriculumUseCase>()) {
         await sl.unregister<LoadCurriculumUseCase>();

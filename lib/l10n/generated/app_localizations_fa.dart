@@ -2554,6 +2554,541 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cloudPhoneVerifiedNotice => 'شماره تأیید شد. پیامک ورود فعال است.';
 
   @override
+  String get libraryTitle => 'کتاب‌ها و داستان‌ها';
+
+  @override
+  String get librarySearch => 'جست‌وجوی عنوان یا نویسنده';
+
+  @override
+  String get libraryOtherEditions => 'نسخه‌های دیگر';
+
+  @override
+  String get libraryCatalogOnly =>
+      'فقط اطلاعات کتاب موجود است. متن و صدای هماهنگ این نسخه در دسترس نیست.';
+
+  @override
+  String get librarySearchOnline => 'جست‌وجوی آنلاین';
+
+  @override
+  String get libraryNoResults => 'عنوانی پیدا نشد';
+
+  @override
+  String get librarySearchHint => 'عنوان یا نویسندهٔ دیگری را جست‌وجو کنید.';
+
+  @override
+  String get libraryRefresh => 'به‌روزرسانی فهرست';
+
+  @override
+  String get libraryBooks => 'کتاب‌ها';
+
+  @override
+  String get libraryContinue => 'ادامه';
+
+  @override
+  String get libraryLastRead => 'آخرین فعالیت · مطالعه';
+
+  @override
+  String get libraryLastListen => 'آخرین فعالیت · شنیدن';
+
+  @override
+  String get librarySetupUnavailable =>
+      'تنظیمات گفتار باز نشد. در تنظیمات دستگاه «تبدیل متن به گفتار» را جست‌وجو کنید.';
+
+  @override
+  String get librarySpeechSettings => 'تنظیمات گفتار';
+
+  @override
+  String get libraryInstallVoices => 'نصب صدا';
+
+  @override
+  String get libraryVoiceOptions => 'تنظیم صدا';
+
+  @override
+  String get libraryPacing => 'مکث‌های روایت';
+
+  @override
+  String get libraryFeatured => 'کتاب‌های برگزیده';
+
+  @override
+  String get librarySpotlight => 'داستان برگزیده';
+
+  @override
+  String get libraryRecommended => 'پیشنهادهایی برای شما';
+
+  @override
+  String get libraryCollections => 'مجموعه‌ها';
+
+  @override
+  String get libraryCategories => 'دسته‌بندی‌ها';
+
+  @override
+  String get libraryDownloads => 'دانلودها';
+
+  @override
+  String get libraryRecordings => 'کتاب‌های صوتی';
+
+  @override
+  String get libraryAll => 'همهٔ عنوان‌ها';
+
+  @override
+  String get libraryExplore => 'کشف';
+
+  @override
+  String get libraryViewAll => 'مشاهدهٔ همه';
+
+  @override
+  String get libraryIncluded => 'در دسترس آفلاین';
+
+  @override
+  String get librarySaved => 'روی این دستگاه';
+
+  @override
+  String get libraryOnline => 'آنلاین';
+
+  @override
+  String get libraryText => 'متن';
+
+  @override
+  String get libraryRecording => 'روایت ضبط‌شده';
+
+  @override
+  String get libraryPrevious => 'قبلی';
+
+  @override
+  String get libraryNext => 'بعدی';
+
+  @override
+  String get libraryOpen => 'مشاهدهٔ جزئیات';
+
+  @override
+  String get libraryEmpty => 'کتابخانهٔ شما آماده است';
+
+  @override
+  String get libraryEmptyHint =>
+      'برای دریافت فهرست به اینترنت وصل شوید. نسخه‌های ذخیره‌شده آفلاین هم خوانده می‌شوند.';
+
+  @override
+  String get libraryNoDownloads => 'هنوز دانلودی ندارید';
+
+  @override
+  String get libraryNoDownloadsHint =>
+      'عنوانی را باز کنید و متن یا صدای آن را برای استفادهٔ آفلاین دانلود کنید.';
+
+  @override
+  String get libraryUnavailable =>
+      'برخی از عنوان‌ها به‌روز نشدند. کتاب‌های ذخیره‌شده در دسترس‌اند.';
+
+  @override
+  String get libraryLoading => 'در حال دریافت عنوان‌ها…';
+
+  @override
+  String get libraryStorageError =>
+      'دسترسی به حافظه ممکن نشد. فضای خالی را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get libraryAbout => 'دربارهٔ این نسخه';
+
+  @override
+  String get libraryCredits => 'حقوق و مجوزها';
+
+  @override
+  String get libraryDownloadPersian => 'دانلود نسخهٔ فارسی';
+
+  @override
+  String get libraryTranslationFailed =>
+      'دریافت نسخهٔ فارسی مطابق با متن ممکن نشد. نسخهٔ انگلیسی در دسترس است.';
+
+  @override
+  String get libraryNoTranslation =>
+      'این نسخه ترجمهٔ موازی ندارد. برای دیدن معنی فارسی، واژه‌های انگلیسی را لمس کنید.';
+
+  @override
+  String libraryTranslatedBy(String name) {
+    return 'ترجمهٔ $name';
+  }
+
+  @override
+  String libraryIllustratedBy(String name) {
+    return 'تصویرگری از $name';
+  }
+
+  @override
+  String libraryNarratedBy(String name) {
+    return 'با صدای $name';
+  }
+
+  @override
+  String get librarySections => 'بخش‌ها';
+
+  @override
+  String librarySection(int number) {
+    return 'بخش $number';
+  }
+
+  @override
+  String libraryChapterCount(int count) {
+    return '$count فصل';
+  }
+
+  @override
+  String get libraryReading => 'مطالعه';
+
+  @override
+  String get libraryListening => 'شنیدن';
+
+  @override
+  String get libraryDownloadNote =>
+      'با شروع مطالعه یا شنیدن، متن روی دستگاه ذخیره می‌شود.';
+
+  @override
+  String get libraryRemoveTitle => 'این دانلود حذف شود؟';
+
+  @override
+  String get libraryRemoveAll => 'حذف همهٔ دانلودها';
+
+  @override
+  String get libraryRemoveHint =>
+      'متن و صدا از دستگاه حذف می‌شوند. واژه‌ها، نشانک‌ها و پیشرفت شما حفظ می‌شوند.';
+
+  @override
+  String get libraryRemove => 'حذف';
+
+  @override
+  String get libraryCancel => 'لغو';
+
+  @override
+  String get libraryCancelled => 'دانلود لغو شد';
+
+  @override
+  String get libraryCancelling => 'در حال لغو…';
+
+  @override
+  String get librarySavedWord => 'در واژه‌نامه ذخیره شد';
+
+  @override
+  String get librarySaveWord => 'ذخیره در واژه‌نامه';
+
+  @override
+  String get librarySettings => 'صدا و مطالعه';
+
+  @override
+  String get librarySettingsHint => 'سبک مطالعه، اندازهٔ متن و روایت';
+
+  @override
+  String get libraryStyle => 'سبک مطالعه';
+
+  @override
+  String get libraryMatchWorld => 'هماهنگ با دنیای من';
+
+  @override
+  String get libraryKids => 'کودک';
+
+  @override
+  String get libraryTeen => 'نوجوان';
+
+  @override
+  String get libraryClassic => 'کلاسیک';
+
+  @override
+  String get libraryLineHeight => 'فاصلهٔ خطوط';
+
+  @override
+  String get libraryHighlight => 'برجسته‌سازی واژه‌های جدید';
+
+  @override
+  String get libraryReadingMode => 'زبان مطالعه';
+
+  @override
+  String get libraryEnglish => 'انگلیسی';
+
+  @override
+  String get libraryPersian => 'فارسی';
+
+  @override
+  String get libraryBilingual => 'دوزبانه';
+
+  @override
+  String get libraryNarration => 'روایت';
+
+  @override
+  String get libraryVoices => 'صداهای دستگاه';
+
+  @override
+  String get librarySystemVoice => 'پیش‌فرض دستگاه';
+
+  @override
+  String get libraryPreview => 'پیش‌نمایش';
+
+  @override
+  String get libraryRefreshVoices => 'به‌روزرسانی صداها';
+
+  @override
+  String get libraryVoiceHint =>
+      'برای هر زبان یک صدا و لهجه از میان گزینه‌های نصب‌شده انتخاب کنید.';
+
+  @override
+  String get libraryVoiceMissing =>
+      'صدای سازگار پیدا نشد. صداهای نصب‌شده را در تنظیمات بررسی کنید.';
+
+  @override
+  String get libraryVoiceRemoved =>
+      'صدای انتخابی دیگر در دسترس نیست. صدای دیگری انتخاب کنید.';
+
+  @override
+  String get libraryVoiceFailed =>
+      'پخش صدا شروع نشد. اتصال اینترنت و تنظیمات صدا را بررسی کنید.';
+
+  @override
+  String get libraryDisabled =>
+      'برای استفاده از صدای دستگاه، تلفظ را در تنظیمات روشن کنید.';
+
+  @override
+  String get voicePacks => 'بسته‌های صدای آفلاین';
+
+  @override
+  String get voicePackHint =>
+      'صداهای اختیاری انگلیسی و فارسی را یک بار دانلود کنید و آفلاین گوش دهید. ممکن است هزینهٔ اینترنت داشته باشد.';
+
+  @override
+  String get voicePauseDownload => 'مکث دانلود';
+
+  @override
+  String get voiceDiscard => 'حذف دانلود ناتمام';
+
+  @override
+  String get voiceOnDisk => 'روی دستگاه';
+
+  @override
+  String get voicePackFailed =>
+      'بستهٔ صدا تأیید نشد. فایل‌ها را بررسی و دوباره امتحان کنید.';
+
+  @override
+  String get voiceResume => 'ادامهٔ نصب';
+
+  @override
+  String get voiceInstall => 'نصب بستهٔ صدا';
+
+  @override
+  String get voiceCache => 'حافظهٔ موقت روایت';
+
+  @override
+  String get voiceClear => 'پاک کردن صدای تولیدشده';
+
+  @override
+  String get voiceCacheOff => 'خاموش';
+
+  @override
+  String get voiceAuto => 'خودکار';
+
+  @override
+  String get voiceNarrators => 'راوی‌ها';
+
+  @override
+  String get librarySampleEn => 'Open the small blue box.';
+
+  @override
+  String get librarySampleFa => 'جعبهٔ آبیِ کوچک را باز کن.';
+
+  @override
+  String get libraryPitch => 'زیر و بمی';
+
+  @override
+  String get libraryGap => 'مکث بین دو زبان';
+
+  @override
+  String get libraryDualVoice => 'انگلیسی، سپس فارسی';
+
+  @override
+  String get libraryPersianFirst => 'فارسی، سپس انگلیسی';
+
+  @override
+  String get libraryVoiceOrder => 'خوانش دوزبانه';
+
+  @override
+  String get librarySentenceGap => 'مکث بین جمله‌ها';
+
+  @override
+  String get libraryEnglishUnavailable =>
+      'در حال حاضر امکان پخش انگلیسی وجود ندارد';
+
+  @override
+  String get libraryPersianUnavailable =>
+      'در حال حاضر امکان پخش فارسی وجود ندارد';
+
+  @override
+  String get libraryPairUnavailable =>
+      'جمله‌های این بخش تطابق یک‌به‌یک ندارند. فقط انگلیسی پخش می‌شود.';
+
+  @override
+  String get libraryRepeatPart => 'تکرار این بخش';
+
+  @override
+  String get libraryRepeatSentence => 'تکرار این جمله';
+
+  @override
+  String get libraryOfflineVoices =>
+      'فقط صداهای آفلاین نصب‌شده نمایش داده می‌شوند. زبان‌های موجود به موتور گفتار دستگاه بستگی دارند.';
+
+  @override
+  String get libraryGapHint =>
+      'در حالت دوزبانه، هر جمله و ترجمهٔ آن به ترتیب انتخابی پخش می‌شوند.';
+
+  @override
+  String get libraryPlayer => 'در حال پخش';
+
+  @override
+  String get libraryPlay => 'پخش';
+
+  @override
+  String get libraryPause => 'مکث';
+
+  @override
+  String get libraryExpand => 'نمایش پخش‌کننده';
+
+  @override
+  String get libraryCollapse => 'کوچک کردن پخش‌کننده';
+
+  @override
+  String get libraryClose => 'بستن';
+
+  @override
+  String get libraryRewind => '۱۵ ثانیه عقب';
+
+  @override
+  String get libraryForward => '۱۵ ثانیه جلو';
+
+  @override
+  String get libraryNextSentence => 'جملهٔ بعدی';
+
+  @override
+  String get libraryPreviousSentence => 'جملهٔ قبلی';
+
+  @override
+  String get librarySeek => 'موقعیت پخش';
+
+  @override
+  String librarySentence(int number) {
+    return 'جملهٔ $number';
+  }
+
+  @override
+  String get libraryBuffering => 'در حال بارگیری…';
+
+  @override
+  String get libraryPreparing => 'در حال آماده‌سازی صدا…';
+
+  @override
+  String get libraryFinished => 'پایان';
+
+  @override
+  String get libraryWellDone => 'آفرین، عالی خواندی!';
+
+  @override
+  String get libraryTimer => 'زمان‌سنج خواب';
+
+  @override
+  String get libraryEndPart => 'پایان این بخش یا فصل';
+
+  @override
+  String libraryMinutes(int count) {
+    return '$count دقیقه';
+  }
+
+  @override
+  String get libraryStopTimer => 'خاموش کردن زمان‌سنج';
+
+  @override
+  String get libraryBookmarks => 'نشانک‌ها';
+
+  @override
+  String get libraryNewBookmark => 'افزودن نشانک';
+
+  @override
+  String get libraryBookmarkAdded => 'نشانک ذخیره شد';
+
+  @override
+  String get libraryNoBookmarks => 'این عنوان هنوز نشانکی ندارد.';
+
+  @override
+  String get libraryDeleteBookmark => 'حذف نشانک';
+
+  @override
+  String get libraryWordHint =>
+      'برای دیدن معنی و شنیدن تلفظ، واژه را لمس کنید.';
+
+  @override
+  String get libraryFollow => 'دنبال کردن روایت';
+
+  @override
+  String get libraryUnavailableItem =>
+      'این نسخه باز نشد. کتابخانه را به‌روز یا دوباره دانلود کنید.';
+
+  @override
+  String get libraryDownloadText => 'دانلود متن';
+
+  @override
+  String get libraryReadAlong => 'همراه صدا بخوانید';
+
+  @override
+  String get libraryAudioError =>
+      'صدای ضبط‌شده موجود نیست یا با این متن هم‌خوانی ندارد. صدای دستگاه را امتحان کنید.';
+
+  @override
+  String get libraryOpening => 'آغاز داستان';
+
+  @override
+  String get libraryToStart => 'بازگشت به آغاز';
+
+  @override
+  String get libraryRemoveFailed => 'حذف فایل‌ها انجام نشد. دوباره تلاش کنید.';
+
+  @override
+  String get libraryPaused => 'متوقف شد';
+
+  @override
+  String get libraryNature => 'طبیعت';
+
+  @override
+  String get libraryEveryday => 'انگلیسی روزمره';
+
+  @override
+  String get libraryLives => 'داستان‌های زندگی';
+
+  @override
+  String get libraryFolktales => 'قصه‌های عامیانه';
+
+  @override
+  String get libraryIllustrated => 'کتاب‌های مصور';
+
+  @override
+  String libraryLevel(int number) {
+    return 'سطح $number';
+  }
+
+  @override
+  String get libraryEdited =>
+      'برای هماهنگی صدا با متن، سکوت‌های حاشیه‌ای فایل‌های اصلی کوتاه شده است. متن و تصویرها در صفحه‌آرایی تازه نمایش داده می‌شوند.';
+
+  @override
+  String get libraryLayoutNote =>
+      'متن و تصویرها در صفحه‌آرایی تازه نمایش داده می‌شوند.';
+
+  @override
+  String get libraryVoiceOnly => 'روایت با صدای دستگاه';
+
+  @override
+  String get libraryFinish => 'پایان مطالعه';
+
+  @override
+  String get libraryOfflineAudio => 'صدا ذخیره شد';
+
+  @override
+  String get libraryMore => 'نمایش بیشتر';
+
+  @override
+  String get libraryLess => 'نمایش کمتر';
+
+  @override
   String onboardingStepOf(int current, int total) {
     return 'گام $current از $total';
   }

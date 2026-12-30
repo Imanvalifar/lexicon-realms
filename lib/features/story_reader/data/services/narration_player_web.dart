@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
@@ -13,7 +14,7 @@ import 'narration_player.dart';
 /// `Access-Control-Allow-Origin`, so the browser refuses to play them and Web
 /// Audio outputs silence. A plain `<audio>` element without `crossOrigin`
 /// streams cross-origin MP3s directly.
-class HtmlAudioNarrationPlayer implements NarrationPlayer {
+class HtmlAudioNarrationPlayer implements NarrationPlayer, ClipPlayback {
   HtmlAudioNarrationPlayer() {
     _el = web.HTMLAudioElement()..preload = 'auto';
     // Keep the element in the document (hidden) for iOS/Safari compatibility.
@@ -25,15 +26,49 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
   late final web.HTMLAudioElement _el;
   double _rate = 1.0;
   bool _hasSource = false;
+  String? _objectUrl;
+  Timer? _clock;
+
+  void _releaseClip() {
+    _clock?.cancel();
+    if (_objectUrl != null) {
+      _el.removeAttribute('src');
+      _el.load();
+      web.URL.revokeObjectURL(_objectUrl!);
+      _objectUrl = null;
+    }
+  }
+
+  @override
+  Future<void> playClip(Uint8List bytes, Duration position, double rate) async {
+    await stop();
+    final blob = web.Blob(
+      [bytes.toJS].toJS,
+      web.BlobPropertyBag(type: 'audio/mpeg'),
+    );
+    final url = _objectUrl = web.URL.createObjectURL(blob);
+    _rate = rate;
+    _el.src = url;
+    _el.playbackRate = rate;
+    _el.load();
+    if (position > Duration.zero) {
+      _el.currentTime = position.inMilliseconds / 1000;
+    }
+    await _el.play().toDart.timeout(const Duration(seconds: 20));
+    if (url != _objectUrl) return;
+    _hasSource = true;
+    _clock = Timer.periodic(const Duration(milliseconds: 50), (_) {
+      if (!_el.paused && !_position.isClosed) _position.add(_positionValue);
+    });
+  }
 
   final _position = StreamController<Duration>.broadcast();
   final _duration = StreamController<Duration?>.broadcast();
   final _complete = StreamController<void>.broadcast();
   final _playing = StreamController<bool>.broadcast();
 
-  Duration get _positionValue => Duration(
-    milliseconds: (safeFinite(_el.currentTime) * 1000).round(),
-  );
+  Duration get _positionValue =>
+      Duration(milliseconds: (safeFinite(_el.currentTime) * 1000).round());
 
   static double safeFinite(double v) => v.isFinite ? v : 0;
 
@@ -58,8 +93,9 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
     _el.addEventListener(
       'ended',
       ((web.Event _) {
+        if (!_el.ended) return;
+        _clock?.cancel();
         if (!_complete.isClosed) _complete.add(null);
-        if (!_playing.isClosed) _playing.add(false);
       }).toJS,
     );
     _el.addEventListener(
@@ -71,7 +107,9 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
     _el.addEventListener(
       'pause',
       ((web.Event _) {
-        if (!_playing.isClosed) _playing.add(false);
+        // The HTML media specification dispatches pause before ended.
+        // A late event from a retired source must not pause the next clip.
+        if (!_el.ended && _el.paused && !_playing.isClosed) _playing.add(false);
       }).toJS,
     );
   }
@@ -106,9 +144,8 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
   Stream<bool> get onPlaying => _playing.stream;
 
   @override
-  Future<void> playAsset(String assetKey) => _startSource(
-    Uri.base.resolve('assets/$assetKey').toString(),
-  );
+  Future<void> playAsset(String assetKey) =>
+      _startSource(Uri.base.resolve('assets/$assetKey').toString());
 
   @override
   Future<void> playFile(String path) async {
@@ -133,6 +170,8 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
   @override
   Future<void> stop() async {
     _el.pause();
+    _hasSource = false;
+    _releaseClip();
     try {
       _el.currentTime = 0;
     } catch (_) {}
@@ -151,6 +190,7 @@ class HtmlAudioNarrationPlayer implements NarrationPlayer {
 
   @override
   Future<void> dispose() async {
+    _releaseClip();
     try {
       _el.pause();
       _el.removeAttribute('src');

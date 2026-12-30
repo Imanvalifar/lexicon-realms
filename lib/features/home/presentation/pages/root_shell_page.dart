@@ -11,6 +11,7 @@ import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/themed_bottom_nav_bar.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/mini_player.dart';
 import 'package:lexicon_realms/features/profile/presentation/widgets/profile_sheet.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_state.dart';
@@ -73,7 +74,7 @@ class _RootShellPageState extends State<RootShellPage> {
           backgroundColor: Colors.transparent,
           endDrawer: const SettingsDrawer(),
           endDrawerEnableOpenDragGesture: false,
-          appBar: (_index == 0 || _index == 1)
+          appBar: (_index == 0 || _index == 1 || _index == 2)
               ? null
               : AppBar(
                   backgroundColor: Colors.transparent,
@@ -219,7 +220,7 @@ class _RootShellPageState extends State<RootShellPage> {
                               themeNotifier: _mapThemeNotifier,
                               isActive: _index == 1,
                             ),
-                            const LibraryTab(),
+                            LibraryTab(active: _index == 2),
                             const LexiconBookTab(),
                             const TrophiesTab(),
                           ].indexed
@@ -231,11 +232,17 @@ class _RootShellPageState extends State<RootShellPage> {
                           )
                           .toList(growable: false),
                 ),
-          bottomNavigationBar: ThemedBottomNavBar(
-            selectedIndex: _index,
-            onDestinationSelected: (i) => setState(() => _index = i),
-            dueCount: dueCount,
-            mapThemeNotifier: _mapThemeNotifier,
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const LibraryMiniPlayer(safeArea: false),
+              ThemedBottomNavBar(
+                selectedIndex: _index,
+                onDestinationSelected: (i) => setState(() => _index = i),
+                dueCount: dueCount,
+                mapThemeNotifier: _mapThemeNotifier,
+              ),
+            ],
           ),
         ),
       ),

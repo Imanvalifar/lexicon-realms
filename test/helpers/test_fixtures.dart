@@ -68,6 +68,9 @@ class FakeAudioService implements AudioService {
 
   @override
   Future<void> stopMusic() async {}
+
+  @override
+  Future<void> blockMusic(MusicBlock reason, {required bool blocked}) async {}
 }
 
 class FakeSpeechService implements SpeechService {

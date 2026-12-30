@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show compute, kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../../library/data/download_request.dart';
+import '../../../library/domain/download_control.dart';
 import '../../../story_reader/domain/entities/story_models.dart';
 import '../../../story_reader/domain/services/story_lemma_resolver.dart';
 import '../../../story_reader/domain/services/story_tokenizer.dart';
@@ -14,6 +16,7 @@ import '../../domain/repositories/book_repository.dart';
 import '../../domain/services/book_matcher.dart';
 import '../../domain/services/book_text_parser.dart';
 import '../../domain/services/book_text_source_resolver.dart';
+import '../../domain/services/reviewed_classic.dart';
 import '../datasources/book_local_data_source.dart';
 import '../datasources/gutenberg_api.dart';
 import '../datasources/librivox_api.dart';
@@ -54,6 +57,12 @@ final class BookRepositoryImpl implements BookRepository {
   final BookMatcher _matcher;
   static const StoryTokenizer _tokenizer = StoryTokenizer();
 
+  final _pending = <String, Future<List<MatchedBook>>>{};
+
+  @override
+  Future<List<MatchedBook>> discover({bool refresh = false}) =>
+      _online('', null, !refresh);
+
   @override
   Future<List<MatchedBook>> search(
     String query, {
@@ -62,7 +71,26 @@ final class BookRepositoryImpl implements BookRepository {
   }) async {
     final q = query.trim();
     if (q.isEmpty) return _local.listBooks();
-    final cacheKey = 'search:${q.toLowerCase()}:${nextGutenbergUrl ?? 'page1'}';
+    return _online(q, nextGutenbergUrl, useCache);
+  }
+
+  Future<List<MatchedBook>> _online(String query, String? next, bool cache) {
+    final key = '${query.toLowerCase()}|$next';
+    return _pending.putIfAbsent(
+      key,
+      () => _lookup(query, next, cache).whenComplete(() {
+        _pending.remove(key);
+      }),
+    );
+  }
+
+  Future<List<MatchedBook>> _lookup(
+    String q,
+    String? nextGutenbergUrl,
+    bool useCache,
+  ) async {
+    final cacheKey =
+        'search-v2:${q.toLowerCase()}:${nextGutenbergUrl ?? 'page1'}';
     if (useCache && nextGutenbergUrl == null) {
       final cachedRaw = await _local.getCachedApiResponse(cacheKey);
       if (cachedRaw != null) {
@@ -71,14 +99,15 @@ final class BookRepositoryImpl implements BookRepository {
             .toList();
         final localBooks = await _local.listBooks();
         final byUid = {for (final b in localBooks) b.uid: b};
-        return [
-          for (final uid in uids)
-            if (byUid.containsKey(uid)) byUid[uid]!,
-        ];
+        if (uids.isNotEmpty && uids.every(byUid.containsKey)) {
+          return [for (final uid in uids) byUid[uid]!];
+        }
       }
     }
 
     // Live LibriVox + live Gutenberg catalog queries (independent sources).
+    var audioFailed = false;
+    var textFailed = false;
     Future<List<LibriVoxAudiobook>> fetchLibrivox() async {
       try {
         var books = await _librivox.searchAudiobooks(
@@ -87,7 +116,7 @@ final class BookRepositoryImpl implements BookRepository {
           extended: true,
           coverart: true,
         );
-        if (books.isEmpty) {
+        if (books.isEmpty && q.isNotEmpty) {
           books = await _librivox.searchAudiobooks(
             author: q,
             limit: 30,
@@ -95,8 +124,15 @@ final class BookRepositoryImpl implements BookRepository {
             coverart: true,
           );
         }
-        return books;
+        return books
+            .where(
+              (b) =>
+                  b.language?.toLowerCase() == 'english' ||
+                  b.language?.toLowerCase() == 'en',
+            )
+            .toList();
       } catch (_) {
+        audioFailed = true;
         return const [];
       }
     }
@@ -108,10 +144,16 @@ final class BookRepositoryImpl implements BookRepository {
             : await _gutendex.search(q, language: 'en');
         if (page.items.isNotEmpty) return page;
       } catch (_) {
-        // Official OPDS fallback when third-party Gutendex is unavailable.
+        textFailed = true;
+      }
+      // OPDS requires a contact user-agent. Web browsers cannot set it.
+      if (kIsWeb || q.isEmpty) {
+        return const CatalogPage<GutenbergBook>(items: []);
       }
       try {
-        return await _opds.search(q, nextUrl: nextGutenbergUrl);
+        final page = await _opds.search(q, nextUrl: nextGutenbergUrl);
+        textFailed = false;
+        return page;
       } catch (_) {
         return const CatalogPage<GutenbergBook>(items: []);
       }
@@ -121,6 +163,9 @@ final class BookRepositoryImpl implements BookRepository {
     final lvBooks = results[0] as List<LibriVoxAudiobook>;
     final gdPage = results[1] as CatalogPage<GutenbergBook>;
 
+    if (textFailed && (audioFailed || gdPage.items.isEmpty)) {
+      throw const HttpException('Catalog unavailable');
+    }
     final matched = <MatchedBook>[];
     final usedLibrivox = <String>{};
     for (final gb in gdPage.items) {
@@ -128,7 +173,8 @@ final class BookRepositoryImpl implements BookRepository {
       LibriVoxAudiobook? bestLv;
       for (final lv in lvBooks) {
         final r = _matcher.match(gutenberg: gb, librivox: lv);
-        if (r.matchedByTextSource || r.score >= 50) {
+        // Text-source IDs establish edition provenance, never audio boundaries.
+        if (r.matchedByTextSource && !usedLibrivox.contains(lv.id)) {
           if (best == null || r.score > best.score) {
             best = r;
             bestLv = lv;
@@ -144,12 +190,16 @@ final class BookRepositoryImpl implements BookRepository {
         matched.add(_buildMatched(gutenberg: gb, result: null));
       }
     }
-    // Also expose LibriVox recordings with no Gutenberg text match.
-    for (final lv in lvBooks) {
-      if (usedLibrivox.contains(lv.id)) continue;
-      matched.add(_buildMatched(librivox: lv, result: null));
-    }
-
+    // An unmatched recording supplies neither cleared text nor verified boundaries.
+    matched.removeWhere(
+      (b) =>
+          b.legal.licenseVerificationStatus !=
+              BookLicenseStatus.verifiedPublicDomain ||
+          b.gutenbergId == null ||
+          b.gutenbergId == ReviewedClassic.id ||
+          b.gutenbergBook?.copyright != false ||
+          !(b.gutenbergBook?.languages.contains('en') ?? false),
+    );
     await _local.saveMatchedBooks(matched);
     await _local.cacheApiResponse(
       cacheKey,
@@ -185,7 +235,7 @@ final class BookRepositoryImpl implements BookRepository {
               : (librivox?.licenseStatus ?? gutenberg.licenseStatus));
     final legal = BookLegalMetadata(
       sourceProviders: providers,
-      originalTitle: librivox?.title ?? gutenberg?.title ?? '',
+      originalTitle: gutenberg?.title ?? librivox?.title ?? '',
       author: gutenberg?.authorLine ?? librivox?.authorLine ?? '',
       reader: librivox?.readerLine ?? '',
       recordingUrl: librivox?.urlLibrivox ?? '',
@@ -224,6 +274,10 @@ final class BookRepositoryImpl implements BookRepository {
       matchedByTextSource: result?.matchedByTextSource ?? false,
       chapterCompatibilityScore: result?.chapterCompatibilityScore,
       legal: legal,
+      description: gutenberg?.description
+          ?.replaceAll(RegExp(r'<[^>]+>'), ' ')
+          .trim(),
+      subjects: gutenberg?.subjects ?? const [],
     );
   }
 
@@ -234,289 +288,147 @@ final class BookRepositoryImpl implements BookRepository {
   @override
   Future<MatchedBook?> getBook(String uid) => _local.getBook(uid);
 
-  Future<GutenbergBook> _fullGutenbergMetadata(String id) async {
-    try {
-      return await _gutendex.getBook(id);
-    } catch (_) {
-      return _opds.getBookFormats(id);
-    }
-  }
-
   static const _textSourceResolver = BookTextSourceResolver();
 
   @override
   Future<MatchedBook> downloadBookText(
     String uid, {
-    void Function(double progress)? onProgress,
+    void Function(double)? onProgress,
+    DownloadControl? control,
   }) async {
     final book = await _local.getBook(uid);
-    if (book == null) {
-      throw StateError('Book not found in cached catalog: $uid');
-    }
-    // Self-heal: only skip when text is actually present in chapter rows.
+    if (book == null) throw StateError('Missing edition');
     if (book.textDownloaded && await _local.hasChapterTexts(uid)) {
-      onProgress?.call(1.0);
+      onProgress?.call(1);
       return book;
     }
-
-    final urlTextSource =
-        book.librivoxBook?.urlTextSource ??
-        (book.legal.sourceTextUrl.isNotEmpty ? book.legal.sourceTextUrl : null);
-    final gid =
-        book.gutenbergId ?? BookMatcher.extractGutenbergId(urlTextSource);
-    if (gid == null &&
-        (urlTextSource == null || !urlTextSource.startsWith('https://'))) {
-      throw const HttpException(
-        'This recording has no downloadable source text URL.',
-      );
+    final gid = book.gutenbergId;
+    final standard =
+        book.uid.startsWith('se:') &&
+        book.legal.licenseVerificationStatus ==
+            BookLicenseStatus.sourceDeclaredPublicDomain;
+    if (!standard &&
+        (gid == null ||
+            !RegExp(r'^\d+$').hasMatch(gid) ||
+            book.legal.licenseVerificationStatus !=
+                BookLicenseStatus.verifiedPublicDomain)) {
+      throw const FormatException('No verified text rights');
     }
-
-    final known = <BookTextDownloadCandidate>[];
-    if (book.gutenbergBook != null) {
-      final fmts = <String, String>{
-        if (book.gutenbergBook!.epubUrl != null)
-          'application/epub+zip': book.gutenbergBook!.epubUrl!,
-        if (book.gutenbergBook!.htmlUrl != null)
-          'text/html': book.gutenbergBook!.htmlUrl!,
-        if (book.gutenbergBook!.textUrl != null)
-          'text/plain': book.gutenbergBook!.textUrl!,
-      };
-      for (final e in fmts.entries) {
-        known.add(
-          BookTextDownloadCandidate(
-            url: e.value,
-            format: BookTextSourceResolver.normalizeFormat(e.key, e.value),
-          ),
-        );
-      }
+    // The public website is not a bulk download API. Only the approved
+    // mirror is used, sequentially, and only after a user action.
+    final reviewed = ReviewedClassic.permits(book);
+    if (!standard && !BookTextSourceResolver.available) {
+      throw const HttpException('No approved web mirror');
     }
-
-    final candidates = _textSourceResolver.candidates(
-      gutenbergId: gid,
-      urlTextSource: urlTextSource,
-      knownFormats: known,
+    final candidates = standard
+        ? [
+            BookTextDownloadCandidate(
+              url: book.legal.sourceTextUrl,
+              format: 'epub',
+            ),
+          ]
+        : _textSourceResolver
+              .candidates(gutenbergId: gid)
+              .where(
+                (e) =>
+                    Uri.parse(e.url).origin ==
+                        BookTextSourceResolver.pglafOrigin &&
+                    (!reviewed || e.format == 'txt'),
+              )
+              .toList();
+    candidates.sort(
+      (a, b) => a.format == 'txt'
+          ? -1
+          : b.format == 'txt'
+          ? 1
+          : 0,
     );
-    if (candidates.isEmpty) {
-      throw const HttpException(
-        'No text download URLs available for this book',
-      );
-    }
-
-    var bestProgress = 0.0;
-    var textDone = false;
-    var raceWon = false;
-    void report(double p) {
-      if (textDone || raceWon) return;
-      final clamped = p.clamp(0.02, 0.70);
-      if (clamped > bestProgress + 0.01) {
-        bestProgress = clamped;
-        onProgress?.call(bestProgress);
-      }
-    }
-
-    onProgress?.call(0.03);
-
-    // Race mirror + canonical candidates concurrently so a TLS-blocked or
-    // slow host never stalls the download. Losing streams abort immediately
-    // and parsing runs in a background isolate (never blocks UI thread).
-    Future<({List<BookTextSection> sections, String format})> tryCandidate(
-      BookTextDownloadCandidate c,
-    ) async {
-      final bytes = await _downloadBytesWithProgress(
-        c.url,
-        isCancelled: () => raceWon,
-        onProgress: (received, total) {
-          if (total != null && total > 0) {
-            report(0.03 + 0.62 * (received / total));
-          } else {
-            report(0.30);
-          }
-        },
-      );
-      if (raceWon) throw StateError('Download already superseded');
-      // Yield one event-loop turn so UI paints before parsing; only the
-      // winning candidate reaches here because losers abort after download.
-      await Future<void>.delayed(Duration.zero);
-      final parsed = _parseBookBytes(bytes, c.format);
-      final cleaned = _cleanAndAlignSections(parsed, book.chapters.length);
-      if (cleaned.isEmpty) {
-        throw const FormatException('Parsed text contained no chapters');
-      }
-      if (raceWon) throw StateError('Download already superseded');
-      raceWon = true;
-      return (sections: cleaned, format: c.format);
-    }
-
-    List<BookTextSection>? sections;
-    String usedFormat = 'txt';
-    try {
-      final win = await _raceFirstSuccess([
-        for (final c in candidates) tryCandidate(c),
-      ]).timeout(const Duration(seconds: 40));
-      sections = win.sections;
-      usedFormat = win.format;
-    } catch (_) {
-      sections = null;
-    }
-
-    if (sections == null && gid != null) {
-      raceWon = false; // Allow second-stage candidates to report and succeed.
+    for (final option in candidates) {
+      control?.check();
+      List<BookTextSection> parts;
       try {
-        final extra = await _fullGutenbergMetadata(gid)
-            .timeout(const Duration(seconds: 12));
-        final extraCandidates = _textSourceResolver.candidates(
-          gutenbergId: gid,
-          knownFormats: [
-            if (extra.epubUrl != null)
-              BookTextDownloadCandidate(url: extra.epubUrl!, format: 'epub'),
-            if (extra.htmlUrl != null)
-              BookTextDownloadCandidate(url: extra.htmlUrl!, format: 'html'),
-            if (extra.textUrl != null)
-              BookTextDownloadCandidate(url: extra.textUrl!, format: 'txt'),
-          ],
+        final bytes = await fetchBytes(
+          _http,
+          Uri.parse(
+            standard
+                ? option.url
+                : BookTextSourceResolver.downloadUrl(option.url),
+          ),
+          limit: 20 * 1024 * 1024,
+          control: control,
         );
-        final win = await _raceFirstSuccess([
-          for (final c in extraCandidates) tryCandidate(c),
-        ]).timeout(const Duration(seconds: 30));
-        sections = win.sections;
-        usedFormat = win.format;
+        control?.check();
+        final parsed = reviewed
+            ? [ReviewedClassic.section(bytes)]
+            : await compute(_parsePayload, (bytes, option.format));
+        parts = parsed.where((part) {
+          final heading = part.title?.toLowerCase() ?? '';
+          return part.text.trim().isNotEmpty &&
+              !heading.contains('gutenberg') &&
+              !heading.contains('colophon') &&
+              !heading.contains('imprint') &&
+              !heading.contains('uncopyright') &&
+              !heading.contains('contents');
+        }).toList();
+        if (parts.isEmpty) continue;
       } catch (_) {
-        sections = null;
+        control?.check();
+        continue;
       }
-    }
-    if (sections == null || sections.isEmpty) {
-      textDone = true;
-      throw const HttpException(
-        'Could not download book text from Gutenberg or its official mirror',
+      onProgress?.call(.85);
+      await _local.storeText(
+        uid,
+        parts,
+        reviewed ? ReviewedClassic.format : option.format,
+        check: control?.check,
       );
+      onProgress?.call(1);
+      return (await _local.getBook(uid))!;
     }
-
-    onProgress?.call(0.8);
-    for (var i = 0; i < sections.length; i++) {
-      final number = i + 1;
-      await _local.ensureChapterRow(uid, number);
-      await _local.updateChapterText(
-        bookUid: uid,
-        chapterNumber: number,
-        textTitle: sections[i].title,
-        textContent: sections[i].text,
-      );
-    }
-    textDone = true;
-    await _local.markBookTextDownloaded(uid, usedFormat);
-    onProgress?.call(1.0);
-    return (await _local.getBook(uid))!;
+    throw const HttpException('No downloadable text');
   }
 
-  static List<BookTextSection> _cleanAndAlignSections(
-    List<BookTextSection> sections,
-    int audioChapterCount,
-  ) {
-    final cleaned = sections.where((s) {
-      final t = (s.title ?? '').toLowerCase();
-      final isToc =
-          t.contains('contents') ||
-          t.contains('table of') ||
-          t.trim() == 'title' ||
-          t.contains('gutenberg');
-      return !(isToc && s.text.length < 3000) && s.text.trim().isNotEmpty;
-    }).toList();
-    if (cleaned.isEmpty) return cleaned;
-
-    // If a source yields one giant un-split text but we have N audio chapters,
-    // split by paragraphs into N balanced groups so each audio chapter has text.
-    if (cleaned.length == 1 && audioChapterCount > 1) {
-      final full = cleaned.first.text;
-      if (full.length > 6000) {
-        final paras = full
-            .split(RegExp(r'\n\s*\n'))
-            .where((p) => p.trim().isNotEmpty)
-            .toList();
-        if (paras.length >= audioChapterCount) {
-          final target = paras.length / audioChapterCount;
-          final grouped = <BookTextSection>[];
-          var start = 0;
-          for (var c = 0; c < audioChapterCount; c++) {
-            final end = c == audioChapterCount - 1
-                ? paras.length
-                : ((c + 1) * target).round().clamp(start + 1, paras.length);
-            grouped.add(
-              BookTextSection(
-                title: 'Chapter ${c + 1}',
-                text: paras.sublist(start, end).join('\n\n'),
-              ),
-            );
-            start = end;
-          }
-          return grouped;
-        }
-      }
-    }
-    return cleaned;
-  }
-
-  Future<List<int>> _downloadBytesWithProgress(
-    String url, {
-    required void Function(int received, int? total) onProgress,
-    bool Function()? isCancelled,
-  }) async {
-    final req = http.Request('GET', Uri.parse(url));
-    req.headers['Accept'] = '*/*';
-    final resp = await _http.send(req).timeout(const Duration(seconds: 20));
-    if (resp.statusCode != 200) {
-      await resp.stream.drain<void>();
-      throw HttpException('HTTP ${resp.statusCode}');
-    }
-    final bytes = <int>[];
-    final total = resp.contentLength;
-    var received = 0;
-    await for (final chunk in resp.stream.timeout(
-      const Duration(seconds: 20),
-    )) {
-      if (isCancelled?.call() ?? false) {
-        // Breaking out of await-for cancels subscription and closes socket.
-        break;
-      }
-      bytes.addAll(chunk);
-      received += chunk.length;
-      onProgress(received, total);
-    }
-    if (isCancelled?.call() ?? false) {
-      throw StateError('Cancelled');
-    }
-    return bytes;
-  }
-
-  static Future<T> _raceFirstSuccess<T>(List<Future<T>> futures) {
-    final completer = Completer<T>();
-    var failures = 0;
-    if (futures.isEmpty) {
-      completer.completeError(const HttpException('No download candidates'));
-      return completer.future;
-    }
-    for (final f in futures) {
-      f.then(
-        (value) {
-          if (!completer.isCompleted) completer.complete(value);
-        },
-        onError: (Object _, StackTrace _) {
-          failures++;
-          if (failures == futures.length && !completer.isCompleted) {
-            completer.completeError(
-              const HttpException('All download candidates failed'),
-            );
-          }
-        },
-      );
-    }
-    return completer.future;
-  }
+  final _chapters = <(String, int), Future<List<StoryToken>>>{};
+  int _request = 0;
 
   @override
   Future<List<StoryToken>> getChapterTokens(
     String uid,
     int chapterNumber,
   ) async {
+    final request = ++_request;
+    final tokens = await _load(uid, chapterNumber);
+    if (tokens.isNotEmpty && request == _request) {
+      unawaited(_prepare(uid, chapterNumber + 1, request));
+    }
+    return tokens;
+  }
+
+  // Both narration and reading share the same SQLite token cache. Give the
+  // current page the first frame, and skip stale work during rapid navigation.
+  Future<void> _prepare(String uid, int number, int request) async {
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 180));
+      if (request != _request || !await _local.needsPreparation(uid, number)) {
+        return;
+      }
+      if (request == _request) await _load(uid, number);
+    } catch (_) {
+      // Normal chapter access will retry and surface persistent errors.
+    }
+  }
+
+  Future<List<StoryToken>> _load(String uid, int number) {
+    final key = (uid, number);
+    return _chapters.putIfAbsent(
+      key,
+      () => _readChapter(uid, number).whenComplete(() {
+        _chapters.remove(key);
+      }),
+    );
+  }
+
+  Future<List<StoryToken>> _readChapter(String uid, int chapterNumber) async {
     final cached = await _local.getChapterTokensJson(uid, chapterNumber);
     if (cached != null) {
       return (json.decode(cached) as List<dynamic>)
@@ -532,6 +444,7 @@ final class BookRepositoryImpl implements BookRepository {
     await _local.updateChapterTokens(
       bookUid: uid,
       chapterNumber: chapterNumber,
+      expectedText: text,
       tokensJson: json.encode([for (final t in tokens) t.toJson()]),
     );
     return tokens;
@@ -542,7 +455,9 @@ final class BookRepositoryImpl implements BookRepository {
     String uid,
     int chapterNumber, {
     void Function(double progress)? onProgress,
+    DownloadControl? control,
   }) async {
+    control?.check();
     if (kIsWeb) {
       // Browsers cannot persist downloaded MP3 files for offline playback;
       // chapters still stream directly from LibriVox.
@@ -574,6 +489,11 @@ final class BookRepositoryImpl implements BookRepository {
       );
     }
 
+    if (chapter.isDownloaded &&
+        _hasValidMp3Head(File(chapter.localAudioPath!))) {
+      onProgress?.call(1);
+      return;
+    }
     final baseDir = await _audioDirProvider();
     final safeUid = uid.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
     final dir = Directory(p.join(baseDir.path, 'book_audio', safeUid));
@@ -586,7 +506,11 @@ final class BookRepositoryImpl implements BookRepository {
       partial = 0; // Corrupt header: start fresh (FileMode.write truncates).
     }
 
-    final req = http.Request('GET', Uri.parse(chapter.listenUrl));
+    final req = http.AbortableRequest(
+      'GET',
+      Uri.parse(chapter.listenUrl),
+      abortTrigger: control?.aborted,
+    );
     req.headers['Accept'] = 'audio/mpeg, audio/*, */*';
     if (partial > 0) {
       req.headers['Range'] = 'bytes=$partial-';
@@ -597,6 +521,11 @@ final class BookRepositoryImpl implements BookRepository {
     // already be the complete audio -> validate and promote it.
     if (resp.statusCode == 416 && partial > 0) {
       await resp.stream.drain<void>();
+      if (resp.headers['content-range'] != 'bytes */$partial') {
+        await partFile.delete();
+        throw const HttpException('Unverified partial audio size');
+      }
+      control?.check();
       await _finalizePartFile(partFile, finalFile, uid, chapterNumber);
       onProgress?.call(1.0);
       return;
@@ -615,8 +544,9 @@ final class BookRepositoryImpl implements BookRepository {
           expectedTotalBytes = partial + (end - partial + 1);
         }
       } else {
-        partial = 0; // Mismatched range: overwrite from scratch safely.
-        if (resp.contentLength != null) expectedTotalBytes = resp.contentLength;
+        await resp.stream.drain<void>();
+        await partFile.delete();
+        throw const HttpException('Mismatched byte range');
       }
     } else if (resp.statusCode == 200) {
       partial = 0;
@@ -636,9 +566,11 @@ final class BookRepositoryImpl implements BookRepository {
       await for (final chunk in resp.stream.timeout(
         const Duration(seconds: 30),
       )) {
+        control?.check();
         sink.add(chunk);
         received += chunk.length;
         final done = partial + received;
+        control?.onBytes?.call(done, expectedTotalBytes);
         if (expectedTotalBytes != null && expectedTotalBytes > 0) {
           final frac = (done / expectedTotalBytes).clamp(0.0, 0.99);
           final now = DateTime.now();
@@ -658,7 +590,8 @@ final class BookRepositoryImpl implements BookRepository {
     }
 
     final doneBytes = partFile.lengthSync();
-    if (expectedTotalBytes != null && doneBytes < expectedTotalBytes) {
+    control?.check();
+    if (expectedTotalBytes != null && doneBytes != expectedTotalBytes) {
       // Keep `.part` so the next tap resumes from `doneBytes`.
       throw HttpException(
         'Incomplete audio download ($doneBytes/$expectedTotalBytes bytes)',
@@ -722,15 +655,22 @@ final class BookRepositoryImpl implements BookRepository {
   );
 
   @override
-  Future<void> deleteBook(String uid) => _local.deleteBook(uid);
+  Future<void> deleteBook(String uid) {
+    ++_request;
+    return _local.deleteBook(uid);
+  }
 
   @override
   Future<void> deleteAllDownloadedBooks() async {
+    ++_request;
     for (final b in await _local.listBooks(downloadedOnly: true)) {
       await _local.deleteBook(b.uid);
     }
   }
 }
+
+List<BookTextSection> _parsePayload((List<int>, String) data) =>
+    _parseBookBytes(data.$1, data.$2);
 
 /// Parses a downloaded text payload with the appropriate parser. Runs once on
 /// the winning mirror candidate only.

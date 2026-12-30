@@ -4,6 +4,10 @@ import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/core/services/storage_service.dart';
+import 'package:lexicon_realms/core/services/tts/native_voice_provider.dart';
+import 'package:lexicon_realms/core/services/tts/voice_provider.dart';
+import 'package:lexicon_realms/core/services/tts/voice_router.dart';
+import 'package:lexicon_realms/core/services/tts/voice_storage.dart';
 import 'package:lexicon_realms/features/billing/data/config/billing_config.dart';
 import 'package:lexicon_realms/features/billing/data/datasources/billing_platform_datasource.dart';
 import 'package:lexicon_realms/features/billing/data/repositories/billing_repository_impl.dart';
@@ -37,6 +41,20 @@ import 'package:lexicon_realms/features/curriculum/data/repositories/curriculum_
 import 'package:lexicon_realms/features/curriculum/domain/repositories/curriculum_repository.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/library/data/edition_store.dart';
+import 'package:lexicon_realms/features/library/data/library_repository.dart';
+import 'package:lexicon_realms/features/library/data/listening_catalog.dart';
+import 'package:lexicon_realms/features/library/data/recording_transport.dart';
+import 'package:lexicon_realms/features/library/data/speech/platform_speech_stub.dart'
+    if (dart.library.io) 'package:lexicon_realms/features/library/data/speech/platform_speech_io.dart';
+import 'package:lexicon_realms/features/library/data/sqlite_progress_store.dart';
+import 'package:lexicon_realms/features/library/domain/reader_preferences.dart';
+import 'package:lexicon_realms/features/library/domain/reading_position.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/download_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/reader_preferences_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/media_session.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/progression_repository_impl.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
@@ -81,13 +99,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// boundaries (BlocProviders and page constructors), never inside domain logic.
 final GetIt sl = GetIt.instance;
 
+typedef SpeechInstaller = OfflineSpeech Function(AppDatabase db);
+
 /// [databaseOverride] lets widget/unit tests inject an in-memory database and
 /// skip the bundled-seed extraction + background sync.
-Future<void> initServiceLocator({AppDatabase? databaseOverride}) async {
-  _registerCore(await SharedPreferences.getInstance());
+Future<void> initServiceLocator({
+  AppDatabase? databaseOverride,
+  SpeechInstaller? installSpeech,
+}) async {
+  final preferences = await SharedPreferences.getInstance();
   final database = databaseOverride == null
       ? await openPlatformDatabase()
       : PlatformDatabaseHandle(database: databaseOverride);
+  final speech = installSpeech != null
+      ? installSpeech(database.database)
+      : await platformSpeech(database.database);
+  _registerCore(preferences, speech);
   _registerVocabulary(database);
   _registerCurriculum();
   _registerSrs();
@@ -120,12 +147,39 @@ Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {
   return loadStoryLemmaResolver;
 }
 
-void _registerCore(SharedPreferences sharedPreferences) {
+void _registerCore(SharedPreferences sharedPreferences, OfflineSpeech? speech) {
+  if (speech != null) {
+    sl.registerSingleton<VoiceStorage>(
+      speech.storage,
+      dispose: (s) => s.dispose(),
+    );
+  }
   sl.registerSingleton<StorageService>(
     SharedPreferencesStorageService(sharedPreferences),
   );
-  sl.registerLazySingleton<AudioService>(() => AudioplayersAudioService());
-  sl.registerLazySingleton<SpeechService>(() => FlutterTtsSpeechService());
+  sl.registerLazySingleton<AudioService>(
+    () => AudioplayersAudioService(),
+    dispose: (audio) => audio.dispose(),
+  );
+  sl.registerLazySingleton<VoiceProvider>(
+    () => VoiceRouter(
+      native: NativeVoiceProvider(),
+      cached: speech?.cache,
+      primary: speech?.primary,
+      secondary: speech?.secondary,
+    ),
+    dispose: (p) => p.dispose(),
+  );
+  sl.registerLazySingleton<ReaderPreferencesCubit>(
+    () => ReaderPreferencesCubit(sl()),
+    dispose: (c) => c.close(),
+  );
+  sl.registerLazySingleton<SpeechService>(
+    () => GameSpeechService(
+      sl(),
+      () => sl<ReaderPreferencesCubit>().state.english,
+    ),
+  );
 }
 
 void _registerVocabulary(PlatformDatabaseHandle handle) {
@@ -258,6 +312,7 @@ void _registerStoryReader(
   );
   sl.registerLazySingleton<StoryRepository>(
     () => StoryRepositoryImpl(
+      editions: sl<ReviewedCatalog>().read,
       local: sl(),
       resolverProvider: loadStoryLemmaResolver,
       audioDirectoryProvider: getApplicationSupportDirectory,
@@ -338,6 +393,48 @@ void _registerBooks(
       resolverProvider: loadStoryLemmaResolver,
       audioDirectoryProvider: getApplicationSupportDirectory,
     ),
+  );
+  sl.registerLazySingleton<ReviewedCatalog>(ReviewedCatalog.new);
+  sl.registerLazySingleton<ProgressStore>(() => SqliteProgressStore(sl()));
+  sl.registerLazySingleton<EditionStore>(
+    () => EditionStore(sl(), getApplicationSupportDirectory),
+    dispose: (s) => s.dispose(),
+  );
+  sl.registerLazySingleton<LibraryRepository>(
+    () => LibraryRepository(sl(), sl(), sl(), sl(), sl(), sl()),
+    dispose: (r) => r.dispose(),
+  );
+  sl.registerLazySingleton<ListeningCatalog>(() => ListeningCatalog(sl()));
+  sl.registerLazySingleton<DownloadCubit>(
+    () => DownloadCubit(sl()),
+    dispose: (c) => c.close(),
+  );
+  sl.registerLazySingleton<LibraryCubit>(
+    () => LibraryCubit(sl(), sl()),
+    dispose: (c) => c.close(),
+  );
+  sl.registerLazySingleton<LibraryMediaSession>(
+    () => LibraryMediaSession(
+      sl(),
+      labels: () => lookupAppLocalizations(sl<SettingsCubit>().state.locale),
+      junior: () => switch (sl<ReaderPreferencesCubit>().state.experience) {
+        ReadingExperience.junior => true,
+        ReadingExperience.world => !sl<SettingsCubit>().state.worldMode.isAdult,
+        _ => false,
+      },
+    ),
+    dispose: (s) => s.dispose(),
+  );
+  sl.registerLazySingleton<PlaybackCubit>(
+    () => PlaybackCubit(
+      transport: RecordingTransport(),
+      voice: sl(),
+      progress: sl(),
+      preferences: () => sl<ReaderPreferencesCubit>().state,
+      enabled: () => sl<SettingsCubit>().state.ttsEnabled,
+      activate: sl<LibraryMediaSession>().activate,
+    ),
+    dispose: (p) => p.close(),
   );
   sl.registerFactory<BookReaderCubit>(
     () => BookReaderCubit(repository: sl(), knowledge: sl(), speech: sl()),

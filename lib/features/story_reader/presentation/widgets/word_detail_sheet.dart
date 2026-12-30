@@ -4,9 +4,11 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/app_colors.dart';
-import 'package:lexicon_realms/core/services/speech_service.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
 import 'package:lexicon_realms/features/vocabulary/data/services/audio_cache_service.dart';
 import 'package:lexicon_realms/features/vocabulary/domain/entities/vocabulary_models.dart';
+import 'package:lexicon_realms/features/vocabulary/domain/repositories/vocabulary_repository.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,6 +40,9 @@ final class WordDetailSheet extends StatelessWidget {
     required StoryToken token,
     required String sectionText,
   }) {
+    if (sl.isRegistered<PlaybackCubit>()) {
+      unawaited(sl<PlaybackCubit>().pause());
+    }
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -197,7 +202,7 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
           // Stream directly via a plain <audio> element (no CORS needed).
           if (await playUrlAudioDirect(url)) return;
           if (!mounted) return;
-          await sl<SpeechService>().speak(word);
+          await widget.actions.pronounce(word);
           return;
         }
         final p = _audioPlayer ??= AudioPlayer();
@@ -212,7 +217,7 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
         }
       } catch (_) {}
     }
-    await sl<SpeechService>().speak(word);
+    await widget.actions.pronounce(word);
   }
 
   ReaderWordStatus get _currentStatus {
@@ -372,6 +377,29 @@ class _WordDetailBodyState extends State<_WordDetailBody> {
           ],
         ),
         const SizedBox(height: 10),
+        if (entry != null && sl.isRegistered<PlayerProgressRepository>())
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.bookmark_add_outlined),
+              label: Text(l10n.librarySaveWord),
+              style: TextButton.styleFrom(foregroundColor: AppColors.accent),
+              onPressed: () async {
+                try {
+                  await sl<PlayerProgressRepository>().setSaved(
+                    entry.dictionaryId,
+                    true,
+                  );
+                  if (context.mounted) {
+                    context.notice(l10n.librarySavedWord);
+                    Navigator.pop(context);
+                  }
+                } catch (_) {
+                  if (context.mounted) context.notice(l10n.libraryStorageError);
+                }
+              },
+            ),
+          ),
         // Status chip
         Wrap(
           spacing: 8,

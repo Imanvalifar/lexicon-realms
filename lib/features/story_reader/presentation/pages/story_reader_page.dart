@@ -1,254 +1,323 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
-import 'package:lexicon_realms/app/theme/app_colors.dart';
+import 'package:lexicon_realms/features/library/data/edition_store.dart';
+import 'package:lexicon_realms/features/library/domain/library_item.dart';
+import 'package:lexicon_realms/features/library/domain/reader_preferences.dart';
+import 'package:lexicon_realms/features/library/domain/reading_position.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_state.dart';
+import 'package:lexicon_realms/features/library/presentation/library_actions.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/mini_player.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reader_tools.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/reading_theme.dart';
+import 'package:lexicon_realms/features/library/presentation/widgets/transfer_panel.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/repositories/story_repository.dart';
 import '../cubit/story_reader_cubit.dart';
 import '../cubit/story_reader_state.dart';
-import '../theme/story_reader_theme.dart';
 import '../widgets/story_attribution_footer.dart';
 import '../widgets/story_legend_bar.dart';
 import '../widgets/story_narration_bar.dart';
 import '../widgets/story_paragraph_view.dart';
 
 final class StoryReaderPage extends StatefulWidget {
-  const StoryReaderPage({super.key, required this.storyUid});
-
+  const StoryReaderPage({
+    super.key,
+    required this.storyUid,
+    this.item,
+    this.initial,
+  });
   final String storyUid;
-
+  final LibraryItem? item;
+  final ReadingPosition? initial;
   @override
   State<StoryReaderPage> createState() => _StoryReaderPageState();
 }
 
-class _StoryReaderPageState extends State<StoryReaderPage> {
-  late final StoryReaderCubit _cubit;
-  double _fontSize = 22.0;
-  bool _underline = true;
-  bool _downloadingAudio = false;
-  double _audioProgress = 0;
-
+class _StoryReaderPageState extends State<StoryReaderPage> with ReadingCursor {
+  late final _cubit = sl<StoryReaderCubit>();
+  final _sections = <GlobalKey>[];
+  StreamSubscription<LibraryState>? _downloads;
+  StreamSubscription<PlaybackState>? _playback;
+  List<String>? _persian;
+  bool _follow = true;
+  bool _ready = false;
+  bool _fetching = false;
+  int? _lastPart;
+  late LibraryItem? _item = widget.item;
+  @override
+  LibraryItem? get currentItem => _item;
   @override
   void initState() {
     super.initState();
-    _cubit = sl<StoryReaderCubit>()..loadStory(widget.storyUid);
+    unawaited(_cubit.loadStory(widget.storyUid));
+    if (widget.item == null) return;
+    if (_item!.hasPersian) unawaited(_translation());
+    _downloads = sl<LibraryCubit>().stream.listen((s) {
+      final fresh = s.find(widget.storyUid);
+      if (!mounted || fresh == null) return;
+      _item = fresh;
+      if (fresh.hasPersian && _persian == null) unawaited(_translation());
+    });
+    _playback = sl<PlaybackCubit>().stream.listen((s) {
+      if (!mounted || !_ready || s.uid != widget.storyUid || !s.playing) return;
+      final part = s.part!.number;
+      if (part == _lastPart) return;
+      _lastPart = part;
+      if (_follow) _reveal(part);
+    });
+  }
+
+  Future<void> _translation() async {
+    if (_fetching) return;
+    _fetching = true;
+    try {
+      final text = await sl<EditionStore>().translation(_item!.edition!);
+      if (mounted) setState(() => _persian = text);
+    } catch (_) {
+      if (mounted) context.notice(context.l10n.libraryTranslationFailed);
+    } finally {
+      _fetching = false;
+    }
+  }
+
+  void _reveal(int index) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final anchor = _sections.elementAtOrNull(index)?.currentContext;
+      if (anchor != null) {
+        Scrollable.ensureVisible(
+          anchor,
+          alignment: .12,
+          duration: context.motion,
+        );
+      }
+    });
+  }
+
+  (double, double)? _bounds(int index) {
+    final box = _sections
+        .elementAtOrNull(index)
+        ?.currentContext
+        ?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    return (
+      RenderAbstractViewport.of(box).getOffsetToReveal(box, 0).offset,
+      box.size.height,
+    );
+  }
+
+  @override
+  ReadingPosition? currentPosition() {
+    if (!_ready || !scroll.hasClients) return null;
+    final offset = scroll.offset;
+    var index = 0;
+    var fraction = 0.0;
+    for (var i = 0; i < _sections.length; i++) {
+      final b = _bounds(i);
+      if (b == null || b.$1 > offset + 1) break;
+      index = i;
+      if (b.$2 > 0) fraction = ((offset - b.$1) / b.$2).clamp(0, 1);
+    }
+    return ReadingPosition(
+      uid: widget.storyUid,
+      activity: Activity.read,
+      part: index,
+      scroll: fraction,
+    );
+  }
+
+  @override
+  void restore(ReadingPosition mark) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !scroll.hasClients) return;
+      final b = _bounds(mark.part);
+      if (b != null) {
+        scroll.jumpTo(
+          (b.$1 + mark.scroll * b.$2).clamp(0, scroll.position.maxScrollExtent),
+        );
+      }
+      _ready = true;
+      trackCursor();
+    });
+  }
+
+  void _loaded(BuildContext context, StoryReaderState state) {
+    if (state.audioNotice != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.storyAudioFailedNotice)),
+      );
+      _cubit.clearAudioNotice();
+    }
+    if (state.loading || _sections.isNotEmpty || state.sections.isEmpty) return;
+    _sections.addAll(List.generate(state.sections.length, (_) => GlobalKey()));
+    if (widget.initial != null) {
+      restore(widget.initial!);
+    } else {
+      _ready = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) trackCursor();
+      });
+    }
+  }
+
+  void _listen({int? part}) {
+    final item = _item;
+    if (item == null) return;
+    final mode = _persian == null
+        ? ReadingMode.english
+        : context.reader.language;
+    final narration = switch (mode) {
+      ReadingMode.bilingual =>
+        context.reader.persianFirst
+            ? NarrationMode.persianFirst
+            : NarrationMode.bilingual,
+      ReadingMode.persian => NarrationMode.persian,
+      ReadingMode.english =>
+        item.canRecord ? NarrationMode.recording : NarrationMode.english,
+    };
+    _follow = true;
+    _lastPart = null;
+    listenItem(
+      context,
+      item,
+      part: part ?? currentPosition()?.part ?? 0,
+      mode: narration,
+      expand: false,
+      onlyThisPart: part != null,
+    );
   }
 
   @override
   void dispose() {
+    unawaited(_downloads?.cancel());
+    unawaited(_playback?.cancel());
     unawaited(_cubit.close());
     super.dispose();
   }
 
-  Future<void> _downloadAudio() async {
-    if (_downloadingAudio) return;
-    setState(() {
-      _downloadingAudio = true;
-      _audioProgress = 0;
-    });
-    final repo = sl<StoryRepository>();
-    final l10n = context.l10n;
-    try {
-      await repo.downloadAudio(
-        widget.storyUid,
-        onProgress: (p) => setState(() => _audioProgress = p),
-      );
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.storyDownloadAudioDone)));
-      await _cubit.loadStory(widget.storyUid);
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.storyDownloadAudioPartial)));
-      await _cubit.loadStory(widget.storyUid);
-    } finally {
-      if (mounted) setState(() => _downloadingAudio = false);
-    }
-  }
-
-  void _showReadingSettings() {
-    final l10n = context.l10n;
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.bgSurface,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.storyTextSize,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                  ),
-                ),
-                Slider(
-                  min: 17,
-                  max: 30,
-                  divisions: 13,
-                  value: _fontSize,
-                  onChanged: (v) {
-                    setModalState(() => _fontSize = v);
-                    setState(() {});
-                  },
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.storyLegendUnknown),
-                  value: _underline,
-                  onChanged: (v) {
-                    setModalState(() => _underline = v);
-                    setState(() {});
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final baseTheme = Theme.of(context);
-    final ext =
-        baseTheme.extension<StoryReaderTheme>() ??
-        const StoryReaderTheme.defaults();
-    final readerTheme = ext.copyWith(
-      baseFontSize: _fontSize,
-      showUnknownUnderline: _underline,
-    );
-    final l10n = context.l10n;
-
+    final l = context.l10n;
+    final item = _item;
+    final mode = _persian == null
+        ? ReadingMode.english
+        : context.reader.language;
     return BlocProvider.value(
       value: _cubit,
-      child: Theme(
-        data: baseTheme.copyWith(extensions: [readerTheme]),
-        child: Scaffold(
-          backgroundColor: AppColors.bgDeep,
-          appBar: AppBar(
-            backgroundColor: AppColors.bgDeep,
-            elevation: 0,
-            title: BlocBuilder<StoryReaderCubit, StoryReaderState>(
-              bloc: _cubit,
-              buildWhen: (p, n) => p.summary != n.summary,
-              builder: (context, s) => Text(
-                s.summary?.title ?? l10n.storiesTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            actions: [
-              IconButton(
-                tooltip: l10n.storyTextSize,
-                onPressed: _showReadingSettings,
-                icon: const Icon(
-                  Icons.format_size_rounded,
-                  color: AppColors.accent,
-                ),
-              ),
-            ],
-          ),
-          body: BlocListener<StoryReaderCubit, StoryReaderState>(
-            bloc: _cubit,
-            listenWhen: (p, n) =>
-                p.audioNotice != n.audioNotice && n.audioNotice != null,
-            listener: (context, state) {
-              final msg = state.audioNotice == 'no_audio_source'
-                  ? l10n.storyNoAudioNotice
-                  : l10n.storyAudioFailedNotice;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(msg),
-                  duration: const Duration(seconds: 4),
-                  behavior: SnackBarBehavior.floating,
-                  action: SnackBarAction(
-                    label: l10n.storyUseTts,
-                    onPressed: () =>
-                        _cubit.speakSectionTts(state.playbackSectionIndex),
+      child: Scaffold(
+        backgroundColor: context.paper,
+        appBar: readerBar(onListen: _listen),
+        bottomNavigationBar: const LibraryMiniPlayer(),
+        body: SafeArea(
+          top: false,
+          child: BlocConsumer<StoryReaderCubit, StoryReaderState>(
+            listener: _loaded,
+            buildWhen: (a, b) =>
+                a.loading != b.loading ||
+                a.sections != b.sections ||
+                a.error != b.error,
+            builder: (context, state) {
+              if (state.loading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state.error != null || state.sections.isEmpty) {
+                return Center(child: Text(l.libraryUnavailableItem));
+              }
+              final title = item?.title ?? state.summary!.title;
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 790),
+                  child: NotificationListener<ScrollStartNotification>(
+                    onNotification: (event) {
+                      if (event.dragDetails != null &&
+                          _lastPart != null &&
+                          _follow) {
+                        setState(() => _follow = false);
+                      }
+                      return false;
+                    },
+                    child: ListView(
+                      controller: scroll,
+                      padding: const EdgeInsets.fromLTRB(22, 12, 22, 34),
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              title,
+                              style: context.heading(27),
+                              textDirection: TextDirection.ltr,
+                            ),
+                            if (item == null || item.author.isNotEmpty)
+                              Text(
+                                item?.author ?? state.summary!.author,
+                                style: context.bodyCopy(16),
+                                textDirection: TextDirection.ltr,
+                              ),
+                            if (item != null) ...[
+                              const SizedBox(height: 12),
+                              if (item.edition?.persian != null) ...[
+                                const StoryNarrationBar(),
+                                if (_persian == null &&
+                                    context.reader.language !=
+                                        ReadingMode.english)
+                                  TransferPanel(item, translationOnly: true),
+                              ] else
+                                Text(
+                                  l.libraryNoTranslation,
+                                  style: context.bodyCopy(14),
+                                ),
+                              if (mode != ReadingMode.persian)
+                                Text(
+                                  l.libraryWordHint,
+                                  style: context.bodyCopy(14),
+                                ),
+                              if (context.reader.highlightWords &&
+                                  mode != ReadingMode.persian)
+                                const StoryLegendBar(),
+                              if (!_follow)
+                                ReadingButton(
+                                  l.libraryFollow,
+                                  Icons.my_location_rounded,
+                                  onPressed: () {
+                                    setState(() => _follow = true);
+                                    if (_lastPart != null) _reveal(_lastPart!);
+                                  },
+                                ),
+                            ],
+                            for (final (i, ts) in state.sections.indexed)
+                              StoryParagraphView(
+                                key: _sections[i],
+                                tokenized: ts,
+                                item: item,
+                                mode: mode,
+                                persian: _persian?.elementAtOrNull(i),
+                                onPlay: () => item == null
+                                    ? _cubit.playSection(i)
+                                    : _listen(part: i),
+                              ),
+                            if (item != null) StoryAttributionFooter(item),
+                            if (item != null)
+                              ReadingButton(
+                                l.libraryFinish,
+                                Icons.check_rounded,
+                                primary: true,
+                                onPressed: finish,
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );
-              _cubit.clearAudioNotice();
             },
-            child: Column(
-              children: [
-                StoryLegendBar(theme: readerTheme),
-                Expanded(
-                  child: BlocBuilder<StoryReaderCubit, StoryReaderState>(
-                    bloc: _cubit,
-                    buildWhen: (p, n) =>
-                        p.loading != n.loading ||
-                        p.error != n.error ||
-                        p.sections != n.sections ||
-                        p.summary != n.summary,
-                    builder: (context, state) {
-                      if (state.loading && state.sections.isEmpty) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      if (state.error != null && state.sections.isEmpty) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  state.error!,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                ElevatedButton(
-                                  onPressed: () =>
-                                      _cubit.loadStory(widget.storyUid),
-                                  child: Text(l10n.storyRetry),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }
-                      final summary = state.summary;
-                      return ListView.builder(
-                        key: const PageStorageKey<String>('storyReaderScroll'),
-                        padding: const EdgeInsets.only(top: 6, bottom: 24),
-                        itemCount: state.sections.length + 1,
-                        itemBuilder: (context, index) {
-                          if (index < state.sections.length) {
-                            final ts = state.sections[index];
-                            return StoryParagraphView(
-                              key: ValueKey(ts.section.id),
-                              tokenized: ts,
-                            );
-                          }
-                          if (summary == null) return const SizedBox.shrink();
-                          return StoryAttributionFooter(summary: summary);
-                        },
-                      );
-                    },
-                  ),
-                ),
-                StoryNarrationBar(
-                  cubit: _cubit,
-                  downloadingAudio: _downloadingAudio,
-                  audioProgress: _audioProgress,
-                  onDownloadAudio: _downloadAudio,
-                ),
-              ],
-            ),
           ),
         ),
       ),

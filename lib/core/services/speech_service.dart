@@ -1,8 +1,7 @@
-import 'package:flutter_tts/flutter_tts.dart';
+import 'dart:async';
 
-import '../utils/app_logger.dart';
+import 'tts/voice_provider.dart';
 
-/// Text-to-speech abstraction for reinforcing word & sentence pronunciation.
 abstract interface class SpeechService {
   Future<void> init();
   void setEnabled({required bool enabled});
@@ -10,58 +9,50 @@ abstract interface class SpeechService {
   Future<void> stop();
 }
 
-final class FlutterTtsSpeechService implements SpeechService {
-  FlutterTtsSpeechService({FlutterTts? tts}) : _tts = tts ?? FlutterTts();
-
-  final FlutterTts _tts;
-  bool _initialized = false;
+/// Game pronunciation and narration share a single device engine. Starting a
+/// short pronunciation interrupts any prior utterance without mixing voices.
+class GameSpeechService implements SpeechService {
+  GameSpeechService(this.provider, this.english);
+  final VoiceProvider provider;
+  final VoiceStyle Function() english;
   bool _enabled = true;
-  Future<void>? _initFuture;
-
+  Object? _utterance;
   @override
   void setEnabled({required bool enabled}) {
     _enabled = enabled;
-    if (!enabled) stop();
+    if (!enabled) unawaited(provider.stop());
   }
 
-  bool get isEnabled => _enabled;
-
   @override
-  Future<void> init() => _initFuture ??= _doInit();
-
-  Future<void> _doInit() async {
-    if (_initialized) return;
-    try {
-      await _tts.setLanguage('en-US');
-      await _tts.setSpeechRate(0.44);
-      await _tts.setPitch(1.05);
-      await _tts.setVolume(1.0);
-      _initialized = true;
-    } catch (e, st) {
-      AppLogger.error('Failed to initialize TTS', error: e, stackTrace: st);
-    }
+  Future<void> init() async {
+    if (_enabled) await provider.voices();
   }
 
   @override
   Future<void> speak(String text, {double? rate}) async {
     if (!_enabled) return;
+    final ticket = _utterance = Object();
     try {
-      if (!_initialized) await init();
-      await _tts.setSpeechRate(
-        rate ?? (text.split(' ').length > 3 ? 0.40 : 0.46),
+      final style = english();
+      await provider.speak(
+        text: text,
+        language: VoiceLanguage.english,
+        style: rate == null
+            ? style
+            : style.tune(rate: (rate / .45).clamp(.5, 2.0)),
       );
-      await _tts.speak(text);
-    } catch (e, st) {
-      AppLogger.error('TTS speak failed for "$text"', error: e, stackTrace: st);
+    } on VoiceFailure {
+      // Pronunciation is optional in the game. Reader controls expose errors.
+    } finally {
+      if (_utterance == ticket) _utterance = null;
     }
   }
 
   @override
   Future<void> stop() async {
-    try {
-      await _tts.stop();
-    } catch (_) {
-      // Ignore platform stop errors
-    }
+    // A game route closing or pausing must not stop another caller's book.
+    if (_utterance == null) return;
+    _utterance = null;
+    await provider.stop();
   }
 }

@@ -3,9 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show rootBundle, Uint8List;
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../../library/data/download_request.dart';
+import '../../../library/domain/download_control.dart';
+import '../../../library/domain/reviewed_edition.dart';
 import '../../domain/entities/story_models.dart';
 import '../../domain/repositories/story_repository.dart';
 import '../../domain/services/story_lemma_resolver.dart';
@@ -15,7 +19,7 @@ import '../services/story_markdown_parser.dart';
 
 /// Online-fetch + user-downloaded local persistence implementation.
 ///
-/// - Nothing is bundled or hardcoded in APK assets.
+/// - An included, reviewed edition uses the same validation and SQLite import as a download.
 /// - Catalog metadata comes from official GitHub repositories (LIDA / SBC) and
 ///   is cached in `app_meta` only after being fetched for the user.
 /// - Story text, token->lemma mappings and downloaded narration MP3s are stored
@@ -26,6 +30,7 @@ final class StoryRepositoryImpl implements StoryRepository {
     required Future<StoryLemmaResolver> Function() resolverProvider,
     required Future<Directory> Function() audioDirectoryProvider,
     http.Client? httpClient,
+    this.editions,
     StoryTokenizer tokenizer = const StoryTokenizer(),
     StoryMarkdownParser markdownParser = const StoryMarkdownParser(),
   }) : _local = local,
@@ -37,6 +42,8 @@ final class StoryRepositoryImpl implements StoryRepository {
 
   static const catalogCacheKey = 'online_story_catalog_cache_v1';
 
+  /// Production installs supply the license-reviewed, revision-pinned index.
+  final Future<Map<String, ReviewedEdition>> Function()? editions;
   final LocalStoryDataSource _local;
   final Future<StoryLemmaResolver> Function() _resolverProvider;
   final Future<Directory> Function() _audioDirProvider;
@@ -92,31 +99,7 @@ final class StoryRepositoryImpl implements StoryRepository {
   @override
   Future<List<StorySummary>> getOfflineStories() async {
     await _local.purgeLegacyBundledStories();
-    final saved = await _local.listSavedStories();
-    final out = <StorySummary>[];
-    for (final s in saved) {
-      final local = await _local.getStory(s.uid);
-      out.add(
-        StorySummary(
-          uid: s.uid,
-          provider: s.provider,
-          sourceId: s.sourceId,
-          title: s.title,
-          level: s.level,
-          author: s.author,
-          illustrator: s.illustrator,
-          narrator: s.narrator,
-          license: s.license,
-          sourceUrl: s.sourceUrl,
-          markdownUrl: s.markdownUrl,
-          bundled: false,
-          sectionCount: local?.content.sections.length ?? s.sectionCount,
-          sectionAudioBundled: false,
-          audioDownloaded: s.audioDownloaded,
-        ),
-      );
-    }
-    return out;
+    return _local.listSavedStories();
   }
 
   Future<List<StorySummary>> _loadCachedCatalogJson() async {
@@ -165,6 +148,10 @@ final class StoryRepositoryImpl implements StoryRepository {
   @override
   Future<List<StorySummary>> getCatalog({bool refresh = false}) async {
     await _local.purgeLegacyBundledStories();
+    final reviewed = await editions?.call();
+    if (reviewed != null) {
+      return [for (final entry in reviewed.values) entry.summary];
+    }
     if (!refresh) {
       if (_cachedCatalog != null) {
         return _mergeCatalogWithLocal(_cachedCatalog!);
@@ -362,15 +349,35 @@ final class StoryRepositoryImpl implements StoryRepository {
   Future<({StoryContent content, List<TokenizedSection> tokenized})?>
   getLocalStory(String uid) async {
     await _local.purgeLegacyBundledStories();
-    return _local.getStory(uid);
+    final local = await _local.getStory(uid);
+    if (local != null && editions != null) {
+      final entry = (await editions!())[uid];
+      if (entry == null || !entry.matchesText(local.tokenized)) {
+        throw const FormatException('Unreviewed local edition');
+      }
+    }
+    return local;
   }
 
   @override
   Future<StorySummary> downloadStory(
     String uid, {
     void Function(double progress)? onProgress,
+    DownloadControl? control,
   }) async {
     await _local.purgeLegacyBundledStories();
+    control?.check();
+    final existing = await getLocalStory(uid);
+    if (existing != null) {
+      onProgress?.call(1);
+      return existing.content.summary;
+    }
+    final reviewed = await editions?.call();
+    if (reviewed != null) {
+      final entry = reviewed[uid];
+      if (entry == null) throw StateError('Unsupported story');
+      _cachedCatalog = [entry.summary];
+    }
     if (_cachedCatalog == null) {
       await _loadCachedCatalogJson();
     }
@@ -389,23 +396,29 @@ final class StoryRepositoryImpl implements StoryRepository {
     }
 
     onProgress?.call(0.1);
-    final response = await _http
-        .get(
-          Uri.parse(entry.markdownUrl),
-          headers: const {'Accept': 'text/plain, text/markdown, */*'},
-        )
-        .timeout(const Duration(seconds: 30));
-    if (response.statusCode != 200 ||
-        !response.body.trimLeft().startsWith('#')) {
-      throw HttpException(
-        'Markdown download failed (HTTP ${response.statusCode})',
-      );
+    final edition = reviewed?[uid];
+    final file = edition?.english;
+    final bytes = edition != null && edition.included
+        ? Uint8List.sublistView(
+            await rootBundle.load('${edition.assetDirectory}/en.md'),
+          )
+        : await fetchBytes(
+            _http,
+            Uri.parse(entry.markdownUrl),
+            limit: 1024 * 1024,
+            expected: file?.bytes,
+            control: control,
+          );
+    control?.check();
+    final markdown = file?.decode(bytes) ?? utf8.decode(bytes);
+    if (!markdown.trimLeft().startsWith('#')) {
+      throw const FormatException('Invalid story');
     }
     onProgress?.call(0.6);
 
     final filename = entry.markdownUrl.split('/').last;
     final parsed = _parser.parse(
-      markdown: response.body,
+      markdown: markdown,
       provider: entry.provider,
       sourceId: entry.sourceId,
       filename: filename,
@@ -436,7 +449,7 @@ final class StoryRepositoryImpl implements StoryRepository {
           ? parsed.summary.illustrator
           : entry.illustrator,
       narrator: entry.narrator ?? parsed.summary.narrator,
-      license: parsed.summary.license,
+      license: reviewed?[uid]?.summary.license ?? parsed.summary.license,
       sourceUrl: entry.sourceUrl,
       markdownUrl: entry.markdownUrl,
       bundled: false,
@@ -444,9 +457,22 @@ final class StoryRepositoryImpl implements StoryRepository {
       sectionAudioBundled: false,
       audioDownloaded: false,
     );
+    if (!parsed.summary.license.canBundleInApk ||
+        !summary.license.canBundleInApk ||
+        sections.isEmpty ||
+        (file != null &&
+            (summary.sectionCount != entry.sectionCount ||
+                summary.title != entry.title))) {
+      throw const FormatException('Unapproved story edition');
+    }
+    control?.check();
     final resolver = await _resolverProvider();
     onProgress?.call(0.85);
     final tokenized = _tokenizeSections(sections, resolver);
+    if (reviewed != null && !reviewed[uid]!.matchesText(tokenized)) {
+      throw const FormatException('Section text differs from edition');
+    }
+    control?.check();
     await _local.saveStory(summary: summary, tokenized: tokenized);
     onProgress?.call(1.0);
     return summary;

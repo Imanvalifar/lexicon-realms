@@ -5,7 +5,11 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../utils/app_logger.dart';
+import 'ambient_music.dart';
+import 'narration_audio.dart';
 import 'sfx_data.dart';
+
+export 'ambient_music.dart' show MusicBlock;
 
 /// Every synthesized sound effect bundled in assets/audio/sfx/.
 enum SoundEffect {
@@ -31,6 +35,7 @@ abstract interface class AudioService {
   void playSfx(SoundEffect effect, {double volume});
   Future<void> startMusic();
   Future<void> stopMusic();
+  Future<void> blockMusic(MusicBlock reason, {required bool blocked});
   void setSfxEnabled({required bool enabled});
   void setMusicEnabled({required bool enabled});
   bool get isSfxEnabled;
@@ -53,11 +58,12 @@ final class AudioplayersAudioService implements AudioService {
   final List<AudioPlayer> _sfxPool = [];
   int _roundRobin = 0;
 
-  AudioPlayer? _musicPlayer;
+  AmbientMusic? _music;
+  final _blocks = <MusicBlock>{};
   bool _sfxEnabled = true;
   bool _musicEnabled = true;
   bool _initialized = false;
-  bool _musicPlaying = false;
+  bool _requested = false;
 
   @override
   bool get isSfxEnabled => _sfxEnabled;
@@ -73,18 +79,29 @@ final class AudioplayersAudioService implements AudioService {
       for (var i = 0; i < poolSize; i++) {
         final player = AudioPlayer();
         _sfxPool.add(player);
+        if (NarrationAudio.context != null) {
+          await player.setAudioContext(
+            AudioContext(android: NarrationAudio.effect),
+          );
+        }
       }
       // On web the looping WAV is never loaded over HTTP (download managers
       // hijack .wav asset URLs), so skip creating the music player there.
       if (!kIsWeb) {
-        _musicPlayer = AudioPlayer();
+        final music = _music = AmbientMusic(AudioPlayer());
+        for (final reason in _blocks.toList()) {
+          await music.block(reason, blocked: true);
+        }
+        await music.request(_musicEnabled && _requested);
       }
-      await _musicPlayer!.setReleaseMode(ReleaseMode.loop);
-      await _musicPlayer!.setVolume(0.22);
       _initialized = true;
       AppLogger.info('Audio service initialized with $_poolSize SFX channels.');
     } catch (e, st) {
-      AppLogger.error('Failed to initialize audio service', error: e, stackTrace: st);
+      AppLogger.error(
+        'Failed to initialize audio service',
+        error: e,
+        stackTrace: st,
+      );
     }
   }
 
@@ -106,7 +123,9 @@ final class AudioplayersAudioService implements AudioService {
         // made that download managers could intercept.
         final bytes = _webSfxCache.putIfAbsent(
           effect.fileName,
-          () => Uint8List.fromList(getBundledSfxBytes(effect.fileName) ?? const []),
+          () => Uint8List.fromList(
+            getBundledSfxBytes(effect.fileName) ?? const [],
+          ),
         );
         if (bytes.isEmpty) return;
         await player.play(BytesSource(bytes), volume: vol);
@@ -116,34 +135,34 @@ final class AudioplayersAudioService implements AudioService {
       await player.setVolume(vol);
       await player.play(AssetSource('sfx/${effect.fileName}'), volume: vol);
     } catch (e, st) {
-      AppLogger.error('Error playing SFX ${effect.name}', error: e, stackTrace: st);
+      AppLogger.error(
+        'Error playing SFX ${effect.name}',
+        error: e,
+        stackTrace: st,
+      );
     }
   }
 
   @override
   Future<void> startMusic() async {
-    if (_musicPlaying || _musicPlayer == null) return;
-    try {
-      await _musicPlayer!.setSource(AssetSource('music/ambient_loop.wav'));
-      await _musicPlayer!.setReleaseMode(ReleaseMode.loop);
-      await _musicPlayer!.setVolume(0.22);
-      if (_musicEnabled) {
-        await _musicPlayer!.resume();
-        _musicPlaying = true;
-      }
-    } catch (e, st) {
-      AppLogger.error('Failed to start ambient music', error: e, stackTrace: st);
-    }
+    _requested = true;
+    await _music?.request(_musicEnabled);
   }
 
   @override
   Future<void> stopMusic() async {
-    _musicPlaying = false;
-    try {
-      await _musicPlayer?.stop();
-    } catch (e) {
-      AppLogger.error('Failed to stop music', error: e);
+    _requested = false;
+    await _music?.request(false);
+  }
+
+  @override
+  Future<void> blockMusic(MusicBlock reason, {required bool blocked}) async {
+    if (blocked) {
+      _blocks.add(reason);
+    } else {
+      _blocks.remove(reason);
     }
+    await _music?.block(reason, blocked: blocked);
   }
 
   @override
@@ -153,6 +172,7 @@ final class AudioplayersAudioService implements AudioService {
 
   @override
   void setMusicEnabled({required bool enabled}) {
+    if (_musicEnabled == enabled) return;
     _musicEnabled = enabled;
     if (!enabled) {
       unawaited(stopMusic());
@@ -163,9 +183,9 @@ final class AudioplayersAudioService implements AudioService {
 
   @override
   Future<void> dispose() async {
+    await _music?.dispose();
     for (final p in _sfxPool) {
       await p.dispose();
     }
-    await _musicPlayer?.dispose();
   }
 }

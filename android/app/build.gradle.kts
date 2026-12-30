@@ -60,6 +60,8 @@ android {
 }
 
 dependencies {
+    // Shared ONNX CPU runtime. Voice packs only contain data.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
     implementation("com.github.cafebazaar.Poolakey:poolakey:2.3.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
 }
