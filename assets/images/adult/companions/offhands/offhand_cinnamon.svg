@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Croissant Bag</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffebc8"/><stop offset="0.5" stop-color="#ffc16d"/><stop offset="1" stop-color="#987658"/></linearGradient></defs>
+<path d="M47 311 Q47 266 78 268 Q109 266 109 311" fill="none" stroke="#302039" stroke-width="10"/>
+<path d="M47 311 Q47 266 78 268 Q109 266 109 311" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<path d="M30 301 Q79 292 123 301 C143 368 17 379 30 301Z" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<path d="M35 338 Q9 298 50 298 Q60 271 98 288 Q121 284 128 312 Q141 320 119 342 Q104 307 75 318 Q47 311 35 338Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M49 298 Q43 306 53 318 M65 287 L69 315 M98 288 L92 315 M113 297 L109 321" fill="none" stroke="#b86637" stroke-width="3"/>
+<ellipse cx="79" cy="330" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="79" cy="330" rx="6.21" ry="6.21" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="77.38" cy="327.75" rx="2.34" ry="1.35" fill="#fffff3"/>
+</svg>

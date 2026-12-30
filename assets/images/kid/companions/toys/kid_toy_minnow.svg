@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Seahorse Plush</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bf9cd6"/><stop offset="0.5" stop-color="#9967d4"/><stop offset="1" stop-color="#6b4890"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdfd2"/><stop offset="0.5" stop-color="#ff9c8d"/><stop offset="1" stop-color="#986269"/></linearGradient></defs>
+<g transform="translate(6 34) scale(0.97 0.97)">
+<path d="M289 243 C316 276 264 287 283 319 Q310 337 315 315 Q298 323 297 308 C303 290 331 293 327 253Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M311 266 Q346 255 337 287 Q325 308 309 286Z M296 228 L289 206 L311 216 L332 205 L330 235Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.4"/>
+<path d="M325 246 C325 208 265 211 266 247 C234 243 241 274 267 266 Q333 291 325 246Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="285" cy="241" rx="7" ry="7" fill="#302039"/>
+<ellipse cx="283" cy="239" rx="2.7" ry="2.7" fill="#fffff3"/>
+<ellipse cx="299" cy="254" rx="7" ry="4.3" fill="#fa796d"/>
+<path d="M285 272 L296 277 M280 283 L292 287 M278 295 L289 296" fill="none" stroke="#fff6df" stroke-width="3"/>
+</g>
+</svg>

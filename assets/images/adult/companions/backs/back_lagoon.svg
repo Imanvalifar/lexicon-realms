@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Seafoam Stole</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#79cfd7"/><stop offset="0.5" stop-color="#3db9ca"/><stop offset="1" stop-color="#36687d"/></linearGradient></defs>
+<path d="M175 191 Q64 172 59 279 Q63 332 18 348 Q47 359 86 325 Q51 368 28 371 Q108 388 131 304Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M43 347 Q90 319 78 270 Q85 222 116 215 M58 370 Q93 364 104 322" fill="none" stroke="#befffb" stroke-width="4"/>
+<ellipse cx="60" cy="327" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="58.26" cy="325.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="74" cy="310" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="72.26" cy="308.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="77" cy="291" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="75.26" cy="289.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M175 191 Q64 172 59 279 Q63 332 18 348 Q47 359 86 325 Q51 368 28 371 Q108 388 131 304Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M43 347 Q90 319 78 270 Q85 222 116 215 M58 370 Q93 364 104 322" fill="none" stroke="#befffb" stroke-width="4"/>
+<ellipse cx="60" cy="327" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="58.26" cy="325.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="74" cy="310" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="72.26" cy="308.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="77" cy="291" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="75.26" cy="289.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+</g>
+</svg>

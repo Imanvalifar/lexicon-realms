@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pearl Hair Chain</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fce4e5"/><stop offset="0.5" stop-color="#f6abc7"/><stop offset="1" stop-color="#936a88"/></linearGradient></defs>
+<path d="M96 66 Q144 104 180 65" fill="none" stroke="#302039" stroke-width="6"/>
+<ellipse cx="103" cy="71" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="101.26" cy="69.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="116" cy="78" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="114.26" cy="76.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="130" cy="82" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="128.26" cy="80.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="145" cy="82" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="143.26" cy="80.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="159" cy="79" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="157.26" cy="77.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="172" cy="73" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="170.26" cy="71.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M96 66 Q144 104 180 65" fill="none" stroke="#302039" stroke-width="6"/>
+<ellipse cx="103" cy="71" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="101.26" cy="69.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="116" cy="78" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="114.26" cy="76.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="130" cy="82" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="128.26" cy="80.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="145" cy="82" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="143.26" cy="80.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="159" cy="79" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="157.26" cy="77.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<ellipse cx="172" cy="73" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="170.26" cy="71.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+</g>
+<ellipse cx="180" cy="67" rx="10" ry="10" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="177.1" cy="63.8" rx="3" ry="3" fill="#fffff3"/>
+<ellipse cx="180" cy="86" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="178.26" cy="84.08" rx="1.8" ry="1.8" fill="#fffff3"/>
+<g transform="translate(231 54) rotate(25)">
+<g transform="scale(0.72 0.72)">
+<path d="M-13 32 Q-66 2 -46 -17 Q-46 -38 -22 -35 Q-1 -57 20 -35 Q43 -40 46 -17 Q68 0 13 32Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M-21 -32 L-6 22 M-43 -14 L-9 25" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="scale(-1 1)">
+<path d="M-21 -32 L-6 22 M-43 -14 L-9 25" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M0 -39 V16" fill="none" stroke="#fffff3" stroke-width="4"/>
+<ellipse cx="0" cy="29" rx="12" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="-3.48" cy="25.16" rx="3.6" ry="3.6" fill="#fffff3"/>
+</g>
+</g>
+<path d="M270.12 56.38 L271.06 68.97 L281.95 75.33 L270.28 80.11 L267.6 92.44 L259.44 82.81 L246.89 84.07 L253.52 73.34 L248.45 61.79 L260.7 64.78Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Skating Dress</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa091"/><stop offset="0.5" stop-color="#ff7565"/><stop offset="1" stop-color="#91484e"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7da9bb"/><stop offset="0.5" stop-color="#317da9"/><stop offset="1" stop-color="#315478"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffce"/><stop offset="0.5" stop-color="#fffe80"/><stop offset="1" stop-color="#989662"/></linearGradient></defs>
+<path d="M113 257 H247 L292 325 Q180 371 68 325Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M136 276 L107 335 M162 278 L155 345" fill="none" stroke="#204e7e" stroke-width="10"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M136 276 L107 335 M162 278 L155 345" fill="none" stroke="#204e7e" stroke-width="10"/>
+</g>
+<path d="M86 316 Q180 354 274 316" fill="none" stroke="#fff5d9" stroke-width="6"/>
+<path d="M84 323 Q180 361 276 323" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+<path d="M107 266 L113 211 L247 211 L253 266 Q176 289 107 266Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M79 238 L104 249 M74 247 L98 258" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<path d="M103 243 L160 265 L160 281 L93 274Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="144" cy="264" rx="4" ry="4" fill="#fff6df"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M79 238 L104 249 M74 247 L98 258" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<path d="M103 243 L160 265 L160 281 L93 274Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="144" cy="264" rx="4" ry="4" fill="#fff6df"/>
+</g>
+<path d="M180 242 L188.15 252.79 L200.92 257.2 L193.18 268.28 L192.93 281.8 L180 277.86 L167.07 281.8 L166.82 268.28 L159.08 257.2 L171.85 252.79Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</svg>

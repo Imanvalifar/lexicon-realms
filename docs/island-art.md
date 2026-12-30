@@ -119,7 +119,9 @@ The map paths stay on one side of the route and outside the 160-pixel join. On w
 
 ## Expedition wardrobe
 
-Each island and each original Home setting has a matching outfit for its world. The 62 outfits include 310 fitted pieces with 124 animated accents. For example, the Storm Surveyor carries a rod with rotating electrical arcs and the airship pilot wears a working propeller. Trying on or equipping a costume never unlocks its scenery. Players can apply a backdrop in the fitting room once they have reached the island or have access to the Home scene.
+Each island and each original Home setting has a matching outfit for its world. Twelve settings also offer a second look, bringing the wardrobe to 74 outfits, 370 fitted pieces and 148 animated accents. Trying on or equipping a costume never unlocks its scenery. Players can apply a backdrop in the fitting room once they have reached the island or have access to the Home scene.
+
+The [Garden drawings](../tool/wardrobe/couture.py) include layered skirts, knitwear and ballet slippers. The [Playdate drawings](../tool/wardrobe/playdate.py) pair animal costumes with soft toys, bows and bags. Every hero in the corresponding world can wear each piece. The catalog interleaves these looks with the original outfits. Steady handhelds follow the wrist through a shorter arc during reactions. Nima uses a version of the original head illustration with the goggles removed when wearing headgear.
 
 The illustrations in [tool/wardrobe](../tool/wardrobe/) are original vector drawings for this project. Each design has a setting, a palette, five independent pieces, English and Persian names, and motion anchors in the existing 360 × 460 rig. Shared drawing tools keep hand placement and soles consistent across the human silhouettes. Animal costumes layer over the original bodies, with the toys in front of the paws. Paint order keeps the eyes and faces clear. The rig switches to a new set only when all layers are ready.
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Little Conch</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bf9cd6"/><stop offset="0.5" stop-color="#9967d4"/><stop offset="1" stop-color="#6b4890"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdfd2"/><stop offset="0.5" stop-color="#ff9c8d"/><stop offset="1" stop-color="#986269"/></linearGradient></defs>
+<path d="M31 295 Q10 243 72 232 Q104 229 119 259 L135 319 Q89 341 31 295Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M107 263 C104 227 14 248 48 289 C77 319 115 264 76 262 Q48 265 68 285" fill="none" stroke="#fff6df" stroke-width="7"/>
+<path d="M110 293 L116.24 302.41 L127.12 305.44 L120.1 314.28 L120.58 325.56 L110 321.62 L99.42 325.56 L99.9 314.28 L92.88 305.44 L103.76 302.41Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</svg>

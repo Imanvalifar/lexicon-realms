@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Dance Ribbon</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa091"/><stop offset="0.5" stop-color="#ff7565"/><stop offset="1" stop-color="#91484e"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7da9bb"/><stop offset="0.5" stop-color="#317da9"/><stop offset="1" stop-color="#315478"/></linearGradient></defs>
+<g transform="translate(30 57) scale(0.89 0.89)">
+<g transform="translate(284 268) rotate(14)">
+<rect x="-7" y="-22" width="14" height="76" rx="6" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(0 -31) scale(1.25 1.25)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</g>
+<path d="M295 231 C305 164 376 218 321 257 Q295 279 338 321" fill="none" stroke="#5d3850" stroke-width="19"/>
+<path d="M295 231 C305 164 376 218 321 257 Q295 279 338 321" fill="none" stroke="#ff6271" stroke-width="13"/>
+<path d="M295 231 C305 164 376 218 321 257 Q295 279 338 321" fill="none" stroke="#ffd86e" stroke-width="5"/>
+</g>
+</svg>

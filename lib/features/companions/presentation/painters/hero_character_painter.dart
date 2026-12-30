@@ -303,6 +303,8 @@ class HeroCharacterPainter extends CustomPainter {
                         0.62 *
                         math.cos(rp * math.pi * 1.5))
             : 0.0;
+        // Keep cups, flowers and parasols visible beside the shoulder.
+        final reach = layer.steadyGrip ? .12 : (grounded ? .46 : 1.0);
         _paintPart(
           canvas,
           layer.weaponPath!,
@@ -311,9 +313,7 @@ class HeroCharacterPainter extends CustomPainter {
           ox,
           oy,
           pivot: const Offset(264, 276),
-          angle:
-              math.sin(t * 1.6 + 0.5) * 0.042 +
-              (grounded ? swing * .46 : swing),
+          angle: math.sin(t * 1.6 + 0.5) * 0.042 + swing * reach,
           dy: math.sin(t * 2.5) * 1.6,
         );
       }

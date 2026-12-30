@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Snuggle Wrap</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6b0e8"/><stop offset="0.5" stop-color="#ac8ce3"/><stop offset="1" stop-color="#6a5389"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3e6"/><stop offset="0.5" stop-color="#ffa9cb"/><stop offset="1" stop-color="#98698a"/></linearGradient></defs>
+<path d="M178 216 Q87 184 52 280 Q35 322 18 332 Q27 383 96 370 Q139 329 178 216Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M31 345 Q67 369 110 332 M45 331 Q70 347 83 327" fill="none" stroke="#f4d9ff" stroke-width="5"/>
+<g transform="translate(61 352) scale(0.77 0.77)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M178 216 Q87 184 52 280 Q35 322 18 332 Q27 383 96 370 Q139 329 178 216Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M31 345 Q67 369 110 332 M45 331 Q70 347 83 327" fill="none" stroke="#f4d9ff" stroke-width="5"/>
+<g transform="translate(61 352) scale(0.77 0.77)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</g>
+</svg>

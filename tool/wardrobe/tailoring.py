@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from ink import INK, LINE, MILK, GOLD, NAVY, l, p, g, c, box, pair, stone, beadrow
+from ink import GOLD, INK, LINE, MILK, NAVY, beadrow, box, c, g, l, p, pair, stone
 
 
 @dataclass(frozen=True)
@@ -14,6 +14,8 @@ class Look:
     back: str
     # Small articulated details in source coordinates. Painted above their host.
     motion: dict
+    # Cups and similar hand props should stay upright through cast reactions.
+    steady: bool = False
 
 
 def boots(kind):

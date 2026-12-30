@@ -6,23 +6,28 @@ import subprocess
 from pathlib import Path
 from xml.etree import ElementTree
 
+import couture
+import curtain
 import designs
 import glen
 import guilds
-import playroom
-import meadow
-import curtain
-import storybox
+import highlands
 import homestead
 import honors
-import treasures
-import highlands
+import meadow
+import playdate
+import playroom
 import riverside
+import storybox
+import treasures
 from ink import artwork
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURE = ROOT / "lib/features/companions"
-MODULES = [glen, meadow, guilds, playroom, honors, treasures, curtain, storybox, homestead, highlands, riverside]
+MODULES = [
+    glen, meadow, guilds, playroom, honors, treasures, curtain, storybox,
+    homestead, highlands, riverside, couture, playdate,
+]
 SLOTS = [
     ("tool", "weaponOrToy", "weapon", "toy"),
     ("coat", "outfit", "outfit", "outfit"),
@@ -72,6 +77,7 @@ def render():
     catalog = [HEADER, SET_HEADER]
     motion = [HEADER, ART_HEADER]
     wings, labels, methods = [], {}, []
+    steady = []
 
     def label(key, en, fa):
         resource = "look" + "".join(word.title() for word in key.split("_"))
@@ -79,7 +85,11 @@ def render():
         methods.append(f"{literal(key)} => l10n.{resource},")
         labels[resource] = [en, fa]
 
-    for kid, collection in enumerate([designs.ADULT, designs.KID]):
+    collections = [
+        designs.interleave(designs.ADULT, designs.GARDEN),
+        designs.interleave(designs.KID, designs.PLAYDATE),
+    ]
+    for kid, collection in enumerate(collections):
         world = "children" if kid else "adult"
         folder = ROOT / "assets/images" / ("kid" if kid else "adult") / "companions"
         for d in collection:
@@ -99,6 +109,8 @@ def render():
                 catalog.append(f"CompanionItemSlot.{slot}: {literal(en[i])},")
                 if d.wings and kind == "back":
                     wings.append(literal(stem))
+                if look.steady and kind == "tool":
+                    steady.append(literal(stem))
                 if kind in look.motion:
                     action, x, y, r = look.motion[kind]
                     motion.append(f"'{stem}': GearAccent(GearMove.{action}, {x}, {y}, {r}),")
@@ -113,6 +125,7 @@ def render():
         [
             "};",
             "const wardrobeWings = <String>{" + ",".join(wings) + ",};",
+            "const steadyHandhelds = <String>{" + ",".join(steady) + ",};",
             "String? wardrobeName(AppLocalizations l10n, String id) => switch(id){",
             *methods,
             "_ => null,};",

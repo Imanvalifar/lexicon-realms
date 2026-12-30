@@ -20,6 +20,8 @@ enum GearMove {
   constellation,
   current,
   propeller,
+  petals,
+  hearts,
 }
 
 class GearAccent {

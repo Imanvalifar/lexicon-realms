@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rainbow Streamers</title>
+<defs><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffce"/><stop offset="0.5" stop-color="#fffe80"/><stop offset="1" stop-color="#989662"/></linearGradient></defs>
+<path d="M159 209 Q36 179 60 265 Q99 319 37 341" fill="none" stroke="#5d3850" stroke-width="40"/>
+<path d="M159 194 Q36 164 60 250 Q99 304 37 326" fill="none" stroke="#ff6376" stroke-width="8"/>
+<path d="M159 200 Q36 170 60 256 Q99 310 37 332" fill="none" stroke="#ffd86e" stroke-width="8"/>
+<path d="M159 206 Q36 176 60 262 Q99 316 37 338" fill="none" stroke="#63b981" stroke-width="8"/>
+<path d="M159 212 Q36 182 60 268 Q99 322 37 344" fill="none" stroke="#75d9ff" stroke-width="8"/>
+<path d="M159 218 Q36 188 60 274 Q99 328 37 350" fill="none" stroke="#bd93ef" stroke-width="8"/>
+<path d="M48 195 L54.14 204.55 L65.12 207.44 L57.93 216.23 L58.58 227.56 L48 223.44 L37.42 227.56 L38.07 216.23 L30.88 207.44 L41.86 204.55Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M159 209 Q36 179 60 265 Q99 319 37 341" fill="none" stroke="#5d3850" stroke-width="40"/>
+<path d="M159 194 Q36 164 60 250 Q99 304 37 326" fill="none" stroke="#ff6376" stroke-width="8"/>
+<path d="M159 200 Q36 170 60 256 Q99 310 37 332" fill="none" stroke="#ffd86e" stroke-width="8"/>
+<path d="M159 206 Q36 176 60 262 Q99 316 37 338" fill="none" stroke="#63b981" stroke-width="8"/>
+<path d="M159 212 Q36 182 60 268 Q99 322 37 344" fill="none" stroke="#75d9ff" stroke-width="8"/>
+<path d="M159 218 Q36 188 60 274 Q99 328 37 350" fill="none" stroke="#bd93ef" stroke-width="8"/>
+<path d="M48 195 L54.14 204.55 L65.12 207.44 L57.93 216.23 L58.58 227.56 L48 223.44 L37.42 227.56 L38.07 216.23 L30.88 207.44 L41.86 204.55Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

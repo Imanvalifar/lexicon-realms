@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Bumble Buddy</title>
+<defs><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset="0.5" stop-color="#ffe271"/><stop offset="1" stop-color="#98875a"/></linearGradient></defs>
+<g transform="translate(291 296) rotate(-14) scale(1.11 1.11)">
+<ellipse cx="-21" cy="-22" rx="24" ry="25" fill="url(#silver)" stroke="#5d3850" stroke-width="3.6"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-21" cy="-22" rx="24" ry="25" fill="url(#silver)" stroke="#5d3850" stroke-width="3.6"/>
+</g>
+<path d="M-41 0 H41 L0 53Z" fill="url(#shadow)" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="0" cy="10" rx="47" ry="37" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M-34 28 Q0 48 34 28 M-40 16 Q0 35 40 16" fill="none" stroke="#5d3850" stroke-width="6"/>
+<ellipse cx="0" cy="-4" rx="27" ry="27" fill="url(#bright)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="scale(1.2 1.2)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<path d="M-11 -28 L-18 -43" fill="none" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="-18" cy="-43" rx="5" ry="5" fill="#5d3850"/>
+<g transform="scale(-1 1)">
+<path d="M-11 -28 L-18 -43" fill="none" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="-18" cy="-43" rx="5" ry="5" fill="#5d3850"/>
+</g>
+</g>
+</svg>

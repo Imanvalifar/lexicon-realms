@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ribbon Sun Hat</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd072"/><stop offset="0.5" stop-color="#ffbb38"/><stop offset="1" stop-color="#916939"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7eb0a7"/><stop offset="0.5" stop-color="#338889"/><stop offset="1" stop-color="#325a66"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fcd0bc"/><stop offset="0.5" stop-color="#f66b46"/><stop offset="1" stop-color="#934843"/></linearGradient></defs>
+<path d="M85 75 C87 -3 252 -18 268 64Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M97 54 Q145 27 254 47 L257 69 L97 75Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M48 93 Q74 49 175 54 Q285 45 310 88 Q274 109 195 84 Q126 81 77 103Z" fill="url(#velvet)" stroke="#302039" stroke-width="4.5"/>
+<path d="M65 88 Q123 37 294 82 M128 36 Q157 23 191 28" fill="none" stroke="#fff7db" stroke-width="4"/>
+<g transform="translate(107 63) rotate(-25)">
+<g transform="scale(1.16 1.16)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+<g transform="translate(107 63) scale(0.94 0.94)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+<g transform="rotate(72)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(144)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(216)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<g transform="rotate(288)">
+<ellipse cx="0" cy="-9" rx="5.6" ry="8" fill="url(#bright)" stroke="#302039" stroke-width="2.1"/>
+</g>
+<ellipse cx="0" cy="0" rx="6.3" ry="6.3" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="0" rx="4.35" ry="4.35" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.13" cy="-1.57" rx="1.64" ry="0.94" fill="#fffff3"/>
+</g>
+</svg>

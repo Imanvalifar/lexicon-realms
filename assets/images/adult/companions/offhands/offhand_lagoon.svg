@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Scallop Clutch</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fce4e5"/><stop offset="0.5" stop-color="#f6abc7"/><stop offset="1" stop-color="#936a88"/></linearGradient></defs>
+<path d="M45 299 Q45 256 81 258 Q117 256 117 299" fill="none" stroke="#302039" stroke-width="10"/>
+<path d="M45 299 Q45 256 81 258 Q117 256 117 299" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<g transform="translate(79 306) scale(1.14 1.14)">
+<path d="M-13 32 Q-66 2 -46 -17 Q-46 -38 -22 -35 Q-1 -57 20 -35 Q43 -40 46 -17 Q68 0 13 32Z" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<path d="M-21 -32 L-6 22 M-43 -14 L-9 25" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="scale(-1 1)">
+<path d="M-21 -32 L-6 22 M-43 -14 L-9 25" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M0 -39 V16" fill="none" stroke="#fffff3" stroke-width="4"/>
+<ellipse cx="0" cy="29" rx="12" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="1.8"/>
+<ellipse cx="-3.48" cy="25.16" rx="3.6" ry="3.6" fill="#fffff3"/>
+</g>
+</svg>

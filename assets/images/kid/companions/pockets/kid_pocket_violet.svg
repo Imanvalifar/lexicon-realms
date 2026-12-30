@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ladybug Bag</title>
+<defs><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient></defs>
+<path d="M45 276 Q45 237 73 237 Q101 237 101 276" fill="none" stroke="#5d3850" stroke-width="11"/>
+<path d="M45 276 Q45 237 73 237 Q101 237 101 276" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<ellipse cx="73" cy="291" rx="48" ry="46" fill="#eb4154" stroke="#5d3850" stroke-width="4"/>
+<path d="M73 286 V334" fill="none" stroke="#302039" stroke-width="4"/>
+<ellipse cx="73" cy="264" rx="30" ry="25" fill="url(#shadow)" stroke="#5d3850" stroke-width="3.6"/>
+<ellipse cx="60" cy="259" rx="4" ry="4" fill="#fff6df"/>
+<ellipse cx="49" cy="284" rx="7" ry="7" fill="#302039"/>
+<ellipse cx="56" cy="313" rx="8" ry="8" fill="#302039"/>
+<g transform="translate(146 0) scale(-1 1)">
+<ellipse cx="60" cy="259" rx="4" ry="4" fill="#fff6df"/>
+<ellipse cx="49" cy="284" rx="7" ry="7" fill="#302039"/>
+<ellipse cx="56" cy="313" rx="8" ry="8" fill="#302039"/>
+</g>
+<path d="M67 270 Q73 276 79 270" fill="none" stroke="#fff6df" stroke-width="2.5"/>
+</svg>

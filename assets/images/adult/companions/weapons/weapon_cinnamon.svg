@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Hot Chocolate</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8857c"/><stop offset="0.5" stop-color="#a74445"/><stop offset="1" stop-color="#733440"/></linearGradient></defs>
+<ellipse cx="277" cy="272" rx="18" ry="19" fill="none" stroke="#302039" stroke-width="15"/>
+<ellipse cx="277" cy="272" rx="18" ry="19" fill="none" stroke="#a74445" stroke-width="7"/>
+<rect x="282" y="220" width="63" height="66" rx="19" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(314 254)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<path d="M329 232 L342 191" fill="none" stroke="#302039" stroke-width="11"/>
+<path d="M329 232 L342 191" fill="none" stroke="#e29959" stroke-width="6"/>
+<ellipse cx="313" cy="219" rx="32" ry="10" fill="url(#shadow)" stroke="#302039" stroke-width="4"/>
+<path d="M287 220 Q290 207 303 206 Q298 193 312 190 Q311 201 324 202 Q342 205 336 219Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+</svg>

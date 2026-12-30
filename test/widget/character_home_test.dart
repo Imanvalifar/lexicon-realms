@@ -239,10 +239,10 @@ void main() {
       await pumpFrames(12);
       for (final label in [
         'Heroes',
-        'Weapons',
+        'Handhelds',
         'Outfits',
         'Headgear',
-        'Shields',
+        'Accessories',
         'Cloaks',
       ]) {
         expect(find.text(label), findsOneWidget);
@@ -371,6 +371,8 @@ void main() {
       expect(find.text('Play Box'), findsOneWidget);
       expect(find.text('Weapons'), findsNothing);
       expect(find.text('Shields'), findsNothing);
+      expect(find.text('Handhelds'), findsNothing);
+      expect(find.text('Accessories'), findsNothing);
       for (final label in [
         'Buddies',
         'Toys',

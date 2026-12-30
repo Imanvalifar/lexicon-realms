@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Cake Slice Bag</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1788f"/><stop offset="0.5" stop-color="#eb3c62"/><stop offset="1" stop-color="#882d4c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3df"/><stop offset="0.5" stop-color="#ffa7b3"/><stop offset="1" stop-color="#98687d"/></linearGradient></defs>
+<path d="M46 286 Q46 244 76 244 Q106 244 106 286" fill="none" stroke="#5d3850" stroke-width="11"/>
+<path d="M46 286 Q46 244 76 244 Q106 244 106 286" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M28 282 L123 280 L122 332 L27 331Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M30 306 L120 306" fill="none" stroke="#fff6df" stroke-width="13"/>
+<path d="M26 277 L55 253 Q105 250 127 276 L126 291 Q115 310 104 289 L66 289 Q50 310 43 289 L27 291Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3.4"/>
+<ellipse cx="75" cy="260" rx="13" ry="13" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(76 312) scale(0.9 0.9)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ribbon Fins</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74d7cc"/><stop offset="0.5" stop-color="#35c5ba"/><stop offset="1" stop-color="#326e76"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdfd2"/><stop offset="0.5" stop-color="#ff9c8d"/><stop offset="1" stop-color="#986269"/></linearGradient></defs>
+<path d="M146 281 C112 210 -2 169 24 258 Q54 309 93 284 C38 276 8 330 36 380 Q59 343 115 343Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M38 229 L84 265 M39 345 Q46 314 87 307" fill="none" stroke="#cbfffc" stroke-width="6"/>
+<ellipse cx="44" cy="261" rx="9" ry="9" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M146 281 C112 210 -2 169 24 258 Q54 309 93 284 C38 276 8 330 36 380 Q59 343 115 343Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M38 229 L84 265 M39 345 Q46 314 87 307" fill="none" stroke="#cbfffc" stroke-width="6"/>
+<ellipse cx="44" cy="261" rx="9" ry="9" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</g>
+</svg>

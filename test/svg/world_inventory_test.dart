@@ -8,6 +8,7 @@ import 'package:lexicon_realms/core/environment/scenery.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/enemy_scaling.dart';
+import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
@@ -30,8 +31,15 @@ void main() {
           scene.art(false).source,
           scene.art(true).source,
         ],
-        for (final hero in CompanionCatalog.companionsFor(mode))
+        for (final hero in CompanionCatalog.companionsFor(mode)) ...[
           ...HeroVisualCatalog.resolveLayers(hero.id, const {}).allPaths,
+          // Headwear can also change the underlying hair layer.
+          for (final look in wardrobeSets.where((s) => s.world == mode))
+            ...HeroVisualCatalog.resolveLayers(
+              hero.id,
+              look.equipment,
+            ).allPaths,
+        ],
         for (final item in CompanionCatalog.itemsFor(mode))
           HeroVisualCatalog.itemAssetPath(item.id)!,
         for (final level in [1, 3, 6, 10])

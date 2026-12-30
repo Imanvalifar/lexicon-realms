@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Roller Skate Bag</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa091"/><stop offset="0.5" stop-color="#ff7565"/><stop offset="1" stop-color="#91484e"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7da9bb"/><stop offset="0.5" stop-color="#317da9"/><stop offset="1" stop-color="#315478"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffce"/><stop offset="0.5" stop-color="#fffe80"/><stop offset="1" stop-color="#989662"/></linearGradient></defs>
+<path d="M68 248 Q68 223 89 223 Q110 223 110 248" fill="none" stroke="#5d3850" stroke-width="11"/>
+<path d="M68 248 Q68 223 89 223 Q110 223 110 248" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M57 240 H117 L122 305 Q108 321 23 314 Q12 287 56 282Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4.2"/>
+<rect x="50" y="234" width="73" height="20" rx="7" fill="url(#trim)" stroke="#5d3850" stroke-width="3.2"/>
+<path d="M59 265 L78 269 M57 277 L75 281 M50 288 L68 292" fill="none" stroke="#fff6df" stroke-width="4"/>
+<rect x="22" y="309" width="103" height="12" rx="5" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M99 265 L102.29 274.47 L112.31 274.67 L104.33 280.73 L107.23 290.33 L99 284.6 L90.77 290.33 L93.67 280.73 L85.69 274.67 L95.71 274.47Z" fill="url(#bright)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="46" cy="328" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="46" cy="328" rx="9.66" ry="9.66" fill="url(#trim)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="43.48" cy="324.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<ellipse cx="101" cy="328" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="101" cy="328" rx="9.66" ry="9.66" fill="url(#trim)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="98.48" cy="324.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+</svg>

@@ -38,6 +38,14 @@ abstract final class GearPainter {
     ..cubicTo(-12, 8, -6, -4, 1, -11)
     ..cubicTo(-1, -1, 7, -6, 6, 3)
     ..quadraticBezierTo(5, 9, -1, 9);
+  static final _heart = Path()
+    ..moveTo(0, 7)
+    ..cubicTo(-15, -2, -5, -12, 0, -5)
+    ..cubicTo(5, -12, 15, -2, 0, 7);
+  static final _petal = Path()
+    ..moveTo(0, 8)
+    ..cubicTo(-9, 2, -6, -11, 0, -5)
+    ..cubicTo(6, -11, 9, 2, 0, 8);
 
   static Paint _stroke(Color color, double width) => _line
     ..color = color
@@ -53,6 +61,22 @@ abstract final class GearPainter {
     c.save();
     c.translate(accent.x, accent.y);
     switch (accent.kind) {
+      case GearMove.petals:
+      case GearMove.hearts:
+        final falling = accent.kind == GearMove.petals;
+        final path = falling ? _petal : _heart;
+        for (var i = 0; i < (detail ? 3 : 1); i++) {
+          final u = (t * (falling ? .49 : .65) + i / 3) % 1;
+          final drift = math.sin(7 * u + 2 * i);
+          final scale = math.sin(math.pi * u);
+          c.save();
+          c.translate(.42 * r * drift, (falling ? 1 : -1) * r * u);
+          c.rotate(falling ? 5 * u + i : .25 * drift);
+          c.scale(scale * (falling ? .7 + .3 * drift : 1), scale);
+          c.drawPath(path, _fill..color = i.isOdd ? _white : _rose);
+          c.drawPath(path, _stroke(_ink, 1.3));
+          c.restore();
+        }
       case GearMove.propeller:
         c.rotate(3.4 * t);
         for (var i = 0; i < 3; i++) {

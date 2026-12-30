@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Lily Lantern</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aad68e"/><stop offset="0.5" stop-color="#84c460"/><stop offset="1" stop-color="#576d4b"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b39ad8"/><stop offset="0.5" stop-color="#8764d8"/><stop offset="1" stop-color="#614692"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#dbffef"/><stop offset="0.5" stop-color="#8fffe7"/><stop offset="1" stop-color="#5d9799"/></linearGradient></defs>
+<path d="M254 303 Q266 252 302 180 Q326 147 322 193" fill="none" stroke="#302039" stroke-width="14"/>
+<path d="M254 303 Q266 252 302 180 Q326 147 322 193" fill="none" stroke="#ffd86e" stroke-width="7"/>
+<g transform="translate(297 193) rotate(-19) scale(1.1 1.1)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<ellipse cx="321" cy="234" rx="24" ry="31" fill="url(#bright)" stroke="#302039" stroke-width="4"/>
+<g transform="translate(321 184) scale(1.13 1.13)">
+<path d="M0 0 Q-20 -2 -18 26 L-27 39 Q-10 32 0 45 Q13 33 27 39 L20 25 Q21 -1 0 0Z" fill="url(#trim)" stroke="#302039" stroke-width="3.5"/>
+<path d="M-4 7 Q-11 19 -8 29" fill="none" stroke="#e4d5ff" stroke-width="3"/>
+</g>
+<path d="M321 225 L324.96 235.04 L335 239 L324.96 242.96 L321 253 L317.04 242.96 L307 239 L317.04 235.04Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+</svg>

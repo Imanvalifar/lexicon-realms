@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pom-pom Beret</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8857c"/><stop offset="0.5" stop-color="#a74445"/><stop offset="1" stop-color="#733440"/></linearGradient></defs>
+<path d="M103 82 C25 34 146 6 209 19 Q279 29 256 81Z" fill="url(#trim)" stroke="#302039" stroke-width="4.7"/>
+<path d="M95 55 Q118 32 178 34 M113 65 Q121 53 146 48" fill="none" stroke="#f88f7c" stroke-width="5"/>
+<path d="M98 71 Q164 51 257 64 L260 85 Q164 75 99 93Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M107 77 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M118 76 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M129 75 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M140 73 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M151 72 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M162 71 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M173 70 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M184 69 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M195 69 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M206 70 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M217 71 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M228 72 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M239 74 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<path d="M250 75 v10" fill="none" stroke="#ffaf90" stroke-width="3.2"/>
+<g transform="translate(215 32)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<g transform="rotate(51.43)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(102.86)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(154.29)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(205.71)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(257.14)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<g transform="rotate(308.57)">
+<ellipse cx="0" cy="-14" rx="10" ry="12" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+</g>
+<ellipse cx="0" cy="0" rx="18" ry="18" fill="url(#porcelain)"/>
+</g>
+<g transform="translate(121 77) scale(0.84 0.84)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</svg>

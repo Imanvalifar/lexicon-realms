@@ -15,6 +15,27 @@ import 'package:lexicon_realms/features/companions/presentation/catalog/wardrobe
 import 'package:lexicon_realms/features/companions/presentation/painters/gear_painter.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 
+// Alternate outfits reuse an existing fitting-room scene. Each world must
+// still have exactly one original outfit for every reachable setting.
+const _alternates = {
+  WorldMode.adult: {
+    'rosalie': 'apothecary_atoll',
+    'cinnamon': 'cobble_cottage_isle',
+    'lagoon': 'prism_reef',
+    'marigold': 'wildpaw_isle',
+    'nocturne': 'lantern_opera',
+    'lunaria': 'emerald_wilds',
+  },
+  WorldMode.children: {
+    'jubilee': 'buttonberry',
+    'biscuit': 'hearthstone_village',
+    'minnow': 'prism_reef',
+    'violet': 'firefly',
+    'jellybean': 'kitewind_bluffs',
+    'cygnet': 'lantern_opera',
+  },
+};
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -27,8 +48,17 @@ void main() {
         ...RealmArt.islands.keys,
         for (final scene in SanctuaryArt.forWorld(mode)) scene.id,
       };
+      final alternates = {..._alternates[mode]!};
+      expect(settings, containsAll(alternates.values));
+      final keys = <String>{};
       for (final look in wardrobeSets.where((s) => s.world == mode)) {
-        expect(settings.remove(look.setting), isTrue, reason: look.key);
+        expect(keys.add(look.key), isTrue, reason: look.key);
+        final alternate = alternates.remove(look.key);
+        if (alternate != null) {
+          expect(look.setting, alternate, reason: look.key);
+        } else {
+          expect(settings.remove(look.setting), isTrue, reason: look.key);
+        }
         expect(look.names.keys.toSet(), CompanionItemSlot.values.toSet());
         expect(wardrobeName(en, look.key), look.name);
         expect(wardrobeName(fa, look.key), matches(RegExp(r'[آ-ی]')));
@@ -49,12 +79,34 @@ void main() {
         }
       }
       expect(settings, isEmpty, reason: "Missing looks for $mode");
+      expect(alternates, isEmpty, reason: 'Missing alternate looks for $mode');
     }
     expect(seen.length, wardrobeSets.length * 5);
     expect(
       CompanionCatalog.allItems.map((e) => e.id).toSet(),
       hasLength(72 + seen.length),
     );
+  });
+
+  test('handheld poses and hair layers follow the individual pieces', () {
+    const hero = 'weaver_nima';
+    final plain = HeroVisualCatalog.resolveLayers(hero, const {});
+    for (final key in _alternates[WorldMode.adult]!.keys) {
+      final look = wardrobeSets.singleWhere((s) => s.key == key);
+      final props = {...look.equipment};
+      final hat = props.remove(CompanionItemSlot.headgear.storageKey);
+      final inHand = HeroVisualCatalog.resolveLayers(hero, props);
+      expect(inHand.steadyGrip, isTrue, reason: key);
+      expect(inHand.headPath, plain.headPath);
+      final dressed = HeroVisualCatalog.resolveLayers(hero, {
+        CompanionItemSlot.headgear.storageKey: hat!,
+      });
+      expect(dressed.steadyGrip, isFalse);
+      expect(dressed.weaponPath, plain.weaponPath);
+      expect(dressed.eyesPath, plain.eyesPath);
+      expect(dressed.headPath, endsWith('head_nima_curls.svg'));
+      expect(dressed.hatPath, HeroVisualCatalog.itemAssetPath(hat));
+    }
   });
 
   test('distinct geometry, unobstructed eyes and filled hand positions', () {

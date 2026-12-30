@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Starfish Band</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74d7cc"/><stop offset="0.5" stop-color="#35c5ba"/><stop offset="1" stop-color="#326e76"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdfd2"/><stop offset="0.5" stop-color="#ff9c8d"/><stop offset="1" stop-color="#986269"/></linearGradient></defs>
+<path d="M97 71 Q174 40 260 71 L253 94 Q182 67 104 94Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="116" cy="76" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="133" cy="74" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="150" cy="71" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="167" cy="69" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="184" cy="69" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="201" cy="71" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="218" cy="74" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="235" cy="76" rx="6" ry="6" fill="url(#porcelain)" stroke="#5d3850" stroke-width="2"/>
+<path d="M207.99 11.7 L218.53 39.11 L245.55 50.6 L222.74 69.09 L220.17 98.34 L195.53 82.37 L166.91 88.95 L174.49 60.59 L159.38 35.4 L188.71 33.85Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<g transform="translate(200 58) scale(1.08 1.08)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

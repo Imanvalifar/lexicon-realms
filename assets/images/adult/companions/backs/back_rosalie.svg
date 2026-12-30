@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Blush Satin Bow</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a5b2"/><stop offset="0.5" stop-color="#ed7c95"/><stop offset="1" stop-color="#894b64"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0667f"/><stop offset="1" stop-color="#543754"/></linearGradient></defs>
+<path d="M182 209 C104 174 109 276 37 305 Q12 329 27 382 L60 347 L96 369 Q66 339 122 305Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M39 351 Q37 326 77 299" fill="none" stroke="#f9d0d1" stroke-width="5"/>
+<path d="M180 224 Q13 113 22 205 Q10 303 126 238Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M28 251 Q40 209 146 226 Q71 274 28 251Z" fill="url(#lining)" stroke="#302039" stroke-width="3"/>
+<path d="M30 209 Q17 168 77 189" fill="none" stroke="#f9d0d1" stroke-width="5"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M182 209 C104 174 109 276 37 305 Q12 329 27 382 L60 347 L96 369 Q66 339 122 305Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M39 351 Q37 326 77 299" fill="none" stroke="#f9d0d1" stroke-width="5"/>
+<path d="M180 224 Q13 113 22 205 Q10 303 126 238Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<path d="M28 251 Q40 209 146 226 Q71 274 28 251Z" fill="url(#lining)" stroke="#302039" stroke-width="3"/>
+<path d="M30 209 Q17 168 77 189" fill="none" stroke="#f9d0d1" stroke-width="5"/>
+</g>
+</svg>

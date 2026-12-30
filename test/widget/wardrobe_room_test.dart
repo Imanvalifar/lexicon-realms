@@ -95,6 +95,21 @@ void main() {
       await tap(customize);
       await tap(find.byKey(const ValueKey(ArmoryTab.looks)));
       final card = find.byKey(ValueKey('look-${look.key}'));
+      final alternate = wardrobeSets.singleWhere(
+        (s) => s.key == (world.isAdult ? 'rosalie' : 'jubilee'),
+      );
+      final secondCard = find.byKey(ValueKey('look-${alternate.key}'));
+      // The first row offers both styles. Trying the alternate must not buy
+      // its pieces or carry any of them into the next fitting.
+      expect(tester.getTopLeft(secondCard).dy, tester.getTopLeft(card).dy);
+      await tap(secondCard);
+      final preview = find.byKey(const Key('live-fitting'));
+      Map<String, String> fitting() =>
+          tester.widget<CompanionFigure>(preview).equippedItems;
+      expect(fitting(), alternate.equipment);
+      await tester.binding.handlePopRoute();
+      await frames();
+      expect(bloc.state.profile, original);
       for (final viewport in const [
         Size(320, 568),
         Size(568, 320),
@@ -110,9 +125,6 @@ void main() {
         expect(card, findsOneWidget);
       }
       await tap(card);
-      final preview = find.byKey(const Key('live-fitting'));
-      Map<String, String> fitting() =>
-          tester.widget<CompanionFigure>(preview).equippedItems;
       expect(fitting(), look.equipment);
       for (final viewport in const [
         Size(320, 568),

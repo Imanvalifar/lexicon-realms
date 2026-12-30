@@ -191,17 +191,21 @@ abstract final class HeroVisualCatalog {
       );
     }
     final headKey = _headKeyById[canonicalId] ?? 'aldric';
+    // Nima's default goggles occupy the same hairline as equipped hats.
+    final hat = parts[CompanionItemSlot.headgear];
+    final head = hat != null && headKey == 'nima' ? 'nima_curls' : headKey;
     final offhand = ids[CompanionItemSlot.shieldOrBadge];
     return HeroLayerSpec(
       backPath: parts[CompanionItemSlot.cloakOrAura],
       weaponPath: tool ?? defaultWeaponAsset(canonicalId),
+      steadyGrip: steadyHandhelds.contains(ids[CompanionItemSlot.weaponOrToy]),
       bodyPath:
           outfit ??
           assetForStem(_defaultBody[canonicalId] ?? 'outfit_rags_knight'),
       offhandPath: parts[CompanionItemSlot.shieldOrBadge],
-      headPath: assetForStem('head_$headKey'),
+      headPath: assetForStem('head_$head'),
       eyesPath: assetForStem('eyes_$headKey'),
-      hatPath: parts[CompanionItemSlot.headgear],
+      hatPath: hat,
       isHalo: back == 'aura_arcane_halo',
       isWings: wings,
       floatingOffhand:

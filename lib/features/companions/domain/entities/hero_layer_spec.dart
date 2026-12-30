@@ -17,6 +17,7 @@ class HeroLayerSpec {
     this.hatPath,
     this.accents = const {},
     this.floatingOffhand = false,
+    this.steadyGrip = false,
     this.isHalo = false,
     this.isWings = false,
     this.enableBlink = true,
@@ -34,6 +35,7 @@ class HeroLayerSpec {
   final String? offhandPath;
   final String? hatPath;
   final bool floatingOffhand;
+  final bool steadyGrip;
   final Map<String, GearAccent> accents;
   final bool isHalo;
   final bool isWings;

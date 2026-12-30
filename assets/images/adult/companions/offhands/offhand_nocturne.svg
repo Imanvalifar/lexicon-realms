@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Velvet Music Box</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#937497"/><stop offset="0.5" stop-color="#62356e"/><stop offset="1" stop-color="#482a52"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0bee0"/><stop offset="0.5" stop-color="#ce9de4"/><stop offset="1" stop-color="#886699"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#563061"/><stop offset="1" stop-color="#33264b"/></linearGradient></defs>
+<rect x="29" y="256" width="95" height="76" rx="14" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="76" cy="258" rx="50" ry="20" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="76" cy="258" rx="41" ry="14" fill="url(#lining)" stroke="#302039" stroke-width="2"/>
+<path d="M35 279 Q46 302 76 286" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(152 0) scale(-1 1)">
+<path d="M35 279 Q46 302 76 286" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+<ellipse cx="76" cy="296" rx="13" ry="13" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="76" cy="296" rx="8.97" ry="8.97" fill="url(#trim)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="73.66" cy="292.75" rx="3.38" ry="1.95" fill="#fffff3"/>
+<path d="M51 244 Q69 224 82 242 C103 237 81 192 102 204 Q111 217 96 216 Q108 275 54 258Z" fill="url(#porcelain)" stroke="#302039" stroke-width="3.7"/>
+<path d="M64 246 L78 251" fill="none" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="98" cy="210" rx="2" ry="2" fill="#302039"/>
+</svg>

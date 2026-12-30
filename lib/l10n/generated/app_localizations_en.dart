@@ -4121,7 +4121,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get armorySets => 'Looks';
 
   @override
-  String get armoryWeapons => 'Weapons';
+  String get armoryWeapons => 'Handhelds';
 
   @override
   String get armoryToys => 'Toys';
@@ -4136,7 +4136,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get armoryHats => 'Hats';
 
   @override
-  String get armoryShields => 'Shields';
+  String get armoryShields => 'Accessories';
 
   @override
   String get armoryTreasures => 'Treasures';
@@ -5431,4 +5431,220 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackWhirl => 'Cloud Wings';
+
+  @override
+  String get lookRosalie => 'Rose Garden';
+
+  @override
+  String get lookWeaponRosalie => 'Wrapped Roses';
+
+  @override
+  String get lookOutfitRosalie => 'Rosebud Ball Gown';
+
+  @override
+  String get lookHatRosalie => 'Garden Rose Crown';
+
+  @override
+  String get lookOffhandRosalie => 'Quilted Handbag';
+
+  @override
+  String get lookBackRosalie => 'Blush Satin Bow';
+
+  @override
+  String get lookCinnamon => 'Cinnamon Café';
+
+  @override
+  String get lookWeaponCinnamon => 'Hot Chocolate';
+
+  @override
+  String get lookOutfitCinnamon => 'Cable Knit & Plaid';
+
+  @override
+  String get lookHatCinnamon => 'Pom-pom Beret';
+
+  @override
+  String get lookOffhandCinnamon => 'Croissant Bag';
+
+  @override
+  String get lookBackCinnamon => 'Fireside Scarf';
+
+  @override
+  String get lookLagoon => 'Sea Glass Waltz';
+
+  @override
+  String get lookWeaponLagoon => 'Tidepool Mirror';
+
+  @override
+  String get lookOutfitLagoon => 'Mermaid Gown';
+
+  @override
+  String get lookHatLagoon => 'Pearl Hair Chain';
+
+  @override
+  String get lookOffhandLagoon => 'Scallop Clutch';
+
+  @override
+  String get lookBackLagoon => 'Seafoam Stole';
+
+  @override
+  String get lookMarigold => 'Summer Stroll';
+
+  @override
+  String get lookWeaponMarigold => 'Lace Parasol';
+
+  @override
+  String get lookOutfitMarigold => 'Poppy Sundress';
+
+  @override
+  String get lookHatMarigold => 'Ribbon Sun Hat';
+
+  @override
+  String get lookOffhandMarigold => 'Lemon Satchel';
+
+  @override
+  String get lookBackMarigold => 'Meadow Sash';
+
+  @override
+  String get lookNocturne => 'Midnight Ballet';
+
+  @override
+  String get lookWeaponNocturne => 'Feather Fan';
+
+  @override
+  String get lookOutfitNocturne => 'Twilight Tutu';
+
+  @override
+  String get lookHatNocturne => 'Prima Tiara';
+
+  @override
+  String get lookOffhandNocturne => 'Velvet Music Box';
+
+  @override
+  String get lookBackNocturne => 'Black Swan Wings';
+
+  @override
+  String get lookLunaria => 'Bellflower Fairy';
+
+  @override
+  String get lookWeaponLunaria => 'Lily Lantern';
+
+  @override
+  String get lookOutfitLunaria => 'Woodland Petals';
+
+  @override
+  String get lookHatLunaria => 'Bellflower Garland';
+
+  @override
+  String get lookOffhandLunaria => 'Acorn Purse';
+
+  @override
+  String get lookBackLunaria => 'Luna Moth Wings';
+
+  @override
+  String get lookJubilee => 'Cherry Twirl';
+
+  @override
+  String get lookKidToyJubilee => 'Cherry Twins';
+
+  @override
+  String get lookKidOutfitJubilee => 'Polka Dot Dress';
+
+  @override
+  String get lookKidHatJubilee => 'Gingham Bow';
+
+  @override
+  String get lookKidPocketJubilee => 'Cake Slice Bag';
+
+  @override
+  String get lookKidBackJubilee => 'Party Ribbon';
+
+  @override
+  String get lookBiscuit => 'Bunny Cuddles';
+
+  @override
+  String get lookKidToyBiscuit => 'Bunny Plush';
+
+  @override
+  String get lookKidOutfitBiscuit => 'Lavender Cardigan';
+
+  @override
+  String get lookKidHatBiscuit => 'Floppy Ear Hat';
+
+  @override
+  String get lookKidPocketBiscuit => 'Cookie Pocket';
+
+  @override
+  String get lookKidBackBiscuit => 'Snuggle Wrap';
+
+  @override
+  String get lookMinnow => 'Coral Carousel';
+
+  @override
+  String get lookKidToyMinnow => 'Seahorse Plush';
+
+  @override
+  String get lookKidOutfitMinnow => 'Lagoon Scales';
+
+  @override
+  String get lookKidHatMinnow => 'Starfish Band';
+
+  @override
+  String get lookKidPocketMinnow => 'Little Conch';
+
+  @override
+  String get lookKidBackMinnow => 'Ribbon Fins';
+
+  @override
+  String get lookViolet => 'Violet Pixie';
+
+  @override
+  String get lookKidToyViolet => 'Bumble Buddy';
+
+  @override
+  String get lookKidOutfitViolet => 'Violet Skirt';
+
+  @override
+  String get lookKidHatViolet => 'Daisy Boppers';
+
+  @override
+  String get lookKidPocketViolet => 'Ladybug Bag';
+
+  @override
+  String get lookKidBackViolet => 'Dragonfly Wings';
+
+  @override
+  String get lookJellybean => 'Rainbow Roller';
+
+  @override
+  String get lookKidToyJellybean => 'Dance Ribbon';
+
+  @override
+  String get lookKidOutfitJellybean => 'Skating Dress';
+
+  @override
+  String get lookKidHatJellybean => 'Heart Visor';
+
+  @override
+  String get lookKidPocketJellybean => 'Roller Skate Bag';
+
+  @override
+  String get lookKidBackJellybean => 'Rainbow Streamers';
+
+  @override
+  String get lookCygnet => 'Little Swan';
+
+  @override
+  String get lookKidToyCygnet => 'Swan Plush';
+
+  @override
+  String get lookKidOutfitCygnet => 'Snowdrop Tutu';
+
+  @override
+  String get lookKidHatCygnet => 'Swan Bow';
+
+  @override
+  String get lookKidPocketCygnet => 'Satin Slippers';
+
+  @override
+  String get lookKidBackCygnet => 'Downy Wings';
 }

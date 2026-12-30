@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Party Ribbon</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1788f"/><stop offset="0.5" stop-color="#eb3c62"/><stop offset="1" stop-color="#882d4c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3df"/><stop offset="0.5" stop-color="#ffa7b3"/><stop offset="1" stop-color="#98687d"/></linearGradient></defs>
+<path d="M162 255 Q90 294 27 356 L64 346 L74 382 Q87 333 162 305Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M149 224 C39 142 1 207 38 302 Q88 315 161 257Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4.6"/>
+<path d="M33 221 Q67 184 129 242 M45 283 L86 264" fill="none" stroke="#ffbcc7" stroke-width="6"/>
+<ellipse cx="53" cy="233" rx="8" ry="8" fill="#fff6df"/>
+<ellipse cx="47" cy="262" rx="8" ry="8" fill="#fff6df"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M162 255 Q90 294 27 356 L64 346 L74 382 Q87 333 162 305Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M149 224 C39 142 1 207 38 302 Q88 315 161 257Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4.6"/>
+<path d="M33 221 Q67 184 129 242 M45 283 L86 264" fill="none" stroke="#ffbcc7" stroke-width="6"/>
+<ellipse cx="53" cy="233" rx="8" ry="8" fill="#fff6df"/>
+<ellipse cx="47" cy="262" rx="8" ry="8" fill="#fff6df"/>
+</g>
+</svg>

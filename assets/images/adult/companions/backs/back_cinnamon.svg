@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Fireside Scarf</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8857c"/><stop offset="0.5" stop-color="#a74445"/><stop offset="1" stop-color="#733440"/></linearGradient></defs>
+<path d="M169 191 Q90 216 42 161 L25 212 Q88 260 192 218Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M55 178 L38 217 M68 187 L52 226" fill="none" stroke="#fff7db" stroke-width="5"/>
+<path d="M148 183 Q300 191 301 289 Q306 329 338 347 L304 374 Q248 352 251 273Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M277 338 L310 313 M291 351 L320 329" fill="none" stroke="#fff5d9" stroke-width="6"/>
+<path d="M302 373 l10 14" fill="none" stroke="#a74445" stroke-width="5"/>
+<path d="M310 367 l10 14" fill="none" stroke="#a74445" stroke-width="5"/>
+<path d="M318 361 l10 14" fill="none" stroke="#a74445" stroke-width="5"/>
+<path d="M326 355 l10 14" fill="none" stroke="#a74445" stroke-width="5"/>
+<path d="M334 349 l10 14" fill="none" stroke="#a74445" stroke-width="5"/>
+</svg>

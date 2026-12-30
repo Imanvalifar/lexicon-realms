@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Heart Visor</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa091"/><stop offset="0.5" stop-color="#ff7565"/><stop offset="1" stop-color="#91484e"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7da9bb"/><stop offset="0.5" stop-color="#317da9"/><stop offset="1" stop-color="#315478"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffce"/><stop offset="0.5" stop-color="#fffe80"/><stop offset="1" stop-color="#989662"/></linearGradient></defs>
+<path d="M102 58 Q173 34 257 58 L254 81 L103 83Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M99 72 Q179 50 261 72 Q293 104 232 98 Q198 84 139 94 Q69 107 99 72Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M111 78 Q182 61 251 80" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(206 60) scale(1.35 1.35)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<path d="M122 53 L124.82 61.12 L133.41 61.29 L126.57 66.48 L129.05 74.71 L122 69.8 L114.95 74.71 L117.43 66.48 L110.59 61.29 L119.18 61.12Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+</svg>

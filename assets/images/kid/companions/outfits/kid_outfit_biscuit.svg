@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Lavender Cardigan</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6b0e8"/><stop offset="0.5" stop-color="#ac8ce3"/><stop offset="1" stop-color="#6a5389"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c683"/><stop offset="0.5" stop-color="#f3aa51"/><stop offset="1" stop-color="#9d6d46"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3e6"/><stop offset="0.5" stop-color="#ffa9cb"/><stop offset="1" stop-color="#98698a"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M99 321 Q103 349 180 353 Q258 349 261 321 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M100 310 Q180 338 260 310 L263 336 Q185 371 97 336Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M110 315 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M123 318 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M136 321 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M149 323 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M162 326 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M175 328 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M188 328 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M201 325 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M214 323 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M227 320 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M240 317 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M253 315 v14" fill="none" stroke="#fff6df" stroke-width="3"/>
+<path d="M108 224 Q105 258 178 275 L181 245 L139 224Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<rect x="108" y="277" width="42" height="39" rx="10" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<path d="M114 286 L143 286" fill="none" stroke="#fff6df" stroke-width="4"/>
+<g transform="translate(129 301) scale(0.48 0.48)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<path d="M66 239 L106 255 L97 279 L58 261Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 224 Q105 258 178 275 L181 245 L139 224Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<rect x="108" y="277" width="42" height="39" rx="10" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<path d="M114 286 L143 286" fill="none" stroke="#fff6df" stroke-width="4"/>
+<g transform="translate(129 301) scale(0.48 0.48)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#porcelain)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+<path d="M66 239 L106 255 L97 279 L58 261Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.6"/>
+</g>
+<path d="M180 251 V326" fill="none" stroke="#604a7b" stroke-width="6"/>
+<ellipse cx="180" cy="282" rx="7" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2.5"/>
+<ellipse cx="180" cy="308" rx="7" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2.5"/>
+</svg>

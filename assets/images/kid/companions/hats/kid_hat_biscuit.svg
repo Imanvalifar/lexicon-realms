@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Floppy Ear Hat</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6b0e8"/><stop offset="0.5" stop-color="#ac8ce3"/><stop offset="1" stop-color="#6a5389"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3e6"/><stop offset="0.5" stop-color="#ffa9cb"/><stop offset="1" stop-color="#98698a"/></linearGradient></defs>
+<path d="M103 87 Q107 18 181 24 Q250 23 258 87 Q185 67 103 87Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M131 36 C72 9 45 64 83 104 C93 111 112 106 107 86 Q96 53 131 58Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M110 43 Q78 31 91 90" fill="none" stroke="#ff9fb7" stroke-width="10"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M131 36 C72 9 45 64 83 104 C93 111 112 106 107 86 Q96 53 131 58Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M110 43 Q78 31 91 90" fill="none" stroke="#ff9fb7" stroke-width="10"/>
+</g>
+<path d="M104 72 Q177 51 256 72 L251 94 Q180 77 109 94Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<g transform="translate(180 58) scale(1.15 1.15)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+<g transform="scale(-1 1)">
+<ellipse cx="-13" cy="-4" rx="4" ry="4" fill="#302039"/>
+<ellipse cx="-14" cy="-5" rx="1.6" ry="1.6" fill="#fffff3"/>
+<ellipse cx="-18" cy="4" rx="5" ry="2.7" fill="#fa796d"/>
+</g>
+<path d="M-6 4 Q0 12 6 4" fill="none" stroke="#302039" stroke-width="2.8"/>
+</g>
+<g transform="translate(225 73) scale(0.66 0.66)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

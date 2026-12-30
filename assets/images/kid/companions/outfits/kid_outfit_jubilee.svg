@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Polka Dot Dress</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1788f"/><stop offset="0.5" stop-color="#eb3c62"/><stop offset="1" stop-color="#882d4c"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3a1"/><stop offset="0.5" stop-color="#4da580"/><stop offset="1" stop-color="#406a61"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe3df"/><stop offset="0.5" stop-color="#ffa7b3"/><stop offset="1" stop-color="#98687d"/></linearGradient></defs>
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+<path d="M107 266 L113 211 L247 211 L253 266 Q176 289 107 266Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<path d="M112 257 L248 257 Q287 283 295 334 Q291 354 259 349 Q239 365 211 357 Q180 374 147 357 Q122 365 101 349 Q69 354 65 334 Q78 282 112 257Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<path d="M113 252 H247 Q285 282 287 334 Q184 366 73 334 Q84 284 113 252Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M135 266 L111 341 L129 345 L151 265Z" fill="#792b49"/>
+<path d="M160 272 L148 340" fill="none" stroke="#ff9c92" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M135 266 L111 341 L129 345 L151 265Z" fill="#792b49"/>
+<path d="M160 272 L148 340" fill="none" stroke="#ff9c92" stroke-width="4"/>
+</g>
+<ellipse cx="112" cy="291" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="145" cy="285" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="180" cy="290" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="215" cy="285" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="248" cy="291" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="94" cy="320" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="129" cy="326" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="162" cy="317" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="199" cy="317" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="231" cy="326" rx="7.1" ry="7.1" fill="#fff6df"/>
+<ellipse cx="266" cy="320" rx="7.1" ry="7.1" fill="#fff6df"/>
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M108 219 Q124 276 180 235 L180 216Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.4"/>
+</g>
+<path d="M118 228 Q129 251 154 239 M242 228 Q231 251 206 239" fill="none" stroke="#fff5d9" stroke-width="2.7"/>
+<path d="M103 246 Q180 265 257 246 L262 267 Q180 286 98 267Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<g transform="translate(180 262) scale(1.1 1.1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+<g transform="translate(180 260) scale(0.68 0.68)">
+<path d="M0 -7 C-9 -23 -26 -8 -12 6 L0 16 L12 6 C26 -8 9 -23 0 -7Z" fill="url(#bright)" stroke="#302039" stroke-width="2.8"/>
+<path d="M-11 -5 Q-9 -10 -6 -7" fill="none" stroke="#fffff3" stroke-width="2.6"/>
+</g>
+</svg>

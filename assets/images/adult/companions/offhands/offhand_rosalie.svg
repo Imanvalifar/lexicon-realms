@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Quilted Handbag</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a5b2"/><stop offset="0.5" stop-color="#ed7c95"/><stop offset="1" stop-color="#894b64"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#95b297"/><stop offset="0.5" stop-color="#568b71"/><stop offset="1" stop-color="#455c58"/></linearGradient></defs>
+<path d="M54 307 Q54 260 83 262 Q112 260 112 307" fill="none" stroke="#302039" stroke-width="10"/>
+<path d="M54 307 Q54 260 83 262 Q112 260 112 307" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<path d="M41 299 Q86 290 126 299 L135 349 Q85 366 32 349Z" fill="url(#trim)" stroke="#302039" stroke-width="4.5"/>
+<path d="M47 330 L66 351 M64 322 L94 353 M91 322 L117 349 M48 347 L69 327 M77 354 L104 327 M106 354 L123 331" fill="none" stroke="#9acdaf" stroke-width="3"/>
+<path d="M40 299 Q88 289 128 299 L124 319 Q87 337 43 319Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M47 312 Q83 331 120 312" fill="none" stroke="#ffd86e" stroke-width="2.8"/>
+<g transform="translate(84 323) scale(0.64 0.64)">
+<path d="M-21 -1 Q-27 -15 -12 -17 Q-5 -29 10 -19 Q25 -20 21 -5 Q31 10 15 16 Q5 29 -10 20 Q-26 20 -21 -1Z" fill="url(#velvet)" stroke="#302039" stroke-width="3.6"/>
+<path d="M-20 -6 Q-15 13 8 10 Q22 7 19 -10 M-11 -15 Q-16 1 2 6 M-3 -14 Q16 -19 12 0" fill="none" stroke="#9f3453" stroke-width="3.6"/>
+<path d="M-7 -5 Q2 -14 8 -4 Q9 3 -7 3Z" fill="#9f3453"/>
+<path d="M-16 -11 Q-14 -17 -7 -17 M-5 -5 L0 -7" fill="none" stroke="#fff5d9" stroke-width="3"/>
+</g>
+</svg>

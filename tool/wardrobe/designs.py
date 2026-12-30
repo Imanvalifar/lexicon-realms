@@ -596,3 +596,119 @@ KID.extend(
         ),
     ]
 )
+
+# A second wardrobe for selected settings. Keep the original island looks in
+# their existing order and put the new options alongside them in the first rows.
+GARDEN = [
+    Design(
+        "rosalie",
+        "apothecary_atoll",
+        0,
+        "ed7c95 568b71 ffd097",
+        "Rose Garden|Wrapped Roses|Rosebud Ball Gown|Garden Rose Crown|Quilted Handbag|Blush Satin Bow",
+        "باغ گل سرخ|دسته‌گل رز|پیراهن مجلسی غنچه|تاج گل سرخ|کیف دستی لوزی‌دوزی|پاپیون ساتن گلبهی",
+    ),
+    Design(
+        "cinnamon",
+        "cobble_cottage_isle",
+        1,
+        "64ac99 a74445 ffc16d",
+        "Cinnamon Café|Hot Chocolate|Cable Knit & Plaid|Pom-pom Beret|Croissant Bag|Fireside Scarf",
+        "کافه دارچین|شکلات داغ|بافت گیس‌باف و دامن چهارخانه|کلاه برهٔ منگوله‌دار|کیف کروسان|شال‌گردن زمستانی",
+    ),
+    Design(
+        "lagoon",
+        "prism_reef",
+        2,
+        "3db9ca 5063b8 f6abc7",
+        "Sea Glass Waltz|Tidepool Mirror|Mermaid Gown|Pearl Hair Chain|Scallop Clutch|Seafoam Stole",
+        "والس دریا|آینهٔ آبگیر|پیراهن پری دریایی|ریسهٔ مروارید مو|کیف صدفی|شال موج دریا",
+    ),
+    Design(
+        "marigold",
+        "wildpaw_isle",
+        0,
+        "ffbb38 338889 f66b46",
+        "Summer Stroll|Lace Parasol|Poppy Sundress|Ribbon Sun Hat|Lemon Satchel|Meadow Sash",
+        "گردش تابستانی|آفتاب‌گیر توری|سارافون شقایق|کلاه آفتابی روبان‌دار|کیف لیمویی|شال دشت",
+    ),
+    Design(
+        "nocturne",
+        "lantern_opera",
+        3,
+        "62356e ce9de4 ffe3a8",
+        "Midnight Ballet|Feather Fan|Twilight Tutu|Prima Tiara|Velvet Music Box|Black Swan Wings",
+        "بالهٔ نیمه‌شب|بادبزن پر|دامن بالهٔ شفق|نیم‌تاج بالرین|جعبه‌موسیقی مخملی|بال‌های قوی سیاه",
+        True,
+    ),
+    Design(
+        "lunaria",
+        "emerald_wilds",
+        1,
+        "84c460 8764d8 8fffe7",
+        "Bellflower Fairy|Lily Lantern|Woodland Petals|Bellflower Garland|Acorn Purse|Luna Moth Wings",
+        "پری گل استکانی|فانوس سوسن|پیراهن گلبرگ جنگلی|تاج گل استکانی|کیف بلوطی|بال‌های پروانهٔ ماه",
+        True,
+    ),
+]
+PLAYDATE = [
+    Design(
+        "jubilee",
+        "buttonberry",
+        0,
+        "eb3c62 4da580 ffa7b3",
+        "Cherry Twirl|Cherry Twins|Polka Dot Dress|Gingham Bow|Cake Slice Bag|Party Ribbon",
+        "چرخش گیلاسی|گیلاس‌های دوقلو|پیراهن خال‌خالی|پاپیون چهارخانه|کیف برش کیک|روبان جشن",
+    ),
+    Design(
+        "biscuit",
+        "hearthstone_village",
+        0,
+        "ac8ce3 f3aa51 ffa9cb",
+        "Bunny Cuddles|Bunny Plush|Lavender Cardigan|Floppy Ear Hat|Cookie Pocket|Snuggle Wrap",
+        "بغل خرگوشی|عروسک خرگوش|ژاکت یاسی|کلاه گوش‌دراز|جیب بیسکویتی|شال نرم",
+    ),
+    Design(
+        "minnow",
+        "prism_reef",
+        1,
+        "35c5ba 9967d4 ff9c8d",
+        "Coral Carousel|Seahorse Plush|Lagoon Scales|Starfish Band|Little Conch|Ribbon Fins",
+        "چرخ‌وفلک مرجانی|عروسک اسب دریایی|پیراهن پولکی|تل ستارهٔ دریایی|صدف کوچولو|باله‌های روبانی",
+        True,
+    ),
+    Design(
+        "violet",
+        "firefly",
+        2,
+        "9661d9 55ad70 ffe271",
+        "Violet Pixie|Bumble Buddy|Violet Skirt|Daisy Boppers|Ladybug Bag|Dragonfly Wings",
+        "پری بنفشه|زنبور پشمالو|دامن بنفشه|تل فنری گل مینا|کیف کفشدوزکی|بال‌های سنجاقک",
+        True,
+    ),
+    Design(
+        "jellybean",
+        "kitewind_bluffs",
+        1,
+        "ff7565 317da9 fffe80",
+        "Rainbow Roller|Dance Ribbon|Skating Dress|Heart Visor|Roller Skate Bag|Rainbow Streamers",
+        "اسکیت رنگین‌کمانی|روبان رقص|پیراهن اسکیت|نقاب آفتابی قلبی|کیف اسکیتی|روبان‌های رنگین‌کمانی",
+    ),
+    Design(
+        "cygnet",
+        "lantern_opera",
+        2,
+        "82bef0 f481a6 ffe590",
+        "Little Swan|Swan Plush|Snowdrop Tutu|Swan Bow|Satin Slippers|Downy Wings",
+        "قوی کوچولو|عروسک قو|دامن بالهٔ گل برفی|پاپیون قو|کفش بالهٔ ساتن|بال‌های کرکی",
+        True,
+    ),
+]
+
+
+def interleave(originals, additions):
+    for index, design in enumerate(originals):
+        yield design
+        if index < len(additions):
+            yield additions[index]
+    yield from additions[len(originals) :]

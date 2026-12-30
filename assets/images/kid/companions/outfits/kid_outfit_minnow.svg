@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Lagoon Scales</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74d7cc"/><stop offset="0.5" stop-color="#35c5ba"/><stop offset="1" stop-color="#326e76"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bf9cd6"/><stop offset="0.5" stop-color="#9967d4"/><stop offset="1" stop-color="#6b4890"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffdfd2"/><stop offset="0.5" stop-color="#ff9c8d"/><stop offset="1" stop-color="#986269"/></linearGradient></defs>
+<path d="M131 231 L229 231 L272 319 Q273 349 234 345 Q212 372 179 352 Q146 371 123 344 Q76 348 88 317Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M104 263 Q68 274 66 327 Q124 329 142 275Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M83 314 L111 282" fill="none" stroke="#fff6df" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M104 263 Q68 274 66 327 Q124 329 142 275Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M83 314 L111 282" fill="none" stroke="#fff6df" stroke-width="4"/>
+</g>
+<g transform="translate(180 318) scale(1.15 1.15)">
+<path d="M-67 0 Q-48 39 -27 9 Q0 45 27 9 Q52 39 67 0 L60 -21 H-60Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.2"/>
+<path d="M-54 8 L-44 11 M-8 13 L2 16 M41 10 L51 7" fill="none" stroke="#baffea" stroke-width="4"/>
+</g>
+<g transform="translate(180 293) scale(1.07 1.07)">
+<path d="M-67 0 Q-48 39 -27 9 Q0 45 27 9 Q52 39 67 0 L60 -21 H-60Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.2"/>
+<path d="M-54 8 L-44 11 M-8 13 L2 16 M41 10 L51 7" fill="none" stroke="#baffea" stroke-width="4"/>
+</g>
+<g transform="translate(180 268) scale(0.99 0.99)">
+<path d="M-67 0 Q-48 39 -27 9 Q0 45 27 9 Q52 39 67 0 L60 -21 H-60Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3.2"/>
+<path d="M-54 8 L-44 11 M-8 13 L2 16 M41 10 L51 7" fill="none" stroke="#baffea" stroke-width="4"/>
+</g>
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 212 Q82 210 64 257 L103 275 L128 244Z" fill="url(#bright)" stroke="#5d3850" stroke-width="4"/>
+<path d="M76 251 L102 263" fill="none" stroke="#fffff3" stroke-width="3.6"/>
+</g>
+<path d="M107 266 L113 211 L247 211 L253 266 Q176 289 107 266Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M180 240 L188.75 251.96 L202.83 256.58 L194.15 268.6 L194.11 283.42 L180 278.88 L165.89 283.42 L165.85 268.6 L157.17 256.58 L171.25 251.96Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+</svg>
