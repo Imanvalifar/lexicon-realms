@@ -17,6 +17,8 @@ enum Traveler {
   rabbit,
   mouse,
   crab,
+  skink,
+  monarch,
 }
 
 /// Each closed polygon covers one foreground object in source pixels.

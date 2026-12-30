@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Plush Spines</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eccba"/><stop offset="0.5" stop-color="#16b5a1"/><stop offset="1" stop-color="#24666a"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f39da5"/><stop offset="0.5" stop-color="#ec6987"/><stop offset="1" stop-color="#994965"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff5c7"/><stop offset="0.5" stop-color="#ffe069"/><stop offset="1" stop-color="#988656"/></linearGradient></defs>
+<path d="M71 149 Q103 184 101 302 L50 344 Q16 324 13 291Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M96 198 Q31 207 42 157 Q93 141 96 198Z M51 223 Q-7 213 21 169 Q68 182 51 223Z M59 257 Q5 266 8 221 Q53 214 59 257Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.6"/>
+<ellipse cx="53" cy="314" rx="21" ry="18" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M71 149 Q103 184 101 302 L50 344 Q16 324 13 291Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M96 198 Q31 207 42 157 Q93 141 96 198Z M51 223 Q-7 213 21 169 Q68 182 51 223Z M59 257 Q5 266 8 221 Q53 214 59 257Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.6"/>
+<ellipse cx="53" cy="314" rx="21" ry="18" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</g>
+</svg>

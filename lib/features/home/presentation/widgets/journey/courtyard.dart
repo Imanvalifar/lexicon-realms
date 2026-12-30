@@ -71,6 +71,7 @@ const courtyards = <String, Courtyard>{
   // Citadel routes. Keep the sunlit walk to the right of the physic
   // fountain, the gap between the lions and the stone lip above the sea.
   'academy': Courtyard(.423, .835, .916, .91, .46),
+  'amberhall': Courtyard(.454, .75, .893, .96, -.38),
   'archive': Courtyard(.462, .832, .904, .91, .37),
   'banquet': Courtyard(.553, .818, .91, .94, .55),
   'clockport': Courtyard(.457, .785, .89, .96, -.24),
@@ -92,6 +93,7 @@ const courtyards = <String, Courtyard>{
   'prismatic': Courtyard(.497, .77, .89, .945, .18),
   'silkshore': Courtyard(.512, .752, .873, .98, .32),
   'stormglass': Courtyard(.543, .79, .898, .96, .53),
+  'teahouse': Courtyard(.537, .785, .912, .965, -.52),
   'trial': Courtyard(.557, .811, .909, .89, -.62),
   'village': Courtyard(.44, .834, .922, .92, .38),
 
@@ -109,6 +111,8 @@ const courtyards = <String, Courtyard>{
   'patchwork': Courtyard(.436, .726, .855, .955, -.47),
   'peaklet': Courtyard(.54, .753, .87, .925, .54),
   'penny': Courtyard(.432, .75, .868, 1.01, -.42),
+  'nestling': Courtyard(.557, .713, .852, .98, .35),
+  'picniccup': Courtyard(.495, .692, .827, .96, -.37),
   'puppetshow': Courtyard(.57, .741, .855, .99, .48),
   'puzzles': Courtyard(.439, .758, .862, .95, .51),
   'rainreef': Courtyard(.497, .772, .883, .938, .15),

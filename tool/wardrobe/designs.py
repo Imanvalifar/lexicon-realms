@@ -512,3 +512,44 @@ KID.extend(
         ),
     ]
 )
+
+ADULT.extend(
+    [
+        Design(
+            "relic",
+            "amber_basin",
+            3,
+            "107477 c95d32 ffa526",
+            "Amber Curator|Fern Lens|Field Coat|Horned Sun Hat|Ammonite Guard|Survey Pack",
+            "موزه‌دار کهربا|ذره‌بین سرخس|کت کاوش|کلاه آفتابی شاخ‌دار|سپر آمونیت|کولهٔ کاوش",
+        ),
+        Design(
+            "sencha",
+            "jade_highlands",
+            3,
+            "146454 ef7b73 b0e970",
+            "Tea Envoy|Spring Blossom Staff|Jade Robe|Bamboo Hat|Jasmine Teapot|Camellia Parasol",
+            "سفیر چای|عصای شکوفهٔ بهار|ردای یشمی|کلاه بامبو|قوری یاس|چتر کاملیا",
+        ),
+    ]
+)
+KID.extend(
+    [
+        Design(
+            "hatch",
+            "amber_basin",
+            2,
+            "16b5a1 ec6987 ffe069",
+            "Dino Daycare|Dinosaur Puppet|Striped Romper|Baby Bronto Hat|Speckled Egg|Plush Spines",
+            "پرستار دایناسورها|عروسک دایناسور|سرهمی راه‌راه|کلاه بچه‌دایناسور|تخم خال‌دار|تیغه‌های مخملی",
+        ),
+        Design(
+            "macaron",
+            "jade_highlands",
+            2,
+            "9566c0 f68093 78ded0",
+            "Picnic Host|Macaron Stack|Icing Apron|Sugar Bonnet|Smiling Teacup|Picnic Treats",
+            "میزبان پیک‌نیک|برج ماکارون|پیش‌بند خامه‌ای|کلاه شکری|فنجان خندان|خوراکی‌های پیک‌نیک",
+        ),
+    ]
+)

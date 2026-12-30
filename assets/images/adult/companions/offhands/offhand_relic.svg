@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Ammonite Guard</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9f9d"/><stop offset="0.5" stop-color="#107477"/><stop offset="1" stop-color="#214756"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#186068"/><stop offset="1" stop-color="#1f354d"/></linearGradient></defs>
+<path d="M22 279 L39 238 L84 221 L129 238 L144 279 L118 326 L71 343 L34 318Z" fill="url(#velvet)" stroke="#302039" stroke-width="5"/>
+<g transform="translate(84 279) rotate(14) scale(1.16 1.16)">
+<path d="M-4 43 C-74 32 -51 -50 5 -46 C58 -43 54 26 15 33 Q-8 39 -17 17 L-9 32 L-14 43Z" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<path d="M-9 27 C-49 14 -31 -36 5 -33 C45 -30 45 18 10 23 C-14 26 -25 -8 -2 -14 Q17 -19 17 -3 Q17 11 4 9 Q-3 8 0 -1 Q0 3 6 1 Q6 -6 -1 -4 Q-10 0 -3 9 Q6 18 19 6 C36 -14 2 -36 -15 -12 Q-27 7 -9 27Z" fill="url(#lining)" stroke="#302039" stroke-width="2"/>
+<path d="M-30 5 L-46 9 M-32 -5 L-46 -8 M-26 -18 L-37 -26 M-16 -27 L-23 -39 M-4 -32 L-4 -44 M11 -32 L14 -43 M23 -25 L32 -34 M30 -13 L42 -16 M31 0 L44 3 M26 14 L35 19 M12 24 L14 32" fill="none" stroke="#302039" stroke-width="2.4"/>
+</g>
+</svg>

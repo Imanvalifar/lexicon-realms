@@ -216,6 +216,24 @@
       "subtitle": "Find the missing verses before the curtain rises",
       "theme": "pageant",
       "emoji": "🎭"
+    },
+    {
+      "id": "amber_basin",
+      "order": 25,
+      "category": "Education",
+      "name": "Amber Basin",
+      "subtitle": "Trace a vanished herd from one footprint to a hall of bones",
+      "theme": "strata",
+      "emoji": "🦕"
+    },
+    {
+      "id": "jade_highlands",
+      "order": 26,
+      "category": "Daily Actions",
+      "name": "Jade Highlands",
+      "subtitle": "Carry the first tea of spring to the mountain pavilion",
+      "theme": "tea",
+      "emoji": "🍵"
     }
   ],
   "stages": [
@@ -5054,6 +5072,466 @@
       "rewardXp": 945,
       "bossName": "Miranel",
       "bossTitle": "Maestro of the Twin Masks"
+    },
+    {
+      "id": "amber_basin_1",
+      "mapId": "amber_basin",
+      "index": 1,
+      "title": "Footprints in the Sand",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 242,
+      "rewardXp": 480,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_2",
+      "mapId": "amber_basin",
+      "index": 2,
+      "title": "The Amber Hoist",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 262,
+      "rewardXp": 520,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_3",
+      "mapId": "amber_basin",
+      "index": 3,
+      "title": "A Dragonfly in Time",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 282,
+      "rewardXp": 560,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_4",
+      "mapId": "amber_basin",
+      "index": 4,
+      "title": "Circles in Stone",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 302,
+      "rewardXp": 600,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_5",
+      "mapId": "amber_basin",
+      "index": 5,
+      "title": "A Tent of Clues",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 322,
+      "rewardXp": 640,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_6",
+      "mapId": "amber_basin",
+      "index": 6,
+      "title": "Brush Away the Dust",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 342,
+      "rewardXp": 680,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_7",
+      "mapId": "amber_basin",
+      "index": 7,
+      "title": "The Field Journal",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 362,
+      "rewardXp": 720,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_8",
+      "mapId": "amber_basin",
+      "index": 8,
+      "title": "The Missing Horn",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 382,
+      "rewardXp": 760,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_9",
+      "mapId": "amber_basin",
+      "index": 9,
+      "title": "A Herd Reunited",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 402,
+      "rewardXp": 800,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "amber_basin_10",
+      "mapId": "amber_basin",
+      "index": 10,
+      "title": "Hall of Giants",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Education",
+        "Environment",
+        "Thinking",
+        "History & Culture"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 482,
+      "rewardXp": 960,
+      "bossName": "Talas",
+      "bossTitle": "Curator of Lost Ages"
+    },
+    {
+      "id": "jade_highlands_1",
+      "mapId": "jade_highlands",
+      "index": 1,
+      "title": "A Cart at Sunrise",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 6,
+      "maxHearts": 4,
+      "rewardCoins": 250,
+      "rewardXp": 495,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_2",
+      "mapId": "jade_highlands",
+      "index": 2,
+      "title": "The First Picking",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 6,
+      "maxHearts": 3,
+      "rewardCoins": 270,
+      "rewardXp": 535,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_3",
+      "mapId": "jade_highlands",
+      "index": 3,
+      "title": "Leaves on the Wind",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 290,
+      "rewardXp": 575,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_4",
+      "mapId": "jade_highlands",
+      "index": 4,
+      "title": "Across the Terraces",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 3,
+      "rewardCoins": 310,
+      "rewardXp": 615,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_5",
+      "mapId": "jade_highlands",
+      "index": 5,
+      "title": "Wake the Waterwheel",
+      "mode": "orchardRush",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 7,
+      "maxHearts": 4,
+      "rewardCoins": 330,
+      "rewardXp": 655,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_6",
+      "mapId": "jade_highlands",
+      "index": 6,
+      "title": "A Hint of Jasmine",
+      "mode": "runeBridge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 350,
+      "rewardXp": 695,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_7",
+      "mapId": "jade_highlands",
+      "index": 7,
+      "title": "The Porcelain Seal",
+      "mode": "spellForge",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 4,
+      "rewardCoins": 370,
+      "rewardXp": 735,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_8",
+      "mapId": "jade_highlands",
+      "index": 8,
+      "title": "Guests in the Mist",
+      "mode": "prismPutt",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 8,
+      "maxHearts": 3,
+      "rewardCoins": 390,
+      "rewardXp": 775,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_9",
+      "mapId": "jade_highlands",
+      "index": 9,
+      "title": "Three Quiet Breaths",
+      "mode": "treasureQuest",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 9,
+      "maxHearts": 4,
+      "rewardCoins": 410,
+      "rewardXp": 815,
+      "bossName": null,
+      "bossTitle": null
+    },
+    {
+      "id": "jade_highlands_10",
+      "mapId": "jade_highlands",
+      "index": 10,
+      "title": "The First Cup",
+      "mode": "bossBattle",
+      "cefrLevels": [
+        "B1",
+        "B2"
+      ],
+      "categories": [
+        "Daily Actions",
+        "Growth & Skills",
+        "Work & Business",
+        "Communication"
+      ],
+      "goalCount": 10,
+      "maxHearts": 4,
+      "rewardCoins": 490,
+      "rewardXp": 975,
+      "bossName": "Meilin",
+      "bossTitle": "Keeper of the Spring Harvest"
     }
   ]
 }

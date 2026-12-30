@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Fern Lens</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9f9d"/><stop offset="0.5" stop-color="#107477"/><stop offset="1" stop-color="#214756"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dd9570"/><stop offset="0.5" stop-color="#c95d32"/><stop offset="1" stop-color="#864235"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffe2b1"/><stop offset="0.5" stop-color="#ffa526"/><stop offset="1" stop-color="#986732"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(13)">
+<rect x="-6" y="-83" width="12" height="132" rx="5" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<path d="M-2 -78 L-2 -34" fill="none" stroke="#fff5d9" stroke-width="2" opacity="0.67"/>
+<rect x="-9" y="-33" width="18" height="60" rx="5" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M-8 -23 L8 -31 M-8 -13 L9 -21 M-8 18 L7 11 M-6 26 L9 20" fill="none" stroke="#ffd86e" stroke-width="2"/>
+<rect x="-11" y="22" width="22" height="8" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="0" cy="49" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="49" rx="6.9" ry="6.9" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.8" cy="46.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+<ellipse cx="0" cy="-133" rx="44" ry="44" fill="url(#gold)" stroke="#302039" stroke-width="5"/>
+<ellipse cx="0" cy="-133" rx="35" ry="35" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-29 -141 Q-17 -167 18 -158 L-20 -114Z" fill="#fffff3" opacity="0.52"/>
+<g transform="translate(-8 -110) rotate(25) scale(1.25 1.25)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<g transform="translate(-9 -112) rotate(-23) scale(0.72 0.72)">
+<path d="M0 0 Q-19 -15 -1 -36 Q19 -17 0 0Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.7"/>
+<path d="M0 -4 L0 -26 M0 -10 L5 -17 M0 -15 L-4 -21" fill="none" stroke="#fff5d9" stroke-width="1.6" opacity="0.77"/>
+</g>
+<rect x="-13" y="-91" width="26" height="22" rx="6" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="0" cy="-77" rx="7" ry="7" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="-77" rx="4.83" ry="4.83" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-1.26" cy="-78.75" rx="1.82" ry="1.05" fill="#fffff3"/>
+</g>
+</svg>

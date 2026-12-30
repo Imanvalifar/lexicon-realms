@@ -1,6 +1,6 @@
 # Lexicon Realms: English Odyssey
 
-A production-grade, offline-first English-learning RPG built with **Flutter**, **Flame**, and **Clean Architecture**. Learners journey through 24 maps and 240 stages, mastering **482 CEFR-graded words (A1–B2)** and **99 grammar sentences** through six arcade games plus a **Smart SRS Review Dojo** — powered by **SM-2 spaced repetition**, active recall, dual coding, bilingual (EN/FA) scaffolding, immediate corrective feedback, adaptive difficulty, and a full progression/gamification loop.
+A production-grade, offline-first English-learning RPG built with **Flutter**, **Flame**, and **Clean Architecture**. Learners journey through 26 maps and 260 stages, mastering **482 CEFR-graded words (A1–B2)** and **99 grammar sentences** through six arcade games plus a **Smart SRS Review Dojo** — powered by **SM-2 spaced repetition**, active recall, dual coding, bilingual (EN/FA) scaffolding, immediate corrective feedback, adaptive difficulty, and a full progression/gamification loop.
 
 ---
 
@@ -68,7 +68,7 @@ Every step uses a two-column layout, including on phones, and scales to fit the 
 
 See [Living background coverage](docs/living-background-coverage.md) for all 60 artwork profiles, scene selection, motion settings and Chrome performance checks.
 
-Each of the 24 islands has three dedicated landscape panels and a matching Home painting in each world. The order in `MapArtStyle.landmarks` runs from the boss down to the starting shore. The game draws one route for both the markers and the equipped hero. Tap the island name to return to the hero, or tap the hero to open the stage preview.
+Each of the 26 islands has three dedicated landscape panels and a matching Home painting in each world. The order in `MapArtStyle.landmarks` runs from the boss down to the starting shore. The game draws one route for both the markers and the equipped hero. Tap the island name to return to the hero, or tap the hero to open the stage preview.
 
 Original AVIF textures now move through registered wind, water and lighting masks. Wider displays reveal shared terrain at the same scale as the banks. Choose Automatic, Low, Medium, High or Ultra in Settings. Device motion preferences take priority.
 
@@ -94,7 +94,7 @@ The campaign mixes three Flutter playfields with three Flame worlds.
 - `assets/database/vocabulary_seed.sqlite.gz` — Openjam offline dictionary snapshot (dataset v0.8.9: **20,962 words**, **36,085 senses** with Persian translations, 20,950 IPA/audio entries, 35 categories, 151 expressions, plus 482 curated game words linked to their dictionary senses). Extracted to app storage on first launch — works 100% offline. Audio MP3s are never bundled; they are cached on demand (40 MB LRU) with offline TTS fallback.
 - `assets/data/vocabulary.json` — 482 curated game words with IPA, POS, CEFR level, category, emoji, EN/FA definitions, EN/FA examples, synonyms, antonyms, collocations.
 - `assets/data/grammar.json` — 99 grammar sentences, 33 cloze items.
-- `assets/data/campaign.json` — 24 islands, 240 stages.
+- `assets/data/campaign.json` — 26 islands, 260 stages.
 - `assets/audio/sfx/*.wav` — 12 synthesized SFX (`tap`, `pop`, `correct`, `wrong`, `coin`, `level_up`, `spell_cast`, `boss_hit`, `forge`, `bridge`, `victory`, `defeat`).
 - `assets/audio/music/ambient_loop.wav` — 16-second crossfaded ambient loop.
 - Fonts: `Fredoka` (display), `Nunito` (body).

@@ -88,7 +88,7 @@ void main() {
       expect(find.byType(TreasureMapTab), findsOneWidget);
       expect(find.text('Wildpaw Isle'), findsOneWidget);
       expect(find.textContaining('Animals'), findsWidgets);
-      expect(find.textContaining('Map 1 of 24'), findsOneWidget);
+      expect(find.textContaining('Map 1 of 26'), findsOneWidget);
       // The player's own hero stands on the map at the active place.
       expect(find.byType(ActiveHeroPreview), findsOneWidget);
 

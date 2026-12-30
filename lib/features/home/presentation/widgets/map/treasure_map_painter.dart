@@ -32,6 +32,7 @@ class TreasureMapPainter extends CustomPainter {
     }
 
     final timber = switch (style) {
+      MapArtStyle.tea ||
       MapArtStyle.pageant ||
       MapArtStyle.voyage ||
       MapArtStyle.dockyard ||

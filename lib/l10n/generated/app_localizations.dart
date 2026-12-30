@@ -8554,6 +8554,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rolling Luggage'**
   String get lookKidBackWhistle;
+
+  /// No description provided for @mapAmberBasin.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber Basin'**
+  String get mapAmberBasin;
+
+  /// No description provided for @mapAmberBasinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace a vanished herd from one footprint to a hall of bones'**
+  String get mapAmberBasinSub;
+
+  /// No description provided for @bossAmberBasin.
+  ///
+  /// In en, this message translates to:
+  /// **'Talas'**
+  String get bossAmberBasin;
+
+  /// No description provided for @bossTitleAmberBasin.
+  ///
+  /// In en, this message translates to:
+  /// **'Curator of Lost Ages'**
+  String get bossTitleAmberBasin;
+
+  /// No description provided for @stageAmberBasin1.
+  ///
+  /// In en, this message translates to:
+  /// **'Footprints in the Sand'**
+  String get stageAmberBasin1;
+
+  /// No description provided for @stageAmberBasin2.
+  ///
+  /// In en, this message translates to:
+  /// **'The Amber Hoist'**
+  String get stageAmberBasin2;
+
+  /// No description provided for @stageAmberBasin3.
+  ///
+  /// In en, this message translates to:
+  /// **'A Dragonfly in Time'**
+  String get stageAmberBasin3;
+
+  /// No description provided for @stageAmberBasin4.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles in Stone'**
+  String get stageAmberBasin4;
+
+  /// No description provided for @stageAmberBasin5.
+  ///
+  /// In en, this message translates to:
+  /// **'A Tent of Clues'**
+  String get stageAmberBasin5;
+
+  /// No description provided for @stageAmberBasin6.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush Away the Dust'**
+  String get stageAmberBasin6;
+
+  /// No description provided for @stageAmberBasin7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Field Journal'**
+  String get stageAmberBasin7;
+
+  /// No description provided for @stageAmberBasin8.
+  ///
+  /// In en, this message translates to:
+  /// **'The Missing Horn'**
+  String get stageAmberBasin8;
+
+  /// No description provided for @stageAmberBasin9.
+  ///
+  /// In en, this message translates to:
+  /// **'A Herd Reunited'**
+  String get stageAmberBasin9;
+
+  /// No description provided for @stageAmberBasin10.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall of Giants'**
+  String get stageAmberBasin10;
+
+  /// No description provided for @mapJadeHighlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Jade Highlands'**
+  String get mapJadeHighlands;
+
+  /// No description provided for @mapJadeHighlandsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry the first tea of spring to the mountain pavilion'**
+  String get mapJadeHighlandsSub;
+
+  /// No description provided for @bossJadeHighlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Meilin'**
+  String get bossJadeHighlands;
+
+  /// No description provided for @bossTitleJadeHighlands.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper of the Spring Harvest'**
+  String get bossTitleJadeHighlands;
+
+  /// No description provided for @stageJadeHighlands1.
+  ///
+  /// In en, this message translates to:
+  /// **'A Cart at Sunrise'**
+  String get stageJadeHighlands1;
+
+  /// No description provided for @stageJadeHighlands2.
+  ///
+  /// In en, this message translates to:
+  /// **'The First Picking'**
+  String get stageJadeHighlands2;
+
+  /// No description provided for @stageJadeHighlands3.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves on the Wind'**
+  String get stageJadeHighlands3;
+
+  /// No description provided for @stageJadeHighlands4.
+  ///
+  /// In en, this message translates to:
+  /// **'Across the Terraces'**
+  String get stageJadeHighlands4;
+
+  /// No description provided for @stageJadeHighlands5.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake the Waterwheel'**
+  String get stageJadeHighlands5;
+
+  /// No description provided for @stageJadeHighlands6.
+  ///
+  /// In en, this message translates to:
+  /// **'A Hint of Jasmine'**
+  String get stageJadeHighlands6;
+
+  /// No description provided for @stageJadeHighlands7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Porcelain Seal'**
+  String get stageJadeHighlands7;
+
+  /// No description provided for @stageJadeHighlands8.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests in the Mist'**
+  String get stageJadeHighlands8;
+
+  /// No description provided for @stageJadeHighlands9.
+  ///
+  /// In en, this message translates to:
+  /// **'Three Quiet Breaths'**
+  String get stageJadeHighlands9;
+
+  /// No description provided for @stageJadeHighlands10.
+  ///
+  /// In en, this message translates to:
+  /// **'The First Cup'**
+  String get stageJadeHighlands10;
+
+  /// No description provided for @lookRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber Curator'**
+  String get lookRelic;
+
+  /// No description provided for @lookWeaponRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Fern Lens'**
+  String get lookWeaponRelic;
+
+  /// No description provided for @lookOutfitRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Coat'**
+  String get lookOutfitRelic;
+
+  /// No description provided for @lookHatRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Horned Sun Hat'**
+  String get lookHatRelic;
+
+  /// No description provided for @lookOffhandRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Ammonite Guard'**
+  String get lookOffhandRelic;
+
+  /// No description provided for @lookBackRelic.
+  ///
+  /// In en, this message translates to:
+  /// **'Survey Pack'**
+  String get lookBackRelic;
+
+  /// No description provided for @lookSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea Envoy'**
+  String get lookSencha;
+
+  /// No description provided for @lookWeaponSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring Blossom Staff'**
+  String get lookWeaponSencha;
+
+  /// No description provided for @lookOutfitSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Jade Robe'**
+  String get lookOutfitSencha;
+
+  /// No description provided for @lookHatSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Bamboo Hat'**
+  String get lookHatSencha;
+
+  /// No description provided for @lookOffhandSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Jasmine Teapot'**
+  String get lookOffhandSencha;
+
+  /// No description provided for @lookBackSencha.
+  ///
+  /// In en, this message translates to:
+  /// **'Camellia Parasol'**
+  String get lookBackSencha;
+
+  /// No description provided for @lookHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dino Daycare'**
+  String get lookHatch;
+
+  /// No description provided for @lookKidToyHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinosaur Puppet'**
+  String get lookKidToyHatch;
+
+  /// No description provided for @lookKidOutfitHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Striped Romper'**
+  String get lookKidOutfitHatch;
+
+  /// No description provided for @lookKidHatHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Bronto Hat'**
+  String get lookKidHatHatch;
+
+  /// No description provided for @lookKidPocketHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Speckled Egg'**
+  String get lookKidPocketHatch;
+
+  /// No description provided for @lookKidBackHatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Plush Spines'**
+  String get lookKidBackHatch;
+
+  /// No description provided for @lookMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic Host'**
+  String get lookMacaron;
+
+  /// No description provided for @lookKidToyMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Macaron Stack'**
+  String get lookKidToyMacaron;
+
+  /// No description provided for @lookKidOutfitMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Icing Apron'**
+  String get lookKidOutfitMacaron;
+
+  /// No description provided for @lookKidHatMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar Bonnet'**
+  String get lookKidHatMacaron;
+
+  /// No description provided for @lookKidPocketMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Smiling Teacup'**
+  String get lookKidPocketMacaron;
+
+  /// No description provided for @lookKidBackMacaron.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic Treats'**
+  String get lookKidBackMacaron;
 }
 
 class _AppLocalizationsDelegate

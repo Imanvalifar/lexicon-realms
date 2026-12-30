@@ -16,11 +16,12 @@ import storybox
 import homestead
 import honors
 import treasures
+import highlands
 from ink import artwork
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURE = ROOT / "lib/features/companions"
-MODULES = [glen, meadow, guilds, playroom, honors, treasures, curtain, storybox, homestead]
+MODULES = [glen, meadow, guilds, playroom, honors, treasures, curtain, storybox, homestead, highlands]
 SLOTS = [
     ("tool", "weaponOrToy", "weapon", "toy"),
     ("coat", "outfit", "outfit", "outfit"),

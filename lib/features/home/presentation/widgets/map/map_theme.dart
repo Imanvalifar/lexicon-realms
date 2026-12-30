@@ -26,6 +26,8 @@ enum MapArtStyle {
   archive,
   weather,
   pageant,
+  strata,
+  tea,
 }
 
 /// Complete hand-tuned colour story for one category treasure map.
@@ -488,6 +490,48 @@ abstract final class TreasureMapThemes {
     deskBottom: Color(0xFF200D24),
   );
 
+  static const _strata = TreasureMapTheme(
+    style: MapArtStyle.strata,
+    portraitTrail: (
+      adult: [.395, .32, .45, .39, .62, .49, .565, .42, .33, .46],
+      kid: [.32, .505, .35, .57, .65, .51, .625, .545, .696, .57],
+    ),
+    paperTop: Color(0xFFFFF4CA),
+    paperBottom: Color(0xFFE7A15A),
+    ink: Color(0xFF4B2020),
+    inkSoft: Color(0xFF923B25),
+    sea: Color(0xFF29878E),
+    seaDeep: Color(0xFF124B5D),
+    land: Color(0xFFAB5730),
+    landLight: Color(0xFFEA9557),
+    sand: Color(0xFFFFD084),
+    accent: Color(0xFF6FFAD1),
+    accentDark: Color(0xFF17706F),
+    deskTop: Color(0xFF803B2F),
+    deskBottom: Color(0xFF34182F),
+  );
+
+  static const _tea = TreasureMapTheme(
+    style: MapArtStyle.tea,
+    portraitTrail: (
+      adult: [.53, .67, .5, .63, .38, .486, .37, .62, .487, .63],
+      kid: [.66, .603, .692, .403, .31, .395, .31, .435, .33, .475],
+    ),
+    paperTop: Color(0xFFFFF3C8),
+    paperBottom: Color(0xFFBCDD88),
+    ink: Color(0xFF143D36),
+    inkSoft: Color(0xFF32564C),
+    sea: Color(0xFF4EA99B),
+    seaDeep: Color(0xFF165D62),
+    land: Color(0xFF4D9650),
+    landLight: Color(0xFFB6DD67),
+    sand: Color(0xFFFFD49C),
+    accent: Color(0xFFFFA375),
+    accentDark: Color(0xFFBB3525),
+    deskTop: Color(0xFF23513C),
+    deskBottom: Color(0xFF0C2836),
+  );
+
   static const Map<String, TreasureMapTheme> byKey = {
     'jungle': _jungle,
     'feast': _feast,
@@ -513,6 +557,8 @@ abstract final class TreasureMapThemes {
     'archive': _archive,
     'weather': _weather,
     'pageant': _pageant,
+    'strata': _strata,
+    'tea': _tea,
   };
 
   static TreasureMapTheme resolve(String key) => byKey[key] ?? _jungle;

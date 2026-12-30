@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
+import 'package:lexicon_realms/core/utils/persian_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Rounded, glowing tappable Flame component with cached TextPainter rendering,
@@ -53,7 +54,11 @@ class GlowButton extends PositionComponent with TapCallbacks {
   void pulse() => _pressScale = 1.1;
 
   void _rebuildText() {
-    if (_cachedLabel == label && _cachedSub == subLabel && _cachedFontSize == fontSize) return;
+    if (_cachedLabel == label &&
+        _cachedSub == subLabel &&
+        _cachedFontSize == fontSize) {
+      return;
+    }
     _cachedLabel = label;
     _cachedSub = subLabel;
     _cachedFontSize = fontSize;
@@ -61,6 +66,9 @@ class GlowButton extends PositionComponent with TapCallbacks {
     _labelPainter?.dispose();
     _subPainter?.dispose();
     final width = math.max(1.0, size.x - 20);
+    // A translation round can switch scripts independently of the UI locale.
+    // Flame paints outside the app's inherited TextTheme.
+    final direction = directionForText(label);
     _labelPainter = TextPainter(
       text: TextSpan(
         text: label,
@@ -69,11 +77,12 @@ class GlowButton extends PositionComponent with TapCallbacks {
           fontSize: subLabel != null ? fontSize * 0.92 : fontSize,
           fontWeight: FontWeight.w700,
           fontFamily: fontFamily,
-          height: 1.1,
+          fontFamilyFallback: const ['NotoSansArabic'],
+          height: direction == TextDirection.rtl ? 1.3 : 1.1,
         ),
       ),
       textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
+      textDirection: direction,
       maxLines: subLabel != null ? 2 : null,
     )..layout(maxWidth: width);
 
@@ -86,10 +95,11 @@ class GlowButton extends PositionComponent with TapCallbacks {
             fontSize: fontSize * 0.58,
             fontWeight: FontWeight.w600,
             fontFamily: 'Nunito',
+            fontFamilyFallback: const ['NotoSansArabic'],
           ),
         ),
         textAlign: TextAlign.center,
-        textDirection: TextDirection.ltr,
+        textDirection: directionForText(subLabel!),
         maxLines: 1,
         ellipsis: '…',
       )..layout(maxWidth: width);
@@ -108,7 +118,9 @@ class GlowButton extends PositionComponent with TapCallbacks {
   @override
   void render(Canvas canvas) {
     _rebuildText();
-    final actualShake = _shakeTimer > 0 ? math.sin(_shakeTimer * 60) * 22 * _shakeTimer : 0.0;
+    final actualShake = _shakeTimer > 0
+        ? math.sin(_shakeTimer * 60) * 22 * _shakeTimer
+        : 0.0;
 
     canvas.save();
     canvas.translate(size.x / 2 + actualShake, size.y / 2);
@@ -127,11 +139,14 @@ class GlowButton extends PositionComponent with TapCallbacks {
     final baseColor = highlightCorrect
         ? const Color(0xFF10B981)
         : highlightWrong
-            ? const Color(0xFFEF4444)
-            : color;
+        ? const Color(0xFFEF4444)
+        : color;
 
     // Drop lip / 3D base
-    canvas.drawRRect(lipRect, Paint()..color = baseColor.withValues(alpha: 0.35));
+    canvas.drawRRect(
+      lipRect,
+      Paint()..color = baseColor.withValues(alpha: 0.35),
+    );
     // Outer glow
     canvas.drawRRect(
       rrect.inflate(4),
@@ -144,11 +159,11 @@ class GlowButton extends PositionComponent with TapCallbacks {
     final bodyPaint = Paint()
       ..shader = LinearGradient(
         colors: effectiveEnabled
-            ? [
-                Color.lerp(baseColor, Colors.white, 0.14)!,
-                baseColor,
-              ]
-            : [baseColor.withValues(alpha: 0.45), baseColor.withValues(alpha: 0.45)],
+            ? [Color.lerp(baseColor, Colors.white, 0.14)!, baseColor]
+            : [
+                baseColor.withValues(alpha: 0.45),
+                baseColor.withValues(alpha: 0.45),
+              ],
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
       ).createShader(rrect.outerRect);

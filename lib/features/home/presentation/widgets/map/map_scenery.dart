@@ -33,6 +33,8 @@ extension MapScenery on MapArtStyle {
     MapArtStyle.archive => const ['cosmos', 'scrolls', 'ink'],
     MapArtStyle.weather => const ['tempest', 'cistern', 'mooring'],
     MapArtStyle.pageant => const ['proscenium', 'carousel', 'costumes'],
+    MapArtStyle.strata => const ['frill', 'digsite', 'amberlift'],
+    MapArtStyle.tea => const ['verdure', 'millpond', 'teacart'],
   };
 }
 

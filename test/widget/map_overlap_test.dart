@@ -51,8 +51,9 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
 
-  for (final (upper, lower, rightBank, regions) in [
+  for (final (art, upper, lower, rightBank, regions) in [
     (
+      GameArt.adult,
       'guardian',
       'canopy',
       false,
@@ -63,6 +64,7 @@ void main() {
       ],
     ),
     (
+      GameArt.adult,
       'canopy',
       'brook',
       true,
@@ -71,12 +73,33 @@ void main() {
         Rect.fromLTRB(394, 39, 431, 98), // waterfall
       ],
     ),
+    (
+      GameArt.adult,
+      'frill',
+      'digsite',
+      false,
+      const [Rect.fromLTRB(53, 62, 70, 110)], // Tent peak
+    ),
+    (
+      GameArt.adult,
+      'digsite',
+      'amberlift',
+      true,
+      const [Rect.fromLTRB(306, 58, 337, 112)], // Crane beam
+    ),
+    (
+      GameArt.kid,
+      'digsite',
+      'amberlift',
+      true,
+      const [Rect.fromLTRB(380, 124, 437, 153)], // Dinosaur's forehead
+    ),
   ]) {
     test(
-      'Wildpaw $lower is opaque at every motion tier and bank width',
+      '$art $lower stays opaque under $upper at every motion tier and bank width',
       () async {
-        final above = MapAssets.panel(upper, GameArt.adult);
-        final below = MapAssets.panel(lower, GameArt.adult);
+        final above = MapAssets.panel(upper, art);
+        final below = MapAssets.panel(lower, art);
         final image = await AvifAsset(above.source).decodeImage();
         final source = await AvifAsset(below.source).decodeImage();
         final tile = await AvifAsset(above.clearing).decodeImage();

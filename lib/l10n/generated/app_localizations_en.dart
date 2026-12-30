@@ -4483,4 +4483,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookKidBackWhistle => 'Rolling Luggage';
+
+  @override
+  String get mapAmberBasin => 'Amber Basin';
+
+  @override
+  String get mapAmberBasinSub =>
+      'Trace a vanished herd from one footprint to a hall of bones';
+
+  @override
+  String get bossAmberBasin => 'Talas';
+
+  @override
+  String get bossTitleAmberBasin => 'Curator of Lost Ages';
+
+  @override
+  String get stageAmberBasin1 => 'Footprints in the Sand';
+
+  @override
+  String get stageAmberBasin2 => 'The Amber Hoist';
+
+  @override
+  String get stageAmberBasin3 => 'A Dragonfly in Time';
+
+  @override
+  String get stageAmberBasin4 => 'Circles in Stone';
+
+  @override
+  String get stageAmberBasin5 => 'A Tent of Clues';
+
+  @override
+  String get stageAmberBasin6 => 'Brush Away the Dust';
+
+  @override
+  String get stageAmberBasin7 => 'The Field Journal';
+
+  @override
+  String get stageAmberBasin8 => 'The Missing Horn';
+
+  @override
+  String get stageAmberBasin9 => 'A Herd Reunited';
+
+  @override
+  String get stageAmberBasin10 => 'Hall of Giants';
+
+  @override
+  String get mapJadeHighlands => 'Jade Highlands';
+
+  @override
+  String get mapJadeHighlandsSub =>
+      'Carry the first tea of spring to the mountain pavilion';
+
+  @override
+  String get bossJadeHighlands => 'Meilin';
+
+  @override
+  String get bossTitleJadeHighlands => 'Keeper of the Spring Harvest';
+
+  @override
+  String get stageJadeHighlands1 => 'A Cart at Sunrise';
+
+  @override
+  String get stageJadeHighlands2 => 'The First Picking';
+
+  @override
+  String get stageJadeHighlands3 => 'Leaves on the Wind';
+
+  @override
+  String get stageJadeHighlands4 => 'Across the Terraces';
+
+  @override
+  String get stageJadeHighlands5 => 'Wake the Waterwheel';
+
+  @override
+  String get stageJadeHighlands6 => 'A Hint of Jasmine';
+
+  @override
+  String get stageJadeHighlands7 => 'The Porcelain Seal';
+
+  @override
+  String get stageJadeHighlands8 => 'Guests in the Mist';
+
+  @override
+  String get stageJadeHighlands9 => 'Three Quiet Breaths';
+
+  @override
+  String get stageJadeHighlands10 => 'The First Cup';
+
+  @override
+  String get lookRelic => 'Amber Curator';
+
+  @override
+  String get lookWeaponRelic => 'Fern Lens';
+
+  @override
+  String get lookOutfitRelic => 'Field Coat';
+
+  @override
+  String get lookHatRelic => 'Horned Sun Hat';
+
+  @override
+  String get lookOffhandRelic => 'Ammonite Guard';
+
+  @override
+  String get lookBackRelic => 'Survey Pack';
+
+  @override
+  String get lookSencha => 'Tea Envoy';
+
+  @override
+  String get lookWeaponSencha => 'Spring Blossom Staff';
+
+  @override
+  String get lookOutfitSencha => 'Jade Robe';
+
+  @override
+  String get lookHatSencha => 'Bamboo Hat';
+
+  @override
+  String get lookOffhandSencha => 'Jasmine Teapot';
+
+  @override
+  String get lookBackSencha => 'Camellia Parasol';
+
+  @override
+  String get lookHatch => 'Dino Daycare';
+
+  @override
+  String get lookKidToyHatch => 'Dinosaur Puppet';
+
+  @override
+  String get lookKidOutfitHatch => 'Striped Romper';
+
+  @override
+  String get lookKidHatHatch => 'Baby Bronto Hat';
+
+  @override
+  String get lookKidPocketHatch => 'Speckled Egg';
+
+  @override
+  String get lookKidBackHatch => 'Plush Spines';
+
+  @override
+  String get lookMacaron => 'Picnic Host';
+
+  @override
+  String get lookKidToyMacaron => 'Macaron Stack';
+
+  @override
+  String get lookKidOutfitMacaron => 'Icing Apron';
+
+  @override
+  String get lookKidHatMacaron => 'Sugar Bonnet';
+
+  @override
+  String get lookKidPocketMacaron => 'Smiling Teacup';
+
+  @override
+  String get lookKidBackMacaron => 'Picnic Treats';
 }

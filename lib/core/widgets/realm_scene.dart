@@ -35,6 +35,8 @@ abstract final class RealmArt {
     'celestial_archive': (adult: 'archive', kid: 'dreamstack'),
     'stormglass_reach': (adult: 'stormglass', kid: 'drizzle'),
     'lantern_opera': (adult: 'footlights', kid: 'puppetshow'),
+    'amber_basin': (adult: 'amberhall', kid: 'nestling'),
+    'jade_highlands': (adult: 'teahouse', kid: 'picniccup'),
   };
 
   static String path(

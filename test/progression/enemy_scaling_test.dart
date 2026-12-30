@@ -71,7 +71,7 @@ void main() {
     test('Shop exposes only purchasable gear items in every mode', () {
       for (final mode in WorldMode.values) {
         final items = CompanionCatalog.itemsFor(mode);
-        expect(items, hasLength(mode.isAdult ? 187 : 155));
+        expect(items, hasLength(mode.isAdult ? 197 : 165));
         expect(items.every((i) => i.costCoins > 0), isTrue);
         expect(items.every((i) => i.worldMode == mode), isTrue);
       }

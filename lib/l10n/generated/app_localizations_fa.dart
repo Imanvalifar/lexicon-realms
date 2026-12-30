@@ -4479,4 +4479,161 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lookKidBackWhistle => 'چمدان چرخ‌دار';
+
+  @override
+  String get mapAmberBasin => 'حوضهٔ کهربا';
+
+  @override
+  String get mapAmberBasinSub =>
+      'رد گلهٔ گمشده را از یک جای پا تا تالار استخوان‌ها دنبال کن';
+
+  @override
+  String get bossAmberBasin => 'تالاس';
+
+  @override
+  String get bossTitleAmberBasin => 'نگهبان دوران گمشده';
+
+  @override
+  String get stageAmberBasin1 => 'رد پا در شن';
+
+  @override
+  String get stageAmberBasin2 => 'بالابر کهربا';
+
+  @override
+  String get stageAmberBasin3 => 'سنجاقکی در دل زمان';
+
+  @override
+  String get stageAmberBasin4 => 'دایره‌هایی در سنگ';
+
+  @override
+  String get stageAmberBasin5 => 'چادر سرنخ‌ها';
+
+  @override
+  String get stageAmberBasin6 => 'گرد و خاک را بزدای';
+
+  @override
+  String get stageAmberBasin7 => 'دفتر کاوش';
+
+  @override
+  String get stageAmberBasin8 => 'شاخ گمشده';
+
+  @override
+  String get stageAmberBasin9 => 'بازگشت گله';
+
+  @override
+  String get stageAmberBasin10 => 'تالار غول‌ها';
+
+  @override
+  String get mapJadeHighlands => 'بلندی‌های یشم';
+
+  @override
+  String get mapJadeHighlandsSub => 'نخستین چای بهاری را به کوشک کوهستان برسان';
+
+  @override
+  String get bossJadeHighlands => 'می‌لین';
+
+  @override
+  String get bossTitleJadeHighlands => 'نگهبان برداشت بهاری';
+
+  @override
+  String get stageJadeHighlands1 => 'گاری در سپیده‌دم';
+
+  @override
+  String get stageJadeHighlands2 => 'نخستین برداشت';
+
+  @override
+  String get stageJadeHighlands3 => 'برگ‌ها در باد';
+
+  @override
+  String get stageJadeHighlands4 => 'از میان کشتزارهای پلکانی';
+
+  @override
+  String get stageJadeHighlands5 => 'چرخ آسیاب را به راه بینداز';
+
+  @override
+  String get stageJadeHighlands6 => 'اندکی عطر یاس';
+
+  @override
+  String get stageJadeHighlands7 => 'مهر چینی';
+
+  @override
+  String get stageJadeHighlands8 => 'مهمانان در مه';
+
+  @override
+  String get stageJadeHighlands9 => 'سه نفس آرام';
+
+  @override
+  String get stageJadeHighlands10 => 'نخستین فنجان';
+
+  @override
+  String get lookRelic => 'موزه‌دار کهربا';
+
+  @override
+  String get lookWeaponRelic => 'ذره‌بین سرخس';
+
+  @override
+  String get lookOutfitRelic => 'کت کاوش';
+
+  @override
+  String get lookHatRelic => 'کلاه آفتابی شاخ‌دار';
+
+  @override
+  String get lookOffhandRelic => 'سپر آمونیت';
+
+  @override
+  String get lookBackRelic => 'کولهٔ کاوش';
+
+  @override
+  String get lookSencha => 'سفیر چای';
+
+  @override
+  String get lookWeaponSencha => 'عصای شکوفهٔ بهار';
+
+  @override
+  String get lookOutfitSencha => 'ردای یشمی';
+
+  @override
+  String get lookHatSencha => 'کلاه بامبو';
+
+  @override
+  String get lookOffhandSencha => 'قوری یاس';
+
+  @override
+  String get lookBackSencha => 'چتر کاملیا';
+
+  @override
+  String get lookHatch => 'پرستار دایناسورها';
+
+  @override
+  String get lookKidToyHatch => 'عروسک دایناسور';
+
+  @override
+  String get lookKidOutfitHatch => 'سرهمی راه‌راه';
+
+  @override
+  String get lookKidHatHatch => 'کلاه بچه‌دایناسور';
+
+  @override
+  String get lookKidPocketHatch => 'تخم خال‌دار';
+
+  @override
+  String get lookKidBackHatch => 'تیغه‌های مخملی';
+
+  @override
+  String get lookMacaron => 'میزبان پیک‌نیک';
+
+  @override
+  String get lookKidToyMacaron => 'برج ماکارون';
+
+  @override
+  String get lookKidOutfitMacaron => 'پیش‌بند خامه‌ای';
+
+  @override
+  String get lookKidHatMacaron => 'کلاه شکری';
+
+  @override
+  String get lookKidPocketMacaron => 'فنجان خندان';
+
+  @override
+  String get lookKidBackMacaron => 'خوراکی‌های پیک‌نیک';
 }

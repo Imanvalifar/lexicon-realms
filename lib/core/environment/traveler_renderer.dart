@@ -7,6 +7,7 @@ import 'passage.dart';
 part 'flying_travelers.dart';
 part 'walking_travelers.dart';
 part 'small_travelers.dart';
+part 'garden_travelers.dart';
 part 'water_and_wind.dart';
 
 const _ink = Color(0xff2e233c);
@@ -147,21 +148,28 @@ class TravelerRenderer {
           // Lock stride to distance travelled, including the slowdown at a turn.
           final steps = progress * travel / (scale * 17);
           _walk(canvas, path.actor, t, facing, steps, velocity.abs(), detail);
+        case Traveler.monarch:
+          _monarch(canvas, t, facing, detail);
+        case Traveler.skink:
         case Traveler.mouse:
         case Traveler.crab:
         case Traveler.rabbit:
           final dx = last - first;
           final dy = (path.endY - path.startY) * height;
           final stride = progress * math.sqrt(dx * dx + dy * dy) / (scale * 22);
-          _scurry(
-            canvas,
-            path.actor,
-            t,
-            facing,
-            stride,
-            velocity.abs(),
-            detail,
-          );
+          if (path.actor == Traveler.skink) {
+            _skink(canvas, t, facing, stride, velocity.abs(), detail);
+          } else {
+            _scurry(
+              canvas,
+              path.actor,
+              t,
+              facing,
+              stride,
+              velocity.abs(),
+              detail,
+            );
+          }
         case Traveler.koi:
         case Traveler.reefFish:
           _swim(canvas, path.actor, t, facing, detail);

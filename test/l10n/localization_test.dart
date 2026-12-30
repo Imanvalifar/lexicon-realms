@@ -88,6 +88,8 @@ void main() {
         'celestial_archive',
         'stormglass_reach',
         'lantern_opera',
+        'amber_basin',
+        'jade_highlands',
       ];
       final stageIds = [
         for (final mapId in mapIds) for (var i = 1; i <= 10; i++) '${mapId}_$i',
@@ -102,12 +104,23 @@ void main() {
 
       expect(fa.bossName('Grumbleclaw'), isNot('Grumbleclaw'));
       expect(fa.bossName('Astral Archon'), isNot('Astral Archon'));
-      for (final name in ['Vesper Gale', 'Miranel', 'Clover', 'Peaches']) {
+      for (final name in [
+        'Vesper Gale',
+        'Miranel',
+        'Clover',
+        'Peaches',
+        'Talas',
+        'Meilin',
+        'Pip',
+        'Boba',
+      ]) {
         expect(fa.bossName(name), isNot(name));
       }
       for (final name in [
         'Keeper of the Stormglass',
         'Maestro of the Twin Masks',
+        'Curator of Lost Ages',
+        'Keeper of the Spring Harvest',
       ]) {
         expect(fa.bossTitle(name), isNot(name));
       }
