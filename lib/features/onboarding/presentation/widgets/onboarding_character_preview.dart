@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,7 +103,7 @@ class OnboardingCharacterPreview extends StatelessWidget {
                 child: CompanionFigure(
                   key: ValueKey(spec.id),
                   companionId: spec.id,
-                  level: 3,
+                  level: HeroVisualCatalog.starterLevel,
                   size: compact ? 94 : 176,
                   animate: true,
                   interactive: true,

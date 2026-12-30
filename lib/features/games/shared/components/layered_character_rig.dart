@@ -28,7 +28,7 @@ class LayeredCharacterRig {
   }) {
     final id = profile.activeCompanionIdFor(worldMode);
     final spec = CompanionCatalog.byId(id);
-    final equipped = profile.equippedItemsFor(id);
+    final equipped = profile.visibleEquipmentFor(id);
     return LayeredCharacterRig(
       layer: HeroVisualCatalog.resolveLayers(id, equipped),
       level: profile.companionLevel(id),
@@ -180,11 +180,10 @@ class ActiveHeroPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = profile.activeCompanionIdFor(context.worldPalette.mode);
     final level = profile.companionLevel(id);
-    final equipped = profile.equippedItemsFor(id);
     return CompanionFigure(
       companionId: id,
       level: level,
-      equippedItems: equipped,
+      profile: profile,
       size: size,
       animate: animate,
       showPedestal: showPedestal,

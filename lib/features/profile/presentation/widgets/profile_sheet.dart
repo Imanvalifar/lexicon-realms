@@ -172,7 +172,7 @@ class _ProfileSheetState extends State<ProfileSheet> {
                     children: [
                       _IdentityCard(
                         companionId: companionId,
-                        equippedItems: profile.equippedItemsFor(companionId),
+                        equippedItems: profile.visibleEquipmentFor(companionId),
                         name: profile.name,
                         rank: context.l10n.rankTitle(profile.level),
                         level: profile.level,

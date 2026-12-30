@@ -4,6 +4,7 @@ import 'package:lexicon_realms/core/environment/environment_quality.dart';
 import 'package:lexicon_realms/core/services/svg_picture_cache.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
+import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../catalog/hero_visual_catalog.dart';
@@ -18,7 +19,7 @@ class CompanionFigure extends StatefulWidget {
     super.key,
     required this.companionId,
     required this.level,
-    this.equippedItems = const {},
+    this.profile,
     this.size = 140,
     this.animate = true,
     this.showPedestal = true,
@@ -26,11 +27,31 @@ class CompanionFigure extends StatefulWidget {
     this.interactive = false,
     this.reactionTrigger = 0,
     this.onCharacterTap,
-  });
+  }) : _preview = null;
+
+  /// Shop artwork may include pieces the player hasn't purchased.
+  const CompanionFigure.preview({
+    super.key,
+    required this.companionId,
+    required this.level,
+    required Map<String, String> equippedItems,
+    this.size = 140,
+    this.animate = true,
+    this.interactive = false,
+    this.onCharacterTap,
+  }) : profile = null,
+       _preview = equippedItems,
+       showPedestal = true,
+       contact = null,
+       reactionTrigger = 0;
+
+  final PlayerProfile? profile;
+  final Map<String, String>? _preview;
+  Map<String, String> get equippedItems =>
+      _preview ?? profile?.visibleEquipmentFor(companionId) ?? const {};
 
   final String companionId;
   final int level;
-  final Map<String, String> equippedItems;
   final double size;
   final bool animate;
   final bool showPedestal;

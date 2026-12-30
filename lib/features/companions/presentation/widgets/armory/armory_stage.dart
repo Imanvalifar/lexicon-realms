@@ -133,7 +133,7 @@ class ArmoryStage extends StatelessWidget {
     final actor = CompanionFigure(
       companionId: hero.id,
       level: level,
-      equippedItems: profile.equippedItemsFor(hero.id),
+      profile: profile,
       interactive: true,
       reactionTrigger: reaction,
       onCharacterTap: (_, _) => onReact,

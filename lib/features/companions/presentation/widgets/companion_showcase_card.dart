@@ -26,7 +26,6 @@ class CompanionShowcaseCard extends StatelessWidget {
     final compId = profile.activeCompanionIdFor(palette.mode);
     final spec = CompanionCatalog.byId(compId);
     final level = profile.companionLevel(compId);
-    final equipped = profile.equippedItemsFor(compId);
     final tierTitle = CompanionSpec.tierTitle(level, palette.mode);
     final tier = CompanionSpec.tierForLevel(level);
     final isMax = level >= 10;
@@ -67,7 +66,7 @@ class CompanionShowcaseCard extends StatelessWidget {
                 child: CompanionFigure(
                   companionId: spec.id,
                   level: level,
-                  equippedItems: equipped,
+                  profile: profile,
                   size: 118,
                 ),
               ),

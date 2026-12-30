@@ -98,7 +98,7 @@ class LookCard extends StatelessWidget {
                       FittedBox(
                         fit: BoxFit.contain,
                         alignment: Alignment.bottomCenter,
-                        child: CompanionFigure(
+                        child: CompanionFigure.preview(
                           companionId: hero,
                           level: level,
                           equippedItems: look.equipment,

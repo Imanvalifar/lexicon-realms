@@ -69,7 +69,7 @@ class _FittingRoomState extends State<FittingRoom> {
     final isSanctuary =
         look != null &&
         SanctuaryBackdrop.values.any((scene) => scene.id == look.setting);
-    final equipment = profile.equippedItemsFor(hero);
+    final equipment = profile.visibleEquipmentFor(hero);
     final fitting = _full
         ? look!.equipment
         : {...equipment, _item.slot.storageKey: _item.id};
@@ -100,7 +100,7 @@ class _FittingRoomState extends State<FittingRoom> {
         Center(
           child: LayoutBuilder(
             builder: (context, box) {
-              return CompanionFigure(
+              return CompanionFigure.preview(
                 key: const Key('live-fitting'),
                 companionId: hero,
                 level: profile.companionLevel(hero),
@@ -209,7 +209,7 @@ class _FittingRoomState extends State<FittingRoom> {
     final l = context.l10n;
     final p = context.worldPalette;
     final look = _look;
-    final current = profile.equippedItemsFor(hero);
+    final current = profile.visibleEquipmentFor(hero);
     final owned = profile.ownedShopItemIds;
     final ownedCount = _items.where((e) => owned.contains(e.id)).length;
     final equipped = current[_item.slot.storageKey] == _item.id;

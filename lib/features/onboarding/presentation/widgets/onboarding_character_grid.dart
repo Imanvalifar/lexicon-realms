@@ -1,5 +1,6 @@
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,7 +128,7 @@ class _CharacterCard extends StatelessWidget {
                             fit: BoxFit.scaleDown,
                             child: CompanionFigure(
                               companionId: spec.id,
-                              level: 2,
+                              level: HeroVisualCatalog.starterLevel,
                               size: compact ? 52 : 78,
                               animate: false,
                               showPedestal: false,
