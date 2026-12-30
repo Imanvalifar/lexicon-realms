@@ -3205,6 +3205,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStepAccount => 'Account';
 
   @override
+  String get onboardingSaveError =>
+      'Couldn’t save your choices. Please try again.';
+
+  @override
   String get onboardingBack => 'Back';
 
   @override
@@ -3223,11 +3227,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingLanguageEyebrow => 'Welcome, traveller';
 
   @override
-  String get onboardingLanguageTitle => 'Choose your languages';
+  String get onboardingLanguageTitle => 'Learn English through play';
 
   @override
   String get onboardingLanguageSubtitle =>
-      'Tell us the language you think in and the one you want to master. We’ll shape every lesson around you.';
+      'Choose your first course. Each quest teaches new words.';
 
   @override
   String get onboardingNativeLabel => 'I speak';
@@ -3247,7 +3251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingLanguageMoreSoon =>
-      'More languages are on the way. Each flag is added only when a full course is ready — never as a shallow translation.';
+      'Persian to English works offline. More courses are coming soon.';
 
   @override
   String get onboardingSelectBothHint => 'Select both languages to continue';
@@ -3260,17 +3264,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingWorldSubtitle =>
-      'The same English journey, two completely different atmospheres. Pick the one that makes you want to come back every day.';
+      'Both worlds teach the same English lessons. Switch anytime in Settings.';
 
   @override
-  String get onboardingWorldAdultTag => 'For adults & teens';
+  String get onboardingWorldAdultTag => 'Teens and adults';
 
   @override
   String get onboardingWorldAdultTitle => 'Knight’s Citadel';
 
   @override
   String get onboardingWorldAdultDescription =>
-      'A sleek dark-fantasy realm of obsidian halls, arcane libraries and tactical word battles. Forge a hero, grow from a ragged squire to a mythic sovereign, and master English through focused, high-stakes adventures.';
+      'Win word battles and earn gear for your hero.';
 
   @override
   String get onboardingWorldAdultFeature1 => 'Tactical RPG progression';
@@ -3282,14 +3286,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingWorldAdultFeature3 => 'Epic illustrated stories';
 
   @override
-  String get onboardingWorldChildTag => 'For kids & young explorers';
+  String get onboardingWorldChildTag => 'Kids';
 
   @override
   String get onboardingWorldChildTitle => 'Animal Kingdom';
 
   @override
   String get onboardingWorldChildDescription =>
-      'A bright storybook meadow full of friendly animals, playful mini-games and gentle lessons. Every new word is an adventure with a cuddly buddy who grows alongside you.';
+      'Play word games and dress up your animal friend.';
 
   @override
   String get onboardingWorldChildFeature1 => 'Playful learning games';
@@ -3317,23 +3321,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingHeroEyebrow => 'Your legend starts here';
 
   @override
-  String get onboardingHeroTitle => 'Name your hero';
+  String get onboardingHeroTitle => 'Choose your companion';
 
   @override
   String get onboardingHeroSubtitle =>
-      'Pick a name and a companion for the journey. Every character is free — you’ll only spend coins on outfits and gear later.';
+      'Pick one of eight for free and give them a name.';
 
   @override
-  String get onboardingNameLabel => 'Hero name';
+  String get onboardingNameLabel => 'Name';
 
   @override
-  String get onboardingNameHint => 'Type a name you love';
+  String get onboardingNameHint => '2 to 20 characters';
 
   @override
   String get onboardingNameIdea => 'Surprise me';
 
   @override
-  String get onboardingNameError => 'Enter at least 2 characters';
+  String get onboardingNameError => 'Use 2 to 20 characters.';
 
   @override
   String get onboardingChooseCharacter => 'Choose your character';
@@ -3358,11 +3362,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPlacementEyebrow => 'Tailored to your level';
 
   @override
-  String get onboardingPlacementTitle => 'Discover your English level';
+  String get onboardingPlacementTitle => 'Find your starting level';
 
   @override
   String get onboardingPlacementSubtitle =>
-      'Take a quick 10-question placement exam. We’ll measure where you are and tune your word journey from there.';
+      'Answer up to 10 questions to find your English level, from A1 to C1. It takes about 3 minutes.';
 
   @override
   String get onboardingPlacementBullet1 => '10 adaptive questions across A1–C1';
@@ -3377,11 +3381,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPlacementStart => 'Start placement exam';
 
   @override
-  String get onboardingPlacementSkip => 'Skip for now — start at A1';
+  String get onboardingPlacementSkip => 'Skip and start at A1';
 
   @override
   String get onboardingPlacementSkipNote =>
-      'Skipping is totally fine. You can retake this exam anytime from Settings.';
+      'You can take the test again in Settings.';
 
   @override
   String get onboardingPlacementDoneTitle => 'Your level is ready';
@@ -3402,7 +3406,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingAccountSubtitle =>
-      'Create a free account to keep your hero, streak and progress safe across devices. No account? No problem — you can explore as a guest first.';
+      'Sign in to sync your progress across devices, or play offline as a guest.';
 
   @override
   String get onboardingAccountBenefit1Title => 'Cloud backup';
@@ -3429,14 +3433,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingAccountCreate => 'Create free account';
 
   @override
-  String get onboardingAccountSignIn => 'I already have an account';
+  String get onboardingAccountSignIn => 'Sign in';
 
   @override
-  String get onboardingAccountSkip => 'Continue without an account';
+  String get onboardingAccountSkip => 'Play as a guest';
 
   @override
   String get onboardingAccountGuestNote =>
-      'You can sign in later from your profile at any time.';
+      'Guest progress stays on this device. Sign in later from your profile.';
 
   @override
   String get placementExamTitle => 'Placement exam';

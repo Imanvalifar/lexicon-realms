@@ -28,28 +28,11 @@ abstract final class HeroVisualCatalog {
     'knight_lyra': 'lyra',
   };
 
-  /// Used when a shared equipment slot is empty.
-  static const Map<String, String> _defaultBody = {
-    'ranger_sylva': 'outfit_ranger',
-    'mage_orin': 'outfit_mage',
-    'rogue_kael': 'outfit_rogue',
-    'warden_eira': 'outfit_frost',
-    'weaver_nima': 'outfit_dunes',
-    'smith_azra': 'outfit_forge',
-    'knight_aldric': 'outfit_rags_knight',
-    'knight_lyra': 'outfit_rags_paladin',
-  };
-
-  static const Map<String, String> _defaultWeapon = {
-    'ranger_sylva': 'weapon_elven_bow',
-    'mage_orin': 'weapon_blue_staff',
-    'rogue_kael': 'weapon_twin_daggers',
-    'warden_eira': 'weapon_frost',
-    'weaver_nima': 'weapon_dunes',
-    'smith_azra': 'weapon_forge',
-    'knight_aldric': 'weapon_rusty_sword',
-    'knight_lyra': 'weapon_worn_staff',
-  };
+  /// Neutral layers are artwork only. They are never added to inventory.
+  /// Pets use their own body and face with every accessory slot empty.
+  static const starterLevel = 1;
+  static const starterOutfit = 'outfit_rags_knight';
+  static const starterWeapon = 'weapon_rusty_sword';
 
   /// Shop item ID -> part stem under `assets/images/<world>/companions/<kind>/`.
   static const Map<String, String> _itemStems = {
@@ -142,9 +125,11 @@ abstract final class HeroVisualCatalog {
   static String? defaultWeaponAsset(String companionId) {
     final id = CompanionCatalog.resolveId(companionId);
     if (CompanionCatalog.byId(id).worldMode.isChildren) return null;
-    return assetForStem(_defaultWeapon[id] ?? 'weapon_rusty_sword');
+    return assetForStem(starterWeapon);
   }
 
+  /// Low-level composition for a validated player wardrobe or an explicit
+  /// try-on. Always enforce world and slot, even in the fitting room.
   static HeroLayerSpec resolveLayers(
     String companionId,
     Map<String, String> equipped,
@@ -199,9 +184,7 @@ abstract final class HeroVisualCatalog {
       backPath: parts[CompanionItemSlot.cloakOrAura],
       weaponPath: tool ?? defaultWeaponAsset(canonicalId),
       steadyGrip: steadyHandhelds.contains(ids[CompanionItemSlot.weaponOrToy]),
-      bodyPath:
-          outfit ??
-          assetForStem(_defaultBody[canonicalId] ?? 'outfit_rags_knight'),
+      bodyPath: outfit ?? assetForStem(starterOutfit),
       offhandPath: parts[CompanionItemSlot.shieldOrBadge],
       headPath: assetForStem('head_$head'),
       eyesPath: assetForStem('eyes_$headKey'),

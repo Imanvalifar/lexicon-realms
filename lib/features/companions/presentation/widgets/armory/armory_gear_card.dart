@@ -68,7 +68,7 @@ class ArmoryGearCard extends StatelessWidget {
                           child: FittedBox(
                             fit: BoxFit.contain,
                             child: onHero
-                                ? CompanionFigure(
+                                ? CompanionFigure.preview(
                                     companionId: activeCompanionId,
                                     level: companionLevel,
                                     equippedItems: {

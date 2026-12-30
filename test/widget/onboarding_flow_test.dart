@@ -6,11 +6,14 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_exam_page.dart';
+import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/widgets/placement_option_tile.dart';
+import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +26,7 @@ void main() {
     WidgetTester tester, {
     required Map<String, dynamic> settings,
     Map<String, dynamic>? profile,
+    Map<String, dynamic>? draft,
     Size size = const Size(1440, 900),
     bool useDiskCurriculum = false,
   }) async {
@@ -37,6 +41,7 @@ void main() {
         'persianHintsEnabled': false,
         ...settings,
       }),
+      if (draft != null) 'onboarding_draft_v1': jsonEncode(draft),
       if (profile != null) 'player_profile_v1': jsonEncode(profile),
     });
     await tester.runAsync(() => sl.reset());
@@ -64,8 +69,177 @@ void main() {
     }
   }
 
+  Finder control(String id) => find.byKey(ValueKey('onboarding-$id'));
+
+  Future<void> tap(WidgetTester tester, String id) async {
+    final target = control(id);
+    await tester.ensureVisible(target);
+    await tester.pump();
+    await tester.tap(target);
+    await pumpFrames(tester, 6);
+    expect(tester.takeException(), isNull);
+  }
+
   testWidgets(
-    'Children hero step lists the two starters on a phone and continues',
+    'Back preserves each world and guest completion grants only the final choice once',
+    (tester) async {
+      await bootApp(
+        tester,
+        settings: {'localeCode': 'fa'},
+        size: const Size(390, 844),
+      );
+      await pumpFrames(tester, 6);
+      final settings = sl<SettingsCubit>();
+      final progression = sl<ProgressionBloc>();
+      await tap(tester, 'locale');
+      await tap(tester, 'continue');
+      expect(settings.state.localeCode, 'en');
+      await tap(tester, 'world-adult');
+      await tap(tester, 'continue');
+      final figures = tester.widgetList<CompanionFigure>(
+        find.byType(CompanionFigure),
+      );
+      expect(figures, hasLength(9));
+      for (final figure in figures) {
+        expect(figure.equippedItems, isEmpty);
+        expect(figure.level, 1);
+        expect(figure.animate, isFalse);
+      }
+      await tester.enterText(control('name-field'), 'A');
+      await tester.pump();
+      expect(
+        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull,
+      );
+      await tap(tester, 'name-idea');
+      String name() =>
+          tester.widget<TextField>(control('name-field')).controller!.text;
+      expect(name().length, greaterThan(1));
+      await tester.enterText(control('name-field'), 'Mina');
+      await tap(tester, 'character-warden_eira');
+      await tap(tester, 'back');
+      await tap(tester, 'world-children');
+      await tap(tester, 'continue');
+      await tap(tester, 'character-animal_owl');
+      await tester.binding.handlePopRoute();
+      await pumpFrames(tester, 6);
+      await tap(tester, 'world-adult');
+      await tap(tester, 'continue');
+      expect(name(), 'Mina');
+      expect(
+        find.descendant(
+          of: control('character-warden_eira'),
+          matching: find.text('Mina'),
+        ),
+        findsOneWidget,
+      );
+      expect(settings.onboardingDraft?.child, 'animal_owl');
+      expect(
+        progression.state.profile.unlockedCompanionIds,
+        CompanionCatalog.starters,
+      );
+      await tap(tester, 'continue');
+      await tap(tester, 'placement-skip');
+      final guest = control('account-skip');
+      await tester.ensureVisible(guest);
+      await tester.pump();
+      await tester.tap(guest);
+      await tester.tap(guest);
+      // The bloc was booted in runAsync. Let the real profile write finish
+      // before advancing the app gate's animation in the test clock.
+      for (
+        var i = 0;
+        i < 30 && !sl<SettingsCubit>().state.hasCompletedOnboarding;
+        i++
+      ) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+      }
+      await pumpFrames(tester, 12);
+      final profile = progression.state.profile;
+      expect(profile.name, 'Mina');
+      expect(profile.activeCompanionIdFor(WorldMode.adult), 'warden_eira');
+      expect(profile.unlockedCompanionIds, {
+        ...CompanionCatalog.starters,
+        'warden_eira',
+      });
+      expect(profile.ownedShopItemIds, isEmpty);
+      expect(profile.coins, 150);
+      expect(profile.xp, 0);
+      expect(settings.onboardingDraft, isNull);
+      expect(settings.state.userCefrLevel, 'A1');
+      expect(find.byType(RootShellPage), findsOneWidget);
+      await settings.reopenPlacement();
+      await pumpFrames(tester, 8);
+      expect(find.byType(PlacementIntroPage), findsOneWidget);
+      await tap(tester, 'placement-skip');
+      await pumpFrames(tester, 4);
+      expect(find.byType(RootShellPage), findsOneWidget);
+      expect(progression.state.profile, profile);
+    },
+  );
+
+  testWidgets(
+    'Resumed RTL draft supports large type, motion off and keyboard in both orientations',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await bootApp(
+        tester,
+        size: const Size(320, 568),
+        settings: {
+          'onboardingStep': 2,
+          'localeCode': 'fa',
+          'worldMode': 'children',
+          'darkMode': false,
+        },
+        draft: {'name': 'آریا', 'children': 'animal_owl'},
+        profile: {'name': 'Earlier'},
+      );
+      await pumpFrames(tester, 5);
+      expect(
+        tester.widget<TextField>(control('name-field')).controller?.text,
+        'آریا',
+      );
+      expect(find.byKey(const ValueKey('animal_owl')), findsOneWidget);
+      for (final size in const [
+        Size(320, 568),
+        Size(430, 932),
+        Size(768, 1024),
+        Size(568, 320),
+      ]) {
+        tester.view.physicalSize = size;
+        await tester.pump();
+        await tester.ensureVisible(control('name-field'));
+        await tester.showKeyboard(control('name-field'));
+        tester.view.viewInsets = const FakeViewPadding(bottom: 215);
+        await pumpFrames(tester, 3);
+        await tester.ensureVisible(control('continue'));
+        await tester.pump();
+        expect(
+          control('continue').hitTestable(),
+          findsOneWidget,
+          reason: '$size',
+        );
+        expect(tester.takeException(), isNull);
+        tester.view.resetViewInsets();
+        await tester.pump();
+      }
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await pumpFrames(tester, 4);
+      expect(control('placement-skip'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Children hero step offers all eight starter choices on a phone and continues',
     (tester) async {
       await bootApp(
         tester,
@@ -93,7 +267,7 @@ void main() {
       for (final spec in companions) {
         expect(
           find.byKey(ValueKey('onboarding-character-${spec.id}')),
-          spec.unlockCostCoins == 0 ? findsOneWidget : findsNothing,
+          findsOneWidget,
         );
       }
 
@@ -111,7 +285,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bearCard, matching: find.text('Pip')),
+        find.descendant(of: bearCard, matching: find.text('پیپ')),
         findsNothing,
       );
 
@@ -128,7 +302,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bearCard, matching: find.text('Pip')),
+        find.descendant(of: bearCard, matching: find.text('پیپ')),
         findsOneWidget,
       );
 

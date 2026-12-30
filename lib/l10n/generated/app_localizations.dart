@@ -5993,6 +5993,12 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get onboardingStepAccount;
 
+  /// No description provided for @onboardingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your choices. Please try again.'**
+  String get onboardingSaveError;
+
   /// No description provided for @onboardingBack.
   ///
   /// In en, this message translates to:
@@ -6032,13 +6038,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingLanguageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose your languages'**
+  /// **'Learn English through play'**
   String get onboardingLanguageTitle;
 
   /// No description provided for @onboardingLanguageSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tell us the language you think in and the one you want to master. We’ll shape every lesson around you.'**
+  /// **'Choose your first course. Each quest teaches new words.'**
   String get onboardingLanguageSubtitle;
 
   /// No description provided for @onboardingNativeLabel.
@@ -6074,7 +6080,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingLanguageMoreSoon.
   ///
   /// In en, this message translates to:
-  /// **'More languages are on the way. Each flag is added only when a full course is ready — never as a shallow translation.'**
+  /// **'Persian to English works offline. More courses are coming soon.'**
   String get onboardingLanguageMoreSoon;
 
   /// No description provided for @onboardingSelectBothHint.
@@ -6098,13 +6104,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWorldSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The same English journey, two completely different atmospheres. Pick the one that makes you want to come back every day.'**
+  /// **'Both worlds teach the same English lessons. Switch anytime in Settings.'**
   String get onboardingWorldSubtitle;
 
   /// No description provided for @onboardingWorldAdultTag.
   ///
   /// In en, this message translates to:
-  /// **'For adults & teens'**
+  /// **'Teens and adults'**
   String get onboardingWorldAdultTag;
 
   /// No description provided for @onboardingWorldAdultTitle.
@@ -6116,7 +6122,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWorldAdultDescription.
   ///
   /// In en, this message translates to:
-  /// **'A sleek dark-fantasy realm of obsidian halls, arcane libraries and tactical word battles. Forge a hero, grow from a ragged squire to a mythic sovereign, and master English through focused, high-stakes adventures.'**
+  /// **'Win word battles and earn gear for your hero.'**
   String get onboardingWorldAdultDescription;
 
   /// No description provided for @onboardingWorldAdultFeature1.
@@ -6140,7 +6146,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWorldChildTag.
   ///
   /// In en, this message translates to:
-  /// **'For kids & young explorers'**
+  /// **'Kids'**
   String get onboardingWorldChildTag;
 
   /// No description provided for @onboardingWorldChildTitle.
@@ -6152,7 +6158,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWorldChildDescription.
   ///
   /// In en, this message translates to:
-  /// **'A bright storybook meadow full of friendly animals, playful mini-games and gentle lessons. Every new word is an adventure with a cuddly buddy who grows alongside you.'**
+  /// **'Play word games and dress up your animal friend.'**
   String get onboardingWorldChildDescription;
 
   /// No description provided for @onboardingWorldChildFeature1.
@@ -6206,25 +6212,25 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Name your hero'**
+  /// **'Choose your companion'**
   String get onboardingHeroTitle;
 
   /// No description provided for @onboardingHeroSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pick a name and a companion for the journey. Every character is free — you’ll only spend coins on outfits and gear later.'**
+  /// **'Pick one of eight for free and give them a name.'**
   String get onboardingHeroSubtitle;
 
   /// No description provided for @onboardingNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Hero name'**
+  /// **'Name'**
   String get onboardingNameLabel;
 
   /// No description provided for @onboardingNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Type a name you love'**
+  /// **'2 to 20 characters'**
   String get onboardingNameHint;
 
   /// No description provided for @onboardingNameIdea.
@@ -6236,7 +6242,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingNameError.
   ///
   /// In en, this message translates to:
-  /// **'Enter at least 2 characters'**
+  /// **'Use 2 to 20 characters.'**
   String get onboardingNameError;
 
   /// No description provided for @onboardingChooseCharacter.
@@ -6278,13 +6284,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPlacementTitle.
   ///
   /// In en, this message translates to:
-  /// **'Discover your English level'**
+  /// **'Find your starting level'**
   String get onboardingPlacementTitle;
 
   /// No description provided for @onboardingPlacementSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Take a quick 10-question placement exam. We’ll measure where you are and tune your word journey from there.'**
+  /// **'Answer up to 10 questions to find your English level, from A1 to C1. It takes about 3 minutes.'**
   String get onboardingPlacementSubtitle;
 
   /// No description provided for @onboardingPlacementBullet1.
@@ -6314,13 +6320,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPlacementSkip.
   ///
   /// In en, this message translates to:
-  /// **'Skip for now — start at A1'**
+  /// **'Skip and start at A1'**
   String get onboardingPlacementSkip;
 
   /// No description provided for @onboardingPlacementSkipNote.
   ///
   /// In en, this message translates to:
-  /// **'Skipping is totally fine. You can retake this exam anytime from Settings.'**
+  /// **'You can take the test again in Settings.'**
   String get onboardingPlacementSkipNote;
 
   /// No description provided for @onboardingPlacementDoneTitle.
@@ -6356,7 +6362,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingAccountSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create a free account to keep your hero, streak and progress safe across devices. No account? No problem — you can explore as a guest first.'**
+  /// **'Sign in to sync your progress across devices, or play offline as a guest.'**
   String get onboardingAccountSubtitle;
 
   /// No description provided for @onboardingAccountBenefit1Title.
@@ -6404,19 +6410,19 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingAccountSignIn.
   ///
   /// In en, this message translates to:
-  /// **'I already have an account'**
+  /// **'Sign in'**
   String get onboardingAccountSignIn;
 
   /// No description provided for @onboardingAccountSkip.
   ///
   /// In en, this message translates to:
-  /// **'Continue without an account'**
+  /// **'Play as a guest'**
   String get onboardingAccountSkip;
 
   /// No description provided for @onboardingAccountGuestNote.
   ///
   /// In en, this message translates to:
-  /// **'You can sign in later from your profile at any time.'**
+  /// **'Guest progress stays on this device. Sign in later from your profile.'**
   String get onboardingAccountGuestNote;
 
   /// No description provided for @placementExamTitle.

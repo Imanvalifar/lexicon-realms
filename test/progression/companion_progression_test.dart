@@ -5,6 +5,7 @@ import 'package:lexicon_realms/core/result/result.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
+import 'package:lexicon_realms/features/games/shared/components/layered_character_rig.dart';
 import 'package:lexicon_realms/features/home/domain/entities/sanctuary_backdrop.dart';
 import 'package:lexicon_realms/features/home/domain/services/home_backdrop_access.dart';
 import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
@@ -37,6 +38,90 @@ void main() {
     repository: repo,
     domainService: const ProgressionDomainService(),
   );
+
+  test(
+    'Exactly the first choice is free for all 16 starter identities',
+    () async {
+      for (final hero in CompanionCatalog.allCompanions) {
+        final repo = _MemoryProgressionRepo();
+        final before = repo.stored;
+        final bloc = ProgressionBloc(
+          repository: repo,
+          domainService: const ProgressionDomainService(),
+          canChooseFirstHero: (id) => id == hero.id,
+        );
+        final choose = FirstHeroChosen(hero.id, ' Aria ');
+        bloc
+          ..add(const ProgressionStarted())
+          ..add(choose);
+        expect(await choose.completion.future, isTrue);
+        await bloc.close();
+        expect(repo.writes, 1);
+        expect(
+          repo.stored,
+          before.copyWith(
+            name: 'Aria',
+            unlockedCompanionIds: {...before.unlockedCompanionIds, hero.id},
+            activeAdultCompanionId: hero.worldMode.isAdult ? hero.id : null,
+            activeChildCompanionId: hero.worldMode.isChildren ? hero.id : null,
+          ),
+        );
+      }
+    },
+  );
+
+  test('A closed onboarding gate or failed save grants nothing', () async {
+    for (final allowed in [false, true]) {
+      final repo = _MemoryProgressionRepo()..failWrites = allowed;
+      final before = repo.stored;
+      final bloc = ProgressionBloc(
+        repository: repo,
+        domainService: const ProgressionDomainService(),
+        canChooseFirstHero: (_) => allowed,
+      );
+      final choose = FirstHeroChosen('warden_eira', 'Aria');
+      bloc
+        ..add(const ProgressionStarted())
+        ..add(choose);
+      expect(await choose.completion.future, isFalse);
+      expect(bloc.state.profile, before);
+      expect(repo.writes, 0);
+      await bloc.close();
+    }
+  });
+
+  test('Frost appears only after purchase and reverts on unequip', () async {
+    final repo = _MemoryProgressionRepo();
+    final bloc = makeBloc(repo);
+    const hero = 'knight_aldric';
+    const item = 'outfit_frost';
+    const toggle = ShopItemPurchasedOrEquipped(companionId: hero, itemId: item);
+    final cost = CompanionCatalog.itemById(item)!.costCoins;
+    final paid = bloc.stream.firstWhere(
+      (s) => s.profile.ownedShopItemIds.contains(item),
+    );
+    bloc
+      ..add(const ProgressionStarted())
+      ..add(toggle);
+    final saved = (await paid).profile;
+    expect(saved.coins, 1000 - cost);
+    expect(
+      LayeredCharacterRig.hero(saved).layer.bodyPath,
+      endsWith('/outfit_frost.svg'),
+    );
+    final removed = bloc.stream.firstWhere(
+      (s) => s.profile.equippedItemsFor(hero).isEmpty,
+    );
+    bloc.add(toggle);
+    final plain = (await removed).profile;
+    expect(plain.ownedShopItemIds, contains(item));
+    expect(plain.coins, saved.coins);
+    expect(
+      LayeredCharacterRig.hero(plain).layer.bodyPath,
+      endsWith('/outfit_rags_knight.svg'),
+    );
+    await bloc.close();
+  });
 
   test('An owned look equips atomically, in its own world only', () async {
     for (final world in WorldMode.values) {

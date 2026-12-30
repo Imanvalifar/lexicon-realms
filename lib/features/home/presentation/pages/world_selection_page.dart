@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/core/widgets/realm_scene.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
+import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
 import 'package:lexicon_realms/features/settings/presentation/widgets/parental_gate_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -295,7 +296,12 @@ class _WorldCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                CompanionFigure(companionId: companionId, level: 2, size: 138),
+                CompanionFigure(
+                  companionId: companionId,
+                  level: HeroVisualCatalog.starterLevel,
+                  size: 138,
+                  animate: false,
+                ),
                 const SizedBox(height: 12),
                 Text(
                   title,

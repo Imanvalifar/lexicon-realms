@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
-import 'package:lexicon_realms/core/widgets/ambient_background.dart';
-import 'package:lexicon_realms/core/widgets/xp_progress_bar.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_backdrop.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_ui.dart';
 import 'package:lexicon_realms/features/placement/domain/services/placement_exam_builder.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,148 +18,138 @@ class PlacementExamPage extends StatefulWidget {
 }
 
 class _PlacementExamPageState extends State<PlacementExamPage> {
-  late final List<PlacementQuestion> _questions;
+  List<PlacementQuestion>? _questions;
   final List<bool> _results = [];
-  int _index = 0;
-  bool _initialized = false;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_initialized) {
-      final words =
-          context.read<CurriculumCubit>().state.bundle?.words ?? const [];
-      _questions = const PlacementExamBuilder().buildExam(words);
-      _initialized = true;
-    }
-  }
-
-  void _answer(int selectedIndex) {
-    final q = _questions[_index];
-    setState(() {
-      _results.add(selectedIndex == q.correctIndex);
-      _index++;
-    });
+  void _answer(int index, int selectedIndex) {
+    if (index != _results.length) return;
+    final q = _questions![index];
+    setState(() => _results.add(selectedIndex == q.correctIndex));
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final done = _index >= _questions.length;
-
-    return AmbientBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            context.l10n.placementExamTitle,
-            style: TextStyle(
-              fontFamily: 'Fredoka',
-              fontWeight: FontWeight.w700,
-              color: palette.textPrimary,
+    final curriculum = context.watch<CurriculumCubit>().state;
+    // Do not score a cold start while the local question pool is loading.
+    if (curriculum.bundle != null) {
+      _questions ??= const PlacementExamBuilder().buildExam(
+        curriculum.bundle!.words,
+      );
+    }
+    final l = context.l10n;
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: context.worldPalette.bgDeep,
+        centerTitle: true,
+        title: Text(l.placementExamTitle, style: context.type.titleLarge),
+      ),
+      body: Stack(
+        children: [
+          const Positioned.fill(child: OnboardingBackdrop()),
+          SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 620),
+                child: _body(curriculum),
+              ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _body(CurriculumState curriculum) {
+    final l = context.l10n;
+    final questions = _questions;
+    if (questions == null || questions.isEmpty) {
+      if (curriculum.status == CurriculumStatus.loading ||
+          curriculum.status == CurriculumStatus.initial) {
+        return CircularProgressIndicator(semanticsLabel: l.loadingAdventure);
+      }
+      return JourneyLink(
+        label: curriculum.status == CurriculumStatus.failure
+            ? l.retry
+            : l.onboardingBack,
+        onPressed: () {
+          if (curriculum.status == CurriculumStatus.failure) {
+            context.read<CurriculumCubit>().load();
+          } else {
+            Navigator.of(context).pop();
+          }
+        },
+      );
+    }
+    final index = _results.length;
+    if (index == questions.length) {
+      return PlacementResultView(
+        placedLevel: const PlacementExamBuilder().evaluateLevel(
+          questions,
+          _results,
         ),
-        body: SafeArea(
-          child: done
-              ? PlacementResultView(
-                  placedLevel: const PlacementExamBuilder().evaluateLevel(
-                    _questions,
-                    _results,
-                  ),
-                  correctCount: _results.where((r) => r).length,
-                  totalCount: _questions.length,
-                )
-              : Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 560),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                context.l10n.placementQuestionOf(
-                                  _index + 1,
-                                  _questions.length,
-                                ),
-                                style: TextStyle(
-                                  fontFamily: 'Nunito',
-                                  fontWeight: FontWeight.w800,
-                                  color: palette.textSecondary,
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: palette.primary.withValues(
-                                    alpha: 0.16,
-                                  ),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Text(
-                                  _questions[_index].cefrLevel,
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    fontWeight: FontWeight.w700,
-                                    color: palette.primary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          XpProgressBar(
-                            progress: (_index + 1) / _questions.length,
-                            height: 10,
-                            color: palette.accent,
-                          ),
-                          const SizedBox(height: 28),
-                          Text(
-                            context.l10n.placementQuestionPrompt,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Nunito',
-                              fontSize: 15,
-                              color: palette.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            _questions[_index].prompt,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Fredoka',
-                              fontSize: 36,
-                              fontWeight: FontWeight.w700,
-                              color: palette.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          for (
-                            var i = 0;
-                            i < _questions[_index].options.length;
-                            i++
-                          )
-                            PlacementOptionTile(
-                              label: _questions[_index].options[i],
-                              index: i,
-                              onTap: () => _answer(i),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
+        correctCount: _results.where((r) => r).length,
+        totalCount: questions.length,
+      );
+    }
+    final question = questions[index];
+    return SingleChildScrollView(
+      key: ValueKey(index),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.placementQuestionOf(index + 1, questions.length),
+                  style: context.type.titleMedium,
                 ),
-        ),
+              ),
+              Text(
+                question.cefrLevel,
+                textDirection: TextDirection.ltr,
+                style: context.type.titleMedium?.copyWith(
+                  color: context.emphasis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          LinearProgressIndicator(
+            value: (index + 1) / questions.length,
+            color: context.emphasis,
+            backgroundColor: context.worldPalette.borderBright,
+            borderRadius: BorderRadius.circular(5),
+            minHeight: 6,
+          ),
+          const SizedBox(height: 32),
+          Text(
+            l.placementQuestionPrompt,
+            textAlign: TextAlign.center,
+            style: context.type.bodyLarge,
+          ),
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            header: true,
+            child: Text(
+              question.prompt,
+              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.center,
+              style: context.type.displaySmall?.copyWith(
+                color: context.emphasis,
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          for (var i = 0; i < question.options.length; i++)
+            PlacementOptionTile(
+              label: question.options[i],
+              index: i,
+              onTap: () => _answer(index, i),
+            ),
+        ],
       ),
     );
   }

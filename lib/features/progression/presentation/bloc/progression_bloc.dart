@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
@@ -14,6 +15,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     required ProgressionRepository repository,
     required ProgressionDomainService domainService,
     this.commitCredit,
+    this.canChooseFirstHero,
   }) : _repository = repository,
        _domainService = domainService,
        super(ProgressionState.initial()) {
@@ -38,6 +40,8 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
         _onOutcomeConsumed(event, emit);
       case PlayerNameChanged():
         await _onPlayerNameChanged(event, emit);
+      case FirstHeroChosen():
+        await _chooseFirstHero(event, emit);
       case CompanionSelected():
         await _onCompanionSelected(event, emit);
       case CompanionUnlocked():
@@ -59,6 +63,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     }
   }
 
+  final bool Function(String)? canChooseFirstHero;
   final ProgressionRepository _repository;
   final ProgressionDomainService _domainService;
 
@@ -131,6 +136,34 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
       name: clean.length > 20 ? clean.substring(0, 20) : clean,
     );
     await _saveChange(updated, emit);
+  }
+
+  Future<void> _chooseFirstHero(
+    FirstHeroChosen event,
+    Emitter<ProgressionState> emit,
+  ) async {
+    final hero = CompanionCatalog.byId(event.companionId);
+    final name = event.name.trim();
+    if (hero.id != event.companionId ||
+        canChooseFirstHero?.call(hero.id) != true ||
+        name.characters.length < 2 ||
+        name.characters.length > 20 ||
+        state.status != ProgressionStatus.ready) {
+      event.completion.complete(false);
+      return;
+    }
+    final profile = state.profile;
+    final failures = state.saveFailures;
+    await _saveChange(
+      profile.copyWith(
+        name: name,
+        activeAdultCompanionId: hero.worldMode.isAdult ? hero.id : null,
+        activeChildCompanionId: hero.worldMode.isChildren ? hero.id : null,
+        unlockedCompanionIds: {...profile.unlockedCompanionIds, hero.id},
+      ),
+      emit,
+    );
+    event.completion.complete(state.saveFailures == failures);
   }
 
   Future<void> _onCompanionSelected(

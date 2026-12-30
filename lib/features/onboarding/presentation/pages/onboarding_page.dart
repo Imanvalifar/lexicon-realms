@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
@@ -7,6 +8,7 @@ import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dart';
+import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
 import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_language_catalog.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/account_step.dart';
@@ -14,7 +16,9 @@ import 'package:lexicon_realms/features/onboarding/presentation/widgets/hero_ste
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/language_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_backdrop.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_header.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_name_editor.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_step_viewport.dart';
+import 'package:lexicon_realms/features/onboarding/presentation/widgets/onboarding_ui.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/placement_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/world_step.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_exam_page.dart';
@@ -61,319 +65,324 @@ class _OnboardingPageState extends State<OnboardingPage> {
   ];
 
   late final TextEditingController _nameController;
-  StreamSubscription<ProgressionState>? _profileSubscription;
-
   late OnboardingStage _stage;
-  String? _nativeCode;
-  String? _learningCode;
+  final _choices = <WorldMode, String>{};
+  final _random = Random();
   WorldMode? _world;
-  String? _characterId;
-  bool _characterTouched = false;
-  int _reactionTick = 0;
-  int _ideaIndex = -1;
-  bool _finishing = false;
+  bool _nameEdited = false;
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    final settings = context.read<SettingsCubit>().state;
+    final settings = context.read<SettingsCubit>();
     final profile = context.read<ProgressionBloc>().state.profile;
-    _stage = OnboardingStage.fromSavedStep(settings.onboardingStep);
-    // Default to Persian → English when a save predates the language step.
-    _nativeCode =
-        settings.nativeLanguageCode ??
-        OnboardingLanguageCatalog.defaultNativeCode;
-    _learningCode =
-        settings.learningLanguageCode ??
-        OnboardingLanguageCatalog.defaultLearningCode;
-    // The world is only pre-selected when the player is already past step 2;
-    // arriving at the world step should still require an explicit choice.
-    _world = _stage.index >= OnboardingStage.hero.index
-        ? settings.worldMode
-        : null;
-    _characterId = profile.activeCompanionIdFor(_world ?? settings.worldMode);
-    var profileReady =
-        profile.name != PlayerProfile.defaultName || profile.totalXp > 0;
-    _nameController = TextEditingController(
-      text: profile.name == PlayerProfile.defaultName ? '' : profile.name,
-    );
-    _profileSubscription = context.read<ProgressionBloc>().stream.listen((
-      state,
-    ) {
-      if (!mounted) return;
-      // The profile loads asynchronously on cold start. Backfill the name and
-      // active character if the player already saved them in a previous run.
-      if (state.status == ProgressionStatus.ready) {
-        var changed = false;
-        if (_nameController.text.trim().isEmpty &&
-            state.profile.name != PlayerProfile.defaultName) {
-          _nameController.text = state.profile.name;
-          changed = true;
-        }
-        if (!profileReady &&
-            !_characterTouched &&
-            _stage.index <= OnboardingStage.hero.index) {
-          _characterId = state.profile.activeCompanionIdFor(
-            _world ?? settings.worldMode,
-          );
-          changed = true;
-        }
-        profileReady = true;
-        if (changed) setState(() {});
+    final draft = settings.onboardingDraft;
+    _stage = OnboardingStage.fromSavedStep(settings.state.onboardingStep);
+    if (_stage.index >= OnboardingStage.hero.index || draft != null) {
+      _world = settings.state.worldMode;
+    }
+    for (final mode in WorldMode.values) {
+      final id = mode.isAdult ? draft?.adult : draft?.child;
+      if (id != null &&
+          CompanionCatalog.companionsFor(mode).any((hero) => hero.id == id)) {
+        _choices[mode] = id;
       }
-    });
+    }
+    _nameEdited = draft?.name != null;
+    _nameController = TextEditingController(
+      text:
+          draft?.name ??
+          (profile.name == PlayerProfile.defaultName ? '' : profile.name),
+    );
   }
 
   @override
   void dispose() {
-    _profileSubscription?.cancel();
     _nameController.dispose();
     super.dispose();
   }
 
   void _sfx(SoundEffect effect) {
-    if (sl.isRegistered<AudioService>()) {
-      sl<AudioService>().playSfx(effect);
+    if (sl.isRegistered<AudioService>()) sl<AudioService>().playSfx(effect);
+  }
+
+  void _error() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.l10n.onboardingSaveError)));
+  }
+
+  // Stale taps cannot open two routes or commit the profile twice.
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy || !mounted) return;
+    setState(() => _busy = true);
+    FocusScope.of(context).unfocus();
+    _sfx(SoundEffect.tap);
+    try {
+      await action();
+    } catch (_) {
+      _error();
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  void _goToStage(OnboardingStage next) {
-    if (next == _stage) return;
-    FocusScope.of(context).unfocus();
-    setState(() => _stage = next);
-    unawaited(context.read<SettingsCubit>().setOnboardingStep(next.savedStep));
+  Future<void> _goToStage(OnboardingStage next) async {
+    if (!mounted || next == _stage) return;
+    await context.read<SettingsCubit>().setOnboardingStep(next.savedStep);
+    if (mounted) setState(() => _stage = next);
   }
 
   void _handleBack() {
     final previous = _stage.previous;
-    if (previous == null) return;
-    _sfx(SoundEffect.tap);
-    _goToStage(previous);
+    if (previous != null) unawaited(_run(() => _goToStage(previous)));
   }
 
-  void _selectNative(String code) {
-    if (_nativeCode == code) return;
-    _sfx(SoundEffect.tap);
-    setState(() => _nativeCode = code);
-    unawaited(context.read<SettingsCubit>().selectNativeLanguage(code));
-  }
+  Future<void> _saveDraft() =>
+      context.read<SettingsCubit>().saveOnboardingDraft(
+        name: _nameEdited ? _nameController.text : null,
+        adult: _choices[WorldMode.adult],
+        child: _choices[WorldMode.children],
+      );
 
-  void _selectLearning(String code) {
-    if (_learningCode == code) return;
-    _sfx(SoundEffect.tap);
-    setState(() => _learningCode = code);
-    unawaited(context.read<SettingsCubit>().selectLearningLanguage(code));
-  }
-
-  void _continueLanguage() {
-    if (!OnboardingLanguageCatalog.supports(_nativeCode, _learningCode)) return;
-    _sfx(SoundEffect.tap);
-    final settings = context.read<SettingsCubit>();
-    const native = OnboardingLanguageCatalog.defaultNativeCode;
-    const learning = OnboardingLanguageCatalog.defaultLearningCode;
-    if (settings.state.nativeLanguageCode != native ||
-        settings.state.localeCode != native) {
-      unawaited(settings.selectNativeLanguage(native));
-    }
-    if (settings.state.learningLanguageCode != learning) {
-      unawaited(settings.selectLearningLanguage(learning));
-    }
-    _goToStage(OnboardingStage.world);
+  void _rememberDraft() {
+    unawaited(_saveDraft().catchError((Object error) => _error()));
   }
 
   void _selectWorld(WorldMode mode) {
-    if (_world == mode) return;
+    if (_world == mode || _busy) return;
     _sfx(SoundEffect.tap);
-    final profile = context.read<ProgressionBloc>().state.profile;
-    setState(() {
-      _world = mode;
-      _characterTouched = false;
-      _characterId = profile.activeCompanionIdFor(mode);
-    });
-    unawaited(context.read<SettingsCubit>().chooseWorldForOnboarding(mode));
+    setState(() => _world = mode);
+    unawaited(
+      context
+          .read<SettingsCubit>()
+          .chooseWorldForOnboarding(mode)
+          .catchError((Object error) => _error()),
+    );
+    _rememberDraft();
   }
 
-  void _continueWorld() {
-    if (_world == null) return;
-    _sfx(SoundEffect.tap);
-    _goToStage(OnboardingStage.hero);
-  }
-
-  void _selectCharacter(String id) {
-    _sfx(SoundEffect.pop);
-    setState(() {
-      _characterId = id;
-      _characterTouched = true;
-      _reactionTick++;
-    });
+  void _nameChanged(String name) {
+    setState(() => _nameEdited = true);
+    _rememberDraft();
   }
 
   void _suggestName() {
     final names = context.l10n.isPersian ? _persianNames : _englishNames;
-    _ideaIndex = (_ideaIndex + 1) % names.length;
-    final name = names[_ideaIndex];
-    _nameController
-      ..text = name
-      ..selection = TextSelection.collapsed(offset: name.length);
+    final options = names.where((n) => n != _nameController.text).toList();
+    final name = options[_random.nextInt(options.length)];
+    _nameController.value = TextEditingValue(
+      text: name,
+      selection: TextSelection.collapsed(offset: name.length),
+    );
+    _nameChanged(name);
     _sfx(SoundEffect.pop);
-    setState(() {});
   }
 
-  void _continueHero() {
-    final name = _nameController.text.trim();
-    if (name.length < 2 || _characterId == null) return;
-    _sfx(SoundEffect.tap);
-    final progression = context.read<ProgressionBloc>();
-    progression
-      ..add(PlayerNameChanged(name))
-      ..add(CompanionSelected(_characterId!));
-    _goToStage(OnboardingStage.placement);
+  Future<void> _continueHero(WorldMode world, String id) async {
+    if (!OnboardingNameEditor.valid(_nameController.text)) return;
+    _choices[world] = id;
+    _nameEdited = true;
+    await _saveDraft();
+    await _goToStage(OnboardingStage.placement);
   }
 
   Future<void> _startPlacementExam() async {
-    _sfx(SoundEffect.tap);
-    FocusScope.of(context).unfocus();
+    final reduced = context.reduceMotion;
     final finished = await Navigator.of(context).push<bool>(
       PageRouteBuilder<bool>(
-        opaque: true,
-        transitionDuration: const Duration(milliseconds: 380),
-        reverseTransitionDuration: const Duration(milliseconds: 280),
+        transitionDuration: reduced
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+        reverseTransitionDuration: reduced
+            ? Duration.zero
+            : const Duration(milliseconds: 160),
         pageBuilder: (_, _, _) => const PlacementExamPage(),
-        transitionsBuilder: (_, animation, _, child) {
-          final curved = CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutCubic,
-            reverseCurve: Curves.easeInCubic,
-          );
-          return FadeTransition(
-            opacity: curved,
-            child: SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(0, 0.05),
-                end: Offset.zero,
-              ).animate(curved),
-              child: child,
-            ),
-          );
-        },
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
       ),
     );
-    if (!mounted) return;
-    if (finished == true) _goToStage(OnboardingStage.account);
+    if (finished == true) await _goToStage(OnboardingStage.account);
   }
 
   Future<void> _skipPlacement() async {
-    _sfx(SoundEffect.tap);
     await context.read<SettingsCubit>().completePlacement('A1');
-    if (!mounted) return;
-    _goToStage(OnboardingStage.account);
+    await _goToStage(OnboardingStage.account);
   }
 
   Future<void> _openAuth(AuthMode mode) async {
-    _sfx(SoundEffect.tap);
     final cloud = context.read<CloudCubit>();
+    final before = context.read<ProgressionBloc>().state.profile;
     await showAuthPage(context, mode: mode);
-    if (!mounted) return;
-    // AuthPage closes itself after a successful sign-in, sign-up or OTP
-    // verification. If the player backed out, they stay on this step.
-    if (cloud.state.isAuthenticated) unawaited(_finishOnboarding());
+    if (!mounted || !cloud.state.isAuthenticated) return;
+    // A profile restored at sign-in takes precedence over a local draft.
+    await _finishOnboarding(beforeAuth: before);
   }
 
-  Future<void> _finishOnboarding() async {
-    if (_finishing) return;
-    _finishing = true;
+  Future<void> _finishOnboarding({PlayerProfile? beforeAuth}) async {
+    final settings = context.read<SettingsCubit>();
+    final bloc = context.read<ProgressionBloc>();
+    final cloud = context.read<CloudCubit>();
+    final state = bloc.state.status == ProgressionStatus.ready
+        ? bloc.state
+        : await bloc.stream.firstWhere(
+            (s) => s.status == ProgressionStatus.ready,
+          );
+    if (!mounted || settings.state.hasCompletedOnboarding) return;
+    final id = _choices[settings.state.worldMode];
+    // Legacy resumes already committed their hero before placement.
+    if (id != null &&
+        _nameEdited &&
+        (beforeAuth == null || beforeAuth == state.profile)) {
+      final choice = FirstHeroChosen(id, _nameController.text);
+      bloc.add(choice);
+      if (!await choice.completion.future) {
+        _error();
+        return;
+      }
+    }
+    if (!mounted) return;
     _sfx(SoundEffect.levelUp);
-    await context.read<SettingsCubit>().completeOnboarding();
+    await settings.completeOnboarding();
+    if (cloud.state.isAuthenticated) cloud.scheduleAutoSync();
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.worldPalette;
-    final settings = context.watch<SettingsCubit>().state;
-
-    return PopScope(
-      canPop: _stage == OnboardingStage.language,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _handleBack();
+    final settings = context.watch<SettingsCubit>();
+    final progress = context.watch<ProgressionBloc>().state;
+    final first = _stage == OnboardingStage.language;
+    final waiting =
+        _busy ||
+        (_stage == OnboardingStage.hero &&
+            progress.status != ProgressionStatus.ready);
+    return BlocListener<ProgressionBloc, ProgressionState>(
+      listenWhen: (a, b) =>
+          a.status != ProgressionStatus.ready &&
+          b.status == ProgressionStatus.ready,
+      listener: (_, state) {
+        if (!_nameEdited && state.profile.name != PlayerProfile.defaultName) {
+          _nameController.text = state.profile.name;
+        }
       },
-      child: Scaffold(
-        backgroundColor: palette.bgDeep,
-        // Keep the fitted layout stable while the phone keyboard is open; the
-        // name field stays above the keyboard in the two-column hero step.
-        resizeToAvoidBottomInset: false,
-        body: Stack(
-          children: [
-            const Positioned.fill(child: OnboardingBackdrop()),
-            SafeArea(
-              child: Column(
-                children: [
-                  OnboardingHeader(
-                    currentStep: _stage.index,
-                    onBack: _stage == OnboardingStage.language
-                        ? null
-                        : _handleBack,
+      child: PopScope(
+        canPop: first && !_busy,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _handleBack();
+        },
+        child: Scaffold(
+          backgroundColor: context.worldPalette.bgDeep,
+          body: Stack(
+            children: [
+              const Positioned.fill(child: OnboardingBackdrop()),
+              SafeArea(
+                child: AbsorbPointer(
+                  absorbing: _busy,
+                  child: Column(
+                    children: [
+                      if (MediaQuery.sizeOf(context).height -
+                              MediaQuery.viewInsetsOf(context).bottom -
+                              MediaQuery.paddingOf(context).vertical >=
+                          140)
+                        OnboardingHeader(
+                          currentStep: _stage.index,
+                          onBack: first ? null : _handleBack,
+                          onLocale: () => _run(
+                            () => settings.setLocale(
+                              settings.state.localeCode == 'fa' ? 'en' : 'fa',
+                            ),
+                          ),
+                        ),
+                      if (waiting)
+                        LinearProgressIndicator(
+                          minHeight: 2,
+                          semanticsLabel: context.l10n.loadingAdventure,
+                        ),
+                      Expanded(
+                        child: OnboardingStepViewport(
+                          stage: _stage,
+                          child: _buildStep(settings, progress),
+                        ),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: OnboardingStepViewport(
-                      stage: _stage,
-                      child: _buildStep(settings),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildStep(AppSettings settings) {
+  Widget _buildStep(SettingsCubit settings, ProgressionState progress) {
+    final state = settings.state;
     switch (_stage) {
       case OnboardingStage.language:
+        final native =
+            state.nativeLanguageCode ??
+            OnboardingLanguageCatalog.defaultNativeCode;
+        final learning =
+            state.learningLanguageCode ??
+            OnboardingLanguageCatalog.defaultLearningCode;
         return LanguageStep(
-          nativeCode: _nativeCode,
-          learningCode: _learningCode,
-          onNativeSelected: _selectNative,
-          onLearningSelected: _selectLearning,
-          onContinue: _continueLanguage,
+          nativeCode: native,
+          learningCode: learning,
+          onNativeSelected: (code) =>
+              _run(() => settings.selectNativeLanguage(code)),
+          onLearningSelected: (code) =>
+              _run(() => settings.selectLearningLanguage(code)),
+          onContinue: () => _run(() async {
+            if (!OnboardingLanguageCatalog.supports(native, learning)) return;
+            if (state.nativeLanguageCode == null) {
+              await settings.selectNativeLanguage(native);
+            }
+            if (state.learningLanguageCode == null) {
+              await settings.selectLearningLanguage(learning);
+            }
+            await _goToStage(OnboardingStage.world);
+          }),
         );
       case OnboardingStage.world:
         return WorldStep(
           selectedWorld: _world,
           onSelected: _selectWorld,
-          onContinue: _continueWorld,
+          onContinue: () => _run(() => _goToStage(OnboardingStage.hero)),
         );
       case OnboardingStage.hero:
+        final world = _world ?? state.worldMode;
+        final id =
+            _choices[world] ?? progress.profile.activeCompanionIdFor(world);
         return HeroStep(
-          world: _world ?? settings.worldMode,
+          world: world,
           nameController: _nameController,
-          name: _nameController.text,
-          selectedCompanionId: _characterId,
-          unlockedCompanionIds: context
-              .watch<ProgressionBloc>()
-              .state
-              .profile
-              .unlockedCompanionIds,
-          reactionTick: _reactionTick,
-          onNameChanged: (_) => setState(() {}),
+          selectedCompanionId: id,
+          onNameChanged: _nameChanged,
           onIdea: _suggestName,
-          onCharacterSelected: _selectCharacter,
-          onContinue: _continueHero,
+          onCharacterSelected: (next) {
+            _sfx(SoundEffect.pop);
+            setState(() => _choices[world] = next);
+            _rememberDraft();
+          },
+          onContinue: progress.status != ProgressionStatus.ready
+              ? null
+              : () => _run(() => _continueHero(world, id)),
         );
       case OnboardingStage.placement:
         return PlacementStep(
-          currentLevel: settings.userCefrLevel,
-          placementDone: settings.hasCompletedPlacement,
-          onStartExam: _startPlacementExam,
-          onSkip: _skipPlacement,
-          onContinue: () => _goToStage(OnboardingStage.account),
+          currentLevel: state.userCefrLevel,
+          placementDone: state.hasCompletedPlacement,
+          onStartExam: () => _run(_startPlacementExam),
+          onSkip: () => _run(_skipPlacement),
+          onContinue: () => _run(() => _goToStage(OnboardingStage.account)),
         );
       case OnboardingStage.account:
         return AccountStep(
-          onCreateAccount: () => _openAuth(AuthMode.signUp),
-          onSignIn: () => _openAuth(AuthMode.signIn),
-          onSkip: _finishOnboarding,
+          onCreateAccount: () => _run(() => _openAuth(AuthMode.signUp)),
+          onSignIn: () => _run(() => _openAuth(AuthMode.signIn)),
+          onSkip: () => _run(_finishOnboarding),
         );
     }
   }
