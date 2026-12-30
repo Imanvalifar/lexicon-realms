@@ -1,0 +1,36 @@
+name: Measure web entry on startup branch
+on:
+  push:
+    branches: [perf/web-cold-start]
+    paths: ['.github/workflows/p0-measure.yml', 'tool/measure_startup.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-web-release
+          run-id: 52789348429
+          github-token: ${{ github.token }}
+      - name: Validate approved baseline and measure without publishing
+        run: |
+          sha256sum -c web-release.tar.gz.sha256
+          mkdir baseline
+          tar xzf web-release.tar.gz -C baseline
+          (cd baseline && sha256sum -c sha256sums.txt --quiet)
+          grep -F '00cdc7be538f62dd44858539f23cca429ee00a9d' baseline/release.json
+          python3 -m pip install -q playwright==1.62.0
+          python3 -u tool/measure_startup.py baseline
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: baseline-web-measurements
+          path: measurements/
+          if-no-files-found: error
