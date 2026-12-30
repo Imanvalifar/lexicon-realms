@@ -101,9 +101,9 @@ def test(browser, slow):
         for _ in range(7):
             point = page.locator('flt-semantics').evaluate_all("""(els,text)=>els.map(e=>{
               let b=e.getBoundingClientRect();
-              return [e.ariaLabel||e.innerText||e.title||'',b.x+b.width/2,b.y+b.height/2];
+              return [e.ariaLabel||e.innerText||e.title||'',b.x+b.width/2,b.y+b.height/2,e.getAttribute("role")==="button"?0:1];
             }).filter(([s,x,y])=>s.includes(text)&&x>0&&x<innerWidth&&y>(text==='English'?0:60)&&y<innerHeight-4)
-              .sort((a,b)=>a[0].length-b[0].length)[0]""", text)
+              .sort((a,b)=>a[0].length-b[0].length||a[3]-b[3])[0]""", text)
             if point:
                 print('click',text,point)
                 page.mouse.click(point[1],point[2])
@@ -144,11 +144,14 @@ def test(browser, slow):
         page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Wildpaw|Pawprint|Word Garden/i.test(e.innerText+' '+e.ariaLabel))""",timeout=60000)
         report('quest-ready')
         click('Continue Adventure')
-        page.wait_for_timeout(2100)
+        page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Slow motion/.test(e.innerText+' '+e.ariaLabel))""",timeout=30000)
         describe()
         report('activity')
         snap('activity')
         assert not page.get_by_text('Continue Adventure').count()
+        click('Slow motion')
+        snap('playing')
+        assert page.get_by_text('Normal speed').or_(page.locator('[aria-label="Normal speed"]')).count()
     finally:
         snap('last')
         report('end')
