@@ -19,6 +19,7 @@ import 'package:lexicon_realms/features/games/shared/round_memory.dart';
 import 'package:lexicon_realms/features/games/shared/tile_trace.dart';
 import 'package:lexicon_realms/features/games/spell_forge/game/spell_forge_game.dart';
 import 'package:lexicon_realms/features/games/treasure_quest/presentation/widgets/treasure_quest_board.dart';
+import 'package:lexicon_realms/features/guides/presentation/game_guide_gate.dart';
 import 'package:lexicon_realms/features/progression/domain/entities/player_profile.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
@@ -35,7 +36,7 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/session_pause_dialog.dart';
 
 /// Hosts the live playfield and reserves safe space for the session HUD.
-class GameSessionPage extends StatefulWidget {
+class GameSessionPage extends StatelessWidget {
   const GameSessionPage({
     super.key,
     required this.config,
@@ -46,10 +47,23 @@ class GameSessionPage extends StatefulWidget {
   final List<String> priorityWordIds;
 
   @override
-  State<GameSessionPage> createState() => _GameSessionPageState();
+  Widget build(BuildContext context) => GameGuideGate(
+    mode: config.mode,
+    stageId: config.stageId,
+    child: _LiveSession(config, priorityWordIds),
+  );
 }
 
-class _GameSessionPageState extends State<GameSessionPage>
+class _LiveSession extends StatefulWidget {
+  const _LiveSession(this.config, this.priorityWordIds);
+  final SessionConfig config;
+  final List<String> priorityWordIds;
+
+  @override
+  State<_LiveSession> createState() => _GameSessionPageState();
+}
+
+class _GameSessionPageState extends State<_LiveSession>
     with WidgetsBindingObserver {
   late GameSessionBloc _sessionBloc;
   FlameGame? _game;

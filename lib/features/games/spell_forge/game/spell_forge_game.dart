@@ -314,7 +314,9 @@ class SpellForgeGame extends FlameGame {
       forgeHero.celebrate();
       audioService.playSfx(SoundEffect.forge, volume: 0.95);
       audioService.playSfx(SoundEffect.correct, volume: 0.9);
-      unawaited(speechService.speak(challenge.correctAnswer));
+      if (!sessionBloc.isPractice) {
+        unawaited(speechService.speak(challenge.correctAnswer));
+      }
       for (final center in _slotCenters) {
         particles.burst(
           center,
@@ -327,7 +329,11 @@ class SpellForgeGame extends FlameGame {
       world.add(
         FloatingLabel(
           position: Vector2(size.x / 2, hudBottomForForge(size.y) + 60),
-          text: _l10n.floatForged(sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0)),
+          text: sessionBloc.isPractice
+              ? _l10n.guideSuccess
+              : _l10n.floatForged(
+                  sessionBloc.state.multiplier * 100 + (memory.clean ? 35 : 0),
+                ),
           color: GamePalette.gold,
           fontSize: 42,
         ),

@@ -48,6 +48,8 @@ import 'package:lexicon_realms/features/curriculum/data/repositories/curriculum_
 import 'package:lexicon_realms/features/curriculum/domain/repositories/curriculum_repository.dart';
 import 'package:lexicon_realms/features/curriculum/domain/usecases/load_curriculum.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
+import 'package:lexicon_realms/features/guides/data/local_guides.dart';
+import 'package:lexicon_realms/features/guides/domain/guide.dart';
 import 'package:lexicon_realms/features/library/data/edition_store.dart';
 import 'package:lexicon_realms/features/library/data/library_repository.dart';
 import 'package:lexicon_realms/features/library/data/listening_catalog.dart';
@@ -175,6 +177,7 @@ void _registerCore(StorageService storage, OfflineSpeech? speech) {
     );
   }
   sl.registerSingleton<StorageService>(storage);
+  sl.registerSingleton<GuideRepository>(LocalGuides(storage));
   sl.registerLazySingleton<AudioService>(
     () => AudioplayersAudioService(),
     dispose: (audio) => audio.dispose(),

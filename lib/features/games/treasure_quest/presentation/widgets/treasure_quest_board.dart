@@ -42,10 +42,10 @@ class TreasureQuestBoard extends StatefulWidget {
   final PlayerProfile? playerProfile;
 
   @override
-  State<TreasureQuestBoard> createState() => _TreasureQuestBoardState();
+  State<TreasureQuestBoard> createState() => TreasureQuestBoardState();
 }
 
-class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
+class TreasureQuestBoardState extends State<TreasureQuestBoard> {
   int? _tappedIndex;
   int? _hintIndex;
   int _round = -1;
@@ -90,8 +90,18 @@ class _TreasureQuestBoardState extends State<TreasureQuestBoard> {
     }
   }
 
-  bool get _playing => widget.sessionBloc.state.phase == SessionPhase.playing &&
-      widget.sessionBloc.state.currentIndex == _round && _tappedIndex == null;
+  bool get _playing =>
+      widget.sessionBloc.state.phase == SessionPhase.playing &&
+      widget.sessionBloc.state.currentIndex == _round &&
+      _tappedIndex == null;
+
+  void pick(int index) {
+    if (index >= 0 &&
+        index <
+            (widget.sessionBloc.state.currentChallenge?.options.length ?? 0)) {
+      _open(index, _round);
+    }
+  }
 
   void _open(int index, int round) {
     final challenge = widget.sessionBloc.state.currentChallenge;

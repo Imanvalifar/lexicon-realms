@@ -125,7 +125,9 @@ class BossBattleGame extends FlameGame {
     camera.viewfinder.position = Vector2.zero();
 
     await world.add(_ArenaFloor(this)..priority = -400);
-    await world.add(_TurnTimerBar(this)..priority = 90);
+    if (!sessionBloc.isPractice) {
+      await world.add(_TurnTimerBar(this)..priority = 90);
+    }
     particles = ParticlePoolComponent();
     _boltLayer = _BoltLayer(this)..priority = 95;
     hero = HeroMage(profile: playerProfile, worldMode: worldMode)
@@ -169,7 +171,7 @@ class BossBattleGame extends FlameGame {
     if (_active) {
       final period = worldMode.isChildren ? 4.0 : (boss.hpRatio < 0.5 ? 1.55 : 2.2);
       memory.rhythm = (memory.rhythm + dt / period) % 1;
-      if (_turnTimeLeft > 0) {
+      if (!sessionBloc.isPractice && _turnTimeLeft > 0) {
         _turnTimeLeft = math.max(0.0, _turnTimeLeft - dt);
         memory.seconds = _turnTimeLeft;
         if (_turnTimeLeft == 0) {
@@ -293,7 +295,9 @@ class BossBattleGame extends FlameGame {
     if (isCorrect) {
       hero.cast();
       audioService.playSfx(SoundEffect.spellCast, volume: 0.95);
-      unawaited(speechService.speak(challenge.spokenText));
+      if (!sessionBloc.isPractice) {
+        unawaited(speechService.speak(challenge.spokenText));
+      }
       _bolts.add(
         _SpellBolt(
           start: heroOrigin,
@@ -314,8 +318,13 @@ class BossBattleGame extends FlameGame {
             );
             world.add(
               FloatingLabel(
-                position: Vector2(boss.position.x, boss.position.y - 260 * _actorScale),
-                text: _l10n.floatCrit(1200 * sessionBloc.state.multiplier),
+                position: Vector2(
+                  boss.position.x,
+                  boss.position.y - 260 * _actorScale,
+                ),
+                text: sessionBloc.isPractice
+                    ? challenge.correctAnswer
+                    : _l10n.floatCrit(1200 * sessionBloc.state.multiplier),
                 color: GamePalette.gold,
                 fontSize: 38,
               ),
@@ -345,8 +354,15 @@ class BossBattleGame extends FlameGame {
             );
             world.add(
               FloatingLabel(
-                position: Vector2(hero.position.x, hero.position.y - 210 * _actorScale),
-                text: timedOut ? _l10n.floatTimeUp : _l10n.floatHeartLost,
+                position: Vector2(
+                  hero.position.x,
+                  hero.position.y - 210 * _actorScale,
+                ),
+                text: sessionBloc.isPractice
+                    ? _l10n.guideAgain
+                    : timedOut
+                    ? _l10n.floatTimeUp
+                    : _l10n.floatHeartLost,
                 color: GamePalette.coral,
                 fontSize: 32,
               ),
@@ -388,7 +404,9 @@ class BossBattleGame extends FlameGame {
     if (removed > 0) {
       sessionBloc.add(const HintUsed());
       audioService.playSfx(SoundEffect.coin, volume: 0.85);
-      unawaited(speechService.speak(challenge.spokenText));
+      if (!sessionBloc.isPractice) {
+        unawaited(speechService.speak(challenge.spokenText));
+      }
     }
   }
 }
