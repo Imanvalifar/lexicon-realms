@@ -121,13 +121,11 @@ final class AudioplayersAudioService implements AudioService {
       if (kIsWeb) {
         // Play from in-memory bytes (blob URL) so no `.wav` network request is
         // made that download managers could intercept.
-        final bytes = _webSfxCache.putIfAbsent(
-          effect.fileName,
-          () => Uint8List.fromList(
-            getBundledSfxBytes(effect.fileName) ?? const [],
-          ),
-        );
-        if (bytes.isEmpty) return;
+        final name = effect.fileName;
+        final bytes = _webSfxCache[name] ?? await getBundledSfxBytes(name);
+        if (bytes == null || bytes.isEmpty) return;
+        _webSfxCache[name] = bytes;
+        if (!_initialized || !_sfxEnabled) return;
         await player.play(BytesSource(bytes), volume: vol);
         return;
       }
@@ -183,6 +181,7 @@ final class AudioplayersAudioService implements AudioService {
 
   @override
   Future<void> dispose() async {
+    _initialized = false;
     await _music?.dispose();
     for (final p in _sfxPool) {
       await p.dispose();

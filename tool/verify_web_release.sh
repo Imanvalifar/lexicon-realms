@@ -7,7 +7,7 @@ case "$1" in
   *) echo "Expected dev or app" >&2; exit 2 ;;
 esac
 files=(release.json sha256sums.txt index.html main.dart.js flutter_bootstrap.js
-       sqlite3.wasm drift_worker.js canvaskit/canvaskit.wasm vocab_seed.js sfx_bundle.js)
+       sqlite3.wasm drift_worker.js canvaskit/canvaskit.wasm canvaskit/chromium/canvaskit.wasm vocab_seed.js sfx_bundle.js)
 for path in "${files[@]}"; do
   test -s "release/$path"
 done

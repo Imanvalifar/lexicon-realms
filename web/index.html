@@ -17,6 +17,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
+  <link rel="preload" href="main.dart.js" as="script">
   <title>Lexicon Realms</title>
   <link rel="manifest" href="manifest.json">
 
@@ -65,7 +66,14 @@
       .boot-spinner { animation: none; }
       #boot-splash { transition: none; }
     }
-    #boot-retry {
+    #boot-recovery {
+      position: fixed; inset-inline: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+      margin: auto; max-width: 420px; padding: 14px; z-index: 10000;
+      font: 15px system-ui; text-align: center; border-radius: 16px;
+      color: #f5ecd7; background: #24304f;
+    }
+    #boot-recovery button { margin: 8px; }
+    #boot-retry, #boot-recovery button {
       background: #ffe198; color: #141a2e; border-radius: 14px;
       padding: 10px 24px; font: 600 16px system-ui; border: 0;
     }
@@ -81,30 +89,95 @@
     <div class="boot-sub" id="boot-sub">Summoning your realm&hellip;</div>
   </div>
 
+  <div id="boot-recovery" role="alert" hidden>
+    <span></span><button type="button"></button>
+  </div>
   <script>
-    const splash = document.getElementById('boot-splash');
-    const retry = document.getElementById('boot-retry');
-    retry.addEventListener('click', () => location.reload());
-    function offerRetry() {
-      if (!splash.isConnected) return;
-      document.getElementById('boot-sub').textContent =
-        'Taking longer than expected. Check your connection or try again.';
-      retry.hidden = false;
-    }
-    const timeout = setTimeout(offerRetry, 30000);
-    window.addEventListener('error', event => {
-      if (event.target instanceof HTMLScriptElement) offerRetry();
-    }, true);
-    window.addEventListener('flutter-first-frame', () => {
-      clearTimeout(timeout);
-      splash.classList.add('hidden');
-      setTimeout(() => splash.remove(), 400);
-    }, {once: true});
+    window.lexiconBoot = (() => {
+      const splash = document.getElementById('boot-splash');
+      const status = document.getElementById('boot-sub');
+      const retry = document.getElementById('boot-retry');
+      const recovery = document.getElementById('boot-recovery');
+      const resume = recovery.querySelector('button');
+      const fa = navigator.language.startsWith('fa');
+      const label = (en, persian) => fa ? persian : en;
+      status.dir = recovery.dir = fa ? 'rtl' : 'ltr';
+      retry.textContent = resume.textContent = label('Try again', 'تلاش دوباره');
+      const reload = () => location.reload();
+      retry.onclick = reload;
+      let firstFrame = false;
+      function failed() {
+        if (firstFrame) return;
+        retry.hidden = false;
+        status.textContent = label('Check your connection and try again.', 'اتصال اینترنت را بررسی کن و دوباره تلاش کن.');
+      }
+      status.textContent = label('Loading the game…', 'در حال بارگیری بازی…');
+      const timer = setTimeout(() => {
+        retry.hidden = false;
+        status.textContent = label('Still loading. You can wait or try again.', 'بارگیری ادامه دارد. صبر کن یا دوباره تلاش کن.');
+      }, 30000);
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement || event.error) failed();
+      }, true);
+      window.addEventListener('unhandledrejection', failed);
+      window.addEventListener('flutter-first-frame', () => {
+        firstFrame = true;
+        clearTimeout(timer);
+        splash.classList.add('hidden');
+        setTimeout(() => splash.remove(), 400);
+      }, {once: true});
+
+      let databaseTimer;
+      let repeat;
+      function recover(message, action) {
+        clearTimeout(databaseTimer);
+        recovery.querySelector('span').textContent = message;
+        recovery.hidden = false;
+        resume.onclick = () => {
+          recovery.hidden = true;
+          action();
+        };
+      }
+      function database(state) {
+        clearTimeout(databaseTimer);
+        recovery.hidden = true;
+        if (state === 'ready') return;
+        if (state === 'failed') {
+          recover(label('Could not open offline vocabulary.', 'واژه‌نامهٔ آفلاین باز نشد.'), reload);
+          return;
+        }
+        const seed = state === 'seed';
+        if (!firstFrame && retry.hidden) {
+          status.textContent = seed
+            ? label('Downloading offline vocabulary…', 'در حال دریافت واژه‌نامهٔ آفلاین…')
+            : label('Opening saved data…', 'در حال باز کردن داده‌های ذخیره‌شده…');
+        }
+        databaseTimer = setTimeout(() => recover(seed
+          ? label('Still downloading offline vocabulary. You can wait or restart.', 'دریافت واژه‌نامه ادامه دارد. صبر کن یا دوباره شروع کن.')
+          : label('Still opening saved data. You can wait or restart.', 'باز کردن داده‌ها ادامه دارد. صبر کن یا دوباره شروع کن.'),
+          reload), 30000);
+      }
+      window.addEventListener('online', () => repeat?.());
+      return {
+        failed, database,
+        graphics() {
+          if (retry.hidden) status.textContent = label('Preparing graphics…', 'در حال آماده‌سازی تصویر…');
+        },
+        retry(state) {
+          return new Promise(resolve => {
+            repeat = () => {
+              repeat = null;
+              recovery.hidden = true;
+              resolve();
+            };
+            recover(state === 'opening'
+              ? label('Could not open offline vocabulary.', 'واژه‌نامهٔ آفلاین باز نشد.')
+              : label('Vocabulary download failed. Reconnect or try again.', 'دریافت واژه‌نامه ناموفق بود. دوباره به اینترنت وصل شو یا تلاش کن.'), repeat);
+          });
+        }
+      };
+    })();
   </script>
-  <!-- Inline dictionary seed as a script so download managers (IDM) never
-       intercept it as a binary file download. -->
-  <script src="vocab_seed.js"></script>
-  <script src="sfx_bundle.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

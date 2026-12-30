@@ -29,10 +29,6 @@ def main() -> None:
         '--no-pub', '--no-web-resources-cdn', '--target=tool/living_web_probe.dart',
         '--output=build/living_probe',
     ], cwd=ROOT, check=True)
-    (OUT / 'index.html').write_text(
-        '<!doctype html><html><head><base href="/"></head><body>'
-        '<script src="vocab_seed.js"></script><script src="sfx_bundle.js"></script>'
-        '<script src="flutter_bootstrap.js" async></script></body></html>', encoding='utf8')
     results = queue.Queue()
 
     class Probe(http.server.SimpleHTTPRequestHandler):

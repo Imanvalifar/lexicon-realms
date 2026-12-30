@@ -5,9 +5,9 @@ verify="$(cd "$(dirname "$0")" && pwd)/verify_web_release.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
-mkdir -p release/canvaskit bin
+mkdir -p release/canvaskit/chromium bin
 for path in release.json sha256sums.txt index.html main.dart.js flutter_bootstrap.js \
-            sqlite3.wasm drift_worker.js canvaskit/canvaskit.wasm vocab_seed.js sfx_bundle.js; do
+            sqlite3.wasm drift_worker.js canvaskit/canvaskit.wasm canvaskit/chromium/canvaskit.wasm vocab_seed.js sfx_bundle.js; do
   echo "approved $path" > "release/$path"
 done
 cat > bin/curl <<'CURL'
