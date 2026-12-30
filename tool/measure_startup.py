@@ -10,6 +10,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(sys.argv[1]).resolve()
+candidate = Path('web_release').resolve()
+failures_by_path = {}
 out = Path('measurements')
 out.mkdir(exist_ok=True)
 
@@ -36,6 +38,12 @@ class Site(http.server.SimpleHTTPRequestHandler):
         if root not in path.parents or not path.is_file():
             self.send_error(404)
             return
+        filename = str(path.relative_to(root))
+        if failures_by_path.get(filename):
+            failures_by_path[filename] -= 1
+            self.send_error(503)
+            print('injected 503',filename)
+            return
         data, compressed = body(path)
         self.send_response(200)
         self.send_header('Content-Type', self.guess_type(str(path)))
@@ -56,7 +64,15 @@ for name in ['main.dart.js', 'vocab_seed.js', 'sfx_bundle.js', 'canvaskit/canvas
         body(root / name)
 
 
+def use(path):
+    global root
+    root = path
+    server.RequestHandlerClass = functools.partial(Site, directory=root)
+    wire.clear()
+
+
 def test(browser, slow):
+    original = root
     label = root.name + ('-2mbps' if slow else '-local')
     ctx = browser.new_context(viewport=dict(width=390, height=844), locale='en-US')
     wire.clear()
@@ -144,14 +160,27 @@ def test(browser, slow):
         page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Wildpaw|Pawprint|Word Garden/i.test(e.innerText+' '+e.ariaLabel))""",timeout=60000)
         report('quest-ready')
         click('Continue Adventure')
-        page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Slow motion/.test(e.innerText+' '+e.ariaLabel))""",timeout=30000)
         describe()
+        # Accessibility keeps the orchard still and hides the motion toggle.
+        # Wait for the actual answer buttons painted on the game board.
+        buttons = '''()=>Array.from(document.querySelectorAll('flt-semantics[role=button]'))
+          .filter(e=>{let b=e.getBoundingClientRect();return b.top>215&&b.bottom<849&&b.width>100&&b.width<240&&b.height<95&&(e.ariaLabel||e.innerText)})
+          .map(e=>e.ariaLabel||e.innerText)'''
+        page.wait_for_function('()=>('+buttons+')().length>=2',timeout=20000)
         report('activity')
         snap('activity')
         assert not page.get_by_text('Continue Adventure').count()
-        click('Slow motion')
+        answers = page.evaluate(buttons)
+        print('game buttons',answers)
+        click(answers[0])
+        page.wait_for_timeout(1200)
         snap('playing')
-        assert page.get_by_text('Normal speed').or_(page.locator('[aria-label="Normal speed"]')).count()
+        describe()
+        print('next buttons',page.evaluate(buttons))
+        assert answers != page.evaluate(buttons)
+        if original == candidate:
+            assert len([n for n,_ in wire if n=='vocab_seed.js'])==1
+            assert len([n for n,_ in wire if n=='sfx_bundle.js'])==1
     finally:
         snap('last')
         report('end')
@@ -162,7 +191,107 @@ def test(browser, slow):
         page.wait_for_timeout(1500)
         snap('warm')
         report('warm-settled')
+        if original == candidate:
+            assert not page.evaluate("""performance.getEntriesByType('resource').some(e=>/vocab_seed|sfx_bundle/.test(e.name))""")
+        if original != candidate and candidate.exists() and not slow:
+            profile = page.evaluate('localStorage.getItem("flutter.player_profile_v1")')
+            assert profile
+            opfs = page.evaluate("""navigator.storage.getDirectory().then(async d=>Array.fromAsync(d.keys()))""")
+            print('OPFS',opfs)
+            page.close()
+            use(candidate)
+            page = ctx.new_page()
+            page.set_viewport_size(dict(width=1366,height=850))
+            ctx.new_cdp_session(page).send('Network.clearBrowserCache')
+            page.add_init_script("addEventListener('flutter-first-frame',()=>window.frameTime=performance.now())")
+            page.goto(url, wait_until='commit')
+            page.wait_for_function('window.frameTime>0',timeout=45000)
+            semantics()
+            page.wait_for_function("""()=>Array.from(document.querySelectorAll('flt-semantics')).some(e=>/Wildpaw/.test(e.innerText+' '+e.ariaLabel))""",timeout=30000)
+            assert profile == page.evaluate('localStorage.getItem("flutter.player_profile_v1")')
+            assert not [n for n,_ in wire if n in ('vocab_seed.js','sfx_bundle.js')]
+            report('upgrade-ready')
+            snap('upgrade-wide')
+            print('Previous guest and visible adventure verified with cleared HTTP cache')
+            use(original)
         ctx.close()
+
+
+def recover(browser):
+    use(candidate)
+    ctx = browser.new_context(viewport=dict(width=1170,height=810),locale='fa-IR')
+    page = ctx.new_page()
+    page.set_default_timeout(34000)
+    page.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now());
+        delete window.SharedWorker;
+        delete window.DecompressionStream;""")
+    page.on('pageerror',lambda e: print('recovery error',str(e)[:200]))
+    page.on('requestfailed',lambda r: print('recovery request',r.url[:110],r.failure))
+    failed = {'vocab_seed.js':2,'sfx_bundle.js':1}
+    failures_by_path.update(failed)
+    def snap(key):
+        page.screenshot(path=out / ('recover-'+key+'.png'))
+    def campaign():
+        page.wait_for_function("""()=>performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json')&&e.encodedBodySize)""")
+    try:
+        page.goto(url,wait_until='commit')
+        page.wait_for_function('window.frameTime>0')
+        retry = page.locator('#boot-recovery button')
+        retry.wait_for(state='visible')
+        snap('failed-seed')
+        with page.expect_response('**/vocab_seed.js*') as response:
+            retry.click()
+        assert response.value.status==503
+        retry.wait_for(state='visible')
+        ctx.set_offline(True)
+        page.wait_for_timeout(300)
+        ctx.set_offline(False)
+        campaign()
+        retry.wait_for(state='hidden')
+        snap('reconnected')
+        print('Seed manual retry and offline/online recovery: campaign loaded; HTTP success count',
+              len([n for n,_ in wire if n=='vocab_seed.js']))
+        assert not any(n=='sfx_bundle.js' for n,_ in wire)
+        assert page.evaluate("""async()=>{try{await lexiconStartup.sound('tap.wav')}catch{return true}}""")
+        assert page.evaluate("""async()=>{let [a,b]=await Promise.all(['tap.wav','coin.wav'].map(n=>lexiconStartup.sound(n)));return a.startsWith('UklG')&&b.startsWith('UklG')}""")
+        print('SFX failure recovered; one shared bundle request after retry')
+        assert len([n for n,_ in wire if n=='sfx_bundle.js'])==1
+        print('IndexedDB',page.evaluate('indexedDB.databases()'))
+        assert page.evaluate("indexedDB.databases().then(d=>d.some(x=>x.name.includes('lexicon_realms')))")
+        wire.clear()
+        ctx.new_cdp_session(page).send('Network.clearBrowserCache')
+        page.reload(wait_until='commit')
+        campaign()
+        assert not any(n in ['vocab_seed.js','sfx_bundle.js'] for n,_ in wire)
+        print('No SharedWorker or native decompressor: cold HTTP cache with prior IndexedDB stayed seed-free')
+        snap('indexeddb')
+    finally:
+        snap('end')
+        ctx.close()
+        failures_by_path.clear()
+
+
+def wasm(browser):
+    for path in ('canvaskit/chromium/canvaskit.wasm','sqlite3.wasm'):
+        use(candidate)
+        failures_by_path[path]=1
+        ctx=browser.new_context()
+        page=ctx.new_page()
+        page.set_default_timeout(39000)
+        page.add_init_script("addEventListener('flutter-first-frame',()=>window.frameTime=performance.now())")
+        page.on('pageerror',lambda e: print('wasm failure',str(e)[:100]))
+        try:
+            page.goto(url,wait_until='commit')
+            control=page.locator('#boot-retry' if path.startswith('canvas') else '#boot-recovery button')
+            control.wait_for(state='visible')
+            assert failures_by_path[path]==0
+            page.screenshot(path=out / ('error-'+Path(path).name+'.png'))
+            control.click()
+            page.wait_for_function("""()=>window.frameTime>0&&performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json')&&e.encodedBodySize)""")
+            print('WASM retry reached the real curriculum',path)
+        finally:
+            ctx.close()
+            failures_by_path.clear()
 
 
 with sync_playwright() as pw:
@@ -170,11 +299,19 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=chrome, args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     print(browser.version)
     failures = []
-    for slow in [False, True]:
+    for site in sys.argv[1:]:
+        for slow in [False, True]:
+            use(Path(site).resolve())
+            try:
+                test(browser,slow)
+            except Exception as error:
+                print(error)
+                failures.append(error)
+    for check in [recover,wasm]:
         try:
-            test(browser,slow)
+            check(browser)
         except Exception as error:
-            print(error)
+            print(check.__name__,error)
             failures.append(error)
     browser.close()
     if failures:
