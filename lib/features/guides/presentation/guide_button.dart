@@ -13,8 +13,8 @@ import 'guide_lesson.dart';
 export '../domain/guide.dart' show GuideId;
 export 'guide_host.dart' show GuideTarget, GuideScope;
 
-/// A first look is a pass-through invitation. Only explicit activation opens
-/// the focused lesson. The compass remains available after dismissal.
+/// The tip receives its own taps so they can never activate a hidden control.
+/// Tapping anywhere else dismisses it and lets the original action proceed.
 class GuideButton extends StatefulWidget {
   const GuideButton(
     this.id, {
@@ -178,38 +178,63 @@ class _GuideButtonState extends State<GuideButton> with WidgetsBindingObserver {
                 : lesson
                       .steps[record.step.clamp(0, lesson.steps.length - 1)]
                       .text;
-            return IgnorePointer(
-              child: CustomSingleChildLayout(
-                delegate: GuidePosition(
-                  anchor,
-                  MediaQuery.paddingOf(overlay),
-                  tip: true,
-                ),
+            final large = MediaQuery.textScalerOf(overlay).scale(15) > 20;
+            return CustomSingleChildLayout(
+              delegate: GuidePosition(
+                anchor,
+                MediaQueryData.fromView(View.of(overlay)).padding,
+                tip: true,
+              ),
+              child: TapRegion(
+                onTapOutside: (_) => c.withdraw(this),
                 child: Material(
                   color: p.bgSurface,
                   elevation: 7,
+                  clipBehavior: Clip.antiAlias,
                   shape: RoundedRectangleBorder(
                     side: BorderSide(color: p.gold, width: 1.6),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        tip,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: p.textPrimary,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: InkWell(
+                          key: ValueKey('offer-${widget.id.key}'),
+                          onTap: () => openGuide(context, widget.id),
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                              15,
+                              10,
+                              0,
+                              10,
+                            ),
+                            child: Semantics(
+                              liveRegion: true,
+                              button: true,
+                              label: action,
+                              child: Text(
+                                large ? '${lesson.title} · $action' : tip,
+                                maxLines: large ? 2 : 4,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.textPrimary,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      IconButton(
+                        key: const Key('guide-hide-tip'),
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        onPressed: () => c.withdraw(this),
+                        icon: const Icon(Icons.close_rounded, size: 19),
+                      ),
+                    ],
                   ),
                 ),
               ),

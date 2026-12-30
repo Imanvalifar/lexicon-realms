@@ -11639,6 +11639,24 @@ abstract class AppLocalizations {
   /// **'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.'**
   String get guidePlayerOptions;
 
+  /// No description provided for @guideSettingsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dictionary works offline. In Vocabulary Data, check for an update when you’re online.'**
+  String get guideSettingsOffline;
+
+  /// No description provided for @guideListeningNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause your audiobook before trying pronunciation. You can keep reading the sample here.'**
+  String get guideListeningNow;
+
+  /// No description provided for @guideCoinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy with coins'**
+  String get guideCoinAction;
+
   /// No description provided for @guideTreasure2.
   ///
   /// In en, this message translates to:

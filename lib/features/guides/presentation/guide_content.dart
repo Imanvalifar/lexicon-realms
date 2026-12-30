@@ -164,6 +164,7 @@ extension GuideContent on GuideId {
       [
         GuideStep(l.guideSettings1),
         GuideStep(l.guideSettings2),
+        GuideStep(l.guideSettingsOffline),
         GuideStep(l.guideSettings3),
       ],
     ),

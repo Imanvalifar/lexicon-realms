@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
@@ -165,62 +166,71 @@ class _GuideLessonState extends State<GuideLesson> {
       safe.right,
       math.max(insets.bottom, safe.bottom),
     );
-    return BlocBuilder<GuideCubit, GuideState>(
-      bloc: widget.cubit,
-      builder: (context, state) {
-        final run = state.run;
-        if (run == null || run.owner != widget.owner) {
-          return const SizedBox.shrink();
-        }
-        final id = run.id;
-        final lesson = id.lesson(l, kids: kids);
-        final step = lesson.steps[run.step];
-        final game = id.mode != null;
-        final last = run.step == run.length - 1;
-        final exitText = game && widget.beforeGame
-            ? l.guideDoneOrSkip
-            : l.guideSkip;
-        if (game && last) {
-          return PracticeView(
-            mode: id.mode!,
-            instruction: step.text,
-            onBack: () => widget.cubit.step(widget.owner, -1),
-            onSkip: () => _finish(skip: true),
-            onDone: () => _finish(),
-            beforeGame: widget.beforeGame,
-          );
-        }
-        if (_measured != run.step || size != _viewport) {
-          _viewport = size;
-          _measured = run.step;
-          _anchor = null;
-          _measure(run, scope!.targets, size);
-        }
-        final target = _anchor;
-        return Material(
-          type: MaterialType.transparency,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              CustomPaint(painter: _Spotlight(target, p.gold)),
-              CustomSingleChildLayout(
-                delegate: GuidePosition(target, edges, largeText: largeText),
-                child: GuideCard(
-                  key: ValueKey(run.step),
-                  run: run,
-                  lesson: lesson,
-                  exitText: exitText,
-                  writeError: state.writeError,
-                  onSkip: () => _finish(skip: true),
-                  onBack: () => widget.cubit.step(widget.owner, -1),
-                  onNext: () =>
-                      last ? _finish() : widget.cubit.step(widget.owner, 1),
-                ),
-              ),
-            ],
-          ),
-        );
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          if (ModalRoute.isCurrentOf(context) == true) {
+            Navigator.maybePop(context);
+          }
+        },
       },
+      child: BlocBuilder<GuideCubit, GuideState>(
+        bloc: widget.cubit,
+        builder: (context, state) {
+          final run = state.run;
+          if (run == null || run.owner != widget.owner) {
+            return const SizedBox.shrink();
+          }
+          final id = run.id;
+          final lesson = id.lesson(l, kids: kids);
+          final step = lesson.steps[run.step];
+          final game = id.mode != null;
+          final last = run.step == run.length - 1;
+          final exitText = game && widget.beforeGame
+              ? l.guideDoneOrSkip
+              : l.guideSkip;
+          if (game && last) {
+            return PracticeView(
+              mode: id.mode!,
+              instruction: step.text,
+              onBack: () => widget.cubit.step(widget.owner, -1),
+              onSkip: () => _finish(skip: true),
+              onDone: () => _finish(),
+              beforeGame: widget.beforeGame,
+            );
+          }
+          if (_measured != run.step || size != _viewport) {
+            _viewport = size;
+            _measured = run.step;
+            _anchor = null;
+            _measure(run, scope!.targets, size);
+          }
+          final target = _anchor;
+          return Material(
+            type: MaterialType.transparency,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                CustomPaint(painter: _Spotlight(target, p.gold)),
+                CustomSingleChildLayout(
+                  delegate: GuidePosition(target, edges, largeText: largeText),
+                  child: GuideCard(
+                    key: ValueKey(run.step),
+                    run: run,
+                    lesson: lesson,
+                    exitText: exitText,
+                    writeError: state.writeError,
+                    onSkip: () => _finish(skip: true),
+                    onBack: () => widget.cubit.step(widget.owner, -1),
+                    onNext: () =>
+                        last ? _finish() : widget.cubit.step(widget.owner, 1),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

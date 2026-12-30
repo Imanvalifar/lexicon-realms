@@ -207,6 +207,9 @@ class _PracticeViewState extends State<PracticeView>
                 if (n != null && n >= 1 && n <= labels.length) {
                   board.select(n - 1);
                 } else if (widget.mode == GameMode.spellForge &&
+                    key == LogicalKeyboardKey.backspace) {
+                  board.undoLetter();
+                } else if (widget.mode == GameMode.spellForge &&
                     labels.contains(event.character?.toLowerCase())) {
                   board.select(labels.indexOf(event.character!.toLowerCase()));
                 } else if (widget.mode == GameMode.prismPutt &&
@@ -305,6 +308,11 @@ class _PracticeBoardState extends State<_PracticeBoard> {
       case final BossBattleGame g:
         g.onOptionPressed(i);
     }
+  }
+
+  void undoLetter() {
+    final game = _engine;
+    if (game is SpellForgeGame) game.backspace();
   }
 
   void roll() => _prism.currentState?.roll();
@@ -424,7 +432,11 @@ class _PracticeBoardState extends State<_PracticeBoard> {
                   if (game is RuneBridgeGame) game.trace(a, b);
                   if (game is SpellForgeGame) game.trace(a, b);
                 },
-                child: GameWidget(game: game),
+                // These engines delegate keyboard shortcuts to the enclosing
+                // Focus. Flame otherwise consumes every unrecognised key.
+                child: ExcludeFocus(
+                  child: GameWidget(game: game, autofocus: false),
+                ),
               ),
             );
         }

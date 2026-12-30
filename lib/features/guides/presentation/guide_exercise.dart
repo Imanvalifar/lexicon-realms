@@ -5,8 +5,8 @@ import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
 import 'package:lexicon_realms/features/companions/domain/entities/companion.dart';
-import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/widgets/companion_figure.dart';
+import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
@@ -28,6 +28,7 @@ class _GuideExerciseState extends State<GuideExercise> {
   int? _choice;
   bool _revealed = false;
   SpeechService? _speech;
+  bool _listening = false;
   @override
   void dispose() {
     unawaited(_speech?.stop());
@@ -59,6 +60,10 @@ class _GuideExerciseState extends State<GuideExercise> {
         setState(() => _choice = i);
         if (widget.exercise == Exercise.listen &&
             context.read<SettingsCubit>().state.ttsEnabled) {
+          // Short pronunciations and narration share the device engine.
+          final player = sl<PlaybackCubit>().state;
+          _listening = player.playing || player.busy;
+          if (_listening) return;
           _speech = sl<SpeechService>();
           unawaited(_speech!.speak('sun'));
         }
@@ -75,7 +80,9 @@ class _GuideExerciseState extends State<GuideExercise> {
       Exercise.bookmark => _choice == 1 ? l.guideSuccess : l.guideRetry,
       Exercise.lookup => l.guideSun,
       Exercise.listen =>
-        context.read<SettingsCubit>().state.ttsEnabled
+        _listening
+            ? l.guideListeningNow
+            : context.read<SettingsCubit>().state.ttsEnabled
             ? l.guideSun
             : l.guideMuted,
       Exercise.recall => _choice == 1 ? l.guideLater : l.guideSoon,
@@ -87,11 +94,7 @@ class _GuideExerciseState extends State<GuideExercise> {
         button(l.guideUnlocked, 1, Icons.flag_rounded),
       ],
       Exercise.gear => [
-        button(
-          l.armoryBuy(CompanionCatalog.itemById(hat)!.costCoins),
-          0,
-          Icons.toll_rounded,
-        ),
+        button(l.guideCoinAction, 0, Icons.toll_rounded),
         button(l.armoryTry, 1, Icons.visibility_rounded),
       ],
       Exercise.bookmark => [

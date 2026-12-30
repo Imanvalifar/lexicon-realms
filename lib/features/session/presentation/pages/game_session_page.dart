@@ -390,7 +390,10 @@ class _GameSessionPageState extends State<_LiveSession>
         _spellForge?.trace(start, end);
         _runeBridge?.trace(start, end);
       },
-      child: GameWidget<FlameGame>(game: game),
+      // The session owns pause, replay and letter shortcuts.
+      child: ExcludeFocus(
+        child: GameWidget<FlameGame>(game: game, autofocus: false),
+      ),
     );
   }
 

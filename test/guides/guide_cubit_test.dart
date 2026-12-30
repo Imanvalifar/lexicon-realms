@@ -161,4 +161,46 @@ void main() {
       expect(open().state.records, isEmpty);
     },
   );
+
+  test(
+    'a failed save is reported and the next step retries the full snapshot',
+    () async {
+      final device = _UnreliableDevice(repo);
+      final c = GuideCubit(device, guest);
+      addTearDown(c.close);
+      c.begin(id, 7, 2);
+      await c.flushed;
+      expect(c.state.writeError, isTrue);
+      expect(c.state.run?.step, 0);
+      c.step(7, 1);
+      await c.flushed;
+      expect(c.state.writeError, isFalse);
+      expect(open().state.record(id), (
+        step: 1,
+        status: GuideStatus.inProgress,
+      ));
+      c.end(7);
+      c.reset();
+      await c.flushed;
+      expect(open().state.records, isEmpty);
+    },
+  );
+}
+
+class _UnreliableDevice implements GuideRepository {
+  _UnreliableDevice(this.local);
+  final GuideRepository local;
+  bool fail = true;
+  @override
+  Map<GuideId, GuideRecord> read(String scope) => local.read(scope);
+  @override
+  Future<void> reset(String scope) => local.reset(scope);
+  @override
+  Future<void> save(String scope, Map<GuideId, GuideRecord> records) async {
+    if (fail) {
+      fail = false;
+      throw StateError('Local writes blocked');
+    }
+    await local.save(scope, records);
+  }
 }

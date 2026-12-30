@@ -121,7 +121,7 @@ class LibraryMiniPlayer extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const GuideButton(GuideId.mini),
+                        GuideButton(GuideId.mini, ready: !state.busy),
                         IconButton(
                           tooltip: playing ? l.libraryPause : l.libraryPlay,
                           onPressed: player.toggle,

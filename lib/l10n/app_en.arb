@@ -2469,5 +2469,8 @@
   "guideBookmarks1": "Tap a saved place to return. Which symbol takes you back to the audio?",
   "guideBookmarks2": "Delete removes just that bookmark. Your latest reading and listening positions are saved separately.",
   "guidePlayerOptions": "Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.",
+  "guideSettingsOffline": "Your dictionary works offline. In Vocabulary Data, check for an update when you’re online.",
+  "guideListeningNow": "Pause your audiobook before trying pronunciation. You can keep reading the sample here.",
+  "guideCoinAction": "Buy with coins",
   "guideTreasure2": "Open the chest with the opposite of “hot”."
 }

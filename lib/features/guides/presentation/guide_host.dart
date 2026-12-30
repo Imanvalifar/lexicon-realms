@@ -45,13 +45,7 @@ class _GuideHostState extends State<GuideHost> {
       busy: busy,
       // Scaffold consumes the keyboard insets before building its body.
       keyboardVisible: MediaQuery.viewInsetsOf(context).bottom > 0,
-      child: Listener(
-        onPointerDown: (_) {
-          final owner = guides.state.offer?.owner;
-          if (owner != null) guides.withdraw(owner);
-        },
-        child: widget.child,
-      ),
+      child: widget.child,
     );
   }
 

@@ -17,7 +17,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 const captureDir = String.fromEnvironment('GUIDE_CAPTURES');
 
 class GuideDriver {
-  GuideDriver(this.tester, this.kids);
+  GuideDriver(this.tester, this.kids, {String? language, this.size})
+    : language = language ?? (kids ? 'fa' : 'en');
+  final String language;
+  final Size? size;
   final WidgetTester tester;
   final bool kids;
   final boundary = GlobalKey();
@@ -32,9 +35,8 @@ class GuideDriver {
       addTearDown(() => debugDisableShadows = shadows);
     }
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = kids
-        ? const Size(844, 390)
-        : const Size(390, 844);
+    tester.view.physicalSize =
+        size ?? (kids ? const Size(844, 390) : const Size(390, 844));
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({
       'app_settings_v1': jsonEncode({
@@ -43,7 +45,7 @@ class GuideDriver {
         'ttsEnabled': false,
         'darkMode': !kids,
         'worldMode': kids ? 'children' : 'adult',
-        'localeCode': kids ? 'fa' : 'en',
+        'localeCode': language,
         'hasSelectedWorld': true,
         'hasCompletedPlacement': true,
         'hasCompletedOnboarding': true,
@@ -143,15 +145,16 @@ class GuideDriver {
     await settle(30);
   }
 
-  Future<void> shot(String name) async {
+  Future<void> shot(String name, {String? locale}) async {
     if (captureDir.isEmpty) return;
     await settle(275);
     final box =
         boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     await tester.runAsync(() async {
       final img = await box.toImage(pixelRatio: 1);
-      final out = Directory('$captureDir/${kids ? 'children-fa' : 'adult-en'}')
-        ..createSync(recursive: true);
+      final out = Directory(
+        '$captureDir/${kids ? 'children' : 'adult'}-${locale ?? language}',
+      )..createSync(recursive: true);
       File('${out.path}/$name.png').writeAsBytesSync(
         (await img.toByteData(format: ui.ImageByteFormat.png))!.buffer
             .asUint8List(),

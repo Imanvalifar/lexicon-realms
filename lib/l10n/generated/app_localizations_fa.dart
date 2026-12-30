@@ -6160,5 +6160,16 @@ class AppLocalizationsFa extends AppLocalizations {
       'با زمان‌سنج خواب، پخش را در پایان بخش متوقف کن. اگر تنظیم سرعت داری آن را تغییر بده یا با تکرار، بخش را دوباره بشنو.';
 
   @override
+  String get guideSettingsOffline =>
+      'واژه‌نامه بدون اینترنت هم کار می‌کند. وقتی آنلاین شدی، در بخش داده‌های واژگان به‌روزرسانی را بررسی کن.';
+
+  @override
+  String get guideListeningNow =>
+      'برای شنیدن تلفظ، اول پخش کتاب صوتی را مکث کن. اینجا می‌توانی نمونه را بخوانی.';
+
+  @override
+  String get guideCoinAction => 'خرید با سکه';
+
+  @override
   String get guideTreasure2 => 'صندوقی را باز کن که مخالف «hot» روی آن است.';
 }

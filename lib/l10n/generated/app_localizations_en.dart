@@ -6166,5 +6166,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set a sleep timer to stop at the end of a part. Change speed if available, or use repeat to hear a part again.';
 
   @override
+  String get guideSettingsOffline =>
+      'Your dictionary works offline. In Vocabulary Data, check for an update when you’re online.';
+
+  @override
+  String get guideListeningNow =>
+      'Pause your audiobook before trying pronunciation. You can keep reading the sample here.';
+
+  @override
+  String get guideCoinAction => 'Buy with coins';
+
+  @override
   String get guideTreasure2 => 'Open the chest with the opposite of “hot”.';
 }

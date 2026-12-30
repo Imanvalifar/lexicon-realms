@@ -143,7 +143,7 @@ void main() {
       await d.frames();
       expect(d.key('guide-next').hitTestable(), findsOneWidget);
       expect(d.key('guide-skip').hitTestable(), findsOneWidget);
-      await d.shot('fa-large');
+      await d.shot('large-200', locale: 'fa');
       t.view.physicalSize = const Size(844, 390);
       await d.frames();
       await d.tap(d.key('guide-next'));

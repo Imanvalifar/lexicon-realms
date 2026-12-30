@@ -153,33 +153,39 @@ class _BookReaderPageState extends State<BookReaderPage> with ReadingCursor {
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 780),
-                child: ListView(
+                // Calculate the exact chapter height before restoring a saved
+                // fraction and offering the guide. A lazy list can estimate
+                // the short footer as another chapter and jump to its end.
+                child: SingleChildScrollView(
                   controller: scroll,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 18,
                   ),
-                  children: [
-                    BookChapterHeader(
-                      item: item,
-                      chapterNumber: state.chapterNumber,
-                      onChanged: _change,
-                    ),
-                    GuideTarget(
-                      GuideId.reader,
-                      0,
-                      child: BookChapterTextView(
-                        cubit: _cubit,
-                        uid: widget.bookUid,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      BookChapterHeader(
+                        item: item,
+                        chapterNumber: state.chapterNumber,
+                        onChanged: _change,
                       ),
-                    ),
-                    BookChapterAudioBar(
-                      item: item,
-                      index: index,
-                      onChanged: _change,
-                      onFinish: finish,
-                    ),
-                  ],
+                      GuideTarget(
+                        GuideId.reader,
+                        0,
+                        child: BookChapterTextView(
+                          cubit: _cubit,
+                          uid: widget.bookUid,
+                        ),
+                      ),
+                      BookChapterAudioBar(
+                        item: item,
+                        index: index,
+                        onChanged: _change,
+                        onFinish: finish,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );

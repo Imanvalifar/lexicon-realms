@@ -94,7 +94,7 @@ class SettingsDrawer extends StatelessWidget {
                     if (GuideScope.maybeOf(context) != null) ...[
                       GuideTarget(
                         GuideId.settings,
-                        2,
+                        3,
                         child: SettingsTile(
                           icon: Icons.explore_rounded,
                           iconColor: palette.accent,
@@ -239,7 +239,11 @@ class SettingsDrawer extends StatelessWidget {
                       onChanged: (_) => settingsCubit.togglePersianHints(),
                     ),
                     const SizedBox(height: 4),
-                    const VocabularyDataSection(),
+                    const GuideTarget(
+                      GuideId.settings,
+                      2,
+                      child: VocabularyDataSection(),
+                    ),
                   ],
                 ),
               ),
