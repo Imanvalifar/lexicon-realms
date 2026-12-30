@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline regression for HTTP 200 responses during edge propagation.
+# Offline regression for edge propagation and canonical homepage routing.
 set -euo pipefail
 verify="$(cd "$(dirname "$0")" && pwd)/verify_web_release.sh"
 tmp=$(mktemp -d)
@@ -19,6 +19,17 @@ url=${!#}
 echo "$url" >> requests
 path=${url#https://*.lexiconrealms.ir/}
 path=${path%%\?*}
+# Cloudflare Pages always redirects the explicit index filename.
+if [[ "$url" == https://app.lexiconrealms.ir/index.html\?* ]]; then
+  printf 308
+  exit 0
+fi
+if [[ -z "$path" ]]; then path=index.html; fi
+# A redirect on any other critical asset must still fail closed.
+if [[ "$path" == "${REDIRECT:-}" ]]; then
+  printf 308
+  exit 0
+fi
 if [[ "$path" == "$STALE" && ( "$url" == *'&probe=1' || "$STUCK" == yes ) ]]; then
   echo stale > "$target"
 else
@@ -32,11 +43,25 @@ export PATH="$tmp/bin:$PATH" GITHUB_RUN_ID=123 GITHUB_RUN_ATTEMPT=2
 STALE=release.json STUCK=no bash "$verify" app
 grep -Fxq 'https://app.lexiconrealms.ir/release.json?run=123&attempt=2&probe=2' requests
 STALE=main.dart.js STUCK=no bash "$verify" dev
-test "$(grep -c '/index.html?' requests)" = 3
+test "$(grep -c '/?run=' requests)" = 3
+if grep -q '/index.html?' requests; then
+  echo 'Verifier requested noncanonical index URL' >&2
+  exit 1
+fi
+grep -Fxq 'https://app.lexiconrealms.ir/?run=123&attempt=2&probe=2' requests
+grep -Fxq 'https://dev.lexiconrealms.ir/?run=123&attempt=2&probe=2' requests
 if STALE=sha256sums.txt STUCK=yes bash "$verify" app; then
   echo 'Persistent mismatch was accepted' >&2
   exit 1
 fi
 test "$(grep -c 'app.lexiconrealms.ir/sha256sums.txt?' requests)" = 13
 test "$(tail -1 delays)" = 30
-echo 'Stale manifests and late assets recovered. Persistent HTTP 200 mismatch rejected.'
+if STALE=index.html STUCK=yes bash "$verify" app; then
+  echo 'Persistent homepage mismatch was accepted' >&2
+  exit 1
+fi
+if STALE=unused STUCK=no REDIRECT=main.dart.js bash "$verify" app; then
+  echo 'Unexpected asset redirect was accepted' >&2
+  exit 1
+fi
+echo 'Canonical homepage verified. Stale data recovered; persistent mismatches and unexpected redirects rejected.'
