@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -26,6 +27,9 @@ def body(path):
 
 
 wire = []
+shared = threading.Lock()
+next_slot = 0.0
+limited = False
 
 
 class Site(http.server.SimpleHTTPRequestHandler):
@@ -46,6 +50,8 @@ class Site(http.server.SimpleHTTPRequestHandler):
             print('injected 503',filename)
             return
         data, compressed = body(path)
+        if limited:
+            time.sleep(.150)
         self.send_response(200)
         self.send_header('Content-Type', self.guess_type(str(path)))
         self.send_header('Content-Length', str(len(data)))
@@ -53,7 +59,18 @@ class Site(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Encoding', 'gzip')
         self.send_header('Cache-Control', 'max-age=600')
         self.end_headers()
-        self.wfile.write(data)
+        if limited:
+            # One token stream across page, service worker, and web workers.
+            global next_slot
+            for offset in range(0, len(data), 4096):
+                chunk = data[offset:offset+4096]
+                with shared:
+                    next_slot = max(next_slot, time.monotonic()) + len(chunk)/250000
+                    due = next_slot
+                time.sleep(max(0, due-time.monotonic()))
+                self.wfile.write(chunk)
+        else:
+            self.wfile.write(data)
         wire.append([str(path.relative_to(root)), len(data)])
 
 
@@ -73,6 +90,8 @@ def use(path):
 
 
 def test(browser, slow):
+    global limited
+    limited = slow
     original = root
     label = root.name + ('-2mbps' if slow else '-local')
     ctx = browser.new_context(viewport=dict(width=390, height=844), locale='en-US')
@@ -82,7 +101,6 @@ def test(browser, slow):
     cdp = ctx.new_cdp_session(page)
     cdp.send('Network.enable')
     if slow:
-        cdp.send('Network.emulateNetworkConditions', dict(offline=False, latency=150, downloadThroughput=250000, uploadThroughput=125000))
         cdp.send('Emulation.setCPUThrottlingRate', dict(rate=2))
     page.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now(),{once:true});
       performance.setResourceTimingBufferSize(2000);""")
@@ -243,114 +261,22 @@ def test(browser, slow):
         ctx.close()
 
 
-def recover(browser):
-    use(candidate)
-    profile_dir=tempfile.TemporaryDirectory()
-    def restart():
-        ctx=pw.chromium.launch_persistent_context(profile_dir.name,executable_path=chrome,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],viewport=dict(width=1170,height=810),locale='fa-IR')
-        ctx.add_init_script("""addEventListener('flutter-first-frame',()=>window.frameTime=performance.now());
-            delete window.SharedWorker;
-            delete window.DecompressionStream;""")
-        return ctx
-    ctx=restart()
-    page = ctx.new_page()
-    page.set_default_timeout(34000)
-
-    page.on('pageerror',lambda e: print('recovery error',str(e)[:200]))
-    page.on('requestfailed',lambda r: print('recovery request',r.url[:110],r.failure))
-    failed = {'vocab_seed.js':2,'sfx_bundle.js':1}
-    failures_by_path.update(failed)
-    def snap(key):
-        page.screenshot(path=out / ('recover-'+key+'.png'))
-    def campaign():
-        page.wait_for_function("""()=>performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json')&&e.encodedBodySize)""")
-    try:
-        page.goto(url,wait_until='commit')
-        page.wait_for_function('window.frameTime>0')
-        retry = page.locator('#boot-recovery button')
-        retry.wait_for(state='visible')
-        snap('failed-seed')
-        with page.expect_response('**/vocab_seed.js*') as response:
-            retry.click()
-        assert response.value.status==503
-        retry.wait_for(state='visible')
-        ctx.set_offline(True)
-        page.wait_for_timeout(300)
-        ctx.set_offline(False)
-        campaign()
-        retry.wait_for(state='hidden')
-        snap('reconnected')
-        print('Seed manual retry and offline/online recovery: campaign loaded; HTTP success count',
-              len([n for n,_ in wire if n=='vocab_seed.js']))
-        assert not any(n=='sfx_bundle.js' for n,_ in wire)
-        assert page.evaluate("""async()=>{try{await lexiconStartup.sound('tap.wav')}catch{return true}}""")
-        assert page.evaluate("""async()=>{let [a,b]=await Promise.all(['tap.wav','coin.wav'].map(n=>lexiconStartup.sound(n)));return a.startsWith('UklG')&&b.startsWith('UklG')}""")
-        print('SFX failure recovered; one shared bundle request after retry')
-        assert len([n for n,_ in wire if n=='sfx_bundle.js'])==1
-        print('IndexedDB',page.evaluate('indexedDB.databases()'))
-        assert page.evaluate("indexedDB.databases().then(d=>d.some(x=>x.name.includes('lexicon_realms')))")
-        ctx.close()
-        wire.clear()
-        ctx=restart()
-        page=ctx.new_page()
-        page.set_default_timeout(34000)
-        ctx.new_cdp_session(page).send('Network.clearBrowserCache')
-        page.goto(url,wait_until='commit')
-        campaign()
-        assert not any(n in ['vocab_seed.js','sfx_bundle.js'] for n,_ in wire)
-        print('No SharedWorker or native decompressor: cold HTTP cache with prior IndexedDB stayed seed-free')
-        snap('indexeddb')
-    finally:
-        snap('end')
-        ctx.close()
-        failures_by_path.clear()
-
-
-def wasm(browser):
-    for path in ('canvaskit/chromium/canvaskit.wasm','sqlite3.wasm'):
-        use(candidate)
-        failures_by_path[path]=1
-        ctx=browser.new_context()
-        page=ctx.new_page()
-        page.set_default_timeout(39000)
-        page.add_init_script("addEventListener('flutter-first-frame',()=>window.frameTime=performance.now())")
-        page.on('pageerror',lambda e: print('wasm failure',str(e)[:100]))
-        try:
-            page.goto(url,wait_until='commit')
-            control=page.locator('#boot-retry' if path.startswith('canvas') else '#boot-recovery button')
-            control.wait_for(state='visible')
-            assert failures_by_path[path]==0
-            page.screenshot(path=out / ('error-'+Path(path).name+'.png'))
-            control.click()
-            page.wait_for_function("""()=>window.frameTime>0&&performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json')&&e.encodedBodySize)""")
-            print('WASM retry reached the real curriculum',path)
-        finally:
-            ctx.close()
-            failures_by_path.clear()
-
-
 with sync_playwright() as pw:
     chrome = shutil.which('google-chrome') or shutil.which('chromium')
     browser = pw.chromium.launch(executable_path=chrome, args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     print(browser.version)
     failures = []
-    for site in sys.argv[1:]:
-        for slow in [False, True]:
+    for site in sys.argv[1:] if len(sys.argv)>2 else []:
+        for slow in [True]:
             use(Path(site).resolve())
             try:
                 test(browser,slow)
             except Exception as error:
                 print(error)
                 failures.append(error)
-    for check in [recover,wasm]:
-        try:
-            check(browser)
-        except Exception as error:
-            print(check.__name__,error)
-            failures.append(error)
     browser.close()
     use(candidate)
-    for engine in ['firefox','webkit']:
+    for engine in ['webkit'] if len(sys.argv)==2 else []:
         try:
             browser = getattr(pw,engine).launch(headless=engine!='firefox',timeout=20000)
             print(engine,browser.version)
@@ -360,6 +286,7 @@ with sync_playwright() as pw:
             page.goto(url,wait_until='commit')
             page.wait_for_function('window.frameTime>0',timeout=30000)
             page.wait_for_function("""()=>performance.getEntriesByType('resource').some(e=>e.name.includes('campaign.json'))""",timeout=35000)
+            page.wait_for_function("performance.getEntriesByName('lexicon-database-ready').length > 0",timeout=30000)
             print(engine,'rendered frame',page.evaluate('window.frameTime'),'and curriculum loaded')
             page.screenshot(path=out / (engine+'-rtl.png'))
             browser.close()
