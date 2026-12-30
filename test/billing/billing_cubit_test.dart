@@ -13,10 +13,9 @@ import 'package:lexicon_realms/features/billing/presentation/cubit/billing_state
 import 'fakes.dart';
 
 void main() {
-  ({
-    FakeBillingPlatform platform,
-    BillingRepositoryImpl repository,
-  }) build({bool available = true}) {
+  ({FakeBillingPlatform platform, BillingRepositoryImpl repository}) build({
+    bool available = true,
+  }) {
     final platform = FakeBillingPlatform(available: available);
     final store = EntitlementStore(InMemoryStorage());
     final repository = BillingRepositoryImpl(
@@ -27,6 +26,7 @@ void main() {
       ),
       redeemCodec: HmacRedeemCodeCodec(BillingConfig.redeemCodeKey),
       store: store,
+      credit: (id, coins, gems) async => true,
       isSupportedPlatform: true,
     );
     return (platform: platform, repository: repository);
@@ -42,14 +42,16 @@ void main() {
     return cubit;
   }
 
-  test('reports unavailable when Bazaar is missing and still lists catalog',
-      () async {
-    final cubit = await started(build(available: false).repository);
-    expect(cubit.state.status, BillingStatus.unavailable);
-    expect(cubit.state.offers.length, BillingCatalog.products.length);
-    expect(cubit.state.offers.every((o) => o.priceLabel == null), isTrue);
-    await cubit.close();
-  });
+  test(
+    'reports unavailable when Bazaar is missing and still lists catalog',
+    () async {
+      final cubit = await started(build(available: false).repository);
+      expect(cubit.state.status, BillingStatus.unavailable);
+      expect(cubit.state.offers.length, BillingCatalog.products.length);
+      expect(cubit.state.offers.every((o) => o.priceLabel == null), isTrue);
+      await cubit.close();
+    },
+  );
 
   test('purchase updates entitlements and notice', () async {
     final env = build();
@@ -112,16 +114,15 @@ void main() {
     final cubit = await started(env.repository);
     expect(cubit.state.status, BillingStatus.ready);
 
-    env.platform.purchaseFailure = const BillingUnavailableFailure('Lost connection');
+    env.platform.purchaseFailure = const BillingUnavailableFailure(
+      'Lost connection',
+    );
     await cubit.purchase(product);
     await settle();
 
     expect(cubit.state.notice, BillingNotice.error);
     expect(cubit.state.status, BillingStatus.ready);
-    expect(
-      env.platform.callLog.where((c) => c == 'connect').length,
-      2,
-    );
+    expect(env.platform.callLog.where((c) => c == 'connect').length, 2);
     await cubit.close();
   });
 }

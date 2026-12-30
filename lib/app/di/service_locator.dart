@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:get_it/get_it.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
@@ -56,6 +57,7 @@ import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubi
 import 'package:lexicon_realms/features/library/presentation/cubit/reader_preferences_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/media_session.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/progression_repository_impl.dart';
+import 'package:lexicon_realms/features/progression/data/repositories/wallet_storage.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
 import 'package:lexicon_realms/features/progression/domain/services/progression_domain_service.dart';
 import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
@@ -114,7 +116,19 @@ Future<void> initServiceLocator({
   final speech = installSpeech != null
       ? installSpeech(database.database)
       : await platformSpeech(database.database);
-  _registerCore(preferences, speech);
+  final legacy = SharedPreferencesStorageService(preferences);
+  final mobile =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  final storage = mobile
+      ? await WalletStorage.open(
+          legacy,
+          database.database,
+          EntitlementStore.storageKey,
+        )
+      : legacy;
+  _registerCore(storage, speech);
   _registerVocabulary(database);
   _registerCurriculum();
   _registerSrs();
@@ -147,16 +161,14 @@ Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {
   return loadStoryLemmaResolver;
 }
 
-void _registerCore(SharedPreferences sharedPreferences, OfflineSpeech? speech) {
+void _registerCore(StorageService storage, OfflineSpeech? speech) {
   if (speech != null) {
     sl.registerSingleton<VoiceStorage>(
       speech.storage,
       dispose: (s) => s.dispose(),
     );
   }
-  sl.registerSingleton<StorageService>(
-    SharedPreferencesStorageService(sharedPreferences),
-  );
+  sl.registerSingleton<StorageService>(storage);
   sl.registerLazySingleton<AudioService>(
     () => AudioplayersAudioService(),
     dispose: (audio) => audio.dispose(),
@@ -255,9 +267,14 @@ void _registerProgression() {
     () => const ProgressionDomainService(),
   );
   sl.registerLazySingleton<StageUnlockPolicy>(() => const StageUnlockPolicy());
-  sl.registerFactory<ProgressionBloc>(
-    () => ProgressionBloc(repository: sl(), domainService: sl()),
-  );
+  sl.registerLazySingleton<ProgressionBloc>(() {
+    final storage = sl<StorageService>();
+    return ProgressionBloc(
+      repository: sl(),
+      domainService: sl(),
+      commitCredit: storage is WalletStorage ? storage.commitCredit : null,
+    );
+  });
 }
 
 void _registerSettings() {
@@ -343,7 +360,9 @@ void _registerBilling() {
       verifier: sl(),
       redeemCodec: sl(),
       store: sl(),
-      isSupportedPlatform: !kIsWeb,
+      credit: sl<ProgressionBloc>().creditPurchase,
+      isSupportedPlatform:
+          !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
     ),
   );
   sl.registerLazySingleton<BillingCubit>(() => BillingCubit(repository: sl()));

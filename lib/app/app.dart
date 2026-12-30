@@ -6,7 +6,6 @@ import 'package:lexicon_realms/app/router/app_router.dart';
 import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/core/environment/environment_quality.dart';
-import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
 import 'package:lexicon_realms/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
 import 'package:lexicon_realms/features/curriculum/presentation/cubit/curriculum_cubit.dart';
@@ -39,7 +38,6 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   late final SrsCubit _srsCubit;
   late final BillingCubit _billingCubit;
   late final CloudCubit _cloudCubit;
-  StreamSubscription<BillingReward>? _rewardSubscription;
   StreamSubscription<void>? _cloudLocalSubscription;
   StreamSubscription<ProgressionState>? _progressionSubscription;
   Object? _lastRewardResult;
@@ -53,13 +51,6 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _curriculumCubit = sl<CurriculumCubit>()..load();
     _srsCubit = sl<SrsCubit>()..load();
     _billingCubit = sl<BillingCubit>();
-    _rewardSubscription = _billingCubit.rewards.listen((reward) {
-      if (reward.coins > 0 || reward.gems > 0) {
-        _progressionBloc.add(
-          ProgressionCurrencyGranted(coins: reward.coins, gems: reward.gems),
-        );
-      }
-    });
     unawaited(_billingCubit.initialize());
     _cloudCubit = sl<CloudCubit>();
     _cloudLocalSubscription = _cloudCubit.localDataChanged.listen((_) {
@@ -83,7 +74,6 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   @override
   void dispose() {
     _playerNavigation.dispose();
-    _rewardSubscription?.cancel();
     _cloudLocalSubscription?.cancel();
     _progressionSubscription?.cancel();
     super.dispose();

@@ -7,13 +7,13 @@ import 'package:lexicon_realms/features/billing/domain/entities/billing_models.d
 final class EntitlementStore {
   EntitlementStore(this._storage) : _cache = _load(_storage);
 
-  static const String _storageKey = 'billing_entitlements_v1';
+  static const String storageKey = 'billing_entitlements_v1';
 
   final StorageService _storage;
   final _BillingState _cache;
 
   static _BillingState _load(StorageService storage) {
-    final raw = storage.readString(_storageKey);
+    final raw = storage.readString(storageKey);
     if (raw == null) return _BillingState();
     try {
       final map = jsonDecode(raw) as Map<String, dynamic>;
@@ -31,8 +31,7 @@ final class EntitlementStore {
   bool hasEntitlement(String entitlementId) =>
       _cache.entitlements.any((e) => e.id == entitlementId);
 
-  bool isTokenProcessed(String token) =>
-      _cache.processedTokens.contains(token);
+  bool isTokenProcessed(String token) => _cache.processedTokens.contains(token);
 
   bool isCodeUsed(String codeId) => _cache.usedCodes.contains(codeId);
 
@@ -42,8 +41,9 @@ final class EntitlementStore {
   Future<void> ensureInstallationId() async {
     if (_cache.installationId.isNotEmpty) return;
     final bytes = List<int>.generate(16, (_) => Random.secure().nextInt(256));
-    final generated =
-        bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final generated = bytes
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
     await _mutate(() => _cache.installationId = generated);
   }
 
@@ -65,8 +65,9 @@ final class EntitlementStore {
 
   Future<void> addPendingConsumable(BillingPurchase purchase) async {
     await _mutate(() {
-      final index = _cache.pendingConsumables
-          .indexWhere((p) => p.purchaseToken == purchase.purchaseToken);
+      final index = _cache.pendingConsumables.indexWhere(
+        (p) => p.purchaseToken == purchase.purchaseToken,
+      );
       if (index >= 0) {
         _cache.pendingConsumables[index] = purchase;
       } else {
@@ -78,7 +79,9 @@ final class EntitlementStore {
   Future<void> removePendingConsumable(String token) async {
     if (!_cache.pendingConsumables.any((p) => p.purchaseToken == token)) return;
     await _mutate(
-      () => _cache.pendingConsumables.removeWhere((p) => p.purchaseToken == token),
+      () => _cache.pendingConsumables.removeWhere(
+        (p) => p.purchaseToken == token,
+      ),
     );
   }
 
@@ -86,7 +89,7 @@ final class EntitlementStore {
     final snapshot = _cache.toJson();
     change();
     try {
-      await _storage.writeString(_storageKey, jsonEncode(_cache.toJson()));
+      await _storage.writeString(storageKey, jsonEncode(_cache.toJson()));
     } catch (_) {
       _cache.restore(snapshot);
       rethrow;
@@ -101,10 +104,10 @@ final class _BillingState {
     List<String>? processedTokens,
     List<String>? usedCodes,
     List<BillingPurchase>? pendingConsumables,
-  })  : entitlements = entitlements ?? <Entitlement>[],
-        processedTokens = processedTokens ?? <String>[],
-        usedCodes = usedCodes ?? <String>[],
-        pendingConsumables = pendingConsumables ?? <BillingPurchase>[];
+  }) : entitlements = entitlements ?? <Entitlement>[],
+       processedTokens = processedTokens ?? <String>[],
+       usedCodes = usedCodes ?? <String>[],
+       pendingConsumables = pendingConsumables ?? <BillingPurchase>[];
 
   factory _BillingState.fromJson(Map<String, dynamic> map) {
     String str(Object? value) => value == null ? '' : '$value';
@@ -121,8 +124,9 @@ final class _BillingState {
               source: e['source'] == 'redeemCode'
                   ? BillingSource.redeemCode
                   : BillingSource.cafeBazaar,
-              purchaseToken:
-                  e['purchaseToken'] == null ? null : str(e['purchaseToken']),
+              purchaseToken: e['purchaseToken'] == null
+                  ? null
+                  : str(e['purchaseToken']),
             ),
           )
           .toList(),
@@ -174,34 +178,34 @@ final class _BillingState {
   }
 
   Map<String, dynamic> toJson() => {
-        'installationId': installationId,
-        'entitlements': entitlements
-            .map(
-              (e) => {
-                'id': e.id,
-                'grantedAt': e.grantedAt.millisecondsSinceEpoch,
-                'source': e.source == BillingSource.redeemCode
-                    ? 'redeemCode'
-                    : 'cafeBazaar',
-                if (e.purchaseToken != null) 'purchaseToken': e.purchaseToken,
-              },
-            )
-            .toList(),
-        'processedTokens': List<String>.of(processedTokens),
-        'usedCodes': List<String>.of(usedCodes),
-        'pendingConsumables': pendingConsumables
-            .map(
-              (p) => {
-                'orderId': p.orderId,
-                'productId': p.productId,
-                'purchaseToken': p.purchaseToken,
-                'payload': p.payload,
-                'packageName': p.packageName,
-                'purchaseTime': p.purchaseTime,
-                'originalJson': p.originalJson,
-                'dataSignature': p.dataSignature,
-              },
-            )
-            .toList(),
-      };
+    'installationId': installationId,
+    'entitlements': entitlements
+        .map(
+          (e) => {
+            'id': e.id,
+            'grantedAt': e.grantedAt.millisecondsSinceEpoch,
+            'source': e.source == BillingSource.redeemCode
+                ? 'redeemCode'
+                : 'cafeBazaar',
+            if (e.purchaseToken != null) 'purchaseToken': e.purchaseToken,
+          },
+        )
+        .toList(),
+    'processedTokens': List<String>.of(processedTokens),
+    'usedCodes': List<String>.of(usedCodes),
+    'pendingConsumables': pendingConsumables
+        .map(
+          (p) => {
+            'orderId': p.orderId,
+            'productId': p.productId,
+            'purchaseToken': p.purchaseToken,
+            'payload': p.payload,
+            'packageName': p.packageName,
+            'purchaseTime': p.purchaseTime,
+            'originalJson': p.originalJson,
+            'dataSignature': p.dataSignature,
+          },
+        )
+        .toList(),
+  };
 }

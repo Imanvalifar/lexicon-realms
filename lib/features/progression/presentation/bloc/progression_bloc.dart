@@ -13,6 +13,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
   ProgressionBloc({
     required ProgressionRepository repository,
     required ProgressionDomainService domainService,
+    this.commitCredit,
   }) : _repository = repository,
        _domainService = domainService,
        super(ProgressionState.initial()) {
@@ -53,7 +54,7 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
         await _onCompanionSlotOverridden(event, emit);
       case DailyWordStudied():
         await _onDailyWordStudied(event, emit);
-      case ProgressionCurrencyGranted():
+      case PurchaseCreditRequested():
         await _onCurrencyGranted(event, emit);
     }
   }
@@ -333,16 +334,45 @@ class ProgressionBloc extends Bloc<ProgressionEvent, ProgressionState> {
     await _saveChange(updated, emit);
   }
 
+  final Future<bool> Function(String, PlayerProfile)? commitCredit;
+
+  Future<bool> creditPurchase(String transaction, int coins, int gems) {
+    final request = PurchaseCreditRequested(transaction, coins, gems);
+    add(request);
+    return request.completion.future;
+  }
+
   Future<void> _onCurrencyGranted(
-    ProgressionCurrencyGranted event,
+    PurchaseCreditRequested event,
     Emitter<ProgressionState> emit,
   ) async {
-    if (event.coins <= 0 && event.gems <= 0) return;
-    final p = state.profile;
-    final updated = p.copyWith(
-      coins: p.coins + event.coins,
-      gems: p.gems + event.gems,
-    );
-    await _saveChange(updated, emit);
+    try {
+      final commit = commitCredit;
+      if (commit == null ||
+          state.status != ProgressionStatus.ready ||
+          event.transaction.isEmpty ||
+          event.coins < 0 ||
+          event.gems < 0 ||
+          event.coins + event.gems == 0) {
+        throw StateError('Wallet unavailable');
+      }
+      final saved = await _repository.loadProfile();
+      final current = state.profile;
+      // Do not overwrite an unreadable or concurrently replaced save.
+      if (saved.dataOrNull == null ||
+          saved.dataOrNull!.coins != current.coins ||
+          saved.dataOrNull!.gems != current.gems) {
+        throw StateError('Wallet changed');
+      }
+      final updated = current.copyWith(
+        coins: current.coins + event.coins,
+        gems: current.gems + event.gems,
+      );
+      final applied = await commit(event.transaction, updated);
+      if (applied) emit(state.copyWith(profile: updated));
+      event.completion.complete(applied);
+    } catch (error, stack) {
+      event.completion.completeError(error, stack);
+    }
   }
 }

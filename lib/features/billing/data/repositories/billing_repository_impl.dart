@@ -9,6 +9,7 @@ import 'package:lexicon_realms/features/billing/data/services/entitlement_store.
 import 'package:lexicon_realms/features/billing/domain/entities/billing_models.dart';
 import 'package:lexicon_realms/features/billing/domain/repositories/billing_repository.dart';
 import 'package:lexicon_realms/features/billing/domain/services/billing_catalog.dart';
+import 'package:lexicon_realms/features/billing/domain/services/purchase_credit.dart';
 import 'package:lexicon_realms/features/billing/domain/services/purchase_verifier.dart';
 import 'package:lexicon_realms/features/billing/domain/services/redeem_code_codec.dart';
 
@@ -18,12 +19,14 @@ final class BillingRepositoryImpl implements BillingRepository {
     required PurchaseVerifier verifier,
     required RedeemCodeCodec redeemCodec,
     required EntitlementStore store,
+    required PurchaseCredit credit,
     bool isSupportedPlatform = false,
-  })  : _platform = platform,
-        _verifier = verifier,
-        _redeemCodec = redeemCodec,
-        _store = store,
-        _isSupportedPlatform = isSupportedPlatform;
+  }) : _platform = platform,
+       _verifier = verifier,
+       _redeemCodec = redeemCodec,
+       _store = store,
+       _credit = credit,
+       _isSupportedPlatform = isSupportedPlatform;
 
   static const String _redeemInvalid = 'invalid';
   static const String _redeemExpired = 'expired';
@@ -34,6 +37,7 @@ final class BillingRepositoryImpl implements BillingRepository {
   final RedeemCodeCodec _redeemCodec;
   final EntitlementStore _store;
   final bool _isSupportedPlatform;
+  final PurchaseCredit _credit;
   bool _connected = false;
   final StreamController<BillingReward> _rewardController =
       StreamController<BillingReward>.broadcast();
@@ -63,7 +67,6 @@ final class BillingRepositoryImpl implements BillingRepository {
       return ErrorResult(failure);
     }
     _connected = true;
-    await _provisionPendingConsumables();
     await restorePurchases();
     return const Success(true);
   }
@@ -86,7 +89,8 @@ final class BillingRepositoryImpl implements BillingRepository {
         .map(
           (product) => StoreOffer(
             product: product,
-            owned: product.entitlementId != null &&
+            owned:
+                product.entitlementId != null &&
                 hasEntitlement(product.entitlementId!),
             priceLabel: prices[product.id],
           ),
@@ -100,9 +104,13 @@ final class BillingRepositoryImpl implements BillingRepository {
     BillingProduct product, {
     String? payload,
   }) async {
+    if (!_connected || BillingCatalog.productForSku(product.id) != product) {
+      return const ErrorResult(BillingUnavailableFailure('Store unavailable'));
+    }
     await _store.ensureInstallationId();
-    final expectedPayload =
-        (payload ?? '').isNotEmpty ? payload! : _generatePayload();
+    final expectedPayload = (payload ?? '').isNotEmpty
+        ? payload!
+        : _generatePayload();
     final result = await _platform.purchase(
       productId: product.id,
       payload: expectedPayload,
@@ -110,9 +118,12 @@ final class BillingRepositoryImpl implements BillingRepository {
     if (result case ErrorResult(:final failure)) return ErrorResult(failure);
     final received = result.dataOrNull;
     if (received == null) {
-      return const ErrorResult(BillingPlatformFailure('Empty purchase response'));
+      return const ErrorResult(
+        BillingPlatformFailure('Empty purchase response'),
+      );
     }
-    if (received.payload != expectedPayload || received.productId != product.id) {
+    if (received.payload != expectedPayload ||
+        received.productId != product.id) {
       return const ErrorResult(
         BillingVerificationFailure('Purchase payload or product mismatch'),
       );
@@ -126,13 +137,26 @@ final class BillingRepositoryImpl implements BillingRepository {
     final result = await _platform.getPurchases();
     if (result case ErrorResult(:final failure)) return ErrorResult(failure);
     final accepted = <BillingPurchase>[];
-    for (final purchase in result.dataOrNull ?? const <BillingPurchase>[]) {
-      if (!await _verifier.verify(purchase)) continue;
-      final provisioned = await _provision(purchase);
-      if (provisioned.isSuccess) accepted.add(purchase);
+    final owned = {for (final p in result.dataOrNull!) p.purchaseToken: p};
+    // A previous app version could consume before committing the credit.
+    // Reverify the signed pending receipt even if Bazaar no longer lists it.
+    final candidates = {
+      for (final p in _store.pendingConsumables()) p.purchaseToken: p,
+      ...owned,
+    };
+    Failure? failure;
+    for (final purchase in candidates.values) {
+      final provisioned = await _provision(
+        purchase,
+        alreadyConsumed: !owned.containsKey(purchase.purchaseToken),
+      );
+      if (provisioned.isSuccess) {
+        accepted.add(purchase);
+      } else {
+        failure ??= provisioned.failureOrNull;
+      }
     }
-    await _provisionPendingConsumables();
-    return Success(accepted);
+    return failure == null ? Success(accepted) : ErrorResult(failure);
   }
 
   @override
@@ -150,7 +174,10 @@ final class BillingRepositoryImpl implements BillingRepository {
     }
     if (_store.isCodeUsed(payload.codeId)) {
       return const ErrorResult(
-        BillingRedeemFailure('This redeem code was already used', code: _redeemUsed),
+        BillingRedeemFailure(
+          'This redeem code was already used',
+          code: _redeemUsed,
+        ),
       );
     }
     final entitlement = Entitlement(
@@ -185,13 +212,28 @@ final class BillingRepositoryImpl implements BillingRepository {
     return '${_store.installationId}:$nonce:${DateTime.now().millisecondsSinceEpoch}';
   }
 
-  Future<Result<BillingPurchase>> _provision(BillingPurchase purchase) async {
+  Future<Result<BillingPurchase>> _provision(
+    BillingPurchase purchase, {
+    bool alreadyConsumed = false,
+  }) async {
+    try {
+      return await _apply(purchase, alreadyConsumed);
+    } catch (_) {
+      return const ErrorResult(StorageFailure('Unable to save purchase'));
+    }
+  }
+
+  Future<Result<BillingPurchase>> _apply(
+    BillingPurchase purchase,
+    bool alreadyConsumed,
+  ) async {
     if (!await _verifier.verify(purchase)) {
       return const ErrorResult(
         BillingVerificationFailure('Purchase signature verification failed'),
       );
     }
     if (_store.isTokenProcessed(purchase.purchaseToken)) {
+      await _store.removePendingConsumable(purchase.purchaseToken);
       return Success(purchase);
     }
     final product = BillingCatalog.productForSku(purchase.productId);
@@ -203,9 +245,20 @@ final class BillingRepositoryImpl implements BillingRepository {
 
     if (product.isConsumable) {
       await _store.addPendingConsumable(purchase);
-      final consumed = await _platform.consume(purchase.purchaseToken);
-      if (consumed case ErrorResult(:final failure)) return ErrorResult(failure);
-      await _grantConsumableReward(purchase);
+      final token = purchase.purchaseToken;
+      await _credit('bazaar:$token', product.rewardCoins, product.rewardGems);
+      if (!alreadyConsumed) {
+        final consumed = await _platform.consume(token);
+        if (consumed case ErrorResult(:final failure)) {
+          return ErrorResult(failure);
+        }
+      }
+      await _store.markTokenProcessed(token);
+      await _store.removePendingConsumable(token);
+      // Notification only. Never apply currency from a broadcast stream.
+      _emitReward(
+        BillingReward(coins: product.rewardCoins, gems: product.rewardGems),
+      );
     } else {
       if (product.entitlementId != null) {
         final granted = await _store.grantEntitlement(
@@ -223,39 +276,6 @@ final class BillingRepositoryImpl implements BillingRepository {
       await _store.markTokenProcessed(purchase.purchaseToken);
     }
     return Success(purchase);
-  }
-
-  Future<void> _grantConsumableReward(BillingPurchase purchase) async {
-    final product = BillingCatalog.productForSku(purchase.productId);
-    await _store.markTokenProcessed(purchase.purchaseToken);
-    await _store.removePendingConsumable(purchase.purchaseToken);
-    if (product != null) {
-      _emitReward(
-        BillingReward(coins: product.rewardCoins, gems: product.rewardGems),
-      );
-    }
-  }
-
-  Future<void> _provisionPendingConsumables() async {
-    for (final pending in _store.pendingConsumables()) {
-      final token = pending.purchaseToken;
-      if (_store.isTokenProcessed(token)) {
-        await _store.removePendingConsumable(token);
-        continue;
-      }
-      final consumed = await _platform.consume(token);
-      if (!consumed.isSuccess && await _isStillOwned(token)) continue;
-      await _grantConsumableReward(pending);
-    }
-  }
-
-  Future<bool> _isStillOwned(String token) async {
-    final owned = await _platform.getPurchases();
-    return owned.fold(
-      onSuccess: (purchases) =>
-          purchases.any((purchase) => purchase.purchaseToken == token),
-      onFailure: (_) => true,
-    );
   }
 
   void _emitReward(BillingReward reward) {
