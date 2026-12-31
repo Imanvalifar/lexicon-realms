@@ -108,7 +108,7 @@ jobs:
             python3 - "$dir/receipt.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import sys,json
           r=json.load(open(sys.argv[1]))
-          for key in ('sha256','file_size','phase','review_status'):
+          for key in ('sha256','file_size','phase','chunk_size','chunk_index','total_chunks','failure_kind','http_status','review_status'):
               if key in r: print(f'{key}: {r[key]}')
           print('Review submission is not confirmation of public publication.')
           PY

@@ -23,15 +23,19 @@ from pathlib import Path
 ORIGIN = "https://api.anardoni.com"
 BASE = ORIGIN + "/api/v2/developer/applications/ci"
 BUNDLE = "com.lexiconrealms.lexiconRealms"
-CHUNK = 16 * 1024 * 1024
+CHUNK = 4 * 1024 * 1024  # Headroom below the documented 50 MiB limit and proxy body limits.
 MAX_BYTES = 2 * 1024**3
 
 class ReleaseError(RuntimeError):
-    pass
+    """Fixed diagnostic category, with no server response or URL in its message."""
+    def __init__(self, message, *, kind="validation", http_status=None):
+        super().__init__(message)
+        self.kind = kind
+        self.http_status = http_status
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise ReleaseError("API redirects refused")
+        raise ReleaseError("API redirects refused", kind="redirect", http_status=code)
 
 def approved_url(endpoint: str) -> str:
     url = urllib.parse.urljoin(ORIGIN, endpoint)
@@ -96,9 +100,9 @@ def request_fn(token: str):
                 reply = json.load(r)
         except urllib.error.HTTPError as error:
             # Error details can contain account data; only safe status is logged.
-            raise ReleaseError(f"Anardoni API HTTP {error.code}; inspect exact existing version before retry")
+            raise ReleaseError("Anardoni API HTTP failure", kind="http", http_status=error.code) from None
         if not isinstance(reply, dict) or reply.get("status") is not True:
-            raise ReleaseError("Anardoni API did not confirm success")
+            raise ReleaseError("Anardoni API did not confirm success", kind="api_rejected")
         return reply
     return request
 
@@ -118,11 +122,13 @@ def submit(path, version, build, notes, request, receipt, pause=time.sleep):
     opened = request("POST", BASE + "/uploads", info)
     upload_id = safe_id(opened["upload_id"])
     chunk_url = approved_url(opened["chunk_endpoint"])
-    state.update(upload_id=upload_id, phase="uploading")
+    state.update(upload_id=upload_id, phase="uploading", chunk_size=CHUNK, chunk_index=0)
     save()
     status_url = BASE + "/uploads/" + upload_id
     with path.open("rb") as stream:
         for i in range(1, info["total_chunks"] + 1):
+            state["chunk_index"] = i
+            save()
             data = stream.read(CHUNK)
             fields = {
                 "resumableIdentifier": upload_id, "resumableChunkNumber": i,
@@ -141,17 +147,19 @@ def submit(path, version, build, notes, request, receipt, pause=time.sleep):
                 if status != "uploading":
                     raise ReleaseError("Upload state uncertain; inspect recorded upload ID")
                 request("POST", chunk_url, binary=multipart(fields, data, info["file_name"]))
+    state["phase"] = "assembly_poll"
+    save()
     for _ in range(60):
         status = request("GET", status_url).get("upload_status")
         if status == "ready":
             break
         if status == "failed":
-            raise ReleaseError("Artifact assembly failed")
+            raise ReleaseError("Artifact assembly failed", kind="assembly_failed")
         if status not in ("uploading", "processing"):
             raise ReleaseError("Unexpected upload state")
         pause(3)
     else:
-        raise ReleaseError("Upload not ready; inspect recorded upload ID, do not submit")
+        raise ReleaseError("Upload not ready; inspect recorded upload ID, do not submit", kind="assembly_timeout")
     payload = dict(upload_id=upload_id, idempotency_key=key, version=version,
                    version_code=int(build), build=build, bundle=BUNDLE, new_feature=notes)
     state["phase"] = "submission_pending"
@@ -182,9 +190,29 @@ def main():
     try:
         submit(args.ipa, args.version, args.build, args.notes,
                request_fn(os.environ.get("ANARDONI_API_TOKEN", "")), args.receipt)
-    except (ReleaseError, KeyError, ValueError, OSError, zipfile.BadZipFile):
-        # Do not log full response/URL/exception details or any credential.
-        print("Anardoni release not confirmed; inspect non-secret receipt and existing portal state before retry.", file=sys.stderr)
+    except (ReleaseError, KeyError, ValueError, OSError, zipfile.BadZipFile) as error:
+        # Never print an arbitrary exception, HTTP body, token, resource ID or URL.
+        if isinstance(error, ReleaseError):
+            category = error.kind
+            http_status = error.http_status
+        elif isinstance(error, (TimeoutError, urllib.error.URLError)):
+            category, http_status = "transport", None
+        elif isinstance(error, KeyError):
+            category, http_status = "missing_response_field", None
+        elif isinstance(error, (ValueError, zipfile.BadZipFile)):
+            category, http_status = "invalid_response_or_artifact", None
+        else:
+            category, http_status = "io_error", None
+        try:
+            state = json.loads(args.receipt.read_text()) if args.receipt.exists() else {"phase": "preflight"}
+            state["failure_kind"] = category
+            if type(http_status) is int and 100 <= http_status <= 599:
+                state["http_status"] = http_status
+            args.receipt.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+        except (OSError, ValueError):
+            pass
+        status = f" HTTP {http_status}" if type(http_status) is int and 100 <= http_status <= 599 else ""
+        print(f"Anardoni release not confirmed: {category}{status}. Inspect existing portal state before retry.", file=sys.stderr)
         return 1
     return 0
 

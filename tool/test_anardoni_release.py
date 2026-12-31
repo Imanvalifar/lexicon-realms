@@ -69,4 +69,30 @@ class ReleaseTest(unittest.TestCase):
             return dict(upload_id='u1',chunk_endpoint='https://evil.invalid/upload')
         with self.assertRaises(m.ReleaseError):m.submit(self.ipa,'1.0.1','2','notes',fake,self.receipt)
         self.assertEqual(calls,[m.BASE+'/uploads'])
+    def test_http_diagnostic_without_response_leak(self):
+        import io
+        from contextlib import redirect_stderr
+        class DummyOpener:
+            def open(self, request, timeout):
+                raise urllib.error.HTTPError(request.full_url, 413, "PRIVATE_BODY", {}, io.BytesIO(b"PRIVATE_BODY"))
+        with patch.object(m.urllib.request, "build_opener", return_value=DummyOpener()):
+            request=m.request_fn("private-token")
+            with self.assertRaises(m.ReleaseError) as caught:
+                request("POST",m.BASE+"/uploads",{})
+            self.assertEqual(caught.exception.kind,"http")
+            self.assertEqual(caught.exception.http_status,413)
+            self.assertNotIn("PRIVATE_BODY",str(caught.exception))
+
+    def test_failed_chunk_receipt_records_position(self):
+        def fake(method,url,payload=None,binary=None):
+            if url==m.BASE+'/uploads':return dict(upload_id='u1',chunk_endpoint=m.BASE+'/uploads/chunk')
+            if url.endswith('/chunk'):
+                raise m.ReleaseError("Anardoni API HTTP failure",kind="http",http_status=413)
+            raise AssertionError(url)
+        with patch.object(m,'CHUNK',256), self.assertRaises(m.ReleaseError):
+            m.submit(self.ipa,'1.0.1','2','notes',fake,self.receipt)
+        state=json.loads(self.receipt.read_text())
+        self.assertEqual(state['phase'],'uploading')
+        self.assertEqual(state['chunk_index'],1)
+        self.assertEqual(state['chunk_size'],256)
 if __name__=='__main__':unittest.main()
