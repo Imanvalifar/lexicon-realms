@@ -176,9 +176,16 @@ abstract final class HeroVisualCatalog {
       );
     }
     final headKey = _headKeyById[canonicalId] ?? 'aldric';
-    // Nima's default goggles occupy the same hairline as equipped hats.
+    // A tailored coat includes its portrait. Hats and handhelds remain
+    // independent, and the original eye layer still blinks and tracks gaze.
+    // Nima's regular goggles occupy the same hairline as equipped hats.
     final hat = parts[CompanionItemSlot.headgear];
-    final head = hat != null && headKey == 'nima' ? 'nima_curls' : headKey;
+    final head = switch (headKey) {
+      _ when tailoredOutfits.contains(ids[CompanionItemSlot.outfit]) =>
+        'formal_$headKey',
+      'nima' when hat != null => 'nima_curls',
+      _ => headKey,
+    };
     final offhand = ids[CompanionItemSlot.shieldOrBadge];
     return HeroLayerSpec(
       backPath: parts[CompanionItemSlot.cloakOrAura],

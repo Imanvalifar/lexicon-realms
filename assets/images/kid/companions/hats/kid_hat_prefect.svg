@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>School Cap</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b9185"/><stop offset="0.5" stop-color="#286054"/><stop offset="1" stop-color="#2c3e46"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a514e"/><stop offset="1" stop-color="#253045"/></linearGradient></defs>
+<path d="M97 75 Q111 22 180 26 Q255 23 264 76Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M179 29 Q141 42 146 68 M182 29 Q217 42 214 68" fill="none" stroke="#c3efde" stroke-width="3"/>
+<ellipse cx="180" cy="26" rx="13" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<path d="M96 68 Q178 51 264 68 L263 86 H96Z" fill="url(#lining)" stroke="#302039" stroke-width="4"/>
+<path d="M97 84 Q175 65 263 84 Q235 110 179 96 Q119 108 97 84Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="3"/>
+<path d="M111 85 Q180 72 249 85" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M180 45 L185.7 56.16 L198.07 58.13 L189.22 66.99 L191.17 79.37 L180 73.69 L168.83 79.37 L170.78 66.99 L161.93 58.13 L174.3 56.16Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.6"/>
+</svg>

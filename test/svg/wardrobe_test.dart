@@ -12,13 +12,24 @@ import 'package:lexicon_realms/features/companions/domain/services/companion_cat
 import 'package:lexicon_realms/features/companions/domain/services/wardrobe_sets.g.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/hero_visual_catalog.dart';
 import 'package:lexicon_realms/features/companions/presentation/catalog/wardrobe_artwork.g.dart';
+import 'package:lexicon_realms/features/companions/presentation/models/hero_reaction.dart';
 import 'package:lexicon_realms/features/companions/presentation/painters/gear_painter.dart';
+import 'package:lexicon_realms/features/companions/presentation/painters/hero_character_painter.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
+
+const _formal = {
+  'consul': 'merchant_guild_isle',
+  'overture': 'parley_point',
+  'atelier': 'artisans_dockyard',
+  'dean': 'scholars_spire',
+  'gazette': 'clockwork_quay',
+};
 
 // Alternate outfits reuse an existing fitting-room scene. Each world must
 // still have exactly one original outfit for every reachable setting.
 const _alternates = {
   WorldMode.adult: {
+    ..._formal,
     'rosalie': 'apothecary_atoll',
     'cinnamon': 'cobble_cottage_isle',
     'lagoon': 'prism_reef',
@@ -27,6 +38,9 @@ const _alternates = {
     'lunaria': 'emerald_wilds',
   },
   WorldMode.children: {
+    'prefect': 'scholars_spire',
+    'grad': 'crown_of_honor',
+    'choir': 'parley_point',
     'jubilee': 'buttonberry',
     'biscuit': 'hearthstone_village',
     'minnow': 'prism_reef',
@@ -97,7 +111,12 @@ void main() {
       final hat = props.remove(CompanionItemSlot.headgear.storageKey);
       final inHand = HeroVisualCatalog.resolveLayers(hero, props);
       expect(inHand.steadyGrip, isTrue, reason: key);
-      expect(inHand.headPath, plain.headPath);
+      expect(
+        inHand.headPath,
+        _formal.containsKey(key)
+            ? endsWith('head_formal_nima.svg')
+            : plain.headPath,
+      );
       final dressed = HeroVisualCatalog.resolveLayers(hero, {
         CompanionItemSlot.headgear.storageKey: hat!,
       });
@@ -106,6 +125,104 @@ void main() {
       expect(dressed.eyesPath, plain.eyesPath);
       expect(dressed.headPath, endsWith('head_nima_curls.svg'));
       expect(dressed.hatPath, HeroVisualCatalog.itemAssetPath(hat));
+    }
+  });
+
+  test(
+    'only the tailored body changes the portrait, preserving eyes and hats',
+    () {
+      final portraits = <String>{};
+      expect(tailoredOutfits, {for (final key in _formal.keys) 'outfit_$key'});
+      for (final hero in CompanionCatalog.companionsFor(WorldMode.adult)) {
+        final base = HeroVisualCatalog.resolveLayers(hero.id, const {});
+        final formal = HeroVisualCatalog.resolveLayers(hero.id, const {
+          'outfit': 'outfit_consul',
+        });
+        expect(formal.headPath, isNot(base.headPath));
+        expect(portraits.add(formal.headPath), isTrue);
+        for (final key in _formal.keys) {
+          final look = wardrobeSets.singleWhere((s) => s.key == key);
+          final outfit = HeroVisualCatalog.resolveLayers(
+            hero.id,
+            look.equipment,
+          );
+          expect(outfit.headPath, formal.headPath);
+          expect(outfit.eyesPath, base.eyesPath);
+          expect(outfit.enableBlink, isTrue);
+          final accessories = {...look.equipment}..remove('outfit');
+          final without = HeroVisualCatalog.resolveLayers(hero.id, accessories);
+          expect(without.headPath, isNot(formal.headPath));
+          expect(without.hatPath, outfit.hatPath);
+          expect(without.bodyPath, base.bodyPath);
+          expect(without.eyesPath, base.eyesPath);
+        }
+      }
+      expect(portraits, hasLength(8));
+    },
+  );
+
+  test('right-hand grips remain in front of gloves and paws during a cast', () async {
+    const cases = {'prefect', 'grad', 'choir', 'rosalie', 'hart'};
+    final looks = [
+      HeroVisualCatalog.resolveLayers('knight_lyra', const {}),
+      for (final look in wardrobeSets.where(
+        (look) => _formal.containsKey(look.key) || cases.contains(look.key),
+      ))
+        HeroVisualCatalog.resolveLayers(
+          look.world.isAdult ? 'knight_lyra' : 'animal_fox',
+          look.equipment,
+        ),
+    ];
+    for (final rig in looks) {
+      final tool = rig.weaponPath ?? rig.toyPath!;
+      final parts = {
+        for (final path in rig.allPaths)
+          path: SvgPictureCache.parseString(File(path).readAsStringSync()),
+      };
+      for (final casting in [false, true]) {
+        // Sample the palm on the 360 × 460 rig. At mid-cast the entire
+        // figure rises ten units, with a small extra bob for toys.
+        final grip = rig.isAnimal
+            ? const Offset(282, 280)
+            : const Offset(264, 276);
+        Future<List<int>> sample(Map<String, ParsedSvg> layers) async {
+          final recorder = PictureRecorder();
+          final canvas = Canvas(recorder)
+            ..translate(12 - grip.dx, 12 - grip.dy + (casting ? 10 : 0));
+          HeroCharacterPainter(
+            layer: rig,
+            parts: layers,
+            timeSec: casting ? .63 : 0,
+            level: 1,
+            reactionProgress: casting ? .5 : 0,
+            reactionKind: HeroReaction.cast,
+            primaryColor: const Color(0xff556677),
+            secondaryColor: const Color(0xffccddff),
+          ).paint(canvas, const Size(360, 460));
+          final picture = recorder.endRecording();
+          final image = await picture.toImage(24, 24);
+          try {
+            return (await image.toByteData())!.buffer.asUint8List();
+          } finally {
+            image.dispose();
+            picture.dispose();
+          }
+        }
+
+        final isolated = await sample({tool: parts[tool]!});
+        final dressed = await sample(parts);
+        // Compare only solid ink, since antialiased edges blend with the glove.
+        var visible = 0;
+        for (var i = 0; i < isolated.length; i += 4) {
+          if (isolated[i + 3] != 255) continue;
+          if (dressed[i] == isolated[i] &&
+              dressed[i + 1] == isolated[i + 1] &&
+              dressed[i + 2] == isolated[i + 2]) {
+            visible++;
+          }
+        }
+        expect(visible, greaterThan(100), reason: '$tool, casting=$casting');
+      }
     }
   });
 

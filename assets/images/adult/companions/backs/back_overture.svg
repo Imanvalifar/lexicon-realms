@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Concert Tails</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#737176"/><stop offset="0.5" stop-color="#20233c"/><stop offset="1" stop-color="#27223b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f5c2be"/><stop offset="0.5" stop-color="#e0414d"/><stop offset="1" stop-color="#883247"/></linearGradient></defs>
+<path d="M141 187 Q88 198 80 275 L61 371 Q144 350 180 247 L180 184Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M141 200 Q101 234 98 308 L76 351 Q122 333 144 272Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M75 358 Q129 333 150 269" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M141 187 Q88 198 80 275 L61 371 Q144 350 180 247 L180 184Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M141 200 Q101 234 98 308 L76 351 Q122 333 144 272Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M75 358 Q129 333 150 269" fill="none" stroke="#ffd86e" stroke-width="3"/>
+</g>
+</svg>

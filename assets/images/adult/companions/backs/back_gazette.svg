@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Checked Wrap</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7a7c"/><stop offset="0.5" stop-color="#493245"/><stop offset="1" stop-color="#3e2a40"/></linearGradient></defs>
+<path d="M138 185 Q74 164 45 247 L36 307 L115 316 L160 242 L216 237 L278 358 L327 336 Q300 143 214 188Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M65 230 L58 301 M94 215 L81 304 M254 212 L295 340 M276 218 L315 335 M253 264 L304 244 M266 307 L316 289" fill="none" stroke="#cb8656" stroke-width="8"/>
+<path d="M79 224 L68 307 M263 232 L304 340 M271 315 L318 297 M54 246 L96 258 M44 283 L101 292" fill="none" stroke="#fff5d9" stroke-width="3.5"/>
+<path d="M280 352 L325 332 M45 302 L110 308" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</svg>

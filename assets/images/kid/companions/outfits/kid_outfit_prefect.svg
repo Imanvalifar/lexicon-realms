@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>School Blazer</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b9185"/><stop offset="0.5" stop-color="#286054"/><stop offset="1" stop-color="#2c3e46"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee8d74"/><stop offset="0.5" stop-color="#e45038"/><stop offset="1" stop-color="#953b38"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a514e"/><stop offset="1" stop-color="#253045"/></linearGradient></defs>
+<path d="M101 287 L180 279 V339 L171 363 Q131 367 92 347Z" fill="url(#shadow)" stroke="#5d3850" stroke-width="4"/>
+<path d="M98 340 Q127 355 165 354" fill="none" stroke="#c3efde" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M101 287 L180 279 V339 L171 363 Q131 367 92 347Z" fill="url(#shadow)" stroke="#5d3850" stroke-width="4"/>
+<path d="M98 340 Q127 355 165 354" fill="none" stroke="#c3efde" stroke-width="4"/>
+</g>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 314 Q128 338 159 332 L180 309 L199 332 Q233 337 260 314 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M133 212 H227 L180 280Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M166 227 H194 L187 238 L195 263 L180 278 L165 263 L173 238Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.6"/>
+<path d="M172 247 L187 239 M171 260 L191 249" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<path d="M128 212 L111 233 L131 236 L121 246 L180 286 L146 212Z" fill="url(#lining)" stroke="#5d3850" stroke-width="3"/>
+<path d="M116 232 L136 234 L126 246 L174 280 M78 245 L108 259" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+<rect x="113" y="289" width="37" height="13" rx="4" fill="url(#lining)" stroke="#302039" stroke-width="2.3"/>
+<path d="M118 292 H145" fill="none" stroke="#c3efde" stroke-width="3"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M128 212 L111 233 L131 236 L121 246 L180 286 L146 212Z" fill="url(#lining)" stroke="#5d3850" stroke-width="3"/>
+<path d="M116 232 L136 234 L126 246 L174 280 M78 245 L108 259" fill="none" stroke="#ffd86e" stroke-width="3.5"/>
+<rect x="113" y="289" width="37" height="13" rx="4" fill="url(#lining)" stroke="#302039" stroke-width="2.3"/>
+<path d="M118 292 H145" fill="none" stroke="#c3efde" stroke-width="3"/>
+</g>
+<ellipse cx="180" cy="288" rx="6" ry="6" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="180" cy="307" rx="6" ry="6" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<path d="M213 258 L242 255 Q247 278 229 284 Q211 280 213 258Z" fill="url(#trim)" stroke="#302039" stroke-width="2.8"/>
+<path d="M227 257 L230.1 263.73 L237.46 264.6 L232.02 269.63 L233.47 276.9 L227 273.28 L220.53 276.9 L221.98 269.63 L216.54 264.6 L223.9 263.73Z" fill="url(#gold)"/>
+</svg>

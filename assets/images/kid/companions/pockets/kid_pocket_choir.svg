@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Songbook</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76879c"/><stop offset="0.5" stop-color="#264778"/><stop offset="1" stop-color="#2a365c"/></linearGradient></defs>
+<path d="M17 251 Q42 239 75 258 Q106 239 134 251 L129 327 Q101 319 76 337 Q48 321 21 327Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<path d="M16 258 Q48 250 75 267 Q101 250 136 258 L133 334 Q100 327 76 344 Q46 327 20 334Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M76 267 V339 M24 269 Q50 264 68 277 M84 277 Q106 266 127 269 M26 324 Q52 319 70 331 M81 331 Q106 318 127 323" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M44 304 V285 L60 281 V300" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<ellipse cx="39" cy="305" rx="8" ry="6" fill="#fff5d9"/>
+<ellipse cx="55" cy="301" rx="8" ry="6" fill="#fff5d9"/>
+<path d="M103 281 L108.2 290.85 L119.17 292.75 L111.41 300.73 L112.99 311.75 L103 306.84 L93.01 311.75 L94.59 300.73 L86.83 292.75 L97.8 290.85Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.2"/>
+</svg>

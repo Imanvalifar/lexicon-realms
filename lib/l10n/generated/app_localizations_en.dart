@@ -6181,4 +6181,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideTreasure2 => 'Open the chest with the opposite of “hot”.';
+
+  @override
+  String get lookConsul => 'The Diplomat';
+
+  @override
+  String get lookWeaponConsul => 'Fountain Pen';
+
+  @override
+  String get lookOutfitConsul => 'Pinstripe Three-Piece';
+
+  @override
+  String get lookHatConsul => 'Silk-Band Fedora';
+
+  @override
+  String get lookOffhandConsul => 'Leather Briefcase';
+
+  @override
+  String get lookBackConsul => 'Burgundy Scarf';
+
+  @override
+  String get lookOverture => 'Opening Night';
+
+  @override
+  String get lookWeaponOverture => 'Vintage Microphone';
+
+  @override
+  String get lookOutfitOverture => 'Ivory Tuxedo';
+
+  @override
+  String get lookHatOverture => 'Satin Top Hat';
+
+  @override
+  String get lookOffhandOverture => 'Opera Glasses';
+
+  @override
+  String get lookBackOverture => 'Concert Tails';
+
+  @override
+  String get lookAtelier => 'The Architect';
+
+  @override
+  String get lookWeaponAtelier => 'Rolled Plans';
+
+  @override
+  String get lookOutfitAtelier => 'Jade Pantsuit';
+
+  @override
+  String get lookHatAtelier => 'Deco Hair Comb';
+
+  @override
+  String get lookOffhandAtelier => 'Frame Bag';
+
+  @override
+  String get lookBackAtelier => 'Pleated Chiffon';
+
+  @override
+  String get lookDean => 'The Chancellor';
+
+  @override
+  String get lookWeaponDean => 'Scroll of Honour';
+
+  @override
+  String get lookOutfitDean => 'Doctoral Robe';
+
+  @override
+  String get lookHatDean => 'Velvet Bonnet';
+
+  @override
+  String get lookOffhandDean => 'Leatherbound Thesis';
+
+  @override
+  String get lookBackDean => 'Faculty Hood';
+
+  @override
+  String get lookGazette => 'The Editor';
+
+  @override
+  String get lookWeaponGazette => 'Reading Lens';
+
+  @override
+  String get lookOutfitGazette => 'Tweed Skirt Suit';
+
+  @override
+  String get lookHatGazette => 'Pillbox Hat';
+
+  @override
+  String get lookOffhandGazette => 'Press Camera';
+
+  @override
+  String get lookBackGazette => 'Checked Wrap';
+
+  @override
+  String get lookPrefect => 'Class Captain';
+
+  @override
+  String get lookKidToyPrefect => 'Big Pencil';
+
+  @override
+  String get lookKidOutfitPrefect => 'School Blazer';
+
+  @override
+  String get lookKidHatPrefect => 'School Cap';
+
+  @override
+  String get lookKidPocketPrefect => 'Apple Satchel';
+
+  @override
+  String get lookKidBackPrefect => 'Book Pack';
+
+  @override
+  String get lookGrad => 'Star Graduate';
+
+  @override
+  String get lookKidToyGrad => 'First Diploma';
+
+  @override
+  String get lookKidOutfitGrad => 'Little Graduation Gown';
+
+  @override
+  String get lookKidHatGrad => 'Tassel Cap';
+
+  @override
+  String get lookKidPocketGrad => 'Owl Plush';
+
+  @override
+  String get lookKidBackGrad => 'Star Stole';
+
+  @override
+  String get lookChoir => 'Concert Club';
+
+  @override
+  String get lookKidToyChoir => 'Choir Bell';
+
+  @override
+  String get lookKidOutfitChoir => 'Pleated Choir Dress';
+
+  @override
+  String get lookKidHatChoir => 'Treble Headband';
+
+  @override
+  String get lookKidPocketChoir => 'Songbook';
+
+  @override
+  String get lookKidBackChoir => 'Recital Ribbons';
 }

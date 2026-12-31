@@ -6175,4 +6175,148 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get guideTreasure2 => 'صندوقی را باز کن که مخالف «hot» روی آن است.';
+
+  @override
+  String get lookConsul => 'دیپلمات';
+
+  @override
+  String get lookWeaponConsul => 'خودنویس';
+
+  @override
+  String get lookOutfitConsul => 'کت‌وشلوار و جلیقهٔ راه‌راه';
+
+  @override
+  String get lookHatConsul => 'کلاه فدورا با نوار ابریشمی';
+
+  @override
+  String get lookOffhandConsul => 'کیف اداری چرمی';
+
+  @override
+  String get lookBackConsul => 'شال زرشکی';
+
+  @override
+  String get lookOverture => 'شب افتتاحیه';
+
+  @override
+  String get lookWeaponOverture => 'میکروفون کلاسیک';
+
+  @override
+  String get lookOutfitOverture => 'تاکسیدوی عاجی';
+
+  @override
+  String get lookHatOverture => 'کلاه سیلندر ساتن';
+
+  @override
+  String get lookOffhandOverture => 'دوربین تئاتر';
+
+  @override
+  String get lookBackOverture => 'دنبالهٔ کت کنسرت';
+
+  @override
+  String get lookAtelier => 'معمار';
+
+  @override
+  String get lookWeaponAtelier => 'نقشه‌های لوله‌شده';
+
+  @override
+  String get lookOutfitAtelier => 'کت‌وشلوار یشمی';
+
+  @override
+  String get lookHatAtelier => 'شانهٔ موی هندسی';
+
+  @override
+  String get lookOffhandAtelier => 'کیف قاب‌دار';
+
+  @override
+  String get lookBackAtelier => 'شال حریر پلیسه';
+
+  @override
+  String get lookDean => 'رئیس دانشگاه';
+
+  @override
+  String get lookWeaponDean => 'طومار افتخار';
+
+  @override
+  String get lookOutfitDean => 'ردای دکتری';
+
+  @override
+  String get lookHatDean => 'کلاه مخملی';
+
+  @override
+  String get lookOffhandDean => 'رساله با جلد چرمی';
+
+  @override
+  String get lookBackDean => 'شنل دانشگاهی';
+
+  @override
+  String get lookGazette => 'سردبیر';
+
+  @override
+  String get lookWeaponGazette => 'ذره‌بین مطالعه';
+
+  @override
+  String get lookOutfitGazette => 'کت‌ودامن فاستونی';
+
+  @override
+  String get lookHatGazette => 'کلاه بی‌لبه';
+
+  @override
+  String get lookOffhandGazette => 'دوربین خبری';
+
+  @override
+  String get lookBackGazette => 'شال چهارخانه';
+
+  @override
+  String get lookPrefect => 'نمایندهٔ کلاس';
+
+  @override
+  String get lookKidToyPrefect => 'مداد بزرگ';
+
+  @override
+  String get lookKidOutfitPrefect => 'کت مدرسه';
+
+  @override
+  String get lookKidHatPrefect => 'کلاه مدرسه';
+
+  @override
+  String get lookKidPocketPrefect => 'کیف سیبی';
+
+  @override
+  String get lookKidBackPrefect => 'کولهٔ کتاب';
+
+  @override
+  String get lookGrad => 'ستارهٔ جشن پایان سال';
+
+  @override
+  String get lookKidToyGrad => 'اولین مدرک';
+
+  @override
+  String get lookKidOutfitGrad => 'ردای جشن پایان سال';
+
+  @override
+  String get lookKidHatGrad => 'کلاه منگوله‌دار';
+
+  @override
+  String get lookKidPocketGrad => 'عروسک جغد';
+
+  @override
+  String get lookKidBackGrad => 'شال ستاره‌دار';
+
+  @override
+  String get lookChoir => 'گروه کنسرت';
+
+  @override
+  String get lookKidToyChoir => 'زنگ گروه کُر';
+
+  @override
+  String get lookKidOutfitChoir => 'پیراهن پلیسهٔ گروه کُر';
+
+  @override
+  String get lookKidHatChoir => 'تل کلید سُل';
+
+  @override
+  String get lookKidPocketChoir => 'دفتر ترانه';
+
+  @override
+  String get lookKidBackChoir => 'روبان‌های اجرا';
 }

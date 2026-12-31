@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Satin Top Hat</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9eccb"/><stop offset="0.5" stop-color="#f6e3b9"/><stop offset="1" stop-color="#8d7c75"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#737176"/><stop offset="0.5" stop-color="#20233c"/><stop offset="1" stop-color="#27223b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#f5c2be"/><stop offset="0.5" stop-color="#e0414d"/><stop offset="1" stop-color="#883247"/></linearGradient></defs>
+<path d="M91 18 Q182 1 269 18 L251 79 H109Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M115 24 L145 19 L149 71 L126 73Z" fill="#58607b"/>
+<path d="M123 28 L129 52" fill="none" stroke="#969bb7" stroke-width="3.5"/>
+<path d="M109 56 Q180 45 251 56 L248 79 H114Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M80 70 Q182 87 280 70 Q268 109 180 92 Q92 109 80 70Z" fill="url(#trim)" stroke="#17182d" stroke-width="4"/>
+<path d="M100 78 Q176 90 263 79" fill="none" stroke="#58607b" stroke-width="3.6"/>
+<ellipse cx="229" cy="66" rx="11" ry="11" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="229" cy="66" rx="7.59" ry="7.59" fill="url(#bright)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="227.02" cy="63.25" rx="2.86" ry="1.65" fill="#fffff3"/>
+</svg>

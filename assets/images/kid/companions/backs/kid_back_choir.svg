@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Recital Ribbons</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27687"/><stop offset="0.5" stop-color="#be3857"/><stop offset="1" stop-color="#732b47"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76879c"/><stop offset="0.5" stop-color="#264778"/><stop offset="1" stop-color="#2a365c"/></linearGradient></defs>
+<path d="M177 199 Q64 162 18 238 L53 230 L46 259 Q103 213 166 239Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M154 218 Q53 288 27 374 L64 353 L82 365 Q76 314 174 251Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M40 222 Q83 191 130 206 M56 347 L82 301" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M177 199 Q64 162 18 238 L53 230 L46 259 Q103 213 166 239Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M154 218 Q53 288 27 374 L64 353 L82 365 Q76 314 174 251Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M40 222 Q83 191 130 206 M56 347 L82 301" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+</svg>

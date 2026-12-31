@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Silk-Band Fedora</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#718199"/><stop offset="0.5" stop-color="#314871"/><stop offset="1" stop-color="#303353"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf767d"/><stop offset="0.5" stop-color="#b32b47"/><stop offset="1" stop-color="#792641"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313e64"/><stop offset="1" stop-color="#272a4c"/></linearGradient></defs>
+<path d="M87 75 L104 32 Q110 12 160 16 Q179 19 216 13 Q246 8 252 32 L274 80Z" fill="url(#velvet)" stroke="#17182d" stroke-width="5"/>
+<path d="M116 29 Q135 21 167 28 Q201 29 234 21 Q206 46 162 38Z" fill="url(#lining)"/>
+<path d="M94 54 Q187 72 263 50 L272 81 L89 85Z" fill="url(#trim)" stroke="#302039" stroke-width="3"/>
+<path d="M70 64 Q134 88 247 67 L295 54 Q285 104 176 99 Q76 99 70 64Z" fill="url(#velvet)" stroke="#17182d" stroke-width="4.5"/>
+<path d="M84 72 Q176 103 278 65 M132 53 L126 46" fill="none" stroke="#97b4d4" stroke-width="3.4"/>
+<rect x="221" y="54" width="15" height="19" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="2.5"/>
+</svg>

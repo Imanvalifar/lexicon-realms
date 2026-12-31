@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Frame Bag</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9f9b"/><stop offset="0.5" stop-color="#147473"/><stop offset="1" stop-color="#234754"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bce5d2"/><stop offset="0.5" stop-color="#94dbce"/><stop offset="1" stop-color="#68898c"/></linearGradient></defs>
+<path d="M57 293 V276 Q57 267 84 267 Q111 267 111 276 V293" fill="none" stroke="#17182d" stroke-width="12"/>
+<path d="M57 293 V276 Q57 267 84 267 Q111 267 111 276 V293" fill="none" stroke="#985336" stroke-width="6"/>
+<path d="M46 289 H120 L137 351 Q79 363 27 351Z" fill="url(#leather)" stroke="#17182d" stroke-width="4.3"/>
+<path d="M53 291 L43 344 Q83 348 121 343 L114 291Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M42 291 Q80 284 124 291 L120 310 L83 324 L45 310Z" fill="url(#trim)" stroke="#302039" stroke-width="3.2"/>
+<path d="M44 292 H121 M48 304 L83 317 L116 304" fill="none" stroke="#ffd86e" stroke-width="3.2"/>
+<ellipse cx="83" cy="316" rx="10" ry="10" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="83" cy="316" rx="6.9" ry="6.9" fill="url(#velvet)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="81.2" cy="313.5" rx="2.6" ry="1.5" fill="#fffff3"/>
+</svg>

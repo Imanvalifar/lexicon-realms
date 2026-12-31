@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Star Stole</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9ca77"/><stop offset="0.5" stop-color="#f6b13d"/><stop offset="1" stop-color="#9f713b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf4f0"/><stop offset="0.5" stop-color="#64deea"/><stop offset="1" stop-color="#46859a"/></linearGradient></defs>
+<path d="M179 204 Q86 174 58 221 L20 335 L39 327 L54 358 Q88 242 179 248Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M36 314 L68 228" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M53 261 L58.08 270.01 L68.22 272.06 L61.22 279.67 L62.4 289.94 L53 285.64 L43.6 289.94 L44.78 279.67 L37.78 272.06 L47.92 270.01Z" fill="url(#bright)" stroke="#302039" stroke-width="2.6"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M179 204 Q86 174 58 221 L20 335 L39 327 L54 358 Q88 242 179 248Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<path d="M36 314 L68 228" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M53 261 L58.08 270.01 L68.22 272.06 L61.22 279.67 L62.4 289.94 L53 285.64 L43.6 289.94 L44.78 279.67 L37.78 272.06 L47.92 270.01Z" fill="url(#bright)" stroke="#302039" stroke-width="2.6"/>
+</g>
+</svg>

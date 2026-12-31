@@ -294,8 +294,42 @@ class HeroCharacterPainter extends CustomPainter {
         }
       }
 
-      // ── 3. Weapon (rotates around right-hand grip 264,276) ───────────
+      // ── 3. Torso, legs & boots (breathing) ───────────────────────────
+      final breath = math.sin(t * 2.5);
+      final bodyPivot = Offset(180, grounded ? sole : 396);
+      final bodyStretch = breath * .011;
+      final bodyDy = grounded ? 0.0 : breath * 1.5;
+      _paintPart(
+        canvas,
+        layer.bodyPath,
+        fitRect,
+        s,
+        ox,
+        oy,
+        pivot: bodyPivot,
+        scaleY: 1 + bodyStretch,
+        dy: bodyDy,
+      );
+
+      final costume = layer.costumePath;
+      if (costume != null) {
+        _paintPart(
+          canvas,
+          costume,
+          fitRect,
+          s,
+          ox,
+          oy,
+          pivot: bodyPivot,
+          scaleY: 1 + bodyStretch,
+          dy: bodyDy,
+        );
+      }
+
+      // ── 4. Right-hand items over the glove or paw ──────────────────
       if (layer.weaponPath != null) {
+        // Follow the breathing wrist without stretching the item itself.
+        const grip = Offset(264, 276);
         final swing = active
             ? (reactionKind == HeroReaction.cast
                   ? -math.sin(rp * math.pi) * 0.95
@@ -312,40 +346,12 @@ class HeroCharacterPainter extends CustomPainter {
           s,
           ox,
           oy,
-          pivot: const Offset(264, 276),
+          pivot: grip,
           angle: math.sin(t * 1.6 + 0.5) * 0.042 + swing * reach,
-          dy: math.sin(t * 2.5) * 1.6,
+          dy: bodyDy + (grip.dy - bodyPivot.dy) * bodyStretch,
         );
       }
 
-      // ── 4. Torso, legs & boots (breathing) ───────────────────────────
-      final breath = math.sin(t * 2.5);
-      _paintPart(
-        canvas,
-        layer.bodyPath,
-        fitRect,
-        s,
-        ox,
-        oy,
-        pivot: Offset(180, grounded ? sole : 396),
-        scaleY: 1 + breath * 0.011,
-        dy: grounded ? 0 : breath * 1.5,
-      );
-
-      final costume = layer.costumePath;
-      if (costume != null) {
-        _paintPart(
-          canvas,
-          costume,
-          fitRect,
-          s,
-          ox,
-          oy,
-          pivot: Offset(180, grounded ? sole : 396),
-          scaleY: 1 + breath * 0.011,
-          dy: grounded ? 0 : breath * 1.5,
-        );
-      }
       final toy = layer.toyPath;
       if (toy != null) {
         // A plush toy bobs gently in front of the paw.

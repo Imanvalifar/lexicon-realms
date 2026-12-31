@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Leather Briefcase</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient></defs>
+<path d="M61 299 V282 Q61 273 83 273 Q105 273 105 282 V299" fill="none" stroke="#17182d" stroke-width="12"/>
+<path d="M61 299 V282 Q61 273 83 273 Q105 273 105 282 V299" fill="none" stroke="#985336" stroke-width="6"/>
+<rect x="24" y="296" width="116" height="72" rx="9" fill="url(#leather)" stroke="#17182d" stroke-width="4.5"/>
+<rect x="31" y="302" width="102" height="59" rx="6" fill="#743833" stroke="#f5bb79" stroke-width="2"/>
+<path d="M26 304 Q29 294 38 294 H128 Q139 294 139 306 L133 327 H32Z" fill="url(#leather)" stroke="#302039" stroke-width="3"/>
+<path d="M33 314 H132" fill="none" stroke="#eab779" stroke-width="2.6"/>
+<rect x="45" y="295" width="13" height="71" rx="3" fill="#462538" stroke="#302039" stroke-width="1.8"/>
+<rect x="43" y="319" width="17" height="16" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<rect x="106" y="295" width="13" height="71" rx="3" fill="#462538" stroke="#302039" stroke-width="1.8"/>
+<rect x="104" y="319" width="17" height="16" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<rect x="72" y="318" width="20" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="82" cy="327" rx="3" ry="3" fill="#17182d"/>
+</svg>

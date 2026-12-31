@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Burgundy Scarf</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf767d"/><stop offset="0.5" stop-color="#b32b47"/><stop offset="1" stop-color="#792641"/></linearGradient></defs>
+<path d="M133 184 Q197 178 231 186 Q291 240 319 364 L261 340 Q245 278 210 252 L125 236 Q91 253 65 325 L29 314 Q68 219 133 184Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M48 285 L70 293 M42 297 L67 305 M262 312 L304 329 M266 326 L309 343" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<path d="M211 198 Q272 229 292 315 L271 297Z" fill="#731d3d"/>
+</svg>

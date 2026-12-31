@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Faculty Hood</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7727e"/><stop offset="0.5" stop-color="#803249"/><stop offset="1" stop-color="#562841"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#757479"/><stop offset="0.5" stop-color="#242941"/><stop offset="1" stop-color="#29253d"/></linearGradient></defs>
+<path d="M180 180 Q62 171 63 282 L47 375 L121 349 L180 237Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M125 200 Q74 227 80 290 L61 363 L93 350Z" fill="url(#velvet)" stroke="#17182d" stroke-width="3"/>
+<path d="M69 359 L81 306 M56 364 L103 348" fill="none" stroke="#ffd86e" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M180 180 Q62 171 63 282 L47 375 L121 349 L180 237Z" fill="url(#trim)" stroke="#17182d" stroke-width="5"/>
+<path d="M125 200 Q74 227 80 290 L61 363 L93 350Z" fill="url(#velvet)" stroke="#17182d" stroke-width="3"/>
+<path d="M69 359 L81 306 M56 364 L103 348" fill="none" stroke="#ffd86e" stroke-width="4"/>
+</g>
+</svg>

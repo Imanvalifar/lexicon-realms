@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Pleated Chiffon</title>
+<defs><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9f9b"/><stop offset="0.5" stop-color="#147473"/><stop offset="1" stop-color="#234754"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bce5d2"/><stop offset="0.5" stop-color="#94dbce"/><stop offset="1" stop-color="#68898c"/></linearGradient></defs>
+<path d="M129 188 Q212 172 238 194 Q321 239 331 326 L304 315 L296 351 L262 335 Q261 235 172 231 Q97 221 32 321 L53 245Z" fill="url(#trim)" stroke="#302039" stroke-width="4"/>
+<path d="M233 199 Q308 266 295 334 L279 282 L286 326 Q261 236 233 199Z M90 230 L54 281 L111 227Z" fill="url(#velvet)"/>
+<path d="M265 229 Q304 258 317 308 M275 259 Q292 296 292 316 M85 232 L52 278" fill="none" stroke="#fffaf0" stroke-width="4"/>
+</svg>

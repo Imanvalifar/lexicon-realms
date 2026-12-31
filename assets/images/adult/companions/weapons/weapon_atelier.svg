@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Rolled Plans</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(26)">
+<rect x="-17" y="-93" width="34" height="152" rx="6" fill="#fffaf0" stroke="#302039" stroke-width="3.6"/>
+<rect x="-11" y="-80" width="21" height="133" rx="2" fill="#345486"/>
+<path d="M-5 -66 H7 M1 -71 V-42 M-8 -60 H6 V-49 H-6 V-39 M-5 31 H6 V44 H0 M-5 37 H3" fill="none" stroke="#c4edff" stroke-width="2.4"/>
+<ellipse cx="0" cy="-92" rx="17" ry="7" fill="url(#porcelain)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="3" cy="-92" rx="9" ry="4" fill="#254150" stroke="#302039" stroke-width="2"/>
+<rect x="-20" y="-40" width="40" height="17" rx="3" fill="url(#leather)" stroke="#302039" stroke-width="2.5"/>
+<rect x="-7" y="-41" width="15" height="18" rx="3" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="0" cy="56" rx="17" ry="4" fill="url(#porcelain)" stroke="#302039" stroke-width="2"/>
+</g>
+</svg>

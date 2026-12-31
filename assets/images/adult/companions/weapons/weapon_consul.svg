@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Fountain Pen</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(26)">
+<rect x="-9" y="-61" width="18" height="119" rx="7" fill="url(#shadow)" stroke="#17182d" stroke-width="4"/>
+<rect x="-10" y="-53" width="20" height="10" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<rect x="-9" y="27" width="18" height="8" rx="2" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M-8 -60 L-16 -88 L0 -121 L16 -88 L8 -60Z" fill="url(#gold)" stroke="#302039" stroke-width="3.6"/>
+<path d="M0 -116 V-87" fill="none" stroke="#302039" stroke-width="2.7"/>
+<ellipse cx="0" cy="-85" rx="4" ry="4" fill="#302039"/>
+<path d="M-5 -36 V10 M-10 -89 L-6 -77" fill="none" stroke="#fffff3" stroke-width="3"/>
+</g>
+</svg>

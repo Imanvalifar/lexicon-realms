@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>First Diploma</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9ca77"/><stop offset="0.5" stop-color="#f6b13d"/><stop offset="1" stop-color="#9f713b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf4f0"/><stop offset="0.5" stop-color="#64deea"/><stop offset="1" stop-color="#46859a"/></linearGradient></defs>
+<g transform="translate(287 280) rotate(15)">
+<rect x="-23" y="-62" width="46" height="125" rx="8" fill="url(#porcelain)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="0" cy="-61" rx="23" ry="8" fill="#fff8e4" stroke="#5d3850" stroke-width="3"/>
+<ellipse cx="4" cy="-61" rx="13" ry="4" fill="url(#gold)" stroke="#5d3850" stroke-width="1.7"/>
+<path d="M-11 -46 V43" fill="none" stroke="#fffff3" stroke-width="5"/>
+<rect x="-25" y="-19" width="50" height="28" rx="4" fill="url(#trim)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-12 -6 L-29 37 L-13 30 L-7 46 L4 3 L16 38 L23 25 L38 29 L15 -8Z" fill="url(#trim)" stroke="#5d3850" stroke-width="2.6"/>
+<path d="M0 -27 L6.67 -15.17 L19.97 -12.49 L10.78 -2.5 L12.34 10.99 L0 5.34 L-12.34 10.99 L-10.78 -2.5 L-19.97 -12.49 L-6.67 -15.17Z" fill="url(#bright)" stroke="#5d3850" stroke-width="3"/>
+</g>
+</svg>

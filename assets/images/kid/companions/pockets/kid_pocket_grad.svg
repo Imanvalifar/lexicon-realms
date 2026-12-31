@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Owl Plush</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9ca77"/><stop offset="0.5" stop-color="#f6b13d"/><stop offset="1" stop-color="#9f713b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf4f0"/><stop offset="0.5" stop-color="#64deea"/><stop offset="1" stop-color="#46859a"/></linearGradient></defs>
+<ellipse cx="73" cy="303" rx="44" ry="42" fill="url(#leather)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="73" cy="309" rx="26" ry="29" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M33 273 L28 227 L54 239 Q75 228 92 239 L120 227 L114 273 Q113 300 74 301 Q32 298 33 273Z" fill="url(#trim)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="54" cy="266" rx="20" ry="20" fill="#fffff3" stroke="#5d3850" stroke-width="2.6"/>
+<ellipse cx="54" cy="266" rx="10" ry="10" fill="#302039"/>
+<ellipse cx="50" cy="262" rx="4" ry="4" fill="#fffff3"/>
+<ellipse cx="54" cy="340" rx="11" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2.4"/>
+<ellipse cx="94" cy="266" rx="20" ry="20" fill="#fffff3" stroke="#5d3850" stroke-width="2.6"/>
+<ellipse cx="94" cy="266" rx="10" ry="10" fill="#302039"/>
+<ellipse cx="90" cy="262" rx="4" ry="4" fill="#fffff3"/>
+<ellipse cx="94" cy="340" rx="11" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2.4"/>
+<path d="M64 280 L74 293 L84 280Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2.5"/>
+<g transform="translate(74 307) scale(0.65 0.65)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</svg>

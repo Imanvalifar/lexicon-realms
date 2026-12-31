@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Tassel Cap</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8987be"/><stop offset="0.5" stop-color="#5451a6"/><stop offset="1" stop-color="#41376c"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf4f0"/><stop offset="0.5" stop-color="#64deea"/><stop offset="1" stop-color="#46859a"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b458c"/><stop offset="1" stop-color="#302d58"/></linearGradient></defs>
+<path d="M117 51 Q180 37 244 51 L241 91 Q180 74 119 91Z" fill="url(#lining)" stroke="#302039" stroke-width="4"/>
+<path d="M68 46 L175 10 L291 47 L177 78Z" fill="url(#velvet)" stroke="#302039" stroke-width="4"/>
+<path d="M91 46 L174 18 L263 45" fill="none" stroke="#bba8ff" stroke-width="3"/>
+<path d="M178 43 L262 58 L268 80" fill="none" stroke="#302039" stroke-width="10"/>
+<path d="M178 43 L262 58 L268 80" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<ellipse cx="178" cy="42" rx="12" ry="7" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<path d="M268 72 Q253 89 256 106 L286 105 Q283 84 268 72Z" fill="url(#gold)" stroke="#5d3850" stroke-width="3.5"/>
+<ellipse cx="269" cy="76" rx="7" ry="7" fill="url(#bright)" stroke="#5d3850" stroke-width="2"/>
+</svg>

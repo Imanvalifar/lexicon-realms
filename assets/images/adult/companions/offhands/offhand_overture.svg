@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Opera Glasses</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#737176"/><stop offset="0.5" stop-color="#20233c"/><stop offset="1" stop-color="#27223b"/></linearGradient></defs>
+<path d="M47 268 L100 276" fill="none" stroke="#17182d" stroke-width="17"/>
+<path d="M47 267 L102 275" fill="none" stroke="#ffd86e" stroke-width="8"/>
+<rect x="35" y="238" width="26" height="44" rx="6" fill="url(#trim)" stroke="#17182d" stroke-width="3"/>
+<rect x="32" y="244" width="32" height="10" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="48" cy="280" rx="25" ry="25" fill="url(#gold)" stroke="#17182d" stroke-width="4"/>
+<ellipse cx="48" cy="280" rx="18" ry="18" fill="#31538e" stroke="#302039" stroke-width="3"/>
+<path d="M35 282 Q38 263 56 271Z" fill="#76dedf"/>
+<ellipse cx="55" cy="287" rx="4" ry="4" fill="#fffff3"/>
+<rect x="86" y="244" width="26" height="44" rx="6" fill="url(#trim)" stroke="#17182d" stroke-width="3"/>
+<rect x="83" y="250" width="32" height="10" rx="3" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<ellipse cx="99" cy="286" rx="25" ry="25" fill="url(#gold)" stroke="#17182d" stroke-width="4"/>
+<ellipse cx="99" cy="286" rx="18" ry="18" fill="#31538e" stroke="#302039" stroke-width="3"/>
+<path d="M86 288 Q89 269 107 277Z" fill="#76dedf"/>
+<ellipse cx="106" cy="293" rx="4" ry="4" fill="#fffff3"/>
+</svg>

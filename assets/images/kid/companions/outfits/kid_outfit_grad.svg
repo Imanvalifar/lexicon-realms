@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Little Graduation Gown</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8987be"/><stop offset="0.5" stop-color="#5451a6"/><stop offset="1" stop-color="#41376c"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9ca77"/><stop offset="0.5" stop-color="#f6b13d"/><stop offset="1" stop-color="#9f713b"/></linearGradient><linearGradient id="bright" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#cdf4f0"/><stop offset="0.5" stop-color="#64deea"/><stop offset="1" stop-color="#46859a"/></linearGradient><linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b458c"/><stop offset="1" stop-color="#302d58"/></linearGradient></defs>
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M120 211 Q78 222 63 259 L103 280 L133 247Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M74 253 L105 267" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M100 318 Q180 355 260 318 Q260 252 235 213 L124 213 Q100 257 100 321Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M106 309 L119 250 L122 322Z M246 294 L240 242 L254 310Z" fill="#302039" opacity="0.16"/>
+<path d="M121 218 Q93 223 57 256 L110 290 L128 255Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M70 248 L111 273 M80 240 L114 260" fill="none" stroke="#ffd86e" stroke-width="4.5"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M121 218 Q93 223 57 256 L110 290 L128 255Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M70 248 L111 273 M80 240 L114 260" fill="none" stroke="#ffd86e" stroke-width="4.5"/>
+</g>
+<path d="M114 253 Q87 302 76 345 Q179 393 284 345 Q273 297 246 253Z" fill="url(#velvet)" stroke="#5d3850" stroke-width="4"/>
+<path d="M135 268 L112 348 L134 355 L148 269Z" fill="url(#lining)"/>
+<path d="M156 294 L151 354" fill="none" stroke="#c1c0d7" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M135 268 L112 348 L134 355 L148 269Z" fill="url(#lining)"/>
+<path d="M156 294 L151 354" fill="none" stroke="#c1c0d7" stroke-width="4"/>
+</g>
+<path d="M86 340 Q181 379 274 340" fill="none" stroke="#ffd86e" stroke-width="5"/>
+<path d="M123 220 H237 L180 291Z" fill="url(#porcelain)" stroke="#5d3850" stroke-width="3"/>
+<path d="M117 214 L137 211 L180 271 L180 298 L110 239Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.5"/>
+<path d="M122 229 L165 275" fill="none" stroke="#fff5d9" stroke-width="4"/>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M117 214 L137 211 L180 271 L180 298 L110 239Z" fill="url(#trim)" stroke="#5d3850" stroke-width="3.5"/>
+<path d="M122 229 L165 275" fill="none" stroke="#fff5d9" stroke-width="4"/>
+</g>
+<path d="M180 267 L186.79 278.66 L199.97 281.51 L190.98 291.57 L192.34 304.99 L180 299.55 L167.66 304.99 L169.02 291.57 L160.03 281.51 L173.21 278.66Z" fill="url(#bright)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="180" cy="287" rx="7" ry="7" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="180" cy="287" rx="4.83" ry="4.83" fill="url(#gold)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="178.74" cy="285.25" rx="1.82" ry="1.05" fill="#fffff3"/>
+</svg>

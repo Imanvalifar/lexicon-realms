@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Vintage Microphone</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#b6e3f7"/><stop offset="0.67" stop-color="#7993ba"/><stop offset="1" stop-color="#39446c"/></linearGradient><linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#574569"/><stop offset="0.5" stop-color="#322441"/><stop offset="1" stop-color="#171b39"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(25)">
+<rect x="-8" y="-54" width="16" height="100" rx="6" fill="url(#shadow)" stroke="#17182d" stroke-width="4"/>
+<path d="M-38 -90 Q-42 -38 0 -38 Q42 -38 38 -90 H29 Q33 -48 0 -48 Q-33 -48 -29 -90Z" fill="url(#gold)" stroke="#17182d" stroke-width="3"/>
+<rect x="-26" y="-124" width="52" height="67" rx="23" fill="url(#silver)" stroke="#17182d" stroke-width="4"/>
+<path d="M0 -121 V-62" fill="none" stroke="#fff5d9" stroke-width="5"/>
+<path d="M-18 -107 H-6 M6 -107 H18" fill="none" stroke="#17182d" stroke-width="5"/>
+<path d="M-18 -96 H-6 M6 -96 H18" fill="none" stroke="#17182d" stroke-width="5"/>
+<path d="M-18 -85 H-6 M6 -85 H18" fill="none" stroke="#17182d" stroke-width="5"/>
+<path d="M-18 -74 H-6 M6 -74 H18" fill="none" stroke="#17182d" stroke-width="5"/>
+<path d="M-4 -32 V9 M-4 28 V36" fill="none" stroke="#9aaacc" stroke-width="3"/>
+<rect x="-10" y="16" width="20" height="8" rx="2" fill="url(#gold)" stroke="#17182d" stroke-width="2"/>
+</g>
+</svg>

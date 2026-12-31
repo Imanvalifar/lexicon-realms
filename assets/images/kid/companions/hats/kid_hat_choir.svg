@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Treble Headband</title>
+<defs><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76879c"/><stop offset="0.5" stop-color="#264778"/><stop offset="1" stop-color="#2a365c"/></linearGradient></defs>
+<path d="M96 88 Q170 11 266 83" fill="none" stroke="#302039" stroke-width="21"/>
+<path d="M96 88 Q170 11 266 83" fill="none" stroke="#e84963" stroke-width="13"/>
+<path d="M106 81 Q145 44 202 56" fill="none" stroke="#ffb490" stroke-width="3"/>
+<ellipse cx="231" cy="61" rx="42" ry="42" fill="url(#trim)" stroke="#302039" stroke-width="3.6"/>
+<ellipse cx="231" cy="61" rx="34" ry="34" fill="#252847" stroke="#ffd86e" stroke-width="2.7"/>
+<path d="M220 79 Q239 93 237 74 L225 44 C225 18 257 40 232 49 C190 73 248 84 244 62 Q242 52 231 63" fill="none" stroke="#302039" stroke-width="10"/>
+<path d="M220 79 Q239 93 237 74 L225 44 C225 18 257 40 232 49 C190 73 248 84 244 62 Q242 52 231 63" fill="none" stroke="#ffd86e" stroke-width="6"/>
+<ellipse cx="220" cy="79" rx="5" ry="5" fill="#ffd86e"/>
+</svg>

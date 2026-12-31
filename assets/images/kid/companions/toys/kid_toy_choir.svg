@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Choir Bell</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27687"/><stop offset="0.5" stop-color="#be3857"/><stop offset="1" stop-color="#732b47"/></linearGradient></defs>
+<g transform="translate(287 277) rotate(11)">
+<rect x="-8" y="-61" width="16" height="70" rx="7" fill="url(#leather)" stroke="#5d3850" stroke-width="3.4"/>
+<ellipse cx="0" cy="-60" rx="14" ry="14" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="0" cy="-60" rx="9.66" ry="9.66" fill="url(#velvet)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-2.52" cy="-63.5" rx="3.64" ry="2.1" fill="#fffff3"/>
+<ellipse cx="0" cy="56" rx="14" ry="14" fill="url(#leather)" stroke="#302039" stroke-width="3"/>
+<path d="M-43 43 C-20 28 -41 -13 0 -14 C41 -13 20 28 43 43Z" fill="url(#gold)" stroke="#5d3850" stroke-width="4"/>
+<ellipse cx="0" cy="43" rx="44" ry="10" fill="url(#gold)" stroke="#5d3850" stroke-width="3"/>
+<path d="M-17 23 Q-17 5 -10 3" fill="none" stroke="#fffff3" stroke-width="6"/>
+<g transform="translate(0 -15) scale(0.96 0.96)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+<g transform="scale(-1 1)">
+<path d="M-3 -5 Q-29 -24 -31 -10 Q-36 20 -20 14 L-2 4Z" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -5 L-8 0 L-21 6" fill="none" stroke="#fff5d9" stroke-width="2.6" opacity="0.7"/>
+</g>
+<rect x="-7" y="-9" width="14" height="18" rx="5" fill="url(#gold)" stroke="#302039" stroke-width="2.8"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Leatherbound Thesis</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7727e"/><stop offset="0.5" stop-color="#803249"/><stop offset="1" stop-color="#562841"/></linearGradient><linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#757479"/><stop offset="0.5" stop-color="#242941"/><stop offset="1" stop-color="#29253d"/></linearGradient></defs>
+<g transform="translate(77 277) rotate(-10)">
+<rect x="-41" y="-47" width="82" height="101" rx="5" fill="url(#leather)" stroke="#302039" stroke-width="4"/>
+<rect x="-35" y="-39" width="76" height="92" rx="4" fill="url(#porcelain)" stroke="#302039" stroke-width="3"/>
+<rect x="-40" y="-48" width="80" height="91" rx="5" fill="#522037" stroke="#302039" stroke-width="3.5"/>
+<rect x="-24" y="-39" width="55" height="72" rx="3" fill="url(#velvet)" stroke="#ffd86e" stroke-width="2.6"/>
+<path d="M-31 -43 V36 M-38 -28 H-28 M-38 22 H-28" fill="none" stroke="#ffd86e" stroke-width="3"/>
+<path d="M6 44 L7 68 L15 61 L23 68 L23 44Z" fill="url(#gold)" stroke="#302039" stroke-width="2"/>
+<path d="M4 -25 L8.5 -14.86 L18.85 -18.85 L14.86 -8.5 L25 -4 L14.86 0.5 L18.85 10.85 L8.5 6.86 L4 17 L-0.5 6.86 L-10.85 10.85 L-6.86 0.5 L-17 -4 L-6.86 -8.5 L-10.85 -18.85 L-0.5 -14.86Z" fill="url(#gold)" stroke="#5d3850" stroke-width="2"/>
+<ellipse cx="4" cy="-4" rx="9" ry="9" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="4" cy="-4" rx="6.21" ry="6.21" fill="url(#trim)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="2.38" cy="-6.25" rx="2.34" ry="1.35" fill="#fffff3"/>
+</g>
+</svg>

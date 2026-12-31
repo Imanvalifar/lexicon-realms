@@ -706,9 +706,83 @@ PLAYDATE = [
 ]
 
 
-def interleave(originals, additions):
-    for index, design in enumerate(originals):
-        yield design
-        if index < len(additions):
-            yield additions[index]
-    yield from additions[len(originals) :]
+# Tailored looks keep the regular five slots and existing price bands.
+FORMAL = [
+    Design(
+        "consul",
+        "merchant_guild_isle",
+        0,
+        "314871 b32b47 ffd378",
+        "The Diplomat|Fountain Pen|Pinstripe Three-Piece|Silk-Band Fedora|Leather Briefcase|Burgundy Scarf",
+        "دیپلمات|خودنویس|کت‌وشلوار و جلیقهٔ راه‌راه|کلاه فدورا با نوار ابریشمی|کیف اداری چرمی|شال زرشکی",
+    ),
+    Design(
+        "overture",
+        "parley_point",
+        2,
+        "f6e3b9 20233c e0414d",
+        "Opening Night|Vintage Microphone|Ivory Tuxedo|Satin Top Hat|Opera Glasses|Concert Tails",
+        "شب افتتاحیه|میکروفون کلاسیک|تاکسیدوی عاجی|کلاه سیلندر ساتن|دوربین تئاتر|دنبالهٔ کت کنسرت",
+    ),
+    Design(
+        "atelier",
+        "artisans_dockyard",
+        1,
+        "147473 94dbce f0b864",
+        "The Architect|Rolled Plans|Jade Pantsuit|Deco Hair Comb|Frame Bag|Pleated Chiffon",
+        "معمار|نقشه‌های لوله‌شده|کت‌وشلوار یشمی|شانهٔ موی هندسی|کیف قاب‌دار|شال حریر پلیسه",
+    ),
+    Design(
+        "dean",
+        "scholars_spire",
+        3,
+        "803249 242941 ffc459",
+        "The Chancellor|Scroll of Honour|Doctoral Robe|Velvet Bonnet|Leatherbound Thesis|Faculty Hood",
+        "رئیس دانشگاه|طومار افتخار|ردای دکتری|کلاه مخملی|رساله با جلد چرمی|شنل دانشگاهی",
+    ),
+    Design(
+        "gazette",
+        "clockwork_quay",
+        1,
+        "d18b56 493245 fff3ce",
+        "The Editor|Reading Lens|Tweed Skirt Suit|Pillbox Hat|Press Camera|Checked Wrap",
+        "سردبیر|ذره‌بین مطالعه|کت‌ودامن فاستونی|کلاه بی‌لبه|دوربین خبری|شال چهارخانه",
+    ),
+]
+
+SMART = [
+    Design(
+        "prefect",
+        "scholars_spire",
+        0,
+        "286054 e45038 ffe070",
+        "Class Captain|Big Pencil|School Blazer|School Cap|Apple Satchel|Book Pack",
+        "نمایندهٔ کلاس|مداد بزرگ|کت مدرسه|کلاه مدرسه|کیف سیبی|کولهٔ کتاب",
+    ),
+    Design(
+        "grad",
+        "crown_of_honor",
+        1,
+        "5451a6 f6b13d 64deea",
+        "Star Graduate|First Diploma|Little Graduation Gown|Tassel Cap|Owl Plush|Star Stole",
+        "ستارهٔ جشن پایان سال|اولین مدرک|ردای جشن پایان سال|کلاه منگوله‌دار|عروسک جغد|شال ستاره‌دار",
+    ),
+    Design(
+        "choir",
+        "parley_point",
+        2,
+        "be3857 264778 ffdb75",
+        "Concert Club|Choir Bell|Pleated Choir Dress|Treble Headband|Songbook|Recital Ribbons",
+        "گروه کنسرت|زنگ گروه کُر|پیراهن پلیسهٔ گروه کُر|تل کلید سُل|دفتر ترانه|روبان‌های اجرا",
+    ),
+]
+
+
+def showcase(originals, soft, smart):
+    """Keep the current first two choices, then alternate all three styles."""
+    for i, look in enumerate(originals):
+        yield look
+        if i < len(soft):
+            yield soft[i]
+        if i < len(smart):
+            yield smart[i]

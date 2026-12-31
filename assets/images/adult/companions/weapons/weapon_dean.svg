@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Scroll of Honour</title>
+<defs><linearGradient id="porcelain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset="0.5" stop-color="#f9deae"/><stop offset="1" stop-color="#ad6870"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7727e"/><stop offset="0.5" stop-color="#803249"/><stop offset="1" stop-color="#562841"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(25)">
+<path d="M-13 -99 H18 L14 58 L-16 62Z" fill="url(#porcelain)" stroke="#302039" stroke-width="3.8"/>
+<ellipse cx="2" cy="-98" rx="16" ry="6" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<ellipse cx="3" cy="-98" rx="8" ry="3" fill="#5d3850"/>
+<path d="M-8 -88 L-11 50" fill="none" stroke="#fffff3" stroke-width="3.5"/>
+<rect x="-16" y="-61" width="33" height="16" rx="3" fill="url(#velvet)" stroke="#302039" stroke-width="3"/>
+<path d="M-4 -58 L-31 -21 L-16 -26 L-9 -14 L6 -51 L25 -20 L31 -31 L39 -30 L10 -59Z" fill="url(#velvet)" stroke="#302039" stroke-width="2.5"/>
+<ellipse cx="2" cy="-53" rx="15" ry="15" fill="url(#gold)" stroke="#302039" stroke-width="2.4"/>
+<ellipse cx="2" cy="-53" rx="10.35" ry="10.35" fill="url(#velvet)" stroke="#5d3850" stroke-width="1.4"/>
+<ellipse cx="-0.7" cy="-56.75" rx="3.9" ry="2.25" fill="#fffff3"/>
+<path d="M2 -62 L4.12 -55.91 L10.56 -55.78 L5.42 -51.89 L7.29 -45.72 L2 -49.4 L-3.29 -45.72 L-1.42 -51.89 L-6.56 -55.78 L-0.12 -55.91Z" fill="url(#gold)"/>
+<path d="M-11 49 H10 M-8 -85 H14" fill="none" stroke="#c47933" stroke-width="4"/>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" stroke-linejoin="round" stroke-linecap="round">
+<title>Reading Lens</title>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0.62" y2="1"><stop offset="0" stop-color="#fff9c8"/><stop offset="0.33" stop-color="#ffdc70"/><stop offset="0.67" stop-color="#ea9a30"/><stop offset="1" stop-color="#a54728"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98656"/><stop offset="0.5" stop-color="#8e473c"/><stop offset="1" stop-color="#49263a"/></linearGradient></defs>
+<g transform="translate(264 276) rotate(28)">
+<rect x="-8" y="-54" width="16" height="101" rx="5" fill="url(#leather)" stroke="#17182d" stroke-width="4"/>
+<rect x="-11" y="-44" width="22" height="12" rx="4" fill="url(#gold)" stroke="#302039" stroke-width="3"/>
+<path d="M-4 -26 V25" fill="none" stroke="#efac7a" stroke-width="2.8"/>
+<ellipse cx="0" cy="-83" rx="37" ry="37" fill="url(#gold)" stroke="#302039" stroke-width="4"/>
+<ellipse cx="0" cy="-83" rx="29" ry="29" fill="#366f88" stroke="#302039" stroke-width="3"/>
+<path d="M-24 -80 Q-22 -111 14 -103 L-19 -68Z M-14 -65 L20 -99 L23 -94 L-9 -61Z" fill="#99e6df"/>
+<path d="M-18 -93 Q-14 -101 -6 -101" fill="none" stroke="#fffff3" stroke-width="4"/>
+</g>
+</svg>

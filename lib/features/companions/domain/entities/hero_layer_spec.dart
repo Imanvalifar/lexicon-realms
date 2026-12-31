@@ -43,9 +43,9 @@ class HeroLayerSpec {
 
   List<String> get allPaths => [
     ?backPath,
-    ?weaponPath,
     bodyPath,
     ?costumePath,
+    ?weaponPath,
     ?toyPath,
     ?offhandPath,
     headPath,

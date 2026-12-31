@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 import couture
 import curtain
 import designs
+import formal
 import glen
 import guilds
 import highlands
@@ -17,6 +18,8 @@ import honors
 import meadow
 import playdate
 import playroom
+import portraits
+import recital
 import riverside
 import storybox
 import treasures
@@ -26,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FEATURE = ROOT / "lib/features/companions"
 MODULES = [
     glen, meadow, guilds, playroom, honors, treasures, curtain, storybox,
-    homestead, highlands, riverside, couture, playdate,
+    homestead, highlands, riverside, couture, playdate, formal, recital,
 ]
 SLOTS = [
     ("tool", "weaponOrToy", "weapon", "toy"),
@@ -78,6 +81,7 @@ def render():
     motion = [HEADER, ART_HEADER]
     wings, labels, methods = [], {}, []
     steady = []
+    tailored = []
 
     def label(key, en, fa):
         resource = "look" + "".join(word.title() for word in key.split("_"))
@@ -86,8 +90,8 @@ def render():
         labels[resource] = [en, fa]
 
     collections = [
-        designs.interleave(designs.ADULT, designs.GARDEN),
-        designs.interleave(designs.KID, designs.PLAYDATE),
+        designs.showcase(designs.ADULT, designs.GARDEN, designs.FORMAL),
+        designs.showcase(designs.KID, designs.PLAYDATE, designs.SMART),
     ]
     for kid, collection in enumerate(collections):
         world = "children" if kid else "adult"
@@ -107,6 +111,8 @@ def render():
                 stem = ("kid_" if kid else "") + name + "_" + d.key
                 label(stem, en[i], fa[i])
                 catalog.append(f"CompanionItemSlot.{slot}: {literal(en[i])},")
+                if kind == "coat" and d in designs.FORMAL:
+                    tailored.append(literal(stem))
                 if d.wings and kind == "back":
                     wings.append(literal(stem))
                 if look.steady and kind == "tool":
@@ -125,6 +131,7 @@ def render():
         [
             "};",
             "const wardrobeWings = <String>{" + ",".join(wings) + ",};",
+            "const tailoredOutfits = <String>{" + ",".join(tailored) + ",};",
             "const steadyHandhelds = <String>{" + ",".join(steady) + ",};",
             "String? wardrobeName(AppLocalizations l10n, String id) => switch(id){",
             *methods,
@@ -146,6 +153,11 @@ def render():
             else:
                 text = text.rstrip()[:-1].rstrip() + ",\n  " + line + "\n}\n"
         result[path] = text
+    for draw in portraits.HEADS:
+        svg = draw()
+        ElementTree.fromstring(svg)
+        filename = f"head_formal_{draw.__name__}.svg"
+        result[ROOT / "assets/images/adult/companions/heads" / filename] = svg
     return result
 
 
@@ -163,7 +175,7 @@ def main():
             path.write_text(text)
     if args.check and changed:
         raise SystemExit("Stale wardrobe files: " + ", ".join(map(str, changed)))
-    print(f"{sum(p.suffix == '.svg' for p in files)} fitted pieces, {len(changed)} files updated")
+    print(f"{sum(p.suffix == '.svg' for p in files)} wardrobe SVGs, {len(changed)} files updated")
 
 
 if __name__ == "__main__":
