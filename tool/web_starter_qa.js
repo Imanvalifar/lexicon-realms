@@ -62,16 +62,20 @@ window.previewGuestStarterQA = async (profile, stage, deadline) => {
   if (!withSeedWriter) return refusePreview('preflight-token-missing');
   if (!qaOrigin()) return refusePreview('origin-mismatch');
   const expired = () => !Number.isFinite(deadline) || Date.now() >= deadline;
-  if (expired()) return refusePreview('selector-deadline');
+  guestStatus('selector-entered');
+  if (expired()) return refusePreview('selector-deadline-at-entry');
   try {
     const boot = window.lexiconStartup;
     const result = await withSeedWriter(async () => {
+      guestStatus('selector-lock-entered');
       // All checks describe the same origin under the same writer lock.
       // Start the independent storage queries together on the consent path.
       const [databases, root, cacheKeys] = await Promise.all([
         indexedDB.databases(), navigator.storage.getDirectory(), caches.keys()
       ]);
+      guestStatus('selector-storage-queries-ready');
       const emptyRoot = (await root.keys().next()).done === true;
+      guestStatus('selector-storage-ready');
       if (expired()) return refusePreview('selector-deadline');
       if (sessionStorage.length || databases.length || !emptyRoot) {
         return refusePreview('database-storage-present');

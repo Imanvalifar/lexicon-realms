@@ -130,6 +130,9 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
       },
     );
     if (guest != null) {
+      // This reads only the bundled campaign. Opening the database and
+      // checking the persisted profile still wait for the onboarding choice.
+      final campaign = _prefetchFirstStage();
       final handle = PlatformDatabaseHandle.deferredGuest(
         guest: guest,
         connectFull: () async {
@@ -140,12 +143,19 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
               final deadline = DateTime.now().add(budget);
               final selected = await _previewFirstStage(
                 guest,
+                campaign,
                 deadline,
               ).timeout(budget);
-              if (selected && guest.guestChoiceSaved) {
+              if (selected &&
+                  guest.guestChoiceSaved &&
+                  DateTime.now().isBefore(deadline)) {
                 _mark('lexicon-guest-starter-candidate'.toJS);
               } else if (selected) {
-                _guestStatus('guest-cancelled-after-preview');
+                _guestStatus(
+                  guest.guestChoiceSaved
+                      ? 'preview-deadline-at-result'
+                      : 'guest-cancelled-after-preview',
+                );
               }
             } on TimeoutException {
               _guestStatus('preview-timeout');
@@ -168,16 +178,35 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
   return PlatformDatabaseHandle(database: db);
 }
 
+Future<SessionConfig?> _prefetchFirstStage() async {
+  _guestStatus('campaign-start');
+  try {
+    final stages = await CurriculumLocalDataSourceImpl().loadStages();
+    final config = SessionConfig.fromStage(stages.first);
+    _guestStatus('campaign-ready');
+    return config;
+  } catch (_) {
+    _guestStatus('campaign-unavailable');
+    return null;
+  }
+}
+
 // The actual launch and priority IDs depend on curriculum queries. Preview
 // only the campaign candidate, never consume consent or initialize a starter.
-Future<bool> _previewFirstStage(GuestFirstPlay guest, DateTime deadline) async {
-  final stages = await CurriculumLocalDataSourceImpl().loadStages();
-  final config = SessionConfig.fromStage(stages.first);
+Future<bool> _previewFirstStage(
+  GuestFirstPlay guest,
+  Future<SessionConfig?> campaign,
+  DateTime deadline,
+) async {
+  final config = await campaign;
+  if (config == null) return false;
+  _guestStatus('campaign-available-at-preview');
   if (!GuestFirstPlay.matchesStarterStage(config)) {
     _guestStatus('stage-mismatch');
     return false;
   }
   final prefs = await SharedPreferences.getInstance();
+  _guestStatus('preferences-ready');
   final profile = prefs.getString(AppConstants.kPlayerProfileKey);
   if (!guest.guestChoiceSaved) {
     _guestStatus('guest-cancelled-before-preview');

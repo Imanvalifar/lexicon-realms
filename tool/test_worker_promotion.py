@@ -141,8 +141,8 @@ def test_guest(browser, port, action):
         marks = page.evaluate("performance.getEntriesByName('lexicon-guest-starter-candidate').length")
         if marks != int(candidate):
             statuses = page.evaluate("""() => performance.getEntriesByType('mark')
-                .map(entry => entry.name)
-                .filter(name => name.startsWith('lexicon-guest-status-'))""")
+                .filter(entry => entry.name.startsWith('lexicon-guest-status-'))
+                .map(entry => [entry.name, Math.round(entry.startTime)])""")
             raise AssertionError(('unexpected starter candidate count', marks, candidate, statuses))
         if opening_count() != 1 or len(seeds) != 1 or unexpected:
             raise AssertionError((opening_count(), seeds, unexpected))
@@ -178,6 +178,8 @@ def test_guest(browser, port, action):
         button('onboardingAccountSkip').wait_for()
         if opening_count() or seeds:
             raise AssertionError('placement skip alone opened the database')
+        if not page.evaluate("performance.getEntriesByName('lexicon-guest-status-campaign-start').length === 1"):
+            raise AssertionError('QA campaign prefetch did not start before guest consent')
         button('onboardingAccountSkip').click()
         ready_once(candidate=True)
         profile = "localStorage.getItem('flutter.player_profile_v1')"
