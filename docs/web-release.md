@@ -42,10 +42,25 @@ Flutter bundles Roboto locally. Additional on-demand web fallbacks under `web/fo
 
 ## Protected Dev guest starter
 
-New installations are off by default. The ordinary release command and workflow omit the installer. For an isolated Dev candidate only, run `python3 tool/build_web_release.py --startup-recovery --dev-guest-starter`. This compiles `LEXICON_DEV_GUEST_STARTER=true` and includes the installer in the versioned Flutter bootstrap. Neither the Dart flag alone nor a page setting enables it. Only a top-level visit to exactly `https://dev.lexiconrealms.ir/` qualifies. Production, other hosts, frames, query strings and fragments are excluded. Keep this candidate out of the normal promotion flow.
+The ordinary release command omits the installer. The builder writes `release.json` with the source run, commit, compiled mode, dictionary identity and site digest. Sealing and both downstream checks require the standard Dart entry and an empty installer section. The staging smoke and production jobs verify the archive against the digest from the original verification job before extracting it. Existing owner approval and live byte comparisons still apply.
+
+Only a same-repository pull request from `qa/p0-starter-capability-guard` runs the separate `dev-guest-artifacts` job after verification. Its runner has read-only repository access, no deployment environment and no production credentials. It uploads `dev-guest-pair-<run>-<attempt>` for review. The pair contains `dev-guest-trial.tar.gz`, `dev-guest-rollback.tar.gz` and `dev-guest-pair.json`. Each archive contains its own named site directory and mode-specific JSON manifest. Both target `https://dev.lexiconrealms.ir/` only. The trial requires `LEXICON_DEV_GUEST_STARTER=true` and a top-level visit to the exact root URL. Other hosts, frames, query strings and fragments are excluded.
 
 A clean browser must still complete guest onboarding, skip placement, receive the supported A1 campaign recommendation and explicitly choose Continue Adventure. A saved profile, review state, cloud session or uncertain eligibility takes the full path. Only Drift's new-file callback can reserve the starter. The local recovery key contains the release integrity value only. The database metadata controls promotion. Home, review and cloud access wait for the full dictionary.
 
-Before a Dev trial, retain an installer-off build from this recovery-capable revision with the **same** `vocab_seed.js` SHA-256, SQLite schema, verified seed manifest and all referenced parts. Confirm no older Dev tabs or cached builds without the recovery check are in use. Run `python3 -B tool/test_worker_promotion.py --bridge` and `python3 -B tool/test_worker_promotion.py --guest` on disposable loopback origins. The harness binds the staged capability to the server's actual port. Only isolated fixtures include the synthetic opener. The guest rollback case removes the installer after a saved answer and checks one recovery, no new seed and unchanged progress.
+### Verify the pair before requesting a trial
 
-For rollback, disable new installs with `python3 tool/build_web_release.py --startup-recovery`. Verify the retained matching assets before switching builds. Reload a pending guest on the same origin and check the saved profile, answer and full curriculum before changing dictionary versions. If access is denied, the writer is busy or the release digest differs, restore access and the matching assets and retry. Never clear site data or roll back to a build that treats a partial dictionary as complete. A different full seed requires a separate migration or completion of all pending installs first.
+With the pinned Flutter dependencies restored, run the following from a clean checkout. Both builds include startup recovery and use separate directories under `build/dev-guest/`.
+
+```sh
+python3 -B tool/build_web_release.py --dev-guest-rollback
+python3 -B tool/build_web_release.py --dev-guest-starter
+python3 -B tool/web_artifact.py package-dev build/dev-guest
+python3 -Bu tool/test_worker_promotion.py --artifact-pair
+```
+
+Packaging verifies both archives after extraction, including the exact full-seed SHA-256, SQLite schema and complete set of verified recovery parts. Chromium checks that the archived trial refuses installation on loopback. The normal QA entry saves a first answer during an interrupted download. The archived installer-off build must complete recovery on the same origin before QA reopens and checks the saved profile, answer, session and mastery. The existing `--guest` and `--bridge` checks run separately.
+
+A Dev trial requires later explicit owner authorization. Before any switch, compare all three files against the SHA-256 values in the successful job summary, confirm the head and tested commit, and retain the matched rollback archive beyond the 30-day artifact retention period if needed. Confirm that older Dev tabs or cached builds without recovery checks are out of use. Keep ordinary releases off Dev during an active trial.
+
+For rollback, use the retained installer-off archive from that pair. Reload on the same Dev origin and verify the saved profile, answer and full curriculum. If access is denied, the writer is busy or a digest differs, restore access and the matching assets and retry. Preserve site data. Complete pending installations before changing dictionaries or provide a separate migration.

@@ -24,6 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/wasm.dart' as sqlite;
 
 const _devBuild = bool.fromEnvironment('LEXICON_DEV_GUEST_STARTER');
+const _rollbackBuild = bool.fromEnvironment('LEXICON_DEV_GUEST_ROLLBACK');
 const _qaBuild = bool.fromEnvironment('LEXICON_DEFER_GUEST_QA');
 
 bool get _devOrigin =>
@@ -144,6 +145,21 @@ Future<bool> _promote(AppDatabase db, Uint8List bytes, String hash) async {
 /// storage. Queries still wait for the same connection, including its stream
 /// store, and Drift still selects the existing OPFS or IndexedDB database.
 Future<PlatformDatabaseHandle> openPlatformDatabase() async {
+  // The release verifier checks the compiled entry independently of the
+  // bootstrap and its manifest. QA entry points cannot qualify for release.
+  const build = _qaBuild
+      ? 'lexicon-build-qa'
+      : _devBuild
+      ? 'lexicon-build-dev-guest-trial'
+      : _rollbackBuild
+      ? 'lexicon-build-dev-guest-rollback'
+      : 'lexicon-build-release';
+  try {
+    _mark(build.toJS);
+  } catch (_) {
+    // Performance marks are optional on older browsers.
+  }
+
   // New installations need BOTH the compile-time flag and the staged
   // bootstrap policy. Recovery is mandatory on Dev even with both off.
   if ((_devBuild && _devOrigin) || _qa) {

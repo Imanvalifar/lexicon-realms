@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
+    outputs:
+      archive_sha256: ${{ steps.seal.outputs.archive_sha256 }}
+      build_attempt: ${{ steps.seal.outputs.build_attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -61,6 +64,7 @@ jobs:
       - name: Verify startup packaging and database transactions
         run: |
           python3 -B tool/test_web_starter.py -v
+          python3 -B tool/test_web_artifact.py -v
           python3 -B tool/test_web_seed_parts.py -v
           python3 -B tool/test_seed_writer.py
           python3 -B tool/test_worker_promotion.py
@@ -70,7 +74,9 @@ jobs:
         if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
         run: python3 -B tool/test_worker_promotion.py --entry
       - name: Compile release web client
-        run: python3 tool/build_web_release.py --startup-recovery
+        run: |
+          python3 tool/build_web_release.py --startup-recovery
+          python3 -B tool/web_artifact.py check-release web_release
       - name: Verify actual compiled web startup recovery
         run: |
           python3 -Bu tool/test_startup_recovery.py --stalls --site web_release
@@ -82,19 +88,21 @@ jobs:
 
       # All deployment inputs come from this same verified release directory.
       - name: Seal release candidate
+        id: seal
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
-          rm -f web_release/.last_build_id
           test -f web_release/index.html
           test -f web_release/main.dart.js
           test -f web_release/sqlite3.wasm
-          python3 -c 'import json,os; print(json.dumps({"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"]},sort_keys=True))' > web_release/release.json
+          python3 -B tool/web_artifact.py promote web_release
           (cd web_release && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/sha256sums.txt"
           cp "$RUNNER_TEMP/sha256sums.txt" web_release/sha256sums.txt
           tar -czf "$RUNNER_TEMP/web-release.tar.gz" -C web_release .
           (cd "$RUNNER_TEMP" && sha256sum web-release.tar.gz > web-release.tar.gz.sha256)
+          echo "archive_sha256=$(cut -d' ' -f1 "$RUNNER_TEMP/web-release.tar.gz.sha256")" >> "$GITHUB_OUTPUT"
+          echo "build_attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           printf '### Web release candidate\nCommit: `%s`\n\nArchive checksum: `%s`\n' "$GITHUB_SHA" "$(cut -d' ' -f1 "$RUNNER_TEMP/web-release.tar.gz.sha256")" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload immutable promotion artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -112,6 +120,54 @@ jobs:
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: web_release
+
+  dev-guest-artifacts:
+    name: Verify isolated Dev guest trial and rollback
+    needs: verify
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.head_ref == 'qa/p0-starter-capability-guard' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      DEV_TRIAL_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned build and browser tools
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --disable-pip-version-check playwright==1.62.0
+          CHROME=$(command -v chromium || command -v google-chrome)
+          test -x "$CHROME"
+          mkdir -p "$RUNNER_TEMP/qa-bin"
+          ln -s "$CHROME" "$RUNNER_TEMP/qa-bin/chromium"
+          echo "$RUNNER_TEMP/qa-bin" >> "$GITHUB_PATH"
+      - name: Build both Dev modes in isolation and check the recovered archives
+        run: |
+          set -euo pipefail
+          flutter config --no-analytics
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          python3 -B tool/build_web_release.py --dev-guest-rollback
+          python3 -B tool/build_web_release.py --dev-guest-starter
+          python3 -B tool/web_artifact.py package-dev build/dev-guest
+          python3 -Bu tool/test_worker_promotion.py --artifact-pair
+          sha256sum build/dev-guest/package/* >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the paired Dev artifacts for owner review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dev-guest-pair-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/dev-guest/package/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
 
   deploy-dev:
     name: Deploy development
@@ -133,7 +189,7 @@ jobs:
 
   smoke-dev:
     name: Verify the deployed development candidate
-    needs: deploy-dev
+    needs: [verify, deploy-dev]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -142,20 +198,28 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: tool/verify_web_release.sh
+          sparse-checkout: |
+            tool/verify_web_release.sh
+            tool/web_artifact.py
+            tool/web_starter.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: verified-web-release
           path: candidate
       - name: Verify artifact and live asset bytes
+        env:
+          VERIFIED_ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
+          VERIFIED_BUILD_ATTEMPT: ${{ needs.verify.outputs.build_attempt }}
         shell: bash
         run: |
           set -euo pipefail
+          test "$(sha256sum candidate/web-release.tar.gz | cut -d' ' -f1)" = "$VERIFIED_ARCHIVE_SHA256"
           (cd candidate && sha256sum -c web-release.tar.gz.sha256)
           mkdir release
           tar -xzf candidate/web-release.tar.gz -C release
           (cd release && sha256sum -c sha256sums.txt --quiet)
+          python3 -B tool/web_artifact.py promote release
           bash tool/verify_web_release.sh dev
           python3 -c 'import json,os; assert json.load(open("release/release.json"))["commit"] == os.environ["GITHUB_SHA"]'
       - name: Install browser smoke-test driver
@@ -219,7 +283,7 @@ jobs:
     # The repository variable is enabled only after the owner-only environment
     # protection and the production-only Cloudflare secret are configured.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WEB_PRODUCTION_ENABLED == 'true'
-    needs: smoke-dev
+    needs: [verify, smoke-dev]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -231,21 +295,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: tool/verify_web_release.sh
+          sparse-checkout: |
+            tool/verify_web_release.sh
+            tool/web_artifact.py
+            tool/web_starter.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: verified-web-release
           path: candidate
       - name: Recheck the approved exact candidate
+        env:
+          VERIFIED_ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
+          VERIFIED_BUILD_ATTEMPT: ${{ needs.verify.outputs.build_attempt }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git ls-remote https://github.com/Imanvalifar/lexicon-realms.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(sha256sum candidate/web-release.tar.gz | cut -d' ' -f1)" = "$VERIFIED_ARCHIVE_SHA256"
           (cd candidate && sha256sum -c web-release.tar.gz.sha256)
           mkdir release
           tar -xzf candidate/web-release.tar.gz -C release
           (cd release && sha256sum -c sha256sums.txt --quiet)
+          python3 -B tool/web_artifact.py promote release
           curl --fail --silent --show-error --compressed --retry 3 --connect-timeout 10 --max-time 30 --retry-max-time 75 -H 'Cache-Control: no-cache' \
             "https://dev.lexiconrealms.ir/release.json?run=$GITHUB_RUN_ID&preflight=$GITHUB_RUN_ATTEMPT" -o staged-release.json
           cmp release/release.json staged-release.json

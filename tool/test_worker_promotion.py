@@ -3,6 +3,7 @@
 Use --bridge for staged bootstrap callbacks or --tabs for lock handoff.
 Use --entry for the isolated starter or --guest for the normal lib/main.dart entry
 with loopback-only database deferral and opt-in first play. Both require restored pinned dependencies.
+Use --artifact-pair after package-dev to exercise both recovered sites.
 Only disposable loopback origins. No application profile or deployment required.
 """
 import base64
@@ -23,6 +24,7 @@ from playwright.sync_api import sync_playwright
 
 from build_web_release import guest_bootstrap, version_startup_files
 from test_web_starter import copy_release_inputs
+from web_artifact import DEV_ROOT, ROLLBACK, TRIAL, sha
 from web_starter import digest, starter, verified_seed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,10 +70,10 @@ def run(site):
 
 
 def run_site(site, server):
-    if '--entry' in sys.argv or '--guest' in sys.argv:
+    if any(flag in sys.argv for flag in ('--entry', '--guest', '--artifact-pair')):
         if len(sys.argv) != 2:
             raise SystemExit('Run each compiled entry separately')
-        run_entry(site, server, guest='--guest' in sys.argv)
+        run_entry(site, server, guest='--entry' not in sys.argv)
         return
     shutil.copyfile(ROOT / 'tool/worker_promotion.mjs', site / 'worker_promotion.mjs')
     script = (ROOT / 'web/vocab_seed.js').read_bytes()
@@ -137,7 +139,22 @@ def run_entry(site, server, *, guest):
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=shutil.which('chromium'))
-            if guest:
+            if '--artifact-pair' in sys.argv:
+                # Keep the real browser origin and storage across switches.
+                # Serve the unmodified, extracted packages, never fake Dev DNS.
+                checked = DEV_ROOT / 'checked'
+                sites = {'qa': site, TRIAL: checked / TRIAL, ROLLBACK: checked / ROLLBACK}
+
+                def serve(mode):
+                    server.RequestHandlerClass = partial(Local, directory=sites[mode])
+
+                if sha(site / 'vocab_seed.js') != sha(sites[ROLLBACK] / 'vocab_seed.js'):
+                    raise AssertionError('QA and rollback dictionaries differ')
+                serve(TRIAL)
+                test_guest(browser, server.server_port, 'wrong-origin', serve)
+                serve('qa')
+                test_guest(browser, server.server_port, 'artifact-rollback', serve)
+            elif guest:
                 for action in ('guest', 'exam', 'missing-probe', 'decline', 'play', 'restart', 'rollback'):
                     select({'guest': 'preview', 'missing-probe': 'off'}.get(action, 'active'))
                     test_guest(browser, server.server_port, action, select)
@@ -154,7 +171,7 @@ def test_guest(browser, port, action, select):
     page = browser.new_page(service_workers='block', viewport={'width': 1440, 'height': 1080})
     labels = json.loads((ROOT / 'lib/l10n/app_fa.arb').read_text(encoding='utf8'))
     seeds, unexpected = [], []
-    activate = action in ('play', 'restart', 'rollback')
+    activate = action in ('play', 'restart', 'rollback', 'artifact-rollback')
     starts, parts, paused = [], [], []
 
     def intercept(route):
@@ -228,16 +245,32 @@ def test_guest(browser, port, action, select):
             status('waiting-for-retry')
             if page.evaluate('lexiconStartup.maySeed()'):
                 raise AssertionError('missing pending recovery fence')
-            if action in ('restart', 'rollback'):
-                if action == 'rollback':
+            if action in ('restart', 'rollback', 'artifact-rollback'):
+                if action == 'artifact-rollback':
+                    select(ROLLBACK)
+                elif action == 'rollback':
                     select('off')
                 page.reload()
-                if action == 'rollback' and page.evaluate("'guest' in lexiconStartup"):
+                if action != 'restart' and page.evaluate("'guest' in lexiconStartup"):
                     raise AssertionError('rollback still exposes the installer')
             else:
                 page.locator('#boot-recovery button').click()
             ready()
-            status('promoted')
+            if action == 'artifact-rollback':
+                # Only the QA observer can read the reopened answer. First
+                # require the actual installer-off build to finish recovery.
+                if not page.evaluate('''!lexiconStartup.guest && lexiconStartup.maySeed() &&
+                    performance.getEntriesByName('lexicon-build-dev-guest-rollback').length === 1'''):
+                    raise AssertionError('packaged rollback did not finish on its own')
+                if len(parts) != 23 or page.evaluate(profile) != saved:
+                    raise AssertionError('packaged rollback changed profile or failed to finish')
+                select('qa')
+                page.reload()
+                ready()
+                if page.evaluate("performance.getEntriesByName('lexicon-guest-status-resuming').length"):
+                    raise AssertionError('QA had to resume after the packaged rollback')
+            else:
+                status('promoted')
             if action == 'play':
                 status('game-preserved')
                 status('full-curriculum')
@@ -262,6 +295,14 @@ def test_guest(browser, port, action, select):
     page.goto(origin)
     if page.evaluate("'openStarterQA' in window || 'probeStarterQA' in window"):
         raise AssertionError('normal application contains isolated test controls')
+    if action == 'wrong-origin':
+        ready_once()
+        if not page.evaluate('''!('guest' in lexiconStartup) &&
+                performance.getEntriesByName('lexicon-build-dev-guest-trial').length === 1'''):
+            raise AssertionError('wrong trial build or installer exposed on loopback')
+        print('PASS archived Dev trial on loopback refused installation and initialized full data once')
+        page.close()
+        return
     if action == 'missing-probe':
         ready_once()
         print('PASS missing QA probe fell back to one full open without waiting for input')
