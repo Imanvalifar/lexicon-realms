@@ -44,8 +44,6 @@ jobs:
         if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
         timeout-minutes: 4
         run: flutter test --no-pub --reporter expanded test/widget/map_overlap_test.dart --plain-name 'the canopy fringe never paints through the brook hedgehog'
-      - name: Test
-        run: flutter test --no-pub --reporter expanded
       - name: Install local Chromium startup test driver
         run: |
           set -euo pipefail
@@ -55,6 +53,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/qa-bin"
           ln -s "$CHROME" "$RUNNER_TEMP/qa-bin/chromium"
           echo "$RUNNER_TEMP/qa-bin" >> "$GITHUB_PATH"
+      - name: Verify deferred real Flutter guest onboarding (QA only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
+        run: python3 -B tool/test_worker_promotion.py --guest
+      - name: Test
+        run: flutter test --no-pub --reporter expanded
       - name: Verify startup packaging and database transactions
         run: |
           python3 -B tool/test_web_starter.py -v
@@ -66,9 +69,6 @@ jobs:
       - name: Verify opt-in Flutter starter first-play (QA only)
         if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
         run: python3 -B tool/test_worker_promotion.py --entry
-      - name: Verify deferred real Flutter guest onboarding (QA only)
-        if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
-        run: python3 -B tool/test_worker_promotion.py --guest
       - name: Compile release web client
         run: python3 tool/build_web_release.py --startup-recovery
       - name: Verify actual compiled web startup recovery
