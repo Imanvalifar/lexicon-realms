@@ -55,6 +55,9 @@ jobs:
           python3 -B tool/test_worker_promotion.py
           python3 -B tool/test_worker_promotion.py --bridge
           python3 -B tool/test_worker_promotion.py --tabs
+      - name: Verify opt-in Flutter starter first-play (QA only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
+        run: python3 -B tool/test_worker_promotion.py --entry
       - name: Compile release web client
         run: python3 tool/build_web_release.py --startup-recovery
       - name: Verify actual compiled web startup recovery
