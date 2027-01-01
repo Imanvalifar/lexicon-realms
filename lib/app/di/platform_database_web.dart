@@ -617,7 +617,7 @@ Future<Uint8List> _loadSeedDatabaseBytes() async {
         _databaseState('failed'.toJS);
         // The recovery button reloads and probes storage again. Do not
         // throw or resolve to null, which could persist an empty file.
-        return Completer<Uint8List>().future;
+        return await Completer<Uint8List>().future;
       }
       final bytes = (await _seed().toDart).toDart;
       // Older browsers without DecompressionStream return the gzip bytes.
