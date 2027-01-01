@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -11,6 +13,15 @@ import 'package:lexicon_realms/core/images/avif_asset.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_scenery.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/map_theme.dart';
 import 'package:material_ui/material_ui.dart';
+
+// The engine and AVIF isolate execute on real time. Use this only in runAsync.
+Future<T> _waitForMapImage<T>(Future<T> future, String operation) {
+  const deadline = Duration(seconds: 30);
+  return future.timeout(
+    deadline,
+    onTimeout: () => throw TimeoutException(operation, deadline),
+  );
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -231,14 +242,21 @@ void main() {
     addTearDown(tester.view.reset);
     const art = GameArt.kid;
     final brook = MapAssets.panel('brook', art);
-    final source = await tester.runAsync(() async {
+    Future<ByteData?> readBrookPixels() async {
       final image = await AvifAsset(brook.source).decodeImage();
       try {
         return await image.toByteData();
       } finally {
         image.dispose();
       }
-    });
+    }
+    final source = await tester.runAsync(
+      () => _waitForMapImage(
+        readBrookPixels(),
+        'Decode and read source pixels: ${brook.source}',
+      ),
+    );
+    expect(source, isNotNull);
     final key = GlobalKey();
     // Preserve 1:1 source pixels while cropping and separating the banks.
     for (final (name, width) in [
@@ -253,15 +271,42 @@ void main() {
       tester.view.physicalSize = size;
       await tester.pumpWidget(const SizedBox.shrink());
       final context = tester.element(find.byType(SizedBox));
-      await tester.runAsync(() async {
-        for (final id in panels) {
-          final panel = MapAssets.panel(id, art);
-          await precacheImage(AvifAsset(panel.source), context);
-          if (width > PanelSpace.width) {
-            await precacheImage(AvifAsset(panel.clearing), context);
-          }
+      // Keep these streams live through paint. The shared cache can evict
+      // earlier panels when precaching more than its budget for a wide map.
+      final releaseImages = <void Function()>[];
+      addTearDown(() {
+        for (final release in releaseImages) {
+          release();
         }
       });
+      final ready = await tester.runAsync(() async {
+        Future<void> pin(String path) async {
+          final stream = AvifAsset(path).resolve(
+            createLocalImageConfiguration(context),
+          );
+          final decoded = Completer<void>();
+          final listener = ImageStreamListener(
+            (info, _) {
+              info.dispose();
+              if (!decoded.isCompleted) decoded.complete();
+            },
+            onError: (error, stack) {
+              if (!decoded.isCompleted) decoded.completeError(error, stack);
+            },
+          );
+          stream.addListener(listener);
+          releaseImages.add(() => stream.removeListener(listener));
+          await _waitForMapImage(decoded.future, 'Load $path at width $width');
+        }
+
+        for (final id in panels) {
+          final panel = MapAssets.panel(id, art);
+          await pin(panel.source);
+          if (width > PanelSpace.width) await pin(panel.clearing);
+        }
+        return true;
+      });
+      expect(ready, isTrue, reason: 'AVIF panels at width $width');
       await tester.pumpWidget(
         Directionality(
           textDirection: TextDirection.rtl,
@@ -280,14 +325,27 @@ void main() {
       await tester.pump();
       final boundary =
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final pixels = await tester.runAsync(() async {
+      Future<ByteData?> readMapPixels() async {
         final image = await boundary.toImage();
         try {
           return await image.toByteData(format: ui.ImageByteFormat.rawRgba);
         } finally {
           image.dispose();
         }
-      });
+      }
+
+      final pixels = await tester.runAsync(
+        () => _waitForMapImage(
+          readMapPixels(),
+          'Rasterize and read map pixels at width $width',
+        ),
+      );
+      expect(pixels, isNotNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      for (final release in releaseImages) {
+        release();
+      }
+      releaseImages.clear();
       final dy = panels.indexOf('brook') * PanelSpace.step.toInt();
       final dx = width < brook.width
           ? (width - brook.width) ~/ 2
