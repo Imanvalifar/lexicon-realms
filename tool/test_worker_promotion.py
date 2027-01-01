@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -124,12 +125,18 @@ def test_tabs(browser, port, expected):
         raise AssertionError('contender entered while transaction was open')
     print('PASS owner transaction holds 4602 uncommitted words, contender busy, zero rival workers')
     owner.close()
-    rival.wait_for_function("""async () => {
-        const r = await tryImport(false);
-        if (r.status === 'busy') return false;
-        if (r.result !== 'promoted') throw Error(JSON.stringify(r));
-        return true;
-    }""", timeout=45000, polling=100)
+    # Playwright's wait_for_function tests predicate truthiness before awaiting
+    # a Promise. Await each import outcome directly; only poll when lock is busy.
+    deadline = time.monotonic() + 45
+    while True:
+        result = rival.evaluate('tryImport(false)')
+        if result == {'status': 'finished', 'result': 'promoted'}:
+            break
+        if result != {'status': 'busy'}:
+            raise AssertionError(f'Unexpected successor result: {result}')
+        if time.monotonic() >= deadline:
+            raise AssertionError('Successor did not acquire the writer lock within 45 seconds')
+        time.sleep(0.1)
     print('PASS owner tab closed, successor reopened original starter and user snapshot, committed once')
     rival.reload()
     result = rival.evaluate("""async hashes => {
