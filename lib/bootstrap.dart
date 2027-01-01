@@ -17,13 +17,17 @@ Future<void> bootstrap({SpeechInstaller? installSpeech}) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   Bloc.observer = const AppBlocObserver();
-  await initServiceLocator(installSpeech: installSpeech);
+  final guest = await initServiceLocator(installSpeech: installSpeech);
 
   // Render the first frame immediately: TTS engine binding and audio player
   // pool creation can take several seconds on MIUI/Android and must never
   // block `runApp` (the old black screen on cold start). Both warm up in the
   // background; `SpeechService.speak` also lazily awaits init on demand.
-  runApp(const LexiconRealmsApp());
+  runApp(
+    guest == null
+        ? const LexiconRealmsApp()
+        : LexiconRealmsApp(guestFirstPlay: guest),
+  );
   unawaited(sl<LibraryMediaSession>().connect(sl<PlaybackCubit>()));
 
   final audio = sl<AudioService>();

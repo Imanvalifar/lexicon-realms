@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from build_web_release import version_startup_files
+from build_web_release import guest_bootstrap, version_startup_files
 from probe_web_starter import verify_rows
 from web_starter import digest, stage_starter, validate, verified_seed
 
@@ -44,8 +44,16 @@ const ctx = vm.createContext({
 });
 vm.runInContext(source.replace('{{flutter_js}}','').replace('{{flutter_build_config}}',''), ctx);
 const boot = ctx.window.lexiconStartup;
+assert.equal('guest' in boot, false);
+assert.equal(typeof boot.openFull, 'function');
 const guest = {newGuest:true, hasProfile:false, hasDatabase:false, isReview:false,
   level:'A1', stageId:'wildpaw_isle_1'};
+assert.equal(boot.starterFor(guest), null);
+Object.assign(ctx.window, {
+  caches: {open() {}}, crypto: {subtle: {digest() {}}}, AbortSignal
+});
+assert.equal(boot.starterFor(guest), null);
+ctx.navigator.locks = {request() {}};
 assert.equal(boot.starterFor(), null);
 for (const key of Object.keys(guest)) {
   const partial = {...guest};
@@ -86,6 +94,18 @@ def copy_release_inputs(site):
 
 
 class ReleaseStarterTest(unittest.TestCase):
+    def test_dev_policy(self):
+        dev = guest_bootstrap()
+        self.assertIn('"origin": "https://dev.lexiconrealms.ir"', dev)
+        self.assertIn('"diagnostics": false', dev)
+        for control in ('127.0.0.1', 'lexiconGuestPlayQA', 'probeStarterQA', 'openStarterQA'):
+            self.assertNotIn(control, dev)
+        with self.assertRaises(ValueError):
+            guest_bootstrap(preview_only=True)
+        for port in (80, 65536, '443@example.invalid'):
+            with self.assertRaises(ValueError):
+                guest_bootstrap(loopback_port=port)
+
     def test_staging_and_selection(self):
         with tempfile.TemporaryDirectory() as folder:
             site = Path(folder)
@@ -95,6 +115,10 @@ class ReleaseStarterTest(unittest.TestCase):
                 stage_starter(site, base64.b64encode(bytes(32)).decode())
             self.assertFalse((site / 'starter').exists())
             version_startup_files(site)
+            bootstrap = (site / 'flutter_bootstrap.js').read_text(encoding='utf8')
+            for entry in ('async function install(', 'probeStarterQA', 'openStarterQA',
+                          'lexiconGuestPlayQA', 'https://dev.lexiconrealms.ir'):
+                self.assertNotIn(entry, bootstrap)
             self.assertEqual(script, (site / 'vocab_seed.js').read_bytes())
             result = subprocess.check_output(['node', '-e', CHECK_JS], cwd=site, text=True)
             manifest = json.loads(result)

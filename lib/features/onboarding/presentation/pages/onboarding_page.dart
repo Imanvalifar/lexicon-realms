@@ -7,9 +7,11 @@ import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/app/theme/world_palette.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_cubit.dart';
+import 'package:lexicon_realms/features/cloud/presentation/cubit/cloud_state.dart';
 import 'package:lexicon_realms/features/cloud/presentation/widgets/auth_page.dart';
 import 'package:lexicon_realms/features/companions/domain/services/companion_catalog.dart';
 import 'package:lexicon_realms/features/onboarding/domain/entities/onboarding_stage.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/onboarding/domain/services/onboarding_language_catalog.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/account_step.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/widgets/hero_step.dart';
@@ -36,7 +38,9 @@ import 'package:material_ui/material_ui.dart';
 /// account. Every choice is persisted so an interrupted launch resumes at the
 /// same step, and the optional steps are always skippable.
 class OnboardingPage extends StatefulWidget {
-  const OnboardingPage({super.key});
+  const OnboardingPage({super.key, this.guestFirstPlay});
+
+  final GuestFirstPlay? guestFirstPlay;
 
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
@@ -64,6 +68,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     'رضا',
   ];
 
+  late final GuestFirstPlay? _firstPlay;
   late final TextEditingController _nameController;
   late OnboardingStage _stage;
   final _choices = <WorldMode, String>{};
@@ -79,6 +84,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final profile = context.read<ProgressionBloc>().state.profile;
     final draft = settings.onboardingDraft;
     _stage = OnboardingStage.fromSavedStep(settings.state.onboardingStep);
+    _firstPlay = widget.guestFirstPlay;
+    if (_stage != OnboardingStage.language ||
+        draft != null ||
+        settings.state.hasCompletedPlacement ||
+        settings.state.hasSelectedWorld) {
+      _firstPlay?.cancel();
+    }
     if (_stage.index >= OnboardingStage.hero.index || draft != null) {
       _world = settings.state.worldMode;
     }
@@ -99,6 +111,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   void dispose() {
+    if (_firstPlay?.guestChoiceSaved != true) _firstPlay?.cancel();
     _nameController.dispose();
     super.dispose();
   }
@@ -108,6 +121,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   void _error() {
+    _firstPlay?.cancel();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -190,6 +204,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<void> _startPlacementExam() async {
+    _firstPlay?.cancel();
     final reduced = context.reduceMotion;
     final finished = await Navigator.of(context).push<bool>(
       PageRouteBuilder<bool>(
@@ -210,9 +225,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Future<void> _skipPlacement() async {
     await context.read<SettingsCubit>().completePlacement('A1');
     await _goToStage(OnboardingStage.account);
+    if (mounted) _firstPlay?.placementSkipped();
   }
 
   Future<void> _openAuth(AuthMode mode) async {
+    _firstPlay?.cancel();
     final cloud = context.read<CloudCubit>();
     final before = context.read<ProgressionBloc>().state.profile;
     await showAuthPage(context, mode: mode);
@@ -221,7 +238,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
     await _finishOnboarding(beforeAuth: before);
   }
 
-  Future<void> _finishOnboarding({PlayerProfile? beforeAuth}) async {
+  Future<void> _finishOnboarding({
+    PlayerProfile? beforeAuth,
+    bool choseGuest = false,
+  }) async {
     final settings = context.read<SettingsCubit>();
     final bloc = context.read<ProgressionBloc>();
     final cloud = context.read<CloudCubit>();
@@ -232,6 +252,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
           );
     if (!mounted || settings.state.hasCompletedOnboarding) return;
     final id = _choices[settings.state.worldMode];
+    final firstPlay = _firstPlay;
+    if (firstPlay != null &&
+        (!choseGuest ||
+            beforeAuth != null ||
+            id == null ||
+            !_nameEdited ||
+            _stage != OnboardingStage.account ||
+            !settings.state.hasCompletedPlacement ||
+            settings.state.userCefrLevel != 'A1' ||
+            state.saveFailures != 0 ||
+            state.profile != PlayerProfile.initial() ||
+            cloud.state != const CloudState())) {
+      firstPlay.cancel();
+    }
     // Legacy resumes already committed their hero before placement.
     if (id != null &&
         _nameEdited &&
@@ -246,6 +280,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
     if (!mounted) return;
     _sfx(SoundEffect.levelUp);
     await settings.completeOnboarding();
+    if (firstPlay != null &&
+        mounted &&
+        identical(firstPlay, widget.guestFirstPlay) &&
+        settings.state.hasCompletedOnboarding &&
+        settings.state.userCefrLevel == 'A1' &&
+        cloud.state == const CloudState()) {
+      firstPlay.guestSaved();
+    } else {
+      firstPlay?.cancel();
+    }
     if (cloud.state.isAuthenticated) cloud.scheduleAutoSync();
   }
 
@@ -382,7 +426,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         return AccountStep(
           onCreateAccount: () => _run(() => _openAuth(AuthMode.signUp)),
           onSignIn: () => _run(() => _openAuth(AuthMode.signIn)),
-          onSkip: () => _run(_finishOnboarding),
+          onSkip: () => _run(() => _finishOnboarding(choseGuest: true)),
         );
     }
   }

@@ -39,3 +39,28 @@ Use `python3 tool/build_web_release.py` and serve `web_release/` over HTTPS or l
 The Flutter 3.50.4 generated worker unregisters itself. The staged site registers `offline.js` after the first frame instead. It uses normal fetch and only tries the exact static URL in the browser HTTP cache on network failure. It does not precache the dictionary or intercept release manifests or API traffic. Offline reload therefore depends on previously visited assets still being cached. Clearing site data removes local progress. Test a new guest, a returning guest with only the HTTP cache cleared, an interrupted seed, and a warm offline reload before approving.
 
 Flutter bundles Roboto locally. Additional on-demand web fallbacks under `web/fonts/` use SIL OFL Noto Color Emoji v39 and Noto Sans Symbols 2 v25 (Fontsource packages 5.2.12 and 5.3.1). They are subset to symbols from the app and compact vocabulary. Keep the adjacent licenses. On Flutter or content upgrades, check the engine's `font_fallback_data.dart` paths and exercise both languages, the game board and the console for missing glyphs.
+
+## Protected Dev guest starter
+
+The ordinary release command omits the installer. The builder writes `release.json` with the source run, commit, compiled mode, dictionary identity and site digest. Sealing and both downstream checks require the standard Dart entry and an empty installer section. The staging smoke and production jobs verify the archive against the digest from the original verification job before extracting it. Existing owner approval and live byte comparisons still apply.
+
+Only a same-repository pull request from `qa/p0-starter-capability-guard` runs the separate `dev-guest-artifacts` job after verification. Its runner has read-only repository access, no deployment environment and no production credentials. It uploads `dev-guest-pair-<run>-<attempt>` for review. The pair contains `dev-guest-trial.tar.gz`, `dev-guest-rollback.tar.gz` and `dev-guest-pair.json`. Each archive contains its own named site directory and mode-specific JSON manifest. Both target `https://dev.lexiconrealms.ir/` only. The trial requires `LEXICON_DEV_GUEST_STARTER=true` and a top-level visit to the exact root URL. Other hosts, frames, query strings and fragments are excluded.
+
+A clean browser must still complete guest onboarding, skip placement, receive the supported A1 campaign recommendation and explicitly choose Continue Adventure. A saved profile, review state, cloud session or uncertain eligibility takes the full path. Only Drift's new-file callback can reserve the starter. The local recovery key contains the release integrity value only. The database metadata controls promotion. Home, review and cloud access wait for the full dictionary.
+
+### Verify the pair before requesting a trial
+
+With the pinned Flutter dependencies restored, run the following from a clean checkout. Both builds include startup recovery and use separate directories under `build/dev-guest/`.
+
+```sh
+python3 -B tool/build_web_release.py --dev-guest-rollback
+python3 -B tool/build_web_release.py --dev-guest-starter
+python3 -B tool/web_artifact.py package-dev build/dev-guest
+python3 -Bu tool/test_worker_promotion.py --artifact-pair
+```
+
+Packaging verifies both archives after extraction, including the exact full-seed SHA-256, SQLite schema and complete set of verified recovery parts. Chromium checks that the archived trial refuses installation on loopback. The normal QA entry saves a first answer during an interrupted download. The archived installer-off build must complete recovery on the same origin before QA reopens and checks the saved profile, answer, session and mastery. The existing `--guest` and `--bridge` checks run separately.
+
+A Dev trial requires later explicit owner authorization. Before any switch, compare all three files against the SHA-256 values in the successful job summary, confirm the head and tested commit, and retain the matched rollback archive beyond the 30-day artifact retention period if needed. Confirm that older Dev tabs or cached builds without recovery checks are out of use. Keep ordinary releases off Dev during an active trial.
+
+For rollback, use the retained installer-off archive from that pair. Reload on the same Dev origin and verify the saved profile, answer and full curriculum. If access is denied, the writer is busy or a digest differs, restore access and the matching assets and retry. Preserve site data. Complete pending installations before changing dictionaries or provide a separate migration.

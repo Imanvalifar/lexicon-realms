@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:get_it/get_it.dart';
+import 'package:lexicon_realms/app/di/guest_starter.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
@@ -64,6 +65,7 @@ import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit
 import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/reader_preferences_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/media_session.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/progression_repository_impl.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/wallet_storage.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
@@ -112,8 +114,9 @@ final GetIt sl = GetIt.instance;
 typedef SpeechInstaller = OfflineSpeech Function(AppDatabase db);
 
 /// [databaseOverride] lets widget/unit tests inject an in-memory database and
-/// skip the bundled-seed extraction + background sync.
-Future<void> initServiceLocator({
+/// skip the bundled-seed extraction + background sync. Only the opt-in web
+/// probe returns a pending onboarding decision to the app root.
+Future<GuestFirstPlay?> initServiceLocator({
   AppDatabase? databaseOverride,
   SpeechInstaller? installSpeech,
 }) async {
@@ -121,6 +124,8 @@ Future<void> initServiceLocator({
   final database = databaseOverride == null
       ? await openPlatformDatabase()
       : PlatformDatabaseHandle(database: databaseOverride);
+  final guest = database.guestFirstPlay;
+  if (guest != null && preferences.getKeys().isNotEmpty) guest.cancel();
   final speech = installSpeech != null
       ? installSpeech(database.database)
       : await platformSpeech(database.database);
@@ -142,13 +147,14 @@ Future<void> initServiceLocator({
   _registerSrs();
   _registerProgression();
   _registerSettings();
-  _registerGameSessions();
+  _registerGameSessions(database.starter);
 
   final loadStoryLemmaResolver = _createStoryLemmaResolverLoader();
   _registerStoryReader(loadStoryLemmaResolver);
   _registerBilling();
   _registerCloud();
   _registerBooks(loadStoryLemmaResolver);
+  return guest;
 }
 
 Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {
@@ -293,7 +299,8 @@ void _registerSettings() {
   );
 }
 
-void _registerGameSessions() {
+void _registerGameSessions(GuestStarter? starter) {
+  if (starter != null) sl.registerSingleton<GuestStarter>(starter);
   sl.registerLazySingleton<ChallengeFactory>(() => ChallengeFactory());
   sl.registerLazySingleton<DifficultyStrategy>(
     () => const FlowDifficultyStrategy(),
@@ -306,16 +313,20 @@ void _registerGameSessions() {
     ),
   );
   sl.registerFactoryParam<GameSessionBloc, SessionConfig, int?>(
-    (config, playerLevel) => GameSessionBloc(
-      playerLevel: playerLevel ?? 1,
-      config: config,
-      challengeFactory: sl(),
-      loadCurriculum: sl(),
-      difficultyStrategy: sl(),
-      questionSource: sl(),
-      progressRepository: sl(),
-      l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
-    ),
+    (config, playerLevel) {
+      final bloc = GameSessionBloc(
+        playerLevel: playerLevel ?? 1,
+        config: config,
+        challengeFactory: sl(),
+        loadCurriculum: sl(),
+        difficultyStrategy: sl(),
+        questionSource: sl(),
+        progressRepository: sl(),
+        l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
+      );
+      starter?.observe?.call(bloc);
+      return bloc;
+    },
   );
 }
 

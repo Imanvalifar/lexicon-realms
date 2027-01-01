@@ -17,7 +17,8 @@ self.addEventListener('fetch', event => {
   const path = relative.split('?')[0];
   const entry = path === '' || path === 'index.html';
   const runtime = /^(main\.dart|flutter_bootstrap|drift_worker|vocab_seed|sfx_bundle)\.js$/;
-  if (!entry && !runtime.test(path) && path !== 'sqlite3.wasm' &&
+  const recovery = path === 'seed_writer.mjs' || path === 'seed_parts.mjs';
+  if (!entry && !runtime.test(path) && !recovery && path !== 'sqlite3.wasm' &&
       !/^(assets|canvaskit|icons|fonts)\//.test(path)) return;
   event.respondWith(fetch(request).catch(() =>
     fetch(request.url, {mode: 'same-origin', cache: 'only-if-cached'})

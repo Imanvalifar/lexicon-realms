@@ -10,6 +10,19 @@
   const fullHash = hashes['vocab_seed.js'];
   const boundStarter = starter?.format === 1 && starter.state === 'incomplete' &&
     /^[A-Za-z0-9+/]{43}=$/.test(fullHash) && starter.fullIntegrity === 'sha256-' + fullHash;
+  function canPromote() {
+    try {
+      return boundStarter && typeof navigator.locks?.request === 'function' &&
+        typeof window.caches?.open === 'function' &&
+        typeof window.crypto?.subtle?.digest === 'function' &&
+        typeof window.DecompressionStream === 'function' &&
+        typeof window.AbortSignal?.timeout === 'function';
+    } catch (error) {
+      // Browser storage policy can deny access to the API itself.
+      if (error?.name === 'SecurityError') return false;
+      throw error;
+    }
+  }
   const requests = new Map();
   const failed = new Set();
 
@@ -62,14 +75,51 @@
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
 
+  // This recovery fence must outlive the optional installer. It guards a
+  // missing storage backend, never substitutes for the actual SQLite marker.
+  let cancelGuest;
+  const pendingGuest = 'lexicon.pending-guest-seed.v1';
+  const maySeed = () => localStorage.getItem(pendingGuest) === null;
+
   window.lexiconStartup = {
     url,
     database: lexiconBoot.database,
     retry: lexiconBoot.retry,
-    // Selection only. Drift still initializes exclusively from the full seed.
+    // Full opens use the installer's lock through the first SQLite read.
+    // Even a rollback build must discover and recover the same database.
+    async openFull(open) {
+      cancelGuest?.();
+      const run = async () => {
+        if (!maySeed()) {
+          if (typeof window.Worker !== 'function' ||
+              typeof window.SharedWorker !== 'function') return false;
+          const [databases, root] = await Promise.all([
+            indexedDB.databases(), navigator.storage.getDirectory()
+          ]);
+          // The page may have closed between reserving and creating a file.
+          // Only proof that BOTH stores are empty permits a new full seed.
+          if (!databases.length && (await root.keys().next()).done === true) {
+            localStorage.removeItem(pendingGuest);
+          }
+        }
+        return await open();
+      };
+      const {withSeedWriter} = await import(new URL(url('seed_writer.mjs'), location.origin + '/'));
+      const result = await withSeedWriter(run);
+      if (result.status === 'unavailable' && maySeed()) {
+        // Unsupported browsers never install a starter. Still inspect SQLite
+        // before releasing a pre-existing database to the application.
+        return await open() ? 'finished' : 'unavailable';
+      }
+      if (result.status === 'finished' && !result.result) return 'unavailable';
+      return result.status;
+    },
+    maySeed,
+    fullReady() { if (!maySeed()) localStorage.removeItem(pendingGuest); },
+    // Selection alone never supplies Drift with installation bytes.
     // Missing or ambiguous profile, placement or storage state fails closed.
     starterFor(context) {
-      if (!boundStarter ||
+      if (!canPromote() ||
           context?.newGuest !== true || context.hasProfile !== false ||
           context.hasDatabase !== false || context.isReview !== false ||
           context.level !== starter.level || context.stageId !== starter.stageId) {
@@ -80,8 +130,7 @@
     // Explicit resume only. Neither the manifest nor the source bytes come
     // from the caller. Keep the lock until Dart has committed or rolled back.
     async resumeSeed(matches, commit) {
-      if (!boundStarter || !window.crypto?.subtle || !window.DecompressionStream ||
-          !window.AbortSignal?.timeout || !('caches' in window)) return 'unavailable';
+      if (!canPromote() || new URL(document.baseURI).origin !== location.origin) return 'unavailable';
       const scriptId = Array.from(atob(fullHash),
         c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
       const {withSeedWriter} = await import(new URL(url('seed_writer.mjs'), document.baseURI));
@@ -106,6 +155,8 @@
       return window.__getLexiconSfxB64(name);
     }
   };
+
+  /* guest capability */
 
   // Let Flutter select the smaller local Chromium runtime when supported,
   // with the universal local runtime for all other browsers.

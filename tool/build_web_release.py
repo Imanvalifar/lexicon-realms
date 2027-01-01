@@ -1,4 +1,4 @@
-"""Builds the Flutter web release and stages it into `web_release/` for publishing.
+"""Stage a standard release in `web_release/` or a Dev-only site in `build/dev-guest/`.
 
 Steps:
 1. Runs `python tool/build_web_seed.py` to refresh the compact web seed.
@@ -24,9 +24,11 @@ from urllib.parse import quote
 
 if __package__:
     from .startup_recovery import stage_recovery
+    from .web_artifact import DEV_ROOT, RELEASE, ROLLBACK, TRIAL, guest_bootstrap, guest_section, record_build
     from .web_starter import stage_starter
 else:
     from startup_recovery import stage_recovery
+    from web_artifact import DEV_ROOT, RELEASE, ROLLBACK, TRIAL, guest_bootstrap, guest_section, record_build
     from web_starter import stage_starter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +36,7 @@ BUILD_WEB = os.path.join(ROOT, 'build', 'web')
 RELEASE_DIR = os.path.join(ROOT, 'web_release')
 
 
-def version_startup_files(site: Path, *, startup_recovery=False) -> None:
+def version_startup_files(site: Path, *, startup_recovery=False, guest_script='') -> None:
     if startup_recovery:
         stage_recovery(site)
 
@@ -53,6 +55,10 @@ def version_startup_files(site: Path, *, startup_recovery=False) -> None:
     starter_marker = '/* starter manifest */ null'
     if source.count(starter_marker) != 1:
         raise SystemExit('Missing starter manifest marker')
+    guest_marker = '/* guest capability */'
+    if source.count(guest_marker) != 1:
+        raise SystemExit('Missing guest capability marker')
+    source = source.replace(guest_marker, guest_section(guest_script))
     manifest = stage_starter(site, hashes['vocab_seed.js'])
     source = source.replace(marker, json.dumps(hashes))
     bootstrap.write_text(source.replace(starter_marker, json.dumps(manifest)), encoding='utf8')
@@ -73,29 +79,34 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--startup-recovery', action='store_true',
                         help='Stage the opt-in startup delivery worker for private QA')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--dev-guest-starter', dest='mode', action='store_const', const=TRIAL,
+                       help='Build the isolated installer for the exact HTTPS Dev origin')
+    modes.add_argument('--dev-guest-rollback', dest='mode', action='store_const', const=ROLLBACK,
+                       help='Build the matching installer-off Dev recovery site')
+    parser.set_defaults(mode=RELEASE)
     args = parser.parse_args()
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_seed.py')], cwd=ROOT, check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_audio.py')], cwd=ROOT, check=True)
     flutter = 'flutter.bat' if os.name == 'nt' else 'flutter'
-    subprocess.run(
-        [flutter, 'build', 'web', '--release', '--no-web-resources-cdn'],
-        cwd=ROOT,
-        check=True,
-    )
+    build = [flutter, 'build', 'web', '--release', '--no-web-resources-cdn']
+    site = Path(RELEASE_DIR)
+    compiled = Path(BUILD_WEB)
+    if args.mode != RELEASE:
+        site = DEV_ROOT / args.mode
+        compiled = DEV_ROOT / ('compiled-' + args.mode)
+        define = 'LEXICON_DEV_GUEST_STARTER' if args.mode == TRIAL else 'LEXICON_DEV_GUEST_ROLLBACK'
+        build.extend([f'--output={compiled}', f'--dart-define={define}=true'])
+    subprocess.run(build, cwd=ROOT, check=True)
 
-    if os.path.isdir(RELEASE_DIR):
-        shutil.rmtree(RELEASE_DIR)
-    shutil.copytree(BUILD_WEB, RELEASE_DIR)
-
-    full_seed_copy = os.path.join(
-        RELEASE_DIR, 'assets', 'assets', 'database', 'vocabulary_seed.sqlite.gz'
-    )
-    if os.path.isfile(full_seed_copy):
-        os.remove(full_seed_copy)
+    if site.is_dir():
+        shutil.rmtree(site)
+    shutil.copytree(compiled, site)
+    (site / '.last_build_id').unlink(missing_ok=True)
+    (site / 'assets/assets/database/vocabulary_seed.sqlite.gz').unlink(missing_ok=True)
 
     # Flutter selects Chromium only when the necessary browser APIs exist.
     # Retain both local variants and omit unrelated engines/debug symbols.
-    site = Path(RELEASE_DIR)
     runtime = site / 'canvaskit'
     for folder in (runtime, runtime / 'chromium'):
         for name in ('canvaskit.js', 'canvaskit.wasm'):
@@ -109,14 +120,16 @@ def main() -> None:
             elif entry.name not in ('canvaskit.js', 'canvaskit.wasm'):
                 entry.unlink()
 
-    version_startup_files(site, startup_recovery=args.startup_recovery)
+    version_startup_files(site, startup_recovery=args.startup_recovery or args.mode != RELEASE,
+                          guest_script=guest_bootstrap() if args.mode == TRIAL else '')
+    record_build(site, args.mode)
 
     total = sum(
         os.path.getsize(os.path.join(dp, f))
-        for dp, _, files in os.walk(RELEASE_DIR)
+        for dp, _, files in os.walk(site)
         for f in files
     )
-    print(f'Staged {RELEASE_DIR} ({total / 1e6:.1f} MB total)')
+    print(f'Staged {site} ({total / 1e6:.1f} MB total)')
 
 
 if __name__ == '__main__':
