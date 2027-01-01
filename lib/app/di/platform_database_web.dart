@@ -4,6 +4,7 @@ import 'dart:js_interop';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/wasm.dart';
 import 'package:lexicon_realms/app/di/guest_starter.dart';
@@ -22,25 +23,43 @@ import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_pro
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/wasm.dart' as sqlite;
 
-// Only the loopback Playwright runner supplies this read-only preflight.
-@JS('probeStarterQA')
+const _devBuild = bool.fromEnvironment('LEXICON_DEV_GUEST_STARTER');
+const _qaBuild = bool.fromEnvironment('LEXICON_DEFER_GUEST_QA');
+
+bool get _devOrigin =>
+    Uri.base.scheme == 'https' &&
+    Uri.base.origin == 'https://dev.lexiconrealms.ir';
+bool get _loopback => Uri.base.scheme == 'http' && Uri.base.host == '127.0.0.1';
+bool get _qa => _qaBuild && _loopback;
+
+// A loopback test may replace both its bootstrap and compiled entry while
+// progress is pending. Ordinary loopback builds retain non-blocking startup.
+bool get _guarded => _devOrigin || _qa || (_loopback && !_maySeed().toDart);
+
+@JS('lexiconStartup.guest.probe')
 external JSPromise<JSBoolean> _probeFreshOrigin();
 
-@JS('previewGuestStarterQA')
+@JS('lexiconStartup.guest.preview')
 external JSPromise<JSBoolean> _previewGuest(
-  JSString profile,
+  JSString profileHash,
   JSAny? stage,
   JSNumber deadline,
 );
 
-@JS('window.lexiconGuestPlayQA')
+@JS('lexiconStartup.guest.play')
 external JSBoolean? get _playRequested;
 
-@JS('installGuestStarterQA')
+@JS('lexiconStartup.guest.install')
 external JSPromise<JSBoolean> _installGuest(JSFunction initialize);
 
-@JS('openFullGuestQA')
+@JS('lexiconStartup.openFull')
 external JSPromise<JSString> _openFullGuest(JSFunction open);
+
+@JS('lexiconStartup.maySeed')
+external JSBoolean _maySeed();
+
+@JS('lexiconStartup.fullReady')
+external void _fullReady();
 
 @JS('performance.mark')
 external void _mark(JSString name);
@@ -62,6 +81,7 @@ external JSString _assetUrl(JSString name);
 
 // Only called from the loopback QA flow. Keep codes independent of user data.
 void _guestStatus(String code) {
+  if (!_qa) return;
   try {
     _mark('lexicon-guest-status-$code'.toJS);
   } catch (_) {
@@ -124,8 +144,9 @@ Future<bool> _promote(AppDatabase db, Uint8List bytes, String hash) async {
 /// storage. Queries still wait for the same connection, including its stream
 /// store, and Drift still selects the existing OPFS or IndexedDB database.
 Future<PlatformDatabaseHandle> openPlatformDatabase() async {
-  if (const bool.fromEnvironment('LEXICON_DEFER_GUEST_QA') &&
-      Uri.base.host == '127.0.0.1') {
+  // New installations need BOTH the compile-time flag and the staged
+  // bootstrap policy. Recovery is mandatory on Dev even with both off.
+  if ((_devBuild && _devOrigin) || _qa) {
     final guest = await GuestFirstPlay.begin(
       devOptIn: true,
       probeFreshOrigin: () async {
@@ -167,7 +188,7 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
               if (selected != null &&
                   guest.guestChoiceSaved &&
                   DateTime.now().isBefore(deadline)) {
-                _mark('lexicon-guest-starter-candidate'.toJS);
+                if (_qa) _mark('lexicon-guest-starter-candidate'.toJS);
                 if (_playRequested?.toDart == true) candidate = selected;
               } else if (selected != null) {
                 _guestStatus(
@@ -193,14 +214,16 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
       );
       return handle;
     }
+  }
 
-    // A reload or a second tab has no fresh-origin proof. The persisted
-    // database, not a preference or injected test flag, determines recovery.
+  if (_guarded) {
+    // This also covers an unflagged Dev rollback, a non-root URL and a
+    // missing installer. No services see partial data during recovery.
     final connection = Completer<DatabaseConnection>();
     final existing = AppDatabase(DatabaseConnection.delayed(connection.future));
     await _openFullUnderLock(existing, connection);
     await _requireFull(existing);
-    if (_playRequested?.toDart == true) {
+    if (_qa) {
       await _observeReopenedProgress(existing);
     }
     unawaited(_checkDatabase(existing));
@@ -265,7 +288,7 @@ Future<SessionConfig?> _previewFirstStage(
     'isReview': config.isSrsReview,
   };
   final accepted = await _previewGuest(
-    profile.toJS,
+    sha256.convert(utf8.encode(profile)).toString().toJS,
     stage.jsify(),
     deadline.millisecondsSinceEpoch.toJS,
   ).toDart;
@@ -287,17 +310,13 @@ Future<void> _openFullUnderLock(
   while (!connection.isCompleted) {
     try {
       final result = (await _openFullGuest(initialize.toJS).toDart).toDart;
-      if (result == 'busy') {
-        _guestStatus('writer-busy');
-        await _retry('opening'.toJS).toDart;
-        continue;
-      }
+      if (result == 'busy') _guestStatus('writer-busy');
     } catch (_) {
-      // A missing QA hook still needs the normal full path. After handoff
-      // the original connection owns all retries, including failed probes.
       _guestStatus('full-lock-unavailable');
     }
-    if (!connection.isCompleted) connection.complete(_connect());
+    // A busy writer or an inaccessible pending store cannot authorize an
+    // unlocked second open. After handoff all retries use this connection.
+    if (!connection.isCompleted) await _retry('opening'.toJS).toDart;
   }
 }
 
@@ -332,13 +351,15 @@ Future<void> _openGuest(
 
   if (playable) {
     _guestStatus('starter-open');
-    starter.observe = (bloc) {
-      starter.observe = null;
-      unawaited(_observeFirstGame(db, starter, bloc));
-    };
-    starter.onCurriculumReady = (count) {
-      if (count > 16) _guestStatus('full-curriculum');
-    };
+    if (_qa) {
+      starter.observe = (bloc) {
+        starter.observe = null;
+        unawaited(_observeFirstGame(db, starter, bloc));
+      };
+      starter.onCurriculumReady = (count) {
+        if (count > 16) _guestStatus('full-curriculum');
+      };
+    }
     starter.allowGame();
   }
   await _requireFull(db);
@@ -357,6 +378,7 @@ Future<bool> _installFirstGame(
     JSUint8Array bytes,
     JSString id,
     JSFunction current,
+    JSFunction reserve,
   ) async {
     if (connection.isCompleted || !guest.guestChoiceSaved || !eligible()) {
       return false.toJS;
@@ -371,13 +393,14 @@ Future<bool> _installFirstGame(
           // Only Drift's new-file callback can consume the choice. Never
           // throw into the worker: its error path can persist an empty DB.
           try {
-            if (guest.takeFor(
+            final accepted = guest.takeFor(
               config,
               priorityWordIds: const [],
               guestStillVerified: eligible(),
               databaseUnopened: true,
               starterSupported: currentOffer(),
-            )) {
+            );
+            if (accepted && (reserve.callAsFunction() as JSBoolean).toDart) {
               installed = true;
               return seed;
             }
@@ -405,8 +428,12 @@ Future<bool> _installFirstGame(
     return valid.toJS;
   }
 
-  JSPromise<JSBoolean> open(JSUint8Array bytes, JSString id, JSFunction check) =>
-      initialize(bytes, id, check).toJS;
+  JSPromise<JSBoolean> open(
+    JSUint8Array bytes,
+    JSString id,
+    JSFunction check,
+    JSFunction reserve,
+  ) => initialize(bytes, id, check, reserve).toJS;
   return (await _installGuest(open.toJS).toDart).toDart;
 }
 
@@ -492,9 +519,27 @@ Future<void> _enableForeignKeys(AppDatabase db) async {
 Future<bool> _incomplete(AppDatabase db) async {
   final meta = await db.readAllDatasetMeta();
   final version = await db.readAppMeta(DatasetMetaKeys.localVersion);
-  return meta.containsKey('web_seed_state') ||
+  if (meta.containsKey('web_seed_state') ||
       (version?.startsWith('starter:') ?? false) ||
-      (meta['dataset_version']?.startsWith('starter:') ?? false);
+      (meta['dataset_version']?.startsWith('starter:') ?? false)) {
+    return true;
+  }
+  if (!_maySeed().toDart) {
+    // A crash after commit can leave the browser fence behind. Missing
+    // SQLite markers alone are insufficient evidence of a complete copy.
+    final expected = int.tryParse(meta['word_count'] ?? '') ?? 0;
+    final count = await db
+        .customSelect('SELECT COUNT(*) AS n FROM words')
+        .getSingle();
+    if (version == null ||
+        version.isEmpty ||
+        version != meta['dataset_version'] ||
+        expected <= 16 ||
+        count.read<int>('n') != expected) {
+      throw StateError('Unverified guest dictionary');
+    }
+  }
+  return false;
 }
 
 // Never return a partial database to home, review or cloud after a restart.
@@ -502,12 +547,18 @@ Future<bool> _incomplete(AppDatabase db) async {
 Future<void> _requireFull(AppDatabase db) async {
   while (true) {
     try {
-      if (!await _incomplete(db)) return;
-      await _enableForeignKeys(db);
-      _guestStatus('resuming');
-      final result = await resumeWebStarter(db);
-      if (!await _incomplete(db)) {
-        if (result == WebSeedResume.promoted) _guestStatus('promoted');
+      var pending = await _incomplete(db);
+      if (pending) {
+        await _enableForeignKeys(db);
+        _guestStatus('resuming');
+        final result = await resumeWebStarter(db);
+        pending = await _incomplete(db);
+        if (!pending && result == WebSeedResume.promoted) {
+          _guestStatus('promoted');
+        }
+      }
+      if (!pending) {
+        _fullReady();
         return;
       }
     } catch (_) {
@@ -560,6 +611,14 @@ Future<Uint8List> _loadSeedDatabaseBytes() async {
   // never create an empty, persistent database.
   while (true) {
     try {
+      // Drift may choose a different backend if browser permissions change.
+      // Never initialize a second file while the original is outstanding.
+      if ((_devOrigin || _loopback) && !_maySeed().toDart) {
+        _databaseState('failed'.toJS);
+        // The recovery button reloads and probes storage again. Do not
+        // throw or resolve to null, which could persist an empty file.
+        return Completer<Uint8List>().future;
+      }
       final bytes = (await _seed().toDart).toDart;
       // Older browsers without DecompressionStream return the gzip bytes.
       final data = bytes[0] == 0x1f

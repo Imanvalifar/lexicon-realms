@@ -7,6 +7,7 @@ Only disposable loopback origins. No application profile or deployment required.
 """
 import base64
 import gzip
+import hashlib
 import json
 import shutil
 import subprocess
@@ -17,9 +18,10 @@ import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
-from build_web_release import version_startup_files
+from build_web_release import guest_bootstrap, version_startup_files
 from test_web_starter import copy_release_inputs
 from web_starter import digest, starter, verified_seed
 
@@ -31,11 +33,45 @@ class Local(SimpleHTTPRequestHandler):
         pass
 
 
+def stage_variants(site, port, *, isolated=False):
+    # Serve complete, correctly versioned bootstrap variants on one real
+    # origin. Never inject eligibility or installation code into the page.
+    active = guest_bootstrap(loopback_port=port)
+    if isolated:
+        fixture = (ROOT / 'tool/web_starter_qa.js').read_text(encoding='utf8')
+        active = active.replace('/* isolated entry */', fixture)
+    version_startup_files(site, guest_script=active)
+    bootstrap = site / 'flutter_bootstrap.js'
+    index = site / 'index.html'
+    source, html = bootstrap.read_text(encoding='utf8'), index.read_text(encoding='utf8')
+    variants = {'active': active, 'off': '', 'dev': guest_bootstrap(),
+                'client': guest_bootstrap(loopback_port=port),
+                'preview': guest_bootstrap(loopback_port=port, preview_only=True)}
+
+    def version(data):
+        return quote(base64.b64encode(hashlib.sha256(data).digest()), safe='')
+
+    initial = version(bootstrap.read_bytes())
+    if source.count(active) != 1 or html.count(initial) != 1:
+        raise AssertionError('Missing versioned guest bootstrap')
+
+    def select(mode):
+        bootstrap.write_text(source.replace(active, variants[mode]), encoding='utf8')
+        index.write_text(html.replace(initial, version(bootstrap.read_bytes())), encoding='utf8')
+
+    return select
+
+
 def run(site):
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Local, directory=site)) as server:
+        run_site(site, server)
+
+
+def run_site(site, server):
     if '--entry' in sys.argv or '--guest' in sys.argv:
         if len(sys.argv) != 2:
             raise SystemExit('Run each compiled entry separately')
-        run_entry(site, guest='--guest' in sys.argv)
+        run_entry(site, server, guest='--guest' in sys.argv)
         return
     shutil.copyfile(ROOT / 'tool/worker_promotion.mjs', site / 'worker_promotion.mjs')
     script = (ROOT / 'web/vocab_seed.js').read_bytes()
@@ -48,7 +84,7 @@ def run(site):
         loader = 'const _flutter = {loader:{load:async () => {}},buildConfig:{builds:[]}};'
         boot.write_text(boot.read_text().replace('{{flutter_js}}', loader)
                         .replace('{{flutter_build_config}}', ''))
-        version_startup_files(site)
+        select = stage_variants(site, server.server_port, isolated=True)
         wrapped, = (site / 'starter').glob('*.js')
         small = gzip.decompress(base64.b64decode(wrapped.read_bytes().split(b'"')[1], validate=True))
     else:
@@ -59,34 +95,34 @@ def run(site):
         (site / 'index.html').write_text('<link rel=icon href=data:,><title>Isolated worker test</title>')
         (site / 'starter.sqlite').write_bytes(small)
     expected = dict(full=digest(full), starter=digest(small), version='starter:' + digest(script))
-    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Local, directory=site)) as server:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path=shutil.which('chromium'))
-                print('Chromium', browser.version, 'full SQLite SHA-256', expected['full'])
-                if '--bridge' in sys.argv:
-                    test_bridge(browser, server.server_port, expected)
-                    browser.close()
-                    return
-                if '--tabs' in sys.argv:
-                    test_tabs(browser, server.server_port, expected)
-                    browser.close()
-                    return
-                page = browser.new_page()
-                page.on('console', lambda msg: print(msg.text[:220], flush=True))
-                page.on('pageerror', lambda e: print(str(e)[:200]))
-                page.goto(f'http://127.0.0.1:{server.server_port}/')
-                page.evaluate("""async hashes => {
-                    const m = await import('./worker_promotion.mjs');
-                    await m.test(hashes);
-                }""", expected)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=shutil.which('chromium'))
+            print('Chromium', browser.version, 'full SQLite SHA-256', expected['full'])
+            if '--bridge' in sys.argv:
+                test_policy(browser, server.server_port, select)
+                test_bridge(browser, server.server_port, expected, select)
                 browser.close()
-        finally:
-            server.shutdown()
+                return
+            if '--tabs' in sys.argv:
+                test_tabs(browser, server.server_port, expected)
+                browser.close()
+                return
+            page = browser.new_page()
+            page.on('console', lambda msg: print(msg.text[:220], flush=True))
+            page.on('pageerror', lambda e: print(str(e)[:200]))
+            page.goto(f'http://127.0.0.1:{server.server_port}/')
+            page.evaluate("""async hashes => {
+                const m = await import('./worker_promotion.mjs');
+                await m.test(hashes);
+            }""", expected)
+            browser.close()
+    finally:
+        server.shutdown()
 
 
-def run_entry(site, *, guest):
+def run_entry(site, server, *, guest):
     # Build directly into a new disposable directory. Never stage a QA
     # entrypoint in build/web or web_release, or reuse a compiled fixture.
     target = 'lib/main.dart' if guest else 'tool/web_starter_qa.dart'
@@ -96,29 +132,29 @@ def run_entry(site, *, guest):
         f'--target={target}', f'--dart-define={flag}=true',
         f'--output={site}',
     ], cwd=ROOT, check=True)
-    version_startup_files(site)
-    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Local, directory=site)) as server:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path=shutil.which('chromium'))
-                if guest:
-                    for action in ('guest', 'exam', 'missing-probe', 'decline', 'play', 'restart'):
-                        test_guest(browser, server.server_port, action)
-                else:
-                    page = browser.new_page(service_workers='block')
-                    test_entry(page, server.server_port)
-                browser.close()
-        finally:
-            server.shutdown()
+    select = stage_variants(site, server.server_port, isolated=not guest)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=shutil.which('chromium'))
+            if guest:
+                for action in ('guest', 'exam', 'missing-probe', 'decline', 'play', 'restart', 'rollback'):
+                    select({'guest': 'preview', 'missing-probe': 'off'}.get(action, 'active'))
+                    test_guest(browser, server.server_port, action, select)
+            else:
+                page = browser.new_page(service_workers='block')
+                test_entry(page, server.server_port)
+            browser.close()
+    finally:
+        server.shutdown()
 
 
-def test_guest(browser, port, action):
+def test_guest(browser, port, action, select):
     origin = f'http://127.0.0.1:{port}/'
     page = browser.new_page(service_workers='block', viewport={'width': 1440, 'height': 1080})
     labels = json.loads((ROOT / 'lib/l10n/app_fa.arb').read_text(encoding='utf8'))
     seeds, unexpected = [], []
-    activate = action in ('play', 'restart')
+    activate = action in ('play', 'restart', 'rollback')
     starts, parts, paused = [], [], []
 
     def intercept(route):
@@ -190,8 +226,14 @@ def test_guest(browser, port, action):
             print('PASS normal guest Orchard Rush answer persisted while first full part held', flush=True)
             paused.pop().abort()
             status('waiting-for-retry')
-            if action == 'restart':
+            if page.evaluate('lexiconStartup.maySeed()'):
+                raise AssertionError('missing pending recovery fence')
+            if action in ('restart', 'rollback'):
+                if action == 'rollback':
+                    select('off')
                 page.reload()
+                if action == 'rollback' and page.evaluate("'guest' in lexiconStartup"):
+                    raise AssertionError('rollback still exposes the installer')
             else:
                 page.locator('#boot-recovery button').click()
             ready()
@@ -202,6 +244,8 @@ def test_guest(browser, port, action):
                 page.reload()
                 ready()
             status('reopened-progress')
+            if not page.evaluate('lexiconStartup.maySeed()'):
+                raise AssertionError('completed recovery retained a pending fence')
             if len(parts) != 23 or len(set(parts)) != 22 or parts[1] != parts[2]:
                 raise AssertionError(('expected only the interrupted piece to repeat', parts))
             if page.evaluate(profile) != saved:
@@ -214,12 +258,10 @@ def test_guest(browser, port, action):
             raise
 
     page.context.route('**/*', intercept)
-    if action != 'guest':
-        page.add_init_script('window.lexiconGuestPlayQA = true')
-    if action != 'missing-probe':
-        page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     page.on('pageerror', lambda error: print(str(error)[:300], flush=True))
     page.goto(origin)
+    if page.evaluate("'openStarterQA' in window || 'probeStarterQA' in window"):
+        raise AssertionError('normal application contains isolated test controls')
     if action == 'missing-probe':
         ready_once()
         print('PASS missing QA probe fell back to one full open without waiting for input')
@@ -296,7 +338,6 @@ def test_entry(page, port):
         route.continue_()
 
     page.context.route('**/*', intercept)
-    page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     page.on('pageerror', lambda error: print(str(error)[:300], flush=True))
     page.goto(origin)
     button = page.get_by_role('button').first
@@ -316,11 +357,39 @@ def test_entry(page, port):
     print('PASS one promotion, same queue, answer, session and mastery, refreshed curriculum')
 
 
-def test_bridge(browser, port, expected):
+def test_policy(browser, port, select):
+    root = f'http://127.0.0.1:{port}/'
+    for mode, suffix in [('off', ''), ('dev', ''), ('active', '?guest=true'), ('active', '#play')]:
+        select(mode)
+        page = browser.new_page()
+        page.goto(root + suffix)
+        page.evaluate("""() => {
+            window.lexiconGuestPlayQA = true;
+            if ('guest' in lexiconStartup || 'openStarterQA' in window ||
+                'probeStarterQA' in window || typeof lexiconStartup.openFull !== 'function') {
+                throw new Error('installer exposed outside the configured root');
+            }
+        }""")
+        page.close()
+    select('active')
+    page = browser.new_page()
+    page.goto(root)
+    page.evaluate("""async () => {
+        const frame = document.createElement('iframe');
+        const loaded = new Promise(resolve => { frame.onload = resolve; });
+        frame.src = location.href;
+        document.body.append(frame);
+        await loaded;
+        if ('guest' in frame.contentWindow.lexiconStartup) throw new Error('embedded install');
+    }""")
+    page.close()
+    print('PASS disabled and Dev releases reject loopback, query, fragment and frame refused')
+
+
+def test_bridge(browser, port, expected, select):
     # Independent disposable origins with saved data but no preferences.
     for storage in ('indexedDB', 'opfs', 'denied'):
         saved = browser.new_page()
-        saved.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
         saved.goto(f'http://127.0.0.1:{port}/')
         saved.evaluate("""async storage => {
             if (storage === 'indexedDB') {
@@ -337,7 +406,7 @@ def test_bridge(browser, port, expected):
                     get() { throw new DOMException('Denied', 'SecurityError'); }
                 });
             }
-            if (await window.probeStarterQA()) throw new Error('unsafe probe for ' + storage);
+            if (await lexiconStartup.guest.probe()) throw new Error('unsafe probe for ' + storage);
             const guest = {newGuest:true, hasProfile:false, hasDatabase:false, isReview:false,
                            level:'A1', stageId:'wildpaw_isle_1'};
             const opened = await window.openStarterQA(guest, () => {
@@ -368,19 +437,18 @@ def test_bridge(browser, port, expected):
         else:
             route.continue_()
 
-    page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     page.route('**/starter/*.js', bad_starter_once)
     page.route('**/seed-parts/*.json', corrupt_once)
     page.goto(f'http://127.0.0.1:{port}/')
     page.evaluate("""async () => {
         const {withSeedWriter} = await import('./seed_writer.mjs');
-        const busy = await withSeedWriter(() => window.probeStarterQA());
+        const busy = await withSeedWriter(() => lexiconStartup.guest.probe());
         if (busy.status !== 'finished' || busy.result !== false) throw new Error('busy preflight');
-        if (!await window.probeStarterQA()) throw new Error('fresh origin rejected');
+        if (!await lexiconStartup.guest.probe()) throw new Error('fresh origin rejected');
         const shared = window.SharedWorker;
         try {
             window.SharedWorker = undefined;
-            if (await window.probeStarterQA()) throw new Error('unsupported browser accepted');
+            if (await lexiconStartup.guest.probe()) throw new Error('unsupported browser accepted');
         } finally {
             window.SharedWorker = shared;
         }
@@ -388,33 +456,35 @@ def test_bridge(browser, port, expected):
             (await indexedDB.databases()).length) throw new Error('preflight wrote storage');
     }""")
     print('PASS read-only preflight refused busy writer, accepted clean origin')
+    select('client')
     preview_page = browser.new_page()
-    preview_page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     preview_page.goto(f'http://127.0.0.1:{port}/')
     preview_page.evaluate(r"""async () => {
         const key = 'flutter.player_profile_v1';
         const stage = {level:'A1', stageId:'wildpaw_isle_1', isReview:false};
         const profile = JSON.stringify({level:1, totalXp:0, stageRecords:{}});
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(profile));
+        const profileHash = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
         const saved = JSON.stringify(profile);
-        const preview = (profile, stage) =>
-            window.previewGuestStarterQA(profile, stage, Date.now() + 2000);
+        const preview = stage =>
+            lexiconStartup.guest.preview(profileHash, stage, Date.now() + 2000);
         for (const [change, expected] of [[{isReview:true}, false], [{level:'A2'}, false],
                 [{stageId:'wildpaw_isle_2'}, false], [{}, true]]) {
-            if (!await window.probeStarterQA()) throw new Error('missing clean preflight');
+            if (!await lexiconStartup.guest.probe()) throw new Error('missing clean preflight');
             localStorage.setItem(key, saved);
-            if (await preview(profile, {...stage, ...change}) !== expected ||
-                await preview(profile, stage)) throw new Error('unexpected selection or replay');
-            if (await window.probeStarterQA() || await preview(profile, stage) ||
+            if (await preview({...stage, ...change}) !== expected ||
+                await preview(stage)) throw new Error('unexpected selection or replay');
+            if (await lexiconStartup.guest.probe() || await preview(stage) ||
                 localStorage.getItem(key) !== saved) throw new Error('returning profile');
             localStorage.removeItem(key);
         }
-        if (!await window.probeStarterQA()) throw new Error('missing preflight');
+        if (!await lexiconStartup.guest.probe()) throw new Error('missing preflight');
         localStorage.setItem(key, JSON.stringify('changed'));
-        if (await preview(profile, stage)) throw new Error('replaced profile accepted');
+        if (await preview(stage)) throw new Error('replaced profile accepted');
         localStorage.removeItem(key);
         const keys = caches.keys.bind(caches);
         for (const expires of [false, true]) {
-            if (!await window.probeStarterQA()) throw new Error('missing clean preflight');
+            if (!await lexiconStartup.guest.probe()) throw new Error('missing clean preflight');
             localStorage.setItem(key, saved);
             const count = () => performance.getEntriesByName(
                 'lexicon-guest-status-manifest-accepted').length;
@@ -425,7 +495,7 @@ def test_bridge(browser, port, expected):
             const realNow = Date.now;
             Date.now = () => now;
             try {
-                const pending = window.previewGuestStarterQA(profile, stage, now + 2000);
+                const pending = lexiconStartup.guest.preview(profileHash, stage, now + 2000);
                 // Wait for the storage request to be held before advancing the clock.
                 await new Promise((resolve, reject) => {
                     const deadline = performance.now() + 2000;
@@ -442,7 +512,7 @@ def test_bridge(browser, port, expected):
                 if (await pending !== !expires || count() !== before + Number(!expires)) {
                     throw new Error('incorrect decision for slow storage');
                 }
-                if (await preview(profile, stage)) throw new Error('reused slow preview token');
+                if (await preview(stage)) throw new Error('reused slow preview token');
             } finally {
                 Date.now = realNow;
                 caches.keys = keys;
@@ -458,13 +528,29 @@ def test_bridge(browser, port, expected):
         if ((await indexedDB.databases()).length || (await caches.keys()).length ||
             performance.getEntriesByType('resource').some(r =>
                 /\/(starter|seed-parts)\/|vocab_seed/.test(r.name))) throw new Error('preview wrote or fetched');
+        const {withSeedWriter} = await import('./seed_writer.mjs');
+        if (!await lexiconStartup.guest.probe()) throw new Error('missing cancellation preflight');
+        localStorage.setItem(key, saved);
+        localStorage.setItem('flutter.app_settings_v1', JSON.stringify(JSON.stringify({
+            userCefrLevel:'A1', hasCompletedPlacement:true, hasCompletedOnboarding:true
+        })));
+        if (!await preview(stage)) throw new Error('missing cancellation offer');
+        let fullOpens = 0;
+        const full = async () => { fullOpens++; return true; };
+        const rival = await withSeedWriter(() => lexiconStartup.openFull(full));
+        if (rival.result !== 'busy' || fullOpens || await lexiconStartup.openFull(full) !== 'finished' ||
+            fullOpens !== 1) throw new Error('full opener raced the installing tab');
+        localStorage.clear();
+        if (await lexiconStartup.guest.probe() ||
+            await lexiconStartup.guest.install(() => { throw new Error('cancelled offer reached Drift'); })) {
+            throw new Error('full open retained an install offer');
+        }
     }
     """)
     preview_page.close()
     print('PASS one read-only A1 candidate, refused review, level, stage, replay and profile changes')
     # A separate origin context exercises the same guarded handoff as --guest.
     install = browser.new_page(service_workers='block')
-    install.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     downloads = []
 
     def starter_response(route):
@@ -477,58 +563,86 @@ def test_bridge(browser, port, expected):
     install.route('**/starter/*.js', starter_response)
     install.goto(f'http://127.0.0.1:{port}/')
     install.evaluate("""async expected => {
-        window.lexiconGuestPlayQA = true;
         const {withSeedWriter} = await import('./seed_writer.mjs');
         const stage = {level:'A1', stageId:'wildpaw_isle_1', isReview:false};
         const profile = JSON.stringify({level:1, totalXp:0, stageRecords:{}});
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(profile));
+        const profileHash = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
         const settings = JSON.stringify({userCefrLevel:'A1', hasCompletedPlacement:true,
                                          hasCompletedOnboarding:true});
         const prepare = async () => {
             localStorage.clear();
-            if (!await probeStarterQA()) throw new Error('fresh preflight refused');
+            if (!await lexiconStartup.guest.probe()) throw new Error('fresh preflight refused');
             localStorage.setItem('flutter.player_profile_v1', JSON.stringify(profile));
             localStorage.setItem('flutter.app_settings_v1', JSON.stringify(settings));
-            if (!await previewGuestStarterQA(profile, stage, Date.now() + 2000)) {
+            if (!await lexiconStartup.guest.preview(profileHash, stage, Date.now() + 2000)) {
                 throw new Error('guest preview refused');
             }
         };
         let calls = 0;
-        const open = async (bytes, id, current) => {
+        const open = async (bytes, id, current, reserve) => {
             calls++;
             const nested = await withSeedWriter(() => true);
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
                                     byte => byte.toString(16).padStart(2,'0')).join('');
             if (nested.status !== 'busy' || !current() || hash !== expected.starter ||
                 'starter:' + id !== expected.version) throw new Error('invalid initializer handoff');
+            if (!reserve() || reserve() || !current() || lexiconStartup.maySeed()) {
+                throw new Error('recovery fence was not one-shot');
+            }
             return true;
         };
-        if (await installGuestStarterQA(open)) throw new Error('missing token accepted');
+        if (await lexiconStartup.guest.install(open)) throw new Error('missing token accepted');
         for (const key of ['flutter.player_profile_v1', 'flutter.app_settings_v1',
                            'flutter.srs_cards_v1', 'cloud-session']) {
             await prepare();
             localStorage.setItem(key, JSON.stringify('changed'));
-            if (await installGuestStarterQA(open)) throw new Error('changed state accepted');
+            if (await lexiconStartup.guest.install(open)) throw new Error('changed state accepted');
         }
         await prepare();
-        const busy = await withSeedWriter(() => installGuestStarterQA(open));
+        const busy = await withSeedWriter(() => lexiconStartup.guest.install(open));
         if (busy.result !== false) throw new Error('busy writer accepted');
-        let fullOpens = 0;
-        const full = async () => { fullOpens++; return true; };
-        const rival = await withSeedWriter(() => openFullGuestQA(full));
-        if (rival.result !== 'busy' || fullOpens || await openFullGuestQA(full) !== 'finished' ||
-            fullOpens !== 1) throw new Error('full opener raced the installing tab');
         await prepare();
         let refused = false;
-        try { await installGuestStarterQA(open); } catch (_) { refused = true; }
+        try { await lexiconStartup.guest.install(open); } catch (_) { refused = true; }
         if (!refused || calls) throw new Error('invalid integrity reached initializer');
         await prepare();
-        if (!await installGuestStarterQA(open) || await installGuestStarterQA(open) || calls !== 1) {
+        if (!await lexiconStartup.guest.install(open) || await lexiconStartup.guest.install(open) || calls !== 1) {
             throw new Error('installation was not one-shot');
         }
     }""", expected)
     if len(downloads) != 2 or downloads[0] != downloads[1]:
         raise AssertionError(downloads)
+    select('off')
+    install.reload()
+    install.evaluate("""async () => {
+        const boot = lexiconStartup;
+        if (boot.guest || boot.maySeed()) throw new Error('disabled release lost the fence');
+        const root = await navigator.storage.getDirectory();
+        await root.getFileHandle('saved-player', {create:true});
+        let opens = 0;
+        const open = async () => { opens++; return true; };
+        const shared = window.SharedWorker;
+        window.SharedWorker = undefined;
+        if (await boot.openFull(open) !== 'unavailable' || opens || boot.maySeed()) {
+            throw new Error('missing backend authorized a rival open');
+        }
+        window.SharedWorker = shared;
+        const lock = navigator.locks.request.bind(navigator.locks);
+        navigator.locks.request = () => { throw new DOMException('Denied', 'SecurityError'); };
+        if (await boot.openFull(open) !== 'unavailable' || opens || boot.maySeed()) {
+            throw new Error('denied lock authorized a rival open');
+        }
+        navigator.locks.request = lock;
+        if (await boot.openFull(open) !== 'finished' || opens !== 1 || boot.maySeed()) {
+            throw new Error('rollback allowed a second initializer');
+        }
+        boot.fullReady();
+        if (!boot.maySeed()) throw new Error('verified completion did not release the fence');
+    }""")
     install.close()
+    select('active')
+    print('PASS disabled rollback kept pending database fenced across missing backend and denied lock')
     print('PASS guarded guest handoff, busy writer, profile/settings, review, cloud, SRI and replay')
     if seen or starts:
         raise AssertionError('startup fetched starter or seed parts')

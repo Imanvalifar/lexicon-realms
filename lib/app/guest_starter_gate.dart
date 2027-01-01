@@ -11,7 +11,7 @@ import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Loopback only. No map, review or account navigation on a partial dataset.
+/// First game only. No map, review or account navigation on a partial dataset.
 class GuestStarterGate extends StatefulWidget {
   const GuestStarterGate({required this.starter, super.key});
 

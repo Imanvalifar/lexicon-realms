@@ -34,7 +34,24 @@ BUILD_WEB = os.path.join(ROOT, 'build', 'web')
 RELEASE_DIR = os.path.join(ROOT, 'web_release')
 
 
-def version_startup_files(site: Path, *, startup_recovery=False) -> None:
+def guest_bootstrap(*, loopback_port=None, preview_only=False) -> str:
+    # The CLI never takes an origin, port or test controls from its caller.
+    origin = 'https://dev.lexiconrealms.ir'
+    if loopback_port is not None:
+        if type(loopback_port) is not int or not 1024 <= loopback_port <= 65535:
+            raise ValueError('Invalid loopback test port')
+        origin = f'http://127.0.0.1:{loopback_port}'
+    elif preview_only:
+        raise ValueError('Preview requires a disposable loopback origin')
+    policy = dict(origin=origin, play=not preview_only, diagnostics=loopback_port is not None)
+    source = Path(__file__).with_name('guest_starter.js').read_text(encoding='utf8')
+    marker = '/* guest policy */ {}'
+    if source.count(marker) != 1:
+        raise SystemExit('Missing guest policy marker')
+    return source.replace(marker, json.dumps(policy))
+
+
+def version_startup_files(site: Path, *, startup_recovery=False, guest_script='') -> None:
     if startup_recovery:
         stage_recovery(site)
 
@@ -53,6 +70,10 @@ def version_startup_files(site: Path, *, startup_recovery=False) -> None:
     starter_marker = '/* starter manifest */ null'
     if source.count(starter_marker) != 1:
         raise SystemExit('Missing starter manifest marker')
+    guest_marker = '/* guest capability */'
+    if source.count(guest_marker) != 1:
+        raise SystemExit('Missing guest capability marker')
+    source = source.replace(guest_marker, guest_script)
     manifest = stage_starter(site, hashes['vocab_seed.js'])
     source = source.replace(marker, json.dumps(hashes))
     bootstrap.write_text(source.replace(starter_marker, json.dumps(manifest)), encoding='utf8')
@@ -73,15 +94,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--startup-recovery', action='store_true',
                         help='Stage the opt-in startup delivery worker for private QA')
+    parser.add_argument('--dev-guest-starter', action='store_true',
+                        help='Allow new guest starters only at the exact HTTPS Dev origin')
     args = parser.parse_args()
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_seed.py')], cwd=ROOT, check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_audio.py')], cwd=ROOT, check=True)
     flutter = 'flutter.bat' if os.name == 'nt' else 'flutter'
-    subprocess.run(
-        [flutter, 'build', 'web', '--release', '--no-web-resources-cdn'],
-        cwd=ROOT,
-        check=True,
-    )
+    build = [flutter, 'build', 'web', '--release', '--no-web-resources-cdn']
+    if args.dev_guest_starter:
+        build.append('--dart-define=LEXICON_DEV_GUEST_STARTER=true')
+    subprocess.run(build, cwd=ROOT, check=True)
 
     if os.path.isdir(RELEASE_DIR):
         shutil.rmtree(RELEASE_DIR)
@@ -109,7 +131,8 @@ def main() -> None:
             elif entry.name not in ('canvaskit.js', 'canvaskit.wasm'):
                 entry.unlink()
 
-    version_startup_files(site, startup_recovery=args.startup_recovery)
+    version_startup_files(site, startup_recovery=args.startup_recovery,
+                          guest_script=guest_bootstrap() if args.dev_guest_starter else '')
 
     total = sum(
         os.path.getsize(os.path.join(dp, f))

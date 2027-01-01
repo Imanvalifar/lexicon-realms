@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
 
-/// One loopback QA launch. The home curriculum is released only after the
+/// One opt-in guest launch. The home curriculum is released only after the
 /// authoritative connection contains the full dictionary. The one approved
 /// game can load its own curriculum earlier, on that same connection.
 final class GuestStarter {
