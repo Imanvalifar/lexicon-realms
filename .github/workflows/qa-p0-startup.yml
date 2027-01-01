@@ -1,0 +1,106 @@
+name: P0 startup QA only
+on:
+  push:
+    branches: [qa/p0-startup-4f9519d]
+permissions:
+  contents: read
+concurrency:
+  group: p0-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/qa/p0-startup-4f9519d' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Flutter and local Chromium test driver
+        id: setup
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --disable-pip-version-check playwright==1.62.0
+          CHROME=$(command -v chromium || command -v google-chrome)
+          test -x "$CHROME"
+          mkdir -p "$RUNNER_TEMP/qa-bin"
+          ln -s "$CHROME" "$RUNNER_TEMP/qa-bin/chromium"
+          echo "$RUNNER_TEMP/qa-bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        id: deps
+        run: |
+          flutter config --no-analytics
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+      - name: Analyze Dart sources
+        if: always() && steps.deps.outcome == 'success'
+        run: flutter analyze --no-fatal-infos
+      - name: Focused promotion regression and all Flutter tests
+        if: always() && steps.deps.outcome == 'success'
+        run: |
+          flutter test --no-pub test/vocabulary/web_starter_promotion_test.dart --reporter expanded
+          flutter test --no-pub --reporter expanded
+      - name: Verify release packaging and worker transactions
+        if: always() && steps.deps.outcome == 'success'
+        run: |
+          python3 -B tool/test_web_starter.py -v
+          python3 -B tool/test_web_seed_parts.py -v
+          python3 -B tool/test_seed_writer.py
+          python3 -B tool/test_worker_promotion.py --bridge
+          python3 -B tool/test_worker_promotion.py --tabs
+      - name: Compile real opt-in Lexicon web client
+        id: compile
+        if: always() && steps.deps.outcome == 'success'
+        run: python3 -B tool/build_web_release.py --startup-recovery
+      - name: Test actual compiled Lexicon startup transport and stalls
+        if: always() && steps.compile.outcome == 'success'
+        run: python3 -Bu tool/test_startup_recovery.py --stalls --site web_release
+      - name: Test actual compiled Lexicon font cache and rollback
+        if: always() && steps.compile.outcome == 'success'
+        run: python3 -Bu tool/test_startup_fonts.py build/web
+      - name: Capture actual compiled app cold and warm frames
+        if: always() && steps.compile.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import os, shutil, threading
+          from functools import partial
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from playwright.sync_api import sync_playwright
+          with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory='web_release')) as server, sync_playwright() as p:
+              threading.Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+              for locale in ('en-US','fa-IR'):
+                  context=browser.new_context(viewport={'width':390,'height':844},locale=locale)
+                  page=context.new_page(); errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)[:250]))
+                  page.add_init_script("window.addEventListener('flutter-first-frame',()=>{window.__releaseFirstFrame=performance.now()},{once:true})")
+                  page.goto(url,wait_until='domcontentloaded',timeout=120000)
+                  ready="performance.getEntriesByName('lexicon-database-ready').length > 0"
+                  for phase in ('cold','warm'):
+                      if phase=='warm': page.reload(wait_until='domcontentloaded',timeout=120000)
+                      page.wait_for_function('window.__releaseFirstFrame > 0',timeout=120000)
+                      page.locator('#boot-splash').wait_for(state='detached',timeout=10000)
+                      page.wait_for_function(ready,timeout=120000)
+                      seeds=page.evaluate("performance.getEntriesByName('lexicon-database-seed').length")
+                      if seeds != (1 if phase=='cold' else 0): raise AssertionError((locale,phase,seeds))
+                      if errors: raise AssertionError(errors)
+                      page.screenshot(path=f'qa-{locale}-{phase}.png',animations='disabled')
+                      elapsed=page.evaluate('window.__releaseFirstFrame')
+                      print(locale,phase,'first frame ms',round(elapsed),'database seeds',seeds)
+                      with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary: summary.write(f'{locale} {phase}: {elapsed:.0f} ms, dictionary seed count {seeds}\n\n')
+                  context.close()
+              browser.close()
+              server.shutdown()
+          PY
+      - name: Save QA screenshots only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-p0-local-screenshots
+          path: qa-*.png
+          if-no-files-found: ignore
+          retention-days: 7
