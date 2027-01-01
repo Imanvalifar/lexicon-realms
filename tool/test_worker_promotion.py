@@ -320,7 +320,8 @@ def test_bridge(browser, port, expected):
         const stage = {level:'A1', stageId:'wildpaw_isle_1', isReview:false};
         const profile = JSON.stringify({level:1, totalXp:0, stageRecords:{}});
         const saved = JSON.stringify(profile);
-        const preview = window.previewGuestStarterQA;
+        const preview = (profile, stage) =>
+            window.previewGuestStarterQA(profile, stage, Date.now() + 2000);
         for (const [change, expected] of [[{isReview:true}, false], [{level:'A2'}, false],
                 [{stageId:'wildpaw_isle_2'}, false], [{}, true]]) {
             if (!await window.probeStarterQA()) throw new Error('missing clean preflight');
@@ -334,8 +335,46 @@ def test_bridge(browser, port, expected):
         if (!await window.probeStarterQA()) throw new Error('missing preflight');
         localStorage.setItem(key, JSON.stringify('changed'));
         if (await preview(profile, stage)) throw new Error('replaced profile accepted');
+        localStorage.removeItem(key);
+        const keys = caches.keys.bind(caches);
+        for (const expires of [false, true]) {
+            if (!await window.probeStarterQA()) throw new Error('missing clean preflight');
+            localStorage.setItem(key, saved);
+            const count = () => performance.getEntriesByName(
+                'lexicon-guest-status-manifest-accepted').length;
+            const before = count();
+            let release;
+            caches.keys = () => new Promise(resolve => { release = resolve; });
+            let now = Date.now();
+            const realNow = Date.now;
+            Date.now = () => now;
+            try {
+                const pending = window.previewGuestStarterQA(profile, stage, now + 2000);
+                // Wait for the storage request to be held before advancing the clock.
+                await new Promise((resolve, reject) => {
+                    const deadline = performance.now() + 2000;
+                    function check() {
+                        if (release) resolve();
+                        else if (performance.now() >= deadline) reject(new Error('cache check did not start'));
+                        else setTimeout(check, 0);
+                    }
+                    check();
+                });
+                if (count() !== before) throw new Error('accepted before the storage check');
+                if (expires) now += 2000;
+                release(await keys());
+                if (await pending !== !expires || count() !== before + Number(!expires)) {
+                    throw new Error('incorrect decision for slow storage');
+                }
+                if (await preview(profile, stage)) throw new Error('reused slow preview token');
+            } finally {
+                Date.now = realNow;
+                caches.keys = keys;
+                localStorage.removeItem(key);
+            }
+        }
         for (const code of ['stored-profile-mismatch', 'manifest-refused',
-                            'manifest-accepted', 'preflight-token-missing']) {
+                            'manifest-accepted', 'preflight-token-missing', 'selector-deadline']) {
             if (!performance.getEntriesByName('lexicon-guest-status-' + code).length) {
                 throw new Error('missing diagnostic ' + code);
             }

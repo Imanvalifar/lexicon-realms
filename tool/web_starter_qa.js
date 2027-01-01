@@ -30,9 +30,9 @@ function refusePreview(code) {
   return false;
 }
 
-let previewPending = false;
+let previewWriter;
 window.probeStarterQA = async () => {
-  previewPending = false;
+  previewWriter = undefined;
   try {
     if (!qaOrigin() ||
         typeof window.Worker !== 'function' ||
@@ -46,8 +46,9 @@ window.probeStarterQA = async () => {
     const {withSeedWriter} = await import(new URL(writer, document.baseURI));
     const result = await withSeedWriter(async () =>
       await emptyOrigin() && (await caches.keys()).length === 0);
-    previewPending = result.status === 'finished' && result.result === true;
-    return previewPending;
+    if (result.status !== 'finished' || result.result !== true) return false;
+    previewWriter = withSeedWriter;
+    return true;
   } catch (_) {
     return false;
   }
@@ -55,17 +56,27 @@ window.probeStarterQA = async () => {
 
 // Read-only, once per clean preflight. hasProfile describes the origin
 // before onboarding. The new hero must still match Flutter's cached save.
-window.previewGuestStarterQA = async (profile, stage) => {
-  const pending = previewPending;
-  previewPending = false;
-  if (!pending) return refusePreview('preflight-token-missing');
+window.previewGuestStarterQA = async (profile, stage, deadline) => {
+  const withSeedWriter = previewWriter;
+  previewWriter = undefined;
+  if (!withSeedWriter) return refusePreview('preflight-token-missing');
   if (!qaOrigin()) return refusePreview('origin-mismatch');
+  const expired = () => !Number.isFinite(deadline) || Date.now() >= deadline;
+  if (expired()) return refusePreview('selector-deadline');
   try {
     const boot = window.lexiconStartup;
-    const {withSeedWriter} = await import(new URL(boot.url('seed_writer.mjs'), document.baseURI));
     const result = await withSeedWriter(async () => {
-      if (!await emptyDatabaseStorage()) return refusePreview('database-storage-present');
-      if ((await caches.keys()).length) return refusePreview('cache-storage-present');
+      // All checks describe the same origin under the same writer lock.
+      // Start the independent storage queries together on the consent path.
+      const [databases, root, cacheKeys] = await Promise.all([
+        indexedDB.databases(), navigator.storage.getDirectory(), caches.keys()
+      ]);
+      const emptyRoot = (await root.keys().next()).done === true;
+      if (expired()) return refusePreview('selector-deadline');
+      if (sessionStorage.length || databases.length || !emptyRoot) {
+        return refusePreview('database-storage-present');
+      }
+      if (cacheKeys.length) return refusePreview('cache-storage-present');
       const saved = JSON.parse(localStorage.getItem('flutter.player_profile_v1'));
       if (typeof saved !== 'string' || saved !== profile) return refusePreview('stored-profile-mismatch');
       const hero = JSON.parse(saved);
@@ -77,6 +88,7 @@ window.previewGuestStarterQA = async (profile, stage) => {
       });
       if (manifest?.level !== 'A1' || manifest.stageId !== 'wildpaw_isle_1' ||
           manifest.wordCount !== 16) return refusePreview('manifest-refused');
+      if (expired()) return refusePreview('selector-deadline');
       guestStatus('manifest-accepted');
       return true;
     });

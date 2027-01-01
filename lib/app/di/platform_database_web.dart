@@ -21,7 +21,11 @@ import 'package:sqlite3/wasm.dart' as sqlite;
 external JSPromise<JSBoolean> _probeFreshOrigin();
 
 @JS('previewGuestStarterQA')
-external JSPromise<JSBoolean> _previewGuest(JSString profile, JSAny? stage);
+external JSPromise<JSBoolean> _previewGuest(
+  JSString profile,
+  JSAny? stage,
+  JSNumber deadline,
+);
 
 @JS('performance.mark')
 external void _mark(JSString name);
@@ -132,9 +136,12 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
           if (guest.guestChoiceSaved) {
             _guestStatus('guest-confirmed');
             try {
-              final selected = await _previewFirstStage(guest).timeout(
-                const Duration(seconds: 2),
-              );
+              const budget = Duration(seconds: 2);
+              final deadline = DateTime.now().add(budget);
+              final selected = await _previewFirstStage(
+                guest,
+                deadline,
+              ).timeout(budget);
               if (selected && guest.guestChoiceSaved) {
                 _mark('lexicon-guest-starter-candidate'.toJS);
               } else if (selected) {
@@ -163,7 +170,7 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
 
 // The actual launch and priority IDs depend on curriculum queries. Preview
 // only the campaign candidate, never consume consent or initialize a starter.
-Future<bool> _previewFirstStage(GuestFirstPlay guest) async {
+Future<bool> _previewFirstStage(GuestFirstPlay guest, DateTime deadline) async {
   final stages = await CurriculumLocalDataSourceImpl().loadStages();
   final config = SessionConfig.fromStage(stages.first);
   if (!GuestFirstPlay.matchesStarterStage(config)) {
@@ -186,7 +193,11 @@ Future<bool> _previewFirstStage(GuestFirstPlay guest) async {
     'stageId': config.stageId,
     'isReview': config.isSrsReview,
   };
-  return (await _previewGuest(profile.toJS, stage.jsify()).toDart).toDart;
+  return (await _previewGuest(
+    profile.toJS,
+    stage.jsify(),
+    deadline.millisecondsSinceEpoch.toJS,
+  ).toDart).toDart;
 }
 
 Future<DatabaseConnection> _connect() async {
