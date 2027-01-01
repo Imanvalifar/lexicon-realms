@@ -36,6 +36,10 @@ jobs:
           git diff --exit-code -- assets/data/campaign.json
       - name: Analyze
         run: flutter analyze --no-fatal-infos
+      - name: Verify focused deferred guest smoke before full suite (QA only)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/p0-starter-capability-guard'
+        timeout-minutes: 4
+        run: flutter test --no-pub --reporter expanded test/widget/app_smoke_test.dart test/onboarding/deferred_guest_database_test.dart
       - name: Test
         run: flutter test --no-pub --reporter expanded
       - name: Install local Chromium startup test driver
