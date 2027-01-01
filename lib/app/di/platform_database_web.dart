@@ -7,14 +7,24 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/wasm.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
+import 'package:lexicon_realms/core/constants/app_constants.dart';
+import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
+import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/wasm.dart' as sqlite;
 
 // Only the loopback Playwright runner supplies this read-only preflight.
 @JS('probeStarterQA')
 external JSPromise<JSBoolean> _probeFreshOrigin();
+
+@JS('previewGuestStarterQA')
+external JSPromise<JSBoolean> _previewGuest(JSString profile, JSAny? stage);
+
+@JS('performance.mark')
+external void _mark(JSString name);
 
 @JS('lexiconStartup.seed')
 external JSPromise<JSUint8Array> _seed();
@@ -97,11 +107,23 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
       },
     );
     if (guest != null) {
-      // The actual stage and priority IDs are chosen after onboarding. Until
-      // that boundary is available, even a confirmed guest needs full data.
       final handle = PlatformDatabaseHandle.deferredGuest(
         guest: guest,
-        connectFull: _connect,
+        connectFull: () async {
+          if (guest.guestChoiceSaved) {
+            try {
+              final selected = await _previewFirstStage(guest).timeout(
+                const Duration(seconds: 2),
+              );
+              if (selected && guest.guestChoiceSaved) {
+                _mark('lexicon-guest-starter-candidate'.toJS);
+              }
+            } catch (_) {
+              // Missing QA hook, blocked storage or invalid campaign.
+            }
+          }
+          return _connect();
+        },
       );
       unawaited(_checkDatabase(handle.database));
       return handle;
@@ -111,6 +133,23 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
   final db = AppDatabase(DatabaseConnection.delayed(_connect()));
   unawaited(_checkDatabase(db));
   return PlatformDatabaseHandle(database: db);
+}
+
+// The actual launch and priority IDs depend on curriculum queries. Preview
+// only the campaign candidate, never consume consent or initialize a starter.
+Future<bool> _previewFirstStage(GuestFirstPlay guest) async {
+  final stages = await CurriculumLocalDataSourceImpl().loadStages();
+  final config = SessionConfig.fromStage(stages.first);
+  if (!GuestFirstPlay.matchesStarterStage(config)) return false;
+  final prefs = await SharedPreferences.getInstance();
+  final profile = prefs.getString(AppConstants.kPlayerProfileKey);
+  if (!guest.guestChoiceSaved || profile == null) return false;
+  final stage = {
+    'level': config.cefrLevels.single,
+    'stageId': config.stageId,
+    'isReview': config.isSrsReview,
+  };
+  return (await _previewGuest(profile.toJS, stage.jsify()).toDart).toDart;
 }
 
 Future<DatabaseConnection> _connect() async {

@@ -70,13 +70,17 @@ final class GuestFirstPlay {
         guestStillVerified == true &&
         databaseUnopened == true &&
         starterSupported == true &&
-        !config.isSrsReview &&
         priorityWordIds.isEmpty &&
-        config.stageId == 'wildpaw_isle_1' &&
-        config.mode == GameMode.orchardRush &&
-        config.cefrLevels.length == 1 &&
-        config.cefrLevels.single == 'A1' &&
-        config.categories.length == 1 &&
-        config.categories.single == 'Animals';
+        matchesStarterStage(config);
   }
+
+  /// A campaign preview can check content, never authorize an installation.
+  static bool matchesStarterStage(SessionConfig config) =>
+      !config.isSrsReview &&
+      config.stageId == 'wildpaw_isle_1' &&
+      config.mode == GameMode.orchardRush &&
+      config.cefrLevels.length == 1 &&
+      config.cefrLevels.single == 'A1' &&
+      config.categories.length == 1 &&
+      config.categories.single == 'Animals';
 }

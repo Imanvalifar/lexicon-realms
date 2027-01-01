@@ -4,7 +4,11 @@ const qaOrigin = () => location.origin === 'http://127.0.0.1:' + location.port &
   location.href === location.origin + '/' && window === top;
 
 async function emptyOrigin() {
-  if (localStorage.length || sessionStorage.length || (await indexedDB.databases()).length) {
+  return !localStorage.length && await emptyDatabaseStorage();
+}
+
+async function emptyDatabaseStorage() {
+  if (sessionStorage.length || (await indexedDB.databases()).length) {
     return false;
   }
   const root = await navigator.storage.getDirectory();
@@ -13,7 +17,9 @@ async function emptyOrigin() {
 
 // Capture origin state before preference writes or Drift initialization. This
 // read-only check cannot attest to a future guest choice or reserve a writer.
+let previewPending = false;
 window.probeStarterQA = async () => {
+  previewPending = false;
   try {
     if (!qaOrigin() ||
         typeof window.Worker !== 'function' ||
@@ -27,6 +33,36 @@ window.probeStarterQA = async () => {
     const {withSeedWriter} = await import(new URL(writer, document.baseURI));
     const result = await withSeedWriter(async () =>
       await emptyOrigin() && (await caches.keys()).length === 0);
+    previewPending = result.status === 'finished' && result.result === true;
+    return previewPending;
+  } catch (_) {
+    return false;
+  }
+};
+
+// Read-only, once per clean preflight. hasProfile describes the origin
+// before onboarding. The new hero must still match Flutter's cached save.
+window.previewGuestStarterQA = async (profile, stage) => {
+  const pending = previewPending;
+  previewPending = false;
+  if (!pending || !qaOrigin()) return false;
+  try {
+    const boot = window.lexiconStartup;
+    const {withSeedWriter} = await import(new URL(boot.url('seed_writer.mjs'), document.baseURI));
+    const result = await withSeedWriter(async () => {
+      if (!await emptyDatabaseStorage() || (await caches.keys()).length) return false;
+      const saved = JSON.parse(localStorage.getItem('flutter.player_profile_v1'));
+      if (typeof saved !== 'string' || saved !== profile) return false;
+      const hero = JSON.parse(saved);
+      if (hero.level !== 1 || hero.totalXp !== 0 ||
+          JSON.stringify(hero.stageRecords) !== '{}') return false;
+      const manifest = boot.starterFor({
+        newGuest: true, hasProfile: false, hasDatabase: false,
+        isReview: stage.isReview, level: stage.level, stageId: stage.stageId
+      });
+      return manifest?.level === 'A1' && manifest.stageId === 'wildpaw_isle_1' &&
+        manifest.wordCount === 16;
+    });
     return result.status === 'finished' && result.result === true;
   } catch (_) {
     return false;

@@ -135,9 +135,12 @@ def test_guest(browser, port, action):
     def opening_count():
         return page.evaluate("performance.getEntriesByName('lexicon-database-opening').length")
 
-    def ready_once():
+    def ready_once(*, candidate=False):
         page.wait_for_function("performance.getEntriesByName('lexicon-database-ready').length === 1",
                                timeout=45000)
+        marks = page.evaluate("performance.getEntriesByName('lexicon-guest-starter-candidate').length")
+        if marks != int(candidate):
+            raise AssertionError(('unexpected starter candidate count', marks, candidate))
         if opening_count() != 1 or len(seeds) != 1 or unexpected:
             raise AssertionError((opening_count(), seeds, unexpected))
 
@@ -173,7 +176,7 @@ def test_guest(browser, port, action):
         if opening_count() or seeds:
             raise AssertionError('placement skip alone opened the database')
         button('onboardingAccountSkip').click()
-        ready_once()
+        ready_once(candidate=True)
         profile = "localStorage.getItem('flutter.player_profile_v1')"
         saved = page.evaluate(profile)
         if not saved:
@@ -306,6 +309,35 @@ def test_bridge(browser, port, expected):
             (await indexedDB.databases()).length) throw new Error('preflight wrote storage');
     }""")
     print('PASS read-only preflight refused busy writer, accepted clean origin')
+    preview_page = browser.new_page()
+    preview_page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
+    preview_page.goto(f'http://127.0.0.1:{port}/')
+    preview_page.evaluate(r"""async () => {
+        const key = 'flutter.player_profile_v1';
+        const stage = {level:'A1', stageId:'wildpaw_isle_1', isReview:false};
+        const profile = JSON.stringify({level:1, totalXp:0, stageRecords:{}});
+        const saved = JSON.stringify(profile);
+        const preview = window.previewGuestStarterQA;
+        for (const [change, expected] of [[{isReview:true}, false], [{level:'A2'}, false],
+                [{stageId:'wildpaw_isle_2'}, false], [{}, true]]) {
+            if (!await window.probeStarterQA()) throw new Error('missing clean preflight');
+            localStorage.setItem(key, saved);
+            if (await preview(profile, {...stage, ...change}) !== expected ||
+                await preview(profile, stage)) throw new Error('unexpected selection or replay');
+            if (await window.probeStarterQA() || await preview(profile, stage) ||
+                localStorage.getItem(key) !== saved) throw new Error('returning profile');
+            localStorage.removeItem(key);
+        }
+        if (!await window.probeStarterQA()) throw new Error('missing preflight');
+        localStorage.setItem(key, JSON.stringify('changed'));
+        if (await preview(profile, stage)) throw new Error('replaced profile accepted');
+        if ((await indexedDB.databases()).length || (await caches.keys()).length ||
+            performance.getEntriesByType('resource').some(r =>
+                /\/(starter|seed-parts)\/|vocab_seed/.test(r.name))) throw new Error('preview wrote or fetched');
+    }
+    """)
+    preview_page.close()
+    print('PASS one read-only A1 candidate, refused review, level, stage, replay and profile changes')
     if seen or starts:
         raise AssertionError('startup fetched starter or seed parts')
     page.evaluate("""hashes => {
