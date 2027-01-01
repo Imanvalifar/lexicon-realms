@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:get_it/get_it.dart';
+import 'package:lexicon_realms/app/di/guest_starter.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/services/audio_service.dart';
 import 'package:lexicon_realms/core/services/speech_service.dart';
@@ -146,7 +147,7 @@ Future<GuestFirstPlay?> initServiceLocator({
   _registerSrs();
   _registerProgression();
   _registerSettings();
-  _registerGameSessions();
+  _registerGameSessions(database.starter);
 
   final loadStoryLemmaResolver = _createStoryLemmaResolverLoader();
   _registerStoryReader(loadStoryLemmaResolver);
@@ -298,7 +299,8 @@ void _registerSettings() {
   );
 }
 
-void _registerGameSessions() {
+void _registerGameSessions(GuestStarter? starter) {
+  if (starter != null) sl.registerSingleton<GuestStarter>(starter);
   sl.registerLazySingleton<ChallengeFactory>(() => ChallengeFactory());
   sl.registerLazySingleton<DifficultyStrategy>(
     () => const FlowDifficultyStrategy(),
@@ -311,16 +313,20 @@ void _registerGameSessions() {
     ),
   );
   sl.registerFactoryParam<GameSessionBloc, SessionConfig, int?>(
-    (config, playerLevel) => GameSessionBloc(
-      playerLevel: playerLevel ?? 1,
-      config: config,
-      challengeFactory: sl(),
-      loadCurriculum: sl(),
-      difficultyStrategy: sl(),
-      questionSource: sl(),
-      progressRepository: sl(),
-      l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
-    ),
+    (config, playerLevel) {
+      final bloc = GameSessionBloc(
+        playerLevel: playerLevel ?? 1,
+        config: config,
+        challengeFactory: sl(),
+        loadCurriculum: sl(),
+        difficultyStrategy: sl(),
+        questionSource: sl(),
+        progressRepository: sl(),
+        l10n: lookupAppLocalizations(sl<SettingsCubit>().state.locale),
+      );
+      starter?.observe?.call(bloc);
+      return bloc;
+    },
   );
 }
 

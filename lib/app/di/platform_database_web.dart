@@ -6,12 +6,18 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/wasm.dart';
+import 'package:lexicon_realms/app/di/guest_starter.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
 import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
+import 'package:lexicon_realms/features/progression/data/models/player_profile_model.dart';
+import 'package:lexicon_realms/features/progression/domain/services/stage_unlock_policy.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
+import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
+import 'package:lexicon_realms/features/session/presentation/bloc/game_session_state.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:lexicon_realms/features/vocabulary/data/database/dataset_meta_keys.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/wasm.dart' as sqlite;
@@ -26,6 +32,15 @@ external JSPromise<JSBoolean> _previewGuest(
   JSAny? stage,
   JSNumber deadline,
 );
+
+@JS('window.lexiconGuestPlayQA')
+external JSBoolean? get _playRequested;
+
+@JS('installGuestStarterQA')
+external JSPromise<JSBoolean> _installGuest(JSFunction initialize);
+
+@JS('openFullGuestQA')
+external JSPromise<JSString> _openFullGuest(JSFunction open);
 
 @JS('performance.mark')
 external void _mark(JSString name);
@@ -58,9 +73,8 @@ Uri get _sqliteUri => Uri.base.resolve(_assetUrl('sqlite3.wasm'.toJS).toDart);
 
 enum WebSeedResume { unavailable, busy, unchanged, promoted }
 
-/// Explicit resume for a previously installed starter. Never invoked by
-/// normal startup. On failure, keep the current database and retry this
-/// operation after recovery. Never initialize a second player database.
+/// Explicit resume for a previously installed starter. On failure, keep
+/// the current database and retry this operation after recovery.
 Future<WebSeedResume> resumeWebStarter(AppDatabase db) async {
   JSPromise<JSBoolean> matches(JSString hash) =>
       db.isWebStarterFor(hash.toDart).then((ok) => ok.toJS).toJS;
@@ -133,9 +147,13 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
       // This reads only the bundled campaign. Opening the database and
       // checking the persisted profile still wait for the onboarding choice.
       final campaign = _prefetchFirstStage();
-      final handle = PlatformDatabaseHandle.deferredGuest(
+      final starter = GuestStarter();
+      late final PlatformDatabaseHandle handle;
+      handle = PlatformDatabaseHandle.deferredGuest(
         guest: guest,
+        starter: starter,
         connectFull: () async {
+          SessionConfig? candidate;
           if (guest.guestChoiceSaved) {
             _guestStatus('guest-confirmed');
             try {
@@ -146,11 +164,12 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
                 campaign,
                 deadline,
               ).timeout(budget);
-              if (selected &&
+              if (selected != null &&
                   guest.guestChoiceSaved &&
                   DateTime.now().isBefore(deadline)) {
                 _mark('lexicon-guest-starter-candidate'.toJS);
-              } else if (selected) {
+                if (_playRequested?.toDart == true) candidate = selected;
+              } else if (selected != null) {
                 _guestStatus(
                   guest.guestChoiceSaved
                       ? 'preview-deadline-at-result'
@@ -165,12 +184,27 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
           } else {
             _guestStatus('guest-unconfirmed-at-open');
           }
-          return _connect();
+          final connection = Completer<DatabaseConnection>();
+          unawaited(
+            _openGuest(handle.database, connection, guest, starter, candidate),
+          );
+          return connection.future;
         },
       );
-      unawaited(_checkDatabase(handle.database));
       return handle;
     }
+
+    // A reload or a second tab has no fresh-origin proof. The persisted
+    // database, not a preference or injected test flag, determines recovery.
+    final connection = Completer<DatabaseConnection>();
+    final existing = AppDatabase(DatabaseConnection.delayed(connection.future));
+    await _openFullUnderLock(existing, connection);
+    await _requireFull(existing);
+    if (_playRequested?.toDart == true) {
+      await _observeReopenedProgress(existing);
+    }
+    unawaited(_checkDatabase(existing));
+    return PlatformDatabaseHandle(database: existing);
   }
 
   final db = AppDatabase(DatabaseConnection.delayed(_connect()));
@@ -178,43 +212,51 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
   return PlatformDatabaseHandle(database: db);
 }
 
-Future<SessionConfig?> _prefetchFirstStage() async {
+Future<CurriculumLocalDataSource?> _prefetchFirstStage() async {
   _guestStatus('campaign-start');
   try {
-    final stages = await CurriculumLocalDataSourceImpl().loadStages();
-    final config = SessionConfig.fromStage(stages.first);
+    final campaign = CurriculumLocalDataSourceImpl();
+    await campaign.loadStages();
+    await campaign.loadMaps();
     _guestStatus('campaign-ready');
-    return config;
+    return campaign;
   } catch (_) {
     _guestStatus('campaign-unavailable');
     return null;
   }
 }
 
-// The actual launch and priority IDs depend on curriculum queries. Preview
-// only the campaign candidate, never consume consent or initialize a starter.
-Future<bool> _previewFirstStage(
+// Use the same campaign and saved profile as Continue Adventure. A preview
+// cannot reserve the writer or consume the choice on behalf of the player.
+Future<SessionConfig?> _previewFirstStage(
   GuestFirstPlay guest,
-  Future<SessionConfig?> campaign,
+  Future<CurriculumLocalDataSource?> campaign,
   DateTime deadline,
 ) async {
-  final config = await campaign;
-  if (config == null) return false;
+  final source = await campaign;
+  if (source == null) return null;
   _guestStatus('campaign-available-at-preview');
-  if (!GuestFirstPlay.matchesStarterStage(config)) {
-    _guestStatus('stage-mismatch');
-    return false;
-  }
   final prefs = await SharedPreferences.getInstance();
   _guestStatus('preferences-ready');
   final profile = prefs.getString(AppConstants.kPlayerProfileKey);
-  if (!guest.guestChoiceSaved) {
-    _guestStatus('guest-cancelled-before-preview');
-    return false;
-  }
   if (profile == null) {
     _guestStatus('profile-missing-in-preferences');
-    return false;
+    return null;
+  }
+  final recommended = const StageUnlockPolicy().recommendedNextStage(
+    await source.loadMaps(),
+    await source.loadStages(),
+    PlayerProfileModel.fromJson(jsonDecode(profile) as Map<String, dynamic>),
+  );
+  if (recommended == null) return null;
+  final config = SessionConfig.fromStage(recommended);
+  if (!GuestFirstPlay.matchesStarterStage(config)) {
+    _guestStatus('stage-mismatch');
+    return null;
+  }
+  if (!guest.guestChoiceSaved) {
+    _guestStatus('guest-cancelled-before-preview');
+    return null;
   }
   _guestStatus('preview-hook-called');
   final stage = {
@@ -222,14 +264,264 @@ Future<bool> _previewFirstStage(
     'stageId': config.stageId,
     'isReview': config.isSrsReview,
   };
-  return (await _previewGuest(
+  final accepted = await _previewGuest(
     profile.toJS,
     stage.jsify(),
     deadline.millisecondsSinceEpoch.toJS,
-  ).toDart).toDart;
+  ).toDart;
+  return accepted.toDart ? config : null;
 }
 
-Future<DatabaseConnection> _connect() async {
+Future<void> _openFullUnderLock(
+  AppDatabase db,
+  Completer<DatabaseConnection> connection,
+) async {
+  Future<JSBoolean> open() async {
+    if (connection.isCompleted) return false.toJS;
+    connection.complete(_connect());
+    await db.customSelect('SELECT 1 FROM words LIMIT 1').getSingle();
+    return true.toJS;
+  }
+
+  JSPromise<JSBoolean> initialize() => open().toJS;
+  while (!connection.isCompleted) {
+    try {
+      final result = (await _openFullGuest(initialize.toJS).toDart).toDart;
+      if (result == 'busy') {
+        _guestStatus('writer-busy');
+        await _retry('opening'.toJS).toDart;
+        continue;
+      }
+    } catch (_) {
+      // A missing QA hook still needs the normal full path. After handoff
+      // the original connection owns all retries, including failed probes.
+      _guestStatus('full-lock-unavailable');
+    }
+    if (!connection.isCompleted) connection.complete(_connect());
+  }
+}
+
+// There is exactly one delayed executor. Once handed to Drift, even a lost
+// JS response or an unsupported storage selection must use that executor.
+Future<void> _openGuest(
+  AppDatabase db,
+  Completer<DatabaseConnection> connection,
+  GuestFirstPlay guest,
+  GuestStarter starter,
+  SessionConfig? candidate,
+) async {
+  var playable = false;
+  try {
+    if (candidate != null && guest.guestChoiceSaved) {
+      final eligible = await starter.requestPlay(candidate);
+      if (eligible != null && eligible() && guest.guestChoiceSaved) {
+        playable = await _installFirstGame(
+          db,
+          connection,
+          guest,
+          candidate,
+          eligible,
+        );
+      }
+    }
+  } catch (_) {
+    _guestStatus('install-refused');
+  } finally {
+    if (!connection.isCompleted) await _openFullUnderLock(db, connection);
+  }
+
+  if (playable) {
+    _guestStatus('starter-open');
+    starter.observe = (bloc) {
+      starter.observe = null;
+      unawaited(_observeFirstGame(db, starter, bloc));
+    };
+    starter.onCurriculumReady = (count) {
+      if (count > 16) _guestStatus('full-curriculum');
+    };
+    starter.allowGame();
+  }
+  await _requireFull(db);
+  starter.releaseHome();
+  await _checkDatabase(db);
+}
+
+Future<bool> _installFirstGame(
+  AppDatabase db,
+  Completer<DatabaseConnection> connection,
+  GuestFirstPlay guest,
+  SessionConfig config,
+  bool Function() eligible,
+) async {
+  Future<JSBoolean> initialize(
+    JSUint8Array bytes,
+    JSString id,
+    JSFunction current,
+  ) async {
+    if (connection.isCompleted || !guest.guestChoiceSaved || !eligible()) {
+      return false.toJS;
+    }
+    final seed = bytes.toDart;
+    var installed = false;
+    var supported = false;
+    bool currentOffer() => (current.callAsFunction() as JSBoolean).toDart;
+    connection.complete(
+      _connect(
+        initialize: () async {
+          // Only Drift's new-file callback can consume the choice. Never
+          // throw into the worker: its error path can persist an empty DB.
+          try {
+            if (guest.takeFor(
+              config,
+              priorityWordIds: const [],
+              guestStillVerified: eligible(),
+              databaseUnopened: true,
+              starterSupported: currentOffer(),
+            )) {
+              installed = true;
+              return seed;
+            }
+          } catch (_) {
+            _guestStatus('initializer-refused');
+          }
+          return _loadSeedDatabaseBytes();
+        },
+        storage: (value) {
+          supported = const {
+            WasmStorageImplementation.opfsShared,
+            WasmStorageImplementation.opfsLocks,
+            WasmStorageImplementation.sharedIndexedDb,
+          }.contains(value);
+        },
+      ),
+    );
+    // Keep the JS writer lock until SQLite has actually opened the file.
+    await _enableForeignKeys(db);
+    final valid = installed &&
+        supported &&
+        await db.isWebStarterFor(id.toDart) &&
+        eligible() &&
+        currentOffer();
+    return valid.toJS;
+  }
+
+  JSPromise<JSBoolean> open(JSUint8Array bytes, JSString id, JSFunction check) =>
+      initialize(bytes, id, check).toJS;
+  return (await _installGuest(open.toJS).toDart).toDart;
+}
+
+Future<void> _observeReopenedProgress(AppDatabase db) async {
+  try {
+    final answer = await db.select(db.answerHistory).getSingle();
+    final session = await db.select(db.gameSessions).getSingle();
+    final mastery = await db.select(db.learningProgress).getSingle();
+    final more = await db
+        .customSelect('SELECT 1 FROM words LIMIT 1 OFFSET 16')
+        .getSingleOrNull();
+    if (answer.sessionId == session.id &&
+        answer.wordId != null &&
+        mastery.wordId == answer.wordId &&
+        mastery.attempts == 1 &&
+        more != null) {
+      _guestStatus('reopened-progress');
+    }
+  } catch (_) {
+    // This observation is meaningful only for the one-answer QA scenario.
+  }
+}
+
+// QA evidence only. Observe the application's own BLoC and committed rows.
+// The browser sends a normal keyboard answer and holds the first seed part.
+Future<void> _observeFirstGame(
+  AppDatabase db,
+  GuestStarter starter,
+  GameSessionBloc bloc,
+) async {
+  try {
+    final playing = await bloc.stream.firstWhere(
+      (state) => state.phase == SessionPhase.playing,
+    );
+    final question = playing.currentChallenge;
+    if (question == null ||
+        question.wordId == null ||
+        !GuestFirstPlay.matchesStarterStage(playing.config) ||
+        playing.challenges.length > 16) {
+      return;
+    }
+    _guestStatus('game-playing');
+    final feedback = await bloc.stream.firstWhere(
+      (state) => state.phase == SessionPhase.feedback,
+    );
+    // recordAnswer is deliberately asynchronous and writes via custom SQL.
+    final history = db.select(db.answerHistory);
+    for (var i = 0; i < 200 && await history.getSingleOrNull() == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    }
+    final answer = await history.getSingle();
+    final session = await db.select(db.gameSessions).getSingle();
+    final mastery = await db.select(db.learningProgress).getSingle();
+    if (session.stageId != playing.config.stageId ||
+        answer.sessionId != session.id ||
+        answer.isCorrect != feedback.feedbackIsCorrect ||
+        answer.wordId != question.wordId ||
+        mastery.wordId != answer.wordId ||
+        mastery.attempts != 1 ||
+        !await _incomplete(db)) {
+      return;
+    }
+    _guestStatus('answer-saved');
+    await starter.full;
+    if (!bloc.isClosed &&
+        identical(playing.challenges, bloc.state.challenges) &&
+        await history.getSingle() == answer &&
+        await db.select(db.gameSessions).getSingle() == session &&
+        await db.select(db.learningProgress).getSingle() == mastery) {
+      _guestStatus('game-preserved');
+    }
+  } catch (_) {
+    _guestStatus('game-observation-ended');
+  }
+}
+
+Future<void> _enableForeignKeys(AppDatabase db) async {
+  await db.customStatement('PRAGMA foreign_keys = ON');
+  final fk = await db.customSelect('PRAGMA foreign_keys').getSingle();
+  if (fk.data.values.single != 1) throw StateError('Foreign keys unavailable');
+}
+
+Future<bool> _incomplete(AppDatabase db) async {
+  final meta = await db.readAllDatasetMeta();
+  final version = await db.readAppMeta(DatasetMetaKeys.localVersion);
+  return meta.containsKey('web_seed_state') ||
+      (version?.startsWith('starter:') ?? false) ||
+      (meta['dataset_version']?.startsWith('starter:') ?? false);
+}
+
+// Never return a partial database to home, review or cloud after a restart.
+// Offline, stale, busy and failed transactions all retain the same file.
+Future<void> _requireFull(AppDatabase db) async {
+  while (true) {
+    try {
+      if (!await _incomplete(db)) return;
+      await _enableForeignKeys(db);
+      _guestStatus('resuming');
+      final result = await resumeWebStarter(db);
+      if (!await _incomplete(db)) {
+        if (result == WebSeedResume.promoted) _guestStatus('promoted');
+        return;
+      }
+    } catch (_) {
+      _guestStatus('resume-failed');
+    }
+    _guestStatus('waiting-for-retry');
+    await _retry('seed'.toJS).toDart;
+  }
+}
+
+Future<DatabaseConnection> _connect({
+  Future<Uint8List> Function()? initialize,
+  void Function(WasmStorageImplementation)? storage,
+}) async {
   while (true) {
     _databaseState('opening'.toJS);
     try {
@@ -239,10 +531,13 @@ Future<DatabaseConnection> _connect() async {
         driftWorkerUri: Uri.base.resolve(
           _assetUrl('drift_worker.js'.toJS).toDart,
         ),
-        initializeDatabase: _loadSeedDatabaseBytes,
+        initializeDatabase: initialize ?? _loadSeedDatabaseBytes,
       );
+      storage?.call(result.chosenImplementation);
       return result.resolvedExecutor;
     } catch (_) {
+      // A retry must inspect any persisted file and cannot reuse consent.
+      initialize = null;
       await _retry('opening'.toJS).toDart;
     }
   }

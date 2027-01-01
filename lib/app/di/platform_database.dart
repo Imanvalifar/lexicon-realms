@@ -4,6 +4,7 @@ import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 
+import 'guest_starter.dart';
 import 'platform_database_web.dart'
     if (dart.library.io) 'platform_database_io.dart'
     as impl;
@@ -18,6 +19,7 @@ class PlatformDatabaseHandle {
     required this.database,
     this.databaseFile,
     this.guestFirstPlay,
+    this.starter,
   });
 
   /// Queue the startup probe and curriculum on one connection. A stalled
@@ -25,6 +27,7 @@ class PlatformDatabaseHandle {
   factory PlatformDatabaseHandle.deferredGuest({
     required GuestFirstPlay guest,
     required Future<DatabaseConnection> Function() connectFull,
+    GuestStarter? starter,
     Duration maxWait = const Duration(minutes: 2),
   }) {
     final ready = guest.settled.timeout(maxWait, onTimeout: guest.cancel);
@@ -32,10 +35,12 @@ class PlatformDatabaseHandle {
     return PlatformDatabaseHandle(
       database: AppDatabase(DatabaseConnection.delayed(connection)),
       guestFirstPlay: guest,
+      starter: starter,
     );
   }
 
   final GuestFirstPlay? guestFirstPlay;
+  final GuestStarter? starter;
 
   final AppDatabase database;
 

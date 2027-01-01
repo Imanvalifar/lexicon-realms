@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lexicon_realms/app/di/guest_starter.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
+import 'package:lexicon_realms/app/guest_starter_gate.dart';
 import 'package:lexicon_realms/app/router/app_router.dart';
 import 'package:lexicon_realms/app/theme/app_theme.dart';
 import 'package:lexicon_realms/core/constants/app_constants.dart';
@@ -22,6 +24,7 @@ import 'package:lexicon_realms/features/progression/presentation/bloc/progressio
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/srs/presentation/cubit/srs_cubit.dart';
 import 'package:lexicon_realms/features/story_reader/data/services/story_knowledge_store.dart';
+import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
 import 'package:lexicon_realms/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +43,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   late final SettingsCubit _settingsCubit;
   late final ProgressionBloc _progressionBloc;
   late final CurriculumCubit _curriculumCubit;
+  GuestStarter? _starter;
   late final SrsCubit _srsCubit;
   late final BillingCubit _billingCubit;
   late final AppLifecycleListener _billingLifecycle;
@@ -54,7 +58,14 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _settingsCubit = sl<SettingsCubit>();
     _playerNavigation.connect(_settingsCubit);
     _progressionBloc = sl<ProgressionBloc>()..add(const ProgressionStarted());
-    _curriculumCubit = sl<CurriculumCubit>()..load();
+    _curriculumCubit = sl<CurriculumCubit>();
+    if (widget.guestFirstPlay != null && sl.isRegistered<GuestStarter>()) {
+      final starter = sl<GuestStarter>();
+      _starter = starter;
+      unawaited(_releaseHome(starter));
+    } else {
+      unawaited(_curriculumCubit.load());
+    }
     _srsCubit = sl<SrsCubit>()..load();
     _billingCubit = sl<BillingCubit>();
     _billingLifecycle = AppLifecycleListener(onResume: _billingCubit.resume);
@@ -93,6 +104,16 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
       }
     });
     unawaited(_cloudCubit.restore());
+  }
+
+  Future<void> _releaseHome(GuestStarter starter) async {
+    await starter.full;
+    if (!mounted) return;
+    sl<LocalVocabularyDataSource>().invalidateGameWordCache();
+    setState(() => _starter = null);
+    await _curriculumCubit.load();
+    final bundle = _curriculumCubit.state.bundle;
+    if (bundle != null) starter.onCurriculumReady?.call(bundle.words.length);
   }
 
   @override
@@ -152,6 +173,7 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
             home: _AppGate(
               settings: settings,
               guestFirstPlay: widget.guestFirstPlay,
+              starter: _starter,
             ),
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
@@ -165,8 +187,13 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
 /// shell. The switcher gives the hand-off a soft fade/scale instead of a hard
 /// screen cut once onboarding completes.
 class _AppGate extends StatelessWidget {
-  const _AppGate({required this.settings, required this.guestFirstPlay});
+  const _AppGate({
+    required this.settings,
+    required this.guestFirstPlay,
+    required this.starter,
+  });
 
+  final GuestStarter? starter;
   final AppSettings settings;
   final GuestFirstPlay? guestFirstPlay;
 
@@ -180,6 +207,8 @@ class _AppGate extends StatelessWidget {
       );
     } else if (!settings.hasCompletedPlacement) {
       child = const PlacementIntroPage(key: ValueKey('placement'));
+    } else if (starter != null) {
+      child = GuestStarterGate(starter: starter!);
     } else {
       child = const RootShellPage(key: ValueKey('shell'));
     }

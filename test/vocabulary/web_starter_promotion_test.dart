@@ -2,8 +2,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/dataset_meta_keys.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
+import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
 
 void main() {
+  test('a read crossing promotion cannot repopulate the old cache', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+    final local = LocalVocabularyDataSource(db);
+    final inFlight = local.getGameWordItems();
+    local.invalidateGameWordCache();
+    final previous = await inFlight;
+    final refreshed = await local.getGameWordItems();
+    expect(refreshed, isNot(same(previous)));
+    expect(await local.getGameWordItems(), same(refreshed));
+  });
+
   test('web promotion rolls back late failure and keeps player rows', () async {
     final db = AppDatabase.memory();
     final source = AppDatabase.memory();

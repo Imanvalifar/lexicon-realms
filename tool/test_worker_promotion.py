@@ -2,7 +2,7 @@
 
 Use --bridge for staged bootstrap callbacks or --tabs for lock handoff.
 Use --entry for the isolated starter or --guest for the normal lib/main.dart entry
-with only database deferral enabled. Both require restored pinned dependencies.
+with loopback-only database deferral and opt-in first play. Both require restored pinned dependencies.
 Only disposable loopback origins. No application profile or deployment required.
 """
 import base64
@@ -103,7 +103,7 @@ def run_entry(site, *, guest):
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path=shutil.which('chromium'))
                 if guest:
-                    for action in ('guest', 'exam', 'missing-probe'):
+                    for action in ('guest', 'exam', 'missing-probe', 'decline', 'play', 'restart'):
                         test_guest(browser, server.server_port, action)
                 else:
                     page = browser.new_page(service_workers='block')
@@ -118,9 +118,22 @@ def test_guest(browser, port, action):
     page = browser.new_page(service_workers='block', viewport={'width': 1440, 'height': 1080})
     labels = json.loads((ROOT / 'lib/l10n/app_fa.arb').read_text(encoding='utf8'))
     seeds, unexpected = [], []
+    activate = action in ('play', 'restart')
+    starts, parts, paused = [], [], []
 
     def intercept(route):
         url = route.request.url
+        if activate and url.startswith(origin + 'starter/'):
+            starts.append(url)
+            route.continue_()
+            return
+        if activate and url.startswith(origin + 'seed-parts/'):
+            parts.append(url)
+            if len(parts) == 2:
+                paused.append(route)
+                return
+            route.continue_()
+            return
         if not url.startswith(origin) or url.startswith((origin + 'starter/', origin + 'seed-parts/')):
             unexpected.append(url)
             route.abort()
@@ -147,7 +160,62 @@ def test_guest(browser, port, action):
         if opening_count() != 1 or len(seeds) != 1 or unexpected:
             raise AssertionError((opening_count(), seeds, unexpected))
 
+    def play_first_stage():
+        def status(code, timeout=45000):
+            page.wait_for_function(
+                "code => performance.getEntriesByName('lexicon-guest-status-' + code).length === 1",
+                arg=code, timeout=timeout)
+
+        def ready():
+            page.wait_for_function("performance.getEntriesByName('lexicon-database-ready').length === 1",
+                                   timeout=90000)
+            if opening_count() != 1 or seeds or unexpected or len(starts) != 1:
+                raise AssertionError((opening_count(), seeds, unexpected, starts))
+
+        profile = "localStorage.getItem('flutter.player_profile_v1')"
+        try:
+            button('continueAdventure').wait_for(timeout=15000)
+            saved = page.evaluate(profile)
+            if not saved or starts or parts or seeds or opening_count():
+                raise AssertionError('starter must wait for the first-stage choice')
+            button('continueAdventure').click()
+            status('starter-open')
+            wait_for_part(page, paused)
+            button('guideDoneOrSkip').click()
+            status('game-playing')
+            page.keyboard.press('1')
+            status('answer-saved', 10000)
+            if opening_count() != 1 or seeds or unexpected or len(starts) != 1 or len(parts) != 2:
+                raise AssertionError((opening_count(), seeds, unexpected, starts, parts))
+            print('PASS normal guest Orchard Rush answer persisted while first full part held', flush=True)
+            paused.pop().abort()
+            status('waiting-for-retry')
+            if action == 'restart':
+                page.reload()
+            else:
+                page.locator('#boot-recovery button').click()
+            ready()
+            status('promoted')
+            if action == 'play':
+                status('game-preserved')
+                status('full-curriculum')
+                page.reload()
+                ready()
+            status('reopened-progress')
+            if len(parts) != 23 or len(set(parts)) != 22 or parts[1] != parts[2]:
+                raise AssertionError(('expected only the interrupted piece to repeat', parts))
+            if page.evaluate(profile) != saved:
+                raise AssertionError('promotion or reload changed the saved guest')
+            print('PASS normal guest', action, 'promoted once, one database, profile and progress retained')
+        except Exception:
+            print('Guest phases', page.evaluate("""() => performance.getEntriesByType('mark')
+                .filter(entry => entry.name.startsWith('lexicon-guest-'))
+                .map(entry => [entry.name, Math.round(entry.startTime)])"""), flush=True)
+            raise
+
     page.context.route('**/*', intercept)
+    if action != 'guest':
+        page.add_init_script('window.lexiconGuestPlayQA = true')
     if action != 'missing-probe':
         page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
     page.on('pageerror', lambda error: print(str(error)[:300], flush=True))
@@ -181,6 +249,12 @@ def test_guest(browser, port, action):
         if not page.evaluate("performance.getEntriesByName('lexicon-guest-status-campaign-start').length === 1"):
             raise AssertionError('QA campaign prefetch did not start before guest consent')
         button('onboardingAccountSkip').click()
+        if activate:
+            play_first_stage()
+            page.close()
+            return
+        if action == 'decline':
+            button('home').click()
         ready_once(candidate=True)
         profile = "localStorage.getItem('flutter.player_profile_v1')"
         saved = page.evaluate(profile)
@@ -388,6 +462,74 @@ def test_bridge(browser, port, expected):
     """)
     preview_page.close()
     print('PASS one read-only A1 candidate, refused review, level, stage, replay and profile changes')
+    # A separate origin context exercises the same guarded handoff as --guest.
+    install = browser.new_page(service_workers='block')
+    install.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
+    downloads = []
+
+    def starter_response(route):
+        downloads.append(route.request.url)
+        if len(downloads) == 1:
+            route.fulfill(status=200, body=b'corrupt starter')
+        else:
+            route.continue_()
+
+    install.route('**/starter/*.js', starter_response)
+    install.goto(f'http://127.0.0.1:{port}/')
+    install.evaluate("""async expected => {
+        window.lexiconGuestPlayQA = true;
+        const {withSeedWriter} = await import('./seed_writer.mjs');
+        const stage = {level:'A1', stageId:'wildpaw_isle_1', isReview:false};
+        const profile = JSON.stringify({level:1, totalXp:0, stageRecords:{}});
+        const settings = JSON.stringify({userCefrLevel:'A1', hasCompletedPlacement:true,
+                                         hasCompletedOnboarding:true});
+        const prepare = async () => {
+            localStorage.clear();
+            if (!await probeStarterQA()) throw new Error('fresh preflight refused');
+            localStorage.setItem('flutter.player_profile_v1', JSON.stringify(profile));
+            localStorage.setItem('flutter.app_settings_v1', JSON.stringify(settings));
+            if (!await previewGuestStarterQA(profile, stage, Date.now() + 2000)) {
+                throw new Error('guest preview refused');
+            }
+        };
+        let calls = 0;
+        const open = async (bytes, id, current) => {
+            calls++;
+            const nested = await withSeedWriter(() => true);
+            const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+                                    byte => byte.toString(16).padStart(2,'0')).join('');
+            if (nested.status !== 'busy' || !current() || hash !== expected.starter ||
+                'starter:' + id !== expected.version) throw new Error('invalid initializer handoff');
+            return true;
+        };
+        if (await installGuestStarterQA(open)) throw new Error('missing token accepted');
+        for (const key of ['flutter.player_profile_v1', 'flutter.app_settings_v1',
+                           'flutter.srs_cards_v1', 'cloud-session']) {
+            await prepare();
+            localStorage.setItem(key, JSON.stringify('changed'));
+            if (await installGuestStarterQA(open)) throw new Error('changed state accepted');
+        }
+        await prepare();
+        const busy = await withSeedWriter(() => installGuestStarterQA(open));
+        if (busy.result !== false) throw new Error('busy writer accepted');
+        let fullOpens = 0;
+        const full = async () => { fullOpens++; return true; };
+        const rival = await withSeedWriter(() => openFullGuestQA(full));
+        if (rival.result !== 'busy' || fullOpens || await openFullGuestQA(full) !== 'finished' ||
+            fullOpens !== 1) throw new Error('full opener raced the installing tab');
+        await prepare();
+        let refused = false;
+        try { await installGuestStarterQA(open); } catch (_) { refused = true; }
+        if (!refused || calls) throw new Error('invalid integrity reached initializer');
+        await prepare();
+        if (!await installGuestStarterQA(open) || await installGuestStarterQA(open) || calls !== 1) {
+            throw new Error('installation was not one-shot');
+        }
+    }""", expected)
+    if len(downloads) != 2 or downloads[0] != downloads[1]:
+        raise AssertionError(downloads)
+    install.close()
+    print('PASS guarded guest handoff, busy writer, profile/settings, review, cloud, SRI and replay')
     if seen or starts:
         raise AssertionError('startup fetched starter or seed parts')
     page.evaluate("""hashes => {

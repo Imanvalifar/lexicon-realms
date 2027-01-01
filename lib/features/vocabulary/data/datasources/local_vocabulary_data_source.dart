@@ -294,9 +294,15 @@ final class LocalVocabularyDataSource {
   /// catalog; invalidated after an online dataset table swap.
   List<WordItem>? _gameWordsCache;
 
-  void invalidateGameWordCache() => _gameWordsCache = null;
+  int _catalogGeneration = 0;
+
+  void invalidateGameWordCache() {
+    _catalogGeneration++;
+    _gameWordsCache = null;
+  }
 
   Future<List<WordItem>> getGameWordItems() async {
+    final generation = _catalogGeneration;
     final cached = _gameWordsCache;
     if (cached != null) return cached;
 
@@ -403,7 +409,8 @@ final class LocalVocabularyDataSource {
         await Future<void>.delayed(Duration.zero);
       }
     }
-    _gameWordsCache = items;
+    // A read begun before promotion can finish after the full catalog loads.
+    if (generation == _catalogGeneration) _gameWordsCache = items;
     return items;
   }
 
