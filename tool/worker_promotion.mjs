@@ -171,12 +171,44 @@ async function addProgress(db) {
 // Test callbacks stand in for Dart interop. Use only the staged bootstrap
 // for assembly, and use actual worker databases on both sides of the copy.
 export async function testBridge(expected) {
-  let db = await open('starter', expected);
-  await addProgress(db);
+  const guest = {newGuest:true, hasProfile:false, hasDatabase:false, isReview:false,
+    level:'A1', stageId:'wildpaw_isle_1'};
+  const refused = () => { throw new Error('ineligible starter reached worker'); };
+  for (const change of [{newGuest:undefined}, {newGuest:false}, {hasProfile:true},
+      {hasDatabase:true}, {isReview:true}, {level:'A2'}, {stageId:'wildpaw_isle_2'}]) {
+    check(!await window.openStarterQA({...guest, ...change}, refused), 'ineligible context');
+  }
+  localStorage.setItem('flutter.profile', 'existing');
+  check(!await window.openStarterQA(guest, refused), 'returning profile');
+  localStorage.removeItem('flutter.profile');
+  let corrupt = false;
+  try {
+    await window.openStarterQA(guest, refused);
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error; // SRI rejected an HTTP 200.
+    corrupt = true;
+  }
+  check(corrupt && !localStorage.length, 'corrupt starter was accepted');
+  let db;
+  check(await window.openStarterQA(guest, async (bytes, id) => {
+    check('starter:' + id === expected.version, 'starter identity');
+    check(!await window.openStarterQA(guest, refused), 'second initializer');
+    db = await open('starter', expected, false, bytes);
+    return true;
+  }), 'starter initialization failed');
+  check(!await window.openStarterQA(guest, refused), 'returning guest');
+  console.log('PASS isolated QA starter, invalid contexts, saved profile, bad SRI and reentry refused');
   const all = [...dictionary, 'app_meta', ...user];
-  const before = await snapshot(db, all);
-  const progress = await snapshot(db, user);
   const {resumeSeed} = window.lexiconStartup;
+  let before, progress;
+  window.recordDuringTransfer = async () => {
+    check(await resumeSeed(() => true, () => false) === 'busy', 'writer not held');
+    check((await db.rows('SELECT count(*) FROM words'))[0][0] === 16, 'not on starter');
+    await addProgress(db);
+    before = await snapshot(db, all);
+    progress = await snapshot(db, user);
+    console.log('PASS synthetic worker progress saved with first full dictionary part held');
+  };
   let commits = 0;
   let source;
   const matches = async id => {
