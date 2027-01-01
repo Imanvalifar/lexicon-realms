@@ -46,6 +46,12 @@ vm.runInContext(source.replace('{{flutter_js}}','').replace('{{flutter_build_con
 const boot = ctx.window.lexiconStartup;
 const guest = {newGuest:true, hasProfile:false, hasDatabase:false, isReview:false,
   level:'A1', stageId:'wildpaw_isle_1'};
+assert.equal(boot.starterFor(guest), null);
+Object.assign(ctx.window, {
+  caches: {open() {}}, crypto: {subtle: {digest() {}}}, AbortSignal
+});
+assert.equal(boot.starterFor(guest), null);
+ctx.navigator.locks = {request() {}};
 assert.equal(boot.starterFor(), null);
 for (const key of Object.keys(guest)) {
   const partial = {...guest};

@@ -10,6 +10,19 @@
   const fullHash = hashes['vocab_seed.js'];
   const boundStarter = starter?.format === 1 && starter.state === 'incomplete' &&
     /^[A-Za-z0-9+/]{43}=$/.test(fullHash) && starter.fullIntegrity === 'sha256-' + fullHash;
+  function canPromote() {
+    try {
+      return boundStarter && typeof navigator.locks?.request === 'function' &&
+        typeof window.caches?.open === 'function' &&
+        typeof window.crypto?.subtle?.digest === 'function' &&
+        typeof window.DecompressionStream === 'function' &&
+        typeof window.AbortSignal?.timeout === 'function';
+    } catch (error) {
+      // Browser storage policy can deny access to the API itself.
+      if (error?.name === 'SecurityError') return false;
+      throw error;
+    }
+  }
   const requests = new Map();
   const failed = new Set();
 
@@ -69,7 +82,7 @@
     // Selection only. Drift still initializes exclusively from the full seed.
     // Missing or ambiguous profile, placement or storage state fails closed.
     starterFor(context) {
-      if (!boundStarter ||
+      if (!canPromote() ||
           context?.newGuest !== true || context.hasProfile !== false ||
           context.hasDatabase !== false || context.isReview !== false ||
           context.level !== starter.level || context.stageId !== starter.stageId) {
@@ -80,8 +93,7 @@
     // Explicit resume only. Neither the manifest nor the source bytes come
     // from the caller. Keep the lock until Dart has committed or rolled back.
     async resumeSeed(matches, commit) {
-      if (!boundStarter || !window.crypto?.subtle || !window.DecompressionStream ||
-          !window.AbortSignal?.timeout || !('caches' in window)) return 'unavailable';
+      if (!canPromote()) return 'unavailable';
       const scriptId = Array.from(atob(fullHash),
         c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
       const {withSeedWriter} = await import(new URL(url('seed_writer.mjs'), document.baseURI));
