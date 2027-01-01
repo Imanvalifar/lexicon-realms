@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 
@@ -22,19 +24,33 @@ final class GuestFirstPlay {
   }
 
   _Step _step = _Step.placement;
+  final _settled = Completer<void>();
+
+  /// A wake-up for the one pending database connection, never permission
+  /// to install a starter. Cancellation and confirmation both release it.
+  Future<void> get settled => _settled.future;
+
+  void _settle(_Step next) {
+    _step = next;
+    if (!_settled.isCompleted) _settled.complete();
+  }
 
   /// This reports the user's action only. It does not establish eligibility.
   bool get guestChoiceSaved => _step == _Step.confirmed;
 
-  void cancel() => _step = _Step.closed;
+  void cancel() => _settle(_Step.closed);
 
   void placementSkipped() {
-    _step = _step == _Step.placement ? _Step.account : _Step.closed;
+    if (_step != _Step.placement) {
+      cancel();
+      return;
+    }
+    _step = _Step.account;
   }
 
   /// Only after the explicit guest action and successful hero/settings saves.
   void guestSaved() {
-    _step = _step == _Step.account ? _Step.confirmed : _Step.closed;
+    _settle(_step == _Step.account ? _Step.confirmed : _Step.closed);
   }
 
   /// Use the final launch configuration, including placement and review IDs.

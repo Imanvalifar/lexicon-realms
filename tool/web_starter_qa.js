@@ -15,7 +15,13 @@ async function emptyOrigin() {
 // read-only check cannot attest to a future guest choice or reserve a writer.
 window.probeStarterQA = async () => {
   try {
-    if (!qaOrigin()) return false;
+    if (!qaOrigin() ||
+        typeof window.Worker !== 'function' ||
+        typeof window.SharedWorker !== 'function' ||
+        typeof window.DecompressionStream !== 'function' ||
+        typeof window.AbortSignal?.timeout !== 'function' ||
+        typeof window.crypto?.subtle?.digest !== 'function' ||
+        typeof window.caches?.open !== 'function') return false;
     const writer = window.lexiconStartup.url('seed_writer.mjs');
     if (!writer.startsWith('seed_writer.mjs?v=')) return false;
     const {withSeedWriter} = await import(new URL(writer, document.baseURI));

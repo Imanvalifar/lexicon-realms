@@ -1,11 +1,13 @@
 """Run python3 -B tool/test_worker_promotion.py with Chromium and Playwright.
 
 Use --bridge for staged bootstrap callbacks or --tabs for lock handoff.
-Use --entry alone for a fresh Flutter QA target after restoring pinned dependencies.
+Use --entry for the isolated starter or --guest for the normal lib/main.dart entry
+with only database deferral enabled. Both require restored pinned dependencies.
 Only disposable loopback origins. No application profile or deployment required.
 """
 import base64
 import gzip
+import json
 import shutil
 import subprocess
 import sys
@@ -30,10 +32,10 @@ class Local(SimpleHTTPRequestHandler):
 
 
 def run(site):
-    if '--entry' in sys.argv:
-        if sys.argv[1:] != ['--entry']:
-            raise SystemExit('Run --entry separately')
-        run_entry(site)
+    if '--entry' in sys.argv or '--guest' in sys.argv:
+        if len(sys.argv) != 2:
+            raise SystemExit('Run each compiled entry separately')
+        run_entry(site, guest='--guest' in sys.argv)
         return
     shutil.copyfile(ROOT / 'tool/worker_promotion.mjs', site / 'worker_promotion.mjs')
     script = (ROOT / 'web/vocab_seed.js').read_bytes()
@@ -84,12 +86,14 @@ def run(site):
             server.shutdown()
 
 
-def run_entry(site):
+def run_entry(site, *, guest):
     # Build directly into a new disposable directory. Never stage a QA
     # entrypoint in build/web or web_release, or reuse a compiled fixture.
+    target = 'lib/main.dart' if guest else 'tool/web_starter_qa.dart'
+    flag = 'LEXICON_DEFER_GUEST_QA' if guest else 'LEXICON_STARTER_QA'
     subprocess.run([
         'flutter', 'build', 'web', '--release', '--no-pub', '--no-web-resources-cdn',
-        '--target=tool/web_starter_qa.dart', '--dart-define=LEXICON_STARTER_QA=true',
+        f'--target={target}', f'--dart-define={flag}=true',
         f'--output={site}',
     ], cwd=ROOT, check=True)
     version_startup_files(site)
@@ -98,11 +102,88 @@ def run_entry(site):
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path=shutil.which('chromium'))
-                page = browser.new_page(service_workers='block')
-                test_entry(page, server.server_port)
+                if guest:
+                    for action in ('guest', 'exam', 'missing-probe'):
+                        test_guest(browser, server.server_port, action)
+                else:
+                    page = browser.new_page(service_workers='block')
+                    test_entry(page, server.server_port)
                 browser.close()
         finally:
             server.shutdown()
+
+
+def test_guest(browser, port, action):
+    origin = f'http://127.0.0.1:{port}/'
+    page = browser.new_page(service_workers='block', viewport={'width': 1440, 'height': 1080})
+    labels = json.loads((ROOT / 'lib/l10n/app_fa.arb').read_text(encoding='utf8'))
+    seeds, unexpected = [], []
+
+    def intercept(route):
+        url = route.request.url
+        if not url.startswith(origin) or url.startswith((origin + 'starter/', origin + 'seed-parts/')):
+            unexpected.append(url)
+            route.abort()
+            return
+        if url.startswith(origin + 'vocab_seed.js'):
+            seeds.append(url)
+        route.continue_()
+
+    def button(key):
+        return page.get_by_role('button', name=labels[key].split('{')[0].strip())
+
+    def opening_count():
+        return page.evaluate("performance.getEntriesByName('lexicon-database-opening').length")
+
+    def ready_once():
+        page.wait_for_function("performance.getEntriesByName('lexicon-database-ready').length === 1",
+                               timeout=45000)
+        if opening_count() != 1 or len(seeds) != 1 or unexpected:
+            raise AssertionError((opening_count(), seeds, unexpected))
+
+    page.context.route('**/*', intercept)
+    if action != 'missing-probe':
+        page.add_init_script(path=ROOT / 'tool/web_starter_qa.js')
+    page.on('pageerror', lambda error: print(str(error)[:300], flush=True))
+    page.goto(origin)
+    if action == 'missing-probe':
+        ready_once()
+        print('PASS missing QA probe fell back to one full open without waiting for input')
+        page.close()
+        return
+    placeholder = page.locator('flt-semantics-placeholder')
+    placeholder.or_(button('onboardingContinue')).first.wait_for(state='attached', timeout=45000)
+    if placeholder.count():
+        placeholder.evaluate('(node) => node.click()')
+    button('onboardingContinue').click()
+    button('onboardingWorldAdultTitle').click()
+    button('onboardingContinue').click()
+    button('onboardingNameIdea').click()
+    button('onboardingContinueAs').click()
+    button('onboardingPlacementSkip').wait_for()
+    if opening_count() or seeds:
+        raise AssertionError('database opened before the placement choice')
+    if action == 'exam':
+        button('onboardingPlacementStart').click()
+        ready_once()
+        print('PASS placement exam released the full database exactly once')
+    else:
+        button('onboardingPlacementSkip').click()
+        button('onboardingAccountSkip').wait_for()
+        if opening_count() or seeds:
+            raise AssertionError('placement skip alone opened the database')
+        button('onboardingAccountSkip').click()
+        ready_once()
+        profile = "localStorage.getItem('flutter.player_profile_v1')"
+        saved = page.evaluate(profile)
+        if not saved:
+            raise AssertionError('no locally saved guest profile')
+        page.reload()
+        ready_once()
+        if page.evaluate(profile) != saved:
+            raise AssertionError('guest profile changed on reload')
+        print('PASS actual guest consent released one full open, reload kept profile without reseeding')
+    page.close()
 
 
 def wait_for_part(page, paused):
@@ -214,6 +295,13 @@ def test_bridge(browser, port, expected):
         const busy = await withSeedWriter(() => window.probeStarterQA());
         if (busy.status !== 'finished' || busy.result !== false) throw new Error('busy preflight');
         if (!await window.probeStarterQA()) throw new Error('fresh origin rejected');
+        const shared = window.SharedWorker;
+        try {
+            window.SharedWorker = undefined;
+            if (await window.probeStarterQA()) throw new Error('unsupported browser accepted');
+        } finally {
+            window.SharedWorker = shared;
+        }
         if (localStorage.length || sessionStorage.length || (await caches.keys()).length ||
             (await indexedDB.databases()).length) throw new Error('preflight wrote storage');
     }""")

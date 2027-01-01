@@ -64,6 +64,7 @@ import 'package:lexicon_realms/features/library/presentation/cubit/library_cubit
 import 'package:lexicon_realms/features/library/presentation/cubit/playback_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/cubit/reader_preferences_cubit.dart';
 import 'package:lexicon_realms/features/library/presentation/media_session.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/progression_repository_impl.dart';
 import 'package:lexicon_realms/features/progression/data/repositories/wallet_storage.dart';
 import 'package:lexicon_realms/features/progression/domain/repositories/progression_repository.dart';
@@ -112,8 +113,9 @@ final GetIt sl = GetIt.instance;
 typedef SpeechInstaller = OfflineSpeech Function(AppDatabase db);
 
 /// [databaseOverride] lets widget/unit tests inject an in-memory database and
-/// skip the bundled-seed extraction + background sync.
-Future<void> initServiceLocator({
+/// skip the bundled-seed extraction + background sync. Only the opt-in web
+/// probe returns a pending onboarding decision to the app root.
+Future<GuestFirstPlay?> initServiceLocator({
   AppDatabase? databaseOverride,
   SpeechInstaller? installSpeech,
 }) async {
@@ -121,6 +123,8 @@ Future<void> initServiceLocator({
   final database = databaseOverride == null
       ? await openPlatformDatabase()
       : PlatformDatabaseHandle(database: databaseOverride);
+  final guest = database.guestFirstPlay;
+  if (guest != null && preferences.getKeys().isNotEmpty) guest.cancel();
   final speech = installSpeech != null
       ? installSpeech(database.database)
       : await platformSpeech(database.database);
@@ -149,6 +153,7 @@ Future<void> initServiceLocator({
   _registerBilling();
   _registerCloud();
   _registerBooks(loadStoryLemmaResolver);
+  return guest;
 }
 
 Future<StoryLemmaResolver> Function() _createStoryLemmaResolverLoader() {

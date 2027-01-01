@@ -7,9 +7,14 @@ import 'package:archive/archive.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/wasm.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
 import 'package:sqlite3/wasm.dart' as sqlite;
+
+// Only the loopback Playwright runner supplies this read-only preflight.
+@JS('probeStarterQA')
+external JSPromise<JSBoolean> _probeFreshOrigin();
 
 @JS('lexiconStartup.seed')
 external JSPromise<JSUint8Array> _seed();
@@ -82,6 +87,27 @@ Future<bool> _promote(AppDatabase db, Uint8List bytes, String hash) async {
 /// storage. Queries still wait for the same connection, including its stream
 /// store, and Drift still selects the existing OPFS or IndexedDB database.
 Future<PlatformDatabaseHandle> openPlatformDatabase() async {
+  if (const bool.fromEnvironment('LEXICON_DEFER_GUEST_QA') &&
+      Uri.base.host == '127.0.0.1') {
+    final guest = await GuestFirstPlay.begin(
+      devOptIn: true,
+      probeFreshOrigin: () async {
+        final probe = _probeFreshOrigin().toDart;
+        return (await probe.timeout(const Duration(seconds: 2))).toDart;
+      },
+    );
+    if (guest != null) {
+      // The actual stage and priority IDs are chosen after onboarding. Until
+      // that boundary is available, even a confirmed guest needs full data.
+      final handle = PlatformDatabaseHandle.deferredGuest(
+        guest: guest,
+        connectFull: _connect,
+      );
+      unawaited(_checkDatabase(handle.database));
+      return handle;
+    }
+  }
+
   final db = AppDatabase(DatabaseConnection.delayed(_connect()));
   unawaited(_checkDatabase(db));
   return PlatformDatabaseHandle(database: db);

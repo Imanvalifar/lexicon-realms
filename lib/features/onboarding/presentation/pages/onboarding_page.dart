@@ -111,6 +111,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   void dispose() {
+    if (_firstPlay?.guestChoiceSaved != true) _firstPlay?.cancel();
     _nameController.dispose();
     super.dispose();
   }
@@ -286,6 +287,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         settings.state.userCefrLevel == 'A1' &&
         cloud.state == const CloudState()) {
       firstPlay.guestSaved();
+    } else {
+      firstPlay?.cancel();
     }
     if (cloud.state.isAuthenticated) cloud.scheduleAutoSync();
   }

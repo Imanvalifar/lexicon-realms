@@ -60,6 +60,23 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
     _billingLifecycle = AppLifecycleListener(onResume: _billingCubit.resume);
     unawaited(_billingCubit.initialize());
     _cloudCubit = sl<CloudCubit>();
+    final guest = widget.guestFirstPlay;
+    if (guest != null) {
+      if (_settingsCubit.state.hasCompletedOnboarding ||
+          _cloudCubit.state.isAuthenticated) {
+        guest.cancel();
+      }
+      // An authenticated restore can start a sync that needs SQLite before
+      // the account screen. Release the same pending connection immediately.
+      final auth = _cloudCubit.stream.listen(
+        (state) {
+          if (state.isAuthenticated || state.isSubmittingAuth) guest.cancel();
+        },
+        onError: (Object _) => guest.cancel(),
+        onDone: guest.cancel,
+      );
+      unawaited(guest.settled.then((_) => auth.cancel()));
+    }
     _cloudLocalSubscription = _cloudCubit.localDataChanged.listen((_) {
       _progressionBloc.add(const ProgressionStarted());
       unawaited(_srsCubit.load());
@@ -79,7 +96,18 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
   }
 
   @override
+  void didUpdateWidget(LexiconRealmsApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.guestFirstPlay != widget.guestFirstPlay) {
+      // A proof belongs to the original launch and cannot follow a remount.
+      oldWidget.guestFirstPlay?.cancel();
+      widget.guestFirstPlay?.cancel();
+    }
+  }
+
+  @override
   void dispose() {
+    widget.guestFirstPlay?.cancel();
     _billingLifecycle.dispose();
     _playerNavigation.dispose();
     _cloudLocalSubscription?.cancel();

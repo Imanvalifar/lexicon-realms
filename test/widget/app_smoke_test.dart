@@ -1,5 +1,8 @@
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart' show NativeDatabase;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
+import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
@@ -9,7 +12,6 @@ import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.d
 import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
-import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,13 +25,25 @@ void main() {
       addTearDown(tester.view.reset);
 
       await sl.reset();
-      // The fixture controls the initial origin. Use the real guest controls
-      // below, without treating this already-open test database as eligible.
+      // Queue a startup query alongside the app's actual curriculum load.
       final firstPlay = (await GuestFirstPlay.begin(
         devOptIn: true,
         probeFreshOrigin: () async => true,
       ))!;
-      await initServiceLocator(databaseOverride: AppDatabase.memory());
+      var opens = 0;
+      final handle = PlatformDatabaseHandle.deferredGuest(
+        guest: firstPlay,
+        connectFull: () async {
+          opens++;
+          return DatabaseConnection(NativeDatabase.memory());
+        },
+      );
+      addTearDown(() async {
+        firstPlay.cancel();
+        await handle.database.close();
+      });
+      final probe = handle.database.customSelect('SELECT 1 AS n').getSingle();
+      await initServiceLocator(databaseOverride: handle.database);
 
       Future<void> pumpFrames(int n) async {
         for (var i = 0; i < n; i++) {
@@ -119,6 +133,7 @@ void main() {
       await pumpFrames(8);
 
       expect(firstPlay.guestChoiceSaved, isFalse);
+      expect(opens, 0);
       // Step 5 — account is optional and can be skipped.
       expect(
         find.byKey(const ValueKey('onboarding-account-skip')),
@@ -147,6 +162,8 @@ void main() {
       final settings = sl<SettingsCubit>().state;
       expect(settings.hasCompletedOnboarding, isTrue);
       expect(firstPlay.guestChoiceSaved, isTrue);
+      expect(opens, 1);
+      expect((await probe).read<int>('n'), 1);
       expect(settings.hasSelectedWorld, isTrue);
       expect(settings.hasCompletedPlacement, isTrue);
       expect(settings.userCefrLevel, 'A1');
@@ -197,6 +214,7 @@ void main() {
       expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Dark'), findsOneWidget);
       expect(find.text('Light'), findsOneWidget);
+      expect(opens, 1);
       expect(find.text('Sound Effects'), findsOneWidget);
     },
   );
