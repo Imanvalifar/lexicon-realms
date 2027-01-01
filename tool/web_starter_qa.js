@@ -1,20 +1,38 @@
 // Injected by Playwright only. An explicit synthetic guest on a disposable
 // origin is the sole supported identity. Never infer one from missing data.
+const qaOrigin = () => location.origin === 'http://127.0.0.1:' + location.port &&
+  location.href === location.origin + '/' && window === top;
+
+async function emptyOrigin() {
+  if (localStorage.length || sessionStorage.length || (await indexedDB.databases()).length) {
+    return false;
+  }
+  const root = await navigator.storage.getDirectory();
+  return (await root.keys().next()).done === true;
+}
+
+// Capture origin state before preference writes or Drift initialization. This
+// read-only check cannot attest to a future guest choice or reserve a writer.
+window.probeStarterQA = async () => {
+  try {
+    if (!qaOrigin()) return false;
+    const writer = window.lexiconStartup.url('seed_writer.mjs');
+    if (!writer.startsWith('seed_writer.mjs?v=')) return false;
+    const {withSeedWriter} = await import(new URL(writer, document.baseURI));
+    const result = await withSeedWriter(async () =>
+      await emptyOrigin() && (await caches.keys()).length === 0);
+    return result.status === 'finished' && result.result === true;
+  } catch (_) {
+    return false;
+  }
+};
+
 window.openStarterQA = async (context, initialize) => {
-  if (location.origin !== 'http://127.0.0.1:' + location.port ||
-      location.href !== location.origin + '/' || window !== top) return false;
+  if (!qaOrigin()) return false;
   const boot = window.lexiconStartup;
   const manifest = boot.starterFor(context);
   if (!manifest || manifest.stageId !== 'wildpaw_isle_1' || manifest.level !== 'A1' ||
       manifest.wordCount !== 16 || !/^starter\/[a-f0-9]{64}\.js$/.test(manifest.path)) return false;
-
-  async function emptyOrigin() {
-    if (localStorage.length || sessionStorage.length || (await indexedDB.databases()).length) {
-      return false;
-    }
-    const root = await navigator.storage.getDirectory();
-    return (await root.keys().next()).done === true;
-  }
 
   const {withSeedWriter} = await import(new URL(boot.url('seed_writer.mjs'), document.baseURI));
   const result = await withSeedWriter(async () => {

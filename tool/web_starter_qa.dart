@@ -8,6 +8,7 @@ import 'package:lexicon_realms/app/di/platform_database_web.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/features/curriculum/data/datasources/curriculum_local_data_source.dart';
 import 'package:lexicon_realms/features/curriculum/domain/entities/game_mode.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/session/domain/entities/challenge.dart';
 import 'package:lexicon_realms/features/session/domain/entities/session_config.dart';
 import 'package:lexicon_realms/features/session/presentation/bloc/game_session_bloc.dart';
@@ -16,6 +17,9 @@ import 'package:lexicon_realms/features/session/presentation/bloc/game_session_s
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
 import 'package:lexicon_realms/features/vocabulary/data/datasources/local_vocabulary_data_source.dart';
+
+@JS('probeStarterQA')
+external JSPromise<JSBoolean> _probeFreshOrigin();
 
 @JS('openStarterQA')
 external JSPromise<JSBoolean> _open(JSAny? context, JSFunction initialize);
@@ -126,6 +130,23 @@ Future<void> main() async {
     'Unexpected first stage',
   );
 
+  // The real onboarding boundary must refuse even this empty, supported
+  // origin without guest consent. The synthetic fixture below is separate.
+  final pending = await GuestFirstPlay.begin(
+    devOptIn: const bool.fromEnvironment('LEXICON_STARTER_QA'),
+    probeFreshOrigin: () async => (await _probeFreshOrigin().toDart).toDart,
+  );
+  _check(
+    pending != null &&
+        !pending.takeFor(
+          config,
+          priorityWordIds: const [],
+          guestStillVerified: true,
+          databaseUnopened: true,
+          starterSupported: true,
+        ),
+    'Empty storage alone must never authorize first play',
+  );
   final db = await _install(config);
   await initServiceLocator(databaseOverride: db);
   final bloc = sl<GameSessionBloc>(param1: config, param2: 1);

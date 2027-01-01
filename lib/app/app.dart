@@ -13,6 +13,7 @@ import 'package:lexicon_realms/features/guides/domain/guide.dart';
 import 'package:lexicon_realms/features/guides/presentation/guide_host.dart';
 import 'package:lexicon_realms/features/home/presentation/pages/root_shell_page.dart';
 import 'package:lexicon_realms/features/library/presentation/player_navigation.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/placement/presentation/pages/placement_intro_page.dart';
 import 'package:lexicon_realms/features/progression/presentation/bloc/progression_bloc.dart';
@@ -26,7 +27,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Root widget providing single shared instances of app-wide BLoCs/Cubits.
 class LexiconRealmsApp extends StatefulWidget {
-  const LexiconRealmsApp({super.key});
+  const LexiconRealmsApp({super.key, this.guestFirstPlay});
+
+  final GuestFirstPlay? guestFirstPlay;
 
   @override
   State<LexiconRealmsApp> createState() => _LexiconRealmsAppState();
@@ -118,7 +121,10 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
             locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: _AppGate(settings: settings),
+            home: _AppGate(
+              settings: settings,
+              guestFirstPlay: widget.guestFirstPlay,
+            ),
             onGenerateRoute: AppRouter.onGenerateRoute,
           );
         },
@@ -131,15 +137,19 @@ class _LexiconRealmsAppState extends State<LexiconRealmsApp> {
 /// shell. The switcher gives the hand-off a soft fade/scale instead of a hard
 /// screen cut once onboarding completes.
 class _AppGate extends StatelessWidget {
-  const _AppGate({required this.settings});
+  const _AppGate({required this.settings, required this.guestFirstPlay});
 
   final AppSettings settings;
+  final GuestFirstPlay? guestFirstPlay;
 
   @override
   Widget build(BuildContext context) {
     final Widget child;
     if (!settings.hasCompletedOnboarding) {
-      child = const OnboardingPage(key: ValueKey('onboarding'));
+      child = OnboardingPage(
+        key: const ValueKey('onboarding'),
+        guestFirstPlay: guestFirstPlay,
+      );
     } else if (!settings.hasCompletedPlacement) {
       child = const PlacementIntroPage(key: ValueKey('placement'));
     } else {

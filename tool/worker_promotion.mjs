@@ -179,6 +179,7 @@ export async function testBridge(expected) {
     check(!await window.openStarterQA({...guest, ...change}, refused), 'ineligible context');
   }
   localStorage.setItem('flutter.profile', 'existing');
+  check(!await window.probeStarterQA(), 'stored profile passed preflight');
   check(!await window.openStarterQA(guest, refused), 'returning profile');
   localStorage.removeItem('flutter.profile');
   let corrupt = false;
@@ -192,6 +193,7 @@ export async function testBridge(expected) {
   let db;
   check(await window.openStarterQA(guest, async (bytes, id) => {
     check('starter:' + id === expected.version, 'starter identity');
+    check(!await window.probeStarterQA(), 'preflight during installation');
     check(!await window.openStarterQA(guest, refused), 'second initializer');
     db = await open('starter', expected, false, bytes);
     return true;

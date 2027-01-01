@@ -6,6 +6,7 @@ import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_t
 import 'package:lexicon_realms/features/home/presentation/widgets/library_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/trophies_tab.dart';
+import 'package:lexicon_realms/features/onboarding/domain/services/guest_first_play.dart';
 import 'package:lexicon_realms/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:lexicon_realms/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
@@ -22,6 +23,12 @@ void main() {
       addTearDown(tester.view.reset);
 
       await sl.reset();
+      // The fixture controls the initial origin. Use the real guest controls
+      // below, without treating this already-open test database as eligible.
+      final firstPlay = (await GuestFirstPlay.begin(
+        devOptIn: true,
+        probeFreshOrigin: () async => true,
+      ))!;
       await initServiceLocator(databaseOverride: AppDatabase.memory());
 
       Future<void> pumpFrames(int n) async {
@@ -31,7 +38,7 @@ void main() {
       }
 
       await tester.runAsync(() async {
-        await tester.pumpWidget(const LexiconRealmsApp());
+        await tester.pumpWidget(LexiconRealmsApp(guestFirstPlay: firstPlay));
         await Future<void>.delayed(const Duration(milliseconds: 500));
         await tester.pump();
       });
@@ -111,6 +118,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('onboarding-placement-skip')));
       await pumpFrames(8);
 
+      expect(firstPlay.guestChoiceSaved, isFalse);
       // Step 5 — account is optional and can be skipped.
       expect(
         find.byKey(const ValueKey('onboarding-account-skip')),
@@ -124,7 +132,9 @@ void main() {
       // before advancing the app gate's animation in the test clock.
       for (
         var i = 0;
-        i < 30 && !sl<SettingsCubit>().state.hasCompletedOnboarding;
+        i < 30 &&
+            (!sl<SettingsCubit>().state.hasCompletedOnboarding ||
+                !firstPlay.guestChoiceSaved);
         i++
       ) {
         await tester.pump();
@@ -136,6 +146,7 @@ void main() {
 
       final settings = sl<SettingsCubit>().state;
       expect(settings.hasCompletedOnboarding, isTrue);
+      expect(firstPlay.guestChoiceSaved, isTrue);
       expect(settings.hasSelectedWorld, isTrue);
       expect(settings.hasCompletedPlacement, isTrue);
       expect(settings.userCefrLevel, 'A1');

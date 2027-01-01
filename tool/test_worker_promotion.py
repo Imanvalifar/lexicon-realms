@@ -174,6 +174,7 @@ def test_bridge(browser, port, expected):
                     get() { throw new DOMException('Denied', 'SecurityError'); }
                 });
             }
+            if (await window.probeStarterQA()) throw new Error('unsafe probe for ' + storage);
             const guest = {newGuest:true, hasProfile:false, hasDatabase:false, isReview:false,
                            level:'A1', stageId:'wildpaw_isle_1'};
             const opened = await window.openStarterQA(guest, () => {
@@ -208,6 +209,15 @@ def test_bridge(browser, port, expected):
     page.route('**/starter/*.js', bad_starter_once)
     page.route('**/seed-parts/*.json', corrupt_once)
     page.goto(f'http://127.0.0.1:{port}/')
+    page.evaluate("""async () => {
+        const {withSeedWriter} = await import('./seed_writer.mjs');
+        const busy = await withSeedWriter(() => window.probeStarterQA());
+        if (busy.status !== 'finished' || busy.result !== false) throw new Error('busy preflight');
+        if (!await window.probeStarterQA()) throw new Error('fresh origin rejected');
+        if (localStorage.length || sessionStorage.length || (await caches.keys()).length ||
+            (await indexedDB.databases()).length) throw new Error('preflight wrote storage');
+    }""")
+    print('PASS read-only preflight refused busy writer, accepted clean origin')
     if seen or starts:
         raise AssertionError('startup fetched starter or seed parts')
     page.evaluate("""hashes => {
