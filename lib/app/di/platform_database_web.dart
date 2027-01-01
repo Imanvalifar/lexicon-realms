@@ -8,9 +8,14 @@ import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/wasm.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/features/vocabulary/data/database/app_database.dart';
+import 'package:lexicon_realms/features/vocabulary/data/database/web_starter_promotion.dart';
+import 'package:sqlite3/wasm.dart' as sqlite;
 
 @JS('lexiconStartup.seed')
 external JSPromise<JSUint8Array> _seed();
+
+@JS('lexiconStartup.resumeSeed')
+external JSPromise<JSString> _resumeSeed(JSFunction matches, JSFunction commit);
 
 @JS('lexiconStartup.retry')
 external JSPromise<JSAny?> _retry(JSString state);
@@ -20,6 +25,58 @@ external void _databaseState(JSString state);
 
 @JS('lexiconStartup.url')
 external JSString _assetUrl(JSString name);
+
+Uri get _sqliteUri => Uri.base.resolve(_assetUrl('sqlite3.wasm'.toJS).toDart);
+
+enum WebSeedResume { unavailable, busy, unchanged, promoted }
+
+/// Explicit resume for a previously installed starter. Never invoked by
+/// normal startup. On failure, keep the current database and retry this
+/// operation after recovery. Never initialize a second player database.
+Future<WebSeedResume> resumeWebStarter(AppDatabase db) async {
+  JSPromise<JSBoolean> matches(JSString hash) =>
+      db.isWebStarterFor(hash.toDart).then((ok) => ok.toJS).toJS;
+
+  JSPromise<JSBoolean> commit(JSUint8Array bytes, JSString hash) =>
+      _promote(db, bytes.toDart, hash.toDart).then((ok) => ok.toJS).toJS;
+
+  final result = await _resumeSeed(matches.toJS, commit.toJS).toDart;
+  return WebSeedResume.values.byName(result.toDart);
+}
+
+// Only the bootstrap's verified raw bytes reach this callback. The source
+// uses a separate in-memory VFS and never touches OPFS or IndexedDB.
+Future<bool> _promote(AppDatabase db, Uint8List bytes, String hash) async {
+  const path = '/verified.sqlite';
+  final engine = await sqlite.WasmSqlite3.loadFromUrl(_sqliteUri);
+  final vfs = sqlite.InMemoryFileSystem();
+  final file = vfs.xOpen(
+    sqlite.Sqlite3Filename(path),
+    sqlite.SqlFlag.SQLITE_OPEN_CREATE,
+  ).file;
+  try {
+    file.xWrite(bytes, 0);
+  } finally {
+    file.xClose();
+  }
+  engine.registerVirtualFileSystem(vfs, makeDefault: true);
+  try {
+    final raw = engine.open(path, mode: sqlite.OpenMode.readOnly);
+    final source = AppDatabase(
+      WasmDatabase.opened(raw, enableMigrations: false),
+    );
+    try {
+      return await db.promoteWebStarter(
+        verifiedFull: source,
+        fullScriptSha256: hash,
+      );
+    } finally {
+      await source.close();
+    }
+  } finally {
+    engine.unregisterVirtualFileSystem(vfs);
+  }
+}
 
 /// Let the real settings and profile UI start while Drift probes browser
 /// storage. Queries still wait for the same connection, including its stream
@@ -36,7 +93,7 @@ Future<DatabaseConnection> _connect() async {
     try {
       final result = await WasmDatabase.open(
         databaseName: 'lexicon_realms',
-        sqlite3Uri: Uri.base.resolve(_assetUrl('sqlite3.wasm'.toJS).toDart),
+        sqlite3Uri: _sqliteUri,
         driftWorkerUri: Uri.base.resolve(
           _assetUrl('drift_worker.js'.toJS).toDart,
         ),

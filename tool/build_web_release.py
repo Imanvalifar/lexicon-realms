@@ -11,6 +11,7 @@ Run: python tool/build_web_release.py
 
 from __future__ import annotations
 
+import argparse
 import base64
 import hashlib
 import json
@@ -21,24 +22,40 @@ import subprocess
 import sys
 from urllib.parse import quote
 
+if __package__:
+    from .startup_recovery import stage_recovery
+    from .web_starter import stage_starter
+else:
+    from startup_recovery import stage_recovery
+    from web_starter import stage_starter
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_WEB = os.path.join(ROOT, 'build', 'web')
 RELEASE_DIR = os.path.join(ROOT, 'web_release')
 
 
-def version_startup_files(site: Path) -> None:
+def version_startup_files(site: Path, *, startup_recovery=False) -> None:
+    if startup_recovery:
+        stage_recovery(site)
+
     def digest(name: str) -> str:
         value = hashlib.sha256((site / name).read_bytes()).digest()
         return base64.b64encode(value).decode('ascii')
 
-    names = ('main.dart.js', 'vocab_seed.js', 'sfx_bundle.js', 'drift_worker.js', 'sqlite3.wasm')
+    names = ('main.dart.js', 'vocab_seed.js', 'sfx_bundle.js', 'drift_worker.js',
+             'sqlite3.wasm', 'seed_writer.mjs', 'seed_parts.mjs')
     hashes = {name: digest(name) for name in names}
     bootstrap = site / 'flutter_bootstrap.js'
     source = bootstrap.read_text(encoding='utf8')
     marker = '/* release hashes */ {}'
     if source.count(marker) != 1:
         raise SystemExit('Missing startup asset hash marker')
-    bootstrap.write_text(source.replace(marker, json.dumps(hashes)), encoding='utf8')
+    starter_marker = '/* starter manifest */ null'
+    if source.count(starter_marker) != 1:
+        raise SystemExit('Missing starter manifest marker')
+    manifest = stage_starter(site, hashes['vocab_seed.js'])
+    source = source.replace(marker, json.dumps(hashes))
+    bootstrap.write_text(source.replace(starter_marker, json.dumps(manifest)), encoding='utf8')
 
     # Match the preload and real script URL, and invalidate cached bootstrap
     # whenever the main app or any of its lazy resources changes.
@@ -53,6 +70,10 @@ def version_startup_files(site: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--startup-recovery', action='store_true',
+                        help='Stage the opt-in startup delivery worker for private QA')
+    args = parser.parse_args()
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_seed.py')], cwd=ROOT, check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tool', 'build_web_audio.py')], cwd=ROOT, check=True)
     flutter = 'flutter.bat' if os.name == 'nt' else 'flutter'
@@ -88,7 +109,7 @@ def main() -> None:
             elif entry.name not in ('canvaskit.js', 'canvaskit.wasm'):
                 entry.unlink()
 
-    version_startup_files(site)
+    version_startup_files(site, startup_recovery=args.startup_recovery)
 
     total = sum(
         os.path.getsize(os.path.join(dp, f))

@@ -318,38 +318,40 @@ class AppDatabase extends _$AppDatabase {
     return {for (final r in rows) r.key: r.value};
   }
 
+  // Shared by attached-file sync and isolated web starter promotion.
+  static const tablesInDeleteOrder = [
+    'expression_translations',
+    'expression_senses',
+    'expressions',
+    'word_categories',
+    'word_forms',
+    'word_phonetics',
+    'sense_translations',
+    'word_senses',
+    'words',
+    'categories',
+    'curated_words',
+    'dataset_meta',
+  ];
+  static const tablesInInsertOrder = [
+    'words',
+    'word_senses',
+    'sense_translations',
+    'word_phonetics',
+    'word_forms',
+    'categories',
+    'word_categories',
+    'expressions',
+    'expression_senses',
+    'expression_translations',
+    'curated_words',
+    'dataset_meta',
+  ];
+
   /// Replaces every dictionary table inside a single transaction using rows
   /// copied from an attached, validated seed database ([seedAlias]).
   /// App-owned tables (progress, sessions, favorites...) are untouched.
   Future<void> replaceDictionaryFrom(String seedAlias) async {
-    const tablesInDeleteOrder = [
-      'expression_translations',
-      'expression_senses',
-      'expressions',
-      'word_categories',
-      'word_forms',
-      'word_phonetics',
-      'sense_translations',
-      'word_senses',
-      'words',
-      'categories',
-      'curated_words',
-      'dataset_meta',
-    ];
-    const tablesInInsertOrder = [
-      'words',
-      'word_senses',
-      'sense_translations',
-      'word_phonetics',
-      'word_forms',
-      'categories',
-      'word_categories',
-      'expressions',
-      'expression_senses',
-      'expression_translations',
-      'curated_words',
-      'dataset_meta',
-    ];
     await transaction(() async {
       for (final table in tablesInDeleteOrder) {
         await customStatement('DELETE FROM $table');
