@@ -17,6 +17,19 @@ async function emptyDatabaseStorage() {
 
 // Capture origin state before preference writes or Drift initialization. This
 // read-only check cannot attest to a future guest choice or reserve a writer.
+function guestStatus(code) {
+  try {
+    performance.mark('lexicon-guest-status-' + code);
+  } catch (_) {
+    // Diagnostics are best effort.
+  }
+}
+
+function refusePreview(code) {
+  guestStatus(code);
+  return false;
+}
+
 let previewPending = false;
 window.probeStarterQA = async () => {
   previewPending = false;
@@ -45,27 +58,32 @@ window.probeStarterQA = async () => {
 window.previewGuestStarterQA = async (profile, stage) => {
   const pending = previewPending;
   previewPending = false;
-  if (!pending || !qaOrigin()) return false;
+  if (!pending) return refusePreview('preflight-token-missing');
+  if (!qaOrigin()) return refusePreview('origin-mismatch');
   try {
     const boot = window.lexiconStartup;
     const {withSeedWriter} = await import(new URL(boot.url('seed_writer.mjs'), document.baseURI));
     const result = await withSeedWriter(async () => {
-      if (!await emptyDatabaseStorage() || (await caches.keys()).length) return false;
+      if (!await emptyDatabaseStorage()) return refusePreview('database-storage-present');
+      if ((await caches.keys()).length) return refusePreview('cache-storage-present');
       const saved = JSON.parse(localStorage.getItem('flutter.player_profile_v1'));
-      if (typeof saved !== 'string' || saved !== profile) return false;
+      if (typeof saved !== 'string' || saved !== profile) return refusePreview('stored-profile-mismatch');
       const hero = JSON.parse(saved);
       if (hero.level !== 1 || hero.totalXp !== 0 ||
-          JSON.stringify(hero.stageRecords) !== '{}') return false;
+          JSON.stringify(hero.stageRecords) !== '{}') return refusePreview('stored-profile-shape');
       const manifest = boot.starterFor({
         newGuest: true, hasProfile: false, hasDatabase: false,
         isReview: stage.isReview, level: stage.level, stageId: stage.stageId
       });
-      return manifest?.level === 'A1' && manifest.stageId === 'wildpaw_isle_1' &&
-        manifest.wordCount === 16;
+      if (manifest?.level !== 'A1' || manifest.stageId !== 'wildpaw_isle_1' ||
+          manifest.wordCount !== 16) return refusePreview('manifest-refused');
+      guestStatus('manifest-accepted');
+      return true;
     });
-    return result.status === 'finished' && result.result === true;
+    if (result.status !== 'finished') return refusePreview('writer-unavailable');
+    return result.result === true;
   } catch (_) {
-    return false;
+    return refusePreview('selector-exception');
   }
 };
 

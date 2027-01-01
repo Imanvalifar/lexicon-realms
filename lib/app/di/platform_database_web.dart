@@ -41,6 +41,15 @@ external void _databaseState(JSString state);
 @JS('lexiconStartup.url')
 external JSString _assetUrl(JSString name);
 
+// Only called from the loopback QA flow. Keep codes independent of user data.
+void _guestStatus(String code) {
+  try {
+    _mark('lexicon-guest-status-$code'.toJS);
+  } catch (_) {
+    // Diagnostics must never interfere with the full database fallback.
+  }
+}
+
 Uri get _sqliteUri => Uri.base.resolve(_assetUrl('sqlite3.wasm'.toJS).toDart);
 
 enum WebSeedResume { unavailable, busy, unchanged, promoted }
@@ -102,8 +111,18 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
     final guest = await GuestFirstPlay.begin(
       devOptIn: true,
       probeFreshOrigin: () async {
-        final probe = _probeFreshOrigin().toDart;
-        return (await probe.timeout(const Duration(seconds: 2))).toDart;
+        try {
+          final probe = _probeFreshOrigin().toDart;
+          final fresh = (await probe.timeout(const Duration(seconds: 2))).toDart;
+          _guestStatus(fresh ? 'preflight-accepted' : 'preflight-refused');
+          return fresh;
+        } on TimeoutException {
+          _guestStatus('preflight-timeout');
+          rethrow;
+        } catch (_) {
+          _guestStatus('preflight-exception');
+          rethrow;
+        }
       },
     );
     if (guest != null) {
@@ -111,16 +130,23 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
         guest: guest,
         connectFull: () async {
           if (guest.guestChoiceSaved) {
+            _guestStatus('guest-confirmed');
             try {
               final selected = await _previewFirstStage(guest).timeout(
                 const Duration(seconds: 2),
               );
               if (selected && guest.guestChoiceSaved) {
                 _mark('lexicon-guest-starter-candidate'.toJS);
+              } else if (selected) {
+                _guestStatus('guest-cancelled-after-preview');
               }
+            } on TimeoutException {
+              _guestStatus('preview-timeout');
             } catch (_) {
-              // Missing QA hook, blocked storage or invalid campaign.
+              _guestStatus('preview-exception');
             }
+          } else {
+            _guestStatus('guest-unconfirmed-at-open');
           }
           return _connect();
         },
@@ -140,10 +166,21 @@ Future<PlatformDatabaseHandle> openPlatformDatabase() async {
 Future<bool> _previewFirstStage(GuestFirstPlay guest) async {
   final stages = await CurriculumLocalDataSourceImpl().loadStages();
   final config = SessionConfig.fromStage(stages.first);
-  if (!GuestFirstPlay.matchesStarterStage(config)) return false;
+  if (!GuestFirstPlay.matchesStarterStage(config)) {
+    _guestStatus('stage-mismatch');
+    return false;
+  }
   final prefs = await SharedPreferences.getInstance();
   final profile = prefs.getString(AppConstants.kPlayerProfileKey);
-  if (!guest.guestChoiceSaved || profile == null) return false;
+  if (!guest.guestChoiceSaved) {
+    _guestStatus('guest-cancelled-before-preview');
+    return false;
+  }
+  if (profile == null) {
+    _guestStatus('profile-missing-in-preferences');
+    return false;
+  }
+  _guestStatus('preview-hook-called');
   final stage = {
     'level': config.cefrLevels.single,
     'stageId': config.stageId,

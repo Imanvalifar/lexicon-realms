@@ -140,7 +140,10 @@ def test_guest(browser, port, action):
                                timeout=45000)
         marks = page.evaluate("performance.getEntriesByName('lexicon-guest-starter-candidate').length")
         if marks != int(candidate):
-            raise AssertionError(('unexpected starter candidate count', marks, candidate))
+            statuses = page.evaluate("""() => performance.getEntriesByType('mark')
+                .map(entry => entry.name)
+                .filter(name => name.startsWith('lexicon-guest-status-'))""")
+            raise AssertionError(('unexpected starter candidate count', marks, candidate, statuses))
         if opening_count() != 1 or len(seeds) != 1 or unexpected:
             raise AssertionError((opening_count(), seeds, unexpected))
 
@@ -331,6 +334,12 @@ def test_bridge(browser, port, expected):
         if (!await window.probeStarterQA()) throw new Error('missing preflight');
         localStorage.setItem(key, JSON.stringify('changed'));
         if (await preview(profile, stage)) throw new Error('replaced profile accepted');
+        for (const code of ['stored-profile-mismatch', 'manifest-refused',
+                            'manifest-accepted', 'preflight-token-missing']) {
+            if (!performance.getEntriesByName('lexicon-guest-status-' + code).length) {
+                throw new Error('missing diagnostic ' + code);
+            }
+        }
         if ((await indexedDB.databases()).length || (await caches.keys()).length ||
             performance.getEntriesByType('resource').some(r =>
                 /\/(starter|seed-parts)\/|vocab_seed/.test(r.name))) throw new Error('preview wrote or fetched');
