@@ -1,10 +1,12 @@
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart' show NativeDatabase;
+import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lexicon_realms/app/app.dart';
 import 'package:lexicon_realms/app/di/platform_database.dart';
 import 'package:lexicon_realms/app/di/service_locator.dart';
 import 'package:lexicon_realms/app/theme/world_mode.dart';
+import 'package:lexicon_realms/core/services/storage_service.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/lexicon_book_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/library_tab.dart';
 import 'package:lexicon_realms/features/home/presentation/widgets/map/treasure_map_tab.dart';
@@ -25,25 +27,55 @@ void main() {
       addTearDown(tester.view.reset);
 
       await sl.reset();
-      // Queue a startup query alongside the app's actual curriculum load.
-      final firstPlay = (await GuestFirstPlay.begin(
-        devOptIn: true,
-        probeFreshOrigin: () async => true,
-      ))!;
+      // Keep the delayed connection, probe and their deadlines on real time.
+      const deadline = Duration(seconds: 5);
+      late final GuestFirstPlay firstPlay;
+      late final Future<int> probe;
       var opens = 0;
-      final handle = PlatformDatabaseHandle.deferredGuest(
-        guest: firstPlay,
-        connectFull: () async {
-          opens++;
-          return DatabaseConnection(NativeDatabase.memory());
-        },
-      );
-      addTearDown(() async {
-        firstPlay.cancel();
-        await handle.database.close();
+      await tester.runAsync(() async {
+        firstPlay = (await GuestFirstPlay.begin(
+          devOptIn: true,
+          probeFreshOrigin: () async => true,
+        ))!;
+        final handle = PlatformDatabaseHandle.deferredGuest(
+          guest: firstPlay,
+          connectFull: () async {
+            opens++;
+            return DatabaseConnection(NativeDatabase.memory());
+          },
+        );
+        probe = handle.database
+            .customSelect('SELECT 1 AS n')
+            .getSingle()
+            .then((row) => row.read<int>('n'));
+        addTearDown(() async {
+          firstPlay.cancel();
+          try {
+            await probe.timeout(deadline);
+          } finally {
+            await handle.database.close().timeout(deadline);
+          }
+        });
+
+        // Match web preference storage during DI only. Android's wallet
+        // reads SQLite before the user can release the onboarding gate.
+        final previous = foundation.debugDefaultTargetPlatformOverride;
+        try {
+          foundation.debugDefaultTargetPlatformOverride =
+              foundation.TargetPlatform.linux;
+          await initServiceLocator(databaseOverride: handle.database).timeout(
+            deadline,
+            onTimeout: () => throw StateError(
+              'DI must finish while the guest database is still pending',
+            ),
+          );
+        } finally {
+          foundation.debugDefaultTargetPlatformOverride = previous;
+        }
       });
-      final probe = handle.database.customSelect('SELECT 1 AS n').getSingle();
-      await initServiceLocator(databaseOverride: handle.database);
+      expect(tester.takeException(), isNull);
+      expect(sl<StorageService>(), isA<SharedPreferencesStorageService>());
+      expect(opens, 0);
 
       Future<void> pumpFrames(int n) async {
         for (var i = 0; i < n; i++) {
@@ -163,7 +195,7 @@ void main() {
       expect(settings.hasCompletedOnboarding, isTrue);
       expect(firstPlay.guestChoiceSaved, isTrue);
       expect(opens, 1);
-      expect((await probe).read<int>('n'), 1);
+      expect(await tester.runAsync(() => probe.timeout(deadline)), 1);
       expect(settings.hasSelectedWorld, isTrue);
       expect(settings.hasCompletedPlacement, isTrue);
       expect(settings.userCefrLevel, 'A1');
