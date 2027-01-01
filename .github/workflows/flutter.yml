@@ -38,8 +38,29 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Test
         run: flutter test --no-pub --reporter expanded
+      - name: Install local Chromium startup test driver
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check playwright==1.62.0
+          CHROME=$(command -v chromium || command -v google-chrome)
+          test -x "$CHROME"
+          mkdir -p "$RUNNER_TEMP/qa-bin"
+          ln -s "$CHROME" "$RUNNER_TEMP/qa-bin/chromium"
+          echo "$RUNNER_TEMP/qa-bin" >> "$GITHUB_PATH"
+      - name: Verify startup packaging and database transactions
+        run: |
+          python3 -B tool/test_web_starter.py -v
+          python3 -B tool/test_web_seed_parts.py -v
+          python3 -B tool/test_seed_writer.py
+          python3 -B tool/test_worker_promotion.py
+          python3 -B tool/test_worker_promotion.py --bridge
+          python3 -B tool/test_worker_promotion.py --tabs
       - name: Compile release web client
-        run: python3 tool/build_web_release.py
+        run: python3 tool/build_web_release.py --startup-recovery
+      - name: Verify actual compiled web startup recovery
+        run: |
+          python3 -Bu tool/test_startup_recovery.py --stalls --site web_release
+          python3 -Bu tool/test_startup_fonts.py --site web_release
       - name: Verify animation and measure frame delivery in Chrome
         run: python3 tool/profile_living_web.py
       - name: Compile unsigned Android App Bundle

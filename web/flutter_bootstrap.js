@@ -6,6 +6,10 @@
   // works with the original relative paths.
   const hashes = /* release hashes */ {};
   const url = path => hashes[path] ? path + '?v=' + encodeURIComponent(hashes[path]) : path;
+  const starter = /* starter manifest */ null;
+  const fullHash = hashes['vocab_seed.js'];
+  const boundStarter = starter?.format === 1 && starter.state === 'incomplete' &&
+    /^[A-Za-z0-9+/]{43}=$/.test(fullHash) && starter.fullIntegrity === 'sha256-' + fullHash;
   const requests = new Map();
   const failed = new Set();
 
@@ -62,6 +66,34 @@
     url,
     database: lexiconBoot.database,
     retry: lexiconBoot.retry,
+    // Selection only. Drift still initializes exclusively from the full seed.
+    // Missing or ambiguous profile, placement or storage state fails closed.
+    starterFor(context) {
+      if (!boundStarter ||
+          context?.newGuest !== true || context.hasProfile !== false ||
+          context.hasDatabase !== false || context.isReview !== false ||
+          context.level !== starter.level || context.stageId !== starter.stageId) {
+        return null;
+      }
+      return {...starter};
+    },
+    // Explicit resume only. Neither the manifest nor the source bytes come
+    // from the caller. Keep the lock until Dart has committed or rolled back.
+    async resumeSeed(matches, commit) {
+      if (!boundStarter || !window.crypto?.subtle || !window.DecompressionStream ||
+          !window.AbortSignal?.timeout || !('caches' in window)) return 'unavailable';
+      const scriptId = Array.from(atob(fullHash),
+        c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+      const {withSeedWriter} = await import(new URL(url('seed_writer.mjs'), document.baseURI));
+      const result = await withSeedWriter(async () => {
+        if (await matches(scriptId) !== true) return 'unchanged';
+        const {downloadSeed} = await import(new URL(url('seed_parts.mjs'), document.baseURI));
+        const bytes = await downloadSeed(starter);
+        if (await matches(scriptId) !== true) return 'unchanged';
+        return await commit(bytes, scriptId) === true ? 'promoted' : 'unchanged';
+      });
+      return result.status === 'finished' ? result.result : result.status;
+    },
     seed() {
       if (!pendingSeed) {
         lexiconBoot.database('seed');

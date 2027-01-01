@@ -105,6 +105,24 @@
       retry.textContent = resume.textContent = label('Try again', 'تلاش دوباره');
       const reload = () => location.reload();
       retry.onclick = reload;
+      // A first visit can fail before the normal post-frame registration.
+      // Only a deliberate retry may wait for recovery support.
+      if (/* prepare startup retry */ false && 'serviceWorker' in navigator) {
+        retry.onclick = async () => {
+          retry.disabled = true;
+          try {
+            if (!navigator.serviceWorker.controller) {
+              await Promise.race([
+                navigator.serviceWorker.register('offline.js').then(() => navigator.serviceWorker.ready),
+                new Promise(resolve => setTimeout(resolve, 3000))
+              ]);
+            }
+          } catch (_) {
+            // A denied or unavailable worker must never disable normal retry.
+          }
+          if (!firstFrame) reload();
+        };
+      }
       let firstFrame = false;
       function failed() {
         if (firstFrame) return;
