@@ -104,8 +104,11 @@ def test_versions(context, site, url, bodies, seen, failures):
     print('PASS A -> B outage failed closed, B retry matched, rollback A matched with zero font requests')
 
 
-def run(source, site):
-    stage_fixture(source, site)
+def run(source, site, *, staged=False):
+    if staged:
+        shutil.copytree(source, site, dirs_exist_ok=True)
+    else:
+        stage_fixture(source, site)
     (site / 'blank.html').write_text('<!doctype html><title>Version test</title>')
     assert (source / 'assets/FontManifest.json').read_bytes() == (site / 'assets/FontManifest.json').read_bytes()
     bodies = font_urls(site)
@@ -170,4 +173,9 @@ def run(source, site):
 
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as tmp:
-        run(Path(sys.argv[1]), Path(tmp))
+        if len(sys.argv) == 3 and sys.argv[1] == "--site":
+            run(Path(sys.argv[2]), Path(tmp), staged=True)
+        elif len(sys.argv) == 2:
+            run(Path(sys.argv[1]), Path(tmp))
+        else:
+            raise SystemExit("usage: test_startup_fonts.py [--site] PATH")

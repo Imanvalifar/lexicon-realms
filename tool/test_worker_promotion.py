@@ -107,6 +107,7 @@ def test_tabs(browser, port, expected):
     owner, rival = ctx.new_page(), ctx.new_page()
     opened = []
     rival.on('worker', lambda worker: opened.append(worker.url))
+    rival.on('console', lambda msg: print(msg.text, flush=True) if msg.text.startswith('QA lockedImport') else None)
     for page in (owner, rival):
         page.goto(f'http://127.0.0.1:{port}/')
         page.evaluate("""async hashes => {

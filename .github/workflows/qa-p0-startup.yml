@@ -49,6 +49,7 @@ jobs:
           python3 -B tool/test_web_starter.py -v
           python3 -B tool/test_web_seed_parts.py -v
           python3 -B tool/test_seed_writer.py
+          python3 -B tool/test_worker_promotion.py
           python3 -B tool/test_worker_promotion.py --bridge
           python3 -B tool/test_worker_promotion.py --tabs
       - name: Compile real opt-in Lexicon web client
@@ -60,7 +61,7 @@ jobs:
         run: python3 -Bu tool/test_startup_recovery.py --stalls --site web_release
       - name: Test actual compiled Lexicon font cache and rollback
         if: always() && steps.compile.outcome == 'success'
-        run: python3 -Bu tool/test_startup_fonts.py build/web
+        run: python3 -Bu tool/test_startup_fonts.py --site web_release
       - name: Capture actual compiled app cold and warm frames
         if: always() && steps.compile.outcome == 'success'
         run: |

@@ -245,7 +245,10 @@ export async function lockedImport(expected, first, complete = false) {
       if (!complete) {
         check(await snapshot(db, all) === localStorage.before, 'partial import after owner loss');
       }
+      const readMarkers = async () => ({seed: await db.rows("SELECT value FROM dataset_meta WHERE key='web_seed_state'"), version: await db.rows("SELECT value FROM app_meta WHERE key='local_dataset_version'"), words: await db.rows('SELECT count(*) FROM words')});
+      console.log('QA lockedImport before', complete, JSON.stringify(await readMarkers()));
       const result = await promote(db, source, expected.version);
+      console.log('QA lockedImport after', complete, result, JSON.stringify(await readMarkers()));
       check(await snapshot(db, user) === localStorage.progress, 'progress changed');
       check((await db.rows("SELECT value FROM app_meta WHERE key='test.user'"))[0][0]
         === 'retained', 'metadata changed');
