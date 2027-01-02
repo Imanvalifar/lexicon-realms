@@ -1,0 +1,116 @@
+name: Anardoni iOS release
+run-name: Anardoni iOS ${{ inputs.version }}+${{ inputs.build }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'iOS marketing version, e.g. 1.0.1 (must be new)'
+        required: true
+        type: string
+      build:
+        description: 'Positive unique iOS build number, e.g. 2'
+        required: true
+        type: string
+      release_notes:
+        description: 'Accurate release notes for Anardoni review'
+        required: true
+        type: string
+      source_sha:
+        description: 'Exact verified full main commit SHA to build'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: anardoni-ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 55
+    environment: anardoni-release
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_BUILD: ${{ inputs.build }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+    steps:
+      - name: Validate release input
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re
+          for name,pattern in (('RELEASE_VERSION',r'\d+\.\d+\.\d+'),('RELEASE_BUILD',r'[1-9]\d{0,8}'),('SOURCE_SHA',r'[a-f0-9]{40}')):
+              if not re.fullmatch(pattern,os.environ[name]):
+                  raise SystemExit('Invalid '+name)
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release tooling and exact main ancestry
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          python3 -m unittest discover -s tool -p test_anardoni_release.py
+          mkdir -p "$RUNNER_TEMP/lexicon-store"
+          cp tool/anardoni_release.py "$RUNNER_TEMP/lexicon-store/anardoni_release.py"
+          git checkout --detach "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Install pinned Flutter
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          flutter config --no-analytics
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+      - name: Compile physical iOS release without signing
+        run: flutter build ios --release --no-codesign --no-pub --build-name="$RELEASE_VERSION" --build-number="$RELEASE_BUILD"
+      - name: Verify and package IPA privately
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          test -d "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")
+          lipo -archs "$app/$exe" | grep -qw arm64
+          xcrun vtool -show-build "$app/$exe"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = com.lexiconrealms.lexiconRealms
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")" = "$RELEASE_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Info.plist")" = "$RELEASE_BUILD"
+          mkdir -p "$RUNNER_TEMP/lexicon-store/Payload"
+          ditto "$app" "$RUNNER_TEMP/lexicon-store/Payload/Runner.app"
+          cd "$RUNNER_TEMP/lexicon-store"
+          zip -qry Lexicon-Realms-iOS.ipa Payload
+          unzip -tq Lexicon-Realms-iOS.ipa
+          shasum -a 256 Lexicon-Realms-iOS.ipa
+          printf 'Source SHA: %s\nVersion/build: %s+%s\n' "$SOURCE_SHA" "$RELEASE_VERSION" "$RELEASE_BUILD" >> "$GITHUB_STEP_SUMMARY"
+      - name: Submit verified IPA to Anardoni review
+        env:
+          ANARDONI_API_TOKEN: ${{ secrets.ANARDONI_API_TOKEN }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/lexicon-store"
+          python3 anardoni_release.py --ipa Lexicon-Realms-iOS.ipa --version "$RELEASE_VERSION" --build "$RELEASE_BUILD" --notes "$RELEASE_NOTES" --receipt receipt.json
+      - name: Record non-secret outcome and remove private IPA
+        if: always()
+        run: |
+          set +e
+          dir="$RUNNER_TEMP/lexicon-store"
+          if test -f "$dir/receipt.json"; then
+            python3 - "$dir/receipt.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import sys,json
+          r=json.load(open(sys.argv[1]))
+          for key in ('sha256','file_size','phase','chunk_size','chunk_index','total_chunks','failure_kind','http_status','review_status'):
+              if key in r: print(f'{key}: {r[key]}')
+          print('Review submission is not confirmation of public publication.')
+          PY
+          fi
+          rm -rf -- "$dir"
