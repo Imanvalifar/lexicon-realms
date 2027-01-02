@@ -1,4 +1,6 @@
+import java.security.MessageDigest
 import java.util.Properties
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
 plugins {
     id("com.android.application")
@@ -6,8 +8,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val labRelease = providers.gradleProperty("lexiconLab").orNull == "true"
-val compressNativeLibraries = providers.gradleProperty("lexiconCompressNative").orNull == "true"
+val labRelease = when (val value = providers.gradleProperty("lexiconLab").orNull) {
+    null, "false" -> false
+    "true" -> true
+    else -> error("lexiconLab must be true or false, got '$value'.")
+}
+val compressNativeLibraries = when (val value = providers.gradleProperty("lexiconCompressNative").orNull) {
+    null, "true" -> true
+    "false" -> false
+    else -> error("lexiconCompressNative must be true or false, got '$value'.")
+}
+val onnxVersion = "1.23.2"
+val onnxSha256 = "82048d1f462218adae4ba76477089ab0ba76093d84f733540066db1a8ba6b827"
 
 val keyFile = rootProject.file("key.properties")
 val releaseKeys = Properties().apply {
@@ -18,9 +30,6 @@ android {
     namespace = "com.lexiconrealms.lexicon_realms"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
-    if (compressNativeLibraries) {
-        packaging.jniLibs.useLegacyPackaging = true
-    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -72,9 +81,48 @@ android {
 
 dependencies {
     // Shared ONNX CPU runtime. Voice packs only contain data.
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.23.2")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:$onnxVersion") {
+        version { strictly(onnxVersion) }
+    }
     implementation("com.github.cafebazaar.Poolakey:poolakey:2.3.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        // The fallback retains aligned, directly mapped libraries in both APK and bundle delivery.
+        variant.packaging.jniLibs.useLegacyPackaging.set(compressNativeLibraries)
+        variant.packaging.jniLibs.useLegacyPackagingFromBundle.set(compressNativeLibraries)
+
+        val onnxAar = variant.runtimeConfiguration.incoming.artifactView {
+            componentFilter {
+                it is ModuleComponentIdentifier &&
+                    it.group == "com.microsoft.onnxruntime" && it.module == "onnxruntime-android"
+            }
+        }.files
+        val verifyOnnx = tasks.register("verifyReleaseOnnxAar") {
+            inputs.files(onnxAar)
+            inputs.property("expectedSha256", onnxSha256)
+            doLast {
+                val artifact = onnxAar.singleFile
+                check(artifact.extension == "aar") { "Expected the original ONNX Runtime AAR." }
+                val digest = MessageDigest.getInstance("SHA-256")
+                artifact.inputStream().buffered().use { input ->
+                    val buffer = ByteArray(64 * 1024)
+                    var bytesRead = input.read(buffer)
+                    while (bytesRead != -1) {
+                        digest.update(buffer, 0, bytesRead)
+                        bytesRead = input.read(buffer)
+                    }
+                }
+                val actual = digest.digest().joinToString("") { "%02x".format(it) }
+                check(actual == onnxSha256) {
+                    "ONNX Runtime AAR SHA-256 mismatch: expected $onnxSha256, got $actual."
+                }
+            }
+        }
+        variant.lifecycleTasks.registerPreBuild(verifyOnnx)
+    }
 }
 
 kotlin {
