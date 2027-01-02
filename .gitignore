@@ -52,3 +52,4 @@ app.*.map.json
 /tool/.story_cache/
 web_release/
 android/build/
+.workbuddy-ai/
